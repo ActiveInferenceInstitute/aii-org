@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta name="author" content="The Active Inference Institute">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="The Active Inference Institute">
+  <meta property="og:description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta property="og:url" content="https://activeinference.org/">
+  <meta property="og:image" content="https://activeinference.org/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Active Inference Institute">
+  <meta name="twitter:description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta name="twitter:image" content="https://activeinference.org/assets/og-image.png">
+  <link rel="canonical" href="https://activeinference.org/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <title>The Active Inference Institute</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    /* ═══ INDEX PAGE STYLES ═══ */
+    /* ═══ HERO ═══ */
+    .hero { min-height: 100vh; position: relative; overflow: hidden; background: var(--black); }
+    .hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; will-change: opacity; }
+    .hero-content {
+      position: relative; z-index: 10; max-width: 1200px; margin: 0 auto;
+      padding: 180px 40px 100px; display: flex; flex-direction: column;
+      align-items: center; text-align: center; min-height: 100vh; justify-content: center;
+    }
+    .hero-logo-area { margin-bottom: 60px; will-change: opacity; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 400;
+      margin-bottom: 28px; line-height: 1.35; max-width: 750px;
+      color: var(--white); transition: color 0.3s ease;
+    }
+    .hero-tagline {
+      font-size: 1.2rem; margin-bottom: 48px; line-height: 1.8;
+      max-width: 640px; color: rgba(255,255,255,0.7); transition: color 0.3s ease;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .hero .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4); color: var(--white);
+      background: transparent; transition: all 0.3s ease;
+    }
+    .hero .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); }
+    
+
+    /* ═══ STATS ═══ */
+    .stats-section { background: var(--white); padding: 80px 40px; border-bottom: 1px solid var(--grey-border); position: relative; }
+    .stats-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--accent); }
+    .stats-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+    .stat-item { text-align: center; }
+    .stat-item h3 { font-size: 3rem; font-weight: 400; color: var(--accent); margin-bottom: 10px; letter-spacing: -1px; }
+    .stat-item p { color: var(--grey-mid); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-family: Georgia, 'Times New Roman', serif; }
+
+
+    /* ═══ SECTIONS ═══ (shared rules in site.css) */
+    /* Mission */
+    .mission-section { background: var(--white); }
+    .mission-content { max-width: 750px; margin: 0 auto; text-align: center; }
+    .mission-content p { font-size: 1.2rem; color: var(--grey-mid); margin-bottom: 24px; line-height: 1.85; }
+    .mission-vision {
+      font-size: 1.5rem;
+      color: var(--grey-dark);
+      margin-bottom: 24px;
+      line-height: 1.55;
+      font-style: italic;
+    }
+    
+    .mission-welcome {
+      margin-top: 36px;
+      font-size: 1rem;
+      color: var(--grey-light);
+    }
+
+
+    /* VMO */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    /* History */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    /* People */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    /* Pillars */
+    .pillars-section { background: #f8f8f7; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .pillar-card { text-align: center; padding: 56px 36px; border: 1px solid var(--grey-border); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); background: #ffffff; position: relative; }
+    .pillar-card::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 3px; background: var(--accent); transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .pillar-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
+    .pillar-card:hover::after { width: 60px; }
+    .pillar-card h3 { font-size: 1.4rem; font-weight: 400; margin-bottom: 18px; color: var(--grey-dark); }
+    .pillar-card p { color: var(--grey-mid); font-size: 1rem; line-height: 1.75; }
+    .current-section { background: #ffffff; }
+    .current-link { margin-top: 20px; }
+    .current-link a { color: var(--accent-deep); font-size: 0.95rem; text-decoration: none; transition: color 0.2s; }
+    .current-link a:hover { color: var(--accent-light); text-decoration: underline; }
+
+    /* Programs */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    /* Tutorials */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    /* Quote */
+    .quote-section { background: var(--white); padding: 100px 40px; text-align: center; border-top: 1px solid var(--grey-border); position: relative; }
+    .quote-section::before { content: '\201C'; position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-size: 4rem; font-family: Georgia, 'Times New Roman', serif; color: var(--accent); opacity: 0.15; line-height: 1; }
+    .quote-inner { max-width: 800px; margin: 0 auto; }
+    blockquote { font-size: 1.8rem; font-style: italic; color: var(--grey-dark); margin-bottom: 32px; line-height: 1.55; }
+    .quote-author { color: var(--grey-light); font-size: 1rem; }
+    .quote-author strong { color: var(--grey-mid); }
+
+    /* CTA */
+    .cta-section { background: var(--accent); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%, rgba(0,0,0,0.05) 100%); pointer-events: none; }
+    .cta-inner { max-width: 700px; margin: 0 auto; position: relative; }
+    .cta-section h2 { font-size: 2.2rem; font-weight: 400; color: var(--white); margin-bottom: 20px; }
+    .cta-section p { color: rgba(255,255,255,0.9); font-size: 1.15rem; margin-bottom: 36px; line-height: 1.7; }
+    .cta-section .btn { background: var(--white); color: var(--accent); padding: 16px 40px; font-size: 15px; }
+    .cta-section .btn:hover { background: var(--grey-pale); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 1024px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+      
+      
+      
+      
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      
+      
+      
+    }
+    @media (max-width: 900px) {
+      .header-inner { padding: 0 16px; height: 60px; }
+    }
+    @media (max-width: 768px) {
+      .logo-container canvas { width: 200px !important; height: 32px !important; }
+      .hero { min-height: 100vh; }
+      .hero-content { padding: 100px 20px 60px; min-height: 100vh; }
+      .hero-logo-area { margin-bottom: 40px; transform: scale(0.8); }
+      .hero h1 { font-size: 1.75rem; margin-bottom: 20px; }
+      .hero-tagline { font-size: 1rem; margin-bottom: 36px; }
+      .hero-cta { flex-direction: column; width: 100%; max-width: 280px; }
+      .hero-cta .btn { width: 100%; text-align: center; }
+      .section { padding: 60px 20px; }
+      .section-header h2 { font-size: 1.8rem; }
+      .stats-section { padding: 50px 20px; }
+      .stats-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .stat-item h3 { font-size: 2.2rem; }
+      .pillar-card { padding: 36px 24px; }
+      .pillar-card h3 { font-size: 1.2rem; }
+      
+      
+      
+      
+      
+      blockquote { font-size: 1.3rem; }
+      .cta-section { padding: 60px 20px; }
+      .cta-section h2 { font-size: 1.6rem; }
+      /* footer responsive rules live in site.css */
+      
+      
+      
+      
+    }
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+      .stat-item h3 { font-size: 2.5rem; }
+      .hero h1 { font-size: 1.5rem; }
+      .hero-tagline { font-size: 0.95rem; }
+      .section-header h2 { font-size: 1.5rem; }
+      
+      
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<!-- Hero -->
+<main id="main-content" tabindex="-1">
+<section class="hero">
+  <canvas id="hero-canvas" class="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-logo-area"><canvas id="hero-logo" role="img" aria-label="Active Inference Institute logo"></canvas></div>
+    <h1>An open-science institute for adaptive systems across minds, machines, and complex systems</h1>
+    <p class="hero-tagline">Advancing the Free Energy Principle and Active Inference - a mathematically principled framework for understanding adaptive behaviour in natural and artificial systems.</p>
+    <div class="hero-cta">
+      <a href="https://www.youtube.com/c/ActiveInference" target="_blank" rel="noopener" class="btn btn-primary">Watch Introduction</a>
+      <a href="#community" class="btn btn-outline">Join the Community</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item"><h3>7+</h3><p>Textbook Cohorts</p></div>
+    <div class="stat-item"><h3>2,000+</h3><p>Community Members</p></div>
+    <div class="stat-item"><h3>700+</h3><p>Livestreams</p></div>
+    <div class="stat-item"><h3>501(c)(3)</h3><p>Nonprofit</p></div>
+  </div>
+  <p style="text-align:center; margin-top: 24px; font-size: 11px; color: var(--grey-light); letter-spacing: 0.5px;">Figures as of August 2026</p>
+</section>
+
+<!-- Mission -->
+<section class="section mission-section" id="about">
+  <div class="section-inner">
+    <div class="mission-content">
+      <p class="section-label">Our Vision</p>
+      <p class="mission-vision">A world where active inference, a framework of adaptive behavior grounded in first principles, is known, taught, and applied across science, engineering, and everyday life.</p>
+      <p class="section-label" style="margin-top: 48px;">Our Mission</p>
+      <p>To translate the science of how natural systems adapt and self-organize, known as active inference, into practical tools, resources, and educational experiences that empower people, communities, and technology to enhance decision making and reduce uncertainty.</p>
+      <p class="mission-welcome">All backgrounds, time zones, and levels of familiarity are welcome. We are a volunteer-led 501(c)(3) nonprofit following open science principles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pillars -->
+<section class="section pillars-section" id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-label">What We Do</p>
+      <h2>Act, Serve, Infer</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Accessibility</h3>
+        <p>Reducing barriers through standardized educational resources, open-source tools like RxInfer.jl, and the Active Inference Ontology - creating clear pathways from novice to expert.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Rigour</h3>
+        <p>Moving beyond demonstration to falsifiable empirical testing. Benchmarking against alternative frameworks, adversarial collaboration, and honest engagement with the theory's scope and limitations.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Applicability</h3>
+        <p>Bridging simulation to deployment. Grand challenge programs in AI safety, computational psychiatry, and complex ecological systems modeling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Current -->
+<section class="section current-section" id="current">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-label">Current</p>
+      <h2>Working Groups and the 6th Symposium</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h3>Working Groups</h3>
+        <p>The Institute proposes open, chartered working groups: one Field Working Group for field-level comparison and a shared assessment method, and domain working groups that pair Active Inference experts with domain practitioners. The draft Charter and Operating Procedures are open for public review.</p>
+        <p class="current-link"><a href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener">Working Groups &rarr;</a></p>
+      </div>
+      <div class="pillar-card">
+        <h3>6th Symposium &middot; 12&ndash;13 November 2026</h3>
+        <p>The 6th Applied Active Inference Symposium runs online and free on 12&ndash;13 November 2026, with the Charter Development Session for the Working Groups. Programme and registration are open to everyone.</p>
+        <p class="current-link"><a href="https://symposium.activeinference.institute/" target="_blank" rel="noopener">Programme and registration &rarr;</a></p>
+      </div>
+      <div class="pillar-card">
+        <h3>Active Inference Journal</h3>
+        <p>The Institute's open-access publishing venue for research, proceedings, and records, including symposium transcripts and the Active Inference Institute and Ecosystem overview.</p>
+        <p class="current-link"><a href="https://activeinferenceinstitute.github.io/ActiveInferenceJournal/" target="_blank" rel="noopener">Journal &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-section">
+  <div class="quote-inner">
+    <blockquote>"The brain is fundamentally an inference machine, trying to predict its sensory inputs."</blockquote>
+    <p class="quote-author"><strong>Karl Friston FRS</strong><br>Scientific Director, Wellcome Centre for Human Neuroimaging<br>Member, <a href="pages/sab.html" style="color: inherit;">Scientific Advisory Board</a></p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="community">
+  <div class="cta-inner">
+    <h2>Join the Ecosystem</h2>
+    <p>Whether you are a neuroscientist, AI researcher, philosopher, engineer, or simply curious - there is a place for you here.</p>
+    <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="btn">Get Started</a>
+  </div>
+</section>
+
+<!-- Footer -->
+
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// LIVING BACKGROUND
+// ═══════════════════════════════════════════════════════════════════════════
+
+const PI = Math.PI, TAU = PI * 2;
+const φ = 1.618033988749895;
+const ψ = 0.618033988749895;
+const BREATH = PI * PI; // ~10 second cycle
+const Ω = 1 / TAU;
+
+// ═══ HERO BACKGROUND CANVAS ═══
+const heroCanvas = document.getElementById('hero-canvas');
+const heroCtx = heroCanvas.getContext('2d');
+const heroSection = document.querySelector('.hero');
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroVisible = true;
+
+function resizeHeroCanvas() {
+  const D = Math.min(devicePixelRatio || 1, 2);
+  const W = heroSection.offsetWidth;
+  const H = heroSection.offsetHeight;
+  heroCanvas.width = W * D;
+  heroCanvas.height = H * D;
+  heroCanvas.style.width = W + 'px';
+  heroCanvas.style.height = H + 'px';
+  heroCtx.setTransform(1, 0, 0, 1, 0, 0);
+  heroCtx.scale(D, D);
+}
+resizeHeroCanvas();
+window.addEventListener('resize', resizeHeroCanvas);
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; },
+    { threshold: 0.05 }).observe(heroSection);
+}
+
+// Subtle gradient waves - breath rhythm
+function drawBreathWaves(ctx, t, W, H) {
+  const breathPhase = (t % BREATH) / BREATH;
+  const breathAmp = Math.sin(breathPhase * TAU) * 0.5 + 0.5;
+  
+  // Very subtle radial gradient that pulses - warm tones
+  const gradient = ctx.createRadialGradient(
+    W * 0.5, H * 0.4, 0,
+    W * 0.5, H * 0.4, W * 0.8
+  );
+  
+  const intensity = 0.025 + breathAmp * 0.015;
+  gradient.addColorStop(0, `rgba(180, 70, 45, ${intensity})`);
+  gradient.addColorStop(0.5, `rgba(100, 50, 40, ${intensity * 0.5})`);
+  gradient.addColorStop(1, 'rgba(13, 13, 13, 0)');
+  
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+}
+
+let heroT = 0;
+let heroBgRunning = false;
+
+function animateHeroBackground() {
+  if (document.hidden || !heroVisible) { heroBgRunning = false; return; }
+  const W = heroSection.offsetWidth;
+  const H = heroSection.offsetHeight;
+  
+  heroT += 0.016;
+  
+  // Clear with deep background
+  heroCtx.fillStyle = '#0d0d0d';
+  heroCtx.fillRect(0, 0, W, H);
+  
+  // Subtle breath waves only - no particles
+  drawBreathWaves(heroCtx, heroT, W, H);
+  
+  requestAnimationFrame(animateHeroBackground);
+}
+
+function startHeroBg() {
+  if (heroBgRunning) return;
+  heroBgRunning = true;
+  requestAnimationFrame(animateHeroBackground);
+}
+
+startHeroBg();
+document.addEventListener('visibilitychange', startHeroBg);
+if ('IntersectionObserver' in window) {} // heroVisible observer above gates the loop
+
+// ═══ HERO LOGO ═══
+const heroLogoCanvas = document.getElementById('hero-logo');
+const hlCtx = heroLogoCanvas.getContext('2d');
+
+// Mobile detection and responsive sizing
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
+let HLW, HLH, CX, CY, sc, TX_OFFSET, FONT_MAIN, FONT_EST, FONT_ASI;
+
+function calculateLogoDimensions() {
+  const mobile = isMobile();
+  HLW = mobile ? Math.min(360, window.innerWidth - 40) : 600;
+  HLH = mobile ? 280 : 200;
+  
+  // Mobile: center the pi symbol, stack text below
+  // Desktop: pi on left, text to right
+  if (mobile) {
+    CX = HLW / 2;
+    CY = 70;
+    sc = 55;
+    TX_OFFSET = 0; // Text centered below
+    FONT_MAIN = 28;
+    FONT_EST = 13;
+    FONT_ASI = 15;
+  } else {
+    CX = 90;
+    CY = HLH / 2 + 10;
+    sc = 70;
+    TX_OFFSET = CX + 55;
+    FONT_MAIN = 38;
+    FONT_EST = 15;
+    FONT_ASI = 18;
+  }
+}
+
+function resizeHeroLogo() {
+  calculateLogoDimensions();
+  const D = devicePixelRatio || 1;
+  heroLogoCanvas.width = HLW * D;
+  heroLogoCanvas.height = HLH * D;
+  heroLogoCanvas.style.width = HLW + 'px';
+  heroLogoCanvas.style.height = HLH + 'px';
+  hlCtx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+  hlCtx.scale(D, D);
+}
+
+resizeHeroLogo();
+window.addEventListener('resize', () => { resizeHeroLogo(); if (REDUCED) drawHeroLogoStatic(); });
+
+// ═══ DIEGETIC AUDIO SYSTEM ═══
+// Sonifies the visual events: prism flash, spectral dispersion, breath
+let audioCtx = null;
+let audioEnabled = false;
+let lastSoundPhase = -1;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+// Prism: white noise burst → filtered sweep (light hitting prism)
+function playPrismHit() {
+  if (!audioCtx || !audioEnabled) return;
+  const now = audioCtx.currentTime;
+  
+  // Noise burst
+  const bufferSize = audioCtx.sampleRate * 0.15;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+  }
+  
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+  
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(2000, now);
+  filter.frequency.exponentialRampToValueAtTime(8000, now + 0.1);
+  filter.Q.value = 2;
+  
+  const gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(0.15, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+  
+  noise.connect(filter).connect(gain).connect(audioCtx.destination);
+  noise.start(now);
+}
+
+// Spectral dispersion: ascending harmonic series (ROYGBIV frequencies)
+function playSpectralSweep() {
+  if (!audioCtx || !audioEnabled) return;
+  const now = audioCtx.currentTime;
+  
+  // Frequencies mapped to visible spectrum (Red=low, Violet=high)
+  const freqs = [220, 277, 330, 392, 494, 587, 698]; // A3 to F5 (roughly)
+  
+  freqs.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    
+    const delay = i * 0.08;
+    const attack = 0.05;
+    const decay = 0.4;
+    
+    gain.gain.setValueAtTime(0, now + delay);
+    gain.gain.linearRampToValueAtTime(0.08, now + delay + attack);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + attack + decay);
+    
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(now + delay);
+    osc.stop(now + delay + attack + decay + 0.1);
+  });
+}
+
+// Text shimmer: soft granular texture
+function playTextShimmer() {
+  if (!audioCtx || !audioEnabled) return;
+  const now = audioCtx.currentTime;
+  
+  for (let i = 0; i < 12; i++) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.value = 800 + Math.random() * 1200;
+    
+    const delay = i * 0.06 + Math.random() * 0.03;
+    gain.gain.setValueAtTime(0, now + delay);
+    gain.gain.linearRampToValueAtTime(0.025, now + delay + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.15);
+    
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(now + delay);
+    osc.stop(now + delay + 0.2);
+  }
+}
+
+// Breath tone: gentle sine pad that swells
+function playBreathTone(phase) {
+  if (!audioCtx || !audioEnabled) return;
+  const now = audioCtx.currentTime;
+  
+  const fundamental = 110; // A2
+  const harmonics = [1, 2, 3, 5];
+  
+  harmonics.forEach((h, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.value = fundamental * h;
+    
+    const amp = 0.04 / (i + 1);
+    gain.gain.setValueAtTime(amp * phase, now);
+    gain.gain.linearRampToValueAtTime(amp * 0.3, now + 0.5);
+    
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  });
+}
+
+// Triple-click to replay with sound
+let clickCount = 0;
+let clickTimer = null;
+
+heroLogoCanvas.addEventListener('click', () => {
+  clickCount++;
+  
+  if (clickTimer) clearTimeout(clickTimer);
+  
+  clickTimer = setTimeout(() => {
+    if (clickCount >= 3) {
+      // Triple click - replay with sound
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      audioEnabled = true;
+      logoT = 0;
+      lastSoundPhase = -1;
+    }
+    clickCount = 0;
+  }, 300);
+});
+
+heroLogoCanvas.style.cursor = 'pointer';
+heroLogoCanvas.title = 'Triple-click to replay with sound';
+
+let logoT = 0;
+let logoRunning = false;
+let logoSettled = false; // true once intro (flash + wave) is complete
+
+function drawHeroLogo() {
+  if (document.hidden || !heroVisible) { logoRunning = false; return; }
+  hlCtx.clearRect(0, 0, HLW, HLH);
+  logoT += 0.016;
+  
+  const mobile = isMobile();
+  
+  // ═══ PHASE DYNAMICS ═══
+  const ξ = logoT * ψ;                           // Phase accumulation  
+  const β = (logoT % BREATH) / BREATH;           // Breath cycle
+  const breathMod = Math.sin(β * TAU);
+  const C = Math.min(1, logoT * 0.3);            // Animation progress
+  const Cs = C * C * (3 - 2 * C);                // Smoothstep transfer function
+  
+  // ═══ PRISM FLASH → TEXT WAVE ═══
+  const T1 = 1.8, T2 = 2.5;                      // Flash duration, wave duration
+  const pFlash = Math.min(1, logoT / T1);
+  const pWave = Math.max(0, (logoT - 1.2) / T2);
+  
+  // ═══ SOUND TRIGGERS ═══
+  if (audioEnabled) {
+    // Prism hit at start
+    if (lastSoundPhase < 0 && logoT > 0.1) {
+      playPrismHit();
+      lastSoundPhase = 0;
+    }
+    // Spectral dispersion
+    if (lastSoundPhase < 1 && pFlash > 0.3) {
+      playSpectralSweep();
+      lastSoundPhase = 1;
+    }
+    // Text shimmer
+    if (lastSoundPhase < 2 && pWave > 0.1) {
+      playTextShimmer();
+      lastSoundPhase = 2;
+    }
+    // First breath tone after animation completes, then disable further sounds
+    if (lastSoundPhase === 2 && Cs > 0.9) {
+      playBreathTone(0.7);
+      lastSoundPhase = 3;
+      // Disable audio after intro sequence
+      setTimeout(() => { audioEnabled = false; }, 600);
+    }
+  }
+  
+  if (pFlash < 1) drawPrismFlash(hlCtx, pFlash);
+  
+  // ═══ PI SYMBOL ═══
+  const s = 1 + breathMod * 0.012 * Cs;
+  hlCtx.save();
+  hlCtx.translate(CX, CY);
+  hlCtx.scale(s, s);
+  hlCtx.translate(-CX, -CY);
+  hlCtx.fillStyle = '#fff';
+  drawPiPath(hlCtx, CX, CY, sc);
+  hlCtx.fill();
+  hlCtx.restore();
+  
+  // ═══ CHILDREN - φ-locked oscillation ═══
+  const cφ = logoT * φ * 0.8;
+  const miniScale = mobile ? 0.14 : 0.16;
+  drawMiniPi(hlCtx, CX - 8, CY - sc*0.44 - 8 - Math.sin(cφ)*1.5*Cs, miniScale, -0.3);
+  drawMiniPi(hlCtx, CX + 10, CY - sc*0.44 - 8 - Math.sin(cφ+PI)*1.5*Cs, miniScale, 0.35);
+  
+  // ═══ TEXT WITH CHROMATIC WAVE ═══
+  if (mobile) {
+    // Mobile: stacked layout, centered below pi
+    const textCenterX = HLW / 2;
+    const textStartY = CY + sc * 0.7 + 20;
+    
+    drawSpectralText(hlCtx, 'Active Inference', textCenterX, textStartY, FONT_MAIN, Cs, pWave, logoT, 0, 1);
+    drawSpectralText(hlCtx, 'Institute', textCenterX, textStartY + 36, FONT_MAIN, Cs, pWave, logoT, 0.15, 1);
+    
+    // Est. 2020 - centered
+    const estP = Math.max(0, (pWave - 0.3) / 0.7);
+    const estΔ = estP > 0 && estP < 1 ? Math.sin(estP * PI) * 0.3 : 0;
+    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.textAlign = 'center';
+    hlCtx.fillStyle = `rgba(${201+estΔ*50|0},${162+estΔ*40|0},39,${Cs*0.85})`;
+    hlCtx.fillText('Est. 2020', textCenterX, textStartY + 72);
+    
+    // Act - Serve - Infer centered at bottom
+    const WY = HLH - 25;
+    drawSpectralText(hlCtx, 'Act', textCenterX - 70, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.35, 1);
+    drawSpectralText(hlCtx, 'Serve', textCenterX, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.45, 1);
+    drawSpectralText(hlCtx, 'Infer', textCenterX + 70, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.55, 1);
+    
+    hlCtx.font = `400 ${FONT_ASI - 2}px Georgia`;
+    hlCtx.fillStyle = `rgba(255,255,255,${Cs*0.5})`;
+    hlCtx.textAlign = 'center';
+    hlCtx.fillText('-', textCenterX - 35, WY);
+    hlCtx.fillText('-', textCenterX + 35, WY);
+  } else {
+    // Desktop: original horizontal layout
+    const TX = CX + 55;
+    drawSpectralText(hlCtx, 'Active Inference', TX, CY-20, FONT_MAIN, Cs, pWave, logoT, 0);
+    drawSpectralText(hlCtx, 'Institute', TX, CY+25, FONT_MAIN, Cs, pWave, logoT, 0.15);
+    
+    // Est. 2020 - phase-delayed shimmer
+    const estP = Math.max(0, (pWave - 0.3) / 0.7);
+    const estΔ = estP > 0 && estP < 1 ? Math.sin(estP * PI) * 0.3 : 0;
+    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.textAlign = 'left';
+    hlCtx.fillStyle = `rgba(${201+estΔ*50|0},${162+estΔ*40|0},39,${Cs*0.85})`;
+    hlCtx.fillText('Est. 2020', TX + 175, CY + 26);
+    
+    // Act - Serve - Infer with staggered wave
+    const WY = HLH - 30;
+    drawSpectralText(hlCtx, 'Act', TX+50, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.35, 1);
+    drawSpectralText(hlCtx, 'Serve', TX+145, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.45, 1);
+    drawSpectralText(hlCtx, 'Infer', TX+245, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.55, 1);
+    
+    hlCtx.font = '400 14px Georgia';
+    hlCtx.fillStyle = `rgba(255,255,255,${Cs*0.5})`;
+    hlCtx.textAlign = 'center';
+    hlCtx.fillText('-', TX+97, WY);
+    hlCtx.fillText('-', TX+195, WY);
+  }
+  
+  // Intro complete: prism flash finished (~T1) and spectral wave fully passed (~1.2+T2+1)
+  if (logoT > 1.2 + T2 + 1.2) {
+    logoSettled = true;
+    return; // stop the loop; final frame is already drawn
+  }
+  
+  requestAnimationFrame(drawHeroLogo);
+}
+
+function startHeroLogo() {
+  if (logoRunning || logoSettled || REDUCED) return;
+  logoRunning = true;
+  requestAnimationFrame(drawHeroLogo);
+}
+
+// Reduced motion: draw one static frame (no animation, no audio triggers)
+function drawHeroLogoStatic() {
+  // Single render with intro phases expired: plain white text, no prism/wave
+  hlCtx.clearRect(0, 0, HLW, HLH);
+  const mobile = isMobile();
+  hlCtx.fillStyle = '#fff';
+  drawPiPath(hlCtx, CX, CY, sc);
+  hlCtx.fill();
+  const miniScale = mobile ? 0.14 : 0.16;
+  drawMiniPi(hlCtx, CX - 8, CY - sc*0.44 - 8, miniScale, -0.3);
+  drawMiniPi(hlCtx, CX + 10, CY - sc*0.44 - 8, miniScale, 0.35);
+  hlCtx.textBaseline = 'middle';
+  if (mobile) {
+    const textCenterX = HLW / 2;
+    const textStartY = CY + sc * 0.7 + 20;
+    hlCtx.font = `600 ${FONT_MAIN}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.textAlign = 'center';
+    hlCtx.fillStyle = '#fff';
+    hlCtx.fillText('Active Inference', textCenterX, textStartY);
+    hlCtx.fillText('Institute', textCenterX, textStartY + 36);
+    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.fillStyle = 'rgba(201,162,39,0.85)';
+    hlCtx.fillText('Est. 2020', textCenterX, textStartY + 72);
+    const WY = HLH - 25;
+    hlCtx.font = `600 ${FONT_ASI}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.fillStyle = 'rgba(255,255,255,0.9)';
+    hlCtx.fillText('Act', textCenterX - 70, WY);
+    hlCtx.fillText('Serve', textCenterX, WY);
+    hlCtx.fillText('Infer', textCenterX + 70, WY);
+    hlCtx.font = `400 ${FONT_ASI - 2}px Georgia`;
+    hlCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    hlCtx.fillText('-', textCenterX - 35, WY);
+    hlCtx.fillText('-', textCenterX + 35, WY);
+  } else {
+    const TX = CX + 55;
+    hlCtx.font = `600 ${FONT_MAIN}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.textAlign = 'left';
+    hlCtx.fillStyle = '#fff';
+    hlCtx.fillText('Active Inference', TX, CY-20);
+    hlCtx.fillText('Institute', TX, CY+25);
+    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.fillStyle = 'rgba(201,162,39,0.85)';
+    hlCtx.fillText('Est. 2020', TX + 175, CY + 26);
+    const WY = HLH - 30;
+    hlCtx.font = `600 ${FONT_ASI}px Georgia, "Times New Roman", Times, serif`;
+    hlCtx.fillStyle = 'rgba(255,255,255,0.9)';
+    hlCtx.fillText('Act', TX+50, WY);
+    hlCtx.fillText('Serve', TX+145, WY);
+    hlCtx.fillText('Infer', TX+245, WY);
+    hlCtx.font = '400 14px Georgia';
+    hlCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    hlCtx.textAlign = 'center';
+    hlCtx.fillText('-', TX+97, WY);
+    hlCtx.fillText('-', TX+195, WY);
+  }
+}
+
+if (REDUCED) {
+  drawHeroLogoStatic();
+} else {
+  startHeroLogo();
+  document.addEventListener('visibilitychange', startHeroLogo);
+}
+
+// ═══ SPECTRAL TEXT - Chromatic dispersion wave ═══
+// Models: Gaussian wave packet, Cauchy dispersion n(λ)=A+B/λ², 
+// phase velocity v(λ)=c/n(λ), group velocity, interference
+function drawSpectralText(ctx, txt, x, y, sz, α, wP, t, delay, ctr) {
+  const p = Math.max(0, Math.min(1, (wP - delay) / (1 - delay)));
+  ctx.font = `600 ${sz}px Georgia, "Times New Roman", Times, serif`;
+  ctx.textAlign = ctr ? 'center' : 'left';
+  ctx.textBaseline = 'middle';
+  
+  if (p <= 0) { ctx.fillStyle = `rgba(255,255,255,${α})`; ctx.fillText(txt, x, y); return; }
+  
+  const m = ctx.measureText(txt), W = m.width, x0 = ctr ? x - W/2 : x;
+  const λ0 = 0.12, σ = 0.09, k = TAU/λ0;           // Wave packet params - wider σ
+  const A = 1, B = 0.018;                           // Cauchy coefficients
+  
+  // ROYGBIV with refractive indices - vivid rainbow
+  const S = [
+    {h:0,s:100,l:55,n:A+B/0.16},    {h:30,s:100,l:55,n:A+B/0.13},
+    {h:55,s:100,l:50,n:A+B/0.11},   {h:120,s:100,l:45,n:A+B/0.09},
+    {h:200,s:100,l:55,n:A+B/0.07},  {h:260,s:100,l:60,n:A+B/0.05},
+    {h:290,s:100,l:60,n:A+B/0.04}
+  ];
+  
+  const wf = p * 1.6;  // Wave front position
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  
+  for (let i = 0; i < S.length; i++) {
+    const c = S[i], Δn = (c.n - S[0].n) * 0.6;     // Chromatic aberration
+    for (let j = 0; j < txt.length; j++) {
+      const cx = x0 + ctx.measureText(txt.slice(0,j)).width;
+      const ξ = (cx - x0) / W;                      // Normalized position
+      const d = ξ - (wf - Δn);                      // Distance from wave front
+      // Gaussian envelope × carrier wave
+      const env = Math.exp(-d*d / (2*σ*σ));
+      const carrier = 0.5 + 0.5 * Math.cos(k*ξ - t*4);
+      const I = env * carrier * (p < 1 ? 1 : Math.max(0, 2-p*2));
+      if (I > 0.01) {
+        ctx.fillStyle = `hsla(${c.h},${c.s}%,${c.l}%,${I*α*0.95})`;
+        ctx.fillText(txt[j], cx, y);
+      }
+    }
+  }
+  ctx.restore();
+  ctx.fillStyle = `rgba(255,255,255,${α})`;
+  ctx.fillText(txt, x, y);
+}
+
+// ═══ PRISM FLASH - Newton's dispersion ═══
+function drawPrismFlash(ctx, p) {
+  const S = [{h:0,s:100,l:55},{h:30,s:100,l:55},{h:55,s:100,l:50},
+             {h:120,s:100,l:45},{h:200,s:100,l:55},{h:260,s:100,l:60},{h:290,s:100,l:60}];
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  
+  if (p < 0.3) {
+    // Incident white light
+    const q = p / 0.3, bx = CX - 100 + q * 80;
+    const g = ctx.createLinearGradient(bx-40, CY, bx, CY);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(1, `rgba(255,255,255,${q*0.85})`);
+    ctx.beginPath();
+    ctx.moveTo(bx-40, CY-12);
+    ctx.lineTo(bx, CY);
+    ctx.lineTo(bx-40, CY+12);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+  } else if (p < 0.7) {
+    // Dispersion - Snell's law at each λ
+    const q = (p-0.3)/0.4, e = q*q*(3-2*q);
+    for (let i = 0; i < S.length; i++) {
+      const θ = -0.35 + i/(S.length-1) * 0.7;
+      const r = 30 + e * 70;
+      ctx.beginPath();
+      ctx.moveTo(CX+25, CY);
+      ctx.lineTo(CX+25 + Math.cos(θ)*r, CY + Math.sin(θ)*r);
+      ctx.strokeStyle = `hsla(${S[i].h},${S[i].s}%,${S[i].l}%,${0.5+e*0.5})`;
+      ctx.lineWidth = 3.5 - e*0.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+  } else {
+    // Fade & propagate toward text
+    const q = (p-0.7)/0.3, a = (1-q)*0.75;
+    for (let i = 0; i < S.length; i++) {
+      const θ = -0.35 + i/(S.length-1) * 0.7;
+      const r = 100 + q*50;
+      ctx.beginPath();
+      ctx.moveTo(CX+25+q*30, CY);
+      ctx.lineTo(CX+25+q*30 + Math.cos(θ)*r, CY + Math.sin(θ)*r);
+      ctx.strokeStyle = `hsla(${S[i].h},${S[i].s}%,${S[i].l}%,${a})`;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+// ═══ PI PATH - single continuous path, no gaps ═══
+function drawPiPath(ctx, cx, cy, s) {
+  // Top bar
+  ctx.beginPath();
+  ctx.moveTo(cx-0.52*s, cy-0.28*s);
+  ctx.quadraticCurveTo(cx-0.50*s, cy-0.42*s, cx-0.38*s, cy-0.44*s);
+  ctx.bezierCurveTo(cx-0.15*s, cy-0.45*s, cx+0.25*s, cy-0.44*s, cx+0.42*s, cy-0.44*s);
+  ctx.quadraticCurveTo(cx+0.54*s, cy-0.43*s, cx+0.56*s, cy-0.30*s);
+  ctx.quadraticCurveTo(cx+0.50*s, cy-0.36*s, cx+0.38*s, cy-0.36*s);
+  ctx.lineTo(cx-0.32*s, cy-0.36*s);
+  ctx.quadraticCurveTo(cx-0.44*s, cy-0.36*s, cx-0.52*s, cy-0.28*s);
+  ctx.closePath();
+  ctx.fill();
+  
+  // Left leg - separate fill
+  ctx.beginPath();
+  ctx.moveTo(cx-0.18*s, cy-0.36*s);
+  ctx.lineTo(cx-0.06*s, cy-0.36*s);
+  ctx.bezierCurveTo(cx-0.12*s, cy-0.18*s, cx-0.22*s, cy+0.05*s, cx-0.26*s, cy+0.22*s);
+  ctx.bezierCurveTo(cx-0.28*s, cy+0.32*s, cx-0.30*s, cy+0.48*s, cx-0.26*s, cy+0.58*s);
+  ctx.quadraticCurveTo(cx-0.30*s, cy+0.66*s, cx-0.36*s, cy+0.62*s);
+  ctx.bezierCurveTo(cx-0.43*s, cy+0.58*s, cx-0.46*s, cy+0.50*s, cx-0.42*s, cy+0.38*s);
+  ctx.bezierCurveTo(cx-0.36*s, cy+0.12*s, cx-0.22*s, cy-0.12*s, cx-0.18*s, cy-0.36*s);
+  ctx.closePath();
+  ctx.fill();
+  
+  // Right leg - separate fill
+  ctx.beginPath();
+  ctx.moveTo(cx+0.22*s, cy-0.36*s);
+  ctx.lineTo(cx+0.32*s, cy-0.36*s);
+  ctx.bezierCurveTo(cx+0.28*s, cy-0.16*s, cx+0.22*s, cy+0.02*s, cx+0.20*s, cy+0.18*s);
+  ctx.bezierCurveTo(cx+0.18*s, cy+0.32*s, cx+0.20*s, cy+0.46*s, cx+0.26*s, cy+0.56*s);
+  ctx.quadraticCurveTo(cx+0.24*s, cy+0.65*s, cx+0.18*s, cy+0.62*s);
+  ctx.bezierCurveTo(cx+0.10*s, cy+0.60*s, cx+0.06*s, cy+0.52*s, cx+0.10*s, cy+0.38*s);
+  ctx.bezierCurveTo(cx+0.14*s, cy+0.12*s, cx+0.18*s, cy-0.12*s, cx+0.22*s, cy-0.36*s);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawMiniPi(ctx, x, y, scale, tilt) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(tilt);
+  ctx.scale(scale, scale);
+  
+  const s = 70;
+  ctx.fillStyle = '#fff';
+  
+  ctx.beginPath();
+  ctx.moveTo(-0.52*s, -0.28*s);
+  ctx.quadraticCurveTo(-0.50*s, -0.42*s, -0.38*s, -0.44*s);
+  ctx.bezierCurveTo(-0.15*s, -0.45*s, 0.25*s, -0.44*s, 0.42*s, -0.44*s);
+  ctx.quadraticCurveTo(0.54*s, -0.43*s, 0.56*s, -0.30*s);
+  ctx.quadraticCurveTo(0.50*s, -0.36*s, 0.38*s, -0.36*s);
+  ctx.lineTo(-0.32*s, -0.36*s);
+  ctx.quadraticCurveTo(-0.44*s, -0.36*s, -0.52*s, -0.28*s);
+  ctx.fill();
+  
+  ctx.beginPath();
+  ctx.moveTo(-0.18*s, -0.38*s);
+  ctx.bezierCurveTo(-0.22*s, -0.12*s, -0.36*s, 0.12*s, -0.42*s, 0.38*s);
+  ctx.bezierCurveTo(-0.46*s, 0.50*s, -0.43*s, 0.58*s, -0.36*s, 0.62*s);
+  ctx.quadraticCurveTo(-0.30*s, 0.66*s, -0.26*s, 0.58*s);
+  ctx.bezierCurveTo(-0.30*s, 0.48*s, -0.28*s, 0.32*s, -0.26*s, 0.22*s);
+  ctx.bezierCurveTo(-0.22*s, 0.05*s, -0.12*s, -0.18*s, -0.06*s, -0.36*s);
+  ctx.fill();
+  
+  ctx.beginPath();
+  ctx.moveTo(0.22*s, -0.38*s);
+  ctx.bezierCurveTo(0.18*s, -0.12*s, 0.14*s, 0.12*s, 0.10*s, 0.38*s);
+  ctx.bezierCurveTo(0.06*s, 0.52*s, 0.10*s, 0.60*s, 0.18*s, 0.62*s);
+  ctx.quadraticCurveTo(0.24*s, 0.65*s, 0.26*s, 0.56*s);
+  ctx.bezierCurveTo(0.20*s, 0.46*s, 0.18*s, 0.32*s, 0.20*s, 0.18*s);
+  ctx.bezierCurveTo(0.22*s, 0.02*s, 0.28*s, -0.16*s, 0.32*s, -0.36*s);
+  ctx.fill();
+  
+  ctx.restore();
+}
+
+
+
+</script>
+<script src="site-components.js"></script>
+
+</body>
+</html>

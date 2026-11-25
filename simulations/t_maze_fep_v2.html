@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The T-maze: looking before choosing — Active Inference Institute</title>
+<meta name="description" content="Run a rat through the canonical T-maze of active inference and see why an agent that minimises expected free energy visits the cue before it goes for the reward.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.stage canvas{touch-action:pan-y}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;align-items:center}
+.ctl-row .grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctl-row .grp>span{font:600 11px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.seg .btn{padding:0 13px;font-size:11.5px;letter-spacing:.06em}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin-top:16px}
+.pol-head,.prow{display:grid;grid-template-columns:104px minmax(0,1fr) 46px minmax(0,.55fr) 40px;gap:0 8px;align-items:center}
+.pol-head{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.pol-head span:nth-child(2){grid-column:2/4} .pol-head span:nth-child(3){grid-column:4/6}
+.prow{min-height:23px;font:400 13px/1.2 var(--sans);color:var(--text)}
+.prow .pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .num{font:500 12px/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.prow .bar{position:relative;height:11px;background:var(--wash)}
+.prow .bar i{position:absolute;top:0;bottom:0;display:block}
+.prow .bar .risk,.prow .bar .prag{background:var(--gold)}
+.prow .bar .amb{background:var(--accent)}
+.prow .bar .epi{background:repeating-linear-gradient(135deg,var(--blue) 0 3px,transparent 3px 5px);outline:1px solid var(--blue);outline-offset:-1px;background-color:var(--card)}
+.prow .bar .epi.off{background:var(--card);outline-style:dashed}
+.prow .bar .q{background:var(--blue);left:0}
+.prow.top .pn{font-weight:700;color:var(--ink)} .prow.top .pn::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:6px;vertical-align:middle}
+.prow.dead{color:var(--faint)} .prow.dead .bar i{opacity:.38} .prow.dead .num{color:var(--faint)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12.5px/1.4 var(--sans);color:var(--soft);margin:10px 0 2px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.key .k-risk,.key .k-prag{background:var(--gold)} .key .k-amb{background:var(--accent)} .key .k-q{background:var(--blue)}
+.key .k-epi{background:repeating-linear-gradient(135deg,var(--blue) 0 3px,transparent 3px 5px);outline:1px solid var(--blue);outline-offset:-1px}
+.lc{text-transform:none;letter-spacing:0;font-size:1.15em}
+.mini{display:flex;gap:0;margin:0 0 10px}
+.mini .btn{min-height:44px;padding:0 10px;font-size:10.5px;letter-spacing:.05em;flex:1 1 0}
+#gam{display:block;width:100%;height:auto}
+.tally{width:100%;border-collapse:collapse;font:400 13px/1.3 var(--sans)}
+.tally th{font:600 10.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:right;padding:4px 0 6px 6px;border-bottom:1px solid var(--line)}
+.tally th:first-child,.tally td:first-child{text-align:left;padding-left:0}
+.tally td{padding:6px 0 6px 6px;text-align:right;font:500 12.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);border-bottom:1px solid var(--line)}
+.tally td:first-child{font:400 13px/1.3 var(--sans);color:var(--text)}
+.tally tr.cur td:first-child{font-weight:700}
+#say{font:400 16px/1.55 var(--serif);min-height:6.2em}
+.panel .note{margin-top:8px;font-size:13px}
+.prose h3{margin-top:4px}
+#maths .prose{max-width:none} #maths .prose>p{max-width:66ch} #maths .eq{max-width:980px}
+.eq p.w{font:400 14.5px/1.5 var(--sans);color:var(--soft);margin:8px 0 0;max-width:70ch}
+.steps p{margin:4px 0 0}
+@media (max-width:480px){ .pol-head,.prow{grid-template-columns:100px minmax(0,1fr) 40px minmax(0,.45fr) 32px;gap:0 5px} .prow{font-size:12.5px} .panel{padding:16px 14px} .btn{padding:0 14px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="t_maze_fep.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapter 7</span><span>Advanced</span><span>New edition</span></p>
+    <h1>The T-maze: looking <em>before</em> choosing</h1>
+    <p class="lede">A rat must pick one of two arms. One holds food, the other a mild shock, and it does not know which. Nobody tells it to explore. It scores each plan by one quantity, expected free energy, and that quantity already contains the value of finding out. Watch it visit the cue light first, then go for the food.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A T-shaped maze seen from above, with a rat at the junction."></canvas><p class="cap" id="cap"></p></div>
+      <div class="ctl-row">
+        <button class="btn primary" id="bOne" type="button">Run one trial</button>
+        <button class="btn" id="bAuto" type="button" aria-pressed="true">Keep running</button>
+        <button class="btn" id="bBatch" type="button">Run 100 trials</button>
+      </div>
+      <div class="ctl-row">
+        <div class="grp" role="group" aria-label="Moves in each policy"><span>Policies</span>
+          <div class="seg"><button class="btn" type="button" data-h="1" aria-pressed="false">One move</button><button class="btn" type="button" data-h="2" aria-pressed="true">Two moves</button></div></div>
+        <div class="grp" role="group" aria-label="What counts in expected free energy"><span>G counts</span>
+          <div class="seg"><button class="btn" type="button" data-mode="full" aria-pressed="true">Both values</button><button class="btn" type="button" data-mode="noEpi" aria-pressed="false">No epistemic value</button><button class="btn" type="button" data-mode="noPref" aria-pressed="false">No preferences</button></div></div>
+        <div class="grp" role="group" aria-label="How the move is chosen"><span>Move</span>
+          <div class="seg"><button class="btn" type="button" data-alpha="512" aria-pressed="true">Most probable</button><button class="btn" type="button" data-alpha="1" aria-pressed="false">Sampled</button></div></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="sP">Prior that food is on the left <output id="oP"></output></label><input id="sP" type="range" min="0.5" max="0.99" step="0.01" value="0.5"><small>The vector D for context. The world is drawn from the same prior.</small></div>
+        <div class="field"><label for="sV">Cue validity <output id="oV"></output></label><input id="sV" type="range" min="0.5" max="1" step="0.01" value="1"><small>Probability that the cue points to the rewarded arm.</small></div>
+        <div class="field"><label for="sA">Reward reliability a <output id="oA"></output></label><input id="sA" type="range" min="0.5" max="1" step="0.01" value="0.98"><small>Probability of food in the correct arm (textbook: 0.98).</small></div>
+        <div class="field"><label for="sC">Preference strength c <output id="oC"></output></label><input id="sC" type="range" min="0" max="8" step="0.25" value="6"><small>Log-preference +c for food and −c for shock (textbook: 6).</small></div>
+        <div class="field"><label for="sB">Prior rate β of precision <output id="oB"></output></label><input id="sB" type="range" min="0.25" max="8" step="0.25" value="1"><small>Prior precision is 1/β. A larger β gives a less decisive animal.</small></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+      <div class="panel"><h2>Policies, scored again after every outcome</h2>
+        <div class="mini seg" role="group" aria-label="How to split G">
+          <button class="btn" type="button" data-split="ra" aria-pressed="true">Risk + ambiguity</button><button class="btn" type="button" data-split="pe" aria-pressed="false">Pragmatic − epistemic</button></div>
+        <div class="pol-head"><span>Policy</span><span>G, nats (lower is better)</span><span>Q(<span class="lc">π</span>)</span></div>
+        <div id="pol"></div>
+        <p class="key" id="key"></p>
+        <p class="note" id="polnote"></p>
+      </div>
+      <div class="panel"><h2>Expected precision <span class="lc">γ</span></h2>
+        <canvas id="gam" width="640" height="300" role="img" aria-label="Trace of expected precision during this trial."></canvas>
+        <p class="note" id="gamnote"></p>
+      </div>
+      <div class="panel"><h2>What the rat believes</h2><dl class="read">
+        <dt>P(food on the left)</dt><dd id="rP"></dd>
+        <dt>Uncertainty about context, nats</dt><dd id="rH"></dd>
+        <dt>Last outcome</dt><dd id="rO"></dd>
+        <dt>Its surprise, −ln P(o), nats</dt><dd id="rS"></dd>
+        <dt>Information gained / expected, nats</dt><dd id="rI"></dd>
+        <dt>Precision γ</dt><dd id="rG"></dd>
+      </dl></div>
+      <div class="panel"><h2>Tally of 100 trials per setting</h2>
+        <table class="tally"><thead><tr><th scope="col">G counts</th><th scope="col">Food</th><th scope="col">Shock</th><th scope="col">Neither</th><th scope="col">Cue first</th></tr></thead>
+          <tbody id="tally"></tbody></table>
+        <p class="note" id="tallynote" aria-live="polite">Press “Run 100 trials” to fill this table.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Predict the first move, then watch.</b><p>The rat starts at the junction with no idea where the food is. Will it go left, right, or down to the cue light? Decide, then run a trial. Look at the policy rows before it moves: the lowest bars and the tallest Q(π) belong to plans that begin at the cue.</p><button class="btn" type="button" data-step="1">Set it up and run</button></div></li>
+      <li><div><b>Watch the belief change at the cue.</b><p>When the rat reaches the light, the tint on the two arms changes. Predict how many nats it gains. A flat belief over two contexts holds ln 2 = 0.693 nats of uncertainty, and a perfect cue removes all of it. Then see every policy scored again: the plan that ends in the indicated arm takes nearly all the probability, and precision rises.</p><button class="btn" type="button" data-step="2">Run to the cue and pause</button></div></li>
+      <li><div><b>Make the rat confident.</b><p>Set the prior that reward is on the left to 0.95. Will it still check? It goes straight to the left arm. Now lower the prior slowly. The sentence beside the maze reports the prior at which the rat stops checking the cue.</p><button class="btn" type="button" data-step="3">Set the prior to 0.95</button></div></li>
+      <li><div><b>Make the cue unreliable.</b><p>With one-move policies, each move is judged on its own. Drag cue validity down from 1. The information the cue offers is computed, not assumed: it falls, and once it is below what an arm itself would reveal, the rat stops visiting. Predict the validity at which that happens.</p><button class="btn" type="button" data-step="4">One-move policies, cue validity 0.9</button></div></li>
+      <li><div><b>Remove the epistemic value.</b><p>Now only preferences count. Predict what the cue is worth to this rat. Run 100 trials and compare the rows of the tally. Then put the epistemic value back and remove the preferences instead: the rat looks, and then has no reason to go anywhere.</p><button class="btn" type="button" data-step="5">Remove it and run 100 trials</button></div></li>
+      <li><div><b>Lower the precision, then restore it.</b><p>Raise β to 4 and let the move be sampled. The same expected free energies now give a flatter Q(π), and the rat wanders. Then return to the opening settings and watch the orderly pattern come back: cue first, then food.</p><button class="btn" type="button" data-step="6">Lower precision</button> <button class="btn" type="button" data-step="0">Restore the opening settings</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The rat has a generative model: a set of probabilities that says how hidden states produce outcomes. The hidden states <i>s</i> are where the rat is (centre, left arm, right arm, cue) and the context (reward on the left, or on the right). The outcomes <i>o</i> are what it can sense: the place it is in, the food or shock in an arm, and which way the cue points. A policy <i>π</i> is a sequence of moves. All logarithms are natural, so information is in nats (1 nat = 1.44 bits).</p>
+
+      <div class="eq"><span class="name">1 · Expected free energy of a policy, at one future step</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>,</mo><mi>τ</mi><mo>)</mo><mo>=</mo>
+          <munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>risk</mtext></munder><mo>+</mo>
+          <munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>ambiguity</mtext></munder></mrow></math>
+        <math display="block"><mrow><mphantom><mi>G</mi><mo>(</mo><mi>π</mi><mo>,</mo><mi>τ</mi><mo>)</mo></mphantom><mo>=</mo><mo>−</mo>
+          <munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>,</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>epistemic value</mtext></munder><mo>−</mo>
+          <munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>pragmatic value</mtext></munder></mrow></math>
+        <span class="live" id="lv1"></span>
+        <p class="w">Q(o<sub>τ</sub> | π) is what the rat expects to sense if it follows the policy. P(o<sub>τ</sub>) is the vector C: the outcomes it prefers, written as probabilities. Risk is how far the expected outcomes are from the preferred ones. Ambiguity is how noisy the outcomes are in the places the policy leads to. The second line is the same number split another way. Epistemic value is the information the rat expects to gain about hidden states. Pragmatic value is the expected log-preference. G for a whole policy is the sum over its remaining steps. G is a cost: lower is better. In code: <code>AIF.efe</code>, summed in <code>AIF.evaluatePolicies</code>.</p></div>
+
+      <div class="eq"><span class="name">2 · What the cue is worth</span>
+        <math display="block"><mrow><mi>I</mi><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>π</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo><mo>=</mo><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>p</mi><mi>v</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo>)</mo><mo>)</mo><mo>−</mo><msub><mi>H</mi><mn>2</mn></msub><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv2"></span>
+        <p class="w">Epistemic value is the mutual information between outcomes and hidden states (textbook equation 7.8). At the cue it has a closed form. Here <i>p</i> is the current belief that reward is on the left, <i>v</i> is the cue validity, and H<sub>2</sub>(x) = −x ln x − (1−x) ln(1−x) is the entropy of a coin with bias x. A perfect cue (v = 1) is worth the whole uncertainty about context, H<sub>2</sub>(p). An arm is informative too, because food or shock also tells the rat the context: replace v by a. In code: <code>MODEL.cueInformation</code>, tested against the general formula and a direct sum.</p></div>
+
+      <div class="eq"><span class="name">3 · Belief update on arrival</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mtext>information gained</mtext><mo>=</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo></mrow></math>
+        <span class="live" id="lv3"></span>
+        <p class="w">The rat senses nothing new until it arrives. On arrival the outcome is drawn from the maze, and the belief Q(s) is replaced by the exact posterior. The denominator is the probability the rat gave to that outcome; minus its logarithm is the surprise. Because the posterior is exact, the variational free energy of this update equals the surprise. The information actually gained on one trial can differ from the information expected in equation 2, which is an average over the outcomes that might have occurred. In code: <code>AIF.bayes</code>, called in <code>arrive()</code>.</p></div>
+
+      <div class="eq"><span class="name">4 · Beliefs about policies, and the move</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi>E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>−</mo><mi>F</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>α</mi><mi>ln</mi><munder><mo>∑</mo><mrow><mi>π</mi><mo>:</mo><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><mi>u</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo></mrow></math>
+        <span class="live" id="lv4"></span>
+        <p class="w">σ is the softmax function, which turns scores into probabilities. E is a prior over policies (a habit); here it is flat, so ln E is the same for every policy and cancels. γ is the expected precision: how much the rat trusts its own scoring. F is the free energy of the outcomes so far under each policy. A policy that predicted the rat would be somewhere else gives the observed outcomes zero probability; with a floor of e<sup>−16</sup> its F is 16 nats, so it is all but ruled out. F is computed under every policy; none is deleted. The move u is then drawn with action precision α: at α = 512 the most probable next move is taken, and at α = 1 the move is sampled. In code: <code>MODEL.plan</code>.</p></div>
+
+      <div class="eq"><span class="name">5 · Expected precision</span>
+        <math display="block"><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mi>π</mi><mo>−</mo><msub><mi>π</mi><mn>0</mn></msub><mo>)</mo><mo>·</mo><mi>G</mi><mo>,</mo><mspace width="1em"/><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><mi>β</mi></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>π</mi><mn>0</mn></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi>E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>π</mi><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi>E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>−</mo><mi>F</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv5"></span>
+        <p class="w">π<sub>0</sub> is what the rat would believe about its policies from G alone; π also counts the evidence F. If the policies that survive the evidence have a lower G than the rat expected on average, β falls and precision γ rises: things are going better than expected. If they have a higher G, precision falls. The panel plots γ as this equation is iterated to its fixed point, and the change in γ from one iteration to the next. In the process theory that rate of change is the model's simulated phasic dopamine response (Schwartenbeck et al. 2015; Friston et al. 2017). In code: <code>AIF.precision</code>.</p></div>
+
+      <blockquote>The fact that utility and the value of information emerge as two components of the expected free energy means that we do not need to worry about balancing exploration and exploitation. Both are in service of optimizing the same function.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 7, p. 131</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>This is the T-maze of Friston and colleagues (2015, 2017), as specified in chapter 7 of the textbook (figures 7.4 to 7.7): four locations, two contexts, arms that cannot be left, food with probability 0.98 in the correct arm, log-preferences of +6 and −6, a slight aversion (−1) to the start, and a flat prior over context. The page uses those values at its opening settings.</p>
+        <p>It is a mathematical fact, checked in this page's tests, that risk plus ambiguity equals minus epistemic value minus pragmatic value, and that epistemic value is the mutual information between outcomes and hidden states. So an agent that selects policies by expected free energy is drawn to informative places without a separate rule for exploring.</p>
+        <p>The link between changes in expected precision and dopamine is a hypothesis of the process theory. Schwartenbeck and colleagues (2015) report midbrain activity in humans that follows the model's precision in a different task. The trace on this page is the model's quantity, not a recording.</p>
+        <p>The free energy principle is a modelling framework. This page illustrates it. It is not evidence that rats, or brains, work this way.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p><b>Looking ahead through its own future beliefs.</b> When this rat scores “cue, then left”, it does not imagine what it will know after seeing the cue. The second step is scored with today's belief. That is why “cue, then stay at the cue” can score as well as “cue, then an arm” before the cue is seen, and why the scores are computed again after every outcome. An agent that does update its expected beliefs within a plan uses sophisticated inference (Friston, Da Costa, Hafner, Hesp &amp; Parr 2021). For the same reason the cue's lead here is slim: at the opening settings it is worth 0.693 nats, and an arm, whose food or shock also reveals the context, is worth 0.595.</p>
+        <p><b>How policies are counted.</b> The probability of a move is the sum over the policies that begin with it. Four distinct two-move policies begin at the cue and only one in each arm, so with two-move policies the cue gains from that sum as well as from its lower G. With the epistemic value removed, every policy that avoids the centre has exactly the same G, and the cue is still the most probable first move for that reason alone. One-move policies have no such effect, which is why steps 4 and 5 use them.</p>
+        <p><b>Message passing.</b> The published scheme infers states by iterative message passing under each policy and has two outcome modalities. Here beliefs are exact (Bayes' rule), and the two modalities are merged into seven joint outcomes, which is the same model. A policy that has been contradicted keeps its own earlier predictions when its G is computed; the published scheme would give it a compromise belief.</p>
+        <p><b>The rest of the trial.</b> Precision is updated at the two decision points only, so the trace shows no response to the final outcome of a two-move trial. There is no learning across trials: the rat starts each one with the same prior, and the world is drawn from that prior. The moving animal is an illustration; its path and pauses are not part of the model.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 7. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T. &amp; Pezzulo, G. (2015). Active inference and epistemic value. <i>Cognitive Neuroscience</i>, 6(4), 187–214. <a href="https://doi.org/10.1080/17588928.2015.1020053">doi:10.1080/17588928.2015.1020053</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i>, 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Schwartenbeck, P., FitzGerald, T. H. B., Mathys, C., Dolan, R. &amp; Friston, K. (2015). The dopaminergic midbrain encodes the expected certainty about desired outcomes. <i>Cerebral Cortex</i>, 25(10), 3434–3445. <a href="https://doi.org/10.1093/cercor/bhu159">doi:10.1093/cercor/bhu159</a></li>
+      <li>Friston, K., Da Costa, L., Hafner, D., Hesp, C. &amp; Parr, T. (2021). Sophisticated inference. <i>Neural Computation</i>, 33(3), 713–763. <a href="https://doi.org/10.1162/neco_a_01351">doi:10.1162/neco_a_01351</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Smith, R., Friston, K. J. &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i>, 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="t_maze_fep.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ── T-maze model (Friston et al. 2015; Friston et al. 2017; Parr, Pezzulo & Friston 2022, ch. 7, figs 7.4–7.7) ──
+   Hidden states: location {0 centre, 1 left arm, 2 right arm, 3 cue} × context {0 reward on the left, 1 reward on the right};
+   state index s = 2·location + context (8 states).
+   Outcomes (7): 0 centre · 1 left arm + reward · 2 left arm + shock · 3 right arm + reward · 4 right arm + shock ·
+                 5 cue points left · 6 cue points right.
+   The textbook uses two outcome modalities (where: 5 levels; what: 3 levels). Only these 7 joint outcomes have
+   non-zero probability, so one modality with 7 levels is the same model; its log-preferences are the sums of the
+   textbook's C¹ = σ([−1,0,0,0,0]) (slight aversion to the start) and C² = σ([0, c, −c]).
+   Settings: a  = P(reward | in the arm that matches the context)      (textbook 0.98)
+             v  = P(cue points to the rewarded arm)  "cue validity"     (textbook 1)
+             c  = strength of preference for reward and against shock   (textbook 6)
+             pL = D² = prior probability that reward is on the left     (textbook 0.5)
+             beta0 = prior rate parameter of precision, γ = 1/β         (1)
+             horizon = number of moves in each policy (1 or 2). A trial always has two moves.
+             mode  'full'      G = risk + ambiguity = −epistemic − pragmatic
+                   'noEpi'     the epistemic term is removed: G = −pragmatic value (expected utility only)
+                   'noPref'    preferences are made flat: C uniform, so G = −epistemic value + ln 7
+             alpha = precision of action selection: P(u) = σ(α ln Q(u)). 512 picks the most probable action; 1 samples Q(u).
+
+   Beliefs conditioned on policies (two-move policies). At time t, for each policy π = (u₁,u₂):
+     · if π agrees with the moves already made, Q(s_τ | π) is propagated from the exact filtered posterior;
+     · if π has been contradicted (it predicted a different location from the one observed), the outcomes have zero
+       probability under it, exact conditioning is undefined, and it keeps its own prior predictions B(u_τ)…B(u₁)D.
+     F(π) = −ln[P(o₁…o_t | π) + ε], ε = e⁻¹⁶: the free energy of past outcomes under each policy at its exact posterior
+     (divergence zero, so F is surprise). Contradicted policies get F = 16 nats; they are not pruned, so they still
+     enter π₀ and the precision update, as in the process theory. This is simpler than the marginal message passing of
+     Friston et al. (2017) and is declared on the page.
+   G(π) at time t sums the remaining steps τ > t only. */
+const MODEL = (() => {
+  const LOC = ['centre', 'left arm', 'right arm', 'cue'];
+  const ACT = ['centre', 'left', 'right', 'cue'];
+  const OUT = ['centre', 'left arm, reward', 'left arm, shock', 'right arm, reward', 'right arm, shock', 'cue points left', 'cue points right'];
+  const S = 8, O = 7, EPS = Math.exp(-16), TRIAL_MOVES = 2;
+  const DEFAULTS = { a: 0.98, v: 1, c: 6, pL: 0.5, beta0: 1, horizon: 2, mode: 'full', alpha: 512, centre: -1 };
+
+  function build(p) {
+    const A = Array.from({ length: O }, () => Array(S).fill(0));
+    for (let ctx = 0; ctx < 2; ctx++) {
+      A[0][0 + ctx] = 1;
+      A[1][2 + ctx] = ctx === 0 ? p.a : 1 - p.a; A[2][2 + ctx] = ctx === 0 ? 1 - p.a : p.a;
+      A[3][4 + ctx] = ctx === 1 ? p.a : 1 - p.a; A[4][4 + ctx] = ctx === 1 ? 1 - p.a : p.a;
+      A[5][6 + ctx] = ctx === 0 ? p.v : 1 - p.v; A[6][6 + ctx] = ctx === 1 ? p.v : 1 - p.v;
+    }
+    const B = [0, 1, 2, 3].map(target => { const M = Array.from({ length: S }, () => Array(S).fill(0));
+      for (let loc = 0; loc < 4; loc++) for (let ctx = 0; ctx < 2; ctx++) { const absorbing = loc === 1 || loc === 2; const to = absorbing ? loc : target; M[to * 2 + ctx][loc * 2 + ctx] = 1; }
+      return M; });
+    const lnCraw = p.mode === 'noPref' ? Array(O).fill(0) : [p.centre, p.c, -p.c, p.c, -p.c, 0, 0];
+    const C = AIF.softmax(lnCraw);
+    const D = [p.pL, 1 - p.pL, 0, 0, 0, 0, 0, 0];
+    /* Policies. One move: the four moves. Two moves: every pair, except that an arm cannot be left, so
+       "left, then anything" is the single policy (left, left): ten distinct policies. E is flat over them. */
+    const policies = [];
+    if (p.horizon === 1) for (let u = 0; u < 4; u++) policies.push([u]);
+    else for (let u = 0; u < 4; u++) for (let w = 0; w < 4; w++) { if ((u === 1 || u === 2) && w !== u) continue; policies.push([u, w]); }
+    return { A, B, C, D, policies, lnCraw };
+  }
+
+  /* The G that enters policy selection, for one step's terms e (from AIF.efe). */
+  const usedG = (e, mode) => (mode === 'noEpi' ? -e.pragmatic : e.G);
+
+  /* Sequential seeds give correlated first draws from the small generator, so seeds are scrambled first. */
+  const mix = seed => { let h = (seed >>> 0) ^ 0x9E3779B9; h = Math.imul(h ^ h >>> 16, 0x85EBCA6B); h = Math.imul(h ^ h >>> 13, 0xC2B2AE35); return (h ^ h >>> 16) >>> 0; };
+  const pLeft = qs => qs[0] + qs[2] + qs[4] + qs[6];
+  const locOf = qs => [0, 1, 2, 3].map(l => qs[2 * l] + qs[2 * l + 1]);
+  const H2 = x => -AIF.xlogy(x, x) - AIF.xlogy(1 - x, 1 - x);
+
+  /* Mutual information between the cue outcome and the context, in closed form:
+     I = H[Q(o)] − H[v],  Q(cue points left) = p·v + (1−p)(1−v). For v = 1 this is H[D]. */
+  const cueInformation = (p, v) => H2(p * v + (1 - p) * (1 - v)) - H2(v);
+
+  /* Joint probability of the outcomes so far under a sequence of actions (forward algorithm, unnormalised). */
+  function evidenceUnder(m, obs, actions) {
+    let alpha = m.D.map((d, s) => d * m.A[obs[0]][s]);
+    for (let t = 1; t < obs.length; t++) alpha = AIF.matVec(m.B[actions[t - 1]], alpha).map((x, s) => x * m.A[obs[t]][s]);
+    return AIF.sum(alpha);
+  }
+
+  /* Evaluate every policy from the present. obs has t+1 outcomes, actions has t moves, post is the exact posterior. */
+  function plan(p, m, obs, actions, post) {
+    const t = actions.length, twoStep = p.horizon === 2;
+    const rows = m.policies.map(pi => {
+      let consistent = true, future = pi, F = 0, start = post;
+      if (twoStep) {
+        const past = pi.slice(0, t); future = pi.slice(t);
+        F = -Math.log(evidenceUnder(m, obs, past) + EPS);
+        consistent = past.every((u, i) => u === actions[i]) || F < 15;
+        if (!consistent) { start = m.D.slice(); for (const u of past) start = AIF.matVec(m.B[u], start); }
+      }
+      const ev = AIF.evaluatePolicies(start, m.A, m.B, m.C, [future])[0];
+      const G = ev.steps.reduce((g, e) => g + usedG(e, p.mode), 0);
+      return { policy: pi, future, consistent, F, G, risk: ev.risk, ambiguity: ev.ambiguity, epistemic: ev.epistemic, pragmatic: ev.pragmatic, steps: ev.steps };
+    });
+    const G = rows.map(r => r.G), Fmin = Math.min(...rows.map(r => r.F)), F = rows.map(r => r.F - Fmin);
+    const pr = AIF.precision(G, { beta0: p.beta0, F, iters: 32 });
+    const Q = AIF.policyPosterior(G, { gamma: pr.gamma, F });
+    const Qu = [0, 0, 0, 0];
+    if (t < TRIAL_MOVES) rows.forEach((r, i) => { Qu[twoStep ? r.policy[t] : r.policy[0]] += Q[i]; });
+    const Pu = t < TRIAL_MOVES ? AIF.softmax(Qu.map(x => p.alpha * Math.log(x))) : Qu;
+    rows.forEach((r, i) => { r.Q = Q[i]; r.pi0 = pr.pi0[i]; r.Frel = F[i]; });
+    return { t, rows, G, F, Q, pi0: pr.pi0, gamma: pr.gamma, beta: pr.beta, gammaTrace: pr.trace, Qu, Pu,
+      dotTerm: AIF.dot(Q.map((x, k) => x - pr.pi0[k]), G) };
+  }
+
+  /* One trial. The action is chosen in act(); the outcome is sampled and beliefs are updated only in arrive(),
+     which the view calls when the animal has physically reached the new place. */
+  function newTrial(params, seed, forcedContext) {
+    const p = { ...DEFAULTS, ...params }, m = build(p), rnd = AIF.rng(mix(seed)); rnd();
+    /* The world is drawn from the same prior the animal holds (its prior is correct), unless a context is forced. */
+    const ctx = forcedContext === 0 || forcedContext === 1 ? (rnd(), forcedContext) : (rnd() < p.pL ? 0 : 1);
+    const T = { p, m, seed, ctx, loc: 0, t: 0, obs: [0], actions: [], pending: null, phase: 'decide', gammaTrace: [], plans: [], events: [] };
+    const b0 = AIF.bayes(m.D, m.A, 0);
+    T.post = b0.posterior; T.beliefs = [{ prior: m.D.slice(), posterior: T.post.slice(), o: 0, surprise: b0.surprise, gain: AIF.kl(T.post, m.D) }];
+    const replan = () => { T.plan = plan(p, m, T.obs, T.actions, T.post); T.plans.push(T.plan);
+      if (T.t < TRIAL_MOVES) T.gammaTrace.push({ t: T.t, start: T.gammaTrace.length ? T.gammaTrace[T.gammaTrace.length - 1].gamma : 1 / p.beta0, trace: T.plan.gammaTrace.slice(), gamma: T.plan.gamma }); };
+    replan();
+    T.act = () => { if (T.phase !== 'decide') return null; T.pending = AIF.sample(T.plan.Pu, rnd); T.phase = 'moving'; return T.pending; };
+    T.arrive = () => {
+      if (T.phase !== 'moving') return null;
+      const u = T.pending, sTrue = 2 * T.loc + T.ctx, col = AIF.col(m.B[u], sTrue), s2 = col.indexOf(1);
+      T.loc = s2 >> 1; T.actions.push(u); T.pending = null;
+      const o = AIF.sample(AIF.col(m.A, s2), rnd); T.obs.push(o);
+      const prior = AIF.matVec(m.B[u], T.post), b = AIF.bayes(prior, m.A, o);
+      const expected = AIF.efe(prior, m.A, m.C).epistemic, gain = AIF.kl(b.posterior, prior);
+      T.post = b.posterior; T.t++;
+      const ev = { t: T.t, u, o, loc: T.loc, prior, posterior: b.posterior.slice(), surprise: b.surprise, gain, expected, pLeftBefore: pLeft(prior), pLeftAfter: pLeft(b.posterior) };
+      T.beliefs.push(ev); T.events.push(ev);
+      T.phase = T.t < TRIAL_MOVES ? 'decide' : 'done'; replan();
+      return ev;
+    };
+    /* The trial is classified by the first outcome met in an arm. (An animal that enters an arm on its first move
+       stays there and draws a second outcome from the same likelihood; that second draw is shown but not tallied.) */
+    T.result = () => { const first = T.obs.find(o => o >= 1 && o <= 4);
+      return { reward: first === 1 || first === 3, shock: first === 2 || first === 4, cueFirst: T.actions[0] === 3, first: T.actions[0], context: T.ctx }; };
+    return T;
+  }
+
+  function runTrial(params, seed, forcedContext) { const T = newTrial(params, seed, forcedContext); while (T.phase !== 'done') { T.act(); T.arrive(); } return T; }
+
+  /* n trials with seeds seed, seed+1, …  Returns counts. */
+  function runBatch(params, n, seed) {
+    const out = { n, reward: 0, shock: 0, neither: 0, cueFirst: 0, armFirst: 0 };
+    for (let i = 0; i < n; i++) { const r = runTrial(params, seed + i).result();
+      if (r.reward) out.reward++; else if (r.shock) out.shock++; else out.neither++;
+      if (r.cueFirst) out.cueFirst++; if (r.first === 1 || r.first === 2) out.armFirst++; }
+    return out;
+  }
+
+  /* Expected information gain (epistemic value, nats) of one move to the cue, or into an arm, from belief qs. */
+  function information(params, qs) { const p = { ...DEFAULTS, ...params }, m = build(p);
+    const at = u => AIF.efe(AIF.matVec(m.B[u], qs), m.A, m.C).epistemic; return { cue: at(3), left: at(1), right: at(2), centre: at(0) }; }
+
+  /* First-move analysis at the start of a trial, for any prior. */
+  function firstMove(params) { const p = { ...DEFAULTS, ...params }, m = build(p); const b = AIF.bayes(m.D, m.A, 0);
+    const pl = plan(p, m, [0], [], b.posterior); const best = pl.Qu.indexOf(Math.max(...pl.Qu)); return { plan: pl, best, Qu: pl.Qu }; }
+
+  /* Smallest prior P(reward left) ≥ 0.5 at which the most probable first move is no longer the cue (bisection on a
+     grid-checked bracket). Returns null if the cue is not chosen even at 0.5, and 1 if it is chosen up to 0.9999. */
+  function cueThreshold(params) {
+    const cue = x => firstMove({ ...params, pL: x }).best === 3;
+    if (!cue(0.5)) return null; if (cue(0.9999)) return 1;
+    let lo = 0.5, hi = 0.9999; for (let x = 0.5; x <= 0.9999; x += 0.0049) { if (!cue(x)) { hi = x; break; } lo = x; }
+    for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (cue(mid)) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  return { LOC, ACT, OUT, DEFAULTS, EPS, TRIAL_MOVES, build, usedG, plan, newTrial, runTrial, runBatch, firstMove, cueThreshold, cueInformation, information, mix, evidenceUnder, pLeft, locOf, H2, AIF };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from MODEL. */
+(() => {
+  'use strict';
+  const M = window.MODEL, A = M.AIF, $ = id => document.getElementById(id);
+  const cv = $('view'), cx = cv.getContext('2d'), stage = $('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
+  const ACTW = ['centre', 'left', 'right', 'cue'];
+  const polName = pi => pi.map(u => ACTW[u]).join(' → ');
+  const MODES = { full: 'Both values', noEpi: 'No epistemic value', noPref: 'No preferences' };
+
+  /* ── state ── */
+  let params = { ...M.DEFAULTS }, trial = null, seedN = 0, trialN = 0, thr = null;
+  let playing = !reduce, holdAtEnd = false, pauseAtCue = false, split = 'ra', lastEvent = null, tally = null;
+  const an = { phase: 'think', t: 0, path: null, dur: 1, fade: 1, clock: 0 };
+  const rat = { x: 0, y: 0.05, th: -Math.PI / 2, head: 0, gait: 0, speed: 0, tail: [], flinch: 0, nib: 0 };
+  const fx = { cue: null, cueT: 0, arm: null, kind: null, armT: 0 };
+  const POS = [[0, 0.05], [-3.3, 0], [3.3, 0], [0, 2.4]];
+
+  /* ── geometry: floor plane (x right, y towards the viewer), z up; a slightly tilted view from above ── */
+  const G = { A: 4.3, w: 0.7, S: 3.7, t: 0.14, h: 0.4, k: 0.8, kz: 0.55, persp: 0.028 };
+  let W = 1280, H = 800, dpr = 1, s0 = 100, ox = 640, oy = 300, quality = 1, narrow = false;
+  const proj = (x, y, z = 0) => { const sc = s0 * (1 + G.persp * y); return [ox + x * sc, oy + (y * G.k - z * G.kz) * sc, sc]; };
+  function resize() {
+    const cw = Math.max(280, stage.clientWidth); narrow = cw < 600;
+    W = cw; H = Math.round(cw * (narrow ? 0.78 : 0.625));
+    dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2) * (quality < 1 ? 0.75 : 1); dpr = Math.max(1, dpr);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+    const top = narrow ? 50 : 64;
+    s0 = Math.min(W * 0.955 / (2 * (G.A + G.t)), (H - top - (narrow ? 34 : 44)) / 4.25);
+    ox = W / 2; oy = top + (G.w + G.t) * G.k * s0 + G.h * G.kz * s0;
+  }
+  const inner = () => { const { A: a, w, S } = G; return [[-a, -w], [a, -w], [a, w], [w, w], [w, S], [-w, S], [-w, w], [-a, w]]; };
+  const outer = () => { const { A: a, w, S, t } = G; return [[-a - t, -w - t], [a + t, -w - t], [a + t, w + t], [w + t, w + t], [w + t, S + t], [-w - t, S + t], [-w - t, w + t], [-a - t, w + t]]; };
+  function poly(pts, z = 0) { cx.beginPath(); pts.forEach((p, i) => { const q = proj(p[0], p[1], p.length > 2 ? p[2] : z); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); }); cx.closePath(); }
+
+  /* ── paths the animal walks (illustration only) ── */
+  function makePath(from, to) {
+    if (from === to) return null;
+    const a = POS[from], b = POS[to], pts = [];
+    const line = (p, q, n) => { for (let i = 0; i <= n; i++) pts.push([p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n]); };
+    if (from === 3 && (to === 1 || to === 2)) { const sgn = to === 1 ? -1 : 1, r = 0.62;
+      line(a, [0, r], 24);
+      for (let i = 1; i <= 16; i++) { const u = i / 16, c0 = [0, r], c1 = [0, 0], c2 = [sgn * r, 0];
+        pts.push([(1 - u) * (1 - u) * c0[0] + 2 * u * (1 - u) * c1[0] + u * u * c2[0], (1 - u) * (1 - u) * c0[1] + 2 * u * (1 - u) * c1[1] + u * u * c2[1]]); }
+      line([sgn * r, 0], b, 28);
+    } else line(a, b, 40);
+    const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return { pts, len, L: len[len.length - 1] };
+  }
+  function pathAt(p, d) { const { pts, len } = p; let i = 1; while (i < len.length - 1 && len[i] < d) i++;
+    const u = (d - len[i - 1]) / Math.max(1e-9, len[i] - len[i - 1]); const a = pts[i - 1], b = pts[i];
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
+  const ease = u => u * u * u * (u * (6 * u - 15) + 10);
+  const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+
+  function resetRat() { rat.x = POS[0][0]; rat.y = POS[0][1]; rat.th = -Math.PI / 2; rat.head = 0; rat.flinch = 0; rat.nib = 0; rat.speed = 0;
+    rat.tail = Array.from({ length: 10 }, (_, i) => [rat.x + 0.02 * i, rat.y + 0.5 + i * 0.1]); }
+
+  /* ── trial control. The model is advanced only here: act() when the pause at a choice point ends,
+        arrive() when the animal has reached the place. ── */
+  function startTrial(announce = true) {
+    seedN++; trialN++; trial = M.newTrial(params, seedN); lastEvent = null;
+    resetRat(); fx.cue = null; fx.arm = null; fx.kind = null; an.phase = 'think'; an.t = 0; an.fade = 0;
+    if (announce) refresh();
+  }
+  function beginMove() {
+    const from = trial.loc, u = trial.act(); const to = (from === 1 || from === 2) ? from : u;
+    an.path = makePath(from, to); an.dur = an.path ? 0.6 + an.path.L / 2.7 : 1.0; an.phase = 'move'; an.t = 0;
+  }
+  function arrived() {
+    const ev = trial.arrive(); lastEvent = ev; an.phase = 'observe'; an.t = 0;
+    if (ev.o === 5 || ev.o === 6) { fx.cue = ev.o; fx.cueT = 0; }
+    if (ev.o >= 1 && ev.o <= 4) { fx.arm = ev.loc; fx.kind = (ev.o === 1 || ev.o === 3) ? 'reward' : 'shock'; fx.armT = 0; if (fx.kind === 'shock') rat.flinch = 1; }
+    refresh();
+    if (pauseAtCue && ev.t === 1) { pauseAtCue = false; setPlaying(false); }
+  }
+  function tick(dt) {
+    an.clock += dt; an.t += dt; an.fade = Math.min(1, an.fade + dt * 2.5);
+    fx.cueT += dt; fx.armT += dt; rat.flinch = Math.max(0, rat.flinch - dt * 1.6);
+    let tx = rat.x, ty = rat.y, tth = rat.th, headT = 0; rat.speed = 0;
+    if (an.phase === 'think') {
+      const env = Math.sin(Math.min(1, an.t / 1.5) * Math.PI);
+      if (trial.loc === 0 || trial.loc === 3) headT = 0.62 * Math.sin(an.t * 4.4) * env;
+      if (an.t > 1.5) beginMove();
+    } else if (an.phase === 'move') {
+      const u = Math.min(1, an.t / an.dur);
+      if (an.path) { const d = ease(u) * an.path.L, p = pathAt(an.path, d); tx = p[0]; ty = p[1];
+        const e2 = ease(Math.min(1, u + 0.01)); rat.speed = (e2 - ease(u)) * an.path.L / (0.01 * an.dur);
+        if (u < 0.985) tth = p[2]; rat.gait += rat.speed * dt * 9; }
+      else headT = 0.25 * Math.sin(an.t * 9) * Math.sin(u * Math.PI);
+      if (u >= 1) arrived();
+    } else if (an.phase === 'observe') {
+      if (fx.kind === 'reward' && fx.arm === trial.loc) rat.nib = Math.min(1, rat.nib + dt * 3);
+      if (trial.loc === 3 && fx.cue) headT = (fx.cue === 5 ? 1 : -1) * 0.5 * Math.min(1, an.t * 2) * (rat.th > 0 ? 1 : -1);
+      if (an.t > 1.25) { an.t = 0; an.phase = trial.phase === 'done' ? 'done' : 'think'; if (an.phase === 'done') refresh(); }
+    } else if (an.phase === 'done') {
+      if (an.t > 2.4) { if (holdAtEnd) { holdAtEnd = false; setPlaying(false); an.t = 0; } else startTrial(); }
+    }
+    if (rat.flinch > 0.5 && an.phase === 'observe') { const back = (1 - rat.flinch) * 2 * 0.38; tx = POS[trial.loc][0] - Math.cos(rat.th) * back; }
+    rat.x = tx; rat.y = ty; rat.th += wrap(tth - rat.th) * Math.min(1, dt * 8);
+    rat.head += (headT - rat.head) * Math.min(1, dt * 7);
+    /* tail: each node follows the one before it at a fixed distance */
+    let px = rat.x - Math.cos(rat.th) * 0.47, py = rat.y - Math.sin(rat.th) * 0.47;
+    for (let i = 0; i < rat.tail.length; i++) { const n = rat.tail[i]; let dx = n[0] - px, dy = n[1] - py; const d = Math.hypot(dx, dy) || 1e-6, L = i ? 0.105 : 0.02;
+      n[0] = px + dx / d * L; n[1] = py + dy / d * L;
+      const lim = G.w - 0.07; if (Math.abs(n[0]) > G.w - 0.07) n[1] = Math.max(-lim, Math.min(lim, n[1])); else n[1] = Math.max(-lim, n[1]);
+      px = n[0]; py = n[1]; }
+  }
+
+  /* ── drawing the stage ── */
+  const WOOD = { top: '#ead9bb', lit: '#d8c19b', side: '#c2a983', dark: '#9d8563', line: 'rgba(70,50,25,.35)' };
+  function wall(i, P, Po, faces) {
+    const a = P[i], b = P[(i + 1) % 8], ao = Po[i], bo = Po[(i + 1) % 8], h = G.h;
+    if (faces.includes('i')) { poly([[a[0], a[1], 0], [b[0], b[1], 0], [b[0], b[1], h], [a[0], a[1], h]]); cx.fillStyle = (i === 0) ? WOOD.lit : WOOD.side; cx.fill(); cx.strokeStyle = WOOD.line; cx.lineWidth = 0.6; cx.stroke(); }
+    if (faces.includes('o')) { poly([[ao[0], ao[1], 0], [bo[0], bo[1], 0], [bo[0], bo[1], h], [ao[0], ao[1], h]]); cx.fillStyle = WOOD.dark; cx.fill(); cx.strokeStyle = WOOD.line; cx.lineWidth = 0.6; cx.stroke(); }
+    poly([[a[0], a[1], h], [b[0], b[1], h], [bo[0], bo[1], h], [ao[0], ao[1], h]]); cx.fillStyle = WOOD.top; cx.fill(); cx.strokeStyle = WOOD.line; cx.lineWidth = 0.6; cx.stroke();
+  }
+  function softEllipse(x, y, rx, ry, col, alpha) { const p = proj(x, y); cx.save(); cx.translate(p[0], p[1]); cx.scale(rx * p[2], ry * p[2] * G.k);
+    const g = cx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, col.replace('A', alpha)); g.addColorStop(1, col.replace('A', 0)); cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 1, 0, 6.3); cx.fill(); cx.restore(); }
+  function label(txt, x, y, font, col, align = 'left') { cx.font = font; cx.fillStyle = col; cx.textAlign = align; cx.textBaseline = 'alphabetic'; cx.fillText(txt, x, y); }
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif", MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+
+  function drawStage() {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = cx.createRadialGradient(W / 2, H * 0.42, 10, W / 2, H * 0.42, W * 0.75); bg.addColorStop(0, '#191d22'); bg.addColorStop(1, '#0b0d10');
+    cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+    const P = inner(), Po = outer(), pL = M.pLeft(trial.post), { A: a, w, S } = G;
+    /* the maze casts a soft shadow on the table */
+    cx.save(); cx.translate(5, 9); poly(Po); cx.fillStyle = 'rgba(0,0,0,.45)'; cx.shadowColor = 'rgba(0,0,0,.6)'; cx.shadowBlur = quality < 1 ? 0 : 18; cx.fill(); cx.restore();
+    /* floor: matte acrylic */
+    poly(P); const fg = cx.createLinearGradient(0, proj(0, -w)[1], 0, proj(0, S)[1]); fg.addColorStop(0, '#2a2f36'); fg.addColorStop(1, '#343a42'); cx.fillStyle = fg; cx.fill();
+    cx.save(); poly(P); cx.clip();
+    /* belief shown on the maze: each arm tinted by the posterior probability that the food is there */
+    const tint = (x0, x1, p) => { poly([[x0, -w], [x1, -w], [x1, w], [x0, w]]); cx.fillStyle = `rgba(110,170,228,${(0.04 + 0.62 * p).toFixed(3)})`; cx.fill(); };
+    tint(-a, -w, pL); tint(w, a, 1 - pL);
+    /* contact shadows under the far wall and inside the corners */
+    const sh = (pts, x0, y0, x1, y1) => { const p0 = proj(x0, y0), p1 = proj(x1, y1), g = cx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]); g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)'); poly(pts); cx.fillStyle = g; cx.fill(); };
+    sh([[-a, -w], [a, -w], [a, -w + 0.34], [-a, -w + 0.34]], 0, -w, 0, -w + 0.34);
+    sh([[-a, -w], [-a + 0.3, -w], [-a + 0.3, w], [-a, w]], -a, 0, -a + 0.3, 0); sh([[a, -w], [a - 0.3, -w], [a - 0.3, w], [a, w]], a, 0, a - 0.3, 0);
+    sh([[-w, w], [-w + 0.24, w], [-w + 0.24, S], [-w, S]], -w, 2, -w + 0.24, 2); sh([[w, w], [w - 0.24, w], [w - 0.24, S], [w, S]], w, 2, w - 0.24, 2);
+    sh([[-a, w], [-w, w], [-w, w - 0.2], [-a, w - 0.2]], 0, w, 0, w - 0.2); sh([[a, w], [w, w], [w, w - 0.2], [a, w - 0.2]], 0, w, 0, w - 0.2);
+    sh([[-w, S], [w, S], [w, S - 0.2], [-w, S - 0.2]], 0, S, 0, S - 0.2);
+    /* arm ends: a bar floor and a food well in each arm, identical until an outcome is observed */
+    for (const sgn of [-1, 1]) {
+      const arm = sgn < 0 ? 1 : 2, hot = fx.arm === arm && fx.kind === 'shock', flash = hot ? Math.max(0, 1 - fx.armT / 1.1) : 0;
+      for (let i = 0; i < 9; i++) { const x = sgn * (a - 0.16 - i * 0.16), p0 = proj(x, -w + 0.04), p1 = proj(x, w - 0.04);
+        cx.beginPath(); cx.moveTo(p0[0], p0[1]); cx.lineTo(p1[0], p1[1]);
+        cx.strokeStyle = hot ? `rgba(${Math.round(150 + 105 * flash)},${Math.round(120 + 20 * flash)},${Math.round(105 - 30 * flash)},.95)` : 'rgba(168,174,182,.6)'; cx.lineWidth = Math.max(1, s0 * 0.022); cx.stroke(); }
+      if (hot) { softEllipse(sgn * (a - 0.8), 0, 1.1, 0.75, 'rgba(224,106,72,A)', 0.2 + 0.5 * flash);
+        if (flash > 0) { cx.strokeStyle = `rgba(255,214,170,${flash})`; cx.lineWidth = 1.4; for (let j = 0; j < 5; j++) { const bx = sgn * (a - 0.3 - j * 0.24), ph = Math.floor(an.clock * 24) + j * 7; cx.beginPath();
+          for (let q = 0; q < 5; q++) { const yy = -0.45 + q * 0.22 + ((ph * 13 + q * 5) % 7) * 0.012, xx = bx + (((ph + q * 3) % 5) - 2) * 0.035, pp = proj(xx, yy, 0.03); q ? cx.lineTo(pp[0], pp[1]) : cx.moveTo(pp[0], pp[1]); } cx.stroke(); } } }
+      const wx = sgn * (a - 0.42), c = proj(wx, 0); cx.save(); cx.translate(c[0], c[1]); cx.scale(c[2], c[2] * G.k);
+      cx.beginPath(); cx.arc(0, 0, 0.2, 0, 6.3); cx.fillStyle = '#15181c'; cx.fill(); cx.lineWidth = 0.035; cx.strokeStyle = '#aab0b8'; cx.stroke();
+      if (fx.arm === arm && fx.kind === 'reward') { const k2 = Math.min(1, fx.armT * 3); cx.globalAlpha = k2;
+        for (const q of [[-0.06, -0.03], [0.06, -0.02], [0, 0.06]]) { cx.beginPath(); cx.arc(q[0], q[1], 0.055, 0, 6.3); cx.fillStyle = '#d8b06a'; cx.fill(); cx.beginPath(); cx.arc(q[0] - 0.015, q[1] - 0.02, 0.02, 0, 6.3); cx.fillStyle = '#f1d9a6'; cx.fill(); } }
+      cx.restore();
+      if (fx.arm === arm && fx.kind === 'reward') softEllipse(wx, 0, 0.9, 0.7, 'rgba(124,192,162,A)', 0.28);
+    }
+    /* the cue: two lamps at the end of the lower arm; the one on the indicated side lights when the rat arrives */
+    for (const sgn of [-1, 1]) { const on = fx.cue === (sgn < 0 ? 5 : 6), k2 = on ? Math.min(1, fx.cueT * 4) : 0, lx = sgn * 0.34, ly = S - 0.3;
+      if (on) softEllipse(lx, ly, 0.95, 0.95, 'rgba(124,220,170,A)', 0.5 * k2);
+      const c = proj(lx, ly, 0.05); cx.save(); cx.translate(c[0], c[1]); cx.scale(c[2], c[2] * 0.9);
+      cx.beginPath(); cx.arc(0, 0, 0.17, 0, 6.3); cx.fillStyle = '#16191d'; cx.fill(); cx.lineWidth = 0.03; cx.strokeStyle = '#8f969e'; cx.stroke();
+      const g = cx.createRadialGradient(-0.04, -0.05, 0.01, 0, 0, 0.13); if (on) { g.addColorStop(0, '#f2fff6'); g.addColorStop(0.5, '#8be0b4'); g.addColorStop(1, '#3f9a72'); } else { g.addColorStop(0, '#59616a'); g.addColorStop(1, '#30363d'); }
+      cx.beginPath(); cx.arc(0, 0, 0.125, 0, 6.3); cx.fillStyle = g; cx.fill();
+      cx.beginPath(); cx.moveTo(-sgn * 0.05, -0.06); cx.lineTo(sgn * 0.06, 0); cx.lineTo(-sgn * 0.05, 0.06); cx.closePath(); cx.fillStyle = on ? 'rgba(10,40,26,.8)' : 'rgba(255,255,255,.16)'; cx.fill();
+      cx.restore(); }
+    cx.restore();
+    /* far and side walls, then the animal, then the near walls */
+    wall(0, P, Po, 'i'); wall(1, P, Po, 'i'); wall(7, P, Po, 'i'); wall(3, P, Po, 'i'); wall(5, P, Po, 'i');
+    if (quality >= 1) { cx.save(); poly([[-a, -w, 0], [a, -w, 0], [a, -w, G.h], [-a, -w, G.h]]); cx.clip(); cx.strokeStyle = 'rgba(120,90,50,.16)'; cx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) { cx.beginPath(); for (let j = 0; j <= 24; j++) { const x = -a + (2 * a) * j / 24, z = G.h * (0.14 + i * 0.19) + 0.012 * Math.sin(j * 1.7 + i * 2.1), p = proj(x, -w, z); j ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); } cx.stroke(); } cx.restore(); }
+    drawRat();
+    wall(2, P, Po, 'o'); wall(6, P, Po, 'o'); wall(4, P, Po, 'o');
+    drawLabels(pL);
+    if (an.fade < 1) { cx.fillStyle = `rgba(11,13,16,${(1 - an.fade) * 0.85})`; cx.fillRect(0, 0, W, H); }
+  }
+
+  function drawRat() {
+    const p = proj(rat.x, rat.y), sc = p[2], th = rat.th, c = Math.cos(th), s = Math.sin(th);
+    softEllipse(rat.x + 0.03, rat.y + 0.05, 0.72, 0.5, 'rgba(0,0,0,A)', 0.55);
+    /* tail: drawn on the floor, tapering */
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (let pass = 0; pass < 2; pass++) for (let i = 1; i < rat.tail.length; i++) { const a = proj(rat.tail[i - 1][0], rat.tail[i - 1][1], 0.03), b = proj(rat.tail[i][0], rat.tail[i][1], 0.03), u = i / rat.tail.length;
+      cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.lineWidth = sc * (0.085 - 0.06 * u) * (pass ? 0.6 : 1); cx.strokeStyle = pass ? '#e2c1b5' : '#a98377'; cx.stroke(); }
+    const lift = 0.1 * G.kz * sc;
+    cx.save(); cx.transform(c * sc, s * G.k * sc, -s * sc, c * G.k * sc, p[0], p[1] - lift);
+    const sway = Math.sin(rat.gait) * 0.012 * Math.min(1, rat.speed), fl = rat.flinch;
+    /* feet */
+    const step = Math.sin(rat.gait) * 0.07 * Math.min(1, rat.speed);
+    cx.fillStyle = '#e6c3b6';
+    for (const sd of [-1, 1]) { cx.beginPath(); cx.ellipse(-0.3 + sd * step, sd * 0.215, 0.1, 0.05, sd * 0.25, 0, 6.3); cx.fill(); cx.beginPath(); cx.ellipse(0.2 - sd * step, sd * 0.155, 0.06, 0.035, sd * 0.2, 0, 6.3); cx.fill(); }
+    cx.translate(0, sway); cx.scale(1 - 0.1 * fl, 1 + 0.06 * fl);
+    /* body: pale coat */
+    cx.beginPath(); cx.moveTo(-0.5, 0); cx.bezierCurveTo(-0.5, -0.2, -0.32, -0.27, -0.12, -0.25); cx.bezierCurveTo(0.08, -0.23, 0.22, -0.17, 0.37, -0.11); cx.lineTo(0.37, 0.11);
+    cx.bezierCurveTo(0.22, 0.17, 0.08, 0.23, -0.12, 0.25); cx.bezierCurveTo(-0.32, 0.27, -0.5, 0.2, -0.5, 0); cx.closePath();
+    const bg = cx.createRadialGradient(-0.08, -0.04, 0.03, -0.08, 0, 0.5); bg.addColorStop(0, '#fbf8f1'); bg.addColorStop(0.6, '#e9e2d5'); bg.addColorStop(1, '#b9ae9d'); cx.fillStyle = bg; cx.fill();
+    /* hood: dark shoulders and a stripe along the back, as in a hooded rat */
+    cx.beginPath(); cx.moveTo(0.37, -0.11); cx.bezierCurveTo(0.26, -0.16, 0.16, -0.17, 0.1, -0.12); cx.quadraticCurveTo(0.02, -0.04, -0.12, -0.035); cx.quadraticCurveTo(-0.3, -0.03, -0.42, 0);
+    cx.quadraticCurveTo(-0.3, 0.03, -0.12, 0.035); cx.quadraticCurveTo(0.02, 0.04, 0.1, 0.12); cx.bezierCurveTo(0.16, 0.17, 0.26, 0.16, 0.37, 0.11); cx.closePath();
+    const hg = cx.createLinearGradient(0, -0.16, 0, 0.16); hg.addColorStop(0, '#2f2823'); hg.addColorStop(0.45, '#51453d'); hg.addColorStop(1, '#2b2420'); cx.fillStyle = hg; cx.fill();
+    /* head, turning about the neck */
+    cx.translate(0.33, 0); cx.rotate(rat.head - rat.nib * 0.0); cx.translate(rat.nib * 0.03, 0);
+    cx.strokeStyle = 'rgba(245,240,232,.5)'; cx.lineWidth = 0.007; const wk = Math.sin(an.clock * 17) * 0.025;
+    for (const sd of [-1, 1]) for (const q of [[0.42, 0.2], [0.36, 0.27], [0.27, 0.29], [0.2, 0.26]]) { cx.beginPath(); cx.moveTo(0.29, sd * 0.03); cx.quadraticCurveTo(0.33, sd * (q[1] * 0.5), q[0] + wk, sd * (q[1] + wk)); cx.stroke(); }
+    for (const sd of [-1, 1]) { const er = 0.068 * (1 - 0.3 * fl); cx.beginPath(); cx.ellipse(0.04 - 0.03 * fl, sd * 0.128, er, er * 0.92, 0, 0, 6.3); cx.fillStyle = '#4a3a33'; cx.fill();
+      cx.beginPath(); cx.ellipse(0.045 - 0.03 * fl, sd * 0.13, er * 0.62, er * 0.56, 0, 0, 6.3); cx.fillStyle = '#c59a8e'; cx.fill(); }
+    cx.beginPath(); cx.moveTo(-0.05, -0.115); cx.bezierCurveTo(0.08, -0.15, 0.2, -0.1, 0.33, -0.026); cx.quadraticCurveTo(0.362, 0, 0.33, 0.026); cx.bezierCurveTo(0.2, 0.1, 0.08, 0.15, -0.05, 0.115); cx.closePath();
+    const hd = cx.createRadialGradient(0.1, -0.03, 0.02, 0.1, 0, 0.26); hd.addColorStop(0, '#62544a'); hd.addColorStop(1, '#2e2722'); cx.fillStyle = hd; cx.fill();
+    for (const sd of [-1, 1]) { cx.beginPath(); cx.arc(0.19, sd * 0.078, 0.02, 0, 6.3); cx.fillStyle = '#060505'; cx.fill(); cx.beginPath(); cx.arc(0.196, sd * 0.078 - 0.007, 0.006, 0, 6.3); cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fill(); }
+    cx.beginPath(); cx.arc(0.338, 0, 0.02, 0, 6.3); cx.fillStyle = '#e3a79d'; cx.fill();
+    cx.restore();
+  }
+
+  function drawLabels(pL) {
+    const { A: a, w, S } = G, fs = narrow ? 10.5 : 12, top = proj(0, -w - G.t, G.h)[1];
+    for (const sgn of [-1, 1]) { const p = sgn < 0 ? pL : 1 - pL, x0 = proj(sgn * a, -w, G.h)[0], x1 = proj(sgn * w, -w, G.h)[0], xl = Math.min(x0, x1), xr = Math.max(x0, x1), y = top - (narrow ? 26 : 34);
+      label(narrow ? 'P(FOOD HERE)' : 'BELIEF THAT THE FOOD IS HERE', sgn < 0 ? xl : xr, y, `600 ${fs - 1.5}px ${SANS}`, 'rgba(241,238,233,.66)', sgn < 0 ? 'left' : 'right');
+      label(f2(p), sgn < 0 ? xr : xl, y + 1, `500 ${narrow ? 15 : 19}px ${MONO}`, '#a9cdf0', sgn < 0 ? 'right' : 'left');
+      cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(xl, y + 8, xr - xl, 4); cx.fillStyle = '#7fb0dc'; if (sgn < 0) cx.fillRect(xl, y + 8, (xr - xl) * p, 4); else cx.fillRect(xr - (xr - xl) * p, y + 8, (xr - xl) * p, 4); }
+    /* outcome labels */
+    if (fx.arm) { const sgn = fx.arm === 1 ? -1 : 1, q = proj(sgn * (a - 0.8), w + G.t), txt = fx.kind === 'reward' ? 'food' : 'shock';
+      label(txt, q[0], q[1] + (narrow ? 15 : 20), `600 ${fs + 1}px ${SANS}`, fx.kind === 'reward' ? '#9bd6b8' : '#f08a68', 'center'); }
+    const qc = proj(w + G.t, S - 0.3); label(fx.cue ? (fx.cue === 5 ? 'cue points left' : 'cue points right') : 'cue light', qc[0] + 10, qc[1] + 4, `600 ${fs}px ${SANS}`, fx.cue ? '#9bd6b8' : 'rgba(241,238,233,.6)');
+    if (narrow) return;
+    /* lower left: the belief about context at each time step of this trial */
+    const bx = 22, by = proj(0, w + G.t)[1] + 62, bw = Math.max(120, proj(-w - G.t, 2)[0] - 70 - bx), bh = Math.min(96, H - by - 64);
+    if (bh > 50 && bw > 110) {
+      label('BELIEF THAT FOOD IS ON THE LEFT', bx, by - 12, `600 10.5px ${SANS}`, 'rgba(241,238,233,.66)');
+      cx.strokeStyle = 'rgba(255,255,255,.16)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(bx + 26, by); cx.lineTo(bx + 26, by + bh); cx.lineTo(bx + bw, by + bh); cx.stroke();
+      cx.setLineDash([2, 4]); cx.beginPath(); cx.moveTo(bx + 26, by + bh / 2); cx.lineTo(bx + bw, by + bh / 2); cx.stroke(); cx.setLineDash([]);
+      label('1', bx + 20, by + 4, `500 10.5px ${MONO}`, 'rgba(241,238,233,.6)', 'right'); label('0', bx + 20, by + bh + 3, `500 10.5px ${MONO}`, 'rgba(241,238,233,.6)', 'right');
+      const xs = i => bx + 26 + (bw - 26) * (0.14 + 0.36 * i); cx.strokeStyle = '#7fb0dc'; cx.lineWidth = 2; cx.beginPath();
+      trial.beliefs.forEach((b, i) => { const yy = by + bh * (1 - M.pLeft(b.posterior)); i ? cx.lineTo(xs(i), yy) : cx.moveTo(xs(i), yy); }); cx.stroke();
+      for (let i = 0; i < 3; i++) { label('τ = ' + (i + 1), xs(i), by + bh + 16, `500 10.5px ${MONO}`, 'rgba(241,238,233,.6)', 'center');
+        if (i < trial.beliefs.length) { const v = M.pLeft(trial.beliefs[i].posterior), yy = by + bh * (1 - v); cx.beginPath(); cx.arc(xs(i), yy, 3.5, 0, 6.3); cx.fillStyle = '#a9cdf0'; cx.fill(); const nb = trial.beliefs[i === 0 ? Math.min(1, trial.beliefs.length - 1) : i - 1], below = (v < M.pLeft(nb.posterior) - 1e-9 && v > 0.12) || v > 0.9; label(f2(v), xs(i) + (i > 0 && v <= 0.12 ? 18 : 0), yy + (below ? 18 : -9), `500 11px ${MONO}`, '#a9cdf0', 'center'); } }
+    }
+    /* lower right: outcomes observed so far */
+    const rx = proj(w + G.t, 2)[0] + 70, ry = by;
+    if (W - rx > 150) { label('OUTCOMES OBSERVED', rx, ry - 12, `600 10.5px ${SANS}`, 'rgba(241,238,233,.66)');
+      for (let i = 0; i < 3; i++) { const o = trial.obs[i], yy = ry + 12 + i * 24; label('τ = ' + (i + 1), rx, yy, `500 11px ${MONO}`, 'rgba(241,238,233,.6)');
+        label(o === undefined ? '…' : M.OUT[o].replace('reward', 'food'), rx + 48, yy, `500 12.5px ${SANS}`, o === undefined ? 'rgba(241,238,233,.4)' : (o === 2 || o === 4 ? '#f08a68' : '#9bd6b8')); }
+      if (trial.phase === 'done') label('The food was on the ' + (trial.ctx === 0 ? 'left' : 'right') + '.', rx, ry + 12 + 3 * 24 + 4, `400 12.5px ${SANS}`, 'rgba(241,238,233,.75)'); }
+  }
+
+  /* ── side panels: rebuilt on events, not every frame ── */
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function drawPolicies() {
+    const pl = trial.plan, rows = pl.rows, noEpi = params.mode === 'noEpi', view = noEpi ? 'pe' : split;
+    const ext = r => view === 'ra' ? r.risk + r.ambiguity : -r.pragmatic; const scale = Math.max(1e-9, ...rows.map(ext));
+    const best = Math.max(...pl.Q); let html = '';
+    rows.forEach(r => { const pc = x => (100 * x / scale).toFixed(2) + '%'; let bar;
+      if (view === 'ra') bar = `<i class="risk" style="left:0;width:${pc(r.risk)}"></i><i class="amb" style="left:${pc(r.risk)};width:${pc(r.ambiguity)}"></i>`;
+      else bar = `<i class="prag" style="left:0;width:${pc(-r.pragmatic)}"></i><i class="epi${noEpi ? ' off' : ''}" style="left:${pc(-r.pragmatic - r.epistemic)};width:${pc(r.epistemic)}"></i>`;
+      html += `<div class="prow${r.Q >= best - 1e-12 && pl.t < M.TRIAL_MOVES ? ' top' : ''}${r.consistent ? '' : ' dead'}" title="${r.consistent ? '' : 'Contradicted by the moves made: F = ' + f2(r.F) + ' nats'}"><span class="pn">${polName(r.policy)}</span><span class="bar">${bar}</span><span class="num">${f2(r.G)}</span><span class="bar"><i class="q" style="width:${(100 * r.Q).toFixed(2)}%"></i></span><span class="num">${f2(r.Q)}</span></div>`; });
+    $('pol').innerHTML = html;
+    $('key').innerHTML = view === 'ra' ? '<span><i class="k-risk"></i>risk</span><span><i class="k-amb"></i>ambiguity</span><span><i class="k-q"></i>probability of the policy</span>'
+      : `<span><i class="k-prag"></i>−pragmatic value</span><span><i class="k-epi"></i>epistemic value, ${noEpi ? 'not counted' : 'subtracted'}</span><span><i class="k-q"></i>probability of the policy</span>`;
+    const dead = rows.filter(r => !r.consistent).length; let note = '';
+    if (pl.t >= M.TRIAL_MOVES) note = 'The trial is over. No moves remain, so every G is zero and Q(π) rests on F alone.';
+    else if (params.horizon === 1) note = 'One-move policies are drawn up afresh at each step. Bars are to scale from zero; nothing is clipped.';
+    else note = (pl.t === 0 ? 'G sums both moves. ' : 'G is for the move that remains, scored with the belief the rat holds now. ') + (dead ? `${dead} greyed policies predicted a different place: F = ${f2(rows.find(r => !r.consistent).F)} nats. ` : '') + 'Bars are to scale from zero; nothing is clipped.';
+    if (noEpi) note += ' The hollow segment is the epistemic value that has been left out of G.';
+    $('polnote').textContent = note;
+    document.querySelectorAll('[data-split]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.split === view)); b.disabled = noEpi && b.dataset.split === 'ra'; });
+  }
+  function drawGamma() {
+    const c = $('gam'), g = c.getContext('2d'), cw = c.clientWidth || 320, ch = Math.round(cw * 0.5), d = Math.min(2, window.devicePixelRatio || 1);
+    c.width = cw * d; c.height = ch * d; c.style.height = ch + 'px'; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, cw, ch);
+    const vio = css('--violet'), soft = css('--soft'), line = css('--line'), ink = css('--ink');
+    const segs = trial.gammaTrace, n = 16, g0 = 1 / params.beta0, L = 44, R = cw - 10, top = 16, mid = ch * 0.56, bot = ch - 30;
+    const series = []; segs.forEach(sg => { series.push([sg.t, 1 / params.beta0]); for (let i = 0; i < n; i++) series.push([sg.t, sg.trace[i]]); });
+    const all = series.map(x => x[1]).concat([g0]); const gmax = Math.max(...all) * 1.12, x = i => L + (R - L) * i / (2 * (n + 1) - 1);
+    const yg = v => mid - 8 - (mid - 8 - top) * v / gmax;
+    g.font = `500 10.5px ${MONO}`; g.fillStyle = soft; g.textAlign = 'right'; g.fillText(f2(gmax), L - 6, top + 4); g.fillText('0', L - 6, mid - 5);
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, top); g.lineTo(L, mid - 8); g.lineTo(R, mid - 8); g.moveTo(L, (mid + bot) / 2 + 4); g.lineTo(R, (mid + bot) / 2 + 4); g.stroke();
+    g.setLineDash([2, 4]); g.beginPath(); g.moveTo(L, yg(g0)); g.lineTo(R, yg(g0)); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'left'; g.font = `600 10px ${SANS}`; g.fillStyle = soft;  g.fillText('prior 1/β', L + 6, yg(g0) + 14);
+    g.fillText('RATE OF CHANGE OF γ: SIMULATED PHASIC DOPAMINE', L, mid + 8);
+    g.strokeStyle = vio; g.lineWidth = 2; g.beginPath(); series.forEach((s2, i) => { i ? g.lineTo(x(i), yg(s2[1])) : g.moveTo(x(i), yg(s2[1])); }); g.stroke();
+    const dz = (mid + bot) / 2 + 4, diffs = series.map((s2, i) => i ? s2[1] - series[i - 1][1] : 0), dmax = Math.max(1e-6, ...diffs.map(Math.abs)), hh = (bot - mid) / 2 - 8;
+    g.fillStyle = vio; diffs.forEach((v, i) => { const hgt = hh * v / dmax; g.fillRect(x(i) - 2.5, hgt >= 0 ? dz - hgt : dz, 5, Math.abs(hgt)); });
+    g.font = `500 10.5px ${MONO}`; g.fillStyle = soft; g.textAlign = 'right'; if (dmax > 1e-5) { g.fillText('+' + f2(dmax), L - 6, dz - hh + 4); g.fillText('−' + f2(dmax), L - 6, dz + hh + 4); } else g.fillText('0', L - 6, dz + 4);
+    g.textAlign = 'center'; g.font = `600 10px ${SANS}`; g.fillStyle = soft; g.fillText('AT THE START', x((n) / 2), ch - 8); g.fillText('AFTER THE FIRST OUTCOME', x(n + 1 + n / 2), ch - 8);
+    g.strokeStyle = line; g.beginPath(); g.moveTo(x(n + 0.5), top); g.lineTo(x(n + 0.5), bot + 6); g.stroke();
+    const last = segs[segs.length - 1], dTot = last.gamma - g0;
+    c.setAttribute('aria-label', `Expected precision gamma. Prior ${f2(g0)}. ${segs.length > 1 ? 'After the first outcome it settled at ' + f2(last.gamma) + '.' : 'No outcome has arrived yet.'}`);
+    $('gamnote').textContent = params.horizon === 1 ? 'With one-move policies there are no earlier moves for the outcomes to confirm or contradict, so F is the same for every policy and γ stays at its prior, 1/β = ' + f2(g0) + '.'
+      : segs.length < 2 ? 'Before any move, every policy fits the evidence equally, so γ sits at its prior, 1/β = ' + f2(g0) + '. Watch it after the first outcome.'
+      : `After the first outcome γ moved from ${f2(g0)} to ${f2(last.gamma)}: ${Math.abs(dTot) < 0.005 ? 'no change' : dTot > 0 ? 'a rise, because the policies still standing have a lower G than the rat expected on average' : 'a fall, because the policies still standing have a higher G than the rat expected on average'}. Each bar is one iteration of equation 5.`;
+  }
+
+  function sentence() {
+    const pl = trial.plan, pL = M.pLeft(trial.post), ev = lastEvent, t = trial.t; let s = '';
+    const bestU = pl.Qu.indexOf(Math.max(...pl.Qu)), mv = ['stay at the centre', 'enter the left arm', 'enter the right arm', 'go to the cue'][bestU];
+    if (t === 0) {
+      const info = M.information(params, trial.post);
+      s = `Trial ${trialN}. The rat is at the junction and believes the food is on the left with probability ${f2(pL)}. Its most probable first move is to ${mv}: summed over policies, Q = ${f2(pl.Qu[bestU])}. `;
+      if (params.mode === 'noEpi') { const live = pl.rows.filter(r => !r.policy.includes(0)), spread = Math.max(...live.map(r => r.G)) - Math.min(...live.map(r => r.G));
+        s += spread < 1e-9 ? (params.horizon === 2 ? `With the epistemic value left out, every policy that avoids the centre has the same G (${f2(live[0].G)} nats). The cue is ahead only because three of them begin there and one in each arm.` : `With the epistemic value left out, the cue and the two arms have exactly the same G (${f2(live[0].G)} nats), so the first move is a three-way toss-up.`) : `The epistemic value is left out of G, so only preferences decide.`; }
+      else { s += `From here the cue offers ${f3(info.cue)} nats of information and an arm ${f3(Math.max(info.left, info.right))}. `;
+        s += thr === null ? 'With these settings the cue is not the most probable first move even with a flat prior.' : thr === 1 ? 'With these settings the cue stays the most probable first move however confident the prior.' : `With these settings the rat stops checking the cue once its prior passes ${f3(thr)}.`; }
+    } else if (ev) {
+      const o = ev.o, was = f2(ev.pLeftBefore), now = f2(ev.pLeftAfter);
+      if (o === 5 || o === 6) s = `The rat reached the cue, and it points ${o === 5 ? 'left' : 'right'}. Its belief that the food is on the left went from ${was} to ${now}: ${f3(ev.gain)} nats gained, ${f3(ev.expected)} expected. `;
+      else if (o === 0) s = `The rat is at the centre. Nothing new was sensed: ${f3(ev.gain)} nats gained. `;
+      else { const food = o === 1 || o === 3; s = `${food ? 'Food' : 'A shock'} in the ${ev.loc === 1 ? 'left' : 'right'} arm. The rat gave this outcome a probability of ${f2(Math.exp(-ev.surprise))}, so its surprise is ${f2(ev.surprise)} nats. Belief that the food is on the left: ${was} to ${now}. `; }
+      if (t === 1) { s += (trial.loc === 1 || trial.loc === 2) ? 'Every policy has been scored again. The arm cannot be left, so whatever it chooses next, the rat stays here.' : `Every policy has been scored again. Most probable next move: ${mv} (Q = ${f2(pl.Qu[bestU])}).`; if (params.horizon === 2) s += ` Precision γ is now ${f2(pl.gamma)}.`; }
+      else { const r = trial.result(); s += `Trial over: ${r.reward ? 'counted as fed' : r.shock ? 'counted as shocked' : 'neither food nor shock'}. The food was on the ${trial.ctx === 0 ? 'left' : 'right'}.`; }
+    }
+    return s;
+  }
+
+  function refresh() {
+    const pl = trial.plan, pL = M.pLeft(trial.post), ev = lastEvent;
+    $('say').textContent = sentence();
+    $('rP').textContent = f3(pL); $('rH').textContent = f3(M.H2(pL));
+    $('rO').textContent = M.OUT[trial.obs[trial.obs.length - 1]].replace('reward', 'food');
+    $('rS').textContent = f3(trial.beliefs[trial.beliefs.length - 1].surprise);
+    $('rI').textContent = ev ? f3(ev.gain) + ' / ' + f3(ev.expected) : '0.000 / 0.000';
+    $('rG').textContent = f3(trial.gammaTrace[trial.gammaTrace.length - 1].gamma);
+    drawPolicies(); drawGamma(); maths();
+    $('cap').textContent = `Trial ${trialN} · seed ${trial.seed} · ${MODES[params.mode].toLowerCase()} · the blue tint on each arm is the rat's belief that the food is there`;
+    cv.setAttribute('aria-label', `T-maze seen from above. The rat is at the ${M.LOC[trial.loc]}. It believes the food is on the left with probability ${f2(pL)}. ` + (trial.obs.length > 1 ? 'Outcomes so far: ' + trial.obs.slice(1).map(o => M.OUT[o].replace('reward', 'food')).join('; ') + '.' : 'No move has been made yet.'));
+    if (!playing || !visible) drawStage();
+  }
+
+  function maths() {
+    const pl = trial.plan, rows = pl.rows, bi = pl.Q.indexOf(Math.max(...pl.Q)), r = rows[bi], pL = M.pLeft(trial.post), ev = lastEvent;
+    if (r.steps.length) { const e = r.steps[0];
+      $('lv1').textContent = `Policy “${polName(r.policy)}”, next step: risk ${f3(e.risk)} + ambiguity ${f3(e.ambiguity)} = ${f3(e.risk + e.ambiguity)}  ·  −epistemic (${f3(e.epistemic)}) − pragmatic (${f3(e.pragmatic)}) = ${f3(-e.epistemic - e.pragmatic)}` + (params.mode === 'noEpi' ? `  ·  used for selection, without the epistemic value: ${f3(-e.pragmatic)}` : '') + (r.steps.length > 1 ? `  ·  both steps: G = ${f3(r.G)}` : ''); }
+    else $('lv1').textContent = 'No future step remains in this trial, so G = 0 for every policy.';
+    const ic = M.cueInformation(pL, params.v), ia = M.cueInformation(pL, params.a), mix = pL * params.v + (1 - pL) * (1 - params.v);
+    $('lv2').textContent = `p = ${f3(pL)}, v = ${f2(params.v)}: H₂(${f3(mix)}) − H₂(${f2(params.v)}) = ${f3(M.H2(mix))} − ${f3(M.H2(params.v))} = ${f3(ic)} nats (${f3(ic / Math.LN2)} bits)  ·  an arm, with a = ${f2(params.a)}: ${f3(ia)} nats`;
+    $('lv3').textContent = ev ? `Outcome “${M.OUT[ev.o].replace('reward', 'food')}”: P(o) = ${f3(Math.exp(-ev.surprise))}, surprise ${f3(ev.surprise)} nats  ·  P(food left) ${f3(ev.pLeftBefore)} → ${f3(ev.pLeftAfter)}  ·  information gained ${f3(ev.gain)} nats (expected ${f3(ev.expected)})`
+      : `At the start the only outcome is “centre”, which was certain: P(o) = 1, surprise 0 nats, information gained 0 nats.`;
+    $('lv4').textContent = `Policy “${polName(r.policy)}”: ln E = ${f3(-Math.log(rows.length))}, γ = ${f3(pl.gamma)}, G = ${f3(r.G)}, F = ${f3(r.F)} → Q(π) = ${f3(r.Q)}  ·  next move, summed over policies: ` + (pl.t < M.TRIAL_MOVES ? ACTW.map((n2, u) => `${n2} ${f3(pl.Qu[u])}`).join(', ') + `  ·  α = ${params.alpha}` : 'none, the trial is over');
+    $('lv5').textContent = `β₀ = ${f2(params.beta0)}, (π − π₀)·G = ${f3(pl.dotTerm)} → β = ${f3(params.beta0 + pl.dotTerm)}, γ = 1/β = ${f3(1 / (params.beta0 + pl.dotTerm))}  ·  the iteration gave γ = ${f3(pl.gamma)}`;
+  }
+
+  /* ── tally ── */
+  function clearTally() { tally = null; $('tally').innerHTML = Object.keys(MODES).map(m => `<tr${m === params.mode ? ' class="cur"' : ''}><td>${MODES[m]}</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>`).join('');
+    $('tallynote').textContent = 'Press “Run 100 trials” to fill this table. The same hundred seeds are used for each row. A trial is counted by the first outcome the rat meets in an arm.'; }
+  function runTally() { const seed = 1000; tally = {}; for (const m of Object.keys(MODES)) tally[m] = M.runBatch({ ...params, mode: m }, 100, seed);
+    $('tally').innerHTML = Object.keys(MODES).map(m => { const r = tally[m]; return `<tr${m === params.mode ? ' class="cur"' : ''}><td>${MODES[m]}</td><td>${r.reward}</td><td>${r.shock}</td><td>${r.neither}</td><td>${r.cueFirst}</td></tr>`; }).join('');
+    const c = tally[params.mode]; $('tallynote').textContent = `100 trials for each row, seeds 1000 to 1099, at the current settings (${params.horizon === 1 ? 'one-move' : 'two-move'} policies). With “${MODES[params.mode].toLowerCase()}”: fed ${c.reward} times, shocked ${c.shock}, cue first ${c.cueFirst}.`; }
+
+  /* ── controls ── */
+  function syncControls() {
+    $('sP').value = params.pL; $('sV').value = params.v; $('sA').value = params.a; $('sC').value = params.c; $('sB').value = params.beta0;
+    $('oP').textContent = f2(params.pL); $('oV').textContent = f2(params.v); $('oA').textContent = f2(params.a); $('oC').textContent = f2(params.c); $('oB').textContent = f2(params.beta0);
+    document.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.h === params.horizon)));
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === params.mode)));
+    document.querySelectorAll('[data-alpha]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.alpha === params.alpha)));
+  }
+  function setParams(patch, restart = true) { params = { ...params, ...patch }; thr = M.cueThreshold(params); syncControls(); clearTally(); if (restart) startTrial(); }
+  function setPlaying(on) { playing = on; $('bAuto').textContent = on ? 'Pause' : 'Play'; if (on) kick(); else drawStage(); }
+  [['sP', 'pL'], ['sV', 'v'], ['sA', 'a'], ['sC', 'c'], ['sB', 'beta0']].forEach(([id, key]) => $(id).addEventListener('input', e => setParams({ [key]: +e.target.value })));
+  document.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => setParams({ horizon: +b.dataset.h })));
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setParams({ mode: b.dataset.mode })));
+  document.querySelectorAll('[data-alpha]').forEach(b => b.addEventListener('click', () => setParams({ alpha: +b.dataset.alpha })));
+  document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => { split = b.dataset.split; drawPolicies(); }));
+  $('bOne').addEventListener('click', () => { holdAtEnd = true; pauseAtCue = false; startTrial(); setPlaying(true); });
+  $('bAuto').addEventListener('click', () => { holdAtEnd = false; if (!playing && an.phase === 'done') startTrial(); setPlaying(!playing); });
+  $('bBatch').addEventListener('click', runTally);
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.step, D = M.DEFAULTS; holdAtEnd = false; pauseAtCue = false;
+    if (k === 0) setParams({ ...D });
+    if (k === 1) { setParams({ ...D }, false); holdAtEnd = true; startTrial(); }
+    if (k === 2) { setParams({ ...D }, false); pauseAtCue = true; startTrial(); }
+    if (k === 3) setParams({ ...D, pL: 0.95 });
+    if (k === 4) setParams({ ...D, horizon: 1, a: 0.8, v: 0.9 });
+    if (k === 5) { setParams({ ...D, horizon: 1, mode: 'noEpi' }); runTally(); }
+    if (k === 6) setParams({ ...D, beta0: 4, alpha: 1 });
+    setPlaying(true); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }));
+
+  /* ── frame loop: fixed internal step; stops when paused, hidden or off screen ── */
+  let raf = 0, last = 0, acc = 0, visible = true, slow = 0;
+  const STEP = 1 / 120;
+  function frame(ts) {
+    raf = 0; if (!playing || !visible || document.hidden) return;
+    const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts; acc += dt;
+    while (acc >= STEP && playing) { tick(STEP); acc -= STEP; }
+    const t0 = performance.now(); drawStage(); const cost = performance.now() - t0;
+    slow = cost > 24 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && quality === 1) { quality = 0.5; resize(); }
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && playing && visible && !document.hidden) { last = performance.now(); acc = 0; raf = requestAnimationFrame(frame); } }
+  document.addEventListener('visibilitychange', kick);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }, { threshold: 0.02 }).observe(stage);
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); drawStage(); drawGamma(); }, 80); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => drawGamma());
+
+  /* ── start ── */
+  resize(); thr = M.cueThreshold(params); syncControls(); clearTally(); startTrial(false);
+  if (reduce) { /* a meaningful still frame: the rat has just read the cue */
+    trial.act(); const ev0 = { from: 0 }; if (trial.pending !== 0) { const p = POS[trial.pending]; rat.x = p[0]; rat.y = p[1]; rat.th = trial.pending === 3 ? Math.PI / 2 : trial.pending === 1 ? Math.PI : 0; resetTailBehind(); }
+    arrived(); an.fade = 1; an.phase = 'observe'; an.t = 0; fx.cueT = 1; fx.armT = 2; rat.flinch = 0; }
+  function resetTailBehind() { rat.tail = Array.from({ length: 10 }, (_, i) => [rat.x - Math.cos(rat.th) * (0.5 + 0.1 * i), rat.y - Math.sin(rat.th) * (0.5 + 0.1 * i)]); }
+  refresh(); setPlaying(playing);
+  window.__view = { get trial() { return trial; }, get params() { return params; }, get tally() { return tally; }, get threshold() { return thr; }, get phase() { return an.phase; } };
+})();
+</script>
+</body>
+</html>

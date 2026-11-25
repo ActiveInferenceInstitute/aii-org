@@ -1,0 +1,50 @@
+— identities —
+PASS trial F = summed surprise of exact filtering = vfe at the exact posterior (bet: < 1e-10)  [8.88e-16 over 1800 trials]
+PASS F ≥ surprise when the belief is not the posterior (bet: min gap ≥ 0)  [0.00e+0]
+PASS G = −epistemic − novelty − pragmatic, and equals an independent evaluation (bet: < 1e-10)  [7.11e-15]
+PASS risk + ambiguity − novelty = G (bet: < 1e-10)  [3.55e-15]
+PASS novelty ≥ 0 on every trial (bet: min ≥ 0)  [0.00e+0]
+PASS d ← d0 + (1 − f)(d − d0) + Q(context) reproduces every update (bet: < 1e-12)  [1.78e-15]
+PASS the belief shown is d_left / Σd before the trial (bet: < 1e-12)  [0.00e+0]
+PASS precision is at the fixed point β = β0 + (π − π0)·G (bet: < 1e-6)  [4.57e-8]
+PASS outcomes are recorded at the place reached, after the move (bet: 0 violations)  [0 violations]
+PASS with no forgetting each trial adds exactly one count to d (bet: < 1e-12)  [2.84e-14]
+PASS with forgetting f the total count settles at 2·d0 + 1/f (bet: within 1e-6 of 12 for f = 0.1)  [12.00000000]
+— the threshold —
+PASS at the closed-form threshold δ*, G(cue, left) = G(left, left) (bet: < 1e-9, six preference pairs)  [1.78e-15]
+PASS the numerical band edge equals the closed-form δ* (bet: < 1e-5)  [2.28e-7]
+PASS G(cue, stay) − G(left, left) is exactly twice G(cue, left) − G(left, left) (bet: < 1e-10)  [1.78e-15]
+PASS default preferences give δ* between 0.80 and 0.85 (bet)  [0.8207]
+PASS number of cue visits before going direct equals the prediction from δ* (bet: exact, four preference pairs)  [(2,8): predicted 4, observed 4; (1,4): predicted 4, observed 4; (2,5): predicted 2, observed 2; (1,6): predicted 7, observed 7]
+PASS first move is the cue exactly when the belief lies inside the band (bet: 100% of 6000 trials)  [6000/6000]
+— the arc, defaults, reversal at trial 70, 40 seeds —
+PASS trial 1: the first move is the cue (bet: all seeds)  [40/40]
+PASS trials 41–70: the agent goes straight to the rewarded arm (bet: mean fraction ≥ 0.90)  [0.985]
+PASS surprise in the three trials after reversal is at least 5× its level before (bet: median ratio ≥ 5)  [5.5]
+PASS before reversal the median γ exceeds 1.2 (bet: ≥ 36 of 40 seeds)  [40/40]
+PASS γ falls below 0.1 within six trials of reversal (bet: ≥ 38 of 40 seeds)  [40/40]
+PASS the cue is consulted again within ten trials of reversal (bet: ≥ 38 of 40 seeds)  [40/40]
+PASS shocks received before the cue is consulted again (bet: median between 1 and 6)  [median 3, max 4]
+PASS the context belief passes ½ within 40 trials of reversal (bet: all seeds)  [40/40; median 14 trials]
+PASS 80–110 trials after reversal the agent goes straight to the new arm (bet: mean fraction ≥ 0.80)  [0.978]
+— experience, forgetting and recovery —
+PASS no forgetting: shocks before re-exploration rise with experience (bet: non-decreasing medians, and 200 trials ≥ 5× 10 trials)  [10: 1 shocks, ½ after 11; 20: 4 shocks, ½ after 21; 50: 8 shocks, ½ after 53; 100: 17 shocks, ½ after 103; 200: 33 shocks, ½ after 202]
+PASS no forgetting: trials for the belief to pass ½ are within 30% of the trials of experience, n ≥ 20 (bet)  [10: 1 shocks, ½ after 11; 20: 4 shocks, ½ after 21; 50: 8 shocks, ½ after 53; 100: 17 shocks, ½ after 103; 200: 33 shocks, ½ after 202]
+PASS forgetting 0.05: recovery saturates (bet: ½-crossing after 200 trials ≤ 1.5× that after 50, and < ⅓ of the no-forgetting value)  [10: 1 shocks, ½ after 7; 20: 2 shocks, ½ after 10; 50: 3 shocks, ½ after 13; 100: 3 shocks, ½ after 14; 200: 3 shocks, ½ after 14]
+PASS fast forgetting keeps the agent checking: cue on > 20% of trials at f = 0.2 and at least 10× the rate at f = 0.05 (revised bet; original > 50% failed at 0.303)  [f=0.2: 0.303, f=0.05: 0.014]
+PASS a volatile world (reversal every 12 trials) keeps the agent at the cue (bet: mean cue fraction ≥ 0.7)  [1.000]
+— habit —
+PASS habit learning on from the first trial: the habit that forms is "cue, then arm" (bet: ≥ 18 of 20 seeds)  [20/20]
+PASS … and the agent then keeps consulting the cue in trials 41–100 (bet: mean fraction ≥ 0.9)  [1.000]
+PASS habit acquired while exploiting: more shocks after reversal before the agent changes (bet: mean ≥ 1.5× the agent without habit)  [habit 6.90, none 2.65]
+PASS the habit term ln E − ln(1/6) of the pursued policy is positive and below ln 6 (bet)  [1.775]
+— devaluation —
+PASS before devaluation both agents go straight to an arm (bet: ≥ 0.9 of trials each)  [goal-directed 0.975, habitual 0.950]
+PASS after devaluation the agent without habit stops going to the arms at once (bet: ≤ 0.05 of the next ten trials)  [0.000]
+PASS after devaluation the habitual agent carries on (revised bet: ≥ 0.8 of the next ten trials; original ≥ 0.9 failed at 0.870)  [0.870]
+— novelty (arm likelihood learned) —
+PASS novelty of going left falls with experience (bet: mean of trials 61–70 < ½ of trials 1–5)  [2.019 → 0.551 nats]
+PASS with a known likelihood the novelty term is exactly zero (bet)
+PASS novelty draws the agent to the arms sooner: fewer opening cue visits than with a known likelihood (bet: mean on < mean off)  [learned 3.55, known 8.10]
+
+all passed

@@ -1,0 +1,102 @@
+== 1. Sequential Bayes for Poisson contacts ==
+PASS  log-odds closed form = Bayes rule on Poisson likelihoods (78 cases)   [max |diff| = 2.66e-15 nats]
+PASS  log-odds closed form = bin-by-bin Bayesian filter (60 s, 15 contacts)   [max |diff| = 3.75e-4 nats]
+PASS  jump = k·Bu, drift = d·Bu, standstill rate r* = −d/k = (λ1−λ0)/ln(λ1/λ0)   [λ0 = 0.1226/s, λ1 = 0.1812/s, Bu = 1.9515 nats, r* = 0.1500/s]
+PASS  σ = 0: the integrator in the colony is the exact log-odds, rescaled   [62 waiting ants, max |diff| = 4.95e-6]
+== 2. Expected free energy ==
+PASS  risk + ambiguity = −epistemic − pragmatic (1980 cases)   [max |diff| = 8.88e-16]
+PASS  G(wait) = −ln C(none): waiting is certain and uninformative   [max |diff| = 0.00e+0]
+PASS  G(wait) − G(go) = P(ahead)·u − P(behind)·c + epistemic value   [max |diff| = 1.11e-15]
+PASS  G(wait) − G(go) rises with belief that food is rich, at every humidity
+PASS  epistemic value ≥ 0
+PASS  at the bound the two policies are equally probable   [81 finite bounds, max |Q(go) − ½| = 2.22e-16]
+PASS  θ(reference humidity, γ = 1) = 1, the published threshold   [θ = 1.000000]
+PASS  θ falls (or stays) as humidity rises
+PASS  θ falls (or stays) as policy precision γ rises
+NOTE  θ(h, γ)   [h=0.1: Infinity/Infinity/1.86; h=0.3: 2.03/1.44/1.20; h=0.5: 1.25/1.00/0.84; h=0.7: 0.87/0.67/0.52; h=0.9: 0.50/0.26/0.25  (γ = 0.7/1/1.5)]
+PASS  P(trip repays its water) formula = Monte Carlo of trips   [formula 0.7052, simulated 0.7056]
+== 3. First-passage time of the published decision process ==
+PASS  mean decision time: page defaults, r = 0.15/s   [analysis 21.86 s, simulation 22.40 s]
+PASS  P(leave to forage): page defaults, r = 0.15/s   [analysis 0.498, simulation 0.504]
+PASS  Wald identity: page defaults, r = 0.15/s   [E[s_T − s0] = 0.0132, (d + k·r)·E[T] = 0.0000]
+PASS  mean decision time: page defaults, r = 0.05/s   [analysis 22.09 s, simulation 22.42 s]
+PASS  P(leave to forage): page defaults, r = 0.05/s   [analysis 0.279, simulation 0.281]
+PASS  Wald identity: page defaults, r = 0.05/s   [E[s_T − s0] = -0.4415, (d + k·r)·E[T] = -0.4484]
+PASS  mean decision time: page defaults, θ = 1.6, r = 0.2/s   [analysis 34.20 s, simulation 34.84 s]
+PASS  P(leave to forage): page defaults, θ = 1.6, r = 0.2/s   [analysis 0.514, simulation 0.517]
+PASS  Wald identity: page defaults, θ = 1.6, r = 0.2/s   [E[s_T − s0] = 0.3509, (d + k·r)·E[T] = 0.3484]
+PASS  mean decision time: Davidson et al. Fig. 6A values   [analysis 19.35 s, simulation 19.66 s]
+PASS  P(leave to forage): Davidson et al. Fig. 6A values   [analysis 0.439, simulation 0.435]
+PASS  Wald identity: Davidson et al. Fig. 6A values   [E[s_T − s0] = -0.5196, (d + k·r)·E[T] = -0.5187]
+PASS  no noise, no contacts: T = (1 + s0)/|d| = 36.6 s (the figure given in Davidson et al.)   [analysis 36.58 s]
+PASS  colony: P(leave) against analysis at the measured contact rate   [r = 0.147/s, colony 0.497, analysis 0.491]
+PASS  colony: mean decision time against analysis   [colony 22.86 s over 4032 decisions, analysis 21.89 s]
+== 4. Published colony behaviour, by measurement ==
+PASS  outgoing rate tracks incoming rate   [r = 0.698 at lag 0 s; r by lag 0…120 s: 0.70 0.50 0.46 0.36 0.39 0.29 0.35]
+PASS  conservation: left − returned = outside + held   [3092 − 3021 = 71 + 0]
+PASS  richer food, faster returns, more foragers out   [outflow 0.461 → 0.668 → 1.029 ants/s at food 0.5 → 1 → 3]
+PASS  removing returners lowers the outflow within 30–180 s   [before 0.657, during 0.192 ants/s (29 %); 89 ants held]
+PASS  outflow recovers after release   [after 0.664 ants/s (101 % of before)]
+PASS  the colony forages less when the air is dry   [outflow 0.257 at h = 0.25, 0.845 ants/s at h = 0.75]
+== 5. Policy precision and trips (the dopamine reading) ==
+PASS  more precision, more trips per ant (monotone)   [γ×0.5: -36.6 %, γ×0.7: -11.6 %, γ×1.5: +8.4 %, γ×2: +8.5 %]
+NOTE  published, for comparison (Friedman et al. 2018)   [dopamine-treated foragers +20.5 % trips (2016) and +10.3 % (2017); 3-iodotyrosine −19.1 % (2017). No mapping from dose to γ is claimed.]
+PASS  the more restrained colony responds more to the same rise in precision   [γ = 0.7: 33.0 %; γ = 1.6: 5.0 %]
+== 6. Restraint and water ==
+PASS  dry day: restraint pays in water   [net water: ready colony -31.4, restrained -5.6; trips 351 vs 19]
+PASS  humid day: restraint costs water   [net water: ready colony 299.4, restrained 221.8; trips 867 vs 666]
+PASS  restraint always costs seeds   [dry 351 vs 19; humid 867 vs 666]
+NOTE  the default week   [h=0.75: 262|178  h=0.55: 74|63  h=0.3: -41|-7  h=0.2: -47|0  h=0.45: 20|2  h=0.25: -29|-6  h=0.8: 306|256   totals: ready 546 water, 4370 seeds; restrained 485 water, 2316 seeds]
+NOTE  a dry week   [totals: ready -397 water, 2760 seeds; restrained -16 water, 374 seeds]
+PASS  on a very dry day the restrained colony does not go out at all   [θ(0.2, 0.7) = Infinity]
+PASS  water gained = seeds × g   [1169 = 1169]
+== 7. Determinism and frame-rate independence ==
+PASS  same seed, same run   [400.000000|128|198|1015|39|122.076180000|30.100358]
+PASS  different seed, different run
+PASS  frame length does not change the run   [2400 steps, 2400 steps, 2400 steps]
+PASS  120 s of 60 Hz frames = 120 s of model time (±1 step)   [2400 steps]
+PASS  every ant is in exactly one place at all times
+PASS  no catch-up loop: a long gap advances at most the allowed steps   [40 steps]
+
+48 passed, 0 failed, 4 notes
+
+== Page tests (Playwright, Chromium; desktop, phone, dark theme, reduced motion) ==
+PASS  desktop 1280×800: no horizontal scroll
+PASS  desktop 1280×800: walk-through reaches free play   [Free play]
+PASS  desktop 1280×800: week runs and its totals are printed   [Colony with γ = 1.00: 1,515 seeds, water −136. Colony with γ = 0.70: 374 seeds, water −16. On the 6 dry days (h below 0.]
+PASS  desktop 1280×800: clicking the mound toggles removal
+PASS  desktop 1280×800: waiting count on screen = model   [66 / 66]
+PASS  desktop 1280×800: seeds on screen = model   [1 / 1]
+PASS  desktop 1280×800: θ on screen = model   [0.39 / 0.39]
+PASS  desktop 1280×800: water, aria-label, live sentence, six live equation lines
+PASS  desktop 1280×800: no NaN or undefined anywhere in the page text
+PASS  desktop 1280×800: touch targets ≥ 44 px
+PASS  desktop 1280×800: zero page errors, zero console errors
+PASS  desktop 1280×800: no external requests
+PASS  phone 390×844: no horizontal scroll
+PASS  phone 390×844: walk-through reaches free play   [Free play]
+PASS  phone 390×844: week runs and its totals are printed   [Colony with γ = 1.00: 1,515 seeds, water −136. Colony with γ = 0.70: 374 seeds, water −16. On the 6 dry days (h below 0.]
+PASS  phone 390×844: clicking the mound toggles removal
+PASS  phone 390×844: waiting count on screen = model   [72 / 72]
+PASS  phone 390×844: seeds on screen = model   [7 / 7]
+PASS  phone 390×844: θ on screen = model   [0.39 / 0.39]
+PASS  phone 390×844: water, aria-label, live sentence, six live equation lines
+PASS  phone 390×844: no NaN or undefined anywhere in the page text
+PASS  phone 390×844: touch targets ≥ 44 px
+PASS  phone 390×844: zero page errors, zero console errors
+PASS  phone 390×844: no external requests
+PASS  desktop dark: no horizontal scroll
+PASS  desktop dark: walk-through reaches free play   [Free play]
+PASS  desktop dark: week runs and its totals are printed   [Colony with γ = 1.00: 1,515 seeds, water −136. Colony with γ = 0.70: 374 seeds, water −16. On the 6 dry days (h below 0.]
+PASS  desktop dark: clicking the mound toggles removal
+PASS  desktop dark: waiting count on screen = model   [75 / 75]
+PASS  desktop dark: seeds on screen = model   [2 / 2]
+PASS  desktop dark: θ on screen = model   [0.39 / 0.39]
+PASS  desktop dark: water, aria-label, live sentence, six live equation lines
+PASS  desktop dark: no NaN or undefined anywhere in the page text
+PASS  desktop dark: touch targets ≥ 44 px
+PASS  desktop dark: zero page errors, zero console errors
+PASS  desktop dark: no external requests
+PASS  reduced motion: starts paused on a busy frame with a Play button   [t = 420 s, 68 ants outside]
+
+page tests: 37 passed, 0 failed

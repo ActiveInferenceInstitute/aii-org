@@ -1,0 +1,61 @@
+── structure ──
+PASS  model block has no DOM access
+PASS  no forbidden framework terms anywhere in the page
+PASS  columns of A and of every B sum to 1
+PASS  C sums to 1
+PASS  ln C(water) − ln C(nothing) = 1 and ln C(dry) − ln C(nothing) = −2
+── identities (library used on this model) ──
+PASS  risk + ambiguity = −epistemic − pragmatic (bet: error < 1e-9)  — 8.9e-16
+PASS  complexity − accuracy = divergence + surprise (bet: error < 1e-9)  — 5.3e-15
+PASS  F equals surprise at the exact posterior (bet: error < 1e-9)  — 1.8e-15
+── Gibbs form for ζ and ω ──
+PASS  precision 1 leaves the matrix unchanged (bet: error < 1e-12)  — 0.0e+0
+PASS  zeros stay zero at any precision
+PASS  precision → 0 gives a uniform distribution over the possible outcomes (bet: error < 1e-6)  — 9.7e-10
+PASS  σ(ζ ln A) equals power-and-renormalise (bet: error < 1e-12)
+── F(π) and smoothing against brute force ──
+PASS  F(π) = −ln P(o₁..o₃ | π) by brute-force path sum (bet: error < 1e-9)  — 1.951930 vs 1.951930
+PASS  smoothed beliefs equal brute-force marginals (bet: error < 1e-9)  — 1.1e-16
+── precision ──
+PASS  β = β₀ + (π − π₀)·G holds at the returned fixed point (bet: residual < 1e-6)  — 1.7e-8
+PASS  in the start box γ = 1/β₀ exactly (bet: error < 1e-9)  — 0.0e+0
+PASS  β − β₀ = (1 − π₀(S))·(E[G|S] − E[G|not S]) at the lamp (bet: error < 1e-5)  — 1.4e-7
+── the four bets (dial at 1, ζ = ω = 1) ──
+PASS  BET 1 informative lamp gives a burst: Δγ(lamp) > 0.2 after learning  — 0.374
+PASS  BET 2a naive mouse: |Δγ(lamp)| < 0.05 and Δγ(water) > 0.15  — lamp -0.009, water 0.280
+PASS  BET 2b after learning the lamp response is larger by > 0.2 and the water response smaller by > 0.2  — lamp 0.374, water -0.157
+PASS  BET 2c in simulated learning, trials 61–80 against trials 1–8: lamp response up by > 0.2, water response down by > 0.2  — lamp 0.013 → 0.337, water 0.254 → -0.111
+PASS  BET 3 withheld water gives a dip: Δγ < −0.5 and at least 0.3 below the rewarded case  — -0.732
+PASS  BET 4 a more reliable lamp gives a strictly larger burst over reliabilities 0.5 … 0.99  — -0.06 -0.04 0.05 0.20 0.34 0.37 0.39
+PASS  page statement: after learning, expected water gives a small dip (−0.3 < Δγ < 0)  — -0.157
+PASS  page statement (a reported failure of bet 4): with the dial at 4 the burst is NOT monotonic in reliability  — -0.94 0.69 1.66 1.10 0.75 0.66 0.64
+PASS  page statement: a lamp known to be uninformative lowers precision slightly (Δγ < 0 at reliability 0.5)  — -0.064
+── behaviour across the dial (24 seeded mice, 40 trials then 20 reversed) ──
+   γ₀=0.25: H 0.678 lamp 0.527 water 0.558 learnt 0.805 errors 5.7 water-after 0.498
+   γ₀=1   : H 0.438 lamp 0.550 water 0.667 learnt 0.803 errors 7.6 water-after 0.421
+   γ₀=8   : H 0.001 lamp 0.631 water 0.785 learnt 0.810 errors 9.8 water-after 0.302
+PASS  choice of port is near a coin toss at γ₀ = 0.25 (entropy > 0.6 nats) and near deterministic at γ₀ = 8 (< 0.05)
+PASS  entropy falls monotonically 0.25 → 1 → 8
+PASS  the lamp is consulted more often at γ₀ = 8 than at 0.25 (bet: by > 0.05)  — 0.527 → 0.631
+PASS  more water at γ₀ = 8 than at 0.25 (bet: by > 0.15)  — 0.558 → 0.785
+PASS  learning is spared: learnt lamp meaning differs by < 0.05 between γ₀ = 0.25 and 8  — 0.805 vs 0.810
+PASS  reversal: more errors at γ₀ = 8 than at 0.25 (bet: by > 2 of 20)  — 5.7 → 9.8
+PASS  reversal: less water at γ₀ = 8 than at 0.25 (bet: by > 0.08)  — 0.498 → 0.302
+PASS  a naive mouse consults the lamp about half the time (0.4 < P < 0.6 on its first trial)  — 0.496
+── ζ and ω ──
+   base : at lamp 0.747 carried 0.737 burst 0.200 water 0.667
+   ζ=.25: at lamp 0.532 carried 0.531 burst 0.189 water 0.540
+   ω=.25: at lamp 0.647 carried 0.566 burst -0.010 water 0.569
+PASS  low ζ lowers confidence at the lamp itself (bet: by > 0.1)
+PASS  low ζ: what confidence there is survives the walk (bet: loss < 0.02)  — 0.001
+PASS  low ω: confidence is lost between lamp and port (bet: loss > 0.05, and more than 3× the loss at ω = 1)  — 0.080
+PASS  both cost water (bet: each at least 0.05 below baseline)
+── the read-out ──
+PASS  mean spike count equals the integral of the rate (bet: within 4 standard errors)  — 28.575 vs 28.000 ± 0.265
+PASS  rate never negative; a deep dip silences the cell
+PASS  finite-difference of γ(t) matches the dγ/dt used for the rate (bet: error < 1e-3 relative)
+── determinism ──
+PASS  same seed, same thirty trials
+PASS  withheld water is never delivered after the lamp
+
+43 passed, 0 failed

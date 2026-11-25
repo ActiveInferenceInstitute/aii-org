@@ -1,0 +1,165 @@
+PASS the two interpretations project to the same picture at 2000 random views (bet: max difference < 1e-12)  0.00e+0
+PASS their depths are exactly opposite: z0 + z1 = 0 at every corner (bet: < 1e-12)  0.00e+0
+PASS both solids are proper rotations of a cube, det R = +1 (bet: < 1e-12)  4.44e-16
+PASS the two rotations are different solids, not one (bet: fewer than 1% of random views coincide)  0 of 2000
+PASS twelve edges, each of length 2 in both solids (bet: 12 edges, error < 1e-12)  0.00e+0
+PASS each listed face is four corners sharing one coordinate (bet: all six)
+PASS corner a is nearest under "above", corner b under "below", and they are different corners (bet: exact)  6, 1
+PASS every corner is the nearer one in exactly one reading: four each (bet: 4 and 4)
+PASS F_h = complexity − accuracy for each hypothesis (bet: < 1e-10)  0.00e+0
+PASS F_h = divergence + surprise (bet: < 1e-10)  8.88e-16
+PASS F_h = −ln[P(h)·P(o|h)] computed directly (bet: < 1e-10)  8.88e-16
+PASS F_h ≥ surprise (bet: min gap ≥ −1e-12)  1.43e-3
+PASS F_r − F_c = z = w0 − e + ℓ_c, the posterior log-odds (bet: < 1e-10)  1.51e-14
+PASS posterior = softmax(−F) (bet: < 1e-12)  2.22e-16
+PASS −ln Σ exp(−F_h) = surprise = F at the full posterior (bet: < 1e-10)  6.66e-16
+PASS ε is the rival's posterior and ℓ is the log-likelihood ratio of the image (bet: < 1e-10)  1.33e-15
+PASS plain image: likelihoods equal, so posterior = prior (bet: exact to 1e-15)
+PASS along a 600 s run the percept is always the hypothesis with the lower F (bet: 0 violations, and more than 50 switches)  0 violations, 148 switches
+PASS σ=0, w0=3, α=6, λ=0: every dwell the same, and equal to the closed form (θ+e^θ−1)/α (bet: spread < 1e-9, |error| < 1% + one step)  stepped 3.7000 s, analytic 3.6809 s
+PASS σ=0, w0=2, α=3, λ=0: every dwell the same, and equal to the closed form (θ+e^θ−1)/α (bet: spread < 1e-9, |error| < 1% + one step)  stepped 2.8100 s, analytic 2.7964 s
+PASS σ=0, w0=3, α=6, λ=0.3: every dwell the same, and equal to the integral T(θ) (bet: spread < 1e-9, |error| < 1% + one step)  stepped 5.4700 s, analytic 5.4528 s
+PASS σ=0, w0=2.5, α=4, λ=0.5: every dwell the same, and equal to the integral T(θ) (bet: spread < 1e-9, |error| < 1% + one step)  stepped 8.1300 s, analytic 8.1219 s
+PASS σ=0, w0=3.5, α=12, λ=0.2: every dwell the same, and equal to the integral T(θ) (bet: spread < 1e-9, |error| < 1% + one step)  stepped 3.5600 s, analytic 3.5380 s
+PASS with λ = 0 Simpson's rule on the integral equals the closed form (bet: relative error < 1e-8)  7.33e-15
+PASS the integral agrees with a fine Runge–Kutta solution of de/dt = ασ(e−θ) − λe (bet: within 2e-4 s)  5.4529 vs 5.4528
+PASS strong leak, no noise (λ=1.2): T(θ) is infinite and the stepped model never flips in 600 s (bet: infinite, 0 switches)  e settles at 0.321
+PASS the same leak with noise σ=1.5 flips again, irregularly (bet: 1500 dwells complete, CV > 0.75)  mean 8.32 s, CV 0.91
+PASS T(θ) is convex: adding ℓ lengthens one dwell by more than it shortens the other (bet: true at ℓ = 0.5, 1, 1.5)
+NOTE default settings, 5000 switches:  mean 3.962 s, CV 0.575, skewness 1.775, lag-1 autocorrelation -0.0117; gamma shape 3.716, rate 0.938; KS distance to gamma 0.0512, to log-normal 0.0193; 1.36/√n = 0.0192
+PASS default model: mean dwell of a few seconds and irregular (bet, set after exploration: mean 3–5 s, CV 0.4–0.75)  3.96 s, 0.57
+PASS dwell times are skewed to the right (bet: skewness > 0.5)  1.775
+PASS successive dwells are uncorrelated, because e is reset (bet: |r1| < 0.05 at n = 5000)  -0.0117
+NOTE is the default model's distribution a gamma?  no: KS distance 0.0512 exceeds 1.36/√n; skewness 1.78 against 1.04 for the fitted gamma. The page says the shape is wrong in detail.
+PASS page wording "its tail is longer than a gamma's" holds for the default model (bet: KS above the guide and skewness above the fitted gamma's)  1.78 > 1.04
+PASS mean dwell falls as the accumulation rate α rises (bet: strictly monotone over α = 2…20)  17.31 > 9.56 > 5.68 > 4.06 > 2.57 > 1.74 > 1.13
+PASS CV rises with the noise σ (bet: strictly monotone over σ = 0.2…1.6)  0.22 < 0.40 < 0.58 < 0.68 < 0.74
+PASS "Try this" 3: raising w0 from 3 to 4 makes dwells about three times as long (bet, set after exploration: ratio 2.5–4.5)  3.27
+PASS same seed, same 300 dwells; another seed, different dwells (bet: identical; differing)
+PASS 120 s advanced in slices of 1/60, 1/144, 1/24 and 1/4 s: step counts within 1, dwell sequences identical (bet: |Δn| ≤ 1, same dwells)  steps 11999, 11999, 11999, 11999; dwells 30, 30, 30, 30
+PASS changing a setting starts the record again and does not count the dwell in progress (bet: record empty, next recorded dwell is a whole one)
+PASS ln Γ, digamma, trigamma at known values (bet: < 1e-9)  -1.8e-15, -8.8e-12, -1.9e-10
+PASS regularised incomplete gamma against closed forms (k = 1, 2) and a midpoint sum (k = 3.7) (bet: < 1e-7)  1.49e-10
+PASS erf(1) = 0.8427007929 and erf is odd (bet: < 1e-9)
+PASS maximum-likelihood gamma fit recovers shape and rate from 20 000 gamma samples (bet: both within 4%)  (1.5, 0.5) → (1.507, 0.503), KS 0.0040; (3.5, 1) → (3.486, 0.994), KS 0.0039; (8, 2) → (8.011, 1.997), KS 0.0060
+PASS for true gamma samples the KS distance to the fitted gamma is below 1.36/√n, and to the fitted log-normal above it (bet: both)  gamma 0.0114, log-normal 0.0357, guide 0.0192
+PASS skewness of gamma samples is 2/√k (bet: within 0.15)  1.105 vs 1.069
+PASS stats on a hand-worked list: mean 4, sd √12.5, r1 = −0.03 (bet: < 1e-12)  4, 3.5355, 0.16
+PASS the tight loop used by the searches gives exactly the dwells of the stepped model (bet: identical, 400 dwells)
+PASS the fit recovers α and σ from five synthetic observers with 4000 dwells each (bet, set after exploration: α within 15%, σ within 20%)  (6, 0.8) mean 4.00 CV 0.55 → (5.70, 0.85); (3, 0.4) mean 18.22 CV 0.64 → (3.09, 0.40); (15, 1.5) mean 1.19 CV 0.56 → (16.41, 1.27); (10, 1) mean 2.07 CV 0.52 → (9.99, 1.02); (12, 0.5) mean 2.06 CV 0.32 → (12.16, 0.47); worst 9%, 16%
+NOTE an observer at the CV ceiling, (α, σ) = (2, 1), mean 10.54 s, CV 0.83:  fitted as (0.25, 1.32), which reproduces mean 10.51 s and CV 0.83: the two moments are matched, the settings are NOT recovered
+PASS page wording: at the default w0 and λ, and a mean dwell near 4 s, the model's CV has a ceiling "of about 0.85" (bet: largest CV found over σ = 1.2…3 is 0.78–0.92)  0.843
+PASS page wording: with twenty flips a CV is uncertain "by about a fifth of its value" (bet: relative SD of CV over 2000 samples of 20 dwells is 0.15–0.25)  0.198
+NOTE fit from only 20 dwells of the default observer (α = 6, σ = 0.8), eight times:  α 5.9, 0.7, 4.7, 5.4, 6.3, 6.6, 5.1, 4.8; σ 0.69, 1.69, 0.99, 1.07, 0.79, 0.93, 0.86, 0.95
+PASS observers no setting can match (mean 0.05 s with CV 3; mean 4 s with CV 1.1) are reported as not fitted (bet: ok === false for both)  losses 4.906, 0.123
+PASS the favoured percept's share of time rises with the cue (bet: strictly monotone over ℓ = −1.5…+1.5, and 0.45–0.55 at ℓ = 0)  0.028 < 0.096 < 0.249 < 0.484 < 0.751 < 0.904 < 0.972
+PASS "Try this" 5: with ℓ = +1 the model spends most of its time "from above" (bet: share > 0.8)  0.904
+NOTE Levelt II in the model:  ℓ=0.5: favoured 3.86→7.14 s (×1.85), other 4.11→2.37 s (×0.58), rate 0.210/s; ℓ=1: favoured 3.86→13.41 s (×3.47), other 4.11→1.42 s (×0.35), rate 0.135/s; ℓ=1.5: favoured 3.86→29.08 s (×7.53), other 4.11→0.83 s (×0.20), rate 0.067/s
+PASS Levelt II: the favoured (stronger) percept's mean dwell changes more, in seconds, than the other's — the restated proposition, not the 1965 wording (bet from the convexity of T: true at ℓ = 0.5, 1, 1.5)
+PASS the favoured percept's dwell lengthens and the other's shortens (bet: both, at each ℓ > 0)
+PASS Levelt III as restated: the alternation rate falls as the difference grows (bet: monotone for ℓ = 0…1.5)  0.251 > 0.210 > 0.135 > 0.067
+PASS the model treats the two readings alike: share(−1) + share(+1) = 1 (bet: within 0.03)  0.0001
+PASS G = risk + ambiguity = −epistemic − pragmatic for each fixation point (bet: < 1e-10)  0.0e+0, 2.2e-16
+PASS epistemic value of a corner equals the mutual information computed from the joint table; both corners equal; the centre is 0 (bet: < 1e-10)  3.19e-16
+PASS epistemic value is largest at Q = ½ and symmetric about it (bet: argmax 0.5; |I(q) − I(1−q)| < 1e-12)  I(0.5) = 0.1109 nats, I(0.95) = 0.0218
+PASS the chance of leaving the centre falls as the belief becomes sure (bet: monotone from Q = 0.5 to 0.99; sums to 1)  0.596 > 0.528 > 0.325 > 0.212
+PASS page wording: the model looks at a corner more when unsure (bet: fraction of time on a corner higher for Q(c) < 0.75 than for Q(c) > 0.9)  0.420 against 0.382
+NOTE letting the model look (3000 dwells each):  gaze held at centre: mean 4.04 s, CV 0.58; model chooses: mean 3.57 s, CV 0.60
+PASS model assumption: holding the gaze on corner a favours "from above", on corner b "from below" (bet: shares > 0.6 and < 0.4 at κ = 1)  0.903, 0.097
+PASS with the model choosing where to look, runs are still repeatable by seed (bet: identical)
+
+model tests passed
+PASS 1280: no horizontal scroll on load
+PASS 1280: opening state is step 1 with the model already running
+PASS 1280: nine presses with one repeat give 6 whole dwells (the first press only sets the start) (bet: 6)  6 / shown 6
+PASS 1280: the mean shown is the mean of the recorded dwells, and the sentence reports it  0.17 s | You have reported 6 flips. Your dwell times average 0.2 s, with a coefficient of variation of 0.32.
+PASS 1280: step 2 reached by Next; no horizontal scroll  Two hypotheses, one image
+PASS 1280: step 2: the difference drawn on the stage is below 1e-12  0
+PASS 1280: step 2: likelihoods shown are the model's, 0.500 and 0.500  P(o|above) = 0.500, P(o|below) = 0.500. Prior 0.912, 0.088; 
+PASS 1280: step 3 reached by Next; no horizontal scroll  A model that expects stability
+PASS 1280: step 3: both free energies and e shown equal the model's  0.996, 2.034
+PASS 1280: step 4 reached by Next; no horizontal scroll  Watch the model flip
+PASS 1280: step 4: the fit sets α and σ, the sliders show them, and the fitted model's mean and CV are within 10% of the visitor's  A model of you: α = 1.10 per second, σ = 1.75. In 362 simulated flips it gave a mean dwell of 3.86 s and a CV of 0.76; yours were 3.86 s and 0.76 over
+PASS 1280: step 4: "Run 500 model flips at once" adds 500 flips, of which the 499 or 500 whole dwells are recorded  499
+PASS 1280: step 5 reached by Next; no horizontal scroll  What the measurements say
+PASS 1280: step 5: gamma shape, D and r1 shown are the model's; a verdict is given  Model of you (n = 499): gamma shape 1.70, rate 0.43 per s. Largest gap between the data and the fitted gamma, D = 0.060;
+PASS 1280: step 6 reached by Next; no horizontal scroll  Change the evidence
+PASS 1280: step 6: the slider sets the model's cue, the record restarts, and the stated result matches the sweep  Model, cue +1.0 against none: “seen from above” lasts 9.1 s instead of 4.3 s (×2.10); “seen from below” 1.5 s instead of 4.0 s (×0.38). Shar
+PASS 1280: step 7 reached by Next; no horizontal scroll  Looking is acting
+PASS 1280: step 7: clicking corner b fixates it and adds −κ of evidence  The gaze is on corner b. In this model that adds 1.0 nats of evidence for the reading in which that corner is near: seen from below.
+PASS 1280: step 7: the "Corner a" button does the same by keyboard route (fix = 1, ℓ = +κ)
+PASS 1280: step 7: the model chooses where to look, with Q(u) shown  .648, 0.648;  Q(u) = 0.660, 0.170, 0.170
+PASS 1280: step 7: switching it off returns the gaze to the centre
+PASS 1280: step 8 reached by Next; no horizontal scroll  Free play
+PASS 1280: free play: slider w0 sets the model's w0
+PASS 1280: free play: slider lambda sets the model's lambda
+PASS 1280: free play: slider sigma sets the model's sigma
+PASS 1280: free play: slider kappa sets the model's kappa
+PASS 1280: free play: the α slider is logarithmic: 1 → α = 10
+PASS 1280: free play: the cylinder relabels the buttons and the read-out
+PASS 1280: "Try this" button clock sets the model as its text says  θ = 3.00, α = 6.00, λ = 0.30: T = 5.45 s;  with λ = 0 it would be (3.0
+PASS 1280: "Try this" button stable sets the model as its text says
+PASS 1280: "Try this" button stall sets the model as its text says  θ = 3.00, α = 6.00, λ = 1.20: T = infinite (the error stalls below θ);
+PASS 1280: "Try this" button rescue sets the model as its text says
+PASS 1280: "Try this" button tilt sets the model as its text says
+PASS 1280: "Try this" button untilt sets the model as its text says
+PASS 1280: "Try this" button you sets the model as its text says
+PASS 1280: Pause stops the model
+PASS 1280: "Clear my data" empties the visitor's record
+PASS 1280: Back and the step markers work
+PASS 1280: buttons at least 44 px tall  min 44.0
+PASS 1280: the stage's aria-label describes the state
+PASS 1280: no external requests
+PASS 1280: no horizontal scroll at the end
+PASS 1280: zero page errors and console errors
+PASS 390: no horizontal scroll on load
+PASS 390: opening state is step 1 with the model already running
+PASS 390: nine presses with one repeat give 6 whole dwells (the first press only sets the start) (bet: 6)  6 / shown 6
+PASS 390: the mean shown is the mean of the recorded dwells, and the sentence reports it  0.16 s | You have reported 6 flips. Your dwell times average 0.2 s, with a coefficient of variation of 0.30.
+PASS 390: step 2 reached by Next; no horizontal scroll  Two hypotheses, one image
+PASS 390: step 2: the difference drawn on the stage is below 1e-12  0
+PASS 390: step 2: likelihoods shown are the model's, 0.500 and 0.500  P(o|above) = 0.500, P(o|below) = 0.500. Prior 0.920, 0.080; 
+PASS 390: step 3 reached by Next; no horizontal scroll  A model that expects stability
+PASS 390: step 3: both free energies and e shown equal the model's  0.977, 2.090
+PASS 390: step 4 reached by Next; no horizontal scroll  Watch the model flip
+PASS 390: step 4: the fit sets α and σ, the sliders show them, and the fitted model's mean and CV are within 10% of the visitor's  A model of you: α = 1.10 per second, σ = 1.75. In 362 simulated flips it gave a mean dwell of 3.86 s and a CV of 0.76; yours were 3.86 s and 0.76 over
+PASS 390: step 4: "Run 500 model flips at once" adds 500 flips, of which the 499 or 500 whole dwells are recorded  499
+PASS 390: step 5 reached by Next; no horizontal scroll  What the measurements say
+PASS 390: step 5: gamma shape, D and r1 shown are the model's; a verdict is given  Model of you (n = 499): gamma shape 1.70, rate 0.43 per s. Largest gap between the data and the fitted gamma, D = 0.060;
+PASS 390: step 6 reached by Next; no horizontal scroll  Change the evidence
+PASS 390: step 6: the slider sets the model's cue, the record restarts, and the stated result matches the sweep  Model, cue +1.0 against none: “seen from above” lasts 9.1 s instead of 4.3 s (×2.10); “seen from below” 1.5 s instead of 4.0 s (×0.38). Shar
+PASS 390: step 7 reached by Next; no horizontal scroll  Looking is acting
+PASS 390: step 7: clicking corner b fixates it and adds −κ of evidence  The gaze is on corner b. In this model that adds 1.0 nats of evidence for the reading in which that corner is near: seen from below.
+PASS 390: step 7: the "Corner a" button does the same by keyboard route (fix = 1, ℓ = +κ)
+PASS 390: step 7: the model chooses where to look, with Q(u) shown  .646, 0.646;  Q(u) = 0.653, 0.173, 0.173
+PASS 390: step 7: switching it off returns the gaze to the centre
+PASS 390: step 8 reached by Next; no horizontal scroll  Free play
+PASS 390: free play: slider w0 sets the model's w0
+PASS 390: free play: slider lambda sets the model's lambda
+PASS 390: free play: slider sigma sets the model's sigma
+PASS 390: free play: slider kappa sets the model's kappa
+PASS 390: free play: the α slider is logarithmic: 1 → α = 10
+PASS 390: free play: the cylinder relabels the buttons and the read-out
+PASS 390: "Try this" button clock sets the model as its text says  θ = 3.00, α = 6.00, λ = 0.30: T = 5.45 s;  with λ = 0 it would be (3.0
+PASS 390: "Try this" button stable sets the model as its text says
+PASS 390: "Try this" button stall sets the model as its text says  θ = 3.00, α = 6.00, λ = 1.20: T = infinite (the error stalls below θ);
+PASS 390: "Try this" button rescue sets the model as its text says
+PASS 390: "Try this" button tilt sets the model as its text says
+PASS 390: "Try this" button untilt sets the model as its text says
+PASS 390: "Try this" button you sets the model as its text says
+PASS 390: Pause stops the model
+PASS 390: "Clear my data" empties the visitor's record
+PASS 390: Back and the step markers work
+PASS 390: buttons at least 44 px tall  min 44.0
+PASS 390: the stage's aria-label describes the state
+PASS 390: no external requests
+PASS 390: no horizontal scroll at the end
+PASS 390: zero page errors and console errors
+PASS reduced-motion 1280: no horizontal scroll on load
+PASS reduced-motion 1280: starts paused on a frame with a trace already drawn, with a "Run the model" button (bet: model not advancing)  Run the model, 480 trace samples
+PASS reduced-motion 1280: the task still works: three presses give one whole dwell (bet: 1)
+PASS reduced-motion 1280: the stage layout follows the step without animation (bet: the model's percept is fully shown at step 3)
+PASS reduced-motion 1280: Run starts the model
+PASS reduced-motion 1280: zero page errors and console errors
+
+page tests passed

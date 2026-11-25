@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hill: go back to go forward — Active Inference Institute</title>
+<meta name="description" content="An arcade hill-climbing game: drive a car whose engine is too weak to climb directly, then watch an active inference agent plan the roll back, and see how its horizon decides whether it arrives.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── Hill: piece-specific rules ── */
+.stage{background:#0b0d10}
+.bench{grid-template-columns:minmax(0,1fr)}
+.bench>aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.bench>aside .panel+.panel{margin-top:0}
+.drive{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pad{min-height:64px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad.held{background:var(--ink);color:var(--paper)}
+.pad:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.tri{width:0;height:0;border:9px solid transparent}
+.tri.l{border-right-color:currentColor;border-left-width:0}
+.tri.r{border-left-color:currentColor;border-right-width:0}
+.lvl{font:400 15.5px/1.4 var(--serif);color:var(--soft)}
+#levels .btn{min-width:44px;padding:0 14px}
+.scores{width:100%;border-collapse:collapse}
+.scores th,.scores td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.scores thead th{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.scores tbody th{font:400 15px/1.35 var(--serif);color:var(--text)}
+.scores td{font:500 14px/1.35 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.scores td small{display:block;font:400 12px/1.3 var(--sans);color:var(--soft)}
+.scores tr.cur th{color:var(--accent-deep)}
+.scores+.note{margin-top:10px;font-size:13.5px}
+.keys{margin-top:12px}
+#say{font-size:16px;line-height:1.55}
+code{font:500 .88em var(--mono)}
+.eq .live{white-space:pre-wrap}
+@media (max-width:520px){ .seg .btn{padding:0 10px;letter-spacing:.03em;font-size:11.5px} #levels .btn{padding:0 12px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Arcade</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="arcade.html">Arcade</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 2, 4 and 7</span><span>Planning as inference</span><span>Arcade</span></p>
+    <h1>Hill: go back to go <em>forward</em></h1>
+    <p class="lede">The car's engine is too weak to drive straight up the hill. It has to roll back the other way first, to gain momentum. An agent that only tries to be nearer the summit at each moment never arrives. An agent that weighs whole futures against where it expects to end up finds the way, and the further ahead it looks, the more it will put up with going the wrong way now.</p>
+  </section>
+
+  <section class="bench" aria-label="Game">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A car in a valley below a hill with a flag at the summit."></canvas><p class="cap sr" id="cap"></p></div>
+      <div class="drive" id="drive">
+        <button class="btn pad" id="padL" type="button" aria-label="Push left (hold)"><span class="tri l" aria-hidden="true"></span>Left</button>
+        <button class="btn pad" id="padR" type="button" aria-label="Push right (hold)">Right<span class="tri r" aria-hidden="true"></span></button>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Who drives" id="modes">
+          <button class="btn" type="button" data-mode="you" aria-pressed="false">You play</button>
+          <button class="btn" type="button" data-mode="agent" aria-pressed="true">The agent plays</button>
+          <button class="btn" type="button" data-mode="coach" aria-pressed="false">Coach</button>
+        </div>
+        <button class="btn primary" type="button" id="restart">Restart</button>
+        <button class="btn" type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Level" id="levels"></div>
+        <span class="lvl" id="lvlname"></span>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" id="beliefs" aria-pressed="true">Show beliefs</button>
+        <button class="btn" type="button" id="greedy" aria-pressed="false">Greedy</button>
+        <button class="btn" type="button" id="sound" aria-pressed="false">Sound</button>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="hor">Horizon: how far ahead the agent looks <output id="horOut" for="hor"></output></label>
+          <input type="range" id="hor" min="1" max="120" step="1" value="60">
+          <small id="horNote">One step is a tenth of a second. Greedy is a horizon of one step.</small></div>
+        <div class="field"><label for="pref">Preference for the summit: sharp to broad <output id="prefOut" for="pref"></output></label>
+          <input type="range" id="pref" min="0" max="100" step="1" value="50">
+          <small>The width σ of the prior over outcomes, as a length of track. A setting.</small></div>
+      </div>
+      <p class="note keys">Keys: left and right arrows, or A and D, to push; R to restart; P to pause. A gamepad stick or D-pad also works.</p>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the agent believes</h2><dl class="read">
+        <dt>Looks ahead</dt><dd id="rT">–</dd>
+        <dt>Q(push left)</dt><dd id="rQ0">–</dd>
+        <dt>Q(coast)</dt><dd id="rQ1">–</dd>
+        <dt>Q(push right)</dt><dd id="rQ2">–</dd>
+        <dt>G of the best choice</dt><dd id="rG">–</dd>
+        <dt>Shortest horizon that arrives</dt><dd id="rCrit">–</dd>
+        <dt>Position</dt><dd id="rPos">–</dd>
+        <dt>Energy now / needed</dt><dd id="rE">–</dd>
+      </dl></div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite">Working out the plan.</p></div>
+      <div class="panel"><h2>Scores on the same levels</h2>
+        <table class="scores" id="scores"><thead><tr><th scope="col">Level</th><th scope="col">You</th><th scope="col">Agent</th></tr></thead><tbody></tbody></table>
+        <p class="note" id="medals"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Hold right and see what happens.</b> Before you press: will full power get the car to the flag? Hold the right arrow and watch the height it reaches. The page works out the answer from the energy alone: the engine can add only so much on the way up.<br><button class="btn" type="button" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>Work out the trick yourself.</b> Look at the lower panel. It plots position against velocity, and the bright loop is the separatrix: the path of a car with exactly enough energy to crest the hill. Inside the loop you stay in the valley. Find a way to get outside it. Coach mode shows the agent's plan in gold from wherever you are.<br><button class="btn" type="button" data-step="2">Set it up for me</button></div></li>
+      <li><div><b>Watch the agent.</b> It has no reward and no rule about rocking. It holds a prior expectation that it will be at the summit, and it chooses the future that best fits. Predict which way it pushes first.<br><button class="btn" type="button" data-step="3">Set it up for me</button></div></li>
+      <li><div><b>Turn the horizon down to one, then up until it succeeds.</b> With a horizon of one step the map below the hill is one colour almost everywhere: push towards the flag. Raise the horizon slowly. Predict when a patch of the other colour will appear near the floor of the valley, and check your guess against the sentence under the stage, which gives the horizon at which the patch appears and the horizon at which the agent first arrives.<br><button class="btn" type="button" data-step="4">Set it up for me</button></div></li>
+      <li><div><b>Sharpen and flatten the preference.</b> A sharp preference makes every moment spent far from the flag costly, so the detour looks worse and a longer view is needed to accept it. Predict which way the critical horizon moves, then drag the preference slider and read the new value.<br><button class="btn" type="button" data-step="5">Set it up for me</button></div></li>
+      <li><div><b>Drive into the fog.</b> Here the agent does not know where it started, and its readings of position are poor except on a lit stretch of the far slope. Its belief is the blue cloud. Watch whether it rolls back far enough to reach the light, then try the level yourself with only the green readings to go on.<br><button class="btn" type="button" data-step="6">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Positions are distances along the track, <i>p</i>, and <i>h</i>(<i>p</i>) is the height of the track there. Velocity is <i>v</i>. The driver chooses an action <i>a</i>: push left (−1), coast (0) or push right (+1). All numbers below are the model's own, for the car as it is now.</p>
+
+      <div class="eq"><span class="name">Motion along the track (function <code>step</code>)</span>
+        <math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>a</mi><mo>−</mo><mi>g</mi><mspace width=".2em"/><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mi>p</mi><mo>)</mo><mo>+</mo><mi>w</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>−</mo><mi>c</mi><mi>v</mi><mo>,</mo><mspace width="1em"/><mfrac><mrow><mi>d</mi><mi>p</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>v</mi></mrow></math>
+        <span class="live" id="eq1"></span></div>
+      <p><i>k</i> is the engine's thrust, <i>g</i> gravity, <i>w</i> the wind and <i>c</i> a drag coefficient. Because <i>p</i> is measured along the track, <i>h</i>′ is the rise per unit of track and this is the exact motion of a unit mass on the curve. On level 1 the profile is <i>h</i> = sin(3<i>p</i>)/3 with <i>g</i> = 0.0025 and <i>k</i> = 0.001, which gives the standard mountain-car equation <i>v</i> ← <i>v</i> + 0.001<i>a</i> − 0.0025 cos(3<i>p</i>), <i>p</i> ← <i>p</i> + <i>v</i>. Updating the velocity first and then moving with the new velocity is the symplectic Euler method, with a fixed step.</p>
+
+      <div class="eq"><span class="name">Energy bookkeeping (functions <code>energy</code>, <code>residual</code>)</span>
+        <math display="block"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>g</mi><mi>h</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><msub><mi>W</mi><mtext>engine</mtext></msub><mo>+</mo><msub><mi>W</mi><mtext>wind</mtext></msub><mo>−</mo><mi>L</mi><mo>+</mo><mi>ε</mi></mrow></math>
+        <span class="live" id="eq2"></span></div>
+      <p>Kinetic plus potential energy equals the starting energy, plus the work done by the engine and the wind, minus what drag, the speed limit and the wall have removed (<i>L</i>). The remainder ε is the error of the integrator, which is of first order in the time step. For a car rolling freely it stays bounded and does not drift. With the engine in use it wanders: in the tests it stayed under 15% of the climb over whole attempts of random thrust, and under 5% in the agent's own runs. With the engine held on, the quantity <i>g</i><i>h</i>(<i>p</i>) − <i>k</i><i>a</i><i>p</i> + ½<i>v</i>² is conserved, and that settles step 1 of "Try this": from rest at the bottom of level 1, full power to the right stops at <span id="eqClimb">–</span> of the height.</p>
+
+      <div class="eq"><span class="name">Expected free energy, looking T steps ahead (functions <code>setPrefs</code>, <code>evalActions</code>)</span>
+        <math display="block"><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>=</mo><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi mathvariant="bold">B</mi><mo>(</mo><mo>·</mo><mo>|</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi mathvariant="bold">C</mi><mo>]</mo><mo>+</mo><munder><mo>∑</mo><msup><mi>s</mi><mo>′</mo></msup></munder><mi mathvariant="bold">B</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>|</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mspace width=".2em"/><munder><mi>min</mi><msup><mi>u</mi><mo>′</mo></msup></munder><msub><mi>G</mi><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo>)</mo><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>
+        <span class="live" id="eq3"></span></div>
+      <p>Hidden states <i>s</i> are the nodes of a grid of positions and velocities, plus one more state, "at the summit". <b>B</b>(<i>u</i>) says where each node goes in one decision step (three steps of the physics) under action <i>u</i>; the result is shared between the sixteen nearest nodes, which is the model's small process noise. <b>C</b> is the agent's prior over outcomes: half of it sits on the summit and the rest falls away along the track with width σ. There is no reward. The first term is <em>risk</em>: the divergence between the outcomes an action leads to and the outcomes the agent expects. On these levels the state is observed, so the second term of expected free energy, <em>ambiguity</em>, is zero. The recursion is the one used in sophisticated inference, and because beliefs here are single states it can be solved exactly for every node by working backwards from the horizon. This is planning as inference; in this fully observed limit it is the same computation as KL control, and for a noiseless <b>B</b> it is a shortest-path problem.</p>
+      <blockquote>If one removes ambiguity, the resulting scheme corresponds to risk-sensitive or KL control in control theory.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 2, p. 36</cite></blockquote>
+
+      <div class="eq"><span class="name">The choice now (function <code>evalActions</code>, with the library's <code>policyPosterior</code>)</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mspace width=".2em"/><msub><mi>G</mi><mi>T</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow></math>
+        <span class="live" id="eq4"></span></div>
+      <p>σ is the softmax function and γ is the precision of beliefs about what to do (set to 1 here). The agent takes the most probable action, then plans again at the next step. The coloured map in the lower panel is the most probable action at every node; its brightness is <i>G</i><sub><i>T</i></sub>, brighter where less free energy is expected.</p>
+
+      <div class="eq"><span class="name">In the fog: beliefs and ambiguity (functions <code>fogUpdate</code>, <code>fogEfe</code>, <code>fogEvaluate</code>)</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mspace width=".2em"/><mi mathvariant="bold">A</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mrow><mo>(</mo><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi mathvariant="bold">C</mi><mo>]</mo><mo>+</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mi>H</mi><mo>[</mo><mi mathvariant="bold">A</mi><mo>(</mo><mo>·</mo><mo>|</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo><mo>)</mo></mrow></mrow></math>
+        <span class="live" id="eq5"></span></div>
+      <p>On the foggy level the hidden state is which of <span id="eqM">31</span> possible cars is the real one: they start at different places and are moved by the same physics. <b>A</b> gives the probability of each position reading: wide in the fog, narrow under the lamp. The first formula is Bayes' rule for a new reading <i>o</i>. The second scores a policy π (hold one action for a number of steps, then the other) by risk plus ambiguity, where ambiguity is the expected entropy <i>H</i> of the readings. A stretch of track where readings are sharp has low ambiguity, so an uncertain agent is drawn to it. In the test file, over 24 seeded starts, the agent spends more time on the lit stretch when it scores ambiguity than when it scores risk alone, and no time there when it starts out certain of its position.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The mountain-car problem was set by Moore (1990) and is a standard test in reinforcement learning (Sutton &amp; Barto 2018). Its lesson is that the direct route fails: the car must first move away from the goal.</p>
+        <p>Friston, Daunizeau &amp; Kiebel (2009) solved it with an agent that has no reward function. The agent has prior expectations about the path it will follow, and acts to fulfil them; Friston and colleagues (2010) set out the same formulation of action. Later work treats the task with planning by expected free energy and learned models (Çatal and colleagues 2020; Tschantz and colleagues 2020).</p>
+        <p>In discrete time, policies are scored by expected free energy, which separates into risk and ambiguity (Parr, Pezzulo &amp; Friston 2022, chapters 2, 4 and 7; Da Costa and colleagues 2020). Sophisticated inference evaluates it recursively over future beliefs (Friston and colleagues 2021).</p>
+        <p>The free energy principle is a modelling framework. This game is an illustration of it, not evidence for it.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The 2009 paper works in continuous time and its agent learns the expected path by first being shown it. The agent here is given its model of the hill and plans on a grid, with the summit as a prior over outcomes. It does not learn.</p>
+        <p>The grid is coarse (about <span id="aboutGrid">–</span> nodes) and sharing each move between neighbouring nodes adds noise that the real car does not have. The critical horizons quoted are properties of this model at this resolution and with a decision every tenth of a second; a finer model would give slightly different numbers.</p>
+        <p>Future choices are taken at their best, which is the limit of high precision. In the fog the agent considers a limited family of policies and looks at most 60 steps ahead; a full search over future beliefs is far larger. The fog is also kinder than real fog: the agent's hypotheses always include the true starting place.</p>
+        <p>The picture draws height against distance along the track, with the vertical scale chosen to fit the screen, so drawn slopes are not the true angles. Medal times are multiples of the agent's best time, chosen as settings.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Friston, K. J., Daunizeau, J., &amp; Kiebel, S. J. (2009). Reinforcement learning or active inference? <i>PLoS ONE</i>, 4(7), e6421. <a href="https://doi.org/10.1371/journal.pone.0006421">doi:10.1371/journal.pone.0006421</a></li>
+      <li>Friston, K. J., Daunizeau, J., Kilner, J., &amp; Kiebel, S. J. (2010). Action and behavior: a free-energy formulation. <i>Biological Cybernetics</i>, 102, 227–260. <a href="https://doi.org/10.1007/s00422-010-0364-z">doi:10.1007/s00422-010-0364-z</a></li>
+      <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K., Da Costa, L., Hafner, D., Hesp, C., &amp; Parr, T. (2021). Sophisticated inference. <i>Neural Computation</i>, 33(3), 713–763. <a href="https://doi.org/10.1162/neco_a_01351">doi:10.1162/neco_a_01351</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Moore, A. W. (1990). <i>Efficient memory-based learning for robot control</i>. PhD thesis, University of Cambridge (Computer Laboratory Technical Report 209).</li>
+      <li>Sutton, R. S., &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i> (2nd ed.), example 10.1. MIT Press.</li>
+      <li>Çatal, O., Verbelen, T., Nauta, J., De Boom, C., &amp; Dhoedt, B. (2020). Learning perception and planning with deep active inference. <i>ICASSP 2020</i>, 3952–3956. <a href="https://doi.org/10.1109/ICASSP40776.2020.9054364">doi:10.1109/ICASSP40776.2020.9054364</a></li>
+      <li>Tschantz, A., Millidge, B., Seth, A. K., &amp; Buckley, C. L. (2020). Reinforcement learning through active inference. <a href="https://arxiv.org/abs/2002.12636">arXiv:2002.12636</a></li>
+      <li>Hairer, E., Lubich, C., &amp; Wanner, G. (2006). <i>Geometric Numerical Integration</i> (2nd ed.). Springer. <a href="https://doi.org/10.1007/3-540-30666-8">doi:10.1007/3-540-30666-8</a> (the symplectic Euler method)</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="arcade.html">Arcade</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────────── HILL: the model ─────────────────────────────
+   No drawing and no DOM. Everything the page shows is computed here.
+
+   1. PHYSICS (Moore 1990; Sutton & Barto 2018, example 10.1, generalised to any smooth profile).
+      p is the distance travelled along the track, h(p) the height of the track at that distance, v = dp/dt.
+      For a unit mass on a track parameterised by its own length the motion is exact:
+          dv/dt = thrust·a − g·h′(p) + wind(p) − drag·v,      a ∈ {−1, 0, +1}.
+      (With p measured along the ground instead, the slope term would be g·h′/√(1+h′²); the two agree
+      because h′ here is already "rise per unit of track", which is why every level keeps |h′| ≤ 1.)
+      With h(p) = sin(3p)/3, g = 0.0025, thrust = 0.001 and a unit time step this is exactly the standard
+      mountain-car map  v ← v + 0.001·a − 0.0025·cos(3p),  p ← p + v.  That map is the symplectic
+      (semi-implicit) Euler integrator: the velocity is updated first and the new velocity moves the car.
+      Energy bookkeeping, per step, with v̄ the mean of the old and new velocity:
+          kinetic ½v² + potential g·h(p) = start + engine work Σ thrust·a·v̄·Δt + wind work − losses + residual.
+      Losses (drag, the speed limiter, the wall) are booked exactly as the kinetic energy they remove, so the
+      residual is the integration error of the conservative part alone; it is bounded and of first order in Δt.
+
+   2. THE AGENT: exact discrete active inference on a grid (Parr, Pezzulo & Friston 2022, ch. 4 and 7).
+      Hidden states s: the nodes of a (position × velocity) grid, plus one absorbing state, "at the summit".
+      B(u): each node is moved by the physics for one decision interval (K steps under action u). Its image
+      is shared between the sixteen nearest nodes with cubic B-spline weights (mean exactly at the image, variance
+      one third of a cell squared in each direction, the same everywhere). That sharing is
+      the model's process noise; it makes every column of B a proper distribution that sums to one.
+      Outcomes o: on the clear levels the state is seen exactly (A is the identity, ambiguity is zero).
+      C: a prior over outcomes peaked at the summit: half its mass on the outcome "at the summit", the rest
+      falling off along the track as exp(−(p_o − p_goal)²/(2σ²)). No reward function.
+
+      Planning as inference. Expected free energy of a policy is G(π) = Σ_τ risk + ambiguity. With states
+      observed, beliefs after each step collapse to the observed state, so the sophisticated-inference
+      recursion (Friston, Da Costa, Hafner, Hesp & Parr 2021) closes on the grid:
+          G_T(s, u) = D_KL[B(·|s,u) ‖ C] + Σ_s′ B(s′|s,u) · G_{T−1}(s′),      G_T(s) = min_u G_T(s, u),   G_0 = 0,
+      which is backward induction (dynamic programming over beliefs that are points). The minimum takes
+      future choices at their best (the limit of high precision over later actions). If B is deterministic
+      the divergence at step τ is −ln C at the single predicted outcome, G(π) is a sum of −ln C along one
+      path, and min_π G is a shortest-path problem: with ambiguity gone, minimising expected free energy is
+      KL control (Parr, Pezzulo & Friston 2022, ch. 2, fig. 2.6). The test file checks the recursion against
+      enumeration of all 3^T policies with the library's evaluatePolicies.
+      The choice now: Q(u) = σ(−γ·G_T(s, ·)); the agent takes the most probable action.
+
+   3. FOG. On the foggy level the agent does not know where it started. Hidden states are a finite set of
+      hypotheses about the car, each moved by the exact physics; the outcome is a noisy reading of position
+      (wide noise in the fog, narrow on a lit stretch). Beliefs are updated by exact Bayes. Policies are scored
+      from the current belief: at each future step τ, risk D_KL[A·Q(s_τ|π) ‖ C] plus ambiguity E_Q[H[A(·|s)]].
+      That sum is exact for each policy considered; the policies considered are a stated family
+      (hold one action for n decision steps, then the other to the horizon). */
+const HILL = (() => {
+  const DT = 1;        // one physics step, in the units of the standard problem
+  const RATE = 30;     // physics steps per second of play (a setting)
+  const K = 3;         // physics steps per decision of the agent (a setting): ten decisions a second
+  const ACT = [-1, 0, 1];              // action index 0 push left, 1 coast, 2 push right
+  const ORDER = [1, 2, 0];             // tie-breaking order: coast, then towards the summit, then away
+
+  /* ── levels ── */
+  function findRoot(f, a, b) { let fa = f(a); for (let i = 0; i < 80; i++) { const m = 0.5 * (a + b), fm = f(m); if ((fm > 0) === (fa > 0)) { a = m; fa = fm; } else b = m; } return 0.5 * (a + b); }
+  function mkLevel(o) {
+    const L = Object.assign({ vmax: 0.07, drag: 0, g: 0.0025, thrust: 0.001, gust: 0, fog: null, windAcc: 0, windFrom: Infinity, windTo: -Infinity, limit: 20 }, o);
+    /* steady wind: a constant push (negative = headwind for a car going right) over a stretch, with smooth edges */
+    const sm = x => 1 / (1 + Math.exp(-x / 0.03));
+    L.wind = p => L.windAcc === 0 ? 0 : L.windAcc * sm(p - L.windFrom) * sm(L.windTo - p);
+    L.hmin = L.h(L.bottom); L.hgoal = L.h(L.goal);
+    /* potential energy per unit mass: height, plus the work the steady wind takes from a car moving right (the wind is a function of position only, so it has a potential) */
+    const NT = 1200, tab = new Float64Array(NT + 1), dpT = (L.pmax - L.pmin) / NT; for (let i = 1; i <= NT; i++) tab[i] = tab[i - 1] - L.wind(L.pmin + (i - 0.5) * dpT) * dpT;
+    L.V = p => { const x = Math.min(NT, Math.max(0, (p - L.pmin) / dpT)), i = Math.min(NT - 1, Math.floor(x)); return L.g * L.h(p) + tab[i] + (tab[i + 1] - tab[i]) * (x - i); };
+    L.Vmin = L.V(L.bottom); L.Vgoal = L.V(L.goal);
+    L.frac = p => (L.h(p) - L.hmin) / (L.hgoal - L.hmin);   // height as a fraction of the climb
+    return L;
+  }
+  const levels = [];
+  /* 1. Valley: the standard problem, unchanged. Summit flag at p = 0.5; crest of the hill at π/6. */
+  levels.push(mkLevel({ id: 'valley', name: 'Valley', blurb: 'the standard problem',
+    h: p => Math.sin(3 * p) / 3, dh: p => Math.cos(3 * p), pmin: -1.2, pmax: 0.6, goal: 0.5, bottom: -Math.PI / 6, start: -Math.PI / 6, limit: 15 }));
+  /* 2. Double valley: two dips with a ridge between them. */
+  { const k = 4.2, a = 0.15, b = 0.03, c = 0.03;
+    const h = p => a * Math.cos(k * p) + b * p + c * p * p, dh = p => -a * k * Math.sin(k * p) + b + 2 * c * p;
+    const bottom = findRoot(dh, -1.0, -0.5), goal = findRoot(dh, 1.3, 1.7);
+    levels.push(mkLevel({ id: 'double', name: 'Double valley', blurb: 'a ridge between two dips', h, dh, pmin: -1.45, pmax: goal + 0.08, goal, bottom, start: bottom, thrust: 0.0010, drag: 0.002, limit: 30 })); }
+  /* 3. False summit: a first crest, a dip behind it, then the real summit, which is higher. */
+  { const E = (x, c, w) => Math.exp(-(((x - c) / w) ** 2)), dE = (x, c, w) => -2 * (x - c) / (w * w) * E(x, c, w);
+    const h = p => -0.28 * Math.cos(1.8 * (p + 0.9)) + 0.16 * E(p, 0, 0.28) - 0.12 * E(p, 0.42, 0.22), dh = p => 0.504 * Math.sin(1.8 * (p + 0.9)) + 0.16 * dE(p, 0, 0.28) - 0.12 * dE(p, 0.42, 0.22);
+    const bottom = findRoot(dh, -1.2, -0.6), goal = findRoot(dh, 0.7, 1.0);
+    levels.push(mkLevel({ id: 'false', name: 'False summit', blurb: 'the first crest is not the top', h, dh, pmin: -1.7, pmax: goal + 0.08, goal, bottom, start: bottom, thrust: 0.0010, drag: 0.001, limit: 30 })); }
+  /* 4. Wind: the standard hill with a steady headwind on the upper slope and small seeded gusts. */
+  levels.push(mkLevel({ id: 'wind', name: 'Wind', blurb: 'a headwind on the upper slope',
+    h: p => Math.sin(3 * p) / 3, dh: p => Math.cos(3 * p), pmin: -1.2, pmax: Math.PI / 6 + 0.08, goal: Math.PI / 6, bottom: -Math.PI / 6, start: -Math.PI / 6,
+    windAcc: -0.00045, windFrom: -0.25, windTo: 9, gust: 0.00025, limit: 24 }));
+  /* 5. Fog: position is seen through noise except on a lit stretch of the far slope. */
+  { const k = 2.5, h = p => -0.3 * Math.cos(k * p), dh = p => 0.3 * k * Math.sin(k * p);
+    levels.push(mkLevel({ id: 'fog', name: 'Fog', blurb: 'position is uncertain',
+      h, dh, pmin: -Math.PI / k, pmax: Math.PI / k + 0.08, goal: Math.PI / k, bottom: 0, start: 0, thrust: 0.0010, drag: 0.001, g: 0.0025,
+      fog: { sigma: 0.6, sigmaLit: 0.02, lit: [-0.85, -0.5], startSpread: 0.22 }, limit: 30 })); }
+
+  /* ── physics: one symplectic Euler step with exact bookkeeping. st = {p, v, ...sums}. ── */
+  function newState(L, p, v) { const s = { p: p ?? L.start, v: v ?? 0, n: 0, fuel: 0, work: 0, wind: 0, loss: 0, hit: false }; s.E0 = energy(L, s); return s; }
+  function energy(L, s) { return 0.5 * s.v * s.v + L.g * L.h(s.p); }
+  function step(L, s, a, gustAcc, dt) {
+    dt = dt || DT; const Fa = L.thrust * a, Fg = -L.g * L.dh(s.p), Fw = L.wind(s.p) + (gustAcc || 0);
+    const v1 = s.v + (Fa + Fg + Fw) * dt, vbar = 0.5 * (s.v + v1);
+    s.work += Fa * vbar * dt; s.wind += Fw * vbar * dt;
+    let v2 = v1 * (1 - L.drag * dt); s.loss += 0.5 * (v1 * v1 - v2 * v2);
+    if (v2 > L.vmax) { s.loss += 0.5 * (v2 * v2 - L.vmax * L.vmax); v2 = L.vmax; } else if (v2 < -L.vmax) { s.loss += 0.5 * (v2 * v2 - L.vmax * L.vmax); v2 = -L.vmax; }
+    let p1 = s.p + v2 * dt;
+    if (p1 <= L.pmin) { p1 = L.pmin; s.loss += 0.5 * v2 * v2; v2 = 0; }          // the wall stops the car dead, as in the standard problem
+    if (p1 >= L.pmax) { p1 = L.pmax; s.loss += 0.5 * v2 * v2; v2 = 0; }
+    s.p = p1; s.v = v2; s.n++; s.fuel += Math.abs(a) * dt;
+    if (p1 >= L.goal) s.hit = true;
+    return s;
+  }
+  const residual = (L, s) => energy(L, s) - s.E0 - s.work - s.wind + s.loss;
+  /* Constant thrust a from rest: the largest height the car can reach, by energy alone (continuous time, no drag).
+     U(p) = g·h(p) − thrust·a·p is conserved; the car turns where U returns to its starting value. */
+  function climbByEnergy(L, p0, a) {
+    const U = p => L.g * L.h(p) - L.thrust * a * p - (a > 0 ? 0 : 0), U0 = U(p0); let p = p0, top = p0, barrier = -Infinity, reached = true;
+    const d = (a >= 0 ? 1 : -1) * 1e-4, end = a >= 0 ? L.goal : L.pmin;
+    for (p = p0 + d; (end - p) * d > 0; p += d) { const e = U(p) - U0; if (e > barrier) barrier = e; if (e > 1e-12) { reached = false; break; } top = p; }
+    return { reached, turn: top, barrier, fraction: L.frac(top) };
+  }
+
+  /* ── the grid and B ── */
+  function makeGrid(L, o = {}) {
+    const span = L.goal - L.pmin, NP = o.NP || Math.round(span / 0.018), NV = o.NV || 53;
+    /* velocity nodes run two cells past the speed limit on each side, so the sharing never folds at the limiter */
+    const dp = span / NP, dv = 2 * L.vmax / (NV - 5), v0 = -L.vmax - 2 * dv, N = NP * NV;
+    return { NP, NV, N, dp, dv, v0, pOf: i => L.pmin + i * dp, vOf: j => v0 + j * dv, spread: o.spread || 'spline' };
+  }
+  /* where one decision interval takes (p, v) under action index u, by the physics with the steady wind and no gusts */
+  const _im = { p: 0, v: 0, n: 0, fuel: 0, work: 0, wind: 0, loss: 0, hit: false };      // one scratch record: read it before the next call
+  function image(L, p, v, u) { const s = _im; s.p = p; s.v = v; s.hit = false; for (let k = 0; k < K; k++) { step(L, s, ACT[u]); if (s.hit) break; } return s; }
+  /* Share a point between grid nodes: writes S = 16 (index, weight) pairs; index N is the summit.
+     Each coordinate uses cubic B-spline weights on the four nearest nodes. They sum to one, their mean is exactly
+     the point, and their variance is one third of a cell squared wherever the point falls, so the noise is the
+     same everywhere (its entropy varies by about 0.002 nat with the offset; a two-node sharing would vary by ln 2). */
+  const S = 16, _ci = new Int32Array(4), _cw = new Float64Array(4), _ri = new Int32Array(4), _rw = new Float64Array(4);
+  function spline(x, n, idx, w, sumIndex) {          // nodes 0..n−1; below 0 folds onto node 0; at or above n goes to sumIndex (or folds onto n−1)
+    const i0 = Math.floor(x), f = x - i0, f2 = f * f, f3 = f2 * f;
+    const raw = [(1 - f) * (1 - f) * (1 - f) / 6, (4 - 6 * f2 + 3 * f3) / 6, (1 + 3 * f + 3 * f2 - 3 * f3) / 6, f3 / 6];
+    let m = 0; for (let k = 0; k < 4; k++) { let i = i0 - 1 + k; if (i < 0) i = 0; if (i >= n) i = sumIndex < 0 ? n - 1 : -1;
+      let at = -1; for (let j = 0; j < m; j++) if (idx[j] === i) at = j; if (at < 0) { at = m++; idx[at] = i; w[at] = 0; } w[at] += raw[k]; }
+    for (let j = m; j < 4; j++) { idx[j] = 0; w[j] = 0; } return m;
+  }
+  function share(Gd, L, p, v, hit, idx, w, at) {
+    const N = Gd.N; for (let k = 0; k < S; k++) { idx[at + k] = N; w[at + k] = 0; }
+    if (hit || p >= L.goal) { w[at] = 1; return; }
+    const x = (p - L.pmin) / Gd.dp, y = Math.min(Gd.NV - 1, Math.max(0, (v - Gd.v0) / Gd.dv));
+    if (Gd.spread === 'nearest') { const i = Math.round(x), j = Math.round(y); idx[at] = i >= Gd.NP ? N : i * Gd.NV + j; w[at] = 1; return; }
+    const mc = spline(x, Gd.NP, _ci, _cw, 1), mr = spline(y, Gd.NV, _ri, _rw, -1); let m = 0, top = 0;
+    for (let a = 0; a < mc; a++) { if (_ci[a] < 0) { top += _cw[a]; continue; } for (let b = 0; b < mr; b++) { idx[at + m] = _ci[a] * Gd.NV + _ri[b]; w[at + m] = _cw[a] * _rw[b]; m++; } }
+    if (top > 0) { idx[at + m] = N; w[at + m] = top; m++; }
+    if (m > S) throw new Error('share overflow');
+  }
+  /* C: a proper distribution over outcomes, peaked at the summit. The outcome "at the summit" holds a mass SUMMIT_MASS
+     (a setting); the rest is spread over track positions with a Gaussian fall-off of width σ from the flag, evenly over speeds. */
+  const SUMMIT_MASS = 0.5;
+  function logPrefs(Gd, L, sigma) {
+    const lnC = new Float64Array(Gd.N + 1); let z = 0;
+    for (let i = 0; i < Gd.NP; i++) { const d = Gd.pOf(i) - L.goal, c = -d * d / (2 * sigma * sigma); z += Gd.NV * Math.exp(c); for (let j = 0; j < Gd.NV; j++) lnC[i * Gd.NV + j] = c; }
+    const k = Math.log(1 - SUMMIT_MASS) - Math.log(z); for (let s = 0; s < Gd.N; s++) lnC[s] += k;
+    lnC[Gd.N] = Math.log(SUMMIT_MASS); return lnC;
+  }
+  /* risk of one step from a spread: D_KL[q ‖ C] over at most S outcomes */
+  function riskOf(idx, w, at, lnC) { let r = 0; for (let k = 0; k < S; k++) { const x = w[at + k]; if (x > 0) r += x * (Math.log(x) - lnC[idx[at + k]]); } return r; }
+  function expect(idx, w, at, f) { let r = 0; for (let k = 0; k < S; k++) { const x = w[at + k]; if (x > 0) r += x * f[idx[at + k]]; } return r; }
+
+  function makePlanner(L, o = {}) {
+    const Gd = makeGrid(L, o), N = Gd.N, Tmax = o.Tmax || 120, sigma = o.sigma || 0.35, gamma = o.gamma || 1;
+    const idx = [0, 1, 2].map(() => new Int32Array(S * (N + 1))), w = [0, 1, 2].map(() => new Float64Array(S * (N + 1)));
+    for (let u = 0; u < 3; u++) { for (let i = 0; i < Gd.NP; i++) for (let j = 0; j < Gd.NV; j++) { const s = i * Gd.NV + j, im = image(L, Gd.pOf(i), Gd.vOf(j), u); share(Gd, L, im.p, im.v, im.hit, idx[u], w[u], S * s); }
+      idx[u].fill(N, S * N, S * N + S); w[u].fill(0, S * N, S * N + S); w[u][S * N] = 1; }                                // the summit is absorbing
+    const P = { L, Gd, N, Tmax, sigma, gamma, idx, w, lnC: null, risk: null, G: null, U: null, extra: o.extra || null };
+    setPrefs(P, sigma);
+    return P;
+  }
+  /* (re)compute preferences and the whole table G_T(s), U_T(s) for T = 0..Tmax by backward induction */
+  function setPrefs(P, sigma) {
+    const { N, Tmax, idx, w } = P; P.sigma = sigma; P.lnC = logPrefs(P.Gd, P.L, sigma);
+    P.risk = [0, 1, 2].map(u => { const r = new Float64Array(N + 1); for (let s = 0; s <= N; s++) r[s] = riskOf(idx[u], w[u], S * s, P.lnC) + (P.extra ? P.extra[s] : 0); return r; });
+    P.G = [new Float64Array(N + 1)]; P.U = [new Uint8Array(N + 1).fill(1)];
+    for (let T = 1; T <= Tmax; T++) {
+      const prev = P.G[T - 1], g = new Float64Array(N + 1), act = new Uint8Array(N + 1);
+      for (let o = 0; o < 3; o++) { const u = ORDER[o], ix = idx[u], ww = w[u], rk = P.risk[u];
+        for (let s = 0, a = 0; s <= N; s++, a += S) {
+          const val = rk[s] + ww[a] * prev[ix[a]] + ww[a + 1] * prev[ix[a + 1]] + ww[a + 2] * prev[ix[a + 2]] + ww[a + 3] * prev[ix[a + 3]]
+            + ww[a + 4] * prev[ix[a + 4]] + ww[a + 5] * prev[ix[a + 5]] + ww[a + 6] * prev[ix[a + 6]] + ww[a + 7] * prev[ix[a + 7]]
+            + ww[a + 8] * prev[ix[a + 8]] + ww[a + 9] * prev[ix[a + 9]] + ww[a + 10] * prev[ix[a + 10]] + ww[a + 11] * prev[ix[a + 11]]
+            + ww[a + 12] * prev[ix[a + 12]] + ww[a + 13] * prev[ix[a + 13]] + ww[a + 14] * prev[ix[a + 14]] + ww[a + 15] * prev[ix[a + 15]];
+          if (o === 0 || val < g[s] - 1e-12) { g[s] = val; act[s] = u; } } }
+      P.G.push(g); P.U.push(act);
+    }
+    P.crit = null; return P;
+  }
+  /* G_T(s, u) for the car's actual (off-grid) state: the same recursion, with the state's own exact image */
+  const _i = new Int32Array(S), _w = new Float64Array(S);
+  function evalActions(P, p, v, T) {
+    T = Math.max(1, Math.min(P.Tmax, T | 0)); const prev = P.G[T - 1], G = [0, 0, 0], risk = [0, 0, 0];
+    for (let u = 0; u < 3; u++) { const im = image(P.L, p, v, u); share(P.Gd, P.L, im.p, im.v, im.hit, _i, _w, 0);
+      risk[u] = riskOf(_i, _w, 0, P.lnC); if (P.extra) risk[u] += expect(_i, _w, 0, P.extra);
+      G[u] = risk[u] + expect(_i, _w, 0, prev); }
+    let u = 1, best = Infinity; for (const k of ORDER) if (G[k] < best - 1e-12) { best = G[k]; u = k; }
+    return { G, risk, Q: AIF.policyPosterior(G, { gamma: P.gamma }), u, T };
+  }
+  /* the plan from (p, v) to horizon T: step k uses the table for the T − k steps that remain */
+  function plan(P, p, v, T) {
+    T = Math.max(1, Math.min(P.Tmax, T | 0)); const ps = [p], vs = [v], us = [], risk = []; let hit = -1, total = 0;
+    for (let k = 0; k < T; k++) { const e = evalActions(P, p, v, T - k), im = image(P.L, p, v, e.u);
+      us.push(e.u); risk.push(e.risk[e.u]); total += e.risk[e.u]; p = im.p; v = im.v; ps.push(p); vs.push(v);
+      if (im.hit) { hit = k + 1; const rs = -P.lnC[P.N]; for (let j = k + 1; j < T; j++) { risk.push(rs); total += rs; } break; } }
+    return { ps, vs, us, risk, total, hit, T };
+  }
+  const nodeOf = (P, p, v) => { const Gd = P.Gd, i = Math.min(Gd.NP - 1, Math.max(0, Math.round((p - P.L.pmin) / Gd.dp))), j = Math.min(Gd.NV - 1, Math.max(0, Math.round((v - Gd.v0) / Gd.dv))); return i * Gd.NV + j; };
+
+  /* ── fog: hidden states, the likelihood, exact filtering, and policies scored from a belief ──
+     In the fog the agent does not know where on the track it started. Its hidden state is one of M hypotheses,
+     each a car at a definite (position, velocity) that is moved by the same exact physics under the actions
+     taken (a deterministic B on this finite set of states; D is a discretised Gaussian over starting positions).
+     The outcome is a reading of position in one of NO bins, or "at the summit". A(o | s) is a discretised
+     Gaussian around the car's position: wide in the fog, narrow on the lit stretch. Because the true start is
+     drawn from D and the physics is the same, the model is the process that generates the data. */
+  function makeFog(L, o = {}) {
+    const f = L.fog, M = o.M || 31, NO = o.NO || 64, span = L.goal - L.pmin, dpo = span / NO, SUB = 4, NL = NO * SUB;
+    const pOf = j => L.pmin + (j + 0.5) * dpo;
+    /* likelihood columns on a fine lattice of positions (SUB per bin): Acol[l][j] = P(reading j | position at lattice point l) */
+    const Acol = new Float64Array(NL * NO), HA = new Float64Array(NL), lo = new Int32Array(NL), hi = new Int32Array(NL);
+    for (let l = 0; l < NL; l++) { const p = L.pmin + (l + 0.5) * span / NL, lit = p >= f.lit[0] && p <= f.lit[1], sg = lit ? f.sigmaLit : f.sigma; let z = 0, a = NO, b = -1;
+      for (let j = 0; j < NO; j++) { const d = (pOf(j) - p) / sg, x = Math.abs(d) > 4 ? 0 : Math.exp(-0.5 * d * d); Acol[l * NO + j] = x; z += x; if (x > 0) { if (j < a) a = j; b = j; } }
+      let H = 0; for (let j = a; j <= b; j++) { const x = Acol[l * NO + j] / z; Acol[l * NO + j] = x; if (x > 0) H -= x * Math.log(x); } HA[l] = H; lo[l] = a; hi[l] = b; }
+    const lat = p => Math.min(NL - 1, Math.max(0, Math.floor((p - L.pmin) / span * NL)));
+    /* preferences over readings: the same form as on the clear levels */
+    const lnC = new Float64Array(NO + 1); const setC = sigma => { let z = 0; for (let j = 0; j < NO; j++) { const d = pOf(j) - L.goal; lnC[j] = -d * d / (2 * sigma * sigma); z += Math.exp(lnC[j]); }
+      const k = Math.log(1 - SUMMIT_MASS) - Math.log(z); for (let j = 0; j < NO; j++) lnC[j] += k; lnC[NO] = Math.log(SUMMIT_MASS); F.sigma = sigma; };
+    /* D: starting positions on M evenly spaced points within ±2 prior widths of the valley floor, at rest */
+    const starts = [], D = []; for (let i = 0; i < M; i++) { const x = -2 + 4 * i / (M - 1); starts.push(L.start + x * f.startSpread); D.push(Math.exp(-0.5 * x * x)); }
+    const F = { L, M, NO, NL, dpo, pOf, Acol, HA, lo, hi, lat, lnC, setC, starts, D: AIF.normalise(D), gamma: o.gamma || 1, qo: new Float64Array(NO + 1), sigma: 0 };
+    setC(o.sigma || 0.35); return F;
+  }
+  /* dense A for a set of hypothesis states (rows: NO readings then the summit) — used for display and by the tests */
+  function fogA(F, ps) { const A = Array.from({ length: F.NO + 1 }, () => new Array(ps.length).fill(0));
+    ps.forEach((p, i) => { if (p >= F.L.goal) { A[F.NO][i] = 1; return; } const l = F.lat(p); for (let j = 0; j < F.NO; j++) A[j][i] = F.Acol[l * F.NO + j]; }); return A; }
+  /* one step of expected free energy for belief q over hypotheses at positions ps (typed arrays; the summit is p ≥ goal) */
+  function fogEfe(F, q, ps) {
+    const NO = F.NO, qo = F.qo, lnC = F.lnC, goal = F.L.goal; qo.fill(0); let amb = 0;
+    for (let i = 0; i < q.length; i++) { const x = q[i]; if (x < 1e-12) continue; if (ps[i] >= goal) { qo[NO] += x; continue; }
+      const l = F.lat(ps[i]), base = l * NO; amb += x * F.HA[l]; for (let j = F.lo[l]; j <= F.hi[l]; j++) qo[j] += x * F.Acol[base + j]; }
+    let risk = 0, Ho = 0, prag = 0; for (let o = 0; o <= NO; o++) { const x = qo[o]; if (x > 0) { const l = Math.log(x); risk += x * (l - lnC[o]); Ho -= x * l; prag += x * lnC[o]; } }
+    return { G: risk + amb, risk, ambiguity: amb, epistemic: Ho - amb, pragmatic: prag };
+  }
+  /* exact Bayes over hypotheses for reading o: q′(i) ∝ q(i)·P(o | p_i) */
+  function fogUpdate(F, q, ps, o) { const NO = F.NO, post = new Float64Array(q.length); let ev = 0;
+    for (let i = 0; i < q.length; i++) { const like = ps[i] >= F.L.goal ? (o === NO ? 1 : 0) : (o === NO ? 0 : F.Acol[F.lat(ps[i]) * NO + o]); post[i] = q[i] * like; ev += post[i]; }
+    for (let i = 0; i < q.length; i++) post[i] /= ev; return { posterior: post, evidence: ev, surprise: -Math.log(ev) }; }
+  function fogObserve(F, p, rnd) { if (p >= F.L.goal) return F.NO; const base = F.lat(p) * F.NO; let r = rnd(), c = 0; for (let j = 0; j < F.NO; j++) { c += F.Acol[base + j]; if (r < c) return j; } return F.hi[F.lat(p)]; }
+  function beliefStats(F, q, ps) { let m = 0, z = 0, H = 0, top = 0, best = 0; for (let i = 0; i < q.length; i++) { const x = q[i]; if (x > q[best]) best = i; if (x > 0) H -= x * Math.log(x); if (ps[i] >= F.L.goal) { top += x; continue; } m += x * ps[i]; z += x; }
+    m = z > 0 ? m / z : F.L.goal; let v = 0; for (let i = 0; i < q.length; i++) if (ps[i] < F.L.goal) v += q[i] * (ps[i] - m) * (ps[i] - m);
+    return { meanP: m, sdP: Math.sqrt(z > 0 ? v / z : 0), H, summit: top, map: best }; }
+  /* the policy family: hold a₁ for n decision steps, then a₂ to the horizon (a₁ ≠ a₂ ∈ {left, right}), plus the three constant policies */
+  const SWITCH = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 27, 33, 40, 48];
+  const FOG_CAP = 60;
+  function fogPolicies(T) { const out = [[0, T, 0], [1, T, 1], [2, T, 2]]; for (const n of SWITCH) if (n < T) { out.push([0, n, 2]); out.push([2, n, 0]); } return out; }
+  const actionAt = (pol, k) => (k < pol[1] ? pol[0] : pol[2]);
+  /* where one hypothesis goes under a policy of the family */
+  function fogPath(L, p, v, pol, T) { const ps = [p], vs = [v]; let hit = -1; for (let k = 0; k < T; k++) { const im = image(L, p, v, actionAt(pol, k)); p = im.p; v = im.v; ps.push(p); vs.push(v); if (im.hit) { hit = k + 1; break; } } return { ps, vs, hit, T }; }
+  function moveAll(L, ps, vs, u, q) { for (let i = 0; i < ps.length; i++) { if (ps[i] >= L.goal || (q && q[i] < 1e-12)) continue; const im = image(L, ps[i], vs[i], u); ps[i] = im.hit ? L.goal : im.p; vs[i] = im.v; } }
+  /* Score every policy in the family from belief q over hypotheses now at (ps, vs): G(π) = Σ_τ risk + ambiguity, exactly.
+     mode 'risk' leaves the ambiguity term out (KL control), for comparison. */
+  function fogEvaluate(F, q, ps0, vs0, T, o = {}) {
+    T = Math.max(1, Math.min(FOG_CAP, T | 0)); const L = F.L, pol = fogPolicies(T), mode = o.mode || 'full', res = [];
+    const term = (ps) => { const e = fogEfe(F, q, ps); if (mode === 'risk') e.G = e.risk; return e; };
+    for (const a1 of [0, 1, 2]) {
+      const need = new Map(); for (const x of pol) if (x[0] === a1) need.set(x[1], x);
+      const ps = Float64Array.from(ps0), vs = Float64Array.from(vs0), steps = []; let cum = 0, cr = 0, ca = 0, ce = 0;
+      for (let k = 1; k <= T; k++) { moveAll(L, ps, vs, a1, q); const e = term(ps); cum += e.G; cr += e.risk; ca += e.ambiguity; ce += e.epistemic; steps.push(e.risk, e.ambiguity);
+        const x = need.get(k); if (!x) continue;
+        if (k === T) { res.push({ policy: x, G: cum, risk: cr, ambiguity: ca, epistemic: ce, steps: steps.slice() }); continue; }
+        const p2 = Float64Array.from(ps), v2 = Float64Array.from(vs), st2 = steps.slice(); let g2 = cum, r2 = cr, a2 = ca, e2s = ce;
+        for (let j = k + 1; j <= T; j++) { moveAll(L, p2, v2, x[2], q); const e2 = term(p2); g2 += e2.G; r2 += e2.risk; a2 += e2.ambiguity; e2s += e2.epistemic; st2.push(e2.risk, e2.ambiguity); }
+        res.push({ policy: x, G: g2, risk: r2, ambiguity: a2, epistemic: e2s, steps: st2 }); }
+    }
+    let best = 0; for (let i = 1; i < res.length; i++) if (res[i].G < res[best].G - 1e-12) best = i;
+    const Qpi = AIF.policyPosterior(res.map(r => r.G), { gamma: F.gamma }), Q = [0, 0, 0]; res.forEach((r, i) => { Q[r.policy[0]] += Qpi[i]; });
+    const Gu = [Infinity, Infinity, Infinity]; res.forEach(r => { if (r.G < Gu[r.policy[0]]) Gu[r.policy[0]] = r.G; });
+    return { policies: res, best, u: res[best].policy[0], Q, G: Gu, T };
+  }
+
+  /* ── a game: one attempt at one level. All randomness comes from the seed. ── */
+  function createGame(o) {
+    const L = levels[o.level], P = o.planner, g = { L, P, level: o.level, mode: o.mode || 'agent', T: o.horizon || 60, seed: o.seed || 1, efeMode: o.efeMode || 'full',
+      acc: 0, a: 0, u: 1, done: false, reached: false, trace: [], input: [], decision: null, planned: null, F: null, q: null, hp: null, hv: null, obs: -1, bel: null, wantPlan: !!o.wantPlan,
+      firstRight: 0, firstDone: false, everLeft: false, nRight: 0, nLeft: 0, maxFrac: 0, litSteps: 0, fogSteps: 0, limit: Math.round((o.limit || L.limit) * RATE) };
+    g.rGust = AIF.rng(g.seed * 7919 + 13); g.rObs = AIF.rng(g.seed * 104729 + 71); const r0 = AIF.rng(g.seed * 31 + 5);
+    let p0 = L.start;
+    if (L.fog && !o.clear) { const F = g.F = o.fog || makeFog(L); g.truth = o.truth ?? AIF.sample(F.D, r0); p0 = F.starts[g.truth];      // the true start is drawn from D
+      g.q = Float64Array.from(o.prior || F.D); g.hp = Float64Array.from(F.starts); g.hv = new Float64Array(F.M); g.bel = beliefStats(F, g.q, g.hp); }
+    g.s = newState(L, p0, 0); g.trace.push(g.s.p, g.s.v);
+    return g;
+  }
+  function decide(g, input) {
+    const L = g.L, P = g.P, s = g.s, F = g.F;
+    if (F) { if (s.n > 0) moveAll(L, g.hp, g.hv, g.u);                                    // every hypothesis moves under the action just held
+      g.obs = fogObserve(F, s.p, g.rObs); const f = fogUpdate(F, g.q, g.hp, g.obs); g.q = f.posterior; g.surprise = f.surprise; g.bel = beliefStats(F, g.q, g.hp); }
+    if (g.mode === 'agent') {
+      if (F) { const e = fogEvaluate(F, g.q, g.hp, g.hv, g.T, { mode: g.efeMode }); g.decision = e; g.u = e.u; if (g.wantPlan) g.planned = fogPath(L, g.hp[g.bel.map], g.hv[g.bel.map], e.policies[e.best].policy, e.T); }
+      else { const e = evalActions(P, s.p, s.v, g.T); g.decision = e; g.u = e.u; if (g.wantPlan) g.planned = plan(P, s.p, s.v, g.T); }
+    } else {
+      g.u = input + 1;
+      if (g.wantPlan) { if (F) { const e = g.decision = fogEvaluate(F, g.q, g.hp, g.hv, g.T, { mode: g.efeMode }); g.planned = fogPath(L, g.hp[g.bel.map], g.hv[g.bel.map], e.policies[e.best].policy, e.T); } else if (P) { g.decision = evalActions(P, s.p, s.v, g.T); g.planned = plan(P, s.p, s.v, g.T); } }
+    }
+  }
+  function tick(g, input) {              // one physics step. input ∈ {−1, 0, +1} is used when a person drives.
+    if (g.done) return g; const L = g.L, s = g.s; input = input | 0;
+    if (s.n % K === 0) decide(g, input);
+    const a = g.mode === 'agent' || g.F ? ACT[g.u] : input; g.a = a;               // in the fog a person's choice is held for the decision interval, so every hypothesis moves exactly as the car does
+    const gust = L.gust ? L.gust * (g.rGust() * 2 - 1) : 0;
+    step(L, s, a, gust); g.trace.push(s.p, s.v); g.input.push(a);
+    if (a > 0) { g.nRight++; if (!g.firstDone) g.firstRight++; } else { if (g.nRight > 0) g.firstDone = true; if (a < 0) { g.nLeft++; g.everLeft = true; } }
+    const fr = L.frac(s.p); if (fr > g.maxFrac && s.p > L.bottom) g.maxFrac = fr;
+    if (L.fog) { if (s.p >= L.fog.lit[0] && s.p <= L.fog.lit[1]) g.litSteps++; else g.fogSteps++; }
+    if (s.hit) { g.done = true; g.reached = true; }
+    else if (s.n >= g.limit) g.done = true;
+    return g;
+  }
+  /* advance by elapsed time with a fixed internal step, so play does not depend on the refresh rate */
+  function advance(g, seconds, input) { g.acc += seconds * RATE; let n = 0; while (g.acc >= 1 - 1e-9 && !g.done && n < 12) { g.acc -= 1; tick(g, typeof input === 'function' ? input(g.s.n) : input); n++; } if (g.acc > 3) g.acc = 0; return n; }
+  const seconds = n => n / RATE;
+  function result(g) { return { reached: g.reached, steps: g.s.n, time: seconds(g.s.n), fuel: seconds(g.s.fuel), maxFrac: Math.min(1, g.maxFrac), litSteps: g.litSteps, level: g.level }; }
+  function runAgent(level, P, T, o = {}) { const g = createGame(Object.assign({ level, planner: P, horizon: T, mode: 'agent' }, o)); while (!g.done) tick(g, 0); const r = result(g); if (o.keep) r.game = g; return r; }
+  function runScript(level, script, o = {}) { const g = createGame(Object.assign({ level, mode: 'you' }, o)); while (!g.done) tick(g, script(g.s.n, g.s)); const r = result(g); r.game = g; return r; }
+
+  /* the critical horizons, by computation:
+       flip  = the shortest horizon at which the first action from rest at the start is "away from the summit";
+       reach = the shortest horizon at which the agent, replanning at every step, gets to the summit in the time allowed. */
+  function critical(P, level, o = {}) {
+    if (P.crit && !o.force) return P.crit; const L = P.L; let flip = 0, reach = 0, flipHolds = true, reachHolds = true; const first = [];
+    for (let T = 1; T <= P.Tmax; T++) { const u = evalActions(P, L.start, 0, T).u; first.push(u); if (u === 0) { if (!flip) flip = T; } else if (flip) flipHolds = false; }
+    /* patch = the shortest horizon at which some node near the valley floor (within 0.3 of it, slower than 0.02) says "push away" */
+    let patch = 0; const Gd = P.Gd; for (let T = 1; T <= P.Tmax && !patch; T++) for (let s = 0; s < P.N && !patch; s++) if (P.U[T][s] === 0 && Math.abs(Gd.pOf((s / Gd.NV) | 0) - L.bottom) < 0.3 && Math.abs(Gd.vOf(s % Gd.NV)) < 0.02) patch = T;
+    const times = [], fuels = [], fracs = [];
+    for (let T = 1; T <= P.Tmax; T++) { const r = runAgent(level, P, T, { seed: o.seed || 1, clear: true }); times.push(r.reached ? r.time : NaN); fuels.push(r.fuel); fracs.push(r.maxFrac); if (r.reached) { if (!reach) reach = T; } else if (reach) reachHolds = false; }
+    let best = 0; for (let T = 1; T <= P.Tmax; T++) if (times[T - 1] === times[T - 1] && (!best || times[T - 1] < times[best - 1])) best = T;
+    let flipEnd = 0; if (flip) { flipEnd = flip; while (flipEnd < P.Tmax && first[flipEnd] === 0) flipEnd++; }
+    return (P.crit = { patch, flip, flipEnd, reach, flipHolds, reachHolds, first, times, fuels, fracs, best, bestTime: best ? times[best - 1] : NaN });
+  }
+  /* medals: multiples of a par time (the multiples are settings) */
+  const MEDAL = [['gold', 1.15], ['silver', 1.5], ['bronze', 2.2]];
+  function medal(time, par) { if (!(time > 0) || !(par > 0)) return ''; for (const [name, k] of MEDAL) if (time <= par * k + 1e-9) return name; return ''; }
+  /* one line about an attempt, every number taken from the run */
+  function summarise(r, g, ref) {
+    const pct = x => Math.round(100 * x) + '%', s1 = x => x.toFixed(1) + ' s', L = g.L;
+    const agent = ref && ref.reached ? ref.time : NaN, how = L.id === 'valley' || L.id === 'wind' || L.id === 'fog' ? 'rolling back first' : 'rocking to build momentum first';
+    if (r.reached) { const m = medal(r.time, agent); return `You reached the summit in ${s1(r.time)} with ${s1(r.fuel)} of thrust` + (agent === agent ? `; the agent's plan takes ${s1(agent)}` : '') + (m ? ` (${m} medal).` : '.'); }
+    const held = seconds(g.firstRight), total = g.s.n || 1;
+    if (!g.everLeft && g.nRight / total > 0.6) return `You held right for ${s1(seconds(g.nRight))} and stalled at ${pct(r.maxFrac)} of the height` + (agent === agent ? `; ${how} would have reached the top in ${s1(agent)}.` : '.');
+    if (g.nRight + g.nLeft === 0) return `You coasted for ${s1(r.time)} and stayed at ${pct(r.maxFrac)} of the height` + (agent === agent ? `; the agent's plan reaches the top in ${s1(agent)}.` : '.');
+    return `You reached ${pct(r.maxFrac)} of the height in ${s1(r.time)}` + (agent === agent ? `; the agent's plan reaches the top in ${s1(agent)}.` : '.') + (held > 0 && !g.everLeft ? '' : '');
+  }
+  return { AIF, DT, RATE, K, ACT, levels, newState, energy, step, residual, climbByEnergy, makeGrid, image, share, S, SUMMIT_MASS, makePlanner, setPrefs, evalActions, plan, nodeOf,
+    makeFog, fogA, fogEfe, fogUpdate, fogObserve, beliefStats, fogPolicies, fogEvaluate, actionAt, fogPath, moveAll, SWITCH, FOG_CAP,
+    createGame, tick, advance, result, runAgent, runScript, critical, medal, MEDAL, summarise, seconds };
+})();
+if (typeof window !== 'undefined') window.HILL = HILL;
+if (typeof module !== 'undefined') module.exports = HILL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers come from HILL (the model block). */
+(() => {
+  'use strict';
+  const H = window.HILL, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), stage = $('stage');
+  const COL = { ink: '#f1eee9', dim: 'rgba(241,238,233,.55)', faint: 'rgba(241,238,233,.22)', hair: 'rgba(241,238,233,.12)', glass: '#0b0d10',
+    blue: '#8fbde6', gold: '#e0bd55', red: '#e8704e', violet: '#b3a3e2', green: '#86cdae' };
+  const MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace", SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SIG_MIN = 0.08, SIG_MAX = 1.5, sigOf = x => SIG_MIN * Math.pow(SIG_MAX / SIG_MIN, x / 100);
+  const DEFAULT_SIGMA = 0.35, prefOfSigma = s => Math.round(100 * Math.log(s / SIG_MIN) / Math.log(SIG_MAX / SIG_MIN));
+  const SEED = 1, FOG_T = 40;
+
+  const S = { level: 0, mode: 'agent', T: 60, greedy: false, sigma: DEFAULT_SIGMA, beliefs: true, playing: !reduced, sound: false,
+    P: null, F: null, crit: null, game: null, phase: 'run', input: 0, keys: { l: false, r: false }, pad: 0, touch: 0, doneAt: 0, banner: '', bannerSub: '', medal: '',
+    best: [null, null, null, null, null], par: [null, null, null, null, null], lastRun: null, t: 0, quality: 1, slow: 0, visible: true, onscreen: true, mapKey: '', fogStart: null };
+  window.__HILL_VIEW = S;
+  const L = () => H.levels[S.level], horizon = () => (S.greedy ? 1 : S.T);
+  const fmt = (x, d = 2) => (x === x && isFinite(x) ? x.toFixed(d) : '–');
+
+  /* ── planner for the current level; par times for every level are worked out in the background ── */
+  function buildPlanner() {
+    S.P = H.makePlanner(L(), { sigma: S.sigma }); S.crit = H.critical(S.P, S.level, { seed: SEED });
+    S.F = L().fog ? H.makeFog(L(), { sigma: S.sigma }) : null; S.mapKey = '';
+    if (S.sigma === DEFAULT_SIGMA && !L().fog && !S.par[S.level]) setPar(S.level, S.crit);
+  }
+  function setPar(i, c) { if (c.best) S.par[i] = { time: c.bestTime, fuel: c.fuels[c.best - 1] / H.RATE, T: c.best }; renderScores(); }
+  const jobs = []; let jobTimer = 0;
+  function pump() { jobTimer = 0; const j = jobs.shift(); if (j) { try { j(); } catch (e) { console.error(e); } } if (jobs.length) jobTimer = setTimeout(pump, 60); }
+  function queue(fn) { jobs.push(fn); if (!jobTimer) jobTimer = setTimeout(pump, 200); }
+  function queuePars() {
+    H.levels.forEach((lv, i) => { if (lv.fog) {
+        /* the fog agent's own run, stepped a little at a time */
+        let g = null; const stepJob = () => { if (!g) g = H.createGame({ level: i, mode: 'agent', horizon: FOG_T, seed: SEED, fog: H.makeFog(lv, { sigma: DEFAULT_SIGMA }) });
+          const t0 = performance.now(); while (!g.done && performance.now() - t0 < 8) H.tick(g, 0);
+          if (!g.done) queue(stepJob); else { const r = H.result(g); if (r.reached) S.par[i] = { time: r.time, fuel: r.fuel, T: FOG_T }; renderScores(); } };
+        queue(stepJob);
+      } else queue(() => { if (S.par[i]) return; const P = H.makePlanner(lv, { sigma: DEFAULT_SIGMA }); setPar(i, H.critical(P, i, { seed: SEED })); }); });
+  }
+
+  /* ── a new attempt ── */
+  function newGame(keepPhase) {
+    const wantPlan = S.mode !== 'you' || S.beliefs;
+    S.game = H.createGame({ level: S.level, planner: S.P, fog: S.F, mode: S.mode === 'agent' ? 'agent' : 'you', horizon: L().fog ? Math.min(horizon(), H.FOG_CAP) : horizon(), seed: SEED, wantPlan });
+    S.phase = S.mode === 'agent' ? 'run' : 'ready'; S.banner = ''; S.bannerSub = ''; S.medal = ''; S.doneAt = 0;
+    ensureDecision(); refreshRead(true);
+  }
+  /* fill in the agent's evaluation of the present state when the game has not just computed it (before the first step, after a dial moves) */
+  function ensureDecision() {
+    const g = S.game; if (!g || g.done) return; const T = L().fog ? Math.min(horizon(), H.FOG_CAP) : horizon(); g.T = T;
+    if (S.mode === 'you' && !S.beliefs) { g.wantPlan = false; return; } g.wantPlan = true;
+    if (g.F) { const e = H.fogEvaluate(g.F, g.q, g.hp, g.hv, T); g.decision = e; g.planned = H.fogPath(L(), g.hp[g.bel.map], g.hv[g.bel.map], e.policies[e.best].policy, e.T); }
+    else { g.decision = H.evalActions(S.P, g.s.p, g.s.v, T); g.planned = H.plan(S.P, g.s.p, g.s.v, T); }
+  }
+
+  /* ── words ── */
+  const secs = n => (n / 10).toFixed(1) + ' s';
+  function critSentence() {
+    const c = S.crit, T = horizon(), lv = L(), parts = [];
+    const who = lv.fog ? 'A car that could see through the fog' : 'The agent';
+    if (c.reach) parts.push(`${who} first reaches the summit when it looks ${c.reach} steps ahead (${secs(c.reach)}).`);
+    else parts.push(`${who} does not reach the summit at any horizon up to ${S.P.Tmax} steps.`);
+    const t = c.times[T - 1];
+    if (t === t) parts.push(`At the present horizon of ${T} it takes ${t.toFixed(1)} s.`);
+    else parts.push(`At the present horizon of ${T} it ${T === 1 ? 'pushes towards the flag at every moment and ' : ''}gets no higher than ${Math.round(100 * Math.min(1, c.fracs[T - 1]))}% of the climb.`);
+    if (c.patch) parts.push(`A patch of "push away" first appears near the valley floor at a horizon of ${c.patch}.`);
+    if (c.flip && c.flipHolds) parts.push(`From ${c.flip} steps its first push from rest is away from the summit.`);
+    else if (c.flip) parts.push(`Its first push from rest is away from the summit for horizons ${c.flip} to ${c.flipEnd}; from ${c.flipEnd + 1} it finds a quicker plan that begins with a short push towards the flag and then rolls back.`);
+    else parts.push('At every horizon its first push from rest is towards the flag; the push away comes after that first swing.');
+    return parts.join(' ');
+  }
+  function fogSentence() { const g = S.game; if (!g || !g.F) return ''; const b = g.bel;
+    return ` In the fog the agent holds ${g.F.M} hypotheses about where it is; its belief is centred ${fmt(b.meanP - L().bottom, 2)} from the valley floor, give or take ${fmt(b.sdP, 2)}.`; }
+  function say(txt) { const el = $('say'); if (el.textContent !== txt) el.textContent = txt; }
+  function announce() {
+    const lv = L(); let lead = '';
+    if (S.mode === 'agent') lead = `The agent is driving level ${S.level + 1}, ${lv.name}, looking ${horizon()} steps ahead. `;
+    else if (S.mode === 'coach') lead = `You are driving level ${S.level + 1}, ${lv.name}; the gold path is the agent's plan from where you are. `;
+    else lead = `You are driving level ${S.level + 1}, ${lv.name}. `;
+    say(lead + critSentence() + (lv.fog ? fogSentence() : ''));
+    cv.setAttribute('aria-label', `Hill, level ${S.level + 1}, ${lv.name}: ${lv.blurb}. A car on a track with a flag at the summit; below, a plot of position against velocity. ` + lead + critSentence());
+  }
+
+  /* ── read-outs ── */
+  const setText = (id, t) => { const el = $(id); if (el && el.textContent !== t) el.textContent = t; };
+  function refreshRead(force) {
+    const g = S.game, lv = L(), d = g && g.decision, T = horizon();
+    setText('rT', `${lv.fog ? Math.min(T, H.FOG_CAP) : T} steps · ${secs(lv.fog ? Math.min(T, H.FOG_CAP) : T)}`);
+    if (d) { setText('rQ0', fmt(d.Q[0], 3)); setText('rQ1', fmt(d.Q[1], 3)); setText('rQ2', fmt(d.Q[2], 3)); setText('rG', fmt(Math.min(d.G[0], d.G[1], d.G[2]), 1) + ' nats'); }
+    else { ['rQ0', 'rQ1', 'rQ2', 'rG'].forEach(id => setText(id, '–')); }
+    setText('rCrit', S.crit.reach ? `${S.crit.reach} steps · ${secs(S.crit.reach)}` : 'none');
+    if (g) {
+      if (g.F) setText('rPos', `${fmt(g.bel.meanP, 2)} ± ${fmt(g.bel.sdP, 2)}`); else setText('rPos', `${fmt(g.s.p, 2)} (seen exactly)`);
+      const e = 1000 * (0.5 * g.s.v * g.s.v + lv.V(g.s.p) - lv.Vmin), need = 1000 * (lv.Vgoal - lv.Vmin);
+      setText('rE', `${fmt(e, 2)} / ${fmt(need, 2)} ×10⁻³`);
+    }
+    if (force) { setText('horOut', S.greedy ? '1 step (greedy)' : `${S.T} steps · ${secs(S.T)}`); setText('prefOut', `σ = ${S.sigma.toFixed(2)}`); }
+  }
+  function renderScores() {
+    const tb = $('scores').tBodies[0]; let html = '';
+    H.levels.forEach((lv, i) => { const b = S.best[i], p = S.par[i];
+      html += `<tr${i === S.level ? ' class="cur"' : ''}><th scope="row">${i + 1} ${lv.name}</th><td>${b ? `${b.time.toFixed(2)} s<small>fuel ${b.fuel.toFixed(1)} s${b.medal ? ' · ' + b.medal : ''}</small>` : '–'}</td><td>${p ? `${p.time.toFixed(2)} s<small>fuel ${p.fuel.toFixed(1)} s · T ${p.T}</small>` : '…'}</td></tr>`; });
+    if (tb.innerHTML !== html) tb.innerHTML = html;
+    const p = S.par[S.level];
+    $('medals').textContent = p ? `Medals on this level: gold within ${(p.time * H.MEDAL[0][1]).toFixed(1)} s, silver ${(p.time * H.MEDAL[1][1]).toFixed(1)} s, bronze ${(p.time * H.MEDAL[2][1]).toFixed(1)} s (${H.MEDAL.map(m => m[1]).join(', ')} times the agent's best; the multiples are settings). Fuel is seconds of thrust.` : 'The agent\'s best time on each level is being worked out.';
+  }
+  function refreshMaths() {
+    const g = S.game, lv = L(); if (!g) return; const s = g.s, a = g.a, e = H.energy(lv, s);
+    const acc = lv.thrust * a - lv.g * lv.dh(s.p) + lv.wind(s.p) - lv.drag * s.v, k = 1000;
+    setText('eq1', `k·a = ${fmt(k * lv.thrust * a, 3)}   −g·h′(p) = ${fmt(-k * lv.g * lv.dh(s.p), 3)}   w(p) = ${fmt(k * lv.wind(s.p), 3)}   −c·v = ${fmt(-k * lv.drag * s.v, 3)}   sum = ${fmt(k * acc, 3)}   (all ×10⁻³ per step²)   p = ${fmt(s.p, 3)}, v = ${fmt(k * s.v, 2)} ×10⁻³`);
+    setText('eq2', `½v² = ${fmt(k * 0.5 * s.v * s.v, 4)}   g·h = ${fmt(k * lv.g * lv.h(s.p), 4)}   E₀ = ${fmt(k * s.E0, 4)}   W engine = ${fmt(k * s.work, 4)}   W wind = ${fmt(k * s.wind, 4)}   L = ${fmt(k * s.loss, 4)}   ε = ${fmt(k * H.residual(lv, s), 4)}   (×10⁻³)`);
+    const d = g.decision;
+    if (d && !g.F) { setText('eq3', `T = ${d.T}   risk of the next step: left ${fmt(d.risk[0], 2)}, coast ${fmt(d.risk[1], 2)}, right ${fmt(d.risk[2], 2)}   G_T: left ${fmt(d.G[0], 2)}, coast ${fmt(d.G[1], 2)}, right ${fmt(d.G[2], 2)} nats`);
+      setText('eq4', `γ = ${S.P.gamma}   Q(left) = ${fmt(d.Q[0], 4)}   Q(coast) = ${fmt(d.Q[1], 4)}   Q(right) = ${fmt(d.Q[2], 4)}`); }
+    else if (!g.F) { setText('eq3', 'Turn on Show beliefs, or let the agent drive, to see the values.'); setText('eq4', 'Turn on Show beliefs, or let the agent drive, to see the values.'); }
+    if (g.F && d) { const b = d.policies[d.best], nm = ['left', 'coast', 'right'];
+      setText('eq3', 'On the foggy level the agent scores policies from its belief; see the last equation.');
+      setText('eq4', `γ = ${g.F.gamma}   Q(first action left) = ${fmt(d.Q[0], 4)}   coast ${fmt(d.Q[1], 4)}   right ${fmt(d.Q[2], 4)}`);
+      setText('eq5', `now: ${d.policies.length} policies to T = ${d.T}; best: ${nm[b.policy[0]]} for ${Math.min(b.policy[1], d.T)} steps${b.policy[1] < d.T ? ', then ' + nm[b.policy[2]] : ''}   risk ${fmt(b.risk, 1)} + ambiguity ${fmt(b.ambiguity, 1)} = G ${fmt(b.G, 1)} nats   belief entropy ${fmt(g.bel.H, 2)} nats   last reading's surprise ${fmt(g.surprise, 2)} nats`);
+    } else if (S.fogStart) { const f = S.fogStart; setText('eq5', `at the start of the foggy level: ${f.n} policies to T = ${f.T}; best: risk ${fmt(f.risk, 1)} + ambiguity ${fmt(f.amb, 1)} = G ${fmt(f.G, 1)} nats   belief entropy ${fmt(f.H, 2)} nats   (go to level 5 for live values)`); }
+    const c = H.climbByEnergy(H.levels[0], H.levels[0].start, 1); setText('eqClimb', Math.round(100 * c.fraction) + '%');
+    setText('aboutGrid', `${S.P.Gd.NP} × ${S.P.Gd.NV}`);
+  }
+
+  /* ── sound: a square wave whose pitch follows the car's speed ── */
+  let AC = null, osc = null, gain = null;
+  function soundOn() { try { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); osc = AC.createOscillator(); gain = AC.createGain(); osc.type = 'square'; osc.frequency.value = 60; gain.gain.value = 0; osc.connect(gain); gain.connect(AC.destination); osc.start(); } if (AC.state === 'suspended') AC.resume(); } catch (e) { /* no audio */ } }
+  function soundTick() { if (!AC || !gain) return; const g = S.game, on = S.sound && S.playing && S.phase === 'run' && g && !g.done;
+    const speed = g ? Math.abs(g.s.v) / L().vmax : 0, target = on ? (g.a !== 0 ? 0.035 : 0.012) : 0;
+    try { gain.gain.setTargetAtTime(target, AC.currentTime, 0.04); osc.frequency.setTargetAtTime(48 + 300 * speed + (g && g.a !== 0 ? 24 : 0), AC.currentTime, 0.05); } catch (e) { /* ignore */ } }
+  function blip(up) { if (!AC || !S.sound) return; try { const o = AC.createOscillator(), g2 = AC.createGain(), t = AC.currentTime; o.type = 'square'; o.frequency.setValueAtTime(up ? 440 : 196, t); o.frequency.setValueAtTime(up ? 660 : 147, t + 0.09); if (up) o.frequency.setValueAtTime(880, t + 0.18);
+      g2.gain.setValueAtTime(0.05, t); g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.34); o.connect(g2); g2.connect(AC.destination); o.start(t); o.stop(t + 0.36); } catch (e) { /* ignore */ } }
+
+  /* ── end of an attempt ── */
+  function finish() {
+    const g = S.game, r = H.result(g), par = S.par[S.level]; S.phase = 'done'; S.doneAt = S.t; S.lastRun = r;
+    if (S.mode === 'agent') {
+      S.banner = r.reached ? `SUMMIT  ${r.time.toFixed(2)} s` : 'OUT OF TIME'; S.bannerSub = r.reached ? `fuel ${r.fuel.toFixed(1)} s · horizon ${g.T}` : `no higher than ${Math.round(100 * r.maxFrac)}% of the climb · horizon ${g.T}`;
+      say((r.reached ? `The agent reached the summit in ${r.time.toFixed(1)} s with ${r.fuel.toFixed(1)} s of thrust, looking ${g.T} steps ahead. ` : `Looking ${g.T} ${g.T === 1 ? 'step' : 'steps'} ahead, the agent got no higher than ${Math.round(100 * r.maxFrac)}% of the climb in ${r.time.toFixed(0)} s. `) + critSentence() + (g.F ? ` It spent ${(g.litSteps / H.RATE).toFixed(1)} s on the lit stretch.` : ''));
+    } else {
+      const ref = par ? { reached: true, time: par.time } : null, line = H.summarise(r, g, ref); S.medal = r.reached && par ? H.medal(r.time, par.time) : '';
+      S.banner = r.reached ? `SUMMIT  ${r.time.toFixed(2)} s` : 'OUT OF TIME'; S.bannerSub = r.reached ? (S.medal ? S.medal.toUpperCase() + ' MEDAL · ' : '') + `fuel ${r.fuel.toFixed(1)} s` : `${Math.round(100 * r.maxFrac)}% of the climb`;
+      if (r.reached) { const b = S.best[S.level]; if (!b || r.time < b.time) S.best[S.level] = { time: r.time, fuel: r.fuel, medal: S.medal }; renderScores(); }
+      say(line + ' Press Restart, or R, to try again.');
+    }
+    blip(r.reached); refreshRead(true);
+  }
+
+  /* ── geometry ── */
+  let W = 1280, Hh = 800, tall = false, fs = 13, R = {};
+  function layout() {
+    const cw = stage.clientWidth || 800; tall = cw < 760; W = tall ? 780 : 1280; Hh = tall ? 1410 : 800; fs = tall ? Math.max(19, Math.min(23, 10.6 * 780 / cw)) : Math.max(13.5, Math.min(16, 10.5 * 1280 / cw));
+    const dpr = Math.min(window.devicePixelRatio || 1, cw < 700 ? 1.5 : 2) * (S.quality < 1 ? 0.75 : 1), pw = Math.max(320, Math.round(cw * dpr)), ph = Math.round(pw * Hh / W);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    R = tall ? { score: { x: 18, y: 14, w: 744, h: 70 }, hill: { x: 14, y: 92, w: 752, h: 400 }, phase: { x: 14, y: 506, w: 752, h: 380 }, energy: { x: 14, y: 900, w: 752, h: 246 }, g: { x: 14, y: 1160, w: 752, h: 236 } }
+      : { score: { x: 24, y: 12, w: 1232, h: 30 }, hill: { x: 20, y: 50, w: 1240, h: 392 }, phase: { x: 20, y: 456, w: 610, h: 330 }, energy: { x: 644, y: 456, w: 616, h: 152 }, g: { x: 644, y: 620, w: 616, h: 166 } };
+  }
+  const font = (px, f) => `${f === 's' ? '600' : '500'} ${px}px ${f === 's' ? SANS : MONO}`;
+  function text(t, x, y, o = {}) { ctx.font = font(o.size || fs, o.f); ctx.fillStyle = o.col || COL.ink; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic'; ctx.fillText(t, x, y); }
+  function glow(col, blur) { if (S.quality >= 1) { ctx.shadowColor = col; ctx.shadowBlur = (blur || 8) * (cv.width / W); } }
+  const noGlow = () => { ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; };
+  function frame(r, title, right) { ctx.strokeStyle = COL.hair; ctx.lineWidth = 1; ctx.strokeRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1);
+    if (title) text(title, r.x + 10, r.y + fs + 5, { size: fs * 0.85, f: 's', col: COL.dim }); if (right) text(right, r.x + r.w - 10, r.y + fs + 5, { size: fs * 0.85, col: COL.dim, align: 'right' }); }
+
+  /* ── the hill ── */
+  let terrainCache = null;
+  function hillMap() { const lv = L(), r = R.hill; if (terrainCache && terrainCache.key === S.level + '|' + W) return terrainCache;
+    let lo = Infinity, hi = -Infinity; const pts = []; for (let i = 0; i <= 320; i++) { const p = lv.pmin + (lv.pmax - lv.pmin) * i / 320, h = lv.h(p); pts.push(p, h); if (h < lo) lo = h; if (h > hi) hi = h; }
+    const padX = tall ? 26 : 46, top = r.y + (tall ? 118 : 104), bot = r.y + r.h - (tall ? 44 : 40);
+    const X = p => r.x + padX + (p - lv.pmin) / (lv.pmax - lv.pmin) * (r.w - 2 * padX), Y = h => bot - (h - lo) / (hi - lo) * (bot - top);
+    const sx = (r.w - 2 * padX) / (lv.pmax - lv.pmin), sy = (bot - top) / (hi - lo);
+    return (terrainCache = { key: S.level + '|' + W, pts, X, Y, sx, sy, lo, hi, top, bot }); }
+  function drawCar(x, y, ang, a, alpha, col) {
+    const k = tall ? 1.5 : 1.15; ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(k, k); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1.5 / k * (tall ? 1.6 : 1.2); ctx.lineJoin = 'round';
+    glow(col, 9);
+    ctx.beginPath(); ctx.moveTo(-13, -6); ctx.lineTo(-11, -12); ctx.lineTo(-3, -12.5); ctx.lineTo(2, -18); ctx.lineTo(9, -18); ctx.lineTo(13, -11); ctx.lineTo(15, -6); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-8, -4, 4, 0, 6.3); ctx.moveTo(13, -4); ctx.arc(9, -4, 4, 0, 6.3); ctx.stroke();
+    if (a !== 0) { const f = 6 + 5 * Math.abs(Math.sin(S.t * 31)), sgn = a > 0 ? -1 : 1, bx = a > 0 ? -14 : 16; ctx.strokeStyle = COL.gold; glow(COL.gold, 8);
+      ctx.beginPath(); ctx.moveTo(bx, -10); ctx.lineTo(bx + sgn * f, -8); ctx.lineTo(bx, -6); ctx.moveTo(bx + sgn * 2, -8); ctx.lineTo(bx + sgn * (f + 5), -8); ctx.stroke(); }
+    noGlow(); ctx.restore(); }
+  function drawHill() {
+    const lv = L(), r = R.hill, m = hillMap(), g = S.game, pts = m.pts;
+    ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+    /* strata under the track */
+    ctx.strokeStyle = 'rgba(241,238,233,.055)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 2; i < pts.length; i += 6) { const x = m.X(pts[i]), y = m.Y(pts[i + 1]); ctx.moveTo(x, y + 5); ctx.lineTo(x, r.y + r.h); } ctx.stroke();
+    /* fog and lamp */
+    if (lv.fog) { const a = m.X(lv.fog.lit[0]), b = m.X(lv.fog.lit[1]), mid = (a + b) / 2, lampY = m.Y(lv.h((lv.fog.lit[0] + lv.fog.lit[1]) / 2)) - (tall ? 150 : 130);
+      const grd = ctx.createLinearGradient(0, lampY, 0, m.bot); grd.addColorStop(0, 'rgba(241,238,233,.12)'); grd.addColorStop(1, 'rgba(241,238,233,.02)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.moveTo(mid, lampY); ctx.lineTo(b, m.Y(lv.h(lv.fog.lit[1]))); for (let p = lv.fog.lit[1]; p >= lv.fog.lit[0]; p -= 0.02) ctx.lineTo(m.X(p), m.Y(lv.h(p))); ctx.lineTo(a, m.Y(lv.h(lv.fog.lit[0]))); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = COL.dim; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(mid - 9, lampY); ctx.lineTo(mid + 9, lampY); ctx.moveTo(mid, lampY); ctx.lineTo(mid, lampY - 14); ctx.stroke();
+      text('LIT STRETCH', mid, lampY - 20, { size: fs * 0.8, f: 's', col: COL.dim, align: 'center' });
+      /* fog: fine drifting hatching everywhere but under the lamp */
+      ctx.strokeStyle = 'rgba(200,210,225,.10)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let k = 0; k < 46; k++) { const yy = m.top - 46 + k * ((m.bot - m.top + 70) / 46), len = 60 + ((k * 37) % 90), gap = 150 + ((k * 53) % 120), off = (S.t * (5 + (k % 5) * 2) + k * 71) % gap;
+        for (let x = r.x - gap + off; x < r.x + r.w; x += gap) { const x2 = x + len; if (x2 < a - 6 || x > b + 6) { ctx.moveTo(x, yy); ctx.lineTo(x2, yy); } } }
+      ctx.stroke(); }
+    /* wind */
+    if (lv.windAcc) { const x0 = m.X(Math.max(lv.pmin, lv.windFrom)), x1 = m.X(lv.pmax); ctx.strokeStyle = 'rgba(241,238,233,.22)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let k = 0; k < 16; k++) { const ph = (k * 0.618 + S.t * (0.22 + (k % 4) * 0.05)) % 1, x = x1 - ph * (x1 - x0), y = m.top - 60 + ((k * 53) % 100) / 100 * (m.bot - m.top + 30), len = 22 + (k % 3) * 12; ctx.moveTo(x, y); ctx.lineTo(x + len, y); } ctx.stroke();
+      text('HEADWIND', (x0 + x1) / 2, m.top - 72, { size: fs * 0.8, f: 's', col: COL.dim, align: 'center' });
+      ctx.strokeStyle = COL.dim; ctx.beginPath(); const ax = (x0 + x1) / 2 - (tall ? 90 : 62), ay = m.top - 72 - fs * 0.3; ctx.moveTo(ax + 16, ay); ctx.lineTo(ax, ay); ctx.lineTo(ax + 5, ay - 4); ctx.moveTo(ax, ay); ctx.lineTo(ax + 5, ay + 4); ctx.stroke(); }
+    /* the prior preference C along the track, in gold */
+    if (S.beliefs || S.mode !== 'you') { ctx.strokeStyle = COL.gold; ctx.globalAlpha = 0.5; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 0; i < pts.length; i += 2) { const d = pts[i] - lv.goal, c = Math.exp(-d * d / (2 * S.sigma * S.sigma)); if (c < 0.02 || pts[i] > lv.goal) continue; const x = m.X(pts[i]), y = m.Y(pts[i + 1]); ctx.moveTo(x, y - 4); ctx.lineTo(x, y - 4 - c * (tall ? 30 : 24)); } ctx.stroke(); ctx.globalAlpha = 1; }
+    /* the track */
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i < pts.length; i += 2) { const x = m.X(pts[i]), y = m.Y(pts[i + 1]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.strokeStyle = COL.ink; ctx.lineWidth = tall ? 2.6 : 2; glow(COL.ink, 10); ctx.stroke(); noGlow();
+    ctx.strokeStyle = COL.dim; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(m.X(lv.pmin), m.Y(lv.h(lv.pmin))); ctx.lineTo(m.X(lv.pmin), m.Y(lv.h(lv.pmin)) - 38); ctx.stroke();
+    /* flag */
+    { const x = m.X(lv.goal), y = m.Y(lv.h(lv.goal)), hgt = tall ? 62 : 50; ctx.strokeStyle = COL.gold; ctx.lineWidth = tall ? 2.2 : 1.6; glow(COL.gold, 10); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - hgt); ctx.lineTo(x - (tall ? 30 : 24), y - hgt + 9); ctx.lineTo(x, y - hgt + 18); ctx.stroke(); noGlow();
+      text('SUMMIT', x - 6, y - hgt - 9, { size: fs * 0.8, f: 's', col: COL.gold, align: 'right' }); }
+    if (!g) { ctx.restore(); return; }
+    const frac = S.phase === 'run' && S.playing && !g.done ? Math.min(1, g.acc) : 1, n = g.trace.length / 2;
+    const pNow = n > 1 ? g.trace[2 * n - 4] + (g.trace[2 * n - 2] - g.trace[2 * n - 4]) * frac : g.s.p;
+    const lift = tall ? 1.1 : 0.9;
+    /* the path so far: one dot a step, lifted a little with age so that going back and forth can be seen */
+    { const back = Math.min(n - 1, 75); for (let k = 1; k <= back; k++) { const p1 = g.trace[2 * (n - 1 - k)]; ctx.fillStyle = `rgba(241,238,233,${0.75 * (1 - k / (back + 1))})`; ctx.beginPath();
+        ctx.arc(m.X(p1), m.Y(lv.h(p1)) - 24 - k * lift * 0.5, tall ? 1.9 : 1.4, 0, 6.3); ctx.fill(); } }
+    /* the plan, in gold, lifted with time ahead */
+    const showPlan = (S.mode !== 'you') && g.planned && !g.done;
+    if (showPlan) { const pl = g.planned, kmax = pl.ps.length, step = Math.min(lift * 1.6, (tall ? 86 : 74) / Math.max(1, kmax)); ctx.strokeStyle = COL.gold; ctx.lineWidth = tall ? 2.2 : 1.6; ctx.setLineDash(tall ? [7, 6] : [5, 5]); glow(COL.gold, 6); ctx.beginPath();
+      for (let k = 0; k < kmax; k++) { const p = Math.min(pl.ps[k], lv.pmax), x = m.X(p), y = m.Y(lv.h(p)) - 26 - k * step; if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.setLineDash([]); noGlow();
+      const pe = Math.min(pl.ps[kmax - 1], lv.pmax); ctx.fillStyle = COL.gold; ctx.beginPath(); ctx.arc(m.X(pe), m.Y(lv.h(pe)) - 26 - (kmax - 1) * step, tall ? 4.5 : 3.2, 0, 6.3); ctx.fill(); }
+    /* beliefs */
+    const slope = p => Math.atan2(-lv.dh(p) * m.sy, m.sx);
+    if (g.F) {
+      if (S.beliefs || S.mode === 'agent') { for (let i = 0; i < g.q.length; i++) { const q = g.q[i]; if (q < 0.002) continue; const p = Math.min(g.hp[i], lv.goal); drawCar(m.X(p), m.Y(lv.h(p)), slope(p), 0, Math.min(0.9, 0.08 + 2.2 * q), COL.blue); } }
+      if (g.obs >= 0 && g.obs < g.F.NO && !g.done) { const p = g.F.pOf(g.obs), x = m.X(p), y = m.Y(lv.h(p)); ctx.strokeStyle = COL.green; ctx.lineWidth = tall ? 2.4 : 1.8; glow(COL.green, 8); ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 26); ctx.moveTo(x - 5, y + 14); ctx.lineTo(x, y + 8); ctx.lineTo(x + 5, y + 14); ctx.stroke(); noGlow();
+        text('reading', x, y + 26 + fs, { size: fs * 0.8, f: 's', col: COL.green, align: 'center' }); }
+    } else if (S.beliefs && S.mode !== 'you') { ctx.strokeStyle = COL.blue; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(m.X(pNow), m.Y(lv.h(pNow)) - 10, tall ? 30 : 23, 0, 6.3); ctx.globalAlpha = 0.55; ctx.stroke(); ctx.globalAlpha = 1; }
+    /* the car: hidden by fog for a human driver unless it is under the lamp */
+    let alpha = 1; if (lv.fog && !g.done) { const lit = pNow >= lv.fog.lit[0] && pNow <= lv.fog.lit[1]; alpha = lit ? 1 : (S.mode === 'agent' ? 0.35 : 0); }
+    if (alpha > 0) drawCar(m.X(pNow), m.Y(lv.h(pNow)), slope(pNow), S.phase === 'run' ? g.a : 0, alpha, COL.ink);
+    /* messages */
+    const cx = r.x + r.w / 2, my = r.y + (tall ? 150 : 118);
+    if (S.phase === 'ready') { text(tall ? 'HOLD LEFT OR RIGHT TO START' : 'PRESS ← OR →  (A, D)  TO START', cx, my, { size: fs * 1.25, col: COL.ink, align: 'center' });
+      if (lv.fog) text('The fog hides the car. Green ticks are noisy readings of where it is.', cx, my + fs * 1.6, { size: fs * 0.9, f: 's', col: COL.dim, align: 'center' }); }
+    if (S.phase === 'done' && S.banner) { glow(S.medal === 'gold' || g.reached ? COL.gold : COL.red, 12); text(S.banner, cx, my, { size: fs * 1.9, col: g.reached ? COL.gold : COL.red, align: 'center' }); noGlow();
+      text(S.bannerSub, cx, my + fs * 1.7, { size: fs, col: COL.ink, align: 'center' });
+      if (S.mode !== 'agent') text('R OR RESTART TO TRY AGAIN', cx, my + fs * 3.2, { size: fs * 0.85, col: COL.dim, align: 'center' }); }
+    if (!S.playing && S.phase !== 'done') text('PAUSED', cx, my + (S.phase === 'ready' ? fs * 3.4 : 0), { size: fs * 1.25, col: COL.dim, align: 'center' });
+    ctx.restore();
+  }
+
+  /* ── score line ── */
+  function drawScore() {
+    const r = R.score, g = S.game, lv = L(), b = S.best[S.level], p = S.par[S.level];
+    const t = g ? (g.s.n / H.RATE).toFixed(2).padStart(5, '0') : '00.00', fu = g ? (g.s.fuel / H.RATE).toFixed(1).padStart(4, '0') : '00.0';
+    const who = S.mode === 'agent' ? 'AGENT' : S.mode === 'coach' ? 'COACH' : 'YOU';
+    const left = `HILL  ${S.level + 1} ${lv.name.toUpperCase()}`, mid = `${who}   TIME ${t}   FUEL ${fu}`, right = `YOUR BEST ${b ? b.time.toFixed(2) : '--.--'}   AGENT ${p ? p.time.toFixed(2) : '--.--'}`;
+    glow(COL.ink, 6);
+    if (tall) { text(left, r.x, r.y + fs, { size: fs }); text(mid, r.x + r.w, r.y + fs, { size: fs, align: 'right' }); text(right, r.x, r.y + fs * 2.45, { size: fs * 0.9, col: COL.dim }); text(`T ${g ? g.T : horizon()}`, r.x + r.w, r.y + fs * 2.45, { size: fs * 0.9, col: COL.gold, align: 'right' }); }
+    else { text(left, r.x, r.y + 21, { size: 15 }); text(mid, r.x + r.w / 2, r.y + 21, { size: 15, align: 'center' }); text(right + `   T ${String(g ? g.T : horizon()).padStart(3, ' ')}`, r.x + r.w, r.y + 21, { size: 15, align: 'right' }); }
+    noGlow();
+  }
+
+  /* ── the phase plane ── */
+  const mapCv = document.createElement('canvas');
+  function buildMap() {
+    const P = S.P, T = horizon(), key = S.level + '|' + S.sigma + '|' + T; if (S.mapKey === key) return; S.mapKey = key;
+    const Gd = P.Gd, U = P.U[T], G = P.G[T]; mapCv.width = Gd.NP; mapCv.height = Gd.NV; const c2 = mapCv.getContext('2d'), img = c2.createImageData(Gd.NP, Gd.NV);
+    let lo = Infinity, hi = -Infinity; for (let s = 0; s < P.N; s++) { if (G[s] < lo) lo = G[s]; if (G[s] > hi) hi = G[s]; }
+    const base = [[232, 112, 78], [120, 128, 140], [224, 189, 85]];
+    for (let i = 0; i < Gd.NP; i++) for (let j = 0; j < Gd.NV; j++) { const s = i * Gd.NV + j, c = base[U[s]], b = 0.16 + 0.5 * (hi > lo ? 1 - (G[s] - lo) / (hi - lo) : 0.5), o = 4 * ((Gd.NV - 1 - j) * Gd.NP + i);
+      img.data[o] = 11 + (c[0] - 11) * b; img.data[o + 1] = 13 + (c[1] - 13) * b; img.data[o + 2] = 16 + (c[2] - 16) * b; img.data[o + 3] = 255; }
+    c2.putImageData(img, 0, 0);
+  }
+  function drawPhase() {
+    const lv = L(), r = R.phase, g = S.game, P = S.P, showB = S.beliefs || S.mode !== 'you';
+    frame(r, 'POSITION AGAINST VELOCITY', showB ? `first action and G to go, T = ${horizon()}` : 'energy contours');
+    const ix = r.x + (tall ? 20 : 16), iy = r.y + fs * 2.1, iw = r.w - (tall ? 40 : 32), ih = r.h - fs * 2.1 - (tall ? fs * 2.6 : fs * 2.4);
+    const X = p => ix + (p - lv.pmin) / (lv.pmax - lv.pmin) * iw, Y = v => iy + ih / 2 - v / (lv.vmax * 1.02) * ih / 2;
+    ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+    if (showB) { buildMap(); const Gd = P.Gd; ctx.imageSmoothingEnabled = false; const vt = Gd.vOf(Gd.NV - 1) + Gd.dv / 2, vb = Gd.vOf(0) - Gd.dv / 2; ctx.drawImage(mapCv, X(lv.pmin - Gd.dp / 2), Y(vt), X(lv.goal - Gd.dp / 2) - X(lv.pmin - Gd.dp / 2), Y(vb) - Y(vt)); }
+    /* energy contours: v = ±√(2(E − V(p))) */
+    const contour = E => { ctx.beginPath(); for (const sgn of [1, -1]) { let pen = false; for (let k = 0; k <= 240; k++) { const p = lv.pmin + (lv.pmax - lv.pmin) * k / 240, e = E - lv.V(p); if (e < 0) { if (pen) { ctx.lineTo(X(p), Y(0)); pen = false; } continue; } const x = X(p), y = Y(sgn * Math.sqrt(2 * e)); if (pen) ctx.lineTo(x, y); else { ctx.moveTo(x, Y(0)); ctx.lineTo(x, y); pen = true; } } } ctx.stroke(); };
+    const dE = lv.Vgoal - lv.Vmin; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(241,238,233,.2)';
+    for (const f of [0.15, 0.4, 0.7, 1.35, 1.8, 2.4]) contour(lv.Vmin + f * dE);
+    ctx.strokeStyle = COL.ink; ctx.lineWidth = tall ? 2.2 : 1.6; glow(COL.ink, 8); contour(lv.Vgoal); noGlow();
+    ctx.strokeStyle = 'rgba(241,238,233,.25)'; ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(ix, Y(0)); ctx.lineTo(ix + iw, Y(0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = COL.gold; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(lv.goal), iy); ctx.lineTo(X(lv.goal), iy + ih); ctx.stroke();
+    if (g) {
+      const n = g.trace.length / 2; ctx.strokeStyle = COL.ink; ctx.lineWidth = tall ? 2 : 1.5; ctx.beginPath(); for (let i = 0; i < n; i++) { const x = X(g.trace[2 * i]), y = Y(g.trace[2 * i + 1]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke();
+      if (S.mode !== 'you' && g.planned && !g.done) { const pl = g.planned; ctx.strokeStyle = COL.gold; ctx.lineWidth = tall ? 2.4 : 1.8; ctx.setLineDash(tall ? [7, 6] : [5, 4]); glow(COL.gold, 6); ctx.beginPath(); for (let k = 0; k < pl.ps.length; k++) { const x = X(pl.ps[k]), y = Y(pl.vs[k]); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.setLineDash([]); noGlow(); }
+      if (g.F && showB) { ctx.fillStyle = COL.blue; for (let i = 0; i < g.q.length; i++) { const q = g.q[i]; if (q < 0.002) continue; ctx.globalAlpha = Math.min(1, 0.25 + 2 * q); ctx.beginPath(); ctx.arc(X(g.hp[i]), Y(g.hv[i]), (tall ? 3 : 2) + 8 * Math.sqrt(q), 0, 6.3); ctx.fill(); } ctx.globalAlpha = 1; }
+      const hide = lv.fog && S.mode !== 'agent' && !g.done && !(g.s.p >= lv.fog.lit[0] && g.s.p <= lv.fog.lit[1]);
+      if (!hide) { const x = X(g.s.p), y = Y(g.s.v); ctx.fillStyle = COL.ink; glow(COL.ink, 8); ctx.beginPath(); ctx.arc(x, y, tall ? 5 : 3.6, 0, 6.3); ctx.fill(); noGlow();
+        if (showB && !g.F) { ctx.strokeStyle = COL.blue; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, y, tall ? 11 : 8, 0, 6.3); ctx.stroke(); } }
+    }
+    ctx.restore();
+    ctx.strokeStyle = COL.faint; ctx.lineWidth = 1; ctx.strokeRect(ix + .5, iy + .5, iw - 1, ih - 1);
+    /* direct labels */
+    const sp = lv.bottom, sv = Math.sqrt(Math.max(0, 2 * dE)); text('separatrix', X(sp), Y(sv) - 6, { size: fs * 0.8, f: 's', col: COL.ink, align: 'center' });
+    text('flag', X(lv.goal) - 5, iy + fs, { size: fs * 0.8, f: 's', col: COL.gold, align: 'right' });
+    text('→ moving right', ix + 6, iy + fs * 1.05, { size: fs * 0.75, f: 's', col: COL.dim }); text('← moving left', ix + 6, iy + ih - 7, { size: fs * 0.75, f: 's', col: COL.dim });
+    const ly = r.y + r.h - (tall ? fs * 0.75 : fs * 0.7);
+    if (showB) { let x = ix; const sw = (c, label) => { ctx.fillStyle = c; ctx.fillRect(x, ly - fs * 0.62, fs * 0.8, fs * 0.62); x += fs * 1.1; text(label, x, ly, { size: fs * 0.78, f: 's', col: COL.dim }); x += ctx.measureText(label).width + fs * 1.1; };
+      sw('rgba(232,112,78,.8)', 'push away'); sw('rgba(120,128,140,.8)', 'coast'); sw('rgba(224,189,85,.8)', 'push towards'); if (!tall) text('brighter = lower G', ix + iw, ly, { size: fs * 0.78, f: 's', col: COL.dim, align: 'right' });
+      if (lv.fog) text(tall ? 'map: if the state were known' : 'map drawn as if the state were known', ix + iw - 6, iy + ih - 7, { size: fs * 0.75, f: 's', col: COL.dim, align: 'right' }); }
+    else text('position along the track →', ix + iw, ly, { size: fs * 0.78, f: 's', col: COL.dim, align: 'right' });
+  }
+
+  /* ── energy bars ── */
+  function drawEnergy() {
+    const lv = L(), r = R.energy, g = S.game; frame(r, 'ENERGY', '×10⁻³, unit mass'); if (!g) return; const s = g.s, k = 1000;
+    const K = 0.5 * s.v * s.v, Ph = lv.g * (lv.h(s.p) - lv.hmin), need = lv.g * (lv.hgoal - lv.hmin), E0 = s.E0 - lv.g * lv.hmin;
+    const rows = [['kinetic + potential', K + Ph, null], ['engine work', s.work, COL.green]]; if (lv.windAcc) rows.push(['wind work', s.wind, COL.dim]); rows.push([tall ? 'lost' : 'lost: drag, limiter, wall', -s.loss, COL.red]);
+    const lab = tall ? 0 : 176, x0 = r.x + 12 + lab + (tall ? 0 : 0), bw = r.w - 24 - lab - (tall ? 120 : 78), zero = x0 + (tall ? 70 : 60), scale = (bw - (zero - x0)) / (need * 1.75), top = r.y + fs * 2.5, rh = (r.h - fs * 2.5 - fs * 1.4) / rows.length;
+    rows.forEach((row, i) => { const bh = tall ? 12 : Math.min(15, rh - 9), y = top + i * rh, by = tall ? y + rh - bh - 3 : y + (rh - bh) / 2;
+      text(row[0], tall ? x0 : r.x + 12, tall ? by - 5 : by + bh - 3, { size: fs * 0.8, f: 's', col: COL.dim });
+      ctx.fillStyle = 'rgba(241,238,233,.07)'; ctx.fillRect(x0, by, bw, bh);
+      const clampW = w => Math.max(x0 - zero, Math.min(x0 + bw - zero, w));
+      if (i === 0) { const wp = clampW(Ph * scale), wk = clampW((Ph + K) * scale) - wp; ctx.fillStyle = 'rgba(241,238,233,.45)'; ctx.fillRect(zero, by, wp, bh); ctx.fillStyle = COL.ink; ctx.fillRect(zero + wp, by, wk, bh);
+        const nx = zero + need * scale; ctx.strokeStyle = COL.gold; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(nx, by - 4); ctx.lineTo(nx, by + bh + 4); ctx.stroke(); text('needed at the summit ' + (k * need).toFixed(3), nx, by - 7, { size: fs * 0.72, f: 's', col: COL.gold, align: 'center' }); }
+      else { const w = clampW(row[1] * scale); ctx.fillStyle = row[2]; if (w >= 0) ctx.fillRect(zero, by, w, bh); else ctx.fillRect(zero + w, by, -w, bh); }
+      ctx.fillStyle = COL.faint; ctx.fillRect(zero, by - 2, 1, bh + 4);
+      text((k * row[1]).toFixed(3), r.x + r.w - 12, by + bh - 2, { size: fs * 0.9, align: 'right' }); });
+    text(`start ${(k * E0).toFixed(3)} + engine${lv.windAcc ? ' + wind' : ''} − lost = ${(k * (E0 + s.work + s.wind - s.loss)).toFixed(3)}   integrator error ${(k * H.residual(lv, s)).toFixed(4)}`, r.x + 12, r.y + r.h - fs * 0.5, { size: fs * 0.74, col: COL.dim });
+  }
+
+  /* ── expected free energy of the plan, and the choice ── */
+  function drawG() {
+    const lv = L(), r = R.g, g = S.game, showB = S.beliefs || S.mode !== 'you';
+    if (!showB || !g || !g.decision) { frame(r, 'MEDALS'); const p = S.par[S.level]; const y = r.y + fs * 3;
+      if (p) { H.MEDAL.forEach((m, i) => text(`${m[0].toUpperCase().padEnd(7)} ${(p.time * m[1]).toFixed(2)} s`, r.x + 14, y + i * fs * 1.6, { size: fs * 1.05, col: i === 0 ? COL.gold : i === 1 ? COL.ink : COL.dim }));
+        text(`agent's best ${p.time.toFixed(2)} s at T = ${p.T}`, r.x + r.w - 14, y, { size: fs * 0.9, col: COL.dim, align: 'right' }); text('Show beliefs to see the plan', r.x + r.w - 14, y + fs * 1.6, { size: fs * 0.85, f: 's', col: COL.dim, align: 'right' }); }
+      else text('working out the agent\'s best time', r.x + 14, y, { size: fs * 0.9, col: COL.dim }); return; }
+    const d = g.decision; frame(r, g.F ? 'G OF THE BEST POLICY, STEP BY STEP' : 'RISK ALONG THE PLAN, STEP BY STEP', 'nats');
+    const qw = tall ? 196 : 176, bx = r.x + 12, bw = r.w - 24 - qw - 14, by = r.y + fs * 2.2, bh = r.h - fs * 2.2 - fs * 1.9;
+    let steps = [], amb = null; if (g.F) { const b = d.policies[d.best]; steps = []; amb = []; for (let i = 0; i < b.steps.length; i += 2) { steps.push(b.steps[i]); amb.push(b.steps[i + 1]); } } else if (g.planned) steps = g.planned.risk;
+    let mx = 1e-9; for (let i = 0; i < steps.length; i++) mx = Math.max(mx, steps[i] + (amb ? amb[i] : 0));
+    const n = Math.max(steps.length, 1), w = bw / n;
+    ctx.fillStyle = 'rgba(241,238,233,.05)'; ctx.fillRect(bx, by, bw, bh);
+    for (let i = 0; i < steps.length; i++) { const h1 = steps[i] / mx * bh; ctx.fillStyle = COL.red; ctx.globalAlpha = 0.85; ctx.fillRect(bx + i * w, by + bh - h1, Math.max(1, w - (w > 3 ? 1 : 0)), h1);
+      if (amb) { const h2 = amb[i] / mx * bh; ctx.fillStyle = COL.violet; ctx.fillRect(bx + i * w, by + bh - h1 - h2, Math.max(1, w - (w > 3 ? 1 : 0)), h2); } }
+    ctx.globalAlpha = 1;
+    if (!g.F && g.planned && g.planned.hit > 0) { const x = bx + g.planned.hit * w; ctx.strokeStyle = COL.gold; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(x, by + bh); ctx.stroke(); text('summit', x + 4, by + fs * 0.9, { size: fs * 0.74, f: 's', col: COL.gold }); }
+    text('max ' + mx.toFixed(1), bx + bw - 4, by + fs * 0.9, { size: fs * 0.74, col: COL.dim, align: 'right' });
+    const tot = g.F ? d.policies[d.best].G : (g.planned ? g.planned.total : 0);
+    text(g.F ? `risk` : `steps ahead →  sum ${tot.toFixed(1)}`, bx, r.y + r.h - fs * 0.55, { size: fs * 0.76, f: 's', col: g.F ? COL.red : COL.dim });
+    if (g.F) { text('ambiguity', bx + fs * 3, r.y + r.h - fs * 0.55, { size: fs * 0.76, f: 's', col: COL.violet }); text(`G ${tot.toFixed(1)}`, bx + bw, r.y + r.h - fs * 0.55, { size: fs * 0.76, col: COL.dim, align: 'right' }); }
+    /* Q(u) */
+    const qx = r.x + r.w - 12 - qw, names = ['LEFT', 'COAST', 'RIGHT']; text('Q(u) now', qx, by - fs * 0.35 + fs * 0.9, { size: fs * 0.76, f: 's', col: COL.dim });
+    for (let u = 0; u < 3; u++) { const y = by + fs * 1.1 + u * ((bh - fs * 0.6) / 3), hh = Math.min(tall ? 16 : 14, (bh - fs) / 3 - 6), lw = tall ? 80 : 48, bw2 = qw - lw - (tall ? 62 : 44);
+      text(names[u], qx, y + hh - 1, { size: fs * 0.78, col: d.u === u ? COL.ink : COL.dim }); ctx.fillStyle = 'rgba(241,238,233,.07)'; ctx.fillRect(qx + lw, y, bw2, hh); ctx.fillStyle = COL.blue; ctx.fillRect(qx + lw, y, bw2 * d.Q[u], hh);
+      text(d.Q[u].toFixed(2), qx + qw, y + hh - 1, { size: fs * 0.78, align: 'right', col: d.u === u ? COL.ink : COL.dim }); }
+  }
+
+  /* ── the glass ── */
+  let scan = null;
+  function drawGlass() {
+    if (S.quality >= 1) { if (!scan) { const c = document.createElement('canvas'); c.width = 4; c.height = 3; const x = c.getContext('2d'); x.fillStyle = 'rgba(0,0,0,.20)'; x.fillRect(0, 2, 4, 1); scan = ctx.createPattern(c, 'repeat'); }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = scan; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore(); }
+    const v = ctx.createRadialGradient(W / 2, Hh / 2, Math.min(W, Hh) * 0.45, W / 2, Hh / 2, Math.hypot(W, Hh) * 0.56); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, Hh);
+  }
+  function draw() {
+    layout(); const k = cv.width / W; ctx.setTransform(k, 0, 0, k, 0, 0); ctx.fillStyle = COL.glass; ctx.fillRect(0, 0, W, Hh);
+    drawHill(); drawScore(); drawPhase(); drawEnergy(); drawG(); drawGlass();
+  }
+
+  /* ── input ── */
+  function currentInput() { let a = (S.keys.r ? 1 : 0) - (S.keys.l ? 1 : 0); if (!a) a = S.touch; if (!a) a = S.pad; return a; }
+  function pollPad() { S.pad = 0; try { const ps = navigator.getGamepads ? navigator.getGamepads() : []; for (const p of ps) { if (!p) continue; const ax = p.axes && p.axes.length ? p.axes[0] : 0; if (ax < -0.4 || (p.buttons[14] && p.buttons[14].pressed)) S.pad = -1; else if (ax > 0.4 || (p.buttons[15] && p.buttons[15].pressed)) S.pad = 1; } } catch (e) { /* none */ } }
+
+  /* ── the loop ── */
+  let last = 0, raf = 0, readClock = 0, mathClock = 0, lastDecisionN = -1;
+  function tickFrame(now) {
+    raf = 0; const dt = Math.min(0.1, last ? (now - last) / 1000 : 0); last = now;
+    if (dt > 0.034) { if (++S.slow > 40 && S.quality >= 1) { S.quality = 0.5; } } else if (S.slow > 0) S.slow--;
+    S.t += dt; pollPad(); const g = S.game, inp = S.mode === 'agent' ? 0 : currentInput();
+    if (S.playing && g) {
+      if (S.phase === 'ready' && inp !== 0) { S.phase = 'run'; announce(); }
+      if (S.phase === 'run') { H.advance(g, dt, inp); if (g.done) finish(); }
+      else if (S.phase === 'done' && S.mode === 'agent' && S.t - S.doneAt > 2.6) { newGame(); }
+    }
+    soundTick(); draw();
+    readClock += dt; if (readClock > 0.2) { readClock = 0; refreshRead(false); }
+    mathClock += dt; if (mathClock > 0.33) { mathClock = 0; refreshMaths(); }
+    schedule();
+  }
+  function schedule() { if (!raf && S.visible && S.onscreen) raf = requestAnimationFrame(tickFrame); }
+  function redrawSoon() { if (!raf) { last = 0; raf = requestAnimationFrame(tickFrame); } }
+  document.addEventListener('visibilitychange', () => { S.visible = !document.hidden; last = 0; if (S.visible) schedule(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { S.onscreen = es[0].isIntersecting; last = 0; if (S.onscreen) schedule(); }, { threshold: 0.02 }).observe(stage);
+  window.addEventListener('resize', () => { terrainCache = null; redrawSoon(); });
+
+  /* ── controls ── */
+  function press(el, on) { el.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function syncControls() {
+    document.querySelectorAll('#modes .btn').forEach(b => press(b, b.dataset.mode === S.mode));
+    document.querySelectorAll('#levels .btn').forEach(b => press(b, +b.dataset.level === S.level));
+    press($('beliefs'), S.beliefs); press($('greedy'), S.greedy); press($('sound'), S.sound); press($('pause'), !S.playing); $('pause').textContent = S.playing ? 'Pause' : 'Play';
+    $('hor').value = S.T; $('pref').value = prefOfSigma(S.sigma); $('lvlname').textContent = `Level ${S.level + 1}: ${L().name}, ${L().blurb}`;
+    $('padL').disabled = $('padR').disabled = S.mode === 'agent';
+    $('horNote').textContent = L().fog ? `One step is a tenth of a second. In the fog the search looks at most ${H.FOG_CAP} steps ahead.` : 'One step is a tenth of a second. Greedy is a horizon of one step.';
+    setText('horOut', S.greedy ? '1 step (greedy)' : `${S.T} steps · ${secs(S.T)}`); setText('prefOut', `σ = ${S.sigma.toFixed(2)}`);
+  }
+  function setLevel(i) { S.level = i; terrainCache = null; buildPlanner(); newGame(); syncControls(); renderScores(); announce(); redrawSoon(); }
+  function setMode(m) { S.mode = m; newGame(); syncControls(); announce(); redrawSoon(); }
+  function horizonChanged() { S.mapKey = ''; const g = S.game; if (g && !g.done) ensureDecision(); syncControls(); refreshRead(true); announce(); redrawSoon(); }
+  let prefTimer = 0;
+  function prefChanged(now) { setText('prefOut', `σ = ${S.sigma.toFixed(2)}`); clearTimeout(prefTimer); const run = () => { H.setPrefs(S.P, S.sigma); S.crit = H.critical(S.P, S.level, { seed: SEED, force: true }); if (S.F) S.F.setC(S.sigma); S.mapKey = ''; const g = S.game; if (g && !g.done) ensureDecision(); refreshRead(true); announce(); redrawSoon(); };
+    if (now) run(); else prefTimer = setTimeout(run, 140); }
+  const lv$ = $('levels'); H.levels.forEach((lv, i) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.dataset.level = i; b.textContent = String(i + 1); b.setAttribute('aria-label', `Level ${i + 1}: ${lv.name}`); b.title = lv.name; b.addEventListener('click', () => setLevel(i)); lv$.appendChild(b); });
+  document.querySelectorAll('#modes .btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('restart').addEventListener('click', () => { S.playing = true; newGame(); syncControls(); announce(); redrawSoon(); });
+  $('pause').addEventListener('click', () => { S.playing = !S.playing; last = 0; syncControls(); redrawSoon(); });
+  $('beliefs').addEventListener('click', () => { S.beliefs = !S.beliefs; ensureDecision(); syncControls(); redrawSoon(); });
+  $('greedy').addEventListener('click', () => { S.greedy = !S.greedy; horizonChanged(); });
+  $('sound').addEventListener('click', () => { S.sound = !S.sound; if (S.sound) soundOn(); syncControls(); });
+  $('hor').addEventListener('input', e => { S.T = +e.target.value; S.greedy = false; horizonChanged(); });
+  $('pref').addEventListener('input', e => { S.sigma = +sigOf(+e.target.value).toFixed(3); prefChanged(false); });
+  const hold = (el, a) => { const down = e => { e.preventDefault(); S.touch = a; el.classList.add('held'); try { el.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } }, up = () => { if (S.touch === a) S.touch = 0; el.classList.remove('held'); };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+    el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); S.touch = a; el.classList.add('held'); } }); el.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); }); el.addEventListener('blur', up); };
+  hold($('padL'), -1); hold($('padR'), 1);
+  window.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const t = e.target, tag = t && t.tagName, inField = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA', k = e.key.toLowerCase();
+    if (k === 'a' || (k === 'arrowleft' && !inField)) { S.keys.l = true; if (S.mode !== 'agent' && k === 'arrowleft') e.preventDefault(); }
+    else if (k === 'd' || (k === 'arrowright' && !inField)) { S.keys.r = true; if (S.mode !== 'agent' && k === 'arrowright') e.preventDefault(); }
+    else if (k === 'r' && !inField) { $('restart').click(); } else if (k === 'p' && !inField) { $('pause').click(); } });
+  window.addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'a' || k === 'arrowleft') S.keys.l = false; if (k === 'd' || k === 'arrowright') S.keys.r = false; });
+  window.addEventListener('blur', () => { S.keys.l = S.keys.r = false; S.touch = 0; });
+
+  /* ── "Try this" ── */
+  function setup(o) { S.playing = true; if (o.level !== undefined && o.level !== S.level) { S.level = o.level; terrainCache = null; if (o.sigma === undefined) buildPlanner(); }
+    if (o.T !== undefined) S.T = o.T; if (o.greedy !== undefined) S.greedy = o.greedy; if (o.beliefs !== undefined) S.beliefs = o.beliefs; if (o.mode) S.mode = o.mode;
+    if (o.sigma !== undefined && (o.sigma !== S.sigma || S.P.L !== L())) { S.sigma = o.sigma; buildPlanner(); }
+    S.mapKey = ''; newGame(); syncControls(); renderScores(); announce(); redrawSoon(); stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
+  const STEPS = { 1: { level: 0, mode: 'you', beliefs: false, greedy: false, T: 60, sigma: DEFAULT_SIGMA }, 2: { level: 0, mode: 'coach', beliefs: true, greedy: false, T: 60, sigma: DEFAULT_SIGMA },
+    3: { level: 0, mode: 'agent', beliefs: true, greedy: false, T: 60, sigma: DEFAULT_SIGMA }, 4: { level: 0, mode: 'agent', beliefs: true, greedy: true, T: 1, sigma: DEFAULT_SIGMA },
+    5: { level: 0, mode: 'agent', beliefs: true, greedy: false, T: 26, sigma: 0.08 }, 6: { level: 4, mode: 'agent', beliefs: true, greedy: false, T: FOG_T, sigma: DEFAULT_SIGMA } };
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { setup(STEPS[b.dataset.step]); if (b.dataset.step === '1' || b.dataset.step === '2') { try { $('padR').focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }));
+
+  /* ── start ── */
+  layout(); buildPlanner(); newGame(); syncControls(); renderScores(); announce();
+  if (reduced) { const g = S.game; for (let i = 0; i < 42 && !g.done; i++) H.tick(g, 0); }       // a meaningful still frame: the agent part-way through rolling back
+  refreshRead(true); refreshMaths(); draw(); schedule(); queuePars();
+  queue(() => { const lv = H.levels[4], F = H.makeFog(lv, { sigma: DEFAULT_SIGMA }), g = H.createGame({ level: 4, fog: F, seed: SEED }), e = H.fogEvaluate(F, g.q, g.hp, g.hv, FOG_T), b = e.policies[e.best]; S.fogStart = { n: e.policies.length, T: e.T, risk: b.risk, amb: b.ambiguity, G: b.G, H: g.bel.H }; setText('eqM', String(F.M)); });
+})();
+</script>
+</body>
+</html>

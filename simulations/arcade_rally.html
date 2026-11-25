@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rally: be where the ball will be — Active Inference Institute</title>
+<meta name="description" content="A bat-and-ball game you can play, watch an active inference agent play, or play against it, while its beliefs about the ball, its predictions and its prediction errors are drawn live.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── Rally: piece-specific rules ── */
+.stage{background:#0b0d10}
+.stage canvas{cursor:crosshair}
+.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{flex-wrap:wrap}
+.ell{display:block;width:100%;height:auto;background:#0b0d10;margin-top:12px}
+.read dd small{font:400 12px/1.3 var(--sans);color:var(--soft)}
+.chart{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.two .prose{max-width:none}
+.result{font:400 15.5px/1.5 var(--serif);margin-top:10px}
+.result b{font:500 14.5px var(--mono);color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:500 12.5px/1.4 var(--sans);color:var(--soft)}
+.key i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.eq math{display:block;margin:4px 0}
+.eq mtd{padding:0 .4em}
+.stage .cap{bottom:2px;font-size:11px;line-height:1;text-align:center}
+@media (max-width:700px){ .stage .cap{display:none} }
+.prose h3{margin-top:1.2em}
+.steps .btn+.btn{margin-left:8px}
+@media (max-width:900px){ .two{grid-template-columns:1fr} }
+.skill .label{margin:0}
+.skill small{flex:1 1 260px;font:400 13px/1.4 var(--sans);color:var(--soft)}
+.skill[hidden]{display:none}
+@media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1 1 auto;padding:0 10px;font-size:11.5px;letter-spacing:.04em} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="arcade.html">Arcade</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Arcade</span><span>Chapters 4 and 8</span><span>Perception and movement</span></p>
+    <h1>Rally: be where the ball <em>will be</em></h1>
+    <p class="lede">To hit a ball you must be where it will be, not where it was. The player holds a belief about the ball, predicts ahead, and moves so that the outcome it prefers, ball meets paddle, comes true. Watch the agent do it, then take the paddle yourself.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" tabindex="0" role="img" aria-label="Rally court. An agent plays a ball against a wall; its belief about the ball is drawn in blue."></canvas><p class="cap" id="cap"></p></div>
+      <div class="controls modes" role="group" aria-label="Who plays">
+        <div class="seg">
+          <button class="btn" id="m-you" aria-pressed="false">You play</button>
+          <button class="btn" id="m-agent" aria-pressed="true">The agent plays</button>
+          <button class="btn" id="m-versus" aria-pressed="false">You against the agent</button>
+        </div>
+      </div>
+      <div class="controls skill" id="skill-row" role="group" aria-label="The agent's skill" hidden>
+        <span class="label" id="skill-label">Skill</span>
+        <div class="seg">
+          <button class="btn" id="k-novice" aria-pressed="false">Novice</button>
+          <button class="btn" id="k-club" aria-pressed="true">Club</button>
+          <button class="btn" id="k-master" aria-pressed="false">Master</button>
+        </div>
+        <small id="skill-note"></small>
+      </div>
+      <div class="controls">
+        <button class="btn" id="b-beliefs" aria-pressed="true">Show beliefs</button>
+        <button class="btn" id="b-fog" aria-pressed="false">Fog</button>
+        <button class="btn" id="b-pause" aria-pressed="false">Pause</button>
+        <button class="btn" id="b-sound" aria-pressed="false">Sound</button>
+        <button class="btn" id="b-new">New game</button>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="s-noise">Sensory noise <output id="o-noise"></output></label><input type="range" id="s-noise" min="1" max="40" step="1" value="10"><small>How far each glimpse of the ball lands from the ball (standard deviation). A setting.</small></div>
+        <div class="field"><label for="s-gust">Gusts <output id="o-gust"></output></label><input type="range" id="s-gust" min="0" max="200" step="5" value="50"><small>Random pushes on the ball's vertical speed. A setting.</small></div>
+        <div class="field"><label for="s-trust">Trust in the eyes <output id="o-trust"></output></label><input type="range" id="s-trust" min="-3" max="3" step="0.5" value="0"><small>The sensory precision the agent assumes, relative to the true one. A setting.</small></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the agent believes</h2>
+        <dl class="read">
+          <dt>Ball height</dt><dd id="r-y">–</dd>
+          <dt>Vertical speed</dt><dd id="r-v">–</dd>
+          <dt>Last prediction error ε</dt><dd id="r-eps">–</dd>
+          <dt>Gain K on that error</dt><dd id="r-k">–</dd>
+          <dt>Free energy of that glimpse</dt><dd id="r-f">–</dd>
+          <dt>Mean of ε²/S, last <span id="r-nisn">0</span></dt><dd id="r-nis">–</dd>
+          <dt>Predicted crossing point</dt><dd id="r-int">–</dd>
+          <dt>Time until it crosses</dt><dd id="r-t">–</dd>
+          <dt id="l-stay">P(miss) if the paddle stays</dt><dd id="r-stay">–</dd>
+          <dt>P(out of the agent's reach)</dt><dd id="r-out">–</dd>
+        </dl>
+        <canvas class="ell" id="ell" width="560" height="300" role="img" aria-label="The belief in state space: an ellipse over height and vertical speed."></canvas>
+        <p class="note" style="margin-top:8px">The belief as an ellipse (two standard deviations) over height and vertical speed, centred on its mean. Axes are fixed: ±<span id="ell-y">80</span> px across, ±<span id="ell-v">400</span> px/s up.</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Play.</b> Predict first: where should your paddle be while the ball is still far away? Then play against the wall. Drag on the screen, or use W and S, or the arrow keys. After each miss, one line under “Now” reports what your paddle did.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>Watch the agent, with its beliefs shown.</b> Predict: will the blue band on the paddle line be wide or narrow just after the ball leaves the wall? The blue bar on the ball is the agent's belief about its height. The dashed line is the predicted path. The band on the paddle line is where it expects the ball to cross. Watch the band narrow as the ball comes closer, and the paddle wait at its centre.<br><button class="btn" data-step="2">Set it up for me</button></div></li>
+      <li><div><b>Turn on the fog.</b> Predict: what happens to the blue bar while the ball cannot be seen? In the fog no glimpses arrive, so the belief can only spread, by exactly the amount the gusts allow. When the ball reappears, watch the first prediction error and the jump in free energy.<br><button class="btn" data-step="3">Set it up for me</button></div></li>
+      <li><div><b>Raise the sensory noise.</b> Predict: will the agent follow each noisy glimpse (the green crosses) or smooth over them? Watch the gain K fall: each glimpse now moves the belief less, because the eyes have become less precise than the prediction.<br><button class="btn" data-step="4">Set it up for me</button></div></li>
+      <li><div><b>Mis-set the trust, both ways.</b> Predict which mistake makes the paddle tremble and which makes it late. First tell the agent its noisy eyes are sharp. Then tell it they are dull while gusts are strong. Then set the trust right, and measure all three in the panel below.<br><button class="btn" data-step="5a">Over-trust the eyes</button><button class="btn" data-step="5b">Over-trust the prediction</button><button class="btn" data-step="5c">Set trust right</button></div></li>
+      <li><div><b>Play against the agent in fog.</b> Predict: who loses more points in the fog, the player who follows the last seen position or the one who predicts? With “Show beliefs” on, the agent's prediction is drawn on your side too. Use it as a coach, then turn it off. A match is first to <span id="match-n">5</span> points. “Skill” sets how hard the agent is to beat, and the note beside it says exactly what it changes.<br><button class="btn" data-step="6">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="measure"><p class="kicker">Measure it</p><h2>How much to trust the eyes</h2>
+    <div class="two">
+      <div class="prose">
+        <p>Precision is the inverse of variance: how reliable a signal is taken to be. The agent weighs each prediction error by the precision of its senses relative to the precision of its own prediction. That weight is the gain K.</p>
+        <p>The chart replays one and the same ball, with the same noise and the same gusts, to an agent whose assumed sensory precision runs from 64 times too low to 64 times too high. The tracking error is the root-mean-square distance between the believed and the true height of the ball. If the assumed precision is too high, the belief chases the noise. If it is too low, the belief is slow to notice a gust. On average the error is least where the assumed precision is the true one. With a finite sample the measured minimum can land one notch to either side.</p>
+        <button class="btn" id="b-measure">Measure with the present noise and gusts</button>
+        <p class="result" id="trust-result" aria-live="polite"></p>
+      </div>
+      <div>
+        <canvas class="chart" id="trust-chart" width="900" height="520" role="img" aria-label="Tracking error against assumed sensory precision."></canvas>
+        <p class="key"><span><i style="background:var(--accent)"></i>Tracking error (px, measured)</span><span><i style="background:var(--violet)"></i>Your trust setting</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dish"><p class="kicker">An experiment</p><h2>Neurons in a dish that learned to rally</h2>
+    <div class="two">
+      <div class="prose">
+        <p>In 2022 Kagan and colleagues grew cortical neurons, from mouse embryos and from human stem cells, on a chip of electrodes, and connected each culture to a simple bat-and-ball game. Eight electrodes in a sensory area were stimulated to report where the ball was. Activity in two motor areas moved the paddle up or down.</p>
+        <p>There was no reward. When the paddle met the ball, the culture received a brief, predictable stimulus, on all the sensory electrodes together at 100 Hz for 100 ms, and the game carried on. When it missed, it received four seconds of stimulation at random sites, and the ball restarted in a random direction. The reasoning came from the free energy principle: a system that minimises the surprise of its input should come to act in ways that avoid unpredictable input.</p>
+        <p>The authors report that the average rally grew longer between the first five minutes of play and the following fifteen in the cultures, and not in their control conditions. When the feedback was removed, so that the ball simply bounced on after a miss, cultures did not learn. How the neurons achieve this is not established, and the paper's use of the word “sentience” was disputed in published correspondence (Balci et al. 2023).</p>
+        <h3 class="label">The principle, small enough to compute</h3>
+        <p>The chart is not a model of neurons. It is a paddle controller with four adjustable weights, which set where the paddle goes for a ball seen low, lower-middle, upper-middle or high. After each ball it receives feedback on eight channels: the same pattern after a hit, random values on random channels after a miss. It predicts its feedback with a running average and scores each ball by its squared prediction error, which is the surprise of that feedback under a Gaussian model. It is never told what a hit is. Its one learning rule is to try a small random change of its weights, then the opposite change, and to shift the weights towards whichever gave the less surprising input. In the control, the feedback is random after every ball, so nothing the paddle does makes the input more predictable.</p>
+        <button class="btn" id="b-dish">Run it again with new seeds</button>
+        <p class="result" id="dish-result" aria-live="polite"></p>
+      </div>
+      <div>
+        <canvas class="chart" id="dish-chart" width="900" height="560" role="img" aria-label="Rally length over time for the controller with predictable feedback after hits, and for the control."></canvas>
+        <p class="key"><span><i style="background:var(--green)"></i>Predictable after a hit, random after a miss</span><span><i style="background:var(--faint)"></i>Control: random after every ball</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The agent's generative model is its account of how its sensations are caused. Here it is the simplest moving thing: a height <i>y</i> and a vertical speed <i>v</i>, pushed by random gusts, seen through noise. The ball's horizontal progress is taken as known. Every number below is read from the running game.</p>
+
+      <div class="eq"><span class="name">1 · The generative model (model code: <code>kfMove</code>, <code>kfDiffuse</code>)</span>
+        <math display="block"><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>F</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>w</mi><mo>,</mo><mspace width="1em"/><mi>x</mi><mo>=</mo><mo>(</mo><mi>y</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>F</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mi>Δt</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>w</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>Q</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>y</mi><mtext>obs</mtext></msub><mo>=</mo><mi>H</mi><mi>x</mi><mo>+</mo><mi>ν</mi><mo>,</mo><mspace width="1em"/><mi>H</mi><mo>=</mo><mo>(</mo><mn>1</mn><mspace width=".5em"/><mn>0</mn><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>ν</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><msubsup><mi>Π</mi><mi>y</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>)</mo></mrow></math>
+        <span class="live" id="eq1"></span></div>
+      <p><i>F</i> moves the ball on by one time step Δt. <i>Q</i> is the variance the gusts add to the speed in one step. Π<sub>y</sub> is the sensory precision. A bounce off the top or bottom wall is a reflection, so the path with walls is a straight path folded like a concertina. The belief is carried in the unfolded space, where the equation holds with no walls. The agent hears each bounce, and uses it only to know which fold of the concertina it is looking at. A reflection flips height and speed together, which leaves the covariance unchanged, so filtering and prediction through any number of bounces are exact.</p>
+
+      <div class="eq"><span class="name">2 · Perception: weigh the prediction error by relative precision (<code>kfUpdate</code>)</span>
+        <math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>y</mi><mtext>obs</mtext></msub><mo>−</mo><mi>H</mi><mover><mi>μ</mi><mo>^</mo></mover><mo>,</mo><mspace width="1em"/><mi>K</mi><mo>=</mo><mfrac><msub><mi>Π</mi><mi>y</mi></msub><mrow><msub><mi>Π</mi><mi>y</mi></msub><mo>+</mo><msub><mi>Π</mi><mtext>prior</mtext></msub></mrow></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>μ</mi><mi>y</mi></msub><mo>=</mo><msub><mover><mi>μ</mi><mo>^</mo></mover><mi>y</mi></msub><mo>+</mo><mi>K</mi><mi>ε</mi></mrow></math>
+        <span class="live" id="eq2"></span></div>
+      <p>μ̂ is the predicted state before the glimpse and μ the belief after it. The prediction error ε is the glimpse minus the prediction. Π<sub>prior</sub> is the precision of the predicted height, one over its variance. The gain K is the share of the total precision that belongs to the senses. This is the Kalman filter (Kalman 1960), the exact Bayesian answer for a linear model with Gaussian noise. Predictive coding under the same assumptions settles on the same mean (Bogacz 2017). The speed is corrected by the same error through its covariance with height.</p>
+
+      <div class="eq"><span class="name">3 · The free energy of one glimpse (<code>kfUpdate</code>, field <code>F</code>)</span>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><msup><mi>ε</mi><mn>2</mn></msup><mi>S</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>S</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mi>p</mi><mo>(</mo><msub><mi>y</mi><mtext>obs</mtext></msub><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>S</mi><mo>=</mo><msubsup><mi>Π</mi><mtext>prior</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>+</mo><msubsup><mi>Π</mi><mi>y</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></math>
+        <span class="live" id="eq3"></span></div>
+      <p>S is the variance the agent expected of its prediction error. Free energy is an upper bound on surprise, the negative log probability of a sensation under the model. Because the filter is exact here, the bound is tight and the two are equal. A glimpse far from the prediction, or a prediction that was unsure, costs more. If trust is set correctly, ε²/S averages one; if the eyes are over-trusted it averages more than one.</p>
+
+      <div class="eq"><span class="name">4 · Predicting ahead to the paddle line (<code>intercept</code>, <code>foldedMoments</code>)</span>
+        <math display="block"><mrow><msub><mi>u</mi><mi>T</mi></msub><mo>∼</mo><mi>N</mi><mo>(</mo><msub><mi>μ</mi><mi>y</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>v</mi></msub><mi>T</mi><mo>,</mo><mspace width=".4em"/><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup><mo>)</mo><mo>,</mo><mspace width="1em"/><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>P</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>T</mi><msub><mi>P</mi><mrow><mi>y</mi><mi>v</mi></mrow></msub><mo>+</mo><msup><mi>T</mi><mn>2</mn></msup><msub><mi>P</mi><mrow><mi>v</mi><mi>v</mi></mrow></msub><mo>+</mo><mi>q</mi><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>t</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>
+        <span class="live" id="eq4"></span></div>
+      <p>T is the time until the ball reaches the paddle line. P is the covariance of the belief. The last term adds the gusts still to come: each future gust of variance q moves the crossing point by its size times the time t<sub>j</sub> it has left to act. The crossing point is u<sub>T</sub> folded back into the court. That folded distribution is the blue band. In the fog no glimpses arrive to shrink P, so the belief spreads by the same rule.</p>
+
+      <div class="eq"><span class="name">5 · Action: a reflex fulfils the prediction (<code>refresh</code>, <code>movePaddles</code>)</span>
+        <math display="block"><mrow><mi>E</mi><mo>[</mo><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>T</mi></msub><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo><mo>=</mo><mi>Var</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo><mo>+</mo><msup><mrow><mo>(</mo><mi>E</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msup><mi>a</mi><mo>*</mo></msup><mo>=</mo><mi>E</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo></mrow></math>
+        <math display="block"><mrow><mover><mi>p</mi><mo>˙</mo></mover><mo>=</mo><mi>clamp</mi><mo>(</mo><mi>κ</mi><mo>(</mo><msup><mi>a</mi><mo>*</mo></msup><mo>−</mo><mi>p</mi><mo>)</mo><mo>,</mo><mo>±</mo><msub><mi>u</mi><mtext>max</mtext></msub><mo>)</mo></mrow></math>
+        <span class="live" id="eq5"></span></div>
+      <p>The agent's prior preference is that the ball meets the centre of its paddle. For a paddle at height <i>a</i>, the expected squared miss is the variance of the crossing point plus the squared distance from its mean, so the best place to be is the mean a*. The agent predicts that its paddle is there. The difference between that prediction and the sensed paddle position <i>p</i> is a proprioceptive prediction error, and the paddle's velocity is proportional to it, up to a top speed. Nothing is commanded: a prediction is issued and a reflex fulfils it (Friston et al. 2010; Adams, Shipp and Friston 2013). “P(out of reach)” is the share of the blue band that the paddle could not cover before the ball arrives, even at top speed.</p>
+
+      <blockquote>In this setting, Active Inference is just predictive coding plus reflex arcs.<cite>Parr, Pezzulo and Friston (2022), <i>Active Inference</i>, chapter 4, p. 83</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The Kalman filter is the exact Bayesian estimator for a linear system with Gaussian noise (Kalman 1960). The textbook gives the same pair of equations as the generative model that underwrites such filters (chapter 4, equations 4.15 and 4.16), and Bogacz (2017) shows step by step how a predictive coding network arrives at the same precision-weighted estimate.</p>
+        <p>In active inference, movement is described as the fulfilment of proprioceptive predictions by reflex arcs, not as the execution of motor commands (Friston, Daunizeau, Kilner and Kiebel 2010; Adams, Shipp and Friston 2013; textbook chapters 4 and 8).</p>
+        <p>Kagan and colleagues (2022) report that cultured neurons improved at a bat-and-ball game when misses were followed by unpredictable stimulation and hits by predictable stimulation. The free energy principle (Friston 2010) is a principle and a modelling framework. This page illustrates it. It is not evidence for it.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The agent is told the ball's horizontal position and speed, and the strength of the gusts. Only the height and vertical speed are inferred. That keeps the model linear and the filter exact. A fuller model would infer all of these.</p>
+        <p>The agent hears each bounce off a wall and so knows which mirror image of the court it is seeing. It does not use the bounce as a measurement of the ball's height, which it could. When the agent predicts through your return, it assumes your strike point is random about the centre of your paddle, which is an approximation.</p>
+        <p>The textbook's continuous-time scheme uses generalised coordinates of motion and smooth fluctuations. This page uses discrete time steps and white noise, the classical filtering assumptions. The agent does not learn its precisions; you set them. It has no plan beyond the next crossing, and does not aim its returns.</p>
+        <p>“Skill” is a handicap made of three model settings and nothing else: the top speed of the agent's paddle, a factor on the noise in its glimpses (it assumes the matching precision, so its filter stays exact for its own eyes), and a delay between prediction and movement. <span id="skill-all"></span> The delay is applied to the agent's target, the predicted crossing point, which is already a prediction forward in time. When you play alone, or the agent plays alone, it is at Master. The levels were set against a scripted follower, not against people: it sees the drawn ball, reacts 0.2 s late, moves at up to 600 px/s and tracks the ball. Over 60 seeded matches it took 72 % of points from Novice, 43 % from Club and 5 % from Master (the page's test file, bets 11a to 11c). Top speed does most of the work; noise and delay of this size change the result by a few points.</p>
+        <p>The four-weight controller is a demonstration of a principle and makes no claim about how neurons learn. Its constants were tuned on one set of seeds and its claim then tested on another.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Kagan, B. J., Kitchen, A. C., Tran, N. T., Habibollahi, F., Khajehnejad, M., Parker, B. J., Bhat, A., Rollo, B., Razi, A. &amp; Friston, K. J. (2022). In vitro neurons learn and exhibit sentience when embodied in a simulated game-world. <i>Neuron</i> 110(23), 3952–3969. <a href="https://doi.org/10.1016/j.neuron.2022.09.001">doi:10.1016/j.neuron.2022.09.001</a></li>
+      <li>Balci, F. and 29 others (2023). A response to claims of emergent intelligence and sentience in a dish. <i>Neuron</i> 111, 604–605. <a href="https://doi.org/10.1016/j.neuron.2023.02.009">doi:10.1016/j.neuron.2023.02.009</a></li>
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i> 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+      <li>Friston, K. J., Daunizeau, J., Kilner, J. &amp; Kiebel, S. J. (2010). Action and behavior: a free-energy formulation. <i>Biological Cybernetics</i> 102, 227–260. <a href="https://doi.org/10.1007/s00422-010-0364-z">doi:10.1007/s00422-010-0364-z</a></li>
+      <li>Adams, R. A., Shipp, S. &amp; Friston, K. J. (2013). Predictions not commands: active inference in the motor system. <i>Brain Structure and Function</i> 218, 611–643. <a href="https://doi.org/10.1007/s00429-012-0475-5">doi:10.1007/s00429-012-0475-5</a></li>
+      <li>Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. <i>Journal of Basic Engineering</i> 82, 35–45. <a href="https://doi.org/10.1115/1.3662552">doi:10.1115/1.3662552</a></li>
+      <li>Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning. <i>Journal of Mathematical Psychology</i> 76, 198–211. <a href="https://doi.org/10.1016/j.jmp.2015.11.003">doi:10.1016/j.jmp.2015.11.003</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4 and 8. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="arcade.html">Arcade</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL — Rally. Pure calculation, no DOM. Runs under Node for the tests.
+
+   The world (fixed step dt = 1/240 s). The ball moves in a court W × H. Its horizontal motion is
+   deterministic and known: constant speed between paddle hits. Its vertical motion is a linear Gaussian process
+       x = (y, v),   y' = y + v·dt,   v' = v + ω,   ω ~ N(0, q),  q = σ_a²·dt        (x' = F x + w)
+   with elastic bounces off the top and bottom walls. Vision reports, every OBS steps and only outside the fog,
+       y_obs = y + ν,  ν ~ N(0, σ_y²)                                                 (y = H x + v, H = [1 0])
+
+   The agent's generative model is the same process (Parr, Pezzulo & Friston 2022, eq. 4.15–4.16 without
+   generalised coordinates, i.e. the Kalman assumptions). Exact Bayesian filtering is the Kalman recursion
+   (Kalman 1960): predict, compute the prediction error, weight it by relative precision, update.
+
+   Bounces. A bounce is a reflection, so the folded path is the mirror image of a straight path: write
+   y = fold(u) with u the unfolded coordinate, in which x' = F x + w holds with no walls at all. The belief is a
+   Gaussian over the unfolded state, in the frame that coincides with the court for the ball's present leg.
+   The agent hears each bounce (it does not use it as a measurement of height, only to know which mirror image
+   of the court it is looking at). At a bounce off wall c the frame is re-based by the reflection
+   (u, v) → (2c − u, −v), which leaves the covariance unchanged (kfReflect). In that frame a glimpse is a linear
+   Gaussian observation of u, so the Kalman recursion is the exact posterior given the glimpses, through any
+   number of bounces; and the future crossing height is fold(u_T), a folded Gaussian.
+
+   Paddle hit. v ← β·v + k·(y − pad)/h and the horizontal speed grows by a fixed factor. The agent sees the
+   paddles, so this is a known linear map of the state and the belief is mapped exactly (kfSpin).
+
+   Free energy. For this linear Gaussian model the posterior is exact, so the variational free energy of an
+   observation equals its surprise:  F = ½ ε² / S + ½ ln(2π S) = −ln p(y),  ε = y − ŷ,  S = P̂_yy + σ̂_y².
+   The Laplace free energy of the textbook's continuous scheme (laplaceF) has its minimum at the same
+   posterior mean (Bogacz 2017); the tests check both statements numerically.
+
+   Prediction ahead. With T the known time to the paddle line, n = ⌊T/dt⌋ whole steps and remainder τ,
+       u_T = y + v·T + Σ_j (j·dt + τ)·ω_j   ⇒   mean = μ_y + μ_v T,
+       var = P_yy + 2T P_yv + T² P_vv + q Σ_{j=0}^{n−1} (j·dt + τ)²                    (intercept)
+   and the crossing point is fold(u_T): a folded Gaussian (foldedMoments, foldedMass).
+
+   Action. The prior preference is that the ball meets the centre of the paddle. For a paddle at a,
+   E[(fold(u_T) − a)²] = Var + (mean − a)², least at a = mean of the folded predictive distribution. The agent
+   predicts its paddle to be there and a reflex removes the proprioceptive prediction error
+       ṗ = clamp(κ·(a* − p), ±u_max)     (Friston et al. 2010; Adams, Shipp & Friston 2013; textbook eq. 8.3).
+
+   Skill (a handicap made only of model parameters, K.SKILL). A level sets three things and nothing else:
+     u_max  the top speed of the agent's paddle;
+     noise  a factor on the agent's sensory noise: its glimpses are y + noise·σ_y·ν, and the variance it assumes
+            is (noise·σ_y)² × 4^(−trust), so at trust 0 its filter is still the exact one for its own eyes;
+     delay  a sensorimotor delay of d steps: the reflex at step t is driven by the target a* that the agent's
+            prediction gave at step t − d. That target is the mean of the predicted crossing point, which is
+            already a prediction forward to the moment the ball arrives, so it is the exact posterior
+            expectation given everything seen up to d steps ago; nothing further is extrapolated.
+   Master is the model with u_max 220 px/s, noise × 1 and no delay.
+
+   Match. Against the agent, a match is first to K.MATCH points; the game then stands still until a new one
+   (create({ matchTo: 0 }) plays without an end, for the physics tests). */
+const RALLY = (() => {
+  'use strict';
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const gaussSource = seed => { const u = rng(seed); return () => { let a = u(); if (a < 1e-12) a = 1e-12; return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u()); }; };
+
+  /* Settings of the game (pixels, seconds). */
+  const K = { W: 800, H: 440, R: 6, PL: 46, PR: 754, HALF: 40, DT: 1 / 240, OBS: 8,
+    VX0: 330, VXMAX: 900, SPEEDUP: 1.06, BETA: 0.5, SPIN: 280,
+    UMAX: 220, KAPPA: 14, HUMAN_MAX: 1600, KEY_SPEED: 620,
+    FOG0: 290, FOG1: 510, SERVE_SY: 50, SERVE_SV: 120, SERVE_PAUSE: 0.7, OFFSET_SD: 0.6, MATCH: 5,
+    SKILL: { novice: { uMax: 60, noise: 3, delay: 48 }, club: { uMax: 110, noise: 2, delay: 24 }, master: { uMax: 220, noise: 1, delay: 0 } } };
+  const LO = K.R, HI = K.H - K.R, L = HI - LO, SPAN = K.PR - K.PL;
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+
+  /* ── folding ── */
+  function fold(u) { let z = (u - LO) % (2 * L); if (z < 0) z += 2 * L; return LO + (z > L ? 2 * L - z : z); }
+  function foldSign(u) { let z = (u - LO) % (2 * L); if (z < 0) z += 2 * L; return z > L ? -1 : 1; }
+  function erf(x) { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+    return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+
+  /* Mass that fold(U), U ~ N(u, s²), puts on [a, b] ⊂ [LO, HI]: sum over mirror images of the interval. */
+  function foldedMass(u, s, a, b) {
+    a = Math.max(a, LO); b = Math.min(b, HI); if (b <= a) return 0;
+    if (s < 1e-9) { const f = fold(u); return f >= a && f <= b ? 1 : 0; }
+    const k0 = Math.round((u - LO) / (2 * L)), kr = Math.min(60, Math.ceil(6 * s / (2 * L)) + 1); let m = 0;
+    for (let k = k0 - kr; k <= k0 + kr; k++) { const o = LO + 2 * k * L;
+      m += Phi((o + (b - LO) - u) / s) - Phi((o + (a - LO) - u) / s) + Phi((o - (a - LO) - u) / s) - Phi((o - (b - LO) - u) / s); }
+    return clamp(m, 0, 1);
+  }
+  /* Mean and variance of fold(U), U ~ N(u, s²), exactly: on branch k, fold is ±U + constant, and
+     ∫ₐᵇ U N = u ΔΦ − s Δφ,  ∫ₐᵇ U² N = (u² + s²) ΔΦ − s[(b + u)φ_b − (a + u)φ_a]. */
+  function foldedMoments(u, s) {
+    if (s < 1e-9) return { mean: fold(u), var: 0 };
+    const k0 = Math.floor((u - LO) / L), kr = Math.min(120, Math.ceil(6 * s / L) + 1); let m0 = 0, m1 = 0, m2 = 0;
+    for (let k = k0 - kr; k <= k0 + kr; k++) {
+      const a = LO + k * L, b = a + L, za = (a - u) / s, zb = (b - u) / s;
+      const dP = Phi(zb) - Phi(za), pa = phi(za), pb = phi(zb);
+      const e1 = u * dP - s * (pb - pa), e2 = (u * u + s * s) * dP - s * ((b + u) * pb - (a + u) * pa);
+      const even = ((k % 2) + 2) % 2 === 0;
+      /* even branch: f = U − kL ; odd branch: f = (k+1)L + 2LO − U */
+      const c = even ? -k * L : (k + 1) * L + 2 * LO, sg = even ? 1 : -1;
+      m0 += dP; m1 += sg * e1 + c * dP; m2 += e2 + 2 * sg * c * e1 + c * c * dP;
+    }
+    const mean = m1 / m0; return { mean, var: Math.max(0, m2 / m0 - mean * mean) };
+  }
+
+  /* ── the Kalman recursion on a belief b = {y, v, Pyy, Pyv, Pvv} ── */
+  const prior = () => ({ y: K.H / 2, v: 0, Pyy: K.SERVE_SY * K.SERVE_SY, Pyv: 0, Pvv: K.SERVE_SV * K.SERVE_SV });
+  function kfMove(b, tau) { b.y += b.v * tau; b.Pyy += tau * (2 * b.Pyv + tau * b.Pvv); b.Pyv += tau * b.Pvv; }   // x ← F(τ)x, P ← F P Fᵀ
+  function kfDiffuse(b, q) { b.Pvv += q; }                                                                       // P ← P + Q
+  function kfReflect(b, c) { b.y = 2 * c - b.y; b.v = -b.v; }                                                    // re-base at a heard bounce: covariance unchanged
+  function kfSpin(b, pad) { const g = K.SPIN / K.HALF, be = K.BETA;                                              // v ← βv + g(y − pad)
+    const v = be * b.v + g * (b.y - pad), Pvv = g * g * b.Pyy + 2 * g * be * b.Pyv + be * be * b.Pvv, Pyv = g * b.Pyy + be * b.Pyv;
+    b.v = v; b.Pvv = Pvv; b.Pyv = Pyv; }
+  /* Update with one observation. R is the sensory variance the agent ASSUMES (1/Π̂_y). */
+  function kfUpdate(b, yobs, R) {
+    const y = yobs;
+    const eps = y - b.y;                         // prediction error ε
+    const S = b.Pyy + R;                         // its predicted variance
+    const K1 = b.Pyy / S, K2 = b.Pyv / S;        // gain: K1 = Π_y / (Π_y + Π_prior)
+    const F = 0.5 * eps * eps / S + 0.5 * Math.log(2 * Math.PI * S);   // free energy = surprise (nats)
+    const d = { yobs, y, pred: b.y, eps, S, K1, K2, F, nis: eps * eps / S, sensPrec: 1 / R, priorPrec: 1 / b.Pyy, sdPrior: Math.sqrt(b.Pyy) };
+    b.y += K1 * eps; b.v += K2 * eps;
+    const Pyy = (1 - K1) * b.Pyy, Pyv = (1 - K1) * b.Pyv, Pvv = b.Pvv - K2 * b.Pyv;
+    b.Pyy = Pyy; b.Pyv = Pyv; b.Pvv = Pvv; d.post = b.y; d.sdPost = Math.sqrt(Pyy);
+    return d;
+  }
+  /* Laplace free energy of a candidate state μ = (μy, μv) for one observation (textbook ch. 4; brief):
+     F = ½ ε_y Π_y ε_y + ½ ε_μᵀ Π_μ ε_μ − ½ ln Π_y − ½ ln|Π_μ| + (3/2) ln 2π. */
+  function laplaceF(mu, y, b, R) {
+    const ey = y - mu[0], e0 = mu[0] - b.y, e1 = mu[1] - b.v, det = b.Pyy * b.Pvv - b.Pyv * b.Pyv;
+    const quad = (b.Pvv * e0 * e0 - 2 * b.Pyv * e0 * e1 + b.Pyy * e1 * e1) / det;
+    return 0.5 * ey * ey / R + 0.5 * quad + 0.5 * Math.log(R) + 0.5 * Math.log(det) + 1.5 * Math.log(2 * Math.PI);
+  }
+  const sumSq = (n, dt, c) => dt * dt * (n - 1) * n * (2 * n - 1) / 6 + dt * c * n * (n - 1) + n * c * c;   // Σ_{j<n} (j·dt + c)²
+  /* Covariance after n prediction steps with no observation (the fog), in closed form. */
+  function fogCovariance(P0, n, q, dt) { const T = n * dt;
+    return { Pyy: P0.Pyy + 2 * T * P0.Pyv + T * T * P0.Pvv + q * dt * dt * (n - 1) * n * (2 * n - 1) / 6,
+             Pyv: P0.Pyv + T * P0.Pvv + q * dt * n * (n - 1) / 2, Pvv: P0.Pvv + n * q }; }
+  /* Predictive distribution of the unfolded crossing height a time T ahead. */
+  function intercept(b, T, q, dt) { const n = Math.max(0, Math.floor(T / dt + 1e-9)), tau = Math.max(0, T - n * dt);
+    return { mean: b.y + b.v * T, var: b.Pyy + 2 * T * b.Pyv + T * T * b.Pvv + q * sumSq(n, dt, tau), n, tau }; }
+  /* The same through a return by the other player, whose strike point is unknown: offset ~ (0, (OFFSET_SD·h)²)
+     is an assumption of the agent, so this one is approximate. */
+  function interceptVia(b, T1, T2, q, dt) { const n1 = Math.max(0, Math.floor(T1 / dt + 1e-9)), t1 = Math.max(0, T1 - n1 * dt), n2 = Math.max(0, Math.floor(T2 / dt)), A = T1 + K.BETA * T2;
+    const g = K.SPIN / K.HALF, so = K.OFFSET_SD * K.HALF;
+    return { mean: b.y + b.v * A, var: b.Pyy + 2 * A * b.Pyv + A * A * b.Pvv + q * sumSq(n1, dt, t1 + K.BETA * T2) + q * sumSq(n2, dt, 0) + g * g * so * so * T2 * T2 }; }
+
+  /* ── the game ── */
+  function create(o) { o = o || {};
+    const G = { mode: o.mode || 'agent', seed: o.seed === undefined ? 1 : o.seed, sigY: o.sigY === undefined ? 10 : o.sigY, sigA: o.sigA === undefined ? 50 : o.sigA,
+      trust: o.trust || 0, fog: !!o.fog, skill: K.SKILL[o.skill] ? o.skill : 'master', matchTo: o.matchTo === undefined ? K.MATCH : o.matchTo, over: null, targets: [], step: 0, t: 0, acc: 0, pl: K.H / 2, pr: K.H / 2, humanTarget: K.H / 2, keyDir: 0,
+      score: { you: 0, agent: 0, hits: 0, misses: 0, rally: 0, best: 0 }, events: [], evBase: 0, nisWin: [], trail: [], last: null, summary: '', fogRec: null };
+    G.rw = gaussSource(G.seed * 3 + 11); G.ro = gaussSource(G.seed * 3 + 12); G.rs = gaussSource(G.seed * 3 + 13);
+    G.serves = 0; serve(G, G.mode === 'you' ? -1 : 1); refresh(G); return G; }
+  const leftPaddle = G => G.mode !== 'agent', rightPaddle = G => G.mode !== 'you';
+  const skillOf = G => K.SKILL[G.skill] || K.SKILL.master;
+  const agentSigY = G => G.sigY * skillOf(G).noise;                                                    // the s.d. of the agent's own glimpses
+  const assumedR = G => { const s = Math.max(agentSigY(G), 1e-3) * Math.pow(2, -G.trust); return s * s; };   // trust t: assumed precision = true precision × 4^t
+  const inFog = G => G.fog && G.bx > K.FOG0 && G.bx < K.FOG1;
+  function emit(G, e) { e.step = G.step; e.t = G.t; G.events.push(e); if (G.events.length > 400) { G.events.splice(0, 200); G.evBase += 200; } }
+
+  function serve(G, dir) { const u = K.H / 2 + K.SERVE_SY * G.rs();
+    G.bx = K.W / 2; G.by = fold(u); G.bv = K.SERVE_SV * G.rs() * foldSign(u); G.vx = dir * K.VX0;
+    G.belief = prior(); G.serveTimer = Math.round(K.SERVE_PAUSE / K.DT); G.score.rally = 0; G.serves++; G.seenOff = 0; G.gap = 0; G.trail.length = 0;
+    startApproach(G); }
+  function receiving(G) { if (G.vx > 0) return rightPaddle(G) ? { side: 'R', D: K.PR - G.bx } : { side: 'L', D: K.PR - G.bx + SPAN };
+    return leftPaddle(G) ? { side: 'L', D: G.bx - K.PL } : { side: 'R', D: G.bx - K.PL + SPAN }; }
+  function startApproach(G) { G.app = { side: receiving(G).side, t0: G.t, sd0: null, samples: [], fog: null, wasFog: false }; }
+
+  /* Predictions used for drawing and by the agent's reflex; refreshed at the observation rate and on events. */
+  function refresh(G) {
+    const b = G.belief, dt = K.DT, q = G.sigA * G.sigA * dt, sp = Math.abs(G.vx), rc = receiving(G);
+    const T = rc.D / sp, im = intercept(b, T, q, dt), s = Math.sqrt(im.var), fm = foldedMoments(im.mean, s);
+    const P = G.pred = { side: rc.side, T, u: im.mean, s, mean: fm.mean, sd: Math.sqrt(fm.var) };
+    const reach = K.HALF + K.R;
+    const stay = p => 1 - foldedMass(P.u, P.s, p - reach, p + reach);
+    P.pStay = stay(rc.side === 'L' ? G.pl : G.pr);
+    if (G.app && G.app.sd0 === null) G.app.sd0 = P.sd;
+    if (rightPaddle(G)) {
+      let A = P;
+      if (rc.side !== 'R') { const T1 = T, T2 = SPAN / Math.min(K.VXMAX, sp * K.SPEEDUP), iv = interceptVia(b, T1, T2, q, dt), s2 = Math.sqrt(iv.var), f2 = foldedMoments(iv.mean, s2);
+        A = { side: 'R', T: T1 + T2, u: iv.mean, s: s2, mean: f2.mean, sd: Math.sqrt(f2.var), via: true }; A.pStay = 1 - foldedMass(A.u, A.s, G.pr - reach, G.pr + reach); }
+      const um = skillOf(G).uMax, lo = Math.max(K.HALF, G.pr - um * A.T), hi = Math.min(K.H - K.HALF, G.pr + um * A.T);
+      A.pOut = 1 - foldedMass(A.u, A.s, lo - reach, hi + reach);          // mass the paddle cannot reach in time
+      A.target = clamp(A.mean, K.HALF, K.H - K.HALF);                      // proprioceptive prediction a*
+      A.propErr = A.target - G.pr;                                         // proprioceptive prediction error
+      A.expSq = A.sd * A.sd + (A.mean - G.pr) * (A.mean - G.pr);           // expected squared miss at the present position
+      G.agentPred = A;
+    } else G.agentPred = null;
+  }
+  function movePaddles(G, dt) {
+    if (leftPaddle(G)) { if (G.keyDir) G.humanTarget = clamp(G.humanTarget + G.keyDir * K.KEY_SPEED * dt, K.HALF, K.H - K.HALF);
+      const d = clamp(G.humanTarget, K.HALF, K.H - K.HALF) - G.pl, m = K.HUMAN_MAX * dt; G.pl += clamp(d, -m, m); }
+    if (rightPaddle(G) && G.agentPred) { const sk = skillOf(G), q = G.targets; q.push(G.agentPred.target); while (q.length > sk.delay + 1) q.shift();
+      const a = q[0];                                                       // the target held `delay` steps ago (the oldest kept; fewer only at the very start)
+      const u = clamp(K.KAPPA * (a - G.pr), -sk.uMax, sk.uMax);             // reflex: ṗ ∝ proprioceptive error
+      G.pr = clamp(G.pr + u * dt, K.HALF, K.H - K.HALF); G.agentU = u; G.agentActed = a; }
+  }
+  function flyBall(G, tau) { G.by += G.bv * tau; kfMove(G.belief, tau); for (let i = 0; i < 8; i++) {      // ball and belief move together; each bounce re-bases the belief
+      const c = G.by < LO ? LO : G.by > HI ? HI : null; if (c === null) break; G.by = 2 * c - G.by; G.bv = -G.bv; kfReflect(G.belief, c); emit(G, { type: 'bounce' }); } }
+
+  function finishApproach(G, hit, pad) { const a = G.app, yInt = G.by, tA = G.t; let tPad = 0, tPred = 0;
+    for (let i = a.samples.length - 1; i >= 0; i--) { if (Math.abs(a.samples[i].pad - yInt) <= K.HALF) tPad = tA - a.samples[i].t; else break; }
+    for (let i = a.samples.length - 1; i >= 0; i--) { if (Math.abs(a.samples[i].pm - yInt) <= K.HALF) tPred = tA - a.samples[i].t; else break; }
+    return { side: a.side, hit, yInt, pad, missBy: Math.abs(yInt - pad), tPad, tPred, sd0: a.sd0, sdEnd: G.pred ? G.pred.sd : 0, predEnd: G.pred ? G.pred.mean : yInt, fog: a.fog, dur: tA - a.t0 }; }
+  /* One plain sentence about the human's last approach, computed from the play. */
+  function describe(r, rally) { const px = x => Math.round(x) + ' px', sec = x => x.toFixed(2) + ' s';
+    if (r.fog && r.fog.done) { const f = r.fog, moved = Math.abs(f.yOut - f.yIn);
+      if (Math.abs(f.padOut - f.yIn) < Math.abs(f.padOut - f.yOut) && moved > K.HALF)
+        return 'In the fog your paddle followed the last seen position; the ball had moved ' + px(moved) + ' further. The agent\'s prediction was ' + px(Math.abs(f.predOut - f.yOut)) + ' from where it reappeared.';
+      if (!r.hit) return 'You missed by ' + px(r.missBy) + '. When the ball came out of the fog your paddle was ' + px(Math.abs(f.padOut - f.yOut)) + ' from it; the agent\'s prediction was ' + px(Math.abs(f.predOut - f.yOut)) + ' from it.';
+      return 'Rally of ' + rally + '. When the ball came out of the fog your paddle was ' + px(Math.abs(f.padOut - f.yOut)) + ' from it; the agent\'s prediction was ' + px(Math.abs(f.predOut - f.yOut)) + ' from it.'; }
+    if (!r.hit) return 'Rally of ' + rally + '. You missed by ' + px(r.missBy) + '. The agent\'s prediction was within paddle reach of the crossing point for the last ' + sec(r.tPred) + '; your paddle for the last ' + sec(r.tPad) + '.';
+    return 'Rally of ' + rally + '. You were in place ' + sec(r.tPad) + ' before the ball arrived; the agent\'s prediction was in place ' + sec(r.tPred) + ' before.'; }
+
+  function step(G) {
+    if (G.over) return;                                      // the match is decided: nothing moves until a new game
+    const dt = K.DT; G.step++; G.t = G.step * dt;
+    movePaddles(G, dt);
+    if (G.serveTimer > 0) { if (--G.serveTimer === 0) emit(G, { type: 'serve' }); if (G.step % K.OBS === 0) refresh(G); return; }
+    const b = G.belief; let rem = dt;
+    for (let guard = 0; guard < 4; guard++) {
+      const plane = G.vx > 0 ? K.PR : K.PL, tx = (plane - G.bx) / G.vx;
+      if (tx > rem) { flyBall(G, rem); G.bx += G.vx * rem; break; }
+      flyBall(G, tx); G.bx = plane; rem -= tx;           // the ball is exactly on the plane: no tunnelling at any speed
+      const right = G.vx > 0, isPad = right ? rightPaddle(G) : leftPaddle(G);
+      if (!isPad) { G.vx = -G.vx; emit(G, { type: 'wall' }); continue; }
+      const pad = right ? G.pr : G.pl, off = G.by - pad, who = right ? 'agent' : 'you';
+      if (Math.abs(off) <= K.HALF + K.R) {
+        const rec = finishApproach(G, true, pad);
+        G.bv = K.BETA * G.bv + K.SPIN * off / K.HALF; kfSpin(b, pad);
+        G.vx = -Math.sign(G.vx) * Math.min(K.VXMAX, Math.abs(G.vx) * K.SPEEDUP);
+        G.score.rally++; G.score.best = Math.max(G.score.best, G.score.rally); if (G.mode !== 'versus') G.score.hits++;
+        if (who === 'you') G.lastHuman = rec;
+        emit(G, { type: 'hit', who, off, rec, speed: Math.abs(G.vx) }); startApproach(G); refresh(G);
+      } else {
+        const rec = finishApproach(G, false, pad), rally = G.score.rally;
+        if (G.mode === 'versus') G.score[who === 'you' ? 'agent' : 'you']++; else G.score.misses++;
+        if (leftPaddle(G)) { const hr = who === 'you' ? rec : G.lastHuman; if (hr) G.summary = describe(hr, rally); }
+        emit(G, { type: 'miss', who, off, rec, rally, y: G.by, x: G.bx });
+        if (G.mode === 'versus' && G.matchTo > 0 && Math.max(G.score.you, G.score.agent) >= G.matchTo) { G.over = G.score.you > G.score.agent ? 'you' : 'agent'; emit(G, { type: 'match', winner: G.over, you: G.score.you, agent: G.score.agent }); return; }
+        G.lastHuman = null; serve(G, G.mode === 'versus' ? (right ? 1 : -1) : (right ? 1 : -1)); refresh(G); return;
+      }
+    }
+    G.bv += G.sigA * Math.sqrt(dt) * G.rw();                 // gust: w ~ N(0, q)
+    kfDiffuse(b, G.sigA * G.sigA * dt);
+    /* fog bookkeeping for the coach's sentence */
+    const fogNow = inFog(G), a = G.app;
+    if (fogNow && !a.wasFog) a.fog = { yIn: G.by, done: false };
+    if (!fogNow && a.wasFog && a.fog) { a.fog.done = true; a.fog.yOut = G.by; a.fog.padOut = a.side === 'L' ? G.pl : G.pr; a.fog.predOut = fold(b.y); }
+    a.wasFog = fogNow;
+    if (G.step % K.OBS === 0) {
+      const nu = G.ro(), yobs = G.by + agentSigY(G) * nu; G.seenOff = G.sigY * nu;   // the agent's glimpse; what the screen shows a human player
+      if (!fogNow) { const gap = G.gap; const d = kfUpdate(b, yobs, assumedR(G)); d.x = G.bx; d.t = G.t; G.last = d; G.gap = 0;
+        G.nisWin.push(d.nis); if (G.nisWin.length > 150) G.nisWin.shift();
+        G.trail.push({ x: G.bx, y: yobs, t: G.t }); if (G.trail.length > 10) G.trail.shift();
+        if (gap >= 3) emit(G, { type: 'reappear', eps: d.eps, F: d.F, K1: d.K1, sd: d.sdPrior, gap: gap * K.OBS * dt }); }
+      else G.gap++;
+      refresh(G);
+      a.samples.push({ t: G.t, pad: a.side === 'L' ? G.pl : G.pr, pm: G.pred.mean });
+    }
+  }
+  /* Advance by elapsed real time with the fixed internal step, so speed does not depend on the frame rate. */
+  function advance(G, seconds) { G.acc += Math.min(seconds, 0.1); let n = 0; while (G.acc >= K.DT) { step(G); G.acc -= K.DT; n++; } return n; }
+  const meanNis = G => G.nisWin.length ? G.nisWin.reduce((a, c) => a + c, 0) / G.nisWin.length : NaN;
+
+  /* ── experiment 1: tracking error against assumed precision ──
+     A ball in free flight between the walls (no paddles, no fog), restarted from the serve prior every `seconds`.
+     The same world and the same noise for every setting of trust; only the assumed sensory variance differs. The error is measured
+     in the unfolded frame (it equals the distance in the court except when belief and ball straddle a wall). */
+  function trackingExperiment(o) { const sigY = o.sigY, sigA = o.sigA, dt = K.DT, q = sigA * sigA * dt, eps = o.episodes || 30, nst = Math.round((o.seconds || 3) / dt);
+    return o.trusts.map(tr => { const rw = gaussSource(o.seed * 5 + 1), ro = gaussSource(o.seed * 5 + 2), rs = gaussSource(o.seed * 5 + 3);
+      const R = Math.pow(Math.max(sigY, 1e-3) * Math.pow(2, -tr), 2); let se = 0, n = 0, nis = 0, nu = 0, jit = 0;
+      for (let e = 0; e < eps; e++) { const u = K.H / 2 + K.SERVE_SY * rs(); let y = fold(u), v = K.SERVE_SV * rs() * foldSign(u); const b = prior();
+        for (let i = 1; i <= nst; i++) { y += v * dt; kfMove(b, dt); for (;;) { const c = y < LO ? LO : y > HI ? HI : null; if (c === null) break; y = 2 * c - y; v = -v; kfReflect(b, c); }
+          v += sigA * Math.sqrt(dt) * rw(); kfDiffuse(b, q);
+          if (i % K.OBS === 0) { const d = kfUpdate(b, y + sigY * ro(), R); nis += d.nis; nu++; jit += (d.K1 * d.eps) * (d.K1 * d.eps); }
+          const er = b.y - y; se += er * er; n++; } }
+      return { trust: tr, rms: Math.sqrt(se / n), nis: nis / nu, jitter: Math.sqrt(jit / nu) }; }); }
+
+  /* ── experiment 2: the principle of Kagan et al. (2022), reduced to something small enough to compute ──
+     A paddle controller with four weights: the paddle heights it adopts for a ball seen at heights 0, ⅓, ⅔ and 1
+     (court of unit height), interpolated linearly in between (a coarse place code, as in the experiment). The
+     ball's height is seen through noise. After each ball the controller receives feedback on 8 channels.
+     Condition 'stimulus': after a hit the same value on all channels (predictable); after a miss random values
+     on random channels (unpredictable). Condition 'control': random feedback after every ball. The controller
+     predicts its feedback with a running average f̂ and scores each ball by the squared prediction error
+     ½|f − f̂|² (the Gaussian surprise at unit precision, up to a constant). It is never told what a hit is.
+     Its only learning rule: play B balls with a small random change +δ of the weights, then B balls with −δ,
+     and move the weights towards whichever gave the less surprising input (a two-sided perturbation estimate
+     of the gradient of surprise). Bet written before the test: see tests/arcade_rally.test.js. */
+  const DISH = { half: 0.1, sense: 0.06, B: 50, c: 0.08, eta: 0.002, alpha: 0.05 };
+  const dishPaddle = (w, y) => { const z = clamp(y, 0, 1) * 3, i = Math.min(2, Math.floor(z)), f = z - i; return clamp(w[i] * (1 - f) + w[i + 1] * f, 0, 1); };
+  function dishExperiment(o) { const u = rng(o.seed * 7 + 5), g = gaussSource(o.seed * 7 + 6), balls = o.balls || 30000, bin = o.bin || 1500;
+    const D = DISH, w = [0, 0, 0, 0].map(() => 0.3 + 0.4 * u()), fhat = new Array(8).fill(0); let hits = 0, miss = 0; const bins = [], sur = [], hist = [w.slice()];
+    let binS = 0; const delta = [0, 0, 0, 0]; let cnt = 0, Sp = 0, Sm = 0, sign = 1;
+    const newDelta = () => { for (let i = 0; i < 4; i++) delta[i] = u() < 0.5 ? -D.c : D.c; }; newDelta();
+    for (let n = 0; n < balls; n++) {
+      const y = u(), ww = w.map((x, i) => x + sign * delta[i]);
+      const p = dishPaddle(ww, y + D.sense * g());                       // paddle goes where the weights send it
+      const hit = Math.abs(y - p) < D.half, f = new Array(8);
+      if (hit && o.condition === 'stimulus') for (let c = 0; c < 8; c++) f[c] = 1;      // predictable: the same on every channel
+      else for (let c = 0; c < 8; c++) f[c] = u() < 0.5 ? 1.5 * g() : 0;                // unpredictable: random values at random channels
+      let S = 0; for (let c = 0; c < 8; c++) { const e = f[c] - fhat[c]; S += 0.5 * e * e; fhat[c] += D.alpha * e; }   // surprise of the feedback
+      if (hit) hits++; else miss++; binS += S;
+      if (sign > 0) Sp += S; else Sm += S;
+      if (++cnt === D.B) { cnt = 0; if (sign > 0) sign = -1; else { const d = (Sp - Sm) / D.B;                          // surprise with +δ minus surprise with −δ
+          for (let i = 0; i < 4; i++) w[i] = clamp(w[i] - D.eta * d * delta[i] / (D.c * D.c), 0, 1); Sp = 0; Sm = 0; sign = 1; newDelta(); } }
+      if ((n + 1) % bin === 0) { bins.push(hits / Math.max(1, miss)); sur.push(binS / bin); hist.push(w.slice()); hits = 0; miss = 0; binS = 0; }
+    }
+    return { bins, surprise: sur, w: w.slice(), hist }; }
+  function dishStudy(o) { const seeds = o.seeds || 20, out = {};
+    for (const c of ['stimulus', 'control']) { const runs = []; for (let s = 0; s < seeds; s++) runs.push(dishExperiment({ seed: (o.seed || 1) + s, condition: c, balls: o.balls, bin: o.bin }));
+      const nb = runs[0].bins.length, mean = [], sur = []; for (let i = 0; i < nb; i++) { mean.push(runs.reduce((a, r) => a + r.bins[i], 0) / seeds); sur.push(runs.reduce((a, r) => a + r.surprise[i], 0) / seeds); }
+      out[c] = { runs, mean, surprise: sur }; }
+    return out; }
+
+  return { K, DISH, LO, HI, L, SPAN, rng, gaussSource, fold, foldSign, Phi, foldedMass, foldedMoments, prior, kfMove, kfDiffuse, kfReflect, kfSpin, kfUpdate, laplaceF,
+    sumSq, fogCovariance, intercept, interceptVia, create, step, advance, refresh, serve, receiving, inFog, assumedR, agentSigY, skillOf, meanNis, describe, trackingExperiment, dishExperiment, dishStudy };
+})();
+if (typeof window !== 'undefined') window.RALLY = RALLY;
+if (typeof module !== 'undefined') module.exports = RALLY;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown are read from RALLY (the model block). */
+(() => {
+  'use strict';
+  const R = RALLY, K = R.K, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), stage = $('stage');
+  const VW = 800, VH = 500, OY = 44;                       // view box; the court sits OY below the score line
+  const COL = { ink: '#f1eee9', blue: '#7fb0dc', gold: '#d6b24a', red: '#e06a48', green: '#7cc0a2', violet: '#a999d8', glass: '#0b0d10' };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { mode: 'agent', beliefs: true, running: !reduce, sound: false, sigY: 10, sigA: 50, trust: 0, fog: false, skill: 'club' };   // skill applies against the agent only
+  let G, seed = 1, overAt = 0, evSeen = 0, scale = 1.6, overlay = null, lastT = 0, visible = true, onScreen = true, flash = null, sayHold = 0, readT = 0, slow = 0, lite = false;
+  const keys = { up: false, down: false };
+
+  /* ── game set-up ── */
+  function newGame() { G = R.create({ mode: S.mode, seed: seed++, sigY: S.sigY, sigA: S.sigA, trust: S.trust, fog: S.fog, skill: S.mode === 'versus' ? S.skill : 'master' }); evSeen = 0; flash = null; label(); }
+  function apply() { if (!G) return; G.sigY = S.sigY; G.sigA = S.sigA; G.trust = S.trust; G.fog = S.fog; R.refresh(G); }
+  const human = () => S.mode !== 'agent';
+
+  /* ── audio: three short square-wave blips, only after a gesture ── */
+  let ac = null;
+  function blip(f, d, v) { if (!S.sound || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(v || 0.04, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.02); }
+
+  /* ── canvas sizing ── */
+  function resize() { const w = stage.clientWidth || 800, dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 2) * (lite ? 0.75 : 1);
+    const W = Math.max(320, Math.round(w * dpr)), H = Math.round(W * VH / VW);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    scale = W / VW; buildOverlay(); sizeChart($('ell'), 280, 150); draw(); }
+  function buildOverlay() { overlay = document.createElement('canvas'); overlay.width = cv.width; overlay.height = cv.height; const o = overlay.getContext('2d'), W = cv.width, H = cv.height;
+    const g = o.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.42)'); o.fillStyle = g; o.fillRect(0, 0, W, H);
+    const hl = o.createLinearGradient(0, 0, 0, H * 0.5); hl.addColorStop(0, 'rgba(255,255,255,0.035)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); o.fillStyle = hl; o.fillRect(0, 0, W, H * 0.5);
+    const st = Math.max(2, Math.round(scale * 1.6)); o.fillStyle = 'rgba(0,0,0,0.16)'; for (let y = 0; y < H; y += st) o.fillRect(0, y, W, Math.max(1, st >> 1)); }
+
+  /* ── drawing helpers (view-box units) ── */
+  const fs = u => Math.max(u, 9.5 * VW / (stage.clientWidth || 800));   // never below 9.5 CSS px
+  function glow(col, w, a) { a = a === undefined ? 1 : a; ctx.strokeStyle = col; ctx.lineCap = 'round';
+    if (!lite) { ctx.globalAlpha = a * 0.10; ctx.lineWidth = w * 6; ctx.stroke(); } ctx.globalAlpha = a * 0.26; ctx.lineWidth = w * 2.6; ctx.stroke(); ctx.globalAlpha = a; ctx.lineWidth = w; ctx.stroke(); ctx.globalAlpha = 1; }
+  function line(x0, y0, x1, y1, col, w, a) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); glow(col, w, a); }
+  function text(s, x, y, col, size, align, font, a) { ctx.globalAlpha = a === undefined ? 1 : a; ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = (font === 'sans' ? '500 ' : '500 ') + fs(size) + 'px ' + (font === 'sans' ? 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif' : 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace'); ctx.fillText(s, x, y); ctx.globalAlpha = 1; }
+  const pad2 = n => (n < 10 ? '0' : '') + n;
+  const cy = y => OY + y;                                   // court height → view box
+
+  /* x position of the ball a time t ahead (a side wall reflects it) */
+  function xAhead(t) { let x = G.bx + G.vx * t; if (x > K.PR) x = 2 * K.PR - x; if (x < K.PL) x = 2 * K.PL - x; return x; }
+
+  function drawBand(P, a) { const nb = 44, bw = R.L / nb, m = []; let mx = 0;
+    for (let i = 0; i < nb; i++) { const v = R.foldedMass(P.u, P.s, R.LO + i * bw, R.LO + (i + 1) * bw); m.push(v); if (v > mx) mx = v; }
+    const x0 = P.side === 'L' ? K.PL : K.PR, dir = P.side === 'L' ? 1 : -1, peak = Math.min(1, 0.3 + 0.9 * Math.sqrt(mx));
+    ctx.fillStyle = COL.blue;
+    for (let i = 0; i < nb; i++) { const len = 64 * m[i] / mx; if (len < 0.4) continue; ctx.globalAlpha = a * peak * (0.25 + 0.6 * m[i] / mx); ctx.fillRect(dir > 0 ? x0 : x0 - len, cy(R.LO + i * bw) + 0.6, len, bw - 1.2); }
+    ctx.globalAlpha = 1; line(x0 - dir * 2, cy(P.mean), x0 + dir * 72, cy(P.mean), COL.blue, 1.2, a * 0.95); }
+
+  function draw() { if (!G) return; const W = cv.width, H = cv.height, small = (stage.clientWidth || 800) < 560;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = COL.glass; ctx.fillRect(0, 0, W, H); ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const b = G.belief, q = G.sigA * G.sigA * K.DT, serving = G.serveTimer > 0, fogNow = R.inFog(G);
+    /* court */
+    line(18, cy(0), VW - 18, cy(0), COL.ink, 1.6); line(18, cy(K.H), VW - 18, cy(K.H), COL.ink, 1.6);
+    ctx.setLineDash([3, 9]); line(VW / 2, cy(6), VW / 2, cy(K.H - 6), COL.ink, 1, 0.22); ctx.setLineDash([]);
+    if (S.mode === 'agent') line(K.PL - K.R, cy(0), K.PL - K.R, cy(K.H), COL.ink, 1.6);
+    if (S.mode === 'you') line(K.PR + K.R, cy(0), K.PR + K.R, cy(K.H), COL.ink, 1.6);
+    /* fog */
+    if (G.fog) { const g = ctx.createLinearGradient(K.FOG0, 0, K.FOG1, 0); g.addColorStop(0, 'rgba(214,220,230,0)'); g.addColorStop(0.12, 'rgba(214,220,230,0.085)'); g.addColorStop(0.88, 'rgba(214,220,230,0.085)'); g.addColorStop(1, 'rgba(214,220,230,0)');
+      ctx.fillStyle = g; ctx.fillRect(K.FOG0, cy(1), K.FOG1 - K.FOG0, K.H - 2);
+      ctx.save(); ctx.beginPath(); ctx.rect(K.FOG0, cy(1), K.FOG1 - K.FOG0, K.H - 2); ctx.clip(); ctx.strokeStyle = 'rgba(214,220,230,0.07)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = K.FOG0 - K.H; x < K.FOG1; x += 11) { ctx.moveTo(x, cy(K.H)); ctx.lineTo(x + K.H, cy(0)); } ctx.stroke(); ctx.restore();
+      text('FOG', (K.FOG0 + K.FOG1) / 2, cy(K.H - 10), COL.ink, 9, 'center', 'sans', 0.42); }
+    /* beliefs */
+    if (S.beliefs) {
+      const P = G.pred, A = G.agentPred;
+      if (A && A !== P) drawBand(A, 0.55);
+      drawBand(P, 1);
+      if (!serving) { /* predicted path through the bounces, with ±1 s.d. whiskers */
+        const n = lite ? 40 : 72; ctx.beginPath(); for (let i = 0; i <= n; i++) { const t = P.T * i / n, x = xAhead(t), y = cy(R.fold(b.y + b.v * t)); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+        ctx.setLineDash([5, 6]); glow(COL.blue, 1.1, 0.7); ctx.setLineDash([]);
+        ctx.beginPath(); for (let i = 6; i < n; i += 6) { const t = P.T * i / n, x = xAhead(t), m = R.fold(b.y + b.v * t), sd = Math.sqrt(R.intercept(b, t, q, K.DT).var);
+          ctx.moveTo(x, cy(Math.max(R.LO, m - sd))); ctx.lineTo(x, cy(Math.min(R.HI, m + sd))); } ctx.strokeStyle = COL.blue; ctx.globalAlpha = 0.34; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1; }
+      /* the belief about the ball's height now: mean ± 2 s.d. */
+      const sd = Math.sqrt(b.Pyy), bm = R.fold(b.y), y0 = Math.max(R.LO, bm - 2 * sd), y1 = Math.min(R.HI, bm + 2 * sd), bx = G.bx;
+      ctx.fillStyle = COL.blue; ctx.globalAlpha = 0.16; ctx.fillRect(bx - K.R - 2, cy(y0), 2 * K.R + 4, y1 - y0); ctx.globalAlpha = 1;
+      line(bx, cy(y0), bx, cy(y1), COL.blue, 1.3); line(bx - 7, cy(y0), bx + 7, cy(y0), COL.blue, 1.3); line(bx - 7, cy(y1), bx + 7, cy(y1), COL.blue, 1.3);
+      ctx.beginPath(); ctx.arc(bx, cy(bm), 2.6, 0, 7); ctx.fillStyle = COL.blue; ctx.fill();
+      /* glimpses (outcomes) and the last prediction error */
+      for (const o of G.trail) { const age = G.t - o.t, a = Math.max(0, 1 - age / 0.3) * 0.9; if (a <= 0) continue; const yy = cy(Math.min(K.H - 2, Math.max(2, o.y)));
+        ctx.beginPath(); ctx.moveTo(o.x - 4, yy); ctx.lineTo(o.x + 4, yy); ctx.moveTo(o.x, yy - 4); ctx.lineTo(o.x, yy + 4); ctx.strokeStyle = COL.green; ctx.globalAlpha = a; ctx.lineWidth = 1.3; ctx.stroke(); ctx.globalAlpha = 1; }
+      const d = G.last; if (d && G.t - d.t < 0.12 && Math.abs(d.eps) > 1.5) line(d.x + 5, cy(Math.min(K.H - 2, Math.max(2, d.pred))), d.x + 5, cy(Math.min(K.H - 2, Math.max(2, d.pred + d.eps))), COL.red, 1.8, 0.95);
+      /* the preferred outcome: ball meets the centre of the paddle */
+      if (S.mode !== 'you') line(K.PR + K.R - 3, cy(G.pr), K.PR + K.R + 13, cy(G.pr), COL.gold, 1.6);
+      if (S.mode !== 'agent') line(K.PL - K.R - 13, cy(G.pl), K.PL - K.R + 3, cy(G.pl), COL.gold, 1.6);
+      if (!small) { const lx = P.side === 'L' ? K.PL + 78 : K.PR - 78, al = P.side === 'L' ? 'left' : 'right'; text('predicted crossing', lx, cy(P.mean) + 3, COL.blue, 9, al, 'sans', 0.85);
+        if (!serving) text('belief', bx + 12, cy(y0) + 8 < cy(18) ? cy(y1) + 2 : cy(y0) + 1, COL.blue, 9, 'left', 'sans', 0.85); }
+    }
+    /* paddles */
+    const paddle = (x, y) => { ctx.beginPath(); ctx.rect(x, cy(y - K.HALF), 7, 2 * K.HALF); ctx.fillStyle = 'rgba(241,238,233,0.86)'; ctx.fill(); glow(COL.ink, 1, 0.9); };
+    if (S.mode !== 'agent') paddle(K.PL - K.R - 7, G.pl);
+    if (S.mode !== 'you') paddle(K.PR + K.R, G.pr);
+    /* ball: in the agent's game the true ball is shown (a faint ring in the fog); when you play you see what the senses give */
+    if (!serving) { const ballAt = (x, y, a, ring) => { ctx.beginPath(); ctx.arc(x, cy(y), K.R, 0, 7); if (ring) { glow(COL.ink, 1, a); } else { ctx.fillStyle = COL.ink; ctx.globalAlpha = a * 0.16; ctx.arc(x, cy(y), K.R * 2.6, 0, 7); ctx.fill(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, cy(y), K.R, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } };
+      if (S.mode === 'agent') { if (fogNow) { ballAt(G.bx, G.by, 0.42, true); if (!small) text('hidden from the agent', G.bx, cy(G.by) + (G.by > K.H - 40 ? -14 : 20), COL.ink, 8.5, 'center', 'sans', 0.5); } else ballAt(G.bx, G.by, 1); }
+      else if (!fogNow) ballAt(G.bx, Math.min(R.HI, Math.max(R.LO, G.by + (G.seenOff || 0))), 1);
+    } else { const f = G.serveTimer / Math.round(K.SERVE_PAUSE / K.DT); ctx.beginPath(); ctx.arc(VW / 2, cy(K.H / 2), 9, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - f)); glow(COL.ink, 1.2, 0.7); }
+    if (flash && G.t - flash.t < 0.6 && G.t >= flash.t) { const a = 1 - (G.t - flash.t) / 0.6, x = flash.x, y = cy(flash.y); line(x - 7, y - 7, x + 7, y + 7, COL.red, 2, a); line(x - 7, y + 7, x + 7, y - 7, COL.red, 2, a); }
+    /* score line */
+    const sc = G.score, by = small ? 30 : 27, sz = small ? 10 : 13;
+    if (S.mode === 'versus') { text('YOU ' + pad2(sc.you), 22, by, COL.ink, sz, 'left'); text('AGENT ' + pad2(sc.agent), VW - 22, by, COL.ink, sz, 'right'); text('RALLY ' + pad2(sc.rally) + (small ? '' : '   SPEED ' + Math.round(Math.abs(G.vx))), VW / 2, by, COL.ink, sz, 'center', 'mono', 0.75); }
+    else { const who = S.mode === 'you' ? 'YOU' : 'AGENT', s1 = who + (small ? ' ' : '  HITS ') + pad2(sc.hits) + (small ? '·' : '  MISSED ') + pad2(sc.misses);
+      text(s1, S.mode === 'you' ? 22 : VW - 22, by, COL.ink, sz, S.mode === 'you' ? 'left' : 'right'); text('RALLY ' + pad2(sc.rally) + '  BEST ' + pad2(sc.best), S.mode === 'you' ? VW - 22 : 22, by, COL.ink, sz, S.mode === 'you' ? 'right' : 'left', 'mono', 0.75); }
+    if (!small && S.beliefs && G.last && !$('cap').textContent) { const d = G.last, y = cy(K.H) + 12.5;
+      text('ε ' + (d.eps >= 0 ? '+' : '−') + Math.abs(d.eps).toFixed(1) + ' px', VW / 2 - 110, y, COL.red, 9, 'center'); text('K ' + d.K1.toFixed(2), VW / 2, y, COL.violet, 9, 'center'); text('F ' + d.F.toFixed(2) + ' nats', VW / 2 + 110, y, COL.red, 9, 'center'); }
+    if (G.over) { ctx.fillStyle = 'rgba(11,13,16,0.72)'; ctx.fillRect(VW / 2 - 190, cy(K.H / 2) - 62, 380, 112);
+      text(G.over === 'you' ? 'YOU WIN' : 'THE AGENT WINS', VW / 2, cy(K.H / 2) - 22, COL.ink, small ? 22 : 20, 'center', 'mono');
+      text(sc.you + ' – ' + sc.agent + '   FIRST TO ' + K.MATCH, VW / 2, cy(K.H / 2) + 4, COL.gold, small ? 13 : 11, 'center', 'mono');
+      text(small ? 'TAP FOR A NEW MATCH' : 'TAP, OR PRESS ENTER, FOR A NEW MATCH', VW / 2, cy(K.H / 2) + 30, COL.ink, small ? 12 : 10, 'center', 'mono', 0.8); }
+    else if (!S.running && !S.quiet) text('PAUSED', VW / 2, cy(K.H / 2) - 26, COL.ink, 12, 'center', 'mono', 0.8);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); if (overlay) ctx.drawImage(overlay, 0, 0);
+  }
+
+  /* ── the belief in state space ── */
+  const EY = 80, EV = 400;
+  function sizeChart(c, w, h) { const cw = c.clientWidth || w, dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(cw * dpr), H = Math.round(cw * h / w * dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } return dpr; }
+  function drawEllipse() { const c = $('ell'), x = c.getContext('2d'), W = c.width, H = c.height, b = G.belief, k = W / 280;
+    x.fillStyle = COL.glass; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(241,238,233,0.2)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke();
+    const sx = (W / 2 - 14 * k) / EY, sy = (H / 2 - 12 * k) / EV, a = b.Pyy, bb = b.Pyv, d = b.Pvv, tr = a + d, det = Math.max(0, a * d - bb * bb), l1 = tr / 2 + Math.sqrt(Math.max(0, tr * tr / 4 - det)), l2 = Math.max(0, tr / 2 - Math.sqrt(Math.max(0, tr * tr / 4 - det)));
+    const th = Math.abs(bb) < 1e-12 && a >= d ? 0 : Math.atan2(l1 - a, bb), c1 = Math.cos(th), s1 = Math.sin(th), r1 = 2 * Math.sqrt(l1), r2 = 2 * Math.sqrt(l2);
+    x.beginPath(); for (let i = 0; i <= 72; i++) { const t = i / 72 * 2 * Math.PI, ex = r1 * Math.cos(t) * c1 - r2 * Math.sin(t) * s1, ey = r1 * Math.cos(t) * s1 + r2 * Math.sin(t) * c1, px = W / 2 + ex * sx, py = H / 2 - ey * sy; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+    x.closePath(); x.fillStyle = 'rgba(127,176,220,0.18)'; x.fill(); x.strokeStyle = COL.blue; x.lineWidth = 1.5 * k; x.stroke();
+    x.fillStyle = COL.blue; x.beginPath(); x.arc(W / 2, H / 2, 2.5 * k, 0, 7); x.fill();
+    x.fillStyle = 'rgba(241,238,233,0.6)'; x.font = '500 ' + 10 * k + 'px ui-sans-serif,system-ui,sans-serif'; x.textAlign = 'right'; x.fillText('height', W - 6 * k, H / 2 - 5 * k); x.textAlign = 'left'; x.fillText('vertical speed', W / 2 + 6 * k, 12 * k); }
+
+  /* ── read-outs ── */
+  const sg = (v, n) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(n);
+  const pct = p => (p < 0.0005 ? '<0.1' : (100 * p).toFixed(p < 0.1 ? 1 : 0)) + ' %';
+  function readouts() { const b = G.belief, d = G.last, P = G.pred, A = G.agentPred, n = G.nisWin.length, dt = K.DT, q = G.sigA * G.sigA * dt, Rh = R.assumedR(G);
+    $('r-y').textContent = R.fold(b.y).toFixed(0) + ' ± ' + Math.sqrt(b.Pyy).toFixed(1) + ' px'; $('r-v').textContent = sg(b.v * R.foldSign(b.y), 0) + ' ± ' + Math.sqrt(b.Pvv).toFixed(0) + ' px/s';
+    $('r-eps').textContent = d ? sg(d.eps, 1) + ' px' : '–'; $('r-k').textContent = d ? d.K1.toFixed(3) : '–'; $('r-f').textContent = d ? d.F.toFixed(2) + ' nats' : '–';
+    $('r-nisn').textContent = n; $('r-nis').textContent = n > 9 ? R.meanNis(G).toFixed(2) : '–';
+    $('r-int').textContent = P.mean.toFixed(0) + ' ± ' + P.sd.toFixed(1) + ' px'; $('r-t').textContent = P.T.toFixed(2) + ' s';
+    $('l-stay').textContent = P.side === 'L' && S.mode !== 'agent' ? 'P(miss) if your paddle stays' : 'P(miss) if the paddle stays'; $('r-stay').textContent = pct(P.pStay);
+    $('r-out').textContent = A ? pct(A.pOut) : '–';
+    $('eq1').textContent = 'Δt = 1/240 s = ' + dt.toFixed(5) + ' s;  gusts σ_a = ' + G.sigA + ' px/s per √s, so Q adds q = σ_a²Δt = ' + q.toFixed(2) + ' (px/s)² to the speed each step;  true sensory noise ' + G.sigY + ' px, so true Π_y = ' + (1 / (G.sigY * G.sigY)).toExponential(2) + ' px⁻²;  a glimpse every ' + K.OBS + ' steps';
+    if (d) { $('eq2').textContent = 'ε = ' + d.y.toFixed(1) + ' − ' + d.pred.toFixed(1) + ' = ' + sg(d.eps, 1) + ' px;  assumed Π_y = ' + d.sensPrec.toExponential(2) + ',  Π_prior = ' + d.priorPrec.toExponential(2) + ' px⁻²;  K = ' + d.K1.toFixed(3) + ';  μ_y = ' + d.pred.toFixed(1) + ' + ' + d.K1.toFixed(3) + ' × ' + sg(d.eps, 1) + ' = ' + d.post.toFixed(1) + ' px';
+      $('eq3').textContent = 'S = ' + (1 / d.priorPrec).toFixed(1) + ' + ' + (1 / d.sensPrec).toFixed(1) + ' = ' + d.S.toFixed(1) + ' px²;  F = ½ × ' + (d.eps * d.eps).toFixed(1) + ' / ' + d.S.toFixed(1) + ' + ½ ln(2π × ' + d.S.toFixed(1) + ') = ' + (0.5 * d.nis).toFixed(2) + ' + ' + (0.5 * Math.log(2 * Math.PI * d.S)).toFixed(2) + ' = ' + d.F.toFixed(2) + ' nats (' + (d.F / Math.LN2).toFixed(2) + ' bits);  ε²/S = ' + d.nis.toFixed(2); }
+    const im = R.intercept(b, P.T, q, dt), gv = q * R.sumSq(im.n, dt, im.tau);
+    $('eq4').textContent = 'T = ' + P.T.toFixed(2) + ' s;  mean = ' + b.y.toFixed(1) + ' + (' + b.v.toFixed(1) + ') × ' + P.T.toFixed(2) + ' = ' + im.mean.toFixed(1) + ' px (unfolded);  s_T² = ' + (im.var - gv).toFixed(1) + ' (from the belief) + ' + gv.toFixed(1) + ' (gusts to come) = ' + im.var.toFixed(1) + ' px², s_T = ' + Math.sqrt(im.var).toFixed(1) + ' px;  folded into the court: ' + P.mean.toFixed(1) + ' ± ' + P.sd.toFixed(1) + ' px';
+    $('eq5').textContent = A ? 'a* = ' + A.target.toFixed(1) + ' px;  p = ' + G.pr.toFixed(1) + ' px;  a* − p = ' + sg(A.target - G.pr, 1) + ' px;  κ = ' + K.KAPPA + ' /s, u_max = ' + R.skillOf(G).uMax + ' px/s' + (R.skillOf(G).delay ? ', a* acted on = ' + (G.agentActed === undefined ? A.target : G.agentActed).toFixed(1) + ' px (held ' + Math.round(1000 * R.skillOf(G).delay * K.DT) + ' ms ago)' : '') + ', so ṗ = ' + sg(G.agentU || 0, 0) + ' px/s;  expected squared miss here = ' + (A.sd * A.sd).toFixed(0) + ' + ' + ((A.mean - G.pr) * (A.mean - G.pr)).toFixed(0) + ' = ' + A.expSq.toFixed(0) + ' px²;  P(out of reach) = ' + pct(A.pOut)
+      : 'No agent paddle in this mode. Your paddle is at ' + G.pl.toFixed(0) + ' px; the predicted crossing is ' + P.mean.toFixed(0) + ' ± ' + P.sd.toFixed(1) + ' px; expected squared miss here = ' + (P.sd * P.sd + (P.mean - G.pl) * (P.mean - G.pl)).toFixed(0) + ' px².';
+    drawEllipse(); }
+  function label() { if (!G) return; const sc = G.score, m = S.mode === 'agent' ? 'The agent plays against a wall' : S.mode === 'you' ? 'You play against a wall' : 'You play against the agent';
+    cv.setAttribute('aria-label', 'Rally court. ' + m + '. ' + (S.mode === 'versus' ? 'Skill ' + G.skill + ', first to ' + K.MATCH + '. You ' + sc.you + ', agent ' + sc.agent + '.' + (G.over ? (G.over === 'you' ? ' You won the match.' : ' The agent won the match.') + ' Press Enter or New game for another.' : '') : 'Hits ' + sc.hits + ', misses ' + sc.misses + ', best rally ' + sc.best + '.') + (S.fog ? ' Fog across the middle of the court.' : '') + (S.beliefs ? ' The agent\'s belief about the ball and its predicted crossing point are drawn in blue.' : '')); }
+  function say(s, hold) { if (performance.now() < sayHold && !hold) return; $('say').textContent = s; sayHold = performance.now() + (hold || 0); }
+
+  /* ── events from the model ── */
+  function events() { const end = G.evBase + G.events.length; if (evSeen < G.evBase) evSeen = G.evBase;
+    for (; evSeen < end; evSeen++) { const e = G.events[evSeen - G.evBase], px = v => Math.round(Math.abs(v)) + ' px';
+      if (e.type === 'bounce' || e.type === 'wall') blip(220, 0.03, 0.025);
+      else if (e.type === 'hit') { blip(e.who === 'you' ? 520 : 440, 0.05); label();
+        if (e.who === 'agent') say('The agent met the ball ' + px(e.off) + ' from the centre of its paddle. During the approach its prediction of the crossing point narrowed from ± ' + e.rec.sd0.toFixed(0) + ' px to ± ' + e.rec.sdEnd.toFixed(1) + ' px.');
+        else say('You met the ball ' + px(e.off) + ' from the centre of your paddle. The ball now moves at ' + Math.round(e.speed) + ' px/s.'); }
+      else if (e.type === 'miss') { blip(110, 0.25, 0.05); flash = { t: e.t, x: e.x, y: e.y }; label();
+        if (e.who === 'agent') say('The agent missed. The ball crossed ' + px(e.off) + ' from the centre of its paddle, which reaches ' + (K.HALF + K.R) + ' px. Its last prediction was ' + px(e.rec.predEnd - e.rec.yInt) + ' out, with a standard deviation of ' + e.rec.sdEnd.toFixed(1) + ' px.' + (S.mode === 'versus' && G.summary ? ' ' + G.summary : ''), 2600);
+        else say(G.summary || ('You missed by ' + px(e.rec.missBy) + '.'), 3200); }
+      else if (e.type === 'match') { overAt = performance.now(); blip(e.winner === 'you' ? 660 : 165, 0.4, 0.05); label(); draw();
+        say((e.winner === 'you' ? 'You won the match, ' + e.you + ' to ' + e.agent : 'The agent won the match, ' + e.agent + ' to ' + e.you) + ', at ' + cap(G.skill) + '. ' + skillText(G.skill) + ' Tap the court, press Enter, or use New game to play again.', 6000); }
+      else if (e.type === 'reappear') say('The ball left the fog after ' + e.gap.toFixed(2) + ' s unseen. The belief had spread to ± ' + e.sd.toFixed(0) + ' px. The first glimpse gave a prediction error of ' + px(e.eps) + ' and a free energy of ' + e.F.toFixed(2) + ' nats, and was weighted by a gain of ' + e.K1.toFixed(2) + '.', 1800);
+      else if (e.type === 'serve' && S.mode === 'agent') say('A new ball. Before anything is seen the belief is the prior, and the crossing point is predicted to within ± ' + G.pred.sd.toFixed(0) + ' px.');
+    } }
+
+  /* ── the loop ── */
+  function frame(t) { requestAnimationFrame(frame); if (!S.running || !visible || !onScreen) { lastT = t; return; }
+    const el = Math.min(0.1, (t - lastT) / 1000 || 0); lastT = t;
+    if (el > 0.045) { if (++slow > 40 && !lite) { lite = true; resize(); } } else if (slow > 0) slow--;
+    const gp = navigator.getGamepads ? navigator.getGamepads()[0] : null; let dir = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); if (gp && Math.abs(gp.axes[1]) > 0.15) dir = gp.axes[1];
+    G.keyDir = human() ? dir : 0;
+    R.advance(G, el); events(); draw(); if (t - readT > 120) { readT = t; readouts(); } }
+
+  /* ── controls ── */
+  const cap = k => k[0].toUpperCase() + k.slice(1);
+  function skillText(k) { const sk = K.SKILL[k]; return cap(k) + ': top paddle speed ' + sk.uMax + ' px/s, sensory noise × ' + sk.noise + (sk.noise === 1 ? '' : ' (assumed precision to match)') + ', ' + (sk.delay ? 'acts on its prediction from ' + Math.round(1000 * sk.delay * K.DT) + ' ms ago.' : 'no delay.'); }
+  function setSkill(k) { S.skill = k; newGame(); say('Skill set to ' + cap(k) + '. A new match, first to ' + K.MATCH + '.', 1200); sync(); }
+  function rematch() { newGame(); say('A new match, first to ' + K.MATCH + ' points, at ' + cap(G.skill) + '.', 1200); sync(); }
+  function setMode(m) { S.mode = m; for (const k of ['you', 'agent', 'versus']) $('m-' + k).setAttribute('aria-pressed', String(k === m)); newGame();
+    $('cap').textContent = m === 'agent' ? '' : 'Drag on the screen, or use W / S or the arrow keys.';
+    say(m === 'agent' ? 'The agent plays against the wall. Blue shows what it believes.' : m === 'you' ? 'You play against the wall. Move the paddle on the left.' : 'You are on the left. The agent is on the right, at ' + cap(S.skill) + '. First to ' + K.MATCH + ' points.', 1200); sync(); }
+  function sync() { $('b-beliefs').setAttribute('aria-pressed', String(S.beliefs)); $('b-fog').setAttribute('aria-pressed', String(S.fog)); $('b-pause').textContent = S.running ? 'Pause' : 'Play'; $('b-pause').setAttribute('aria-pressed', String(!S.running)); $('b-sound').setAttribute('aria-pressed', String(S.sound));
+    $('skill-row').hidden = S.mode !== 'versus'; for (const k of ['novice', 'club', 'master']) $('k-' + k).setAttribute('aria-pressed', String(k === S.skill)); $('skill-note').textContent = skillText(S.skill) + ' First to ' + K.MATCH + ' points.';
+    $('s-noise').value = S.sigY; $('s-gust').value = S.sigA; $('s-trust').value = S.trust;
+    $('o-noise').textContent = S.sigY + ' px'; $('o-gust').textContent = S.sigA + ' px/s per √s'; const f = Math.pow(4, Math.abs(S.trust)); $('o-trust').textContent = S.trust === 0 ? 'precision × 1 (true)' : 'precision ' + (S.trust > 0 ? '× ' : '÷ ') + (f >= 10 ? f.toFixed(0) : f.toFixed(f % 1 ? 1 : 0));
+    apply(); label(); markTrust(); if (G) { draw(); readouts(); } }
+  for (const k of ['you', 'agent', 'versus']) $('m-' + k).addEventListener('click', () => { setMode(k); if (k !== 'agent') cv.focus({ preventScroll: true }); });
+  for (const k of ['novice', 'club', 'master']) $('k-' + k).addEventListener('click', () => { setSkill(k); cv.focus({ preventScroll: true }); });
+  $('b-beliefs').addEventListener('click', () => { S.beliefs = !S.beliefs; sync(); });
+  $('b-fog').addEventListener('click', () => { S.fog = !S.fog; sync(); say(S.fog ? 'Fog on. Inside the band no glimpses reach the agent, or you.' : 'Fog off.', 800); });
+  $('b-pause').addEventListener('click', () => { S.running = !S.running; lastT = performance.now(); sync(); });
+  $('b-sound').addEventListener('click', () => { S.sound = !S.sound; if (S.sound && !ac) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ac = new AC(); } if (ac && ac.state === 'suspended') ac.resume(); sync(); blip(440, 0.05); });
+  $('b-new').addEventListener('click', () => { newGame(); sync(); });
+  $('s-noise').addEventListener('input', e => { S.sigY = +e.target.value; sync(); scheduleMeasure(); });
+  $('s-gust').addEventListener('input', e => { S.sigA = +e.target.value; sync(); scheduleMeasure(); });
+  $('s-trust').addEventListener('input', e => { S.trust = +e.target.value; sync(); });
+  const steps = { '1': { mode: 'you', beliefs: false, fog: false, sigY: 2, sigA: 20, trust: 0 }, '2': { mode: 'agent', beliefs: true, fog: false, sigY: 10, sigA: 50, trust: 0 }, '3': { mode: 'agent', beliefs: true, fog: true, sigY: 10, sigA: 80, trust: 0 },
+    '4': { mode: 'agent', beliefs: true, fog: false, sigY: 32, sigA: 50, trust: 0 }, '5a': { mode: 'agent', beliefs: true, fog: false, sigY: 30, sigA: 40, trust: 3 }, '5b': { mode: 'agent', beliefs: true, fog: false, sigY: 10, sigA: 160, trust: -3 },
+    '5c': { mode: 'agent', beliefs: true, fog: false, sigY: 30, sigA: 40, trust: 0 }, '6': { mode: 'versus', beliefs: true, fog: true, sigY: 6, sigA: 40, trust: 0 } };
+  document.querySelectorAll('[data-step]').forEach(bt => bt.addEventListener('click', () => { const c = steps[bt.dataset.step]; Object.assign(S, c); S.running = true; lastT = performance.now(); setMode(c.mode); measure();
+    stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); if (c.mode !== 'agent') cv.focus({ preventScroll: true }); }));
+
+  /* pointer, keyboard */
+  function point(e) { if (!human()) return; if (e.type === 'pointerdown' || e.pointerType === 'mouse') $('cap').textContent = ''; const r = cv.getBoundingClientRect(); G.humanTarget = (e.clientY - r.top) / r.height * VH - OY; }
+  cv.addEventListener('pointerdown', e => { if (G.over) { if (performance.now() - overAt > 700) rematch(); return; } point(e); if (human()) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} } });
+  cv.addEventListener('pointermove', point);
+  function key(e, down) { const k = e.key, form = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    const up = k === 'w' || k === 'W' || k === 'ArrowUp', dn = k === 's' || k === 'S' || k === 'ArrowDown'; if (!up && !dn) return; if (form || !human()) { if (!down) { keys.up = keys.down = false; } return; }
+    if (k.indexOf('Arrow') === 0 && e.target !== cv && down) return;            // arrows scroll the page unless the screen has focus
+    if (up) keys.up = down; if (dn) keys.down = down; if (down) { e.preventDefault(); $('cap').textContent = ''; } }
+  window.addEventListener('keydown', e => { if (G && G.over && e.key === 'Enter' && (e.target === cv || e.target === document.body)) { e.preventDefault(); rematch(); } });
+  window.addEventListener('keydown', e => key(e, true)); window.addEventListener('keyup', e => key(e, false)); window.addEventListener('blur', () => { keys.up = keys.down = false; });
+
+  /* ── charts (page colours follow the theme) ── */
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let trustData = null, dishData = null, dishSeed = 1, mT = 0;
+  function axes(c, o) { const x = c.getContext('2d'), dpr = sizeChart(c, o.w, o.h), W = c.width, H = c.height, L = 54 * dpr, Rr = 16 * dpr, T = 18 * dpr, B = 44 * dpr;
+    x.clearRect(0, 0, W, H); x.font = '500 ' + 11.5 * dpr + 'px ui-sans-serif,system-ui,sans-serif'; x.lineWidth = dpr; const soft = css('--soft'), ln = css('--line');
+    const X = v => L + (v - o.x0) / (o.x1 - o.x0) * (W - L - Rr), Y = v => H - B - (v - o.y0) / (o.y1 - o.y0) * (H - T - B);
+    x.strokeStyle = ln; x.fillStyle = soft; x.textAlign = 'right'; x.textBaseline = 'middle'; for (const v of o.yt) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - Rr, Y(v)); x.stroke(); x.fillText(o.yf(v), L - 8 * dpr, Y(v)); }
+    x.textBaseline = 'top'; for (const v of o.xt) { x.textAlign = v === o.x1 ? 'right' : 'center'; x.fillText(o.xf(v), X(v) + (v === o.x1 ? 4 * dpr : 0), H - B + 8 * dpr); } x.textAlign = 'center'; x.fillText(o.xl, (L + W - Rr) / 2, H - 17 * dpr);
+    x.save(); x.translate(13 * dpr, (T + H - B) / 2); x.rotate(-Math.PI / 2); x.fillText(o.yl, 0, -6 * dpr); x.restore(); return { x, X, Y, dpr, W, H }; }
+  const TR = []; for (let t = -3; t <= 3.01; t += 0.5) TR.push(t);
+  function measure() { trustData = { sigY: S.sigY, sigA: S.sigA, rows: R.trackingExperiment({ sigY: S.sigY, sigA: S.sigA, seed: 7, trusts: TR, episodes: 150, seconds: 3 }) }; drawTrust(); }
+  function scheduleMeasure() { clearTimeout(mT); mT = setTimeout(measure, 350); }
+  function markTrust() { if (trustData) drawTrust(); }
+  function drawTrust() { const d = trustData, rows = d.rows, mx = Math.max(...rows.map(r => r.rms)), top = Math.ceil(mx * 1.1 / 5) * 5, yt = []; for (let v = 0; v <= top; v += top / 5) yt.push(v);
+    const a = axes($('trust-chart'), { w: 450, h: 260, x0: -3.2, x1: 3.2, y0: 0, y1: top, yt, yf: v => v.toFixed(0), xt: [-3, -2, -1, 0, 1, 2, 3], xf: v => v === 0 ? 'true' : (v > 0 ? '×' : '÷') + Math.pow(4, Math.abs(v)), xl: 'assumed sensory precision, relative to the true one', yl: 'tracking error (px)' }), x = a.x;
+    x.strokeStyle = css('--violet'); x.lineWidth = 2 * a.dpr; x.beginPath(); x.moveTo(a.X(S.trust), a.Y(0)); x.lineTo(a.X(S.trust), a.Y(top)); x.stroke();
+    x.strokeStyle = css('--accent'); x.lineWidth = 2 * a.dpr; x.beginPath(); rows.forEach((r, i) => i ? x.lineTo(a.X(r.trust), a.Y(r.rms)) : x.moveTo(a.X(r.trust), a.Y(r.rms))); x.stroke();
+    x.fillStyle = css('--accent'); rows.forEach(r => { x.beginPath(); x.arc(a.X(r.trust), a.Y(r.rms), 3.2 * a.dpr, 0, 7); x.fill(); });
+    const best = rows.reduce((p, c) => c.rms < p.rms ? c : p), cur = rows.reduce((p, c) => Math.abs(c.trust - S.trust) < Math.abs(p.trust - S.trust) ? c : p), nm = t => t === 0 ? 'the true precision' : 'precision ' + (t > 0 ? '× ' : '÷ ') + Math.pow(4, Math.abs(t));
+    x.strokeStyle = css('--ink'); x.lineWidth = 1.5 * a.dpr; x.beginPath(); x.arc(a.X(best.trust), a.Y(best.rms), 7 * a.dpr, 0, 7); x.stroke();
+    $('trust-result').innerHTML = 'With sensory noise ' + d.sigY + ' px and gusts ' + d.sigA + ' (450 simulated seconds): least error <b>' + best.rms.toFixed(2) + ' px</b> at ' + nm(best.trust) + '. At your setting (' + nm(cur.trust) + ') the error is <b>' + cur.rms.toFixed(2) + ' px</b>' + (cur === best ? '' : ', ' + (100 * (cur.rms / best.rms - 1)).toFixed(0) + ' % more') + ', and ε²/S averages <b>' + cur.nis.toFixed(2) + '</b> (it is 1 when trust is right).';
+    $('trust-chart').setAttribute('aria-label', 'Tracking error against assumed sensory precision. Least error ' + best.rms.toFixed(1) + ' pixels at ' + nm(best.trust) + '.'); }
+  function runDish() { dishData = R.dishStudy({ seeds: 20, seed: dishSeed }); drawDish(); }
+  function drawDish() { if (!dishData) return; const d = dishData, nb = d.stimulus.mean.length, bin = 1500, mx = Math.max(...d.stimulus.mean, ...d.control.mean), top = Math.max(1, Math.ceil(mx * 1.15)), yt = []; for (let v = 0; v <= top; v += top <= 4 ? 1 : 2) yt.push(v);
+    const a = axes($('dish-chart'), { w: 450, h: 280, x0: 0, x1: nb * bin, y0: 0, y1: top, yt, yf: v => v.toFixed(0), xt: [0, 10000, 20000, 30000], xf: v => (v / 1000) + (v ? ' 000' : ''), xl: 'balls played', yl: 'rally length (hits per miss)' }), x = a.x;
+    const path = (arr, col, w, al) => { x.globalAlpha = al; x.strokeStyle = col; x.lineWidth = w * a.dpr; x.beginPath(); arr.forEach((v, i) => { const px = a.X((i + 0.5) * bin), py = a.Y(Math.min(top, v)); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.globalAlpha = 1; };
+    d.control.runs.forEach(r => path(r.bins, css('--faint'), 1, 0.22)); d.stimulus.runs.forEach(r => path(r.bins, css('--green'), 1, 0.22));
+    path(d.control.mean, css('--faint'), 2.6, 1); path(d.stimulus.mean, css('--green'), 2.6, 1);
+    const s0 = d.stimulus.mean[0], s1 = d.stimulus.mean[nb - 1], c0 = d.control.mean[0], c1 = d.control.mean[nb - 1], up = d.stimulus.runs.filter(r => r.bins[nb - 1] > r.bins[0]).length;
+    $('dish-result').innerHTML = 'Twenty controllers in each condition, seeds ' + dishSeed + ' to ' + (dishSeed + 19) + '. With predictable feedback after a hit, mean rally length went from <b>' + s0.toFixed(2) + '</b> in the first 1,500 balls to <b>' + s1.toFixed(2) + '</b> in the last, and rose in <b>' + up + ' of 20</b> runs. In the control it went from <b>' + c0.toFixed(2) + '</b> to <b>' + c1.toFixed(2) + '</b>. Mean surprise per ball fell from <b>' + d.stimulus.surprise[0].toFixed(1) + '</b> to <b>' + d.stimulus.surprise[nb - 1].toFixed(1) + '</b> with predictable feedback; in the control it stayed at <b>' + d.control.surprise[nb - 1].toFixed(1) + '</b>.';
+    $('dish-chart').setAttribute('aria-label', 'Rally length over 30,000 balls. With predictable feedback after hits the mean rises from ' + s0.toFixed(2) + ' to ' + s1.toFixed(2) + '. In the control it goes from ' + c0.toFixed(2) + ' to ' + c1.toFixed(2) + '.'); }
+  $('b-measure').addEventListener('click', measure);
+  $('b-dish').addEventListener('click', () => { dishSeed += 20; runDish(); });
+
+  /* ── start ── */
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; lastT = performance.now(); });
+  if ('IntersectionObserver' in window) { new IntersectionObserver(es => { onScreen = es[0].isIntersecting; lastT = performance.now(); }).observe(stage);
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(runDish, 30); } }, { rootMargin: '300px' }); io.observe($('dish')); } else setTimeout(runDish, 400);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); if (trustData) drawTrust(); drawDish(); }, 120); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (trustData) drawTrust(); drawDish(); });
+  $('match-n').textContent = K.MATCH; $('skill-all').textContent = ['novice', 'club', 'master'].map(skillText).join(' ');
+  $('ell-y').textContent = EY; $('ell-v').textContent = EV;
+  setMode('agent');
+  for (let i = 0; i < 660; i++) R.step(G);                 // open on a ball already in flight (2.75 simulated seconds)
+  events(); resize(); sync(); measure();
+  say(reduce ? 'Paused, because your device asks for reduced motion. Press Play to start. The agent is about to meet the ball; blue shows what it believes.' : 'The agent plays against the wall. Blue shows what it believes about the ball and where it expects it to cross.', 1500);
+  window.RALLY_VIEW = { S, game: () => G, setMode, setSkill, sync, measure, runDish, trust: () => trustData, dish: () => dishData };
+  requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

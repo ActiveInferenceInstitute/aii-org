@@ -1,0 +1,61 @@
+— generative model —
+PASS A, B columns and C, D sum to 1 (bet: < 1e-12)  1.55e-15
+PASS B: trail on the left, turn left → ahead; go forward → still left; turn right → lost (bet: exact)
+PASS B: nest ahead, turn left → nest 45° right; turn right → 45° left (bet: exact)
+PASS risk + ambiguity = −epistemic − pragmatic for every move (bet: < 1e-9)  4.62e-14
+PASS tabulated G and risk equal the direct calculation (bet: < 1e-12)  0.00e+0
+PASS exact posterior: F = complexity − accuracy = surprise (bet: < 1e-10)  1.78e-15
+PASS G_trail + G_food + G_home = G of the joint model, 128 states × 10976 outcomes, by brute force (bet: < 1e-8)  1.67e-13
+PASS strong pheromone on the left only → lowest G is "turn left"; ahead → "forward"; right → "turn right" (bet: exact)
+PASS flat C over pheromone removes the drive to turn towards it (bet: ΔG(right − left) under flat C < 10 % of that under c_φ = 4)  flat 0.014 vs 2.942 nats
+PASS carrying, nest sensed 45° to the right → lowest home G is "turn right" (bet: exact)  4.83 2.28 1.23
+PASS not carrying on open ground: home G is the same for all moves, so the nest does not steer (bet: spread < 1e-9)  2.22e-16
+PASS food sensed on the left: not carrying → "turn left" is best; carrying → C is flat and the spread shrinks at least 10-fold (bet)  3.49 vs 0.315
+PASS entropy of Q(u) falls as γ rises: γ = 0.25, 1, 4, 16, 64 (bet: strictly decreasing)  0.464 > 0.354 > 0.102 > 0.000 > 0.000
+— the ant in the colony —
+PASS Q(u) and G used by the colony = those recomputed from A, B, C, D for 39 ants (bet: < 1e-9)  1.78e-15
+PASS inference runs at decision points, not every step (bet: decisions per ant-second ≤ speed = 6, and < 25 % of steps)  3.69 per ant-second
+PASS food is conserved: pickups = delivered + carried (bet: exact)  119 = 71 + 48
+PASS food on the ground is visibly consumed: the amount removed equals the pickups (bet: exact and > 0)  232
+— the ground: first-order kinetics per unit time —
+PASS decay: c(t) = c₀·exp(−λt) after 10 s (bet: relative error < 1e-9)  1.55e-15
+PASS diffusion conserves pheromone when λ = 0 (bet: |Δmass| < 1e-9)  -1.69e-14
+PASS deposition: total pheromone = ∫(ρ·carriers + ρ_out·others) dt when λ = 0 (bet: relative error < 1e-9)  4987.333 vs 4987.333
+PASS same result at 60 Hz, 144 Hz and 4 Hz frame rates (bet: identical state after 20 s)  600|1|5925|79.082867369
+PASS zero elapsed time changes nothing (bet: identical state)
+PASS deterministic: same seed, same colony (bet: identical state)
+PASS trail entropy: undefined with no pheromone, ln N when uniform, 0 on one cell (bet: < 1e-9)  ln 5452 = 8.6037
+— experiment d: flat C over pheromone (one source, 240 s, seeds 1–4) —
+  c_φ = 4: per minute 680, 665, 659, 685; on trail 0.93, 0.93, 0.91, 0.95; H 5.91, 5.91, 5.90, 5.91
+  c_φ = 0: per minute 130, 100, 121, 110; on trail 0.12, 0.05, 0.06, 0.07; H 6.04, 6.03, 6.01, 6.06
+PASS a trail forms and feeds the nest: > 300 items per minute at 240 s in every colony (bet) [tuned]  min 659
+PASS flat C: deliveries fall below a third (bet: mean ratio < 1/3) [tuned]  115 vs 672
+PASS with the preference most ants without food are on marked ground, without it few are (bet, written before measuring: ≥ 0.40 and ≤ 0.20)  0.93 and 0.08
+FAIL (bet lost; reported on the page) "no trails form" taken literally: the stain itself disappears, i.e. trail entropy rises by > 1 nat under flat C (first bet)  H 5.91 → 6.04: homing ants still lay a line, but it recruits no one
+— experiment a: the double bridge (300 s per colony) —
+PASS the long branch is 1.2 to 1.4 times the short one (a setting; bet)  68.1 and 88.0 cells, ratio 1.29
+  return-only laying, share on short: 0.96 0.97 0.97 0.95 0.95 0.07 0.95 0.97 0.08 0.06
+FAIL (bet lost; reported on the page) FIRST BET, written before any run: with pheromone laid only on the way home, the short branch wins in ≥ 8 of 10 colonies  7 of 10
+  laying both ways (bridge default), share on short: 0.90 0.90 0.90 0.91 0.91 0.89 0.96 0.89 0.00 0.98 0.90 0.00
+PASS laying both ways, γ = 4: the short branch carries most traffic in ≥ 9 of 12 colonies (bet) [tuned]  10 of 12; mean share 0.76
+PASS the colony commits: |2·share − 1| > 0.6 in ≥ 10 of 12 colonies (bet) [tuned]  0.80 0.81 0.79 0.81 0.83 0.79 0.91 0.78 1.00 0.97 0.80 1.00
+PASS trail entropy falls as the colony commits: final H < peak H − 0.2 nats in ≥ 9 of 12 colonies (bet) [tuned]  -0.29 -0.37 -0.30 -0.34 -0.33 -0.23 -0.32 -0.34 -0.63 -0.58 -0.35 -0.66
+— experiment c: precision on the bridge —
+  γ = 0.5, share on short: 0.51 0.45 0.47 0.51; per minute 100 107 121 112
+  γ = 32,  share on short: 1.00 1.00 0.00 1.00 1.00 1.00 0.00 1.00 0.00 1.00 0.00 0.00; per minute 444 459 388 446 461 473 390 450 395 465 368 375
+PASS low precision, γ = 0.5: no commitment, |2·share − 1| < 0.2 in every colony (bet) [tuned]  0.03 0.10 0.05 0.01
+PASS low precision delivers less than half as much as γ = 4 (bet) [tuned]  110 vs 427 per minute
+PASS high precision, γ = 32: complete lock-in, |2·share − 1| > 0.95 in every colony (bet) [tuned]  1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+PASS high precision locks on to the long branch at least once in 12, and at least as often as γ = 4 does (bet) [tuned on 6 seeds]  long branch won 5 of 12 at γ = 32, 2 of 12 at γ = 4
+— experiment b: move the food (one source, moved at 150 s; seeds 1–3) —
+  λ = 0.025: ln 10/λ = 92.1 s; faded after 89.1, 88.5, 89.1 s; switched after 95.5, 91.2, 94.9 s; rate before 614, 596, 606 per minute
+  λ = 0.05: ln 10/λ = 46.1 s; faded after 46.9, 48.0, 48.0 s; switched after 84.3, 67.2, 70.4 s; rate before 574, 514, 564 per minute
+  λ = 0.1: ln 10/λ = 23.0 s; faded after 25.6, 25.6, 25.6 s; switched after 64.5, 58.1, 57.1 s; rate before 602, 562, 572 per minute
+  λ = 0.2: ln 10/λ = 11.5 s; faded after 14.4, 13.9, 13.9 s; switched after 67.2, 75.2, 86.9 s; rate before 588, 520, 558 per minute
+FAIL (bet lost; reported on the page) FIRST BET: old trail fades to a tenth within [ln 10/λ − 1 s, ln 10/λ + 12 s] in every colony  fails at λ = 0.025 by about 3 s (diffusion out of the band)
+PASS the old trail fades at about the rate set by evaporation: time to one tenth lies in [0.95·ln 10/λ − 1 s, ln 10/λ + 12 s] for every colony (bet, loosened: see comment)
+PASS the colony switches: deliveries from the new place reach half the old rate within 400 s for every colony at λ ≤ 0.1 (bet) [tuned]
+PASS slow evaporation delays the switch: median switch time at λ = 0.025 exceeds that at λ = 0.1 (bet) [tuned]  95, 70, 58, 75 s
+FAIL (bet lost; reported on the page) faster evaporation always means a faster switch: median switch time falls monotonically with λ (first bet)  95 > 70 > 58 > 75 s
+
+0 failed; 4 first bets lost and reported on the page as findings

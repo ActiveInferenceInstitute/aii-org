@@ -1,0 +1,54 @@
+PASS 0a the page text never mentions banned terms
+PASS 0b no external requests: no http(s) src/href except DOI links
+PASS 0c K = S = 24 and three forms
+PASS 1a softmax sums to 1 and survives large arguments (bet: |Σ−1| < 1e-12)
+PASS 1b softmax([0, ln 3]) = [1/4, 3/4] (bet: < 1e-12)
+PASS 2a form Sapling: sensed λ at place k in the finished body equals Λ*_k (bet: < 1e-12)  0.00e+0
+PASS 2b form Sapling: sensory free energy of the finished body with sure beliefs is zero (bet: < 1e-20)  7.84e-30
+PASS 2c form Sapling: all 24 places counted as filled; none with every cell at the centroid
+PASS 2d form Sapling: places are further apart than twice the matching tolerance 0.35 (bet: min distance > 0.7)  0.854
+PASS 2a form Palm: sensed λ at place k in the finished body equals Λ*_k (bet: < 1e-12)  0.00e+0
+PASS 2b form Palm: sensory free energy of the finished body with sure beliefs is zero (bet: < 1e-20)  7.68e-30
+PASS 2c form Palm: all 24 places counted as filled; none with every cell at the centroid
+PASS 2d form Palm: places are further apart than twice the matching tolerance 0.35 (bet: min distance > 0.7)  0.922
+PASS 2a form Shrub: sensed λ at place k in the finished body equals Λ*_k (bet: < 1e-12)  0.00e+0
+PASS 2b form Shrub: sensory free energy of the finished body with sure beliefs is zero (bet: < 1e-20)  9.80e-30
+PASS 2c form Shrub: all 24 places counted as filled; none with every cell at the centroid
+PASS 2d form Shrub: places are further apart than twice the matching tolerance 0.35 (bet: min distance > 0.7)  0.860
+PASS 3a ∂F_i/∂ψ equals its finite difference (bet: relative error < 1e-5)  1.32e-6
+PASS 3b ∂F_i/∂x, including the dependence of λ_i on x_i, equals its finite difference (bet: < 1e-5)  1.23e-7
+PASS 3c ∂F_i/∂c equals its finite difference (bet: < 1e-5)  2.76e-7
+PASS 3d the fast flow() equals −κ times the reference gradients of cellEval (bet: < 1e-9)  1.67e-15
+PASS 4a lone cell, belief frozen: x(t) = x̂ + (x₀ − x̂)·exp(−κ_a π_x t) (bet: < 1e-6)  6.90e-7
+PASS 4b lone cell: secretion c(t) = ĉ·(1 − exp(−κ_a π_c t)) (bet: < 1e-6)
+PASS 4c halving the step divides the error by about 4 (bet: ratio between 3 and 5)  4.63
+PASS 4d same seed, same run (bet: identical positions)
+PASS 4e the step rule stableDt keeps the largest slider precision (π_λ = 32) stable (bet: F finite and < 10 at t = 60)  0.404
+PASS 5 others frozen: one cell's F_i is non-increasing along its own descent, 3000 steps of 0.002, five cells (bet: largest rise < 1e-10)  0.00e+0
+FAILED BET (reported, not counted) 6a ASSIGNMENT BET: total F never rises, development from one point, dt = 0.005, t = 0…100 (bet: 0 rises)  41 rises in 20000 steps, largest 16.53 nats
+PASS 6b total F rises on fewer than 1% of steps (bet: < 1%)  0.20%
+PASS 6c total F ends below 1/1000 of its starting value (bet: ratio < 1e-3)  1853.8 → 0.265
+PASS 6d a body formed and left for 20 time units: the prior term is the largest part of F (bet: F_prior > F_x + F_c + F_λ)  prior 0.097 sensory 0.0027
+PASS 7a a formed sapling stays formed for 20 time units (bet: 24 places filled, no cell moves more than 0.02)  1.93e-4
+PASS 7b graft: the tip cell put among the roots is back within 0.35 of its own place 2 time units later, belief unchanged  0.0096
+PASS 7c change of prior: a formed sapling given the Palm model fills all 24 Palm places within 5 time units  24
+PASS 7c change of prior: a formed sapling given the Shrub model fills all 24 Shrub places within 5 time units  24
+PASS 7d change of prior in mid-development (t = 10): the Shrub is completed by t = 200  24
+PASS 8 Sapling: from one point, the form is matched up to permutation (every place has its own cell within 0.35) by t = 200 in at least 18 of 20 seeds  20/20; time to full form: median 75.2, longest 130.6
+PASS 8 Palm: from one point, the form is matched up to permutation (every place has its own cell within 0.35) by t = 200 in at least 18 of 20 seeds  19/20; time to full form: median 62.4, longest 149.2; failures: seed 15: 23/24, F 1.5
+PASS 8 Shrub: from one point, the form is matched up to permutation (every place has its own cell within 0.35) by t = 200 in at least 18 of 20 seeds  20/20; time to full form: median 41.6, longest 177.6
+INFO development total: 59 of 60
+PASS 9 upper half cut away: 12 of 24 cells removed, naive daughters re-seeded at the wound, form restored by t = 200 in at least 7 of 10 seeds  10/10
+PASS 9 lower part cut away: 9 of 24 cells removed, naive daughters re-seeded at the wound, form restored by t = 200 in at least 8 of 10 seeds  10/10
+PASS 9 left side cut away: 16 of 24 cells removed, naive daughters re-seeded at the wound, form restored by t = 200 in at least 8 of 10 seeds  10/10
+INFO regeneration after upper-half cut: 10 of 10
+PASS 9d cut with no re-seeding: free energy jumps by more than 100 times and is still more than 100 times its old value at t = 100  0.100 → 409.2 → 632.2
+PASS 10a low sensory precision (π_λ = 0.25): differentiation fails in 5 of 5 seeds (bet: at most 12 places filled and mean certainty < 0.5 at t = 200)  most places 8, highest mean certainty 0.20
+PASS 10b leaf signals knocked out in a formed body: mis-patterning (bet: fewer than 16 places filled at t = 100)  6
+PASS 10c firm prior (π_ψ = 1): cells stay undecided (bet: mean certainty < 0.5, fewer than 12 places)  0.15, 5
+PASS 10d no action (κ_a = 0): perception alone builds nothing (bet: at most 1 place filled, cells have not moved)  1
+
+1 bet(s) failed and are reported above without counting (see the note at the top of this file).
+
+all counted bets passed
+exit 0

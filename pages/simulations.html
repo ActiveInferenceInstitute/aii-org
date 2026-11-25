@@ -24,61 +24,109 @@
   <title>Interactive Simulations — Active Inference Institute</title>
   <link rel="stylesheet" href="../site.css">
   <style>
-    .page-hero{background:var(--black);padding:160px 40px 80px;text-align:center;position:relative;overflow:hidden}
-    .page-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 40%,rgba(180,70,45,0.06) 0%,transparent 70%);pointer-events:none}
-    .page-hero h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:400;color:var(--white);margin-bottom:20px;position:relative}
-    .page-hero p{font-size:1.15rem;color:rgba(255,255,255,0.6);max-width:700px;margin:0 auto;line-height:1.8;position:relative}
-    .textbook-section{background:var(--white);padding:80px 40px;border-bottom:1px solid var(--grey-border)}
-    .textbook-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:center}
-    .textbook-cover{aspect-ratio:3/4;background:#f0eeec;border:1px solid var(--grey-border);position:relative;overflow:hidden}
-    .textbook-cover::before{content:'';position:absolute;top:0;left:0;width:8px;height:100%;background:linear-gradient(to right,rgba(0,0,0,0.08),transparent);z-index:2}
-    .textbook-cover img{width:100%;height:100%;object-fit:cover;display:block}
-    .textbook-info h2{font-size:1.8rem;font-weight:400;color:var(--grey-dark);margin-bottom:8px}
-    .textbook-authors{font-size:1rem;color:var(--accent-deep);margin-bottom:20px;font-style:italic}
-    .textbook-desc{font-size:1.05rem;color:var(--grey-mid);line-height:1.85;margin-bottom:28px}
-    .textbook-meta{font-size:13px;color:var(--grey-light);margin-bottom:28px;line-height:1.8}
-    .textbook-link{display:inline-block;padding:13px 30px;background:var(--accent);color:var(--white);text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:0.5px;transition:all 0.3s ease}
-    .textbook-link:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(197,74,42,0.3)}
-    .sims-section{background:#f8f8f7;padding:100px 40px}
-    .sims-inner{max-width:1100px;margin:0 auto}
-    .section-header{margin-bottom:60px;text-align:center}
-    .section-label{font-size:12px;text-transform:uppercase;letter-spacing:3px;color:var(--accent-deep);margin-bottom:18px;font-family:Georgia,'Times New Roman',serif}
-    .section-header h2{font-size:2.5rem;font-weight:400;color:var(--grey-dark)}
-    .section-header p{font-size:1.05rem;color:var(--grey-mid);max-width:640px;margin:20px auto 0;line-height:1.8}
-    .chapter-group{margin-bottom:56px}
-    .chapter-group:last-child{margin-bottom:0}
-    .chapter-group-label{font-family:Georgia,'Times New Roman',serif;font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent-deep);padding-bottom:14px;border-bottom:1px solid var(--grey-border);margin-bottom:24px}
-    .sims-grid{display:flex;flex-direction:column;gap:16px}
-    .sim-card{background:#ffffff;border:1px solid var(--grey-border);transition:all 0.25s cubic-bezier(0.4,0,0.2,1);text-decoration:none;color:inherit;display:grid;grid-template-columns:140px 1fr;position:relative}
-    .sim-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width 0.25s cubic-bezier(0.4,0,0.2,1)}
-    .sim-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.05)}
-    .sim-card:hover::after{width:100%}
-    .sim-thumb{width:140px;height:140px;background:linear-gradient(135deg,#1a2a3a 0%,#0d1825 100%);overflow:hidden;flex-shrink:0}
-    .sim-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .sim-body{padding:18px 24px;display:flex;flex-direction:column;justify-content:center;min-height:140px}
-    .sim-meta{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-    .sim-chapter-ref{font-family:Georgia,'Times New Roman',serif;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent)}
-    .difficulty-tag{font-family:Georgia,'Times New Roman',serif;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;padding:2px 10px;flex-shrink:0}
-    .difficulty-tag.beginner{color:#2e7d32;background:rgba(46,125,50,0.08);border:1px solid rgba(46,125,50,0.25)}
-    .difficulty-tag.intermediate{color:#e65100;background:rgba(230,81,0,0.06);border:1px solid rgba(230,81,0,0.22)}
-    .difficulty-tag.advanced{color:#6a1b9a;background:rgba(106,27,154,0.06);border:1px solid rgba(106,27,154,0.22)}
-    .sim-title{font-size:1.1rem;font-weight:400;color:var(--grey-dark);margin-bottom:6px;line-height:1.35}
-    .sim-desc{font-size:0.88rem;color:var(--grey-mid);line-height:1.7;margin-bottom:10px}
-    .sim-concepts{display:flex;flex-wrap:wrap;gap:6px}
-    .concept-tag{font-family:Georgia,'Times New Roman',serif;font-size:10px;letter-spacing:0.3px;color:var(--grey-light);background:var(--grey-pale);padding:2px 10px;border:1px solid var(--grey-border)}
-    .contrib-section{background:var(--white);padding:80px 40px;text-align:center;border-top:1px solid var(--grey-border)}
-    .contrib-inner{max-width:650px;margin:0 auto}
-    .contrib-inner h2{font-size:1.8rem;font-weight:400;color:var(--grey-dark);margin-bottom:16px}
-    .contrib-inner p{font-size:1.05rem;color:var(--grey-mid);line-height:1.85;margin-bottom:28px}
-    .contrib-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-    .contrib-link{display:inline-block;padding:13px 30px;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:0.5px;text-decoration:none;transition:all 0.3s ease}
-    .contrib-link.primary{background:var(--accent);color:var(--white)}
-    .contrib-link.primary:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(197,74,42,0.3)}
-    .contrib-link.outline{border:1px solid var(--grey-border);color:var(--grey-dark)}
-    .contrib-link.outline:hover{border-color:var(--accent);color:var(--accent-deep)}
-    @media(max-width:1024px){.textbook-inner{grid-template-columns:160px 1fr;gap:32px}}
-    @media(max-width:768px){.page-hero{padding:120px 20px 60px}.textbook-section{padding:50px 20px}.textbook-inner{grid-template-columns:1fr;gap:28px}.textbook-cover{max-width:180px;margin:0 auto}.textbook-info{text-align:center}.sims-section{padding:60px 20px}.sim-card{grid-template-columns:100px 1fr}.sim-thumb{width:100px;height:100px}.sim-body{padding:14px 16px;min-height:100px}.sim-title{font-size:1rem}.sim-desc{font-size:0.82rem}.section-header h2{font-size:1.8rem}.contrib-section{padding:50px 20px}}
-    @media(max-width:480px){.sim-card{grid-template-columns:1fr}.sim-thumb{width:100%;height:160px}}
+    /* Simulations catalogue. Everything else comes from the shared system in site.css. */
+    /* textbooks */
+    .sm-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px)}
+    .sm-book{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px 30px}
+    .sm-book .aii-frame{grid-row:1 / span 2;align-self:start;padding:8px}
+    .sm-book .aii-frame::after{inset:3px}
+    .sm-book h2{font:400 26px/1.2 var(--serif);color:var(--ink)}
+    .sm-authors{font:italic 400 16.5px/1.5 var(--serif);color:var(--accent-deep);margin-top:6px}
+    .sm-book-body p{font-size:16.5px;line-height:1.7;color:var(--soft)}
+    .sm-book-body .aii-small{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--soft)}
+    .sm-soon{display:inline-block;margin-top:16px;padding:8px 12px;border:1px solid var(--accent);font:600 12px/1.3 var(--sans)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)!important}
+    .sm-book-go{margin-top:16px}
+    .sm-book-go a{display:inline-block;padding:10px 0 3px}
+
+    /* note */
+    .sm-note{max-width:46em;margin:0 0 clamp(28px,4vw,44px);padding-left:22px;border-left:2px solid var(--accent);font-size:16.5px;line-height:1.7;color:var(--soft)}
+    .sm-note strong{font-weight:400;color:var(--ink)}
+
+    /* filters */
+    .sm-filters{background:var(--card);border:1px solid var(--line);padding:6px clamp(16px,2.4vw,28px) 0;margin-bottom:clamp(40px,6vw,68px)}
+    .sm-filters[hidden],.sm-clear[hidden],.sm-empty[hidden]{display:none}
+    .sm-frow{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+    .sm-flabel{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+    .sm-fbtns{display:flex;flex-wrap:wrap;gap:8px}
+    .sm-fbtns button{font:500 14.5px/1.2 var(--sans);min-height:44px;min-width:44px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:0;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+    .sm-fbtns button:hover{border-color:var(--ink)}
+    .sm-fbtns button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#faf9f8}
+    .sm-fmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;min-height:56px}
+    .sm-count{font:500 14.5px/1.3 var(--sans);color:var(--text)}
+    .sm-clear{font:500 14.5px/1.2 var(--sans);min-height:44px;padding:0;background:none;border:0;color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .sm-clear:hover{color:var(--ink)}
+    .sm-empty{font-size:18px;color:var(--soft)}
+    .sm-off{display:none!important}
+
+    /* shelves */
+    .sm-shelf + .sm-shelf{margin-top:clamp(52px,7vw,84px)}
+    .sm-shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding-bottom:16px;margin-bottom:26px;border-bottom:1px solid var(--ink)}
+    .sm-shelf-h{font:400 clamp(24px,2.6vw,30px)/1.2 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+    .sm-shelf-head p{font-size:17px;line-height:1.5;color:var(--soft)}
+    .sm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+
+    /* an entry: the main card, and for a pair the original in a quiet strip beneath */
+    .sm-entry{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+    .sm-main{position:relative;display:flex;flex-direction:column;flex:1}
+    .sm-thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0d0f12;border-bottom:1px solid var(--line)}
+    .sm-body{display:flex;flex-direction:column;flex:1;padding:22px clamp(18px,2.2vw,28px) 26px}
+    .sm-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+    .sm-ch{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)}
+    .sm-level{font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);padding:5px 8px}
+    .sm-title{font:400 23px/1.25 var(--serif);color:var(--ink);margin-bottom:10px}
+    .sm-desc{font-size:16.5px;line-height:1.65;color:var(--soft)}
+    .sm-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+    .sm-tags li{font:400 13px/1.2 var(--sans);color:var(--soft);background:var(--paper);border:1px solid var(--line);padding:5px 9px}
+    .sm-go{margin-top:auto;padding-top:22px}
+    .sm-open{min-height:44px;padding:0 28px}
+    .sm-open::after{content:"";position:absolute;inset:0}
+    .sm-main:hover .sm-open{background:var(--ink);color:var(--paper)}
+    .sm-orig{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;padding:14px clamp(18px,2.2vw,28px) 4px;border-top:1px solid var(--line);background:var(--paper)}
+    .sm-orig-label{grid-column:1 / -1;font:600 11.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+    .sm-orig-title{font:400 16.5px/1.35 var(--serif);color:var(--ink)}
+    .sm-orig-link{display:inline-flex;align-items:center;min-height:44px;font:400 15.5px/1.3 var(--serif);color:var(--accent-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+    .sm-orig-link:hover{color:var(--ink)}
+    .sm-orig details{grid-column:1 / -1}
+    .sm-orig summary{font:500 14px/20px var(--sans);color:var(--soft);padding:12px 0;cursor:pointer;width:max-content;max-width:100%}
+    .sm-orig summary:hover{color:var(--ink)}
+    .sm-orig details p{font-size:15.5px;line-height:1.65;color:var(--soft);padding:0 0 14px}
+
+    /* a shelf with a single entry shows it across the full width */
+    @media (min-width:821px){
+      .sm-entry:only-child{grid-column:1 / -1}
+      .sm-entry:only-child .sm-main{flex-direction:row}
+      .sm-entry:only-child .sm-thumb{width:50%;aspect-ratio:auto;object-fit:cover;border-bottom:0;border-right:1px solid var(--line)}
+      .sm-entry:only-child .sm-body{padding:clamp(24px,3vw,40px)}
+    }
+
+    /* arcade: three dark cards */
+    .sm-arcade{margin-top:36px}
+    .sm-sub{font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:14px}
+    .sm-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .sm-game{display:flex;flex-direction:column;background:var(--ink);color:#faf9f8;text-decoration:none;border:1px solid var(--ink);transition:border-color .2s}
+    .sm-game:hover{border-color:var(--accent)}
+    .sm-game img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+    .sm-game div{display:flex;flex-direction:column;flex:1;gap:8px;padding:20px 22px 22px}
+    .sm-game small{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f0946f}
+    .sm-game b{font:400 23px/1.2 var(--serif)}
+    .sm-game span{font-size:16px;line-height:1.6;color:rgba(250,249,248,.76)}
+    .sm-game .sm-game-level{margin-top:auto;padding-top:10px;font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(250,249,248,.6)}
+    .sm-arcade-all{margin-top:20px}
+    .sm-arcade-all a{display:inline-block;padding:10px 0 3px}
+
+    .sm-build{margin-top:16px}
+
+    @media (max-width:900px){.sm-books{grid-template-columns:1fr}}
+    @media (max-width:820px){.sm-grid,.sm-games{grid-template-columns:1fr}.sm-frow{grid-template-columns:1fr}}
+    @media (max-width:560px){
+      .sm-book{grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto;gap:18px 20px}
+      .sm-book .aii-frame{grid-row:auto;padding:6px}
+      .sm-book-head{align-self:center}
+      .sm-book-body{grid-column:1 / -1}
+      .sm-orig{grid-template-columns:1fr}
+      .sm-orig-label{margin-bottom:5px}
+    }
+    @media (prefers-reduced-motion:reduce){.sm-fbtns button,.sm-game{transition:none}}
   </style>
 </head>
 <body>
@@ -86,263 +134,549 @@
 <div id="site-header"></div>
 <main id="main-content" tabindex="-1">
 
-<section class="page-hero">
+<section class="aii-pagehero"><div class="aii-wrap">
+  <span class="aii-eyebrow">Learn by Doing</span>
   <h1>Interactive Simulations</h1>
   <p>Hands-on demonstrations of the Free Energy Principle and Active Inference, built as companions to the foundational textbook. Learn by doing, adjust parameters, watch systems adapt, and build intuition for how adaptive behaviour emerges from first principles.</p>
-</section>
+  <nav aria-label="On this page">
+    <a href="#start-here">Start here</a>
+    <a href="#framework">The framework, step by step</a>
+    <a href="#bodies-and-senses">Bodies and senses</a>
+    <a href="#living-systems">Living systems</a>
+    <a href="#boundaries-and-networks">Boundaries and networks</a>
+    <a href="#research-in-focus">Research in focus</a>
+  </nav>
+</div></section>
 
-<section class="textbook-section">
-  <div class="textbook-inner">
-    <div class="textbook-cover">
-      <img src="../assets/textbook-cover.jpg" alt="Active Inference: The Free Energy Principle in Mind, Brain, and Behavior">
-    </div>
-    <div class="textbook-info">
-      <p class="section-label">Foundation Text</p>
+<section class="aii-band first" aria-label="The textbooks"><div class="aii-wrap sm-books">
+  <div class="sm-book">
+    <div class="aii-frame"><img src="../assets/textbook-cover.jpg" alt="Active Inference: The Free Energy Principle in Mind, Brain, and Behavior" width="335" height="500"></div>
+    <div class="sm-book-head">
+      <p class="aii-eyebrow">Foundation Text</p>
       <h2>Active Inference</h2>
-      <p class="textbook-authors">Thomas Parr, Giovanni Pezzulo &amp; Karl J. Friston</p>
-      <p class="textbook-desc">The definitive guide to the Free Energy Principle and Active Inference framework. These simulations follow the textbook's progression, from the thermodynamic foundations of self-organisation through generative models, belief updating, and policy selection in partially observable environments.</p>
-      <p class="textbook-meta">MIT Press, 2022 &middot; ISBN 978-0-262-04535-3</p>
-      <a href="https://mitpress.mit.edu/9780262045353/active-inference/" target="_blank" class="textbook-link">View at MIT Press</a>
+      <p class="sm-authors">Thomas Parr, Giovanni Pezzulo &amp; Karl J. Friston</p>
+    </div>
+    <div class="sm-book-body">
+      <p>The definitive guide to the Free Energy Principle and Active Inference framework. These simulations follow the textbook's progression, from the thermodynamic foundations of self-organisation through generative models, belief updating, and policy selection in partially observable environments.</p>
+      <p class="aii-small">MIT Press, 2022 &middot; ISBN 978-0-262-04535-3</p>
+      <p class="sm-book-go"><a href="https://mitpress.mit.edu/9780262045353/active-inference/" target="_blank" class="aii-more">View at MIT Press</a></p>
     </div>
   </div>
-</section>
 
-<section class="sims-section" id="tutorials">
-  <div class="sims-inner">
-    <div class="section-header">
-      <p class="section-label">Learn by Doing</p>
-      <h2>Explore the Simulations</h2>
-      <p>Each simulation pairs interactive demonstrations with direct quotations from the textbook, step-by-step tutorials, and comprehensive glossaries of key concepts.</p>
+  <div class="sm-book">
+    <div class="aii-frame"><img src="../assets/fundamentals-26.jpg" alt="Fundamentals of Active Inference textbook cover" width="280" height="350"></div>
+    <div class="sm-book-head">
+      <p class="aii-eyebrow">Second Text</p>
+      <h2>Fundamentals of Active Inference</h2>
+      <p class="sm-authors">Sanjeev V. Namjoshi</p>
     </div>
-
-    <!-- ═══ BEGINNER ═══ -->
-    <div class="chapter-group">
-      <div class="chapter-group-label">First Principles – What Is Active Inference?</div>
-      <div class="sims-grid">
-
-        <a href="../simulations/Ink.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-ink.png" alt="Living Ink simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 1&ndash;3</div><span class="difficulty-tag beginner">Beginner</span></div>
-            <div class="sim-title">Life Emerges – Living Ink</div>
-            <p class="sim-desc">Watch particles self-organise from chaos into a living system. Toggle between entropy-maximising dissipation and free-energy-minimising life to see the fundamental difference the FEP describes. Includes a faithful recreation of Figure 3.3, a comprehensive glossary, real-time variational free energy computation, and commentary from Virtual Karl Friston.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Free Energy</span><span class="concept-tag">Self-Organisation</span><span class="concept-tag">NESS</span><span class="concept-tag">Entropy</span><span class="concept-tag">Markov Blanket</span><span class="concept-tag">Figure 3.3</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/Apple-Frog.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-apple-frog.png" alt="Apple or Frog simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapter 2</div><span class="difficulty-tag beginner">Beginner</span></div>
-            <div class="sim-title">Apple or Frog? – Perception as Inference</div>
-            <p class="sim-desc">A step-by-step tutorial demonstrating how the brain resolves ambiguous sensory data through Bayesian inference. Adjust prior beliefs and likelihoods to see how perception emerges from the interplay between expectation and observation: two hypotheses, one ambiguous stimulus, and the mathematics of how we decide what we see.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Bayesian Inference</span><span class="concept-tag">Prior Beliefs</span><span class="concept-tag">Likelihood</span><span class="concept-tag">Posterior</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/fep_surprise.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-surprise.png" alt="Surprise Minimisation simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 1&ndash;2</div><span class="difficulty-tag beginner">Beginner</span></div>
-            <div class="sim-title">Surprise Minimisation – The Fish Predicts</div>
-            <p class="sim-desc">You control the environment; the fish minimises surprise. Drop food, introduce predators, and reshape the world to see prediction confidence, prediction error, and belief updating unfold in real time. The only Active Inference demo where the learner has agency over the agent's world rather than its parameters. With commentary from Virtual Karl Friston.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Surprise</span><span class="concept-tag">Prediction Error</span><span class="concept-tag">Belief Updating</span><span class="concept-tag">Model Evidence</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/school6.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-school.png" alt="Fish schooling simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 3 &amp; 7</div><span class="difficulty-tag beginner">Beginner</span></div>
-            <div class="sim-title">Collective Active Inference – Fish Schooling</div>
-            <p class="sim-desc">Every fish minimises its own free energy, yet the school self-organises into a higher-order agent with its own Markov blanket. Split schools to create two autonomous group-level agents, merge them back, and introduce predators to watch collective coherence rupture and reform. Narrated by Daniel Friedman with commentary grounded in precision-weighted coupling and generalised synchrony.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Collective Agency</span><span class="concept-tag">Markov Blankets</span><span class="concept-tag">Generalised Synchrony</span><span class="concept-tag">Precision Weighting</span><span class="concept-tag">Symmetry Breaking</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- ═══ INTERMEDIATE ═══ -->
-    <div class="chapter-group">
-      <div class="chapter-group-label">The Full Framework – Generative Models &amp; Morphogenesis</div>
-      <div class="sims-grid">
-
-        <a href="../simulations/fep_tutorial.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-beliefs-action.png" alt="From Beliefs to Action tutorial screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 2&ndash;7</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">From Beliefs to Action – The Complete Loop</div>
-            <p class="sim-desc">An eight-step guided tutorial that walks through the entire Active Inference cycle. Starting from a fish's generative model and its beliefs about the world, you progress through prediction error, variational free energy, prior preferences, policy evaluation, counterfactual reasoning, and expected free energy, building up the full framework one concept at a time.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Generative Model</span><span class="concept-tag">VFE</span><span class="concept-tag">Prediction Error</span><span class="concept-tag">Policies</span><span class="concept-tag">EFE</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/self_evidencing_tree.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-tree.png" alt="Self-Evidencing Tree simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 2&ndash;4</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">The Self-Evidencing Tree – Morphogenesis as Inference</div>
-            <p class="sim-desc">A tree that grows by minimising free energy. Each branch tip maintains a generative model, resolving prediction error through perception (updating beliefs about light) or action (growing toward it). Adjust precision and prior preferences to explore the explore&ndash;exploit trade-off. Demonstrates that Active Inference is a principle of self-organisation, not only a theory of cognition.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Self-Evidencing</span><span class="concept-tag">Precision</span><span class="concept-tag">Prior Preferences</span><span class="concept-tag">Explore&ndash;Exploit</span><span class="concept-tag">Morphogenesis</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/ant_colony.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-ants.png" alt="Active InferAnts colony simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 3, 6 &amp; 7</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">The Colony as Inference – Active InferAnts</div>
-            <p class="sim-desc">An ant colony where each ant minimises expected free energy through stigmergic foraging. Pheromone trails form a shared generative model externalised into the environment &mdash; niche construction in action. Soldiers and foragers demonstrate that the same algorithm produces different behaviour when prior preferences change. Features a live nest interior webcam, sensory field heatmaps, collaboration networks showing generalised synchrony, and narration by Daniel Friedman. Inspired by Friedman, Tschantz, Ramstead, Friston &amp; Constant (2021).</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Stigmergy</span><span class="concept-tag">Niche Construction</span><span class="concept-tag">Hierarchical Blankets</span><span class="concept-tag">Prior Preferences</span><span class="concept-tag">Epistemic &amp; Pragmatic Value</span><span class="concept-tag">Generalised Synchrony</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/active_inference_network.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-network.png" alt="Active Inference Network simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 3 &amp; 7</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">Active Inference Network &ndash; Collective Autonomy</div>
-            <p class="sim-desc">Scale a complete graph from one agent to 150 and watch Markov blankets proliferate quadratically. Each agent accumulates evidence toward belief updates; each edge is a statistical boundary mediating prediction errors between them. As the network grows, collective autonomy overtakes individual autonomy, blanket-mediated coupling drives synchronisation cascades, and Dunbar&rsquo;s number emerges as the point where agents can no longer sustain meaningful individuality within the ensemble.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Markov Blankets</span><span class="concept-tag">Collective Autonomy</span><span class="concept-tag">Generalised Synchrony</span><span class="concept-tag">Prediction Error</span><span class="concept-tag">Precision Weighting</span><span class="concept-tag">Quadratic Scaling</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- ═══ ADVANCED ═══ -->
-    <div class="chapter-group">
-      <div class="chapter-group-label">Advanced – Planning, Hierarchy &amp; Deep Structure</div>
-      <div class="sims-grid">
-
-        <a href="../simulations/t_maze_fep.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-tmaze.png" alt="T-Maze Expected Free Energy simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapter 7</div><span class="difficulty-tag advanced">Advanced</span></div>
-            <div class="sim-title">T-Maze – Expected Free Energy</div>
-            <p class="sim-desc">The canonical Active Inference demonstration. Watch an agent navigate a T-maze by evaluating policies through Expected Free Energy, balancing the epistemic value of information-seeking against the pragmatic value of reward. Adjust precision and epistemic weighting in real time to see how planning under uncertainty unfolds in a partially observable environment.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Expected Free Energy</span><span class="concept-tag">Epistemic Value</span><span class="concept-tag">Pragmatic Value</span><span class="concept-tag">POMDP</span><span class="concept-tag">Policy Selection</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/hierarchical_blankets.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-blankets.png" alt="Hierarchical Markov Blankets simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapter 3</div><span class="difficulty-tag advanced">Advanced</span></div>
-            <div class="sim-title">Hierarchical Markov Blankets</div>
-            <p class="sim-desc">Visualise how Markov blankets nest within one another, from cells to organs to organisms. This simulation demonstrates the recursive structure of self-organisation, where each level maintains its own statistical boundary while participating in the dynamics of the whole.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Markov Blankets</span><span class="concept-tag">Hierarchy</span><span class="concept-tag">Nested Systems</span><span class="concept-tag">Self-Organisation</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/dopamine_daniel.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-dopamine.png" alt="The Dopamine Dial simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 5 &amp; 8</div><span class="difficulty-tag advanced">Advanced</span></div>
-            <div class="sim-title">The Dopamine Dial – Neuromodulation as Precision</div>
-            <p class="sim-desc">Zoom into a single harvester ant&rsquo;s brain and watch its behaviour change as you adjust four neurotransmitter channels. Dopamine, serotonin, octopamine, and tyramine each implement a distinct precision channel &mdash; policy confidence, homeostatic caution, motor readiness, and baseline gain. Recreates the key finding from Friedman et al. (2018) <em>iScience</em> (DOI: 10.1016/j.isci.2018.09.001): pharmacological dopamine boosts increase foraging activity, with low-DA colonies responding more strongly &mdash; exactly as precision-weighting predicts. Features a live neural network inset and narration by Daniel Friedman.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Precision</span><span class="concept-tag">Neuromodulation</span><span class="concept-tag">Sensory Attenuation</span><span class="concept-tag">Policy Selection</span><span class="concept-tag">DA:5-HT Ratio</span><span class="concept-tag">Explore&ndash;Exploit</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/tree_with_quiz.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-tree.png" alt="Tree Morphology Quiz simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Chapters 4, 6 &amp; 10</div><span class="difficulty-tag advanced">Advanced</span></div>
-            <div class="sim-title">Tree Morphology Quiz – Precision, Preferences &amp; Hierarchy</div>
-            <p class="sim-desc">An interactive quiz about how branching growth expresses precision, prior preferences, hierarchical inference, and bounded rationality. Tune the tree&rsquo;s model of light and moisture, then check how your choices alter the generative model across branches and roots.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Precision</span><span class="concept-tag">Prior Preferences</span><span class="concept-tag">Hierarchy</span><span class="concept-tag">Bounded Rationality</span><span class="concept-tag">Markov Blankets</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- ═══ MORE TO EXPLORE ═══ -->
-    <div class="chapter-group">
-      <div class="chapter-group-label">More To Explore – Biological Inference &amp; Variants</div>
-      <div class="sims-grid">
-
-        <a href="../simulations/cochlea.html" class="sim-card">
-          <div class="sim-thumb" style="background:linear-gradient(135deg,#26303a 0%,#131a22 100%)"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Beyond the Textbook</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">The Living Cochlea</div>
-            <p class="sim-desc">Explore how the inner ear performs inference: an interactive demonstration of the cochlea as an active, self-evidencing sensory organ rather than a passive microphone.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Active Sensing</span><span class="concept-tag">Self-Evidencing</span><span class="concept-tag">Auditory System</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/human_eye.html" class="sim-card">
-          <div class="sim-thumb" style="background:linear-gradient(135deg,#26303a 0%,#131a22 100%)"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Beyond the Textbook</div><span class="difficulty-tag intermediate">Intermediate</span></div>
-            <div class="sim-title">The Human Eye</div>
-            <p class="sim-desc">See the eye as an inference engine: saccades, fixations, and prediction combine so that vision is constructed, not merely received. An interactive tour of perception under the Free Energy Principle.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Active Vision</span><span class="concept-tag">Saccades</span><span class="concept-tag">Predictive Processing</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="../simulations/t_maze_crr.html" class="sim-card">
-          <div class="sim-thumb"><img src="../assets/sim-tmaze.png" alt="T-Maze CRR Framework simulation screenshot"></div>
-          <div class="sim-body">
-            <div class="sim-meta"><div class="sim-chapter-ref">Companion to Chapter 5</div><span class="difficulty-tag advanced">Advanced</span></div>
-            <div class="sim-title">T-Maze – Coherence, Rupture, Regeneration</div>
-            <p class="sim-desc">A variant take on the classic T-maze epistemic-foraging task, framed through a Coherence&ndash;Rupture&ndash;Regeneration cycle: watch a policy maintain coherence, rupture under surprise, and reorganise. For discussion and further exploration of the standard T-maze demo, see <em>T-Maze – Epistemic Foraging</em> above.</p>
-            <div class="sim-concepts">
-              <span class="concept-tag">Epistemic Foraging</span><span class="concept-tag">Policy Selection</span><span class="concept-tag">CRR Cycle</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="contrib-section">
-  <div class="contrib-inner">
-    <p class="section-label">Open Science</p>
-    <h2>Build With Us</h2>
-    <p>These simulations are open-source educational tools developed for the Active Inference Institute. We welcome contributions, corrections, and ideas for new demonstrations.</p>
-    <div class="contrib-links">
-      <a href="https://github.com/ActiveInferenceInstitute" target="_blank" class="contrib-link primary">View on GitHub</a>
-      <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" class="contrib-link outline">Join Discord</a>
+    <div class="sm-book-body">
+      <p>Principles, Algorithms, and Applications of the Free Energy Principle for Engineers. An engineering-focused companion developed in collaboration with the Institute since 2023, endorsed by Karl Friston.</p>
+      <p class="aii-small">MIT Press, 2026 &middot; ISBN 9780262050951</p>
+      <p class="sm-soon">More Simulations Coming Soon</p>
+      <p class="sm-book-go"><a href="https://mitpress.mit.edu/9780262050951/fundamentals-of-active-inference/" target="_blank" rel="noopener" class="aii-more">View at MIT Press</a></p>
     </div>
   </div>
-</section>
+</div></section>
+
+<section class="aii-band wash" id="tutorials"><div class="aii-wrap">
+  <div class="aii-head">
+    <h2 class="aii-h2">Explore the Simulations</h2>
+    <p class="aii-lead">Twenty-three entries: the original simulations in new editions, step-by-step walk-throughs, and an arcade of three games.</p>
+  </div>
+
+  <p class="sm-note"><strong>Two editions, one entry.</strong> Each original simulation is kept exactly as it was. With it is a new edition, rebuilt from the published mathematics: every number on screen is computed by the model, each equation is shown with its live values, and each page lists its sources and what it leaves out. The model tests for every new edition are in the repository.</p>
+
+  <div id="walk-throughs">
+    <!-- Filters. Shown by the script; without JavaScript the whole catalogue is simply listed. -->
+    <div class="sm-filters" id="sm-filters" hidden>
+      <div class="sm-frow" role="group" aria-labelledby="sm-f-level" data-filter="level">
+        <span class="sm-flabel" id="sm-f-level">Level</span>
+        <div class="sm-fbtns">
+          <button type="button" data-value="beginner" aria-pressed="false">Beginner</button>
+          <button type="button" data-value="intermediate" aria-pressed="false">Intermediate</button>
+          <button type="button" data-value="advanced" aria-pressed="false">Advanced</button>
+        </div>
+      </div>
+      <div class="sm-frow" role="group" aria-labelledby="sm-f-format" data-filter="format">
+        <span class="sm-flabel" id="sm-f-format">Format</span>
+        <div class="sm-fbtns">
+          <button type="button" data-value="explore" aria-pressed="false">Explore freely</button>
+          <button type="button" data-value="walkthrough" aria-pressed="false">Step-by-step walk-through</button>
+          <button type="button" data-value="game" aria-pressed="false">Game</button>
+        </div>
+      </div>
+      <div class="sm-frow" role="group" aria-labelledby="sm-f-chapters" data-filter="chapters">
+        <span class="sm-flabel" id="sm-f-chapters">Textbook chapter</span>
+        <div class="sm-fbtns" id="sm-chapter-btns"></div>
+      </div>
+      <div class="sm-fmeta">
+        <span class="sm-count" id="sm-count" aria-live="polite"></span>
+        <button type="button" class="sm-clear" id="sm-clear" hidden>Clear filters</button>
+      </div>
+    </div>
+    <p class="sm-empty" id="sm-empty" hidden>No simulations match these filters.</p>
+
+    <section class="sm-shelf sm-group" id="start-here" aria-labelledby="start-here-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="start-here-h">Start here</h3><p>First contact, no mathematics needed.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="beginner" data-format="walkthrough" data-chapters="1 3">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/woodlice.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 1 and 3</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">Of Woodlice and Shade – Where the Principle Began</h4>
+              <p class="sm-desc">Woodlice gather in damp shade without wanting to or knowing where it is: they simply move faster in the sun and slower in the shade. Seven steps show how that one rule makes a crowd, what surprise means for a creature that dries out, and how the same behaviour reads as inference. Then protect them through five hot days, not by moving them but by shaping their world.</p>
+              <ul class="sm-tags"><li>Self-Organisation</li><li>Surprise</li><li>Entropy</li><li>Kinesis</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/woodlice.html" aria-label="Open: Of Woodlice and Shade – Where the Principle Began">Open</a></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="beginner" data-format="explore" data-chapters="2">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/apple_frog_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapter 2</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">Apple or frog? Perception as inference</h4>
+              <p class="sm-desc">Bayes’ rule drawn as areas, with the textbook’s own numbers, and free energy as a bound you can try to get under.</p>
+              <ul class="sm-tags"><li>Bayesian Inference</li><li>Prior Beliefs</li><li>Likelihood</li><li>Posterior</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/apple_frog_v2.html" aria-label="Open: Apple or frog? Perception as inference">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Apple or Frog? – Perception as Inference</span>
+            <a class="sm-orig-link" href="../simulations/Apple-Frog.html" aria-label="Open the original: Apple or Frog? – Perception as Inference">Open the original</a>
+            <details><summary>About the original</summary><p>A step-by-step tutorial demonstrating how the brain resolves ambiguous sensory data through Bayesian inference. Adjust prior beliefs and likelihoods to see how perception emerges from the interplay between expectation and observation: two hypotheses, one ambiguous stimulus, and the mathematics of how we decide what we see.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="beginner" data-format="explore" data-chapters="1 2 3">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/living_ink_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 1&ndash;3</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">Ink that keeps its form</h4>
+              <p class="sm-desc">Passive ink disperses. The same ink, given a flow back towards likely states, keeps its shape. Entropy, surprisal and Figure 3.3, each measured as you watch.</p>
+              <ul class="sm-tags"><li>Free Energy</li><li>Self-Organisation</li><li>NESS</li><li>Entropy</li><li>Markov Blanket</li><li>Figure 3.3</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/living_ink_v2.html" aria-label="Open: Ink that keeps its form">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Life Emerges – Living Ink</span>
+            <a class="sm-orig-link" href="../simulations/Ink.html" aria-label="Open the original: Life Emerges – Living Ink">Open the original</a>
+            <details><summary>About the original</summary><p>Watch particles self-organise from chaos into a living system. Toggle between entropy-maximising dissipation and free-energy-minimising life to see the fundamental difference the FEP describes. Includes a faithful recreation of Figure 3.3, a comprehensive glossary, real-time variational free energy computation, and commentary from Virtual Karl Friston.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="beginner" data-format="walkthrough" data-chapters="2 4">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/perception_flips.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 2 and 4</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">The Cube That Flips – Bistable Perception</h4>
+              <p class="sm-desc">Stare at a Necker cube and press a key each time it flips. Your own timings build into a chart; then seven steps build the model beside you: the percept in force leaves its rival’s evidence unexplained, that evidence accumulates, and perception switches. The page ends by fitting a model to your own flips, and says where the model falls short of real data.</p>
+              <ul class="sm-tags"><li>Perception as Hypothesis</li><li>Prediction Error</li><li>Evidence Accumulation</li><li>Active Vision</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/perception_flips.html" aria-label="Open: The Cube That Flips – Bistable Perception">Open</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+        <div class="sm-arcade sm-group" id="arcade">
+          <p class="sm-sub">New – The Active Inference Arcade</p>
+          <div class="sm-games">
+          <a class="sm-game" href="../simulations/arcade_maze.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_maze.jpg" alt="" loading="lazy" width="800" height="500"><div><small>Beliefs and looking</small><b>Forage</b><span>A maze at night. You act on beliefs about hunters you cannot see, and looking has a value of its own.</span><span class="sm-game-level">All levels</span></div></a>
+          <a class="sm-game" href="../simulations/arcade_rally.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_rally.jpg" alt="" loading="lazy" width="800" height="500"><div><small>Prediction</small><b>Rally</b><span>To hit a ball you must be where it will be. Play in the fog against an agent that predicts.</span><span class="sm-game-level">All levels</span></div></a>
+          <a class="sm-game" href="../simulations/arcade_hill.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_hill.jpg" alt="" loading="lazy" width="800" height="500"><div><small>Planning</small><b>Hill</b><span>The engine is too weak to climb directly. Sometimes the way to the goal starts by going away from it.</span><span class="sm-game-level">All levels</span></div></a>
+          </div>
+          <p class="sm-arcade-all"><a class="aii-more" href="../simulations/arcade.html">Enter the arcade &rarr;</a></p>
+        </div>
+    </section>
+
+    <section class="sm-shelf sm-group" id="framework" aria-labelledby="framework-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="framework-h">The framework, step by step</h3><p>The textbook’s core ideas, in order.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="beginner" data-format="explore" data-chapters="1 2">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/fep_surprise_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 1&ndash;2</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">The fish that expects its water</h4>
+              <p class="sm-desc">Pour warm or cold water into the pond. The fish closes the gap by changing its belief and by swimming, weighted by precision.</p>
+              <ul class="sm-tags"><li>Surprise</li><li>Prediction Error</li><li>Belief Updating</li><li>Model Evidence</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/fep_surprise_v2.html" aria-label="Open: The fish that expects its water">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Surprise Minimisation – The Fish Predicts</span>
+            <a class="sm-orig-link" href="../simulations/fep_surprise.html" aria-label="Open the original: Surprise Minimisation – The Fish Predicts">Open the original</a>
+            <details><summary>About the original</summary><p>You control the environment; the fish minimises surprise. Drop food, introduce predators, and reshape the world to see prediction confidence, prediction error, and belief updating unfold in real time. The only Active Inference demo where the learner has agency over the agent's world rather than its parameters. With commentary from Virtual Karl Friston.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="walkthrough" data-chapters="2 3 4 5 6 7">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/fep_tutorial_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 2&ndash;7</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">From beliefs to action: the complete loop</h4>
+              <p class="sm-desc">Eight steps on one pond: the matrices, the belief, free energy, policies and expected free energy, all computed live.</p>
+              <ul class="sm-tags"><li>Generative Model</li><li>VFE</li><li>Prediction Error</li><li>Policies</li><li>EFE</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/fep_tutorial_v2.html" aria-label="Open: From beliefs to action: the complete loop">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">From Beliefs to Action – The Complete Loop</span>
+            <a class="sm-orig-link" href="../simulations/fep_tutorial.html" aria-label="Open the original: From Beliefs to Action – The Complete Loop">Open the original</a>
+            <details><summary>About the original</summary><p>An eight-step guided tutorial that walks through the entire Active Inference cycle. Starting from a fish's generative model and its beliefs about the world, you progress through prediction error, variational free energy, prior preferences, policy evaluation, counterfactual reasoning, and expected free energy, building up the full framework one concept at a time.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="advanced" data-format="explore" data-chapters="7">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/t_maze_fep_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapter 7</span><span class="sm-level">Advanced</span></p>
+              <h4 class="sm-title">The T-maze: looking before choosing</h4>
+              <p class="sm-desc">The canonical task solved exactly: risk, ambiguity, epistemic and pragmatic value for every policy, and inferred precision.</p>
+              <ul class="sm-tags"><li>Expected Free Energy</li><li>Epistemic Value</li><li>Pragmatic Value</li><li>POMDP</li><li>Policy Selection</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/t_maze_fep_v2.html" aria-label="Open: The T-maze: looking before choosing">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">T-Maze – Expected Free Energy</span>
+            <a class="sm-orig-link" href="../simulations/t_maze_fep.html" aria-label="Open the original: T-Maze – Expected Free Energy">Open the original</a>
+            <details><summary>About the original</summary><p>The canonical Active Inference demonstration. Watch an agent navigate a T-maze by evaluating policies through Expected Free Energy, balancing the epistemic value of information-seeking against the pragmatic value of reward. Adjust precision and epistemic weighting in real time to see how planning under uncertainty unfolds in a partially observable environment.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="advanced" data-format="explore" data-chapters="5">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/t_maze_learning_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Companion to Chapter 5</span><span class="sm-level">Advanced</span></p>
+              <h4 class="sm-title">T-Maze: learning, habit and reversal</h4>
+              <p class="sm-desc">Hundreds of trials on one timeline: exploring, exploiting, habit, and what happens when the world reverses.</p>
+              <ul class="sm-tags"><li>Epistemic Foraging</li><li>Policy Selection</li><li>CRR Cycle</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/t_maze_learning_v2.html" aria-label="Open: T-Maze: learning, habit and reversal">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">T-Maze – Coherence, Rupture, Regeneration</span>
+            <a class="sm-orig-link" href="../simulations/t_maze_crr.html" aria-label="Open the original: T-Maze – Coherence, Rupture, Regeneration">Open the original</a>
+            <details><summary>About the original</summary><p>A variant take on the classic T-maze epistemic-foraging task, framed through a Coherence&ndash;Rupture&ndash;Regeneration cycle: watch a policy maintain coherence, rupture under surprise, and reorganise. For discussion and further exploration of the standard T-maze demo, see <em>T-Maze – Epistemic Foraging</em> above.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="advanced" data-format="explore" data-chapters="5 8">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/dopamine_dial_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 5 &amp; 8</span><span class="sm-level">Advanced</span></p>
+              <h4 class="sm-title">The dopamine dial: confidence in what to do</h4>
+              <p class="sm-desc">Precision is inferred at every step, and its changes are shown as a recording: bursts at the cue, transfer with learning, dips at omission.</p>
+              <ul class="sm-tags"><li>Precision</li><li>Neuromodulation</li><li>Sensory Attenuation</li><li>Policy Selection</li><li>DA:5-HT Ratio</li><li>Explore&ndash;Exploit</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/dopamine_dial_v2.html" aria-label="Open: The dopamine dial: confidence in what to do">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">The Dopamine Dial – Neuromodulation as Precision</span>
+            <a class="sm-orig-link" href="../simulations/dopamine_daniel.html" aria-label="Open the original: The Dopamine Dial – Neuromodulation as Precision">Open the original</a>
+            <details><summary>About the original</summary><p>Zoom into a single harvester ant&rsquo;s brain and watch its behaviour change as you adjust four neurotransmitter channels. Dopamine, serotonin, octopamine, and tyramine each implement a distinct precision channel &mdash; policy confidence, homeostatic caution, motor readiness, and baseline gain. Recreates the key finding from Friedman et al. (2018) <em>iScience</em> (DOI: 10.1016/j.isci.2018.09.001): pharmacological dopamine boosts increase foraging activity, with low-DA colonies responding more strongly &mdash; exactly as precision-weighting predicts. Features a live neural network inset and narration by Daniel Friedman.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sm-shelf sm-group" id="bodies-and-senses" aria-labelledby="bodies-and-senses-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="bodies-and-senses-h">Bodies and senses</h3><p>One organ or sense as an inference engine.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="intermediate" data-format="explore" data-chapters="beyond">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/cochlea_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Beyond the Textbook</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">The cochlea listens</h4>
+              <p class="sm-desc">The place–frequency map, a compressive amplifier and a listener that predicts the next tone and sets the ear’s gain.</p>
+              <ul class="sm-tags"><li>Active Sensing</li><li>Self-Evidencing</li><li>Auditory System</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/cochlea_v2.html" aria-label="Open: The cochlea listens">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">The Living Cochlea</span>
+            <a class="sm-orig-link" href="../simulations/cochlea.html" aria-label="Open the original: The Living Cochlea">Open the original</a>
+            <details><summary>About the original</summary><p>Explore how the inner ear performs inference: an interactive demonstration of the cochlea as an active, self-evidencing sensory organ rather than a passive microphone.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="explore" data-chapters="beyond">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/human_eye_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Beyond the Textbook</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">The eye asks questions</h4>
+              <p class="sm-desc">Saccades chosen for their expected information, on the scene-construction task. Then try it yourself and compare.</p>
+              <ul class="sm-tags"><li>Active Vision</li><li>Saccades</li><li>Predictive Processing</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/human_eye_v2.html" aria-label="Open: The eye asks questions">Open</a></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="walkthrough" data-chapters="4 5 8">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/tickle.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 4, 5 and 8</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">Why You Can’t Tickle Yourself – Sensory Attenuation</h4>
+              <p class="sm-desc">To move at all, an agent must turn down the sensations its own movement will cause. Seven steps build that idea on one stage, from the force-matching task to the tickle: why self-made touch feels weaker, why tit-for-tat pushing escalates, and why a small delay makes your own touch ticklish again. The page states where its numbers differ from the published experiments.</p>
+              <ul class="sm-tags"><li>Precision</li><li>Sensory Attenuation</li><li>Action as Inference</li><li>Force Matching</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/tickle.html" aria-label="Open: Why You Can’t Tickle Yourself – Sensory Attenuation">Open</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sm-shelf sm-group" id="living-systems" aria-labelledby="living-systems-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="living-systems-h">Living systems</h3><p>Animals and collectives.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="beginner" data-format="explore" data-chapters="3 7">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/fish_school_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 3 &amp; 7</span><span class="sm-level">Beginner</span></p>
+              <h4 class="sm-title">A school with no leader</h4>
+              <p class="sm-desc">Each fish only reduces its own prediction error about its neighbours. Attraction, repulsion and alignment emerge from the gradient.</p>
+              <ul class="sm-tags"><li>Collective Agency</li><li>Markov Blankets</li><li>Generalised Synchrony</li><li>Precision Weighting</li><li>Symmetry Breaking</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/fish_school_v2.html" aria-label="Open: A school with no leader">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Collective Active Inference – Fish Schooling</span>
+            <a class="sm-orig-link" href="../simulations/school6.html" aria-label="Open the original: Collective Active Inference – Fish Schooling">Open the original</a>
+            <details><summary>About the original</summary><p>Every fish minimises its own free energy, yet the school self-organises into a higher-order agent with its own Markov blanket. Split schools to create two autonomous group-level agents, merge them back, and introduce predators to watch collective coherence rupture and reform. Narrated by Daniel Friedman with commentary grounded in precision-weighted coupling and generalised synchrony.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="explore" data-chapters="3 6 7">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/ant_colony_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 3, 6 &amp; 7</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">A trail is a belief written in the ground</h4>
+              <p class="sm-desc">Ants that infer locally and mark the ground. Run the double bridge, move the food, and turn the precision dial.</p>
+              <ul class="sm-tags"><li>Stigmergy</li><li>Niche Construction</li><li>Hierarchical Blankets</li><li>Prior Preferences</li><li>Epistemic &amp; Pragmatic Value</li><li>Generalised Synchrony</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/ant_colony_v2.html" aria-label="Open: A trail is a belief written in the ground">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">The Colony as Inference – Active InferAnts</span>
+            <a class="sm-orig-link" href="../simulations/ant_colony.html" aria-label="Open the original: The Colony as Inference – Active InferAnts">Open the original</a>
+            <details><summary>About the original</summary><p>An ant colony where each ant minimises expected free energy through stigmergic foraging. Pheromone trails form a shared generative model externalised into the environment &mdash; niche construction in action. Soldiers and foragers demonstrate that the same algorithm produces different behaviour when prior preferences change. Features a live nest interior webcam, sensory field heatmaps, collaboration networks showing generalised synchrony, and narration by Daniel Friedman. Inspired by Friedman, Tschantz, Ramstead, Friston &amp; Constant (2021).</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="walkthrough" data-chapters="beyond">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/harvester_ants.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Beyond the Textbook</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">When to Go Out – A Harvester Ant Colony</h4>
+              <p class="sm-desc">A desert colony with no one in charge decides, minute by minute, how many foragers to send out. Each waiting ant gathers evidence from brief contacts with returning foragers and leaves when it has enough; going out costs water, so on dry days restraint can pay. Seven steps follow the published research on red harvester ants, then offer an active inference reading of the same decision, labelled as an interpretation.</p>
+              <ul class="sm-tags"><li>Evidence Accumulation</li><li>Collective Regulation</li><li>Precision</li><li>Dopamine</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/harvester_ants.html" aria-label="Open: When to Go Out – A Harvester Ant Colony">Open</a></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="explore" data-chapters="2 3 4">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/self_evidencing_tree_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 2&ndash;4</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">The self-evidencing tree</h4>
+              <p class="sm-desc">Twenty-four identical cells share one model of a plant and sort themselves into it. Cut the body and it regenerates.</p>
+              <ul class="sm-tags"><li>Self-Evidencing</li><li>Precision</li><li>Prior Preferences</li><li>Explore&ndash;Exploit</li><li>Morphogenesis</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/self_evidencing_tree_v2.html" aria-label="Open: The self-evidencing tree">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">The Self-Evidencing Tree – Morphogenesis as Inference</span>
+            <a class="sm-orig-link" href="../simulations/self_evidencing_tree.html" aria-label="Open the original: The Self-Evidencing Tree – Morphogenesis as Inference">Open the original</a>
+            <details><summary>About the original</summary><p>A tree that grows by minimising free energy. Each branch tip maintains a generative model, resolving prediction error through perception (updating beliefs about light) or action (growing toward it). Adjust precision and prior preferences to explore the explore&ndash;exploit trade-off. Demonstrates that Active Inference is a principle of self-organisation, not only a theory of cognition.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="advanced" data-format="walkthrough" data-chapters="4 6 10">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/tree_quiz_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 4, 6 &amp; 10</span><span class="sm-level">Advanced</span></p>
+              <h4 class="sm-title">Predict, then test: the tree quiz</h4>
+              <p class="sm-desc">Twelve questions, each answered by running the experiment on the model. The measured result decides who was right.</p>
+              <ul class="sm-tags"><li>Precision</li><li>Prior Preferences</li><li>Hierarchy</li><li>Bounded Rationality</li><li>Markov Blankets</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/tree_quiz_v2.html" aria-label="Open: Predict, then test: the tree quiz">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Tree Morphology Quiz – Precision, Preferences &amp; Hierarchy</span>
+            <a class="sm-orig-link" href="../simulations/tree_with_quiz.html" aria-label="Open the original: Tree Morphology Quiz – Precision, Preferences &amp; Hierarchy">Open the original</a>
+            <details><summary>About the original</summary><p>An interactive quiz about how branching growth expresses precision, prior preferences, hierarchical inference, and bounded rationality. Tune the tree&rsquo;s model of light and moisture, then check how your choices alter the generative model across branches and roots.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sm-shelf sm-group" id="boundaries-and-networks" aria-labelledby="boundaries-and-networks-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="boundaries-and-networks-h">Boundaries and networks</h3><p>Markov blankets and synchrony.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="advanced" data-format="explore" data-chapters="3">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/hierarchical_blankets_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapter 3</span><span class="sm-level">Advanced</span></p>
+              <h4 class="sm-title">Hierarchical Markov blankets</h4>
+              <p class="sm-desc">Blankets computed, not drawn: 108 units, 19 cells, four organs and one organism, each boundary checked for conditional independence.</p>
+              <ul class="sm-tags"><li>Markov Blankets</li><li>Hierarchy</li><li>Nested Systems</li><li>Self-Organisation</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/hierarchical_blankets_v2.html" aria-label="Open: Hierarchical Markov blankets">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Hierarchical Markov Blankets</span>
+            <a class="sm-orig-link" href="../simulations/hierarchical_blankets.html" aria-label="Open the original: Hierarchical Markov Blankets">Open the original</a>
+            <details><summary>About the original</summary><p>Visualise how Markov blankets nest within one another, from cells to organs to organisms. This simulation demonstrates the recursive structure of self-organisation, where each level maintains its own statistical boundary while participating in the dynamics of the whole.</p></details>
+          </div>
+        </article>
+
+        <article class="sm-entry" data-level="intermediate" data-format="explore" data-chapters="3 7">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/active_inference_network_v2.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">Chapters 3 &amp; 7</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">Agents that model one another fall into step</h4>
+              <p class="sm-desc">Mutual prediction becomes synchrony past a critical precision, with the measured order set against the exact theoretical curve.</p>
+              <ul class="sm-tags"><li>Markov Blankets</li><li>Collective Autonomy</li><li>Generalised Synchrony</li><li>Prediction Error</li><li>Precision Weighting</li><li>Quadratic Scaling</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/active_inference_network_v2.html" aria-label="Open: Agents that model one another fall into step">Open</a></p>
+            </div>
+          </div>
+          <div class="sm-orig">
+            <span class="sm-orig-label">Original version</span>
+            <span class="sm-orig-title">Active Inference Network &ndash; Collective Autonomy</span>
+            <a class="sm-orig-link" href="../simulations/active_inference_network.html" aria-label="Open the original: Active Inference Network &ndash; Collective Autonomy">Open the original</a>
+            <details><summary>About the original</summary><p>Scale a complete graph from one agent to 150 and watch Markov blankets proliferate quadratically. Each agent accumulates evidence toward belief updates; each edge is a statistical boundary mediating prediction errors between them. As the network grows, collective autonomy overtakes individual autonomy, blanket-mediated coupling drives synchronisation cascades, and Dunbar&rsquo;s number emerges as the point where agents can no longer sustain meaningful individuality within the ensemble.</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sm-shelf sm-group" id="research-in-focus" aria-labelledby="research-in-focus-h">
+      <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="research-in-focus-h">Research in focus</h3><p>One scientist’s published work, as a walk-through.</p></header>
+      <div class="sm-grid">
+        <article class="sm-entry" data-level="intermediate" data-format="walkthrough" data-chapters="beyond">
+          <div class="sm-main">
+            <img class="sm-thumb" src="../assets/v2/isomura_lab.jpg" alt="" loading="lazy" width="800" height="500">
+            <div class="sm-body">
+              <p class="sm-meta"><span class="sm-ch">A walk-through laboratory</span><span class="sm-level">Intermediate</span></p>
+              <h4 class="sm-title">Takuya Isomura’s Research</h4>
+              <p class="sm-desc">Walk through an imagined laboratory that explains published work by Takuya Isomura and colleagues: zebrafish learning a task in virtual reality, the free-energy account of what their neurons compute, and the earlier experiments with cells in a dish. Take the fish’s place in the task yourself. A pedagogical simulation by the Institute; the researchers have not reviewed it, and the original papers are linked inside.</p>
+              <ul class="sm-tags"><li>Variational Free Energy</li><li>Canonical Neural Networks</li><li>Zebrafish</li><li>In Vitro Networks</li></ul>
+              <p class="sm-go"><a class="aii-btn sm-open" href="../simulations/isomura_lab/index.html" aria-label="Open: Takuya Isomura’s Research">Open</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div></section>
+
+<section class="aii-band"><div class="aii-wrap">
+  <div class="aii-narrow">
+    <p class="aii-eyebrow">Open Science</p>
+    <h2 class="aii-h2">Build With Us</h2>
+    <p class="aii-lead sm-build">These simulations are open-source educational tools developed for the Active Inference Institute. We welcome contributions, corrections, and ideas for new demonstrations.</p>
+    <div class="aii-acts">
+      <a href="https://github.com/ActiveInferenceInstitute" target="_blank" class="aii-btn solid">View on GitHub</a>
+      <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" class="aii-btn">Join Discord</a>
+    </div>
+  </div>
+</div></section>
 
 </main>
+
+<script>
+/* Catalogue filters. Level, format and chapter are read from each entry's own data attributes,
+   and the chapter buttons are built from those attributes, so the filters cannot disagree with the cards.
+   Within a row the choices are alternatives; across rows they combine. Without JavaScript everything is shown. */
+(function () {
+  var panel = document.getElementById('sm-filters'); if (!panel) return;
+  var count = document.getElementById('sm-count'), clear = document.getElementById('sm-clear'), empty = document.getElementById('sm-empty');
+  var entries = [].slice.call(document.querySelectorAll('#tutorials [data-format]'));
+  var groups = [].slice.call(document.querySelectorAll('#tutorials .sm-group'));
+  var active = { level: {}, format: {}, chapters: {} };
+  function list(el, name) { return (el.getAttribute('data-' + name) || '').split(/\s+/).filter(Boolean); }
+
+  /* chapter buttons: every chapter that some entry names, in order, then "Beyond the textbook" */
+  var seen = {}, row = document.getElementById('sm-chapter-btns');
+  entries.forEach(function (el) { list(el, 'chapters').forEach(function (c) { seen[c] = true; }); });
+  Object.keys(seen).filter(function (c) { return c !== 'beyond'; }).sort(function (a, b) { return a - b; }).concat(seen.beyond ? ['beyond'] : []).forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-value', c); b.setAttribute('aria-pressed', 'false');
+    b.textContent = c === 'beyond' ? 'Beyond the textbook' : c;
+    if (c !== 'beyond') b.setAttribute('aria-label', 'Chapter ' + c);
+    row.appendChild(b);
+  });
+
+  function matches(el, name) {
+    var want = Object.keys(active[name]); if (!want.length) return true;
+    var have = list(el, name);
+    if (name === 'level' && have[0] === 'all') return true;
+    return have.some(function (v) { return active[name][v]; });
+  }
+  function apply() {
+    var shown = 0, any = false;
+    entries.forEach(function (el) { var on = matches(el, 'level') && matches(el, 'format') && matches(el, 'chapters'); el.classList.toggle('sm-off', !on); if (on) shown++; });
+    groups.forEach(function (g) { g.classList.toggle('sm-off', !g.querySelector('[data-format]:not(.sm-off)')); });
+    [].forEach.call(panel.querySelectorAll('[data-filter]'), function (r) {
+      var name = r.getAttribute('data-filter');
+      [].forEach.call(r.querySelectorAll('button'), function (b) { var on = !!active[name][b.getAttribute('data-value')]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) any = true; });
+    });
+    count.textContent = any ? 'Showing ' + shown + ' of ' + entries.length : entries.length + ' entries';
+    clear.hidden = !any; empty.hidden = shown > 0;
+  }
+  function reset() { active = { level: {}, format: {}, chapters: {} }; apply(); }
+
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b === clear) { reset(); return; }
+    var name = b.closest('[data-filter]').getAttribute('data-filter'), v = b.getAttribute('data-value');
+    if (active[name][v]) delete active[name][v]; else active[name][v] = true;
+    apply();
+  });
+  /* a link to a shelf that the filters have hidden clears them first, so the link always arrives */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.classList.contains('sm-off')) reset();
+  });
+  /* the home page links to #walk-throughs: arrive with that format already chosen */
+  if (location.hash === '#walk-throughs') active.format.walkthrough = true;
+  panel.hidden = false;
+  apply();
+})();
+</script>
+
 <div id="site-footer"></div>
 
 <script src="../site-components.js"></script>

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Active Inference Arcade — Active Inference Institute</title>
+<meta name="description" content="Three original games in classic arcade genres. Play them yourself, or watch an active inference agent play, with its beliefs drawn on the screen.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+<style>
+/* ── Arcade front page ── */
+.hero h1{max-width:20ch}
+.intro{max-width:66ch;margin-top:14px} .intro p{margin:0 0 .9em}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(18px,3vw,30px)}
+.game{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.game .stage{border:0;border-bottom:1px solid var(--line);background:#0b0d10}
+.game .stage canvas{touch-action:auto}
+.game .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h2{font:400 30px/1.1 var(--serif);color:var(--ink)}
+.game .idea{color:var(--soft);flex:1}
+.game .teach{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;align-self:flex-start}
+.legend{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 28px;margin-top:18px}
+.legend li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45}
+.legend i{display:block;width:22px;height:22px;margin-top:2px;border:1px solid var(--line)}
+.legend b{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:block}
+@media (max-width:980px){ .games{grid-template-columns:1fr;max-width:560px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="arcade.html" aria-current="page">Arcade</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>The Arcade</span><span>Three games</span><span>Play, or watch the agent</span></p>
+    <h1>The Active Inference <em>Arcade</em></h1>
+    <div class="lede intro">
+      <p>A game is a small world. Part of it is hidden from you, there are things you want, and you have to choose before you know enough. That is exactly the situation active inference is about: an agent that holds beliefs about what it cannot see, prefers some outcomes to others, and acts on both.</p>
+      <p>Each game here can be played by you or by an active inference agent, on the same levels, with the agent's beliefs drawn on the screen as it plays.</p>
+    </div>
+  </section>
+
+  <section class="games" id="games" aria-label="The games">
+    <article class="game">
+      <div class="stage"><canvas id="cMaze" width="640" height="400" role="img" aria-label="Forage in miniature: a forager moves through a dark maze; blue haze marks where an unseen hunter may be and clears along the corridors the forager looks down."></canvas></div>
+      <div class="body"><p class="teach">Beliefs and curiosity</p><h2>Forage</h2>
+        <p class="idea">Look before you leap: beliefs about what you cannot see, and what looking is worth.</p>
+        <a class="btn primary" href="arcade_maze.html" aria-label="Play Forage">Play</a></div>
+    </article>
+    <article class="game">
+      <div class="stage"><canvas id="cRally" width="640" height="400" role="img" aria-label="Rally in miniature: a ball crosses a court; a dotted blue line shows where it is predicted to go, and the bat moves to the predicted meeting point before the ball arrives."></canvas></div>
+      <div class="body"><p class="teach">Prediction</p><h2>Rally</h2>
+        <p class="idea">You hit the ball where you predict it will be.</p>
+        <a class="btn primary" href="arcade_rally.html" aria-label="Play Rally">Play</a></div>
+    </article>
+    <article class="game">
+      <div class="stage"><canvas id="cHill" width="640" height="400" role="img" aria-label="Hill in miniature: a small car in a valley first rolls back up the slope behind it, then uses the run-up to climb to the flag on the far side."></canvas></div>
+      <div class="body"><p class="teach">Planning</p><h2>Hill</h2>
+        <p class="idea">Sometimes the way to the goal starts by going away from it.</p>
+        <a class="btn primary" href="arcade_hill.html" aria-label="Play Hill">Play</a></div>
+    </article>
+  </section>
+  <p class="controls"><button class="btn" id="bPause" aria-pressed="false">Pause the screens</button></p>
+  <p class="note" id="say" aria-live="polite" style="margin-top:10px"></p>
+
+  <section class="sec" id="key"><p class="kicker">The colour code</p><h2>How to read the overlays</h2>
+    <div class="prose"><p>The three games share one screen language. The world itself is drawn in white. What the agent thinks and wants is drawn over it in colour, always with the same meaning.</p></div>
+    <ul class="legend">
+      <li><i style="background:#f1eee9"></i><span><b>White</b>The world as it is: walls, the ball, the hill, the score.</span></li>
+      <li><i style="background:#7fb0dc"></i><span><b>Blue · beliefs</b>What the agent thinks is true about things it cannot see directly. Haze or dotted lines: the wider, the less sure.</span></li>
+      <li><i style="background:#e2bf58"></i><span><b>Gold · preferences</b>What the agent wants: seeds, the meeting point with the ball, the flag. Also the move it would make.</span></li>
+      <li><i style="background:#e8714f"></i><span><b>Red · danger and error</b>Hunters, misses, and the gap between what was predicted and what happened.</span></li>
+      <li><i style="background:#b3a3e0"></i><span><b>Violet · precision</b>How much weight the agent gives to a belief or a plan.</span></li>
+      <li><i style="background:#86caab"></i><span><b>Green · outcomes</b>What was actually observed.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>One quantity behind all three</h2>
+    <div class="prose">
+      <p>In each game the agent scores every plan it could follow by its expected free energy, and favours the plans that score lowest. A plan is written <i>π</i>, an outcome it expects to observe <i>o</i>, and a hidden state of the world <i>s</i>. <i>Q</i> is what the agent believes; <i>C</i> is what it prefers.</p>
+      <div class="eq"><span class="name">Expected free energy of a plan</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><munder><mrow><mo>−</mo><msub><mi>E</mi><mi>Q</mi></msub><mo>[</mo><mi>ln</mi><mi>C</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>−pragmatic value</mtext></munder><mo>−</mo><munder><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>π</mi><mo>)</mo></mrow></msub><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>o</mi><mo>,</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>π</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>epistemic value</mtext></munder></mrow></math>
+        <span class="live" id="lv"></span></div>
+      <p>The first part is small when a plan leads to what the agent wants. The second part is large when a plan is expected to teach the agent something. Wanting and finding out are two parts of one number, which is why the same agent both pursues goals and looks around. The line under the equation is computed from the Forage miniature at the top of this page; each game shows all of its terms live.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Expected free energy and its split into pragmatic and epistemic value are set out by Friston and colleagues (2015) and in the textbook by Parr, Pezzulo and Friston (2022). Games have been used to study the framework since Friston, Daunizeau and Kiebel (2009) had an agent drive a car up a hill; Tschantz and colleagues (2020) and Fountas and colleagues (2020) built agents of this kind for control and game-like tasks. Kagan and colleagues (2022) connected living neurons in a dish to a simulated bat-and-ball game and reported that their play improved, an experiment they interpret with the free energy principle.</p>
+      </div>
+      <div class="prose"><h3 class="label">What these games leave out</h3>
+        <p>The games are illustrations. They are small, the agents are given the rules of their worlds, and the preferences are set by hand. They show how the framework works on a problem you can see whole. They are not evidence that brains, animals or cells work this way. The three screens on this page are miniatures that play themselves; the full models, with their tests and their limits, are on each game's page.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T. &amp; Pezzulo, G. (2015). Active inference and epistemic value. <i>Cognitive Neuroscience</i> 6(4), 187–214. <a href="https://doi.org/10.1080/17588928.2015.1020053">doi:10.1080/17588928.2015.1020053</a></li>
+      <li>Kagan, B. J., Kitchen, A. C., Tran, N. T., Habibollahi, F., Khajehnejad, M., Parker, B. J., Bhat, A., Rollo, B., Razi, A. &amp; Friston, K. J. (2022). In vitro neurons learn and exhibit sentience when embodied in a simulated game-world. <i>Neuron</i> 110(23), 3952–3969. <a href="https://doi.org/10.1016/j.neuron.2022.09.001">doi:10.1016/j.neuron.2022.09.001</a></li>
+      <li>Friston, K. J., Daunizeau, J. &amp; Kiebel, S. J. (2009). Reinforcement learning or active inference? <i>PLoS ONE</i> 4(7), e6421. <a href="https://doi.org/10.1371/journal.pone.0006421">doi:10.1371/journal.pone.0006421</a></li>
+      <li>Tschantz, A., Millidge, B., Seth, A. K. &amp; Buckley, C. L. (2020). Reinforcement learning through active inference. <a href="https://arxiv.org/abs/2002.12636">arXiv:2002.12636</a></li>
+      <li>Fountas, Z., Sajid, N., Mediano, P. A. M. &amp; Friston, K. (2020). Deep active inference agents using Monte-Carlo methods. <i>Advances in Neural Information Processing Systems</i> 33.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="arcade_maze.html">Forage</a> · <a href="arcade_rally.html">Rally</a> · <a href="arcade_hill.html">Hill</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────── The three miniatures. No drawing, no DOM. Each is a small, honest model stepped at a fixed interval. ─────────
+   They are attract-mode loops for the front page, not the games themselves. */
+const ARCADE = (() => {
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+
+  /* Forage miniature. One hunter on a small maze, moving to a uniformly random open neighbour each step (its rule B).
+     The forager walks to random targets by shortest paths and sees along straight corridors (deterministic A).
+     The belief b over the hunter's cell is filtered exactly: predict with B, then either collapse (seen) or rule out
+     the visible cells and renormalise (not seen). */
+  function maze(seed) {
+    const W = 9, H = 5, N = W * H, rnd = AIF.rng(seed), open = new Uint8Array(N * 4);
+    const inb = (c, d) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x >= 0 && x < W && y >= 0 && y < H ? x + y * W : -1; };
+    const carve = (c, d) => { open[c * 4 + d] = 1; open[inb(c, d) * 4 + ((d + 2) & 3)] = 1; };
+    const seen = new Uint8Array(N), stack = [0]; seen[0] = 1;
+    while (stack.length) { const c = stack[stack.length - 1], o = []; for (let d = 0; d < 4; d++) { const n = inb(c, d); if (n >= 0 && !seen[n]) o.push(d); }
+      if (!o.length) { stack.pop(); continue; } const d = o[Math.floor(rnd() * o.length)]; carve(c, d); seen[inb(c, d)] = 1; stack.push(inb(c, d)); }
+    for (let c = 0; c < N; c++) for (let d = 1; d <= 2; d++) if (inb(c, d) >= 0 && !open[c * 4 + d] && rnd() < 0.3) carve(c, d);
+    const nbrs = c => { const o = []; for (let d = 0; d < 4; d++) if (open[c * 4 + d]) o.push(inb(c, d)); return o; };
+    const vis = p => { const k = new Uint8Array(N); k[p] = 1; for (let d = 0; d < 4; d++) { let c = p; while (open[c * 4 + d]) { c = inb(c, d); k[c] = 1; } } return k; };
+    const m = { W, H, N, open, nbrs, vis, rnd, p: (H >> 1) * W, pf: (H >> 1) * W, h: N - 1, hf: N - 1, path: [], b: new Array(N).fill(0), bPrev: null, mask: null, seenNow: false, I: 0, t: 0 };
+    m.mask = vis(m.p); for (let c = 0; c < N; c++) if (!m.mask[c]) m.b[c] = 1; m.b = AIF.normalise(m.b); m.bPrev = m.b.slice(); m.maskPrev = m.mask;
+    return m;
+  }
+  function route(m, a, b) { const prev = new Int16Array(m.N).fill(-1), q = [a]; prev[a] = a; for (let i = 0; i < q.length; i++) for (const n of m.nbrs(q[i])) if (prev[n] < 0) { prev[n] = q[i]; q.push(n); }
+    const out = []; for (let c = b; c !== a; c = prev[c]) out.push(c); return out.reverse(); }
+  function mazeStep(m) {
+    m.t++; m.pf = m.p; m.hf = m.h; m.bPrev = m.b; m.maskPrev = m.mask;
+    const hn = m.nbrs(m.h); m.h = hn[Math.floor(m.rnd() * hn.length)];
+    while (!m.path.length) { const target = Math.floor(m.rnd() * m.N); if (target !== m.p) m.path = route(m, m.p, target); }
+    m.p = m.path.shift();
+    if (m.p === m.h || (m.p === m.hf && m.h === m.pf)) { m.h = m.p < m.N / 2 ? m.N - 1 : 0; m.hf = m.h; m.caught = m.t; }      // met: the hunter starts again far away, unseen
+    let pred = new Array(m.N).fill(0); for (let c = 0; c < m.N; c++) if (m.b[c] > 0) { const ns = m.nbrs(c); for (const n of ns) pred[n] += m.b[c] / ns.length; }
+    if (m.caught === m.t) pred = new Array(m.N).fill(1 / m.N);                 // after a meeting the belief starts again from a flat prior
+    m.mask = m.vis(m.p); m.I = lookGain(pred, m.mask);                       // information the look was expected to give, before looking
+    m.seenNow = !!m.mask[m.h];
+    if (m.seenNow) { m.b = pred.map((_, c) => (c === m.h ? 1 : 0)); }
+    else { const z = pred.reduce((s, v, c) => s + (m.mask[c] ? 0 : v), 0); m.b = pred.map((v, c) => (m.mask[c] ? 0 : v / z)); }
+    return m;
+  }
+  /* Expected information gain of a deterministic look: the entropy of what would be seen (ambiguity is zero). */
+  function lookGain(b, mask) { let h = 0, mIn = 0; b.forEach((v, c) => { if (mask[c] && v > 0) { h -= v * Math.log(v); mIn += v; } }); if (1 - mIn > 1e-15) h -= (1 - mIn) * Math.log(1 - mIn); return h; }
+
+  /* Rally miniature. A ball in a unit court bounces off the top, bottom and left walls. The bat, on the right, moves at a
+     limited speed towards the point where the ball is predicted to arrive: the straight-line path folded at the walls. */
+  function rally(seed) { const rnd = AIF.rng(seed); return { rnd, x: 0.3, y: 0.4, vx: 0.55, vy: 0.31, bat: 0.5, batH: 0.2, batX: 0.94, r: 0.018, hits: 0, misses: 0 }; }
+  const fold = y => { const lo = 0.018, hi = 1 - 0.018, span = hi - lo; let u = (y - lo) % (2 * span); if (u < 0) u += 2 * span; return lo + (u > span ? 2 * span - u : u); };
+  function rallyPredict(s) {                                                       // where and when the ball will reach the bat's line
+    let t; if (s.vx > 0) t = (s.batX - s.r - s.x) / s.vx; else t = (s.x - s.r) / -s.vx + (s.batX - 2 * s.r) / -s.vx;
+    return { y: fold(s.y + s.vy * t), t };
+  }
+  function rallyStep(s, dt) {
+    const target = rallyPredict(s).y, v = 0.75 * dt; s.bat += Math.max(-v, Math.min(v, target - s.bat)); s.bat = Math.max(s.batH / 2, Math.min(1 - s.batH / 2, s.bat));
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    if (s.y < s.r) { s.y = 2 * s.r - s.y; s.vy = -s.vy; } if (s.y > 1 - s.r) { s.y = 2 * (1 - s.r) - s.y; s.vy = -s.vy; }
+    if (s.x < s.r) { s.x = 2 * s.r - s.x; s.vx = -s.vx; }
+    if (s.vx > 0 && s.x > s.batX - s.r) {
+      if (Math.abs(s.y - s.bat) <= s.batH / 2 + s.r) { s.x = 2 * (s.batX - s.r) - s.x; s.vx = -s.vx; s.vy = Math.max(-0.6, Math.min(0.6, s.vy + (s.y - s.bat) * 1.6 + (s.rnd() - 0.5) * 0.3)); s.hits++; }
+      else if (s.x > 1.05) { s.misses++; s.x = 0.2; s.y = 0.2 + 0.6 * s.rnd(); s.vx = 0.55; s.vy = (s.rnd() - 0.5) * 0.8; } }
+    return s;
+  }
+
+  /* Hill miniature. A car in a valley with a weak engine: x'' = a·u − g·h'(x) − k·x', with height h(x) = −cos(1.5x)... on x ∈ [−2, 2].
+     The engine alone cannot climb the right-hand slope from rest. The scripted driver pushes in the direction the car is already
+     moving, so it backs up the left slope first and then rides the run-up to the flag. */
+  const hillH = x => -Math.cos(1.6 * x), hillDh = x => 1.6 * Math.sin(1.6 * x);
+  function hill() { return { x: 0, v: 0, u: 0, t: 0, goal: 1.75, done: 0, minX: 0, a: 0.55, g: 0.6, k: 0.06 }; }
+  function hillStep(s, dt) {
+    if (s.done > 0) { s.done += dt; if (s.done > 2.2) Object.assign(s, hill()); return s; }
+    s.u = s.t < 0.6 ? 0 : (Math.abs(s.v) < 0.02 && s.t < 1.2 ? -1 : (s.v >= 0 ? 1 : -1));
+    s.v += (s.a * s.u - s.g * hillDh(s.x) - s.k * s.v) * dt; s.x += s.v * dt; s.t += dt; s.minX = Math.min(s.minX, s.x);
+    if (s.x >= s.goal) { s.x = s.goal; s.v = 0; s.done = dt; }
+    return s;
+  }
+  /* The same car, engine always pushing towards the flag: used in the test to show that the direct plan fails. */
+  function hillDirect(T, dt = 0.01) { const s = hill(); let maxX = 0; for (let t = 0; t < T; t += dt) { s.v += (s.a - s.g * hillDh(s.x) - s.k * s.v) * dt; s.x += s.v * dt; maxX = Math.max(maxX, s.x); } return maxX; }
+
+  return { maze, mazeStep, lookGain, route, rally, rallyStep, rallyPredict, fold, hill, hillStep, hillH, hillDh, hillDirect };
+})();
+if (typeof module !== 'undefined') module.exports = { AIF, ARCADE };
+</script>
+<script>
+/* VIEW: three small cabinet screens. */
+(() => {
+  'use strict';
+  const A = ARCADE, $ = id => document.getElementById(id), INK = '#f1eee9', BLUE = '#7fb0dc', GOLD = '#e2bf58', RED = '#e8714f';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = reduced, visible = true;
+  const screens = [];
+  function screen(id, init, step, draw, dtStep) {
+    const cv = $(id), ctx = cv.getContext('2d'), s = { cv, ctx, state: init(), step, draw, dtStep, acc: 0, on: true, ov: null, scale: 1, clock: 0 };
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { s.on = e[0].isIntersecting; }, { threshold: 0.02 }).observe(cv);
+    screens.push(s); return s;
+  }
+  function fit(s) {
+    const w = s.cv.clientWidth || 320, dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2), bw = Math.round(w * dpr), bh = Math.round(bw * 0.625);
+    if (s.cv.width !== bw || s.cv.height !== bh) { s.cv.width = bw; s.cv.height = bh; }
+    s.scale = bw / 640;
+    const ov = document.createElement('canvas'); ov.width = bw; ov.height = bh; const o = ov.getContext('2d');
+    o.fillStyle = 'rgba(0,0,0,.2)'; const pitch = Math.max(3, Math.round(3 * s.scale)); for (let y = 0; y < bh; y += pitch) o.fillRect(0, y, bw, 1);
+    const g = o.createRadialGradient(bw / 2, bh / 2, bh * 0.3, bw / 2, bh / 2, Math.hypot(bw, bh) * 0.56); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.7, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,.65)'); o.fillStyle = g; o.fillRect(0, 0, bw, bh);
+    s.ov = ov;
+  }
+  function begin(s) { const c = s.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.shadowBlur = 0; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#0b0d10'; c.fillRect(0, 0, s.cv.width, s.cv.height); c.setTransform(s.scale, 0, 0, s.scale, 0, 0); c.lineCap = 'round'; c.lineJoin = 'round'; return c; }
+  function end(s, label) { const c = s.ctx; c.shadowBlur = 0; c.fillStyle = INK; c.shadowColor = 'rgba(241,238,233,.5)'; c.shadowBlur = 6 * s.scale; c.font = '500 17px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(label, 26, 30); c.shadowBlur = 0; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(s.ov, 0, 0); }
+  const glow = (c, s, col, b) => { c.shadowColor = col; c.shadowBlur = b * s.scale; };
+  const ease = t => t * t * (3 - 2 * t);
+
+  /* Forage */
+  const sm = screen('cMaze', () => { const m = A.maze(4); for (let k = 0; k < 14; k++) A.mazeStep(m); return m; }, s => { A.mazeStep(s.state); }, s => {
+    const c = begin(s), m = s.state, cs = 62, x0 = (640 - m.W * cs) / 2, y0 = 56 + (330 - m.H * cs) / 2, t = ease(Math.min(1, s.acc / s.dtStep));
+    const X = k => x0 + (k % m.W + 0.5) * cs, Y = k => y0 + ((k / m.W | 0) + 0.5) * cs;
+    for (let k = 0; k < m.N; k++) { const L = m.maskPrev[k] + (m.mask[k] - m.maskPrev[k]) * t; if (L > 0.01) { c.fillStyle = `rgba(241,238,233,${0.055 * L})`; c.fillRect(x0 + (k % m.W) * cs, y0 + (k / m.W | 0) * cs, cs, cs); } }
+    c.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < m.N; k++) { const v = m.bPrev[k] + (m.b[k] - m.bPrev[k]) * t; if (v < 0.002) continue; const g = c.createRadialGradient(X(k), Y(k), 2, X(k), Y(k), cs * 0.85);
+      const a = Math.min(0.9, 1.5 * Math.sqrt(v)); g.addColorStop(0, `rgba(104,160,214,${a})`); g.addColorStop(0.55, `rgba(104,160,214,${a * 0.5})`); g.addColorStop(1, 'rgba(104,160,214,0)'); c.fillStyle = g; c.fillRect(X(k) - cs, Y(k) - cs, cs * 2, cs * 2); }
+    c.globalCompositeOperation = 'source-over';
+    for (const [lit, al] of [[false, 0.28], [true, 1]]) { c.strokeStyle = `rgba(241,238,233,${al})`; c.lineWidth = 2.2; if (lit) glow(c, s, 'rgba(241,238,233,.55)', 8); c.beginPath();
+      for (let k = 0; k < m.N; k++) { const a = x0 + (k % m.W) * cs, b = y0 + (k / m.W | 0) * cs, here = !!m.mask[k], up = k >= m.W && m.mask[k - m.W], left = k % m.W && m.mask[k - 1];
+        if (!m.open[k * 4] && (lit ? here || up : true)) { c.moveTo(a, b); c.lineTo(a + cs, b); } if (!m.open[k * 4 + 3] && (lit ? here || left : true)) { c.moveTo(a, b); c.lineTo(a, b + cs); }
+        if ((k / m.W | 0) === m.H - 1 && (!lit || here)) { c.moveTo(a, b + cs); c.lineTo(a + cs, b + cs); } if (k % m.W === m.W - 1 && (!lit || here)) { c.moveTo(a + cs, b); c.lineTo(a + cs, b + cs); } }
+      c.stroke(); c.shadowBlur = 0; }
+    const hx = X(m.hf) + (X(m.h) - X(m.hf)) * t, hy = Y(m.hf) + (Y(m.h) - Y(m.hf)) * t, ha = m.maskPrev[m.hf] * (1 - t) + m.mask[m.h] * t;
+    if (ha > 0.03) { c.globalAlpha = ha; c.strokeStyle = RED; c.lineWidth = 2; glow(c, s, 'rgba(232,113,79,.8)', 8); const r = 15;
+      c.beginPath(); c.moveTo(hx - r * 0.8, hy - r * 0.4); c.lineTo(hx - r * 0.86, hy - r * 1.05); c.lineTo(hx - r * 0.3, hy - r * 0.8); c.lineTo(hx + r * 0.3, hy - r * 0.8); c.lineTo(hx + r * 0.86, hy - r * 1.05); c.lineTo(hx + r * 0.8, hy - r * 0.4);
+      c.bezierCurveTo(hx + r, hy + r * 0.5, hx + r * 0.5, hy + r, hx, hy + r); c.bezierCurveTo(hx - r * 0.5, hy + r, hx - r, hy + r * 0.5, hx - r * 0.8, hy - r * 0.4); c.stroke();
+      c.beginPath(); c.arc(hx - r * 0.36, hy - r * 0.2, r * 0.27, 0, 6.2832); c.moveTo(hx + r * 0.63, hy - r * 0.2); c.arc(hx + r * 0.36, hy - r * 0.2, r * 0.27, 0, 6.2832); c.stroke(); c.globalAlpha = 1; c.shadowBlur = 0; }
+    const px = X(m.pf) + (X(m.p) - X(m.pf)) * t, py = Y(m.pf) + (Y(m.p) - Y(m.pf)) * t, dir = m.p - m.pf === -m.W ? 0 : m.p - m.pf === 1 ? 1 : m.p - m.pf === m.W ? 2 : m.p - m.pf === -1 ? 3 : 0;
+    c.save(); c.translate(px, py); c.rotate(dir * Math.PI / 2); c.strokeStyle = INK; c.fillStyle = '#0b0d10'; c.lineWidth = 2; glow(c, s, 'rgba(241,238,233,.7)', 7); const r = 13, w = Math.sin(s.clock * 16) * 3;
+    c.beginPath(); for (const sd of [-1, 1]) for (let k = -1; k <= 1; k++) { c.moveTo(sd * r * 0.6, k * r * 0.5); c.lineTo(sd * r * 1.2, k * r * 0.7 + (k ? w : -w) * sd); } c.stroke();
+    c.beginPath(); c.ellipse(0, r * 0.2, r * 0.7, r * 0.92, 0, 0, 6.2832); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, -r * 0.5); c.lineTo(0, r * 1.1); c.stroke(); c.beginPath(); c.arc(0, -r * 0.88, r * 0.34, 0, 6.2832); c.fill(); c.stroke();
+    c.fillStyle = '#fff7df'; glow(c, s, 'rgba(255,240,200,.95)', 14); c.beginPath(); c.arc(r * 0.56, -r * 1.75, r * 0.2, 0, 6.2832); c.fill(); c.restore();
+    end(s, 'FORAGE');
+  }, 0.26);
+
+  /* Rally */
+  screen('cRally', () => A.rally(3), (s, dt) => { A.rallyStep(s.state, dt); }, s => {
+    const c = begin(s), b = s.state, x0 = 40, y0 = 60, W = 560, H = 310, X = x => x0 + x * W, Y = y => y0 + y * H;
+    c.strokeStyle = INK; c.lineWidth = 2.2; glow(c, s, 'rgba(241,238,233,.5)', 8); c.beginPath(); c.moveTo(X(1), Y(0)); c.lineTo(X(0), Y(0)); c.lineTo(X(0), Y(1)); c.lineTo(X(1), Y(1)); c.stroke(); c.shadowBlur = 0;
+    c.strokeStyle = 'rgba(241,238,233,.22)'; c.setLineDash([4, 10]); c.beginPath(); c.moveTo(X(0.5), Y(0)); c.lineTo(X(0.5), Y(1)); c.stroke();
+    // belief: the predicted path, folded at the walls
+    const pr = A.rallyPredict(b); c.strokeStyle = BLUE; c.lineWidth = 2; c.setLineDash([2, 8]); glow(c, s, 'rgba(127,176,220,.7)', 6); c.beginPath(); c.moveTo(X(b.x), Y(b.y));
+    { let x = b.x, y = b.y, vx = b.vx, vy = b.vy, left = pr.t; for (let n = 0; n < 12 && left > 1e-6; n++) { let tw = Infinity; if (vy > 0) tw = (1 - b.r - y) / vy; else if (vy < 0) tw = (y - b.r) / -vy; let tx = vx < 0 ? (x - b.r) / -vx : Infinity; const dt = Math.min(tw, tx, left);
+        x += vx * dt; y += vy * dt; left -= dt; c.lineTo(X(x), Y(y)); if (dt === tw) vy = -vy; else if (dt === tx) vx = -vx; } }
+    c.stroke(); c.setLineDash([]); c.shadowBlur = 0;
+    c.strokeStyle = GOLD; c.lineWidth = 2; glow(c, s, 'rgba(226,191,88,.8)', 8); c.beginPath(); c.arc(X(b.batX - b.r), Y(pr.y), 9, 0, 6.2832); c.stroke();           // the preferred meeting point
+    c.strokeStyle = INK; c.lineWidth = 5; glow(c, s, 'rgba(241,238,233,.7)', 9); c.beginPath(); c.moveTo(X(b.batX), Y(b.bat - b.batH / 2)); c.lineTo(X(b.batX), Y(b.bat + b.batH / 2)); c.stroke();
+    c.fillStyle = INK; c.beginPath(); c.arc(X(b.x), Y(b.y), b.r * W * 0.75, 0, 6.2832); c.fill();
+    end(s, 'RALLY');
+  }, 1 / 120);
+
+  /* Hill */
+  screen('cHill', () => { const h = A.hill(); for (let k = 0; k < 150; k++) A.hillStep(h, 1 / 120); return h; }, (s, dt) => { A.hillStep(s.state, dt * 1.5); }, s => {
+    const c = begin(s), h = s.state, X = x => 320 + x * 140, Y = y => 228 - y * 92;
+    c.strokeStyle = INK; c.lineWidth = 2.4; glow(c, s, 'rgba(241,238,233,.55)', 8); c.beginPath(); for (let x = -2.1; x <= 2.1; x += 0.03) { const px = X(x), py = Y(A.hillH(x)); x === -2.1 ? c.moveTo(px, py) : c.lineTo(px, py); } c.stroke(); c.shadowBlur = 0;
+    c.strokeStyle = 'rgba(241,238,233,.16)'; c.lineWidth = 1; c.beginPath(); for (let y = 0; y < 5; y++) { c.moveTo(40, Y(-1) + 18 + y * 9); c.lineTo(600, Y(-1) + 18 + y * 9); } c.stroke();
+    const gx = X(h.goal), gy = Y(A.hillH(h.goal)); c.strokeStyle = GOLD; c.fillStyle = GOLD; c.lineWidth = 2.2; glow(c, s, 'rgba(226,191,88,.8)', 9); c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx, gy - 46); c.stroke(); c.beginPath(); c.moveTo(gx, gy - 46); c.lineTo(gx + 24, gy - 37); c.lineTo(gx, gy - 28); c.closePath(); c.fill(); c.shadowBlur = 0;
+    const px = X(h.x), py = Y(A.hillH(h.x)), ang = Math.atan2(-A.hillDh(h.x) * 92, 140);
+    c.save(); c.translate(px, py); c.rotate(ang); c.strokeStyle = INK; c.fillStyle = '#0b0d10'; c.lineWidth = 2.2; glow(c, s, 'rgba(241,238,233,.7)', 8);
+    c.beginPath(); c.moveTo(-20, -9); c.lineTo(-20, -19); c.lineTo(-9, -19); c.lineTo(-4, -28); c.lineTo(10, -28); c.lineTo(15, -19); c.lineTo(21, -19); c.lineTo(21, -9); c.closePath(); c.fill(); c.stroke();
+    for (const wx of [-11, 12]) { c.beginPath(); c.arc(wx, -7, 6.5, 0, 6.2832); c.fill(); c.stroke(); const a = h.x * 140 / 6.5; c.beginPath(); c.moveTo(wx, -7); c.lineTo(wx + Math.cos(a) * 6.5, -7 + Math.sin(a) * 6.5); c.stroke(); }
+    if (h.u && !h.done) { c.strokeStyle = GOLD; glow(c, s, 'rgba(226,191,88,.8)', 7); c.lineWidth = 2.4; const d = h.u; c.beginPath(); c.moveTo(d * 30, -24); c.lineTo(d * 39, -17); c.lineTo(d * 30, -10); c.stroke(); }   // the push
+    c.restore();
+    end(s, 'HILL');
+  }, 1 / 120);
+
+  function live() { const m = sm.state, H = AIF.entropy(m.b); $('lv').textContent = `Forage miniature, this step: the look was expected to gain ${m.I.toFixed(3)} nats about the hunter; ${m.seenNow ? 'the hunter is in view, so the belief is certain (entropy 0.000 nats)' : `the hunter was not seen, and the entropy of the belief is now ${H.toFixed(3)} nats`}.`; }
+  let t0 = 0;
+  function frame(now) {
+    requestAnimationFrame(frame); const dt = Math.min(0.05, Math.max(0, now - t0) / 1000); t0 = now; if (!visible) return;
+    for (const s of screens) { if (!s.on) continue;
+      if (!paused) { s.clock += dt; s.acc += dt; let n = 0; while (s.acc >= s.dtStep && n < 8) { s.acc -= s.dtStep; s.step(s, s.dtStep); n++; if (s === sm) live(); } if (n === 8) s.acc = 0; }
+      s.draw(s); }
+  }
+  function setPaused(v) { paused = v; $('bPause').setAttribute('aria-pressed', String(v)); $('bPause').textContent = v ? 'Play the screens' : 'Pause the screens'; $('say').textContent = v ? 'The three screens are paused.' : ''; }
+  $('bPause').onclick = () => setPaused(!paused);
+  const refit = () => screens.forEach(fit); refit(); addEventListener('resize', refit);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  setPaused(paused); live();
+  window.ARCADE_VIEW = { screens, get paused() { return paused; } };
+  requestAnimationFrame(t => { t0 = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

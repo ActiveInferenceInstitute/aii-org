@@ -1,0 +1,15 @@
+PASS F = complexity − accuracy = divergence + surprise (bet: < 1e-10)  1.78e-15
+PASS F equals E_q[ln q − ln p(o,s)] computed directly (bet: < 1e-10)  1.78e-15
+PASS F ≥ surprise for every q (bet: min gap ≥ 0)  1.69e-6
+PASS F = surprise at the exact posterior (bet: < 1e-10)  8.88e-16
+PASS risk + ambiguity = −epistemic − pragmatic (bet: < 1e-10)  8.88e-16
+PASS epistemic value = expected KL[q(s|o)||q(s)] (bet: < 1e-10)  6.11e-16
+PASS precision fixed point β = β0 + (π−π0)·G (bet: < 1e-8)  β=1.469309
+PASS with no evidence about policies γ stays at 1/β0 (bet: < 1e-10)
+PASS T-maze, flat context prior: best policy visits the cue first (bet: first move = cue)  best=3,3
+PASS cue step carries ln 2 nats of epistemic value (bet: |Δ| < 1e-9)  0.693147
+PASS after the cue says left, the agent goes left (bet: argmax = left)  0.050 0.897 0.003 0.050
+PASS with a confident context prior the agent skips the cue (bet: first move = left)
+PASS novelty ≥ 0 and falls as counts grow (bet: n1 > n2 ≥ 0)  0.2500 → 0.0050
+
+all passed

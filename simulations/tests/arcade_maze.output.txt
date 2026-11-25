@@ -1,0 +1,65 @@
+PASS 300 seeded mazes are all connected (bet: 0 disconnected)  0
+PASS no seed cell is unreachable from the start (bet: 0)  0
+PASS every maze has loops, i.e. more passages than a tree (bet: 300 of 300)  300
+PASS same seed, same maze (bet: identical)
+PASS filtered belief = brute-force posterior over all trajectories, 40 random cases (bet: max error < 1e-10)  2.22e-16
+PASS belief mass sums to 1 (bet: < 1e-12)  2.22e-16
+PASS belief is exactly zero on visible cells when the hunter is not seen (bet: 0)  0
+PASS a seen hunter gives a delta belief (bet: mass 1 on the seen state, in every such case)  23 cases
+PASS game: every belief sums to 1 over 600 steps (bet: < 1e-9)  8.22e-15
+PASS game: no belief mass on a lit cell with no hunter in it (bet: 0)  0
+PASS game: the true hunter state never has probability 0 (bet: 0 violations)  0
+PASS corridor: entropy never falls while the hunter is unobserved (bet: 0 drops in 4000 steps)  0 drops
+PASS corridor: belief converges to the stationary distribution of the rule (bet: max error < 1e-8)  1.75e-15
+PASS corridor: that distribution is uniform over the 12 reachable states, entropy ln 12 (bet: |H − ln 12| < 1e-8)  H=2.484907 ln12=2.484907
+PASS info gain = H[Q(o)] − ambiguity with an explicit A matrix, ambiguity = 0 (bet: < 1e-10)  4.44e-16
+PASS info gain = E_o KL[Q(s|o) ‖ Q(s)] by enumeration of outcomes (bet: < 1e-10)  8.88e-16
+PASS info gain is never negative (bet: 0 cases)
+PASS plan: probability of capture at every step of 8 plans = independent dense calculation (bet: < 1e-10)  0.00e+0
+PASS plan: epistemic value at every step = entropy of the enumerated outcome distribution (bet: < 1e-10)  1.11e-15
+PASS plan: G = −pragmatic − epistemic recomputed independently (bet: < 1e-9)  1.78e-15
+PASS identity: risk + ambiguity = −epistemic − pragmatic + ln Z, ambiguity = 0 (bet: < 1e-9)  7.11e-15
+PASS Q(π) = σ(−γG) and sums to 1 (bet: < 1e-12)  0.00e+0
+PASS the move taken has the largest summed probability (bet: argmax)
+PASS curiosity off: G = −pragmatic exactly (bet: 0)
+PASS the omitted normalising constant of the capture preference is below 1e-15 nats per step (bet: ln(1+e^−cCaught) < 1e-15)  2.86e-20
+PASS same seed, same game at 60, 30, 144 frames a second and with irregular frames (bet: identical step-by-step logs)
+PASS runGame is repeatable for a seed and differs between seeds (bet: equal / not equal)
+PASS input buffer: a wanted turn is held until a cell where it is open (bet: taken within 5 steps or dropped)
+PASS the agent very rarely steps into a hunter it can see in the next cell (first bet "never" FAILED 2/375; bet now: < 2% of such moments)  2 of 375
+     with curiosity   : steps 785 ± 51, score 2027 ± 95, catches/1000 steps 3.73
+     without curiosity: steps 668 ± 51, score 1757 ± 90, catches/1000 steps 4.30
+PASS BET: with curiosity the agent survives longer on average over 40 seeded games (bet: mean steps with > without)  785 vs 668
+PASS BET: with curiosity the agent is caught less often per 1000 steps (bet: rate with < without)  3.73 vs 4.30
+INFO score difference with − without = 270 ± 131 (no bet: the page claims nothing about score)
+     depth 1          : steps 330 ± 20, score 1401 ± 76, catches/1000 steps 9.10
+PASS BET: at depth 1 the agent is caught more often per 1000 steps than at depth 5 (bet: rate depth 1 > depth 5)  9.10 vs 3.73
+PASS page: opens with the agent already playing (bet: step count advances)  54 → 62
+PASS page: score line shows the model's score and level (bet: equal)  AGENT 000370
+PASS page: entropy read-out equals the model (bet: equal to 2 d.p.)  3.57 nats
+PASS page: G in the first row of the plan table equals the model (bet: equal to 2 d.p.)  -4.36
+PASS page: Pause stops the game (bet: no step while paused)
+PASS page: depth slider replans at the new depth (bet: plan depth 2)
+PASS page: precision slider sets γ (bet: 8)
+PASS page: curiosity checkbox drops the epistemic term (bet: plan.curiosity false)
+PASS page: Show beliefs toggles (bet: off)
+PASS page: New game restarts (bet: fewer than 5 steps played 0.2 s later)
+PASS page: seed slider starts that seed (bet: seed 7)
+PASS page: "You play" waits for the first key, beliefs hidden (bet: ready, hidden)
+PASS page: an arrow key starts the game and moves the forager (bet: steps > 0 and score > 0)  step 6 score 30
+PASS page: the agent plays the same seed alongside (bet: a second game on the same seed, in step with yours)
+PASS page: Coach shows beliefs and waits (bet: coach, beliefs on)
+PASS page/model: standing still, the player is eventually caught and the catch record is filled (bet: caught within 5000 steps)  {"hunter":1,"step":20,"lifeSteps":20,"unseenRun":17,"warning":3,"massNear":0.01658184433124722}
+PASS page: every "Try this" button runs; the last leaves Coach mode at depth 5 with curiosity on (bet)
+PASS page: step 3 sets the agent playing without curiosity (bet)
+PASS page: step 4 sets depth 1 (bet)
+PASS page: the measured games equal the model's runGame for the same seeds (bet: same score, steps, catches)  [{"score":560,"steps":200,"caught":0},{"score":1210,"steps":200,"caught":1}]
+PASS page: the results table is filled (bet: 5 rows, no dash)
+PASS page: no horizontal scroll at 390 px (bet: scrollWidth ≤ 390)  390
+PASS page: touch targets at least 44 px high at 390 px (bet: none smaller)
+PASS page: the direction pad switches to "You play" (bet: mode you)
+PASS page: with reduced motion it starts paused on a game in progress (bet: step > 0 and not advancing)  46
+PASS page: no external requests (bet: only DOI/arXiv links)
+PASS page: zero page errors and console errors (bet: 0)
+
+ALL PASSED

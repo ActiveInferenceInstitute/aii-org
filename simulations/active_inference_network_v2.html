@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agents that model one another fall into step — Active Inference Institute</title>
+<meta name="description" content="Raise the precision that agents afford one another and watch a shared rhythm appear at a critical coupling: generalised synchrony, with the mathematics checked live.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── piece-specific ── */
+.bench{grid-template-columns:1fr}
+.stage canvas{touch-action:pan-y;cursor:default}
+.stage .cap{bottom:8px}
+aside.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+aside.readouts .panel+.panel{margin-top:0}
+@media (max-width:900px){ aside.readouts{grid-template-columns:1fr} }
+.seg{flex-wrap:wrap}
+.seg .btn{flex:1 1 auto}
+.ctl-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-top:14px}
+.ctl-row[hidden],.field[hidden],.btn[hidden]{display:none}
+.field.narrow{flex:0 1 150px;min-width:120px}
+.num{font:500 15px/1 var(--mono);min-height:44px;width:76px;padding:0 10px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.linkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13.5px/1.3 var(--sans)}
+.read dd small{font:400 12px/1.3 var(--sans);color:var(--soft)}
+.read .sub{grid-column:1/-1;font:400 13px/1.4 var(--sans);color:var(--soft);margin:2px 0 4px}
+#say{font-size:16.5px;line-height:1.55}
+.steps .btn{margin-right:8px}
+.prose h3{margin-top:4px}
+.eq p{font:400 15px/1.5 var(--serif);color:var(--soft);margin-top:8px;max-width:70ch}
+.eq math{display:block;margin:4px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="active_inference_network.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapter 8</span><span>Intermediate</span><span>New edition</span></p>
+    <h1>Agents that model one another fall into <em>step</em></h1>
+    <p class="lede">Each disc is an agent with its own rhythm. It predicts that what it senses from its neighbours will match its own phase, and it moves to reduce the error. Raise the precision the agents afford one another, and past a critical value a shared rhythm appears.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A network of agents shown as glowing discs whose colour is their phase."></canvas><p class="cap" id="cap"></p></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Who senses whom">
+          <button class="btn" data-g="all" aria-pressed="true">All-to-all</button>
+          <button class="btn" data-g="ring" aria-pressed="false">Ring</button>
+          <button class="btn" data-g="small" aria-pressed="false">Small world</button>
+          <button class="btn" data-g="two" aria-pressed="false">Two communities</button>
+          <button class="btn" data-g="duet" aria-pressed="false">Duet</button>
+        </div>
+        <button class="btn primary" id="play" aria-pressed="false">Pause</button>
+        <button class="btn" id="scramble">Scramble phases</button>
+        <button class="btn" id="speed" aria-pressed="false">Speed ×1</button>
+        <button class="btn" id="sound" aria-pressed="false">Sound: off</button>
+      </div>
+      <div class="ctl-row">
+        <div class="field"><label for="K"><span>Coupling K <span class="note">(precision afforded to others)</span></span><output id="Kout" for="K"></output></label><input type="range" id="K" min="0" max="5" step="0.01" value="2"><small id="Knote"></small></div>
+        <div class="field"><label for="Delta"><span>Spread of natural frequencies Δ</span><output id="Dout" for="Delta"></output></label><input type="range" id="Delta" min="0" max="1.5" step="0.01" value="0.5"><small>Half-width of the Cauchy distribution, in rad/s.</small></div>
+        <div class="field" id="Nfield"><label for="N"><span>Number of agents N</span><output id="Nout" for="N"></output></label><input type="range" id="N" min="2" max="80" step="1" value="40"><small id="Nnote">Every link is simulated and drawn.</small></div>
+      </div>
+      <div class="ctl-row" id="twoCtl" hidden>
+        <div class="field"><label for="Kb"><span>Bridge precision κ<sub>b</sub></span><output id="Kbout" for="Kb"></output></label><input type="range" id="Kb" min="0" max="2" step="0.01" value="0"><small>Precision of each link between the two communities.</small></div>
+        <div class="field"><label for="D"><span>Noise D</span><output id="Dnout" for="D"></output></label><input type="range" id="D" min="0" max="0.2" step="0.005" value="0.05"><small>Random jitter on every phase. The information estimates need D &gt; 0.</small></div>
+        <button class="btn" id="cut" aria-pressed="false">Cut the bridges</button>
+      </div>
+      <div class="ctl-row" id="duetCtl" hidden>
+        <button class="btn" id="deaf1" aria-pressed="false">Deafen agent 1</button>
+        <button class="btn" id="deaf2" aria-pressed="false">Deafen agent 2</button>
+        <span class="note">A deaf agent gives zero precision to what it hears. It still sings.</span>
+      </div>
+      <div class="ctl-row" id="predCtl">
+        <div class="field"><label for="predK"><span>Your prediction: order appears at K =</span><output id="predOut" for="predK"></output></label><input type="range" id="predK" min="0" max="5" step="0.05" value="2.5"><small id="predNote">The theory curve stays hidden until you commit.</small></div>
+        <button class="btn" id="commit">Commit prediction</button>
+      </div>
+      <div class="ctl-row" id="linkCtl">
+        <div class="linkctl"><span>Draw or cut a link: tap two agents on the stage, or choose agents</span>
+          <label class="sr" for="la">first agent</label><input class="num" type="number" id="la" min="1" max="40" value="1">
+          <span>and</span><label class="sr" for="lb">second agent</label><input class="num" type="number" id="lb" min="1" max="40" value="2">
+          <button class="btn" id="ltoggle">Toggle link</button></div>
+      </div>
+    </div>
+    <aside class="readouts">
+      <div class="panel"><h2>Measured from the simulation</h2><dl class="read" id="read1"></dl></div>
+      <div class="panel"><h2 id="p2title">Groups and boundaries</h2><dl class="read" id="read2"></dl></div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Find the threshold.</b> The agents start with almost no precision for one another, and each keeps its own rhythm. Before you touch K, move the gold marker to the coupling at which you expect a shared rhythm to appear, and commit. Then raise K slowly and watch the green point on the chart. The theory curve appears once you have committed.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>Widen the spread.</b> The agents are in step. Predict what happens if their natural frequencies become more varied, then drag Δ upwards. The threshold moves with it, and the shared rhythm dissolves when it passes K.<br><button class="btn" data-step="2">Set it up for me</button></div></li>
+      <li><div><b>A duet.</b> Two agents, each predicting the other. Their natural frequencies differ by 2Δ. Predict how much coupling they need to lock, then raise K. Watch the red arcs, which are the prediction errors, shrink to a fixed lag.<br><button class="btn" data-step="3">Set it up for me</button></div></li>
+      <li><div><b>Deafen one singer.</b> The pair is locked at the mean of their frequencies. Predict who will follow whom when agent 1 stops listening. Then deafen it. Agent 1 returns to its own rhythm; agent 2 still follows, further behind.<br><button class="btn" data-step="4">Set it up for me</button></div></li>
+      <li><div><b>Two communities.</b> Each community is coherent, but the bridges between them carry no precision, so the two drift past each other. Predict what the phase-locking matrix will look like when they merge. Raise the bridge precision and watch the off-diagonal blocks fill in.<br><button class="btn" data-step="5">Set it up for me</button></div></li>
+      <li><div><b>Cut the bridges, then restore them.</b> The communities are merged. Cut the bridges and the shared rhythm breaks into two. Restore them and it re-forms. Watch the two information read-outs: what one interior tells you about the other, with and without knowing the linking agents.<br><button class="btn" data-step="6">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Each agent <i>i</i> has one internal state, a phase θ<sub>i</sub>. It is the agent's expectation about the phase of the rhythm it takes part in, and also the phase of the signal it emits. The agent senses the phases θ<sub>j</sub> of its neighbours. This is a deliberately minimal reading of the duet papers of Friston and Frith (2015), in which each bird has a rich, hierarchical generative model of song. Here the generative model is one line.</p>
+    </div>
+    <div class="eq"><span class="name">1 · Generative model and free energy</span>
+      <math display="block"><mrow><mi>p</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>|</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo><mo>∝</mo><mi>exp</mi><mo>[</mo><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>cos</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow></math>
+      <math display="block"><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>[</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow></math>
+      <p>Agent <i>i</i> expects the signal from <i>j</i> to share its own phase, with a von Mises density (the circular counterpart of a Gaussian) of precision κ<sub>ij</sub>. Precision is the confidence placed in a prediction. With a point belief at θ<sub>i</sub>, the free energy F<sub>i</sub> is the negative log probability of what the agent senses. It is written here in nats above its minimum, so it is zero when every neighbour is exactly in phase.</p>
+      <span class="live" id="live1"></span></div>
+    <div class="eq"><span class="name">2 · Each agent descends its own free energy</span>
+      <math display="block"><mrow><msub><mover><mi>θ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>θ</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo></mrow></math>
+      <p>ω<sub>i</sub> is the agent's natural frequency: its prior belief about how fast its own phase advances. The second term is a sum of prediction errors, sin(θ<sub>j</sub> − θ<sub>i</sub>), each weighted by its precision. This is the textbook's gradient flow for continuous states, with the expected motion ω<sub>i</sub> in place of Dμ.</p>
+      <span class="live" id="live2"></span></div>
+    <div class="eq"><span class="name">3 · With equal precisions this is the Kuramoto model</span>
+      <math display="block"><mrow><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mi>K</mi><mi>N</mi></mfrac><mo>:</mo><mspace width="0.6em"/><msub><mover><mi>θ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>+</mo><mi>K</mi><mi>r</mi><mi>sin</mi><mo>(</mo><mi>ψ</mi><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mspace width="0.6em"/><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>ψ</mi></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mi>j</mi></msub></mrow></msup></mrow></math>
+      <math display="block"><mrow><msub><mi>K</mi><mi>c</mi></msub><mo>=</mo><mn>2</mn><mi>Δ</mi><mo>,</mo><mspace width="0.8em"/><mi>r</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mi>K</mi><mi>c</mi></msub><mo>/</mo><mi>K</mi></mrow></msqrt><mspace width="0.6em"/><mtext>for </mtext><mi>K</mi><mo>&gt;</mo><msub><mi>K</mi><mi>c</mi></msub></mrow></math>
+      <p>The order parameter r, between 0 and 1, measures how closely the phases agree, and ψ is their mean phase. Each agent is pulled towards ψ with a strength that grows with r, so agreement breeds agreement. For natural frequencies drawn from a Cauchy distribution of half-width Δ and very many agents, Kuramoto's result is exact: no shared rhythm below K<sub>c</sub>, and the curve above it. The white vector in the polar plot is r e<sup>iψ</sup>.</p>
+      <span class="live" id="live3"></span></div>
+    <div class="eq"><span class="name">4 · Two agents</span>
+      <math display="block"><mrow><mi>φ</mi><mo>=</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>:</mo><mspace width="0.6em"/><mover><mi>φ</mi><mo>˙</mo></mover><mo>=</mo><mo>(</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>)</mo><mo>−</mo><mo>(</mo><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub><mo>)</mo><mi>sin</mi><mi>φ</mi></mrow></math>
+      <math display="block"><mrow><mtext>locked when </mtext><mo>|</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>|</mo><mo>≤</mo><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub><mo>,</mo><mspace width="0.6em"/><mi>sin</mi><msup><mi>φ</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow><mrow><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub></mrow></mfrac><mo>,</mo><mspace width="0.6em"/><mi>Ω</mi><mo>=</mo><mfrac><mrow><msub><mi>κ</mi><mn>21</mn></msub><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>12</mn></msub><msub><mi>ω</mi><mn>2</mn></msub></mrow><mrow><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub></mrow></mfrac></mrow></math>
+      <p>κ<sub>12</sub> is the precision agent 1 gives to what it hears from agent 2. With κ<sub>12</sub> = κ<sub>21</sub> = K/2 the pair locks when K ≥ |ω<sub>1</sub> − ω<sub>2</sub>|, at the mean of the two frequencies. Deafening agent 1 sets κ<sub>12</sub> = 0: the shared frequency Ω becomes ω<sub>1</sub>, so agent 1 leads, and the lag grows to asin(2(ω<sub>1</sub> − ω<sub>2</sub>)/K).</p>
+      <span class="live" id="live4"></span></div>
+    <div class="eq"><span class="name">5 · What one community tells you about the other</span>
+      <math display="block"><mrow><mi>I</mi><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mn>2</mn><mi>π</mi><mo>−</mo><mi>H</mi><mo>[</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>]</mo><mo>,</mo><mspace width="0.8em"/><mi>I</mi><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>|</mo><mi>z</mi><mo>)</mo><mo>≈</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo>)</mo></mrow></math>
+      <p>a and b are the mean phases of the interior agents of communities A and B: those with no link to the other side. z stands for the phases of the linking agents. The first quantity is the mutual information between the interiors, estimated from a histogram of a − b; H is differential entropy. The second is the information that remains once the linking agents are known, a Gaussian estimate from the partial correlation ρ of a and b after regression on z. It is meaningful while each community is coherent. Both are in nats, over the most recent samples.</p>
+      <span class="live" id="live5"></span></div>
+    <div class="prose">
+      <p>Two further measures are drawn on the stage. The phase-locking value of a pair is |⟨e<sup>i(θ<sub>i</sub> − θ<sub>j</sub>)</sup>⟩|, averaged over about the last 20 seconds (Lachaux et al. 1999). When every natural frequency is equal and precisions are symmetric, the total free energy ΣF<sub>i</sub> can only fall: set Δ to zero to see it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>When what is out there is another creature with a similar model, this synchronization means the internal states of one creature should come to resemble the internal states of the other: a primitive kind of theory of mind.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 8, section 8.4, pp. 162–163</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Friston and Frith (2015) simulated two songbirds with the same generative model, each predicting the sensations the other causes. The two come to generalised synchrony: the internal states of one track those of the other. They propose this as a minimal account of communication. Palacios and colleagues (2019) found that synchrony emerges in networks of model neurons that each infer the others.</p>
+        <p>The mathematics of the transition is older and independent of active inference. Kuramoto (1975, 1984) solved the all-to-all model shown here, and Strogatz (2000) reviews it. The threshold K<sub>c</sub> = 2Δ and the curve √(1 − K<sub>c</sub>/K) are exact for Cauchy-distributed frequencies and infinitely many agents.</p>
+        <p>Under the free energy principle, a group whose members are coupled in this way is a candidate system at a higher level, with a boundary of its own: a Markov blanket, a set of states that separates inside from outside (Kirchhoff et al. 2018; Palacios et al. 2020). In the two-community graph, the agents that hold the bridges play that part. In this model, with symmetric precisions and noise, the density near a locked state factorises over the links of the graph, so the two interiors are conditionally independent given the linking agents. The estimate in panel two measures this.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>Reading the Kuramoto model as free-energy descent is this page's simplification, not a result of the cited papers. In the duet papers each bird has a hierarchical model with chaotic dynamics, infers hidden causes over time, and takes turns by attenuating the precision of its own sensations while it sings. Here each agent has one phase, a point belief with no uncertainty, and fixed precisions. Agents sense phases directly and without noise, and nothing is learned.</p>
+        <p>The chart compares a finite network with a result for infinitely many agents. With few agents r does not fall to zero below threshold: it hovers near the chance level drawn on the chart. The Cauchy distribution has heavy tails, so a few agents are much faster or slower than the rest and never join.</p>
+        <p>The conditional independence shown for two communities depends on symmetric precisions and on being near a locked state. Whether Markov blankets can be read off sparse coupling in general is an open question (Biehl et al. 2021; Aguilera et al. 2022). The information estimates are short-window estimates, and the conditional one is a Gaussian approximation.</p>
+        <p>The free energy principle is a modelling framework. This page illustrates it; it is not evidence for it, and it makes no claim about how brains or birds synchronise.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Friston, K. &amp; Frith, C. (2015). A Duet for one. <i>Consciousness and Cognition</i> 36, 390–405. <a href="https://doi.org/10.1016/j.concog.2014.12.003">doi:10.1016/j.concog.2014.12.003</a></li>
+      <li>Friston, K. J. &amp; Frith, C. D. (2015). Active inference, communication and hermeneutics. <i>Cortex</i> 68, 129–143. <a href="https://doi.org/10.1016/j.cortex.2015.03.025">doi:10.1016/j.cortex.2015.03.025</a></li>
+      <li>Palacios, E. R., Isomura, T., Parr, T. &amp; Friston, K. (2019). The emergence of synchrony in networks of mutually inferring neurons. <i>Scientific Reports</i> 9, 6412. <a href="https://doi.org/10.1038/s41598-019-42821-7">doi:10.1038/s41598-019-42821-7</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. <i>Lecture Notes in Physics</i> 39, 420–422. <a href="https://doi.org/10.1007/BFb0013365">doi:10.1007/BFb0013365</a></li>
+      <li>Kuramoto, Y. (1984). <i>Chemical Oscillations, Waves, and Turbulence</i>. Springer. <a href="https://doi.org/10.1007/978-3-642-69689-3">doi:10.1007/978-3-642-69689-3</a></li>
+      <li>Strogatz, S. H. (2000). From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators. <i>Physica D</i> 143, 1–20. <a href="https://doi.org/10.1016/S0167-2789(00)00094-4">doi:10.1016/S0167-2789(00)00094-4</a></li>
+      <li>Watts, D. J. &amp; Strogatz, S. H. (1998). Collective dynamics of ‘small-world’ networks. <i>Nature</i> 393, 440–442. <a href="https://doi.org/10.1038/30918">doi:10.1038/30918</a></li>
+      <li>Lachaux, J.-P., Rodriguez, E., Martinerie, J. &amp; Varela, F. J. (1999). Measuring phase synchrony in brain signals. <i>Human Brain Mapping</i> 8, 194–208. <a href="https://doi.org/10.1002/(SICI)1097-0193(1999)8:4%3C194::AID-HBM4%3E3.0.CO;2-C">doi:10.1002/(SICI)1097-0193(1999)8:4&lt;194::AID-HBM4&gt;3.0.CO;2-C</a></li>
+      <li>Kirchhoff, M., Parr, T., Palacios, E., Friston, K. &amp; Kiverstein, J. (2018). The Markov blankets of life: autonomy, active inference and the free energy principle. <i>Journal of the Royal Society Interface</i> 15, 20170792. <a href="https://doi.org/10.1098/rsif.2017.0792">doi:10.1098/rsif.2017.0792</a></li>
+      <li>Palacios, E. R., Razi, A., Parr, T., Kirchhoff, M. &amp; Friston, K. (2020). On Markov blankets and hierarchical self-organisation. <i>Journal of Theoretical Biology</i> 486, 110089. <a href="https://doi.org/10.1016/j.jtbi.2019.110089">doi:10.1016/j.jtbi.2019.110089</a></li>
+      <li>Biehl, M., Pollock, F. A. &amp; Kanai, R. (2021). A technical critique of some parts of the free energy principle. <i>Entropy</i> 23(3), 293. <a href="https://doi.org/10.3390/e23030293">doi:10.3390/e23030293</a></li>
+      <li>Aguilera, M., Millidge, B., Tschantz, A. &amp; Buckley, C. L. (2022). How particular is the physics of the free energy principle? <i>Physics of Life Reviews</i> 40, 24–50. <a href="https://doi.org/10.1016/j.plrev.2021.11.001">doi:10.1016/j.plrev.2021.11.001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="active_inference_network.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL — mutual inference among phase agents. No drawing, no DOM. Runs under Node for the tests.
+
+   DERIVATION (a deliberately minimal reading of Friston & Frith 2015a,b and Palacios et al. 2019).
+   Each agent i has one internal state, a phase θ_i. It is at once the agent's expectation about the phase of the
+   rhythm it takes part in and the phase of the signal it emits (its action fulfils its own prediction).
+   It senses the phases θ_j of its neighbours.
+
+   Generative model of agent i.  "What I hear from j has my own phase":
+       p(θ_j | θ_i) = exp{ κ_ij cos(θ_j − θ_i) } / (2π I0(κ_ij))            von Mises, precision κ_ij
+   and a prior about its own motion: "my phase advances at my natural frequency ω_i".
+
+   With a point (delta) belief at θ_i the variational free energy is the negative log likelihood. Measured from
+   its minimum (so that the log-normaliser and the peak value sit in the constant):
+       F_i = Σ_j κ_ij [ 1 − cos(θ_j − θ_i) ]                                 → freeEnergy()
+   Gradient flow on F_i about the expected motion (textbook ch. 4, 8:  μ̇ = Dμ − ∂F/∂μ, here Dμ = ω_i):
+       θ̇_i = ω_i − ∂F_i/∂θ_i = ω_i + Σ_j κ_ij sin(θ_j − θ_i)                 → deriv()
+   sin(θ_j − θ_i) is the circular prediction error and κ_ij its precision.
+   With every κ_ij = K/N this is the Kuramoto model (Kuramoto 1975, 1984; Strogatz 2000):
+       θ̇_i = ω_i + (K/N) Σ_j sin(θ_j − θ_i) = ω_i + K r sin(ψ − θ_i),   r e^{iψ} = (1/N) Σ_j e^{iθ_j}.
+   Known results used and tested:
+     · Lorentzian (Cauchy) ω of half-width Δ, N → ∞:  K_c = 2Δ,  r = sqrt(1 − K_c/K) for K > K_c.
+     · Two agents, φ = θ_1 − θ_2:  φ̇ = (ω_1 − ω_2) − (κ_12 + κ_21) sin φ.  They lock iff |ω_1 − ω_2| ≤ κ_12 + κ_21,
+       at sin φ* = (ω_1 − ω_2)/(κ_12 + κ_21), with common frequency Ω = (κ_21 ω_1 + κ_12 ω_2)/(κ_12 + κ_21).
+     · Symmetric κ and equal ω: d(Σ_i F_i)/dt = −2 Σ_i (∂F_i/∂θ_i)² ≤ 0 in the co-rotating frame.
+   Optional noise: dθ_i = (…)dt + sqrt(2D) dW_i. With symmetric κ the flow is a gradient flow of
+   H = −Σ ω_i θ_i + ½ Σ_i F_i, so near a locked state the density is ∝ exp(−H/D): a Markov random field on the
+   graph, in which nodes not joined by a link are conditionally independent given the nodes between them. */
+const MODEL = (() => {
+  const TAU = 2 * Math.PI;
+  /* same generator as AIF.rng in the kit (mulberry32) */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const gauss = r => { let u = 0; while (u < 1e-12) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * r()); };
+  const wrap = x => { x = (x + Math.PI) % TAU; if (x < 0) x += TAU; return x - Math.PI; };   // to (−π, π]
+
+  /* Cauchy (Lorentzian) natural frequencies by quantiles: ω_i = ω0 + Δ tan(π((i + ½)/N − ½)). No sampling noise. */
+  function cauchyQuantiles(N, Delta, omega0 = 0) {
+    const w = new Float64Array(N);
+    for (let i = 0; i < N; i++) w[i] = omega0 + Delta * Math.tan(Math.PI * ((i + 0.5) / N - 0.5));
+    return w;
+  }
+  const Kc = Delta => 2 * Delta;
+  const rTheory = (K, Delta) => (K > 2 * Delta ? Math.sqrt(1 - 2 * Delta / K) : 0);
+  const rChance = N => Math.sqrt(Math.PI / (4 * N));     // mean length of the average of N independent random phases, large N
+  /* two agents: lock condition, lag φ* = θ1 − θ2 and common frequency */
+  function twoAgent(w1, w2, k12, k21) {
+    const s = k12 + k21, dw = w1 - w2;
+    if (s <= 0 || Math.abs(dw) > s) return { locks: false, lag: NaN, Omega: NaN, beat: s > 0 ? Math.sqrt(dw * dw - s * s) : Math.abs(dw) };
+    return { locks: true, lag: Math.asin(dw / s), Omega: (k21 * w1 + k12 * w2) / s, beat: 0 };
+  }
+
+  /* ── graphs. adj[i*N+j] = 1 for a link; kind[i*N+j] = 1 within-group link, 2 bridge. group[i] = community label. ── */
+  function graph(type, N, opts = {}) {
+    const g = { type, N, adj: new Uint8Array(N * N), group: new Int16Array(N), norm: N, bridges: [], blanket: [] };
+    const link = (i, j, k = 1) => { if (i !== j) { g.adj[i * N + j] = g.adj[j * N + i] = k; } };
+    if (type === 'all') { for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) link(i, j); g.norm = N; }
+    else if (type === 'ring' || type === 'small') {
+      const h = Math.min(opts.half || 2, Math.floor((N - 1) / 2)) || 1;
+      for (let i = 0; i < N; i++) for (let d = 1; d <= h; d++) link(i, (i + d) % N);
+      if (type === 'small') {          // Watts & Strogatz (1998): rewire each lattice link with probability p
+        const r = rng(opts.seed == null ? 5 : opts.seed), p = opts.p == null ? 0.15 : opts.p;
+        for (let d = 1; d <= h; d++) for (let i = 0; i < N; i++) if (r() < p) {
+          const j = (i + d) % N; let k = Math.floor(r() * N), tries = 0;
+          while ((k === i || g.adj[i * N + k]) && tries++ < 50) k = Math.floor(r() * N);
+          if (k !== i && !g.adj[i * N + k]) { g.adj[i * N + j] = g.adj[j * N + i] = 0; link(i, k); }
+        }
+      }
+      g.norm = Math.min(2 * h, N - 1) + 1;
+    } else if (type === 'two') {       // two all-to-all communities of n = N/2, joined by m bridge links
+      const n = N >> 1, m = Math.min(opts.bridges == null ? 3 : opts.bridges, n);
+      for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) { g.group[c * n + i] = c; for (let j = i + 1; j < n; j++) link(c * n + i, c * n + j); }
+      for (let b = 0; b < m; b++) { link(b, n + b, 2); g.bridges.push([b, n + b]); g.blanket.push(b, n + b); }
+      g.norm = n;
+    }
+    return g;
+  }
+  /* connected components (used as groups when the visitor cuts a graph apart) */
+  function components(adj, N) {
+    const lab = new Int16Array(N).fill(-1); let c = 0;
+    for (let s = 0; s < N; s++) if (lab[s] < 0) { const st = [s]; lab[s] = c; while (st.length) { const i = st.pop(); for (let j = 0; j < N; j++) if (adj[i * N + j] && lab[j] < 0) { lab[j] = c; st.push(j); } } c++; }
+    return { label: lab, count: c };
+  }
+
+  /* ── a simulation ── */
+  function create(o = {}) {
+    const N = o.N || 40, type = o.graph || 'all';
+    const S = { N, type, K: o.K == null ? 1.5 : o.K, Delta: o.Delta == null ? 0.5 : o.Delta, omega0: o.omega0 || 0,
+      Kb: o.Kb == null ? 0 : o.Kb, offset: o.offset || 0, D: o.D || 0, seed: o.seed == null ? 1 : o.seed, t: 0, dt: o.dt || 0.01,
+      g: graph(type, N, o), theta: new Float64Array(N), omega: new Float64Array(N), gain: new Float64Array(N).fill(1),
+      kappa: new Float64Array(N * N), meanField: false, steps: 0 };
+    S.rand = rng(S.seed);
+    for (let i = 0; i < N; i++) S.theta[i] = TAU * S.rand() - Math.PI;
+    if (o.theta) S.theta.set(o.theta);
+    setFrequencies(S); if (o.omega) S.omega.set(o.omega);
+    setCoupling(S);
+    S._k = [0, 1, 2, 3].map(() => new Float64Array(N)); S._x = new Float64Array(N); S._s = new Float64Array(N); S._c = new Float64Array(N);
+    S.hasPlv = o.plv == null ? N <= 128 : !!o.plv;      // the N × N phase-locking matrix is kept only for networks small enough to show
+    S.plvRe = new Float64Array(S.hasPlv ? N * N : 0); S.plvIm = new Float64Array(S.hasPlv ? N * N : 0); S.plvW = 0; S.plvTau = o.plvTau || 20;
+    S.freq = Float64Array.from(S.omega);   // running average of each agent's frequency
+    S.rbar = order(S).r; S.rTau = o.rTau || 8;
+    return S;
+  }
+  /* natural frequencies: Cauchy quantiles about ω0; in the two-community graph, each community about ω0 ∓ offset/2 */
+  function setFrequencies(S) {
+    const N = S.N;
+    if (S.type === 'two') { const n = N >> 1, a = cauchyQuantiles(n, S.Delta, S.omega0 - S.offset / 2), b = cauchyQuantiles(n, S.Delta, S.omega0 + S.offset / 2);
+      /* interleave quantiles so that bridge nodes (indices 0..m−1) are not all the slowest agents */
+      const perm = Array.from({ length: n }, (_, i) => (i * 5 + (n >> 1)) % n); const ok = new Set(perm).size === n;
+      for (let i = 0; i < n; i++) { const q = ok ? perm[i] : i; S.omega[i] = a[q]; S.omega[n + i] = b[q]; } }
+    else S.omega.set(cauchyQuantiles(N, S.Delta, S.omega0));
+  }
+  /* precisions: κ_ij = gain_i × (K/norm for an ordinary link, K_b for a bridge link). gain_i = 0 deafens agent i. */
+  function setCoupling(S) {
+    const N = S.N, g = S.g, kin = S.K / g.norm; let full = S.type === 'all';
+    for (let i = 0; i < N; i++) { if (S.gain[i] !== 1) full = false; for (let j = 0; j < N; j++) { const a = g.adj[i * N + j]; if (!a && i !== j) full = false; S.kappa[i * N + j] = a ? S.gain[i] * (a === 2 ? S.Kb : kin) : 0; } }
+    S.meanField = full; S.kin = kin;
+  }
+  /* θ̇_i = ω_i + Σ_j κ_ij sin(θ_j − θ_i).   Σ_j κ_ij sin(θ_j − θ_i) = cos θ_i Σ_j κ_ij sin θ_j − sin θ_i Σ_j κ_ij cos θ_j */
+  function deriv(S, th, out, forceDense) {
+    const N = S.N, s = S._s, c = S._c;
+    for (let i = 0; i < N; i++) { s[i] = Math.sin(th[i]); c[i] = Math.cos(th[i]); }
+    if (S.meanField && !forceDense) {            // all-to-all, κ = K/N: θ̇_i = ω_i + K r sin(ψ − θ_i)
+      let X = 0, Y = 0; for (let i = 0; i < N; i++) { X += c[i]; Y += s[i]; } X /= N; Y /= N;
+      for (let i = 0; i < N; i++) out[i] = S.omega[i] + S.K * (Y * c[i] - X * s[i]);
+      return out;
+    }
+    const k = S.kappa;
+    for (let i = 0; i < N; i++) { let a = 0, b = 0; const r = i * N; for (let j = 0; j < N; j++) { const w = k[r + j]; if (w !== 0) { a += w * s[j]; b += w * c[j]; } } out[i] = S.omega[i] + c[i] * a - s[i] * b; }
+    return out;
+  }
+  /* one fixed step: classical Runge–Kutta for the flow, then (if D > 0) an Euler–Maruyama noise increment */
+  function step(S) {
+    const N = S.N, h = S.dt, th = S.theta, x = S._x, [k1, k2, k3, k4] = S._k;
+    deriv(S, th, k1); for (let i = 0; i < N; i++) x[i] = th[i] + 0.5 * h * k1[i];
+    deriv(S, x, k2); for (let i = 0; i < N; i++) x[i] = th[i] + 0.5 * h * k2[i];
+    deriv(S, x, k3); for (let i = 0; i < N; i++) x[i] = th[i] + h * k3[i];
+    deriv(S, x, k4);
+    const sd = S.D > 0 ? Math.sqrt(2 * S.D * h) : 0, af = h / 4;       // frequency average over about 4 s
+    for (let i = 0; i < N; i++) { let d = h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6; if (sd) d += sd * gauss(S.rand); th[i] += d; S.freq[i] += af * (d / h - S.freq[i]); }
+    S.t += h; S.steps++;
+    S.rbar += (h / S.rTau) * (order(S).r - S.rbar);
+    if (S.hasPlv && S.steps % 5 === 0) plvUpdate(S, 5 * h);
+  }
+  const run = (S, T) => { const n = Math.round(T / S.dt); for (let i = 0; i < n; i++) step(S); return S; };
+
+  /* order parameter r e^{iψ} = (1/n) Σ e^{iθ} over all agents or over a list of indices */
+  function order(S, idx) {
+    let X = 0, Y = 0; const th = S.theta, n = idx ? idx.length : S.N;
+    if (idx) for (let q = 0; q < n; q++) { X += Math.cos(th[idx[q]]); Y += Math.sin(th[idx[q]]); }
+    else for (let i = 0; i < n; i++) { X += Math.cos(th[i]); Y += Math.sin(th[i]); }
+    X /= n; Y /= n; return { r: Math.hypot(X, Y), psi: Math.atan2(Y, X) };
+  }
+  /* F_i = Σ_j κ_ij [1 − cos(θ_j − θ_i)]  (free energy of agent i above its minimum), and the total */
+  function freeEnergy(S, th = S.theta) {
+    const N = S.N, Fi = new Float64Array(N); let total = 0;
+    for (let i = 0; i < N; i++) { let f = 0; for (let j = 0; j < N; j++) { const w = S.kappa[i * N + j]; if (w !== 0) f += w * (1 - Math.cos(th[j] - th[i])); } Fi[i] = f; total += f; }
+    return { Fi, total };
+  }
+  /* agents whose running-average frequency is within tol of the median frequency (the locked group when most are locked).
+     For all-to-all coupling and N → ∞ the locked agents are those with |ω_i − ω0| ≤ K r (Strogatz 2000), a fraction (2/π) atan(K r/Δ). */
+  function lockedCount(S, tol = 0.05) { const f = Array.from(S.freq).sort((a, b) => a - b), med = S.N % 2 ? f[(S.N - 1) / 2] : 0.5 * (f[S.N / 2 - 1] + f[S.N / 2]);
+    let n = 0; for (let i = 0; i < S.N; i++) if (Math.abs(S.freq[i] - med) <= tol) n++; return { n, freq: med }; }
+  const lockedTheory = (K, Delta) => { const r = rTheory(K, Delta); return r > 0 ? (Delta > 0 ? (2 / Math.PI) * Math.atan(K * r / Delta) : 1) : 0; };
+  /* two coherent communities of n agents, mean frequencies δ apart, joined by m links of precision κ_b. Treating each
+     community as one rigid phase gives φ̇ = δ − (2 m κ_b/n) sin φ, so they merge near κ_b ≈ n δ/(2m). An estimate only. */
+  const mergeEstimate = (n, delta, m) => (m > 0 ? n * Math.abs(delta) / (2 * m) : Infinity);
+  const crossLinks = S => { let m = 0; for (let i = 0; i < S.N; i++) for (let j = i + 1; j < S.N; j++) if (S.g.adj[i * S.N + j] && S.g.group[i] !== S.g.group[j]) m++; return m; };
+  const predErr = (S, i, j) => Math.sin(S.theta[j] - S.theta[i]);            // what i hears from j, minus what it predicted
+  const term = (S, i, j) => S.kappa[i * S.N + j] * Math.sin(S.theta[j] - S.theta[i]);   // precision-weighted prediction error
+
+  /* phase-locking value (Lachaux et al. 1999): PLV_ij = |⟨e^{i(θ_i − θ_j)}⟩|, exponential window of time constant plvTau */
+  function plvUpdate(S, h) {
+    const N = S.N, a = Math.min(1, h / S.plvTau), s = S._s, c = S._c, th = S.theta;
+    for (let i = 0; i < N; i++) { s[i] = Math.sin(th[i]); c[i] = Math.cos(th[i]); }
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const q = i * N + j;
+      S.plvRe[q] += a * (c[i] * c[j] + s[i] * s[j] - S.plvRe[q]); S.plvIm[q] += a * (s[i] * c[j] - c[i] * s[j] - S.plvIm[q]); }
+    S.plvW += a * (1 - S.plvW);          // weight accumulated so far, to remove the start-up bias
+  }
+  function plv(S, i, j) { if (i === j) return 1; const q = i < j ? i * S.N + j : j * S.N + i; return S.plvW > 0 ? Math.min(1, Math.hypot(S.plvRe[q], S.plvIm[q]) / S.plvW) : 0; }
+  function plvReset(S) { S.plvRe.fill(0); S.plvIm.fill(0); S.plvW = 0; }
+  /* mean PLV over pairs within the same group, and over pairs in different groups */
+  function plvGroups(S, label) {
+    let a = 0, na = 0, b = 0, nb = 0; const N = S.N;
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const v = plv(S, i, j); if (label[i] === label[j]) { a += v; na++; } else { b += v; nb++; } }
+    return { within: na ? a / na : NaN, between: nb ? b / nb : NaN };
+  }
+  function groups(S) {
+    if (S.type === 'two') return { label: S.g.group, count: 2 };
+    return components(S.g.adj, S.N);
+  }
+  function members(label, c) { const out = []; for (let i = 0; i < label.length; i++) if (label[i] === c) out.push(i); return out; }
+  /* cut or restore a link (symmetric). kind 2 marks a bridge. */
+  function setLink(S, i, j, on, kind) {
+    if (i === j) return; const N = S.N, k = on ? (kind || (S.type === 'two' && S.g.group[i] !== S.g.group[j] ? 2 : 1)) : 0;
+    S.g.adj[i * N + j] = S.g.adj[j * N + i] = k; setCoupling(S);
+  }
+  const linkCount = S => { let n = 0; for (let i = 0; i < S.N; i++) for (let j = i + 1; j < S.N; j++) if (S.g.adj[i * S.N + j]) n++; return n; };
+
+  /* ── information between two communities, estimated from simulated phases ──
+     Interior = nodes with no link to the other community; blanket = nodes that have one.
+     Samples: a = circular mean phase of A's interior, b = of B's interior.
+     (1) I(a; b). By rotational symmetry a is uniform and a − b is independent of a, so
+         I(a; b) = ln 2π − H[a − b]; H is estimated from a histogram (Miller–Madow corrected).            → miPhase()
+     (2) I(a; b | blanket), Gaussian estimate. Mutual information is unchanged by re-expressing each variable relative
+         to the conditioning set: x = a − z_A1, y = b − z_B1 (wrapped), regressed on the blanket's relative phases;
+         I ≈ −½ ln(1 − ρ²) with ρ the partial correlation of x and y. Meaningful while each community is coherent.   → cmiGauss() */
+  function infoSampler(S, cap = 2400) {
+    const N = S.N, g = S.g, lab = S.g.group, A = [], B = [], zA = [], zB = [];
+    for (let i = 0; i < N; i++) { let cross = false; for (let j = 0; j < N; j++) if (g.adj[i * N + j] && lab[j] !== lab[i]) cross = true;
+      (lab[i] === 0 ? (cross ? zA : A) : (cross ? zB : B)).push(i); }
+    return { A, B, zA, zB, cap, n: 0, head: 0, d: new Float64Array(cap), x: new Float64Array(cap), y: new Float64Array(cap),
+      Z: new Float64Array(cap * (zA.length + zB.length + 1)), nz: zA.length + zB.length + 1 };
+  }
+  function infoSample(S, I) {
+    if (!I.A.length || !I.B.length) return;
+    const th = S.theta, a = order(S, I.A).psi, b = order(S, I.B).psi, h = I.head, nz = I.nz;
+    I.d[h] = wrap(a - b);
+    if (I.zA.length && I.zB.length) {
+      const rA = th[I.zA[0]], rB = th[I.zB[0]]; let q = h * nz;
+      I.x[h] = wrap(a - rA); I.y[h] = wrap(b - rB);
+      for (let k = 1; k < I.zA.length; k++) I.Z[q++] = wrap(th[I.zA[k]] - rA);
+      for (let k = 1; k < I.zB.length; k++) I.Z[q++] = wrap(th[I.zB[k]] - rB);
+      I.Z[q++] = Math.cos(rB - rA); I.Z[q++] = Math.sin(rB - rA);
+    }
+    I.head = (h + 1) % I.cap; if (I.n < I.cap) I.n++;
+  }
+  function miPhase(d, n, bins = 24) {
+    if (n < 4 * bins) return NaN; const cnt = new Float64Array(bins); let used = 0;
+    for (let i = 0; i < n; i++) cnt[Math.min(bins - 1, Math.floor((d[i] + Math.PI) / TAU * bins))]++;
+    let H = 0; for (let b = 0; b < bins; b++) if (cnt[b] > 0) { const p = cnt[b] / n; H -= p * Math.log(p); used++; }
+    H += (used - 1) / (2 * n);                       // Miller–Madow bias correction
+    return Math.max(0, Math.log(bins) - H);          // = ln 2π − (H + ln(2π/bins))
+  }
+  /* partial correlation of x and y given the columns of Z (plus a constant), by least squares */
+  function partialCorr(x, y, Z, nz, n) {
+    const p = nz + 1, G = new Float64Array(p * p), bx = new Float64Array(p), by = new Float64Array(p), row = new Float64Array(p);
+    for (let t = 0; t < n; t++) { row[0] = 1; for (let k = 0; k < nz; k++) row[k + 1] = Z[t * nz + k];
+      for (let a = 0; a < p; a++) { bx[a] += row[a] * x[t]; by[a] += row[a] * y[t]; for (let b = 0; b < p; b++) G[a * p + b] += row[a] * row[b]; } }
+    for (let a = 0; a < p; a++) G[a * p + a] += 1e-9 * n;
+    const solve = rhs => { const M = Float64Array.from(G), v = Float64Array.from(rhs);
+      for (let c = 0; c < p; c++) { let piv = c; for (let r = c + 1; r < p; r++) if (Math.abs(M[r * p + c]) > Math.abs(M[piv * p + c])) piv = r;
+        if (piv !== c) { for (let k = 0; k < p; k++) { const tmp = M[c * p + k]; M[c * p + k] = M[piv * p + k]; M[piv * p + k] = tmp; } const tv = v[c]; v[c] = v[piv]; v[piv] = tv; }
+        const d = M[c * p + c] || 1e-300; for (let r = c + 1; r < p; r++) { const f = M[r * p + c] / d; if (f) { for (let k = c; k < p; k++) M[r * p + k] -= f * M[c * p + k]; v[r] -= f * v[c]; } } }
+      for (let c = p - 1; c >= 0; c--) { let s = v[c]; for (let k = c + 1; k < p; k++) s -= M[c * p + k] * v[k]; v[c] = s / (M[c * p + c] || 1e-300); }
+      return v; };
+    const cx = solve(bx), cy = solve(by); let sxx = 0, syy = 0, sxy = 0;
+    for (let t = 0; t < n; t++) { let px = cx[0], py = cy[0]; for (let k = 0; k < nz; k++) { px += cx[k + 1] * Z[t * nz + k]; py += cy[k + 1] * Z[t * nz + k]; }
+      const ex = x[t] - px, ey = y[t] - py; sxx += ex * ex; syy += ey * ey; sxy += ex * ey; }
+    return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+  }
+  function cmiGauss(x, y, Z, nz, n) { if (n < 20 * (nz + 2)) return NaN; const r = partialCorr(x, y, Z, nz, n); return -0.5 * Math.log(Math.max(1e-12, 1 - r * r)); }
+  function info(I) {
+    const has = I.zA.length && I.zB.length;
+    return { n: I.n, mi: miPhase(I.d, I.n), cmi: has ? cmiGauss(I.x, I.y, I.Z, I.nz, I.n) : NaN };
+  }
+
+  /* ── phase → colour. A cyclic map of constant lightness and chroma in Oklab, so equal phase steps look equally large. ── */
+  function phaseColour(theta, L = 0.74, C = 0.125) {
+    const h = theta + 0.6, a = C * Math.cos(h), b = C * Math.sin(h);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    const out = lin.map(v => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
+    out.inGamut = out.every(v => v >= -1e-9 && v <= 1 + 1e-9);
+    return out;
+  }
+
+  return { TAU, rng, gauss, wrap, cauchyQuantiles, Kc, rTheory, rChance, twoAgent, graph, components, create, setFrequencies, setCoupling, deriv, step, run,
+    order, freeEnergy, lockedCount, lockedTheory, mergeEstimate, crossLinks, predErr, term, plvUpdate, plv, plvReset, plvGroups, groups, members, setLink, linkCount,
+    infoSampler, infoSample, miPhase, partialCorr, cmiGauss, info, phaseColour };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown are read from MODEL. */
+(() => {
+  'use strict';
+  const M = window.MODEL, TAU = M.TAU, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), stage = $('stage');
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { ink: '#f1eee9', dim: 'rgba(241,238,233,.62)', faint: 'rgba(241,238,233,.34)', line: 'rgba(255,255,255,.14)', accent: '#f08462', gold: '#e3c56a', green: '#8fd0b0', blue: '#9cc4ea', violet: '#b9a9e6', a1: '#9cc4ea', a2: '#e9d08a' };
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+  const OMEGA0 = 2.5;                      // common rhythm, rad/s (a setting; it only sets the pulse rate)
+  const PRESET = { all: { N: 40, K: 2, Delta: 0.5 }, ring: { N: 40, K: 4, Delta: 0.05 }, small: { N: 40, K: 4, Delta: 0.05 },
+    two: { N: 24, K: 4, Delta: 0.1, Kb: 0, D: 0.05 }, duet: { N: 2, K: 1.5, Delta: 0.5 } };
+  const OFFSET = 0.4;                      // difference between the two communities' mean frequencies, rad/s (a setting)
+  const V = { mode: 'all', N: 40, K: 2, Delta: 0.5, Kb: 0, D: 0.05, seed: 1, committed: false, predK: 2.5, paused: false, speed: 1, sound: false,
+    sel: -1, cutState: false, trail: [], hist: [], wave: [], info: null, infoVal: null, pos: [], lay: null, W: 0, H: 0, dpr: 1, cat: '', lastTrail: 0, lastHist: 0, lastWave: 0, lastInfo: 0, slow: 0, visible: true, onScreen: true };
+  let S = null;
+  window.VIEW = V; Object.defineProperty(window, 'SIM', { get: () => S });
+  const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d).replace('-', '−') : '—');
+  const sgn = (x, d = 2) => (Number.isFinite(x) ? (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d) : '—');
+
+  /* ── build / rebuild the simulation ── */
+  function build(keepTheta) {
+    const old = S, m = V.mode, type = m === 'duet' ? 'all' : m;
+    let N = m === 'duet' ? 2 : V.N; if (m === 'two') { N = Math.max(8, N - (N % 2)); V.N = N; }
+    S = M.create({ N, graph: type, K: V.K, Delta: V.Delta, omega0: OMEGA0, Kb: V.Kb, offset: m === 'two' ? OFFSET : 0, D: m === 'two' ? V.D : 0, seed: V.seed });
+    if (keepTheta && old && old.N === N) S.theta.set(old.theta);
+    V.sel = -1; V.cutState = false; V.trail = []; V.hist = []; V.wave = []; V.cat = '';
+    V.info = m === 'two' ? M.infoSampler(S, 1200) : null; V.infoVal = null;
+    layout(); syncControls();
+  }
+  function place() {
+    const L = V.lay; if (!L || !S) return; const f = L.field, N = S.N, pos = V.pos = [];
+    if (V.mode === 'duet') { const y = f.y + f.h * 0.40; pos.push({ x: f.x + f.w * 0.27, y }, { x: f.x + f.w * 0.73, y }); V.R = Math.min(f.w * 0.15, f.h * 0.2); return; }
+    if (V.mode === 'two') { const n = N >> 1, m = S.g.bridges.length || 3, rc = Math.min(f.w * 0.185, f.h * 0.3), cy = f.y + f.h * 0.5;
+      for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) { const a = (i - (m - 1) / 2) * TAU / n, cx = f.x + f.w * (c ? 0.74 : 0.26);
+        pos.push({ x: cx + (c ? -1 : 1) * rc * Math.cos(a), y: cy + rc * Math.sin(a) }); }
+      V.R = Math.max(3.5, Math.min(13, 0.3 * TAU * rc / n)); V.rc = rc; return; }
+    const rc = Math.min(f.w, f.h - 56) * 0.4, cx = f.x + f.w / 2, cy = f.y + f.h / 2 + 16;
+    for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + TAU * (i + 0.5) / N; pos.push({ x: cx + rc * Math.cos(a), y: cy + rc * Math.sin(a) }); }
+    V.R = Math.max(3.5, Math.min(14, 0.3 * TAU * rc / N)); V.rc = rc;
+  }
+
+  /* ── layout in CSS pixels ── */
+  function layout() {
+    const W = Math.max(280, Math.round(stage.clientWidth)); let capH = 34, L;
+    if (W >= 760) { const H = Math.max(Math.round(W * 0.625), 600), x0 = Math.round(W * 0.6) + 12, cw = W - x0 - 22, s = Math.floor(Math.min((cw - 26) / 2, H * 0.27)), y0 = 40;
+      const ch = { x: x0 + 30, y: y0 + s + 54, w: cw - 30, h: Math.round(H * 0.25) }, sy = ch.y + ch.h + 64;
+      L = { W, H, wide: true, field: { x: 0, y: 0, w: Math.round(W * 0.6) - 8, h: H - capH }, polar: { x: x0, y: y0, s }, mat: { x: x0 + cw - s, y: y0, s }, chart: ch, strip: { x: x0 + 30, y: sy, w: cw - 30, h: H - capH - 14 - sy } }; }
+    else { capH = W < 520 ? 72 : 44; const fh = V.mode === 'two' ? Math.round(W * 0.66) + 36 : Math.min(W + 30, 480), s = Math.floor((W - 32 - 22) / 2), y1 = fh + 34, ch = { x: 16 + 30, y: y1 + s + 64, w: W - 32 - 30, h: 170 }, sy = ch.y + ch.h + 62;
+      L = { W, H: sy + 110 + 16 + capH + 14, wide: false, field: { x: 0, y: 0, w: W, h: fh }, polar: { x: 16, y: y1, s }, mat: { x: W - 16 - s, y: y1, s }, chart: ch, strip: { x: 16 + 30, y: sy, w: W - 32 - 30, h: 110 } }; }
+    const dprCap = V.slow > 1 ? 1 : (window.innerWidth < 700 ? 1.5 : 2), dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+    if (L.W !== V.W || L.H !== V.H || dpr !== V.dpr) { V.W = L.W; V.H = L.H; V.dpr = dpr; cv.width = Math.round(L.W * dpr); cv.height = Math.round(L.H * dpr); cv.style.aspectRatio = L.W + ' / ' + L.H; }
+    V.lay = L; place();
+  }
+
+  /* ── phase colours and glow sprites ── */
+  const HUES = 60, css = [], sprite = [];
+  for (let k = 0; k < HUES; k++) { const c = M.phaseColour(-Math.PI + (k + 0.5) * TAU / HUES).map(v => Math.round(255 * Math.min(1, Math.max(0, v)))); css.push(c);
+    const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, `rgba(${c},.95)`); gr.addColorStop(0.22, `rgba(${c},.42)`); gr.addColorStop(0.55, `rgba(${c},.10)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); sprite.push(s); }
+  const hueOf = th => { let u = (th + Math.PI) / TAU; u -= Math.floor(u); return Math.min(HUES - 1, Math.floor(u * HUES)); };
+  const rgb = (th, a = 1) => `rgba(${css[hueOf(th)]},${a})`;
+
+  /* ── drawing helpers ── */
+  function text(s, x, y, o = {}) { ctx.font = o.font || `500 11px ${SANS}`; ctx.fillStyle = o.color || C.dim; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic'; ctx.fillText(s, x, y); }
+  function title(s, x, y) { ctx.font = `600 10px ${SANS}`; ctx.fillStyle = C.dim; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; try { ctx.letterSpacing = '1.2px'; } catch (e) {} ctx.fillText(s, x, y); try { ctx.letterSpacing = '0px'; } catch (e) {} }
+  function node(x, y, R, th, big) {
+    const p = Math.pow(0.5 * (1 + Math.cos(th)), 2), h = hueOf(th), g = R * (2.3 + 1.5 * p);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.2 + 0.6 * p; ctx.drawImage(sprite[h], x - g, y - g, 2 * g, 2 * g);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.62 + 0.38 * p; ctx.fillStyle = `rgb(${css[h]})`; ctx.beginPath(); ctx.arc(x, y, R * (0.78 + 0.22 * p), 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1; if (big) { ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  /* ── the network field ── */
+  const NB = 8, seg = Array.from({ length: NB + 2 }, () => []);
+  function drawField() {
+    const L = V.lay, f = L.field, N = S.N, pos = V.pos, th = S.theta, adj = S.g.adj, kap = S.kappa;
+    if (V.mode === 'duet') return drawDuet();
+    const links = M.linkCount(S), dense = links > 260, kref = Math.max(S.kin, V.mode === 'two' ? S.Kb : 0, 1e-9);
+    for (const a of seg) a.length = 0;
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const a = adj[i * N + j]; if (!a) continue;
+      const w = 0.5 * (kap[i * N + j] + kap[j * N + i]), b = Math.min(1, Math.abs(Math.sin(th[j] - th[i])) * w / kref);
+      (w === 0 ? seg[NB + 1] : seg[NB]).push(i, j); if (w > 0 && b > 0.02) seg[Math.min(NB - 1, Math.floor(b * NB))].push(i, j); }
+    const stroke = (a, style, lw, dash) => { if (!a.length) return; ctx.beginPath(); for (let q = 0; q < a.length; q += 2) { ctx.moveTo(pos[a[q]].x, pos[a[q]].y); ctx.lineTo(pos[a[q + 1]].x, pos[a[q + 1]].y); } ctx.strokeStyle = style; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+    stroke(seg[NB], dense ? 'rgba(241,238,233,.035)' : 'rgba(241,238,233,.13)', 1);
+    stroke(seg[NB + 1], 'rgba(241,238,233,.3)', 1, [3, 5]);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < NB; k++) stroke(seg[k], `rgba(240,132,98,${((k + 0.5) / NB) * (dense ? Math.max(0.06, Math.min(0.3, 70 / links)) : 0.85)})`, dense ? 1 : 1.6);
+    ctx.globalCompositeOperation = 'source-over';
+    if (V.mode === 'two') { const n = N >> 1, lab = S.g.group; for (let c = 0; c < 2; c++) { const idx = M.members(lab, c), o = M.order(S, idx), cx = f.x + f.w * (c ? 0.74 : 0.26), cy = f.y + f.h * 0.5;
+        ctx.beginPath(); ctx.arc(cx, cy, V.rc + V.R * 2.4, 0, TAU); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
+        const gr = ctx.createRadialGradient(cx, cy, 20, cx, cy, 62); gr.addColorStop(0, 'rgba(13,15,18,.9)'); gr.addColorStop(1, 'rgba(13,15,18,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, 62, 0, TAU); ctx.fill();
+        text(`Community ${c ? 'B' : 'A'}`, cx, cy - 6, { align: 'center', color: C.dim, font: `600 11px ${SANS}` }); text(`r = ${fmt(o.r)}`, cx, cy + 12, { align: 'center', color: C.ink, font: `500 12px ${MONO}` }); }
+      const mb = M.crossLinks(S); text(mb ? 'bridges' : 'bridges cut', f.x + f.w / 2, f.y + f.h * 0.5 - V.rc * 0.62, { align: 'center', color: C.violet }); if (mb) text(`precision ${fmt(S.Kb)}`, f.x + f.w / 2, f.y + f.h * 0.5 + V.rc * 0.62 + 10, { align: 'center', color: C.violet, font: `500 11px ${MONO}` }); }
+    for (let i = 0; i < N; i++) node(pos[i].x, pos[i].y, V.R, th[i], N <= 30);
+    if (V.sel >= 0 && V.sel < N) { const p = pos[V.sel]; ctx.beginPath(); ctx.arc(p.x, p.y, V.R + 6, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.stroke(); text(`agent ${V.sel + 1} selected: tap another to draw or cut a link`, f.x + 16, f.y + f.h - 12, { color: C.ink }); }
+    title(`${N} AGENTS · ${links} LINK${links === 1 ? '' : 'S'}, ALL DRAWN`, f.x + 16, f.y + 26);
+    if (V.mode === 'all' && N > 4) text('clockwise from the top: slowest to fastest natural frequency', f.x + 16, f.y + 43, { color: C.faint });
+    if (V.mode !== 'two') { const o = M.order(S), cx = f.x + f.w / 2, cy = f.y + f.h / 2 + 16;
+      const gr = ctx.createRadialGradient(cx, cy, 30, cx, cy, 86); gr.addColorStop(0, 'rgba(13,15,18,.92)'); gr.addColorStop(1, 'rgba(13,15,18,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, 86, 0, TAU); ctx.fill();
+      text('order parameter', cx, cy - 18, { align: 'center' }); text(`r = ${fmt(o.r)}`, cx, cy + 10, { align: 'center', color: C.ink, font: `500 ${L.wide ? 22 : 18}px ${MONO}` });
+    }
+  }
+  function drawDuet() {
+    const L = V.lay, f = L.field, th = S.theta, pos = V.pos, R = V.R, kap = S.kappa, col = [C.a1, C.a2];
+    title('DUET · TWO AGENTS, EACH PREDICTING THE OTHER', f.x + 16, f.y + 26);
+    for (let d = 0; d < 2; d++) { const i = d, j = 1 - d, w = kap[i * 2 + j], e = Math.sin(th[j] - th[i]), b = Math.min(1, Math.abs(e) * w / Math.max(S.kin, 1e-9));
+      const y = pos[0].y + (d ? 1 : -1) * R * 0.34, x0 = pos[j].x + (j ? -1 : 1) * (R + 16), x1 = pos[i].x + (i ? -1 : 1) * (R + 16);
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.setLineDash(w === 0 ? [3, 6] : []); ctx.strokeStyle = w === 0 ? 'rgba(241,238,233,.3)' : `rgba(240,132,98,${0.16 + 0.84 * b})`; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+      const dir = Math.sign(x1 - x0); ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x1 - dir * 8, y - 4.5); ctx.lineTo(x1 - dir * 8, y + 4.5); ctx.closePath(); ctx.fillStyle = w === 0 ? 'rgba(241,238,233,.3)' : `rgba(240,132,98,${0.3 + 0.7 * b})`; ctx.fill();
+      text(w === 0 ? (f.w < 500 ? 'κ = 0' : `agent ${i + 1} is deaf: κ = 0`) : (f.w < 500 ? `κ·ε = ${sgn(w * e)}` : `${j + 1} → ${i + 1}   κ·ε = ${sgn(w * e)}`), (x0 + x1) / 2, y + (d ? 18 : -9), { align: 'center', color: w === 0 ? C.dim : C.accent, font: `500 11px ${MONO}` }); }
+    for (let i = 0; i < 2; i++) { const j = 1 - i, p = pos[i], w = kap[i * 2 + j], e = Math.sin(th[j] - th[i]);
+      ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, TAU); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
+      /* prediction error: the arc on the dial between what the agent predicts (its own phase) and what it hears */
+      const d = M.wrap(th[j] - th[i]); ctx.beginPath(); ctx.arc(p.x, p.y, R, -th[i], -(th[i] + d), d > 0); ctx.strokeStyle = w === 0 ? 'rgba(241,238,233,.25)' : C.accent; ctx.lineWidth = w === 0 ? 2 : 5; ctx.lineCap = 'butt'; ctx.stroke();
+      node(p.x, p.y, R * 0.42, th[i], true);
+      const mx = a => p.x + R * Math.cos(a), my = a => p.y - R * Math.sin(a);
+      ctx.beginPath(); ctx.moveTo(p.x + R * 0.5 * Math.cos(th[i]), p.y - R * 0.5 * Math.sin(th[i])); ctx.lineTo(mx(th[i]), my(th[i])); ctx.strokeStyle = col[i]; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx(th[i]), my(th[i]), 6.5, 0, TAU); ctx.fillStyle = col[i]; ctx.fill();
+      ctx.beginPath(); ctx.arc(mx(th[j]), my(th[j]), 6.5, 0, TAU); ctx.fillStyle = '#0d0f12'; ctx.fill(); ctx.strokeStyle = col[j]; ctx.lineWidth = 2; ctx.stroke();
+      text(`Agent ${i + 1}`, p.x, p.y - R - 34, { align: 'center', color: col[i], font: `600 13px ${SANS}` });
+      text(`ω = ${fmt(S.omega[i])} rad/s`, p.x, p.y - R - 17, { align: 'center', font: `500 11px ${MONO}` });
+      text(w === 0 ? 'not listening' : f.w < 500 ? `ε = ${sgn(e)}` : `ε = sin(θ${j + 1} − θ${i + 1}) = ${sgn(e)}`, p.x, p.y + R + 24, { align: 'center', color: w === 0 ? C.dim : C.accent, font: `500 11.5px ${MONO}` }); }
+    /* key, then the two songs */
+    const ky = pos[0].y + R + 50, kx = f.x + f.w / 2;
+    ctx.beginPath(); ctx.arc(kx - 118, ky - 4, 5, 0, TAU); ctx.fillStyle = C.dim; ctx.fill(); text('predicted', kx - 108, ky, {});
+    ctx.beginPath(); ctx.arc(kx - 38, ky - 4, 5, 0, TAU); ctx.strokeStyle = C.dim; ctx.lineWidth = 2; ctx.stroke(); text('heard', kx - 28, ky, {});
+    ctx.beginPath(); ctx.moveTo(kx + 22, ky - 4); ctx.lineTo(kx + 44, ky - 4); ctx.strokeStyle = C.accent; ctx.lineWidth = 5; ctx.stroke(); text('prediction error', kx + 52, ky, { color: C.accent });
+    const sx = f.x + 46, sw = f.w - 46 - 20, sy = ky + 26, sh = Math.max(40, f.y + f.h - 26 - sy);
+    if (sh < 44) return; title('THE TWO SONGS, cos θ, LAST 12 s', sx, sy - 6);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx, sy + sh / 2 + 4); ctx.lineTo(sx + sw, sy + sh / 2 + 4); ctx.stroke();
+    const wv = V.wave, t1 = S.t, T = 12;
+    for (let i = 0; i < 2; i++) { ctx.beginPath(); let started = false; for (const q of wv) { const x = sx + sw * (1 - (t1 - q.t) / T); if (x < sx) continue; const y = sy + 4 + sh / 2 - (sh / 2 - 4) * Math.cos(q.th[i]); if (started) ctx.lineTo(x, y); else { ctx.moveTo(x, y); started = true; } } ctx.strokeStyle = col[i]; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.95; ctx.stroke(); ctx.globalAlpha = 1; }
+    text('now', sx + sw, sy + sh + 16, { align: 'right', color: C.faint }); text('12 s ago', sx, sy + sh + 16, { color: C.faint });
+  }
+
+  /* ── polar plot of phases with the order-parameter vector ── */
+  function drawPolar() {
+    const p = V.lay.polar, cx = p.x + p.s / 2, cy = p.y + p.s / 2, R = p.s / 2 - 6, N = S.N, th = S.theta;
+    title('PHASES', p.x, p.y - 12); text(p.s > 185 ? 'hue = phase' : 'hue', p.x + p.s, p.y - 12, { align: 'right', color: C.faint });
+    ctx.lineWidth = 4; for (let k = 0; k < HUES; k++) { const a0 = -Math.PI + k * TAU / HUES, a1 = a0 + TAU / HUES + 0.01; ctx.beginPath(); ctx.arc(cx, cy, R, -a1, -a0); ctx.strokeStyle = `rgb(${css[k]})`; ctx.stroke(); }
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, (R - 12) * 0.5, 0, TAU); ctx.moveTo(cx - R + 10, cy); ctx.lineTo(cx + R - 10, cy); ctx.moveTo(cx, cy - R + 10); ctx.lineTo(cx, cy + R - 10); ctx.stroke();
+    const rr = R - 12, dr = N > 40 ? 2.4 : N > 12 ? 3.2 : 5;
+    for (let i = 0; i < N; i++) { ctx.beginPath(); ctx.arc(cx + rr * Math.cos(th[i]), cy - rr * Math.sin(th[i]), dr, 0, TAU); ctx.fillStyle = rgb(th[i], 0.92); ctx.fill(); }
+    const vec = (o, colr, lw, lab) => { const x = cx + rr * o.r * Math.cos(o.psi), y = cy - rr * o.r * Math.sin(o.psi); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.strokeStyle = colr; ctx.lineWidth = lw; ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, lw + 1.5, 0, TAU); ctx.fillStyle = colr; ctx.fill(); if (lab) text(lab, x + 7 * Math.cos(o.psi), y - 7 * Math.sin(o.psi) + 4, { align: 'center', color: colr, font: `600 10px ${SANS}` }); };
+    if (V.mode === 'two') { vec(M.order(S, M.members(S.g.group, 0)), 'rgba(241,238,233,.5)', 1, 'A'); vec(M.order(S, M.members(S.g.group, 1)), 'rgba(241,238,233,.5)', 1, 'B'); }
+    const o = M.order(S); vec(o, C.ink, 2);
+    text(`r = ${fmt(o.r)}`, p.x, p.y + p.s + 14, { color: C.ink, font: `500 11px ${MONO}` }); if (p.s > 185) text('white: order vector', p.x + p.s, p.y + p.s + 14, { align: 'right', color: C.faint });
+  }
+
+  /* ── phase-locking matrix ── */
+  const mcan = document.createElement('canvas'); let mimg = null, mN = 0, mT = -1;
+  function drawMatrix() {
+    const p = V.lay.mat, N = S.N; title('PHASE LOCKING', p.x, p.y - 12); text(p.s > 185 ? 'last ≈20 s' : '≈20 s', p.x + p.s, p.y - 12, { align: 'right', color: C.faint });
+    if (mN !== N) { mcan.width = mcan.height = N; mimg = mcan.getContext('2d').createImageData(N, N); mN = N; mT = -1; }
+    if (mT < 0 || Math.abs(S.t - mT) > 0.2) { mT = S.t; const d = mimg.data; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = M.plv(S, i, j), q = 4 * (i * N + j), u = v * v;
+        d[q] = 13 + (156 - 13) * u + (241 - 156) * Math.max(0, 4 * v - 3); d[q + 1] = 15 + (196 - 15) * u + (238 - 196) * Math.max(0, 4 * v - 3); d[q + 2] = 18 + (234 - 18) * u; d[q + 3] = 255; } mcan.getContext('2d').putImageData(mimg, 0, 0); }
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(mcan, p.x, p.y, p.s, p.s); ctx.imageSmoothingEnabled = true;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(p.x + 0.5, p.y + 0.5, p.s - 1, p.s - 1);
+    if (V.mode === 'two') { const h = p.s / 2; ctx.beginPath(); ctx.moveTo(p.x + h, p.y); ctx.lineTo(p.x + h, p.y + p.s); ctx.moveTo(p.x, p.y + h); ctx.lineTo(p.x + p.s, p.y + h); ctx.strokeStyle = 'rgba(13,15,18,.9)'; ctx.stroke();
+      text('A', p.x - 9, p.y + h / 2 + 4, { align: 'center' }); text('B', p.x - 9, p.y + 1.5 * h + 4, { align: 'center' }); }
+    const g = M.groups(S), pg = M.plvGroups(S, g.label);
+    if (g.count > 1 && p.s <= 185) { text(`within ${fmt(pg.within)}`, p.x, p.y + p.s + 14, { color: C.ink, font: `500 11px ${MONO}` }); text(`between ${fmt(pg.between)}`, p.x, p.y + p.s + 28, { color: C.ink, font: `500 11px ${MONO}` }); }
+    else text(g.count > 1 ? `within ${fmt(pg.within)} · between ${fmt(pg.between)}` : `mean over pairs ${fmt(pg.within)}`, p.x, p.y + p.s + 14, { color: C.ink, font: `500 11px ${MONO}` });
+  }
+
+  /* ── order against coupling ── */
+  function chartSpec() {
+    if (V.mode === 'two') return { xmax: 2, x: S.Kb, xl: 'precision of each bridge', ttl: 'ORDER r AGAINST BRIDGE PRECISION' };
+    return { xmax: 5, x: S.K, xl: 'coupling K', ttl: 'ORDER r AGAINST COUPLING K' };
+  }
+  function drawChart() {
+    const c = V.lay.chart, sp = chartSpec(), X = v => c.x + c.w * v / sp.xmax, Y = v => c.y + c.h * (1 - v);
+    title(sp.ttl, c.x - 30, c.y - 14);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); for (let k = 0; k <= 4; k++) { ctx.moveTo(c.x, Y(k / 4) + 0.5); ctx.lineTo(c.x + c.w, Y(k / 4) + 0.5); } ctx.stroke();
+    for (let k = 0; k <= 2; k++) text(fmt(k / 2, 1), c.x - 6, Y(k / 2) + 4, { align: 'right', font: `500 10.5px ${MONO}` });
+    for (let k = 0; k <= sp.xmax; k++) text(String(k), X(k), c.y + c.h + 14, { align: 'center', font: `500 10.5px ${MONO}` });
+    text(sp.xl, c.x + c.w, c.y + c.h + 28, { align: 'right' });
+    const dash = (x, colr, lab, top) => { ctx.beginPath(); ctx.setLineDash([4, 4]); ctx.moveTo(X(x), c.y); ctx.lineTo(X(x), c.y + c.h); ctx.strokeStyle = colr; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); const right = X(x) < c.x + c.w * 0.6; text(lab, X(x) + (right ? 5 : -5), c.y + (top || 11), { align: right ? 'left' : 'right', color: colr }); };
+    const curve = fn => { ctx.beginPath(); let st = false; for (let q = 0; q <= 200; q++) { const k = sp.xmax * q / 200, r = fn(k); if (!Number.isFinite(r)) continue; if (st) ctx.lineTo(X(k), Y(r)); else { ctx.moveTo(X(k), Y(r)); st = true; } } ctx.strokeStyle = C.gold; ctx.lineWidth = 1.8; ctx.stroke(); };
+    if (V.mode === 'all') {
+      const ch = M.rChance(S.N); ctx.beginPath(); ctx.setLineDash([2, 4]); ctx.moveTo(c.x, Y(ch)); ctx.lineTo(c.x + c.w, Y(ch)); ctx.strokeStyle = C.faint; ctx.stroke(); ctx.setLineDash([]); text('chance level', c.x + c.w - 2, Y(ch) - 4, { align: 'right', color: C.faint });
+      if (V.committed) { curve(k => M.rTheory(k, S.Delta)); const kc = M.Kc(S.Delta); if (kc <= sp.xmax) dash(kc, C.gold, `threshold 2Δ = ${fmt(kc)}`); text('theory, N → ∞', c.x + c.w - 2, Y(M.rTheory(sp.xmax, S.Delta)) + (M.rTheory(sp.xmax, S.Delta) > 0.5 ? 16 : -8), { align: 'right', color: C.gold }); dash(V.predK, 'rgba(227,197,106,.5)', 'your prediction', 25); }
+      else { dash(V.predK, C.gold, 'your prediction'); text('theory hidden until you commit', c.x + c.w - 2, c.y + c.h - 8, { align: 'right', color: C.faint }); }
+    } else if (V.mode === 'duet') {
+      const k12 = S.gain[0] / 2, k21 = S.gain[1] / 2, w1 = S.omega[0], w2 = S.omega[1], thr = (k12 + k21) > 0 ? Math.abs(w1 - w2) / (k12 + k21) : Infinity;
+      curve(k => { const t = M.twoAgent(w1, w2, k * k12, k * k21); return t.locks ? Math.cos(t.lag / 2) : NaN; });
+      if (thr <= sp.xmax) dash(thr, C.gold, `locks at K = ${fmt(thr)}`, c.h - 8); else text('never locks: nobody listens', c.x + c.w - 2, c.y + c.h - 8, { align: 'right', color: C.faint });
+    } else if (V.mode === 'two') { const e = M.mergeEstimate(S.N >> 1, OFFSET, M.crossLinks(S)); if (e <= sp.xmax) dash(e, C.gold, `rigid estimate ≈ ${fmt(e)}`); else text('no bridges', c.x + c.w - 2, c.y + c.h - 8, { align: 'right', color: C.faint }); }
+    else text('no closed form for this graph: measured only', c.x + c.w - 2, c.y + c.h - 8, { align: 'right', color: C.faint });
+    const tr = V.trail; for (let q = 0; q < tr.length; q++) { ctx.beginPath(); ctx.arc(X(tr[q].x), Y(tr[q].r), 1.6, 0, TAU); ctx.fillStyle = `rgba(143,208,176,${0.12 + 0.5 * q / tr.length})`; ctx.fill(); }
+    const px = X(sp.x), py = Y(S.rbar); ctx.beginPath(); ctx.arc(px, py, 9, 0, TAU); ctx.fillStyle = 'rgba(143,208,176,.2)'; ctx.fill(); ctx.beginPath(); ctx.arc(px, py, 4.5, 0, TAU); ctx.fillStyle = C.green; ctx.fill();
+    const right = px < c.x + c.w - 150; text(`measured r̄ = ${fmt(S.rbar)}`, px + (right ? 12 : -12), py + (py < c.y + 44 ? 19 : -9), { align: right ? 'left' : 'right', color: C.green, font: `500 11px ${MONO}` });
+  }
+
+  /* ── strip: r and total free energy over the last minute ── */
+  function drawStrip() {
+    const s = V.lay.strip, h = V.hist, T = 60, t1 = S.t, half = (s.h - 10) / 2;
+    title('LAST 60 s', s.x - 30, s.y - 14);
+    let fmax = 1e-6; for (const q of h) if (q.F > fmax) fmax = q.F;
+    const rows = [{ key: 'r', max: 1, col: C.green, lab: 'r' }, { key: 'F', max: fmax, col: C.accent, lab: 'ΣF' }];
+    rows.forEach((row, k) => { const y0 = s.y + k * (half + 10), yb = y0 + half; ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s.x, yb + 0.5); ctx.lineTo(s.x + s.w, yb + 0.5); ctx.stroke();
+      ctx.beginPath(); let st = false; for (const q of h) { const x = s.x + s.w * (1 - (t1 - q.t) / T); if (x < s.x) continue; const y = yb - (half - 2) * Math.min(1, q[row.key] / row.max); if (st) ctx.lineTo(x, y); else { ctx.moveTo(x, y); st = true; } } ctx.strokeStyle = row.col; ctx.lineWidth = 1.5; ctx.stroke();
+      text(row.lab, s.x - 6, y0 + half / 2 + 4, { align: 'right', color: row.col }); const last = h.length ? h[h.length - 1][row.key] : NaN;
+      text(row.key === 'F' ? `${fmt(last)} nats (axis to ${fmt(fmax, fmax < 10 ? 2 : 1)})` : fmt(last), s.x + 4, y0 + 11, { color: row.col, font: `500 10.5px ${MONO}` }); });
+  }
+
+  function draw() {
+    const L = V.lay; ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); ctx.fillStyle = '#0d0f12'; ctx.fillRect(0, 0, L.W, L.H);
+    drawField(); drawPolar(); drawMatrix(); drawChart(); drawStrip();
+    if (L.wide) { ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.moveTo(L.field.w + 6.5, 18); ctx.lineTo(L.field.w + 6.5, L.H - 18); ctx.stroke(); }
+  }
+
+  /* ── stepping and sampling ── */
+  function advance(dtReal) {
+    const n = Math.min(Math.round(dtReal * V.speed / S.dt), 8 * V.speed);       // never a long catch-up
+    for (let k = 0; k < n; k++) { M.step(S); sample(); }
+  }
+  function sample() {
+    const t = S.t;
+    if (t - V.lastHist >= 0.1 || t < V.lastHist) { V.lastHist = t; V.hist.push({ t, r: M.order(S).r, F: M.freeEnergy(S).total }); if (V.hist.length > 620) V.hist.shift(); }
+    if (V.mode === 'duet' && (t - V.lastWave >= 0.02 || t < V.lastWave)) { V.lastWave = t; V.wave.push({ t, th: [S.theta[0], S.theta[1]] }); if (V.wave.length > 640) V.wave.shift(); }
+    if (t - V.lastTrail >= 0.4 || t < V.lastTrail) { V.lastTrail = t; V.trail.push({ x: chartSpec().x, r: S.rbar }); if (V.trail.length > 500) V.trail.shift(); }
+    if (V.info && (t - V.lastInfo >= 0.1 || t < V.lastInfo)) { V.lastInfo = t; M.infoSample(S, V.info); }
+  }
+
+  /* ── read-outs ── */
+  const row = (k, v, sub) => `<dt>${k}</dt><dd>${v}</dd>` + (sub ? `<div class="sub">${sub}</div>` : '');
+  function readouts() {
+    const o = M.order(S), F = M.freeEnergy(S), lc = M.lockedCount(S), N = S.N; let e = 0, ne = 0;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (S.kappa[i * N + j] > 0) { e += Math.abs(Math.sin(S.theta[j] - S.theta[i])); ne++; }
+    let h = row('Order parameter r, now', fmt(o.r, 3)) + row('r̄, average over about 8 s', fmt(S.rbar, 3));
+    if (V.mode === 'all') { h += row('Theory for N → ∞, √(1 − K<sub>c</sub>/K)', V.committed ? fmt(M.rTheory(S.K, S.Delta), 3) : 'hidden') + row('Critical coupling K<sub>c</sub> = 2Δ', V.committed ? fmt(M.Kc(S.Delta)) : 'hidden');
+      h += row('Agents at the common frequency', `${lc.n} of ${N}`, V.committed ? `Within 0.05 rad/s of the median. Theory for N → ∞: ${fmt(100 * M.lockedTheory(S.K, S.Delta), 0)}%.` : 'Within 0.05 rad/s of the median frequency.'); }
+    else if (V.mode !== 'duet') h += row('Agents at the common frequency', `${lc.n} of ${N}`, 'Within 0.05 rad/s of the median frequency.');
+    h += row('Precision of one link, κ = K/' + S.g.norm, fmt(S.kin, 3)) + row('Total free energy ΣF', fmt(F.total, 2) + ' nats', 'Above its minimum, which is perfect agreement.') + row('Mean |prediction error|', ne ? fmt(e / ne, 3) : '—', 'Average of |sin(θ<sub>j</sub> − θ<sub>i</sub>)| over links that carry precision.');
+    $('read1').innerHTML = h;
+    if (V.mode === 'duet') { const k12 = S.kappa[1], k21 = S.kappa[2], t = M.twoAgent(S.omega[0], S.omega[1], k12, k21), lag = M.wrap(S.theta[0] - S.theta[1]);
+      $('p2title').textContent = 'The duet';
+      $('read2').innerHTML = row('Lag θ<sub>1</sub> − θ<sub>2</sub>, measured', fmt(lag, 3) + ' rad') + row('Lag when locked, theory', t.locks ? fmt(t.lag, 3) + ' rad' : 'no lock') + row('Frequencies, measured', `${fmt(S.freq[0])}, ${fmt(S.freq[1])}`, 'Average over about 4 s, in rad/s.') + row('Shared frequency Ω, theory', t.locks ? fmt(t.Omega) : '—') +
+        row('κ<sub>12</sub>, agent 1 listening to 2', fmt(k12)) + row('κ<sub>21</sub>, agent 2 listening to 1', fmt(k21)) + row('Prediction error of agent 1', sgn(M.predErr(S, 0, 1), 3)) + row('Prediction error of agent 2', sgn(M.predErr(S, 1, 0), 3)); }
+    else { const g = M.groups(S), pg = M.plvGroups(S, g.label); let s = ''; $('p2title').textContent = 'Groups and boundaries';
+      const nm = c => (V.mode === 'two' ? 'Community ' + 'AB'[c] : 'Group ' + (c + 1));
+      for (let c = 0; c < Math.min(g.count, 4); c++) { const idx = M.members(g.label, c); s += row(`${nm(c)} (${idx.length} agent${idx.length === 1 ? '' : 's'}), r`, fmt(M.order(S, idx).r, 3)); }
+      if (g.count > 4) s += `<div class="sub">and ${g.count - 4} more groups.</div>`;
+      s += `<div class="sub">${V.mode === 'two' ? 'The two communities as built.' : g.count > 1 ? 'Groups are the connected pieces of the graph.' : 'The graph is in one piece. Cut links to split it.'}</div>`;
+      if (g.count > 1) s += row('Phase locking within groups', fmt(pg.within, 3)) + row('Phase locking between groups', fmt(pg.between, 3)); else s += row('Phase locking, mean over pairs', fmt(pg.within, 3));
+      if (V.mode === 'two') { const v = V.infoVal = M.info(V.info), I = V.info, rA = M.order(S, M.members(g.label, 0)).r, rB = M.order(S, M.members(g.label, 1)).r, coh = rA > 0.8 && rB > 0.8;
+        const need = S.D <= 0 ? 'needs noise, D > 0' : v.n < 400 ? `collecting, ${v.n} of 400` : null;
+        s += row('I(interior A ; interior B)', need || fmt(v.mi, 3) + ' nats') + row('I(A ; B | linking agents)', need || (!(I.zA.length && I.zB.length) ? 'no linking agents' : !coh ? 'communities not coherent' : fmt(v.cmi, 3) + ' nats'), `Estimates from the last ${fmt(v.n * 0.1, 0)} s of simulated phases. ${I.A.length} + ${I.B.length} interior agents, ${I.zA.length} + ${I.zB.length} linking agents. The second is a Gaussian estimate.`); }
+      $('read2').innerHTML = s; }
+    liveMaths(o, F);
+  }
+  function liveMaths(o, F) {
+    const N = S.N, th = S.theta; let j = -1; for (let q = 1; q < N; q++) if (S.kappa[q] > 0) { j = q; break; }
+    let nb = 0, sum = 0; for (let q = 0; q < N; q++) if (S.kappa[q] > 0) { nb++; sum += S.kappa[q] * Math.sin(th[q] - th[0]); }
+    if (j < 0) { $('live1').textContent = 'Agent 1 gives no precision to anyone: F₁ = 0.'; }
+    else { const d = M.wrap(th[j] - th[0]), k = S.kappa[j]; $('live1').textContent = `Agent 1 and agent ${j + 1}: κ = ${fmt(k, 3)}, θ${j + 1} − θ₁ = ${fmt(d)} rad, term = ${fmt(k, 3)} × (1 − cos ${fmt(d)}) = ${fmt(k * (1 - Math.cos(d)), 4)}. All ${nb} term${nb === 1 ? '' : 's'}: F₁ = ${fmt(F.Fi[0], 3)} nats. All agents: ΣF = ${fmt(F.total, 2)} nats.`; }
+    const dth = M.deriv(S, th, new Float64Array(N))[0];
+    $('live2').textContent = `Agent 1: ω₁ = ${fmt(S.omega[0])}, precision-weighted errors sum to ${sgn(sum, 3)}, so θ̇₁ = ${fmt(S.omega[0])} ${sum < 0 ? '−' : '+'} ${fmt(Math.abs(sum), 3)} = ${fmt(dth, 3)} rad/s.`;
+    if (S.meanField) { const mf = S.K * o.r * Math.sin(o.psi - th[0]); $('live3').textContent = `r = ${fmt(o.r, 3)}, ψ = ${fmt(o.psi)} rad. For agent 1, K r sin(ψ − θ₁) = ${fmt(S.K)} × ${fmt(o.r, 3)} × ${fmt(Math.sin(o.psi - th[0]), 3)} = ${sgn(mf, 3)}, the same sum as above. ` + (V.mode === 'all' ? (V.committed ? `Δ = ${fmt(S.Delta)} gives K_c = ${fmt(M.Kc(S.Delta))}; at K = ${fmt(S.K)} the curve gives r = ${fmt(M.rTheory(S.K, S.Delta), 3)}; measured r̄ = ${fmt(S.rbar, 3)} with N = ${N}.` : 'Commit a prediction above to see the threshold for the current settings.') : `With two agents the threshold is in equation 4.`); }
+    else $('live3').textContent = `r = ${fmt(o.r, 3)}, ψ = ${fmt(o.psi)} rad. The mean-field form and the threshold apply only when every agent senses every other with equal precision; this graph does not.`;
+    if (V.mode === 'duet') { const k12 = S.kappa[1], k21 = S.kappa[2], t = M.twoAgent(S.omega[0], S.omega[1], k12, k21), dw = S.omega[0] - S.omega[1];
+      $('live4').textContent = `ω₁ − ω₂ = ${fmt(dw)}, κ₁₂ + κ₂₁ = ${fmt(k12)} + ${fmt(k21)} = ${fmt(k12 + k21)}. ` + (t.locks ? `Locked: φ* = asin(${fmt(dw)}/${fmt(k12 + k21)}) = ${fmt(t.lag, 3)} rad, Ω = ${fmt(t.Omega)} rad/s. Measured lag ${fmt(M.wrap(th[0] - th[1]), 3)} rad.` : `|ω₁ − ω₂| is larger, so there is no lock; the phase difference drifts at a mean rate of ${fmt(t.beat, 3)} rad/s.`); }
+    else $('live4').textContent = 'Choose Duet above to see these values live.';
+    if (V.mode === 'two' && V.infoVal) { const v = V.infoVal; $('live5').textContent = S.D <= 0 ? 'With no noise the phases are deterministic and there is nothing to estimate. Set D above zero.' : v.n < 400 ? `Collecting samples: ${v.n} of 400.` : `Over ${v.n} samples: I(a; b) = ${fmt(v.mi, 3)} nats (${fmt(v.mi / Math.LN2, 2)} bits). I(a; b | z) ≈ ${fmt(v.cmi, 3)} nats.`; }
+    else $('live5').textContent = 'Choose Two communities above to see these values live.';
+  }
+
+  /* ── the live sentence ── */
+  function say(s) { $('say').textContent = s; }
+  function category() {
+    if (V.mode === 'duet') { const t = M.twoAgent(S.omega[0], S.omega[1], S.kappa[1], S.kappa[2]); return 'duet-' + (t.locks ? 'lock' : 'drift') + S.gain[0] + S.gain[1]; }
+    if (V.mode === 'two') { const p = M.plvGroups(S, S.g.group); return 'two-' + (p.between > 0.85 ? 'merged' : p.between < 0.4 ? 'apart' : 'mid'); }
+    return V.mode + '-' + (S.rbar > 0.75 ? 'high' : S.rbar > 0.4 ? 'part' : 'low');
+  }
+  function describe() {
+    const N = S.N, r = fmt(S.rbar);
+    if (V.mode === 'duet') { const k12 = S.kappa[1], k21 = S.kappa[2], t = M.twoAgent(S.omega[0], S.omega[1], k12, k21), dw = Math.abs(S.omega[0] - S.omega[1]);
+      if (k12 === 0 && k21 === 0) return 'Neither agent is listening. Each keeps its own rhythm, and the prediction errors are ignored.';
+      if (k12 === 0 || k21 === 0) { const lead = k12 === 0 ? 1 : 2, fol = 3 - lead; return t.locks ? `Agent ${lead} is deaf, so it keeps its own frequency of ${fmt(S.omega[lead - 1])} rad/s. Agent ${fol} still follows it, ${fmt(Math.abs(t.lag))} rad out of step: a leader and a follower.` : `Agent ${lead} is deaf and agent ${fol} cannot keep up alone: its precision of ${fmt(k12 + k21)} is less than the frequency difference of ${fmt(dw)}.`; }
+      return t.locks ? `The two are locked at ${fmt(t.Omega)} rad/s, the mean of their natural frequencies, with a steady lag of ${fmt(Math.abs(t.lag))} rad. The prediction errors are small and constant.` : `Coupling K = ${fmt(S.K)} is below the frequency difference of ${fmt(dw)} rad/s, so the two cannot lock. The prediction errors swing back and forth.`; }
+    if (V.mode === 'two') { const g = S.g.group, rA = fmt(M.order(S, M.members(g, 0)).r), rB = fmt(M.order(S, M.members(g, 1)).r), p = M.plvGroups(S, g), m = M.crossLinks(S);
+      if (m === 0) return `The bridges are cut. Community A (r = ${rA}) and community B (r = ${rB}) each keep a rhythm of their own, and phase locking between them is ${fmt(p.between)}.`;
+      if (p.between > 0.85) return `With bridge precision ${fmt(S.Kb)} the two communities have merged into one rhythm: phase locking between them is ${fmt(p.between)}.`;
+      if (p.between < 0.4) return `Each community is coherent (r = ${rA} and ${rB}), but bridge precision ${fmt(S.Kb)} is too low to hold them together. They drift past each other and the global r̄ is ${r}.`;
+      return `The communities are close to merging or separating: phase locking between them is ${fmt(p.between)} and still changing.`; }
+    const lc = M.lockedCount(S).n, where = V.mode === 'all' ? '' : V.mode === 'ring' ? ' on the ring' : ' in the small-world graph';
+    if (S.rbar > 0.75) return `A shared rhythm has formed${where}: r̄ = ${r}, and ${lc} of ${N} agents run at the common frequency.`;
+    if (S.rbar > 0.4) return `A partial rhythm${where}: r̄ = ${r}. ${lc} of ${N} agents run at a common frequency and the rest keep their own.`;
+    return `No shared rhythm${where}: r̄ = ${r}${V.mode === 'all' ? `, close to the chance level of ${fmt(M.rChance(N))} for ${N} agents` : ''}. Each agent mostly keeps its own frequency.`;
+  }
+  function label() { cv.setAttribute('aria-label', (V.mode === 'duet' ? 'Two agents drawn as dials, each showing the phase it predicts and the phase it hears. ' : `A network of ${S.N} agents drawn as glowing discs whose colour is phase, with a polar plot of phases, a phase-locking matrix and a chart of order against coupling. `) + describe()); }
+  function caption() { $('cap').textContent = V.mode === 'duet' ? 'Filled marker: the phase an agent predicts. Hollow marker: the phase it hears. The red arc between them is its prediction error.' : 'Hue is phase. A link glows in proportion to its precision-weighted prediction error, and goes quiet when its two agents agree.'; }
+
+  /* ── controls ── */
+  function syncControls() {
+    const m = V.mode; document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === m)));
+    $('K').value = V.K; $('Kout').textContent = fmt(V.K); $('Delta').value = V.Delta; $('Dout').textContent = fmt(V.Delta) + ' rad/s'; $('N').value = V.N; $('Nout').textContent = S ? S.N : V.N;
+    $('Kb').value = V.Kb; $('Kbout').textContent = fmt(V.Kb); $('D').value = V.D; $('Dnout').textContent = fmt(V.D, 3); $('predK').value = V.predK; $('predOut').textContent = fmt(V.predK);
+    $('twoCtl').hidden = m !== 'two'; $('duetCtl').hidden = m !== 'duet'; $('predCtl').hidden = m !== 'all'; $('linkCtl').hidden = m === 'duet'; $('Nfield').hidden = m === 'duet';
+    if (S) { $('Knote').textContent = m === 'two' ? `Each link inside a community carries precision K/${S.g.norm} = ${fmt(S.kin, 3)}.` : `Each link carries precision κ = K/${S.g.norm} = ${fmt(S.kin, 3)}.`;
+      $('la').max = $('lb').max = S.N; $('deaf1').setAttribute('aria-pressed', String(S.gain[0] === 0)); $('deaf2').setAttribute('aria-pressed', String(S.N > 1 && S.gain[1] === 0));
+      $('Nnote').textContent = `${M.linkCount(S)} links. Every link is simulated and drawn.`; }
+    $('cut').setAttribute('aria-pressed', String(V.cutState)); $('cut').textContent = V.cutState ? 'Restore the bridges' : 'Cut the bridges';
+    $('commit').disabled = V.committed; $('commit').textContent = V.committed ? 'Committed' : 'Commit prediction'; $('predNote').textContent = V.committed ? 'The theory curve is now shown on the chart.' : 'The theory curve stays hidden until you commit.';
+    $('play').textContent = V.paused ? 'Play' : 'Pause'; $('play').setAttribute('aria-pressed', String(V.paused)); $('speed').textContent = 'Speed ×' + V.speed; $('speed').setAttribute('aria-pressed', String(V.speed > 1));
+    $('sound').textContent = V.sound ? 'Sound: on' : 'Sound: off'; $('sound').setAttribute('aria-pressed', String(V.sound)); caption();
+  }
+  function announce() { V.cat = category(); say(describe()); label(); }
+  function setMode(m, over) { V.mode = m; Object.assign(V, PRESET[m], over || {}); build(false); announce(); refresh(); }
+  function refresh() { readouts(); if (V.paused || !V.visible) draw(); }
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.g)));
+  $('K').addEventListener('input', e => { V.K = +e.target.value; S.K = V.K; M.setCoupling(S); syncControls(); soon(); });
+  $('Delta').addEventListener('input', e => { V.Delta = +e.target.value; S.Delta = V.Delta; M.setFrequencies(S); S.freq.set(S.omega); V.trail = []; syncControls(); soon(); });
+  $('N').addEventListener('input', e => { V.N = +e.target.value; build(false); soon(); });
+  $('Kb').addEventListener('input', e => { V.Kb = +e.target.value; S.Kb = V.Kb; M.setCoupling(S); syncControls(); soon(); });
+  $('D').addEventListener('input', e => { V.D = +e.target.value; S.D = V.D; V.info = M.infoSampler(S, 1200); syncControls(); soon(); });
+  $('predK').addEventListener('input', e => { V.predK = +e.target.value; syncControls(); if (V.paused) draw(); });
+  $('commit').addEventListener('click', () => { V.committed = true; syncControls(); const kc = M.Kc(S.Delta), d = V.predK - kc;
+    say(`You predicted that order would appear at K = ${fmt(V.predK)}. For very many agents the theory puts the threshold at K_c = 2Δ = ${fmt(kc)}${Math.abs(d) < 0.15 ? ', so you were close.' : d > 0 ? ', which is lower than your prediction.' : ', which is higher than your prediction.'} Raise K slowly and compare the green point with the curve.`); refresh(); });
+  $('play').addEventListener('click', () => { V.paused = !V.paused; syncControls(); kick(); });
+  $('speed').addEventListener('click', () => { V.speed = V.speed === 1 ? 3 : 1; syncControls(); });
+  $('scramble').addEventListener('click', () => { V.seed++; const r = M.rng(V.seed); for (let i = 0; i < S.N; i++) S.theta[i] = TAU * r() - Math.PI; M.plvReset(S); S.rbar = M.order(S).r; V.trail = []; if (V.info) V.info = M.infoSampler(S, 1200); say('Every phase has been set at random. Watch whether the same rhythm re-forms.'); V.cat = ''; holdCat = 3; refresh(); });
+  const deaf = i => { S.gain[i] = S.gain[i] ? 0 : 1; M.setCoupling(S); syncControls(); announce(); refresh(); };
+  $('deaf1').addEventListener('click', () => deaf(0)); $('deaf2').addEventListener('click', () => deaf(1));
+  $('cut').addEventListener('click', () => { V.cutState = !V.cutState; for (const [a, b] of S.g.bridges) M.setLink(S, a, b, !V.cutState, 2); V.info = M.infoSampler(S, 1200); syncControls(); announce(); refresh(); });
+  function toggleLink(a, b) { if (a === b || a < 0 || b < 0 || a >= S.N || b >= S.N) return; const on = !S.g.adj[a * S.N + b]; M.setLink(S, a, b, on); if (V.info) V.info = M.infoSampler(S, 1200); syncControls();
+    const g = M.groups(S); say(`${on ? 'Drew' : 'Cut'} the link between agents ${a + 1} and ${b + 1}. The graph now has ${M.linkCount(S)} links${V.mode !== 'two' ? ` in ${g.count} connected piece${g.count === 1 ? '' : 's'}` : ''}.`); label(); refresh(); }
+  $('ltoggle').addEventListener('click', () => toggleLink(Math.round(+$('la').value) - 1, Math.round(+$('lb').value) - 1));
+  cv.addEventListener('click', ev => { if (V.mode === 'duet') return; const b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * V.W / b.width, y = (ev.clientY - b.top) * V.H / b.height;
+    let best = -1, bd = Math.max(V.R + 8, 20); for (let i = 0; i < S.N; i++) { const d = Math.hypot(V.pos[i].x - x, V.pos[i].y - y); if (d < bd) { bd = d; best = i; } }
+    if (best < 0) { if (V.sel >= 0) { V.sel = -1; if (V.paused) draw(); } return; }
+    if (V.sel < 0) { V.sel = best; $('la').value = best + 1; } else if (V.sel === best) V.sel = -1; else { $('lb').value = best + 1; const a = V.sel; V.sel = -1; toggleLink(a, best); }
+    if (V.paused) draw(); });
+  let soonT = 0, holdCat = 0; function soon() { clearTimeout(soonT); soonT = setTimeout(() => { announce(); refresh(); }, 700); if (V.paused) { readouts(); draw(); } }
+  const steps = { 1: () => { V.committed = false; V.predK = 2.5; setMode('all', { K: 0.4, Delta: 0.5, N: 40 }); say('Coupling is K = 0.40 and each agent keeps its own rhythm. Move the gold marker to where you expect order to appear, commit, then raise K slowly.'); },
+    2: () => { setMode('all', { K: 2, Delta: 0.5, N: 40 }); M.run(S, 20); V.hist = []; say('The agents share a rhythm at K = 2.00 with spread Δ = 0.50. Now drag Δ upwards and watch the order parameter.'); },
+    3: () => { setMode('duet', { K: 0.6 }); say('Two agents whose natural frequencies differ by 1.00 rad/s, with K = 0.60. They cannot lock yet. Raise K and watch the red arcs.'); },
+    4: () => { setMode('duet', { K: 3 }); M.run(S, 15); V.wave = []; announce(); say('The pair is locked at the mean of their frequencies. Now press Deafen agent 1.'); },
+    5: () => { setMode('two', { Kb: 0 }); M.run(S, 10); say('Two coherent communities whose rhythms differ by 0.40 rad/s. The bridges carry no precision. Raise the bridge precision slowly.'); },
+    6: () => { setMode('two', { Kb: 1.5 }); M.run(S, 25); announce(); say('The two communities are merged by bridges of precision 1.50. Press Cut the bridges, wait, then restore them.'); } };
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { steps[b.dataset.step](); holdCat = 4; refresh(); stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }));
+
+  /* ── sound: up to eight agents, evenly spaced through the network, each a soft tone that swells as its phase passes zero ── */
+  let ac = null, voices = [], master = null; const RATIOS = [1, 1.5, 2, 2.5, 3, 3.75, 4, 5];
+  function soundOn() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+      if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); voices = RATIOS.map((q, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 110 * q; g.gain.value = 0; o.connect(g); g.connect(master); o.start(); return { g, k }; }); }
+      master.gain.setTargetAtTime(0.5, ac.currentTime, 0.1); return true; } catch (e) { return false; } }
+  function soundFrame() { if (!V.sound || !ac) return; const nv = Math.min(8, S.N), t = ac.currentTime; voices.forEach((v, k) => { let a = 0; if (k < nv && !V.paused) { const i = Math.floor(k * S.N / nv); a = Math.pow(0.5 * (1 + Math.cos(S.theta[i])), 4) * 0.5 / nv / (1 + 0.25 * k); } v.g.gain.setTargetAtTime(a, t, 0.03); }); }
+  $('sound').addEventListener('click', () => { V.sound = !V.sound; if (V.sound) { if (!soundOn()) V.sound = false; } else if (master) master.gain.setTargetAtTime(0, ac.currentTime, 0.05); syncControls();
+    if (V.sound) say(`Sound is on. You hear ${Math.min(8, S.N)} of the ${S.N} agents, evenly spaced through the network. Each tone swells as its agent's phase passes zero, so a shared rhythm is heard as one pulsing chord.`); });
+
+  /* ── frame loop ── */
+  let raf = 0, last = 0, lastRead = 0, lastCat = 0, ft = 16;
+  function frame(now) {
+    raf = 0; if (V.paused || !V.visible || !V.onScreen) { soundFrame(); return; }
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; ft += 0.05 * (dt * 1000 - ft);
+    if (ft > 30 && V.slow < 2 && now > 4000) { V.slow++; ft = 16; layout(); }
+    advance(dt); draw(); soundFrame();
+    if (now - lastRead > 250) { lastRead = now; readouts(); }
+    if (now - lastCat > 1000) { lastCat = now; if (holdCat > 0) holdCat--; else { const c = category(); if (c !== V.cat) { V.cat = c; say(describe()); label(); } } }
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && !V.paused && V.visible && V.onScreen) { last = performance.now(); raf = requestAnimationFrame(frame); } else if (V.paused) { draw(); soundFrame(); } }
+  document.addEventListener('visibilitychange', () => { V.visible = !document.hidden; kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { V.onScreen = es[0].isIntersecting; kick(); }).observe(stage);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); draw(); }, 60); });
+
+  build(false);
+  if (reduced) { M.run(S, 15); for (let k = 0; k < 150; k++) { M.run(S, 0.1); sample(); } V.paused = true; }
+  syncControls(); announce(); readouts(); draw(); kick();
+})();
+</script>
+</body>
+</html>

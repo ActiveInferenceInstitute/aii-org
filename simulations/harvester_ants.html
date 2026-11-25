@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>When to go out — Active Inference Institute</title>
+<meta name="description" content="Watch a colony of red harvester ants decide, with no one in charge, how many foragers to send into the desert, and follow the count inside one waiting ant.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.tut{align-items:start;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
+.left{min-width:0}
+#view{touch-action:pan-y;cursor:pointer}
+.stage .cap{position:static;padding:8px 14px 10px;border-top:1px solid rgba(255,255,255,.1)}
+.stepnav{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.stepnav ol{display:flex;list-style:none;flex:1 1 auto;border:1px solid var(--ink);min-width:0}
+.stepnav li{flex:1 1 0;display:flex}
+.mk{flex:1;min-width:0;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--card);font:600 13.5px/1 var(--sans);color:var(--soft);cursor:pointer;padding:0}
+.stepnav li:last-child .mk{border-right:0}
+.mk.seen{color:var(--ink)}
+.mk:hover{background:var(--wash)}
+.mk[aria-current="step"]{background:var(--accent);color:#fff}
+.stepnav .btn{padding:0 14px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+.panel h2.steptitle{font:400 clamp(23px,2.4vw,28px)/1.15 var(--serif);color:var(--ink);margin:0 0 10px;letter-spacing:0;text-transform:none}
+.steptext p{margin:0 0 .7em;font-size:16px;line-height:1.55}
+.steptext b{color:var(--ink);font-weight:600}
+.steptext [data-step]{display:none}
+.steptext [data-step].on{display:block}
+.pre{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-right:6px}
+.layer{font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);display:inline-block;margin:0 0 10px}
+.steptext p.layer{font-size:10.5px;line-height:1;margin-bottom:10px}
+.layer.two{border-color:var(--blue);color:var(--blue)}
+.chart{display:block;width:100%;touch-action:pan-y}
+#fig{margin:10px 0 6px}
+.figlive{font:400 13px/1.55 var(--sans);color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;overflow-wrap:anywhere}
+.figlive b{color:var(--ink);font-weight:600}
+.panel .controls{margin-top:12px}
+#stepcontrols{margin-bottom:4px}
+[hidden]{display:none!important}
+.panel .seg .btn{padding:0 12px;font-size:11.5px;letter-spacing:.04em}
+.tut aside{min-width:0}
+.panel .seg{max-width:100%;flex-wrap:wrap}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#say{font-size:16px;line-height:1.55}
+h3.label{margin-top:4px}
+.chartcap{font:500 12px/1.4 var(--sans);color:var(--soft);margin:10px 0 2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chartcap i{font-style:normal;color:var(--faint)}
+.read{margin-top:12px;grid-template-columns:1fr auto 1fr auto;gap:6px 14px}
+.read dd{padding-right:10px}
+.instgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.instgrid>div{min-width:0}
+#instruments{margin-top:14px}
+#instruments h2{margin-bottom:0}
+.eq .live{overflow-wrap:anywhere}
+.eq .live b{color:var(--ink);font-weight:600}
+.transport .btn{padding:0 14px}
+.transport .seg .btn{min-width:48px;padding:0 10px}
+.disclose{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);padding:14px 18px;margin-top:22px;max-width:76ch;font:400 15px/1.55 var(--sans);color:var(--text)}
+.prose h3.label{margin-top:18px}
+.tablewrap{overflow-x:auto;margin:10px 0 16px}
+table.t{border-collapse:collapse;font:400 14px/1.45 var(--sans);min-width:520px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 12px 7px 0;text-align:left;vertical-align:top}
+table.t th{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:901px) and (min-height:1000px){ .left{position:sticky;top:10px} }
+@media (max-width:900px){
+  .tut{grid-template-columns:1fr}
+  .left{display:contents}
+  .stepnav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+  .stepnav.away{display:none}
+  .stepnav ol{order:-1;flex:1 1 100%}
+  .stepnav .btn{flex:1 1 0}
+  .transport{margin-top:0;gap:6px}
+  .transport .btn{flex:1 1 auto;padding:0 8px;font-size:11.5px;letter-spacing:.05em}
+  .viewer{background:var(--paper);padding-bottom:8px}
+  .stage .cap{display:none}
+  .foot .wrap{padding-bottom:130px}
+  .viewer{order:0} .tut aside{order:1} .transport{order:2} #instruments{order:3;margin-top:0}
+  .instgrid{grid-template-columns:1fr} .read{grid-template-columns:1fr auto}
+}
+@media (max-width:900px) and (min-height:760px){ .viewer{position:sticky;top:0;z-index:10} }
+
+/* a framed portrait */
+.person{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start;margin:34px 0 30px;padding-top:28px;border-top:1px solid var(--line)}
+.person-frame{padding:12px;background:var(--card);border:1px solid var(--line);position:relative}
+.person-frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--gold);opacity:.55;pointer-events:none}
+.person-frame img{display:block;width:100%;height:auto}
+.person h3{font:400 clamp(24px,2.6vw,30px)/1.2 var(--serif);color:var(--ink);margin:2px 0 4px}
+.person-role{font:500 13.5px/1.4 var(--sans);letter-spacing:.03em;color:var(--accent-deep);margin-bottom:12px}
+.person figcaption p{max-width:58ch;margin-bottom:.8em}
+@media (max-width:640px){.person{grid-template-columns:1fr}.person-frame{max-width:260px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Beyond the Textbook</span><span>Intermediate</span><span>New</span></p>
+    <h1>When to go <em>out</em></h1>
+    <p class="lede">A colony of red harvester ants has no one in charge, yet minute by minute it settles how many foragers to send into the desert. Each forager waiting inside the entrance counts brief meetings with nestmates coming home with seeds, and leaves when it has met enough. Going out costs water. Seeds give water back.</p>
+  </section>
+
+  <section class="bench tut" id="bench" aria-label="Simulation">
+    <div class="left">
+      <div class="viewer" id="viewer">
+        <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A harvester ant nest in the desert seen from above, with a cut-away of the entrance tunnel below it."></canvas><p class="cap" id="cap"></p></div>
+      </div>
+      <nav class="stepnav" id="stepnav" aria-label="Walk-through steps">
+        <button class="btn" id="back" type="button">Back</button>
+        <ol id="markers"></ol>
+        <button class="btn" id="free" type="button" aria-pressed="false">Free play</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+      </nav>
+      <div class="controls transport">
+        <button class="btn" id="run" type="button" aria-pressed="true">Pause</button>
+        <div class="seg" id="speedseg" role="group" aria-label="Speed of the model clock">
+          <button class="btn" type="button" data-sp="1" aria-label="Real time">1×</button><button class="btn" type="button" data-sp="2" aria-label="Twice real time">2×</button><button class="btn" type="button" data-sp="4" aria-label="Four times real time">4×</button><button class="btn" type="button" data-sp="12" aria-label="Twelve times real time">12×</button>
+        </div>
+        <button class="btn" id="removeBtn" type="button" aria-pressed="false">Remove returners</button>
+      </div>
+      <div class="panel" id="instruments">
+        <h2>Instruments</h2>
+        <div class="instgrid">
+          <div><p class="chartcap"><span>Ants per minute at the entrance</span><i>30 s average, 10 min</i></p>
+          <canvas class="chart" id="rates" width="720" height="320" role="img" aria-label=""></canvas></div>
+          <div><p class="chartcap"><span id="tracecap">The count inside one ant</span><i>last 60 s</i></p>
+          <canvas class="chart" id="trace" width="720" height="320" role="img" aria-label=""></canvas></div>
+        </div>
+        <p class="figlive" id="tracelive"></p>
+        <dl class="read">
+          <dt>Waiting in the entrance</dt><dd id="rWait"></dd>
+          <dt>Outside</dt><dd id="rOut"></dd>
+          <dt>Upper line θ (leave)</dt><dd id="rTheta"></dd>
+          <dt>Seeds brought in</dt><dd id="rSeeds"></dd>
+          <dt>Water: repaid − spent</dt><dd id="rWater"></dd>
+          <dt>Model time</dt><dd id="rTime"></dd>
+        </dl>
+      </div>
+    </div>
+    <aside>
+      <div class="panel" id="steppanel">
+        <p class="label" id="stepno">Step 1 of 7</p>
+        <h2 class="steptitle" id="steptitle" tabindex="-1">Dawn at the nest</h2>
+        <div class="steptext" id="steptext">
+          <div data-step="1">
+            <p>This is the nest of a colony of <b>red harvester ants</b>, <i>Pogonomyrmex barbatus</i>, in the desert of the American south-west. The upper picture is the mound at first light. The strip below it is a <b>cut-away</b>: the entrance tunnel and the chamber just inside, where foragers wait.</p>
+            <p><span class="pre">Predict</span>No ant gives orders, and none can see how much food is out there. Will the stream of foragers leaving stay as thin as it is now, or grow?</p>
+            <p><span class="pre">See</span>A few ants leave on their own. When they come back with seeds, they touch antennae with ants that are waiting, and more of those leave. The chart counts ants coming <b>in</b> and going <b>out</b> each minute. Watch the two lines rise together.</p>
+          </div>
+          <div data-step="2">
+            <p class="layer">Layer 1 · published model</p>
+            <p>Davidson and colleagues (2016) filmed foragers in the entrance chamber and described each one with a single number, its <b>decision state</b> <i>s</i>. Every antennal contact with a returning forager adds a fixed amount <i>k</i>. Between contacts <i>s</i> slides down at a steady rate. At the upper line the ant leaves to forage. At the lower line it gives up and walks back into the deeper nest.</p>
+            <p><span class="pre">Do</span>Click a waiting ant in the cut-away, or let the page pick one. Its trace is drawn below: each green tick is a contact you can also see in the tunnel.</p>
+            <p><span class="pre">Predict</span>From the contact rate printed under the trace, will this ant more probably leave or go back down? The page works out the odds, and the average wait, from the model's equation.</p>
+          </div>
+          <div data-step="3">
+            <p class="layer">Layer 1 · published experiment</p>
+            <p>In field experiments, Gordon and colleagues have kept returning foragers from reaching the nest for a few minutes. Gordon, Holmes and Nacu (2008) reported that foraging usually fell within two to three minutes and recovered within five.</p>
+            <p><span class="pre">Predict</span>The ants inside cannot know why their nestmates have stopped arriving. What will the ants waiting in the tunnel do, and how soon?</p>
+            <p><span class="pre">Do</span>Click the mound, or press <b>Remove returners</b>. Returning ants are lifted into the tray. Leave it for two minutes of model time, then click again to let them go.</p>
+            <p><span class="pre">See</span>With no contacts, every count slides down. Waiting ants turn back into the nest and the outgoing line drops.</p>
+          </div>
+          <div data-step="4">
+            <p class="layer">Layer 1 · published feedback</p>
+            <p>A harvester ant almost always keeps searching until it finds a seed. So how quickly foragers return is a measure of how much food there is. More food means quicker returns, more contacts in the tunnel, and more ants sent out. Prabhakar, Dektar and Gordon (2012) showed that a rule of this kind reproduces the outgoing rates seen in the field, with no map and no trail.</p>
+            <p><span class="pre">Predict</span>Make food three times as plentiful. The ants in the tunnel are told nothing. Which line on the chart moves first?</p>
+            <p><span class="pre">Do</span>Move the food slider and wait a minute or two of model time. Then make food scarce.</p>
+          </div>
+          <div data-step="5">
+            <p class="layer">Layer 1 · published ecology</p>
+            <p>An ant outside loses water, faster when the air is dry. It gets water back from the fats in the seeds it eats. So a trip is a bet: water spent now against water repaid by a seed. Gordon, Dektar and Pinter-Wollman (2013) found that each returning forager stimulates more ants to go out when humidity is higher.</p>
+            <p><span class="pre">Predict</span>Make the air dry. Will the colony send fewer foragers, the same number, or more?</p>
+            <p><span class="pre">Do</span>Lower the humidity. In this model, dry air raises the upper line that an ant's count must reach. How far it rises is worked out in the next step.</p>
+            <p><span class="pre">See</span>The water balance under the chart. On a dry day each trip costs more water than its seed repays, and the colony that holds back loses less.</p>
+          </div>
+          <div data-step="6">
+            <p class="layer two">Layer 2 · an active inference reading</p>
+            <p>This step is an interpretation made for this page. A waiting ant can be read as <b>inferring</b> something it cannot see: is there food out there worth the water? Each contact is an observation. If contacts arrive at one rate when food is rich and a lower rate when it is poor, Bayes' rule gives the odds exactly: they jump up at each contact and slide down steadily while nothing happens. That is the published model's shape, without its noise.</p>
+            <p><span class="pre">Do</span>Turn the noise off. The blue line, the exact log-odds, and the dark line, the published count, become one line.</p>
+            <p><span class="pre">See</span>The figure shows how much lower the <b>expected free energy</b> of going is than that of waiting, for each belief. Where it crosses the violet line, "go" becomes the more probable policy. That crossing is the upper line of the trace. Lower the humidity and it moves.</p>
+          </div>
+          <div data-step="7">
+            <p class="layer two">Layer 2 · suggestive, not established</p>
+            <p>Friedman and colleagues (2018) fed dopamine to foragers in the field. Treated ants made more foraging trips than their nestmates; ants given an inhibitor of dopamine synthesis made fewer. In active inference, dopamine is proposed to signal the <b>precision</b> γ of beliefs about what to do. Here a higher γ lets "go" win at weaker evidence.</p>
+            <p><span class="pre">Do</span>Treat a quarter of the foragers: their γ is multiplied by the factor you set. They are marked in violet. Trips per ant are counted for both groups.</p>
+            <p><span class="pre">Then</span>Run a week for two colonies that differ only in γ. Count water and seeds, day by day.</p>
+            <p>The 2018 study did not test an active inference model. The match in direction is suggestive only.</p>
+          </div>
+          <div data-step="8">
+            <p>Everything is unlocked. Some things to try: remove returners on a humid day and on a dry one; set the noise to zero and food to its lowest; find the humidity at which this colony stops foraging altogether; run a dry week.</p>
+            <p>The numbers that set the scene (how long a trip lasts, how much water it costs) are settings chosen so that a foraging cycle fits on a screen. They are listed under the mathematics.</p>
+          </div>
+        </div>
+        <div class="controls" id="stepcontrols">
+          <div class="picker" data-steps="2 6 8"><button class="btn primary" type="button" id="pick">Pick a waiting ant</button></div>
+          <div class="field" data-steps="4 8"><label for="food">Food in the desert <output id="foodO"></output></label><input type="range" id="food" min="0.3" max="3" step="0.1" value="1"><small>1 is an ordinary day. The mean search for a seed lasts 90 s divided by this (a setting).</small></div>
+          <div class="field" data-steps="5 6 7 8"><label for="hum">Humidity <output id="humO"></output></label><input type="range" id="hum" min="0.05" max="0.95" step="0.05" value="0.5"><small>0 is bone dry, 1 is saturated air.</small></div>
+          <div class="field" data-steps="6 8"><label for="noise">Noise in the count, σ <output id="noiseO"></output></label><input type="range" id="noise" min="0" max="0.35" step="0.01" value="0.2"><small>The four published fits have σ from 0.21 to 0.35.</small></div>
+          <div class="field" data-steps="7 8"><label for="gam">Policy precision γ of this colony <output id="gamO"></output></label><input type="range" id="gam" min="0.5" max="2" step="0.05" value="1"><small>Higher: "go" wins at weaker evidence.</small></div>
+          <div class="field" data-steps="7 8"><label for="tf">Treatment: γ multiplied by <output id="tfO"></output></label><input type="range" id="tf" min="0.5" max="2.5" step="0.1" value="1.5"><small>Below 1 stands for the inhibitor.</small></div>
+          <div class="picker" data-steps="7 8"><button class="btn" type="button" id="treat" aria-pressed="false">Treat a quarter</button></div>
+          <div class="field" data-steps="7 8"><label for="gamB">γ of the second colony <output id="gamBO"></output></label><input type="range" id="gamB" min="0.5" max="2" step="0.05" value="0.7"><small>The first colony uses the γ above.</small></div>
+          <div class="picker" data-steps="7 8"><div class="seg" id="weekseg" role="group" aria-label="Week to run"><button class="btn" type="button" data-w="mixed">Mixed week</button><button class="btn" type="button" data-w="dry">Dry week</button><button class="btn" type="button" data-w="humid">Humid week</button></div></div>
+          <div class="picker" data-steps="8"><div class="seg" id="figseg" role="group" aria-label="Figure"><button class="btn" type="button" data-f="5">Threshold</button><button class="btn" type="button" data-f="6">Inference</button><button class="btn" type="button" data-f="7">Week</button></div><button class="btn" type="button" id="dawn">New morning</button></div>
+        </div>
+        <canvas class="chart" id="fig" width="720" height="440" role="img" aria-label=""></canvas>
+        <p class="figlive" id="figlive"></p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <p class="disclose">This page is an educational illustration made by the Active Inference Institute. It presents field research from Deborah M. Gordon's laboratory at Stanford University, including the doctoral research of Daniel Ari Friedman, now at the Institute. It has not been reviewed by the authors of the studies it draws on. Where it reports their findings it gives their numbers and a source. Where it goes beyond them it says so.</p>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Starve the tunnel.</b> Predict how long the outgoing stream lasts once returners stop arriving. Then remove them for two minutes at four times real speed and read the outgoing line.<br><button class="btn" type="button" data-try="remove">Set it up for me</button></div></li>
+      <li><div><b>A good seed year.</b> Predict which rises first when food triples: ants coming in, or ants going out. Then triple it.<br><button class="btn" type="button" data-try="rich">Set it up for me</button> <button class="btn" type="button" data-try="poor">Now make food scarce</button></div></li>
+      <li><div><b>Take the noise away.</b> Predict what is left of the difference between the published count and the exact log-odds when σ is zero.<br><button class="btn" type="button" data-try="quiet">Set it up for me</button></div></li>
+      <li><div><b>The dry day.</b> Predict whether this colony will forage at all at a humidity of 0.15. Then look at the upper line and the water balance.<br><button class="btn" type="button" data-try="dry">Set it up for me</button> <button class="btn" type="button" data-try="humid">Now a humid day</button></div></li>
+      <li><div><b>Does restraint pay?</b> Predict which of two colonies ends a dry week with more water: the one that goes out readily, or the one that holds back. Then predict a humid week.<br><button class="btn" type="button" data-try="dryweek">Run a dry week</button> <button class="btn" type="button" data-try="humidweek">Run a humid week</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The model has two layers, and they are kept apart. <b>Layer 1</b> is published ethology: the decision model of a single forager, the feedback between returning and outgoing foragers, and the water cost of a trip. <b>Layer 2</b> is an active inference reading of the same decision, made for this page. It supplies one thing to the running model: where the upper line sits as humidity and policy precision change.</p>
+
+      <h3 class="label">Layer 1 · the count inside one ant</h3>
+      <div class="eq"><span class="name">Davidson et al. (2016), equation 2</span>
+        <math display="block"><mrow><mi>d</mi><mi>s</mi><mo>=</mo><mrow><mo>(</mo><mi>d</mi><mo>+</mo><mi>k</mi><munder><mo>∑</mo><mi>j</mi></munder><mi>δ</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mspace width=".2em"/><mi>d</mi><mi>η</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eq1"></span></div>
+      <p><i>s</i> is the decision state of a waiting ant. Each contact, at time <i>t<sub>j</sub></i>, adds <i>k</i>, the interaction sensitivity. Between contacts <i>s</i> moves at the constant bias rate, which the paper writes γ and this page writes <i>d</i>, because γ is needed below for precision. η is a Wiener process (accumulating random noise) of amplitude σ. The ant leaves to forage when <i>s</i> reaches the upper line θ and returns to the deeper nest when <i>s</i> reaches −1. In the paper the upper line is fixed at 1. The bias here is constant; it is not a leak proportional to <i>s</i>. The authors note that a model with a leak might fit as well.</p>
+
+      <div class="eq"><span class="name">Mean time to decide, and the chance of leaving (first passage)</span>
+        <math display="block"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>T</mi><mo>″</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>d</mi><mspace width=".15em"/><msup><mi>T</mi><mo>′</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>r</mi><mo>[</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>k</mi><mo>)</mo><mo>−</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>T</mi><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>≥</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>
+        <span class="live" id="eq2"></span></div>
+      <p>If contacts arrive as a Poisson process of rate <i>r</i>, the mean time <i>T</i>(<i>s</i>) until an ant starting at <i>s</i> reaches either line obeys this equation. The same equation with 0 on the right and <i>u</i>(<i>s</i> ≥ θ) = 1 gives <i>u</i>, the probability of leaving. The page solves both on a grid and prints them beside what the colony on the stage has just done. An ant that gives up rests in the deeper nest for a mean of <i>T</i><sub>deep</sub> and tries again, so the mean time from first arriving to leaving is (<i>T</i> + (1 − <i>u</i>)·<i>T</i><sub>deep</sub>)/<i>u</i>. The mean drift of <i>s</i> is <i>d</i> + <i>k</i>·<i>r</i>: above the rate <i>r</i>* = −<i>d</i>/<i>k</i> the count climbs on average, below it the count falls.</p>
+
+      <h3 class="label">Layer 1 · water</h3>
+      <div class="eq"><span class="name">Water balance of one trip (settings, in units of the water one seed repays)</span>
+        <math display="block"><mrow><mi mathvariant="normal">Δ</mi><mtext>water</mtext><mo>=</mo><mi>g</mi><mo>−</mo><mi>w</mi><mo>(</mo><mi>h</mi><mo>)</mo><mspace width=".15em"/><msub><mi>T</mi><mtext>trip</mtext></msub><mo>,</mo><mspace width="1em"/><mi>w</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><msub><mi>w</mi><mi>d</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>w</mi><mi>h</mi></msub><mi>h</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eq6"></span></div>
+      <p>An ant outside loses water at the rate <i>w</i>, which falls as humidity <i>h</i> rises. A seed repays <i>g</i>. A trip lasts the walk out and back plus a search whose length is random with mean 90 s divided by the food setting. A trip shorter than <i>T</i>* = <i>g</i>/<i>w</i>(<i>h</i>) repays its water. The form of <i>w</i>(<i>h</i>) and its numbers are settings of this page, not measurements.</p>
+
+      <h3 class="label">Layer 2 · the same count as Bayesian evidence</h3>
+      <div class="eq"><span class="name">Log posterior odds for Poisson contacts at one of two rates</span>
+        <math display="block"><mrow><mi>L</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mfrac><mrow><mi>P</mi><mo>(</mo><mtext>rich</mtext><mo>∣</mo><mtext>contacts</mtext><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mtext>poor</mtext><mo>∣</mo><mtext>contacts</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><mo>+</mo><mi>n</mi><mspace width=".15em"/><mi>ln</mi><mfrac><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>λ</mi><mn>0</mn></msub></mfrac><mo>−</mo><mo>(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>0</mn></msub><mo>)</mo><mspace width=".15em"/><mi>t</mi></mrow></math>
+        <span class="live" id="eq3"></span></div>
+      <p>Suppose the ant entertains two hypotheses: food is rich and contacts come at rate λ<sub>1</sub>, or food is poor and they come at the lower rate λ<sub>0</sub>. After <i>n</i> contacts in a time <i>t</i>, the probability of what it has experienced is proportional to λ<sup><i>n</i></sup>e<sup>−λ<i>t</i></sup> under either rate. Dividing one by the other and taking logarithms gives the line above. Each contact adds ln(λ<sub>1</sub>/λ<sub>0</sub>). Each second without a contact subtracts λ<sub>1</sub> − λ<sub>0</sub>: silence is evidence too. This is the published equation without its noise term, with <i>L</i> = <i>L</i><sub>0</sub> + <i>B</i><sub>u</sub>·<i>s</i>, <i>k</i> = ln(λ<sub>1</sub>/λ<sub>0</sub>)/<i>B</i><sub>u</sub> and <i>d</i> = −(λ<sub>1</sub> − λ<sub>0</sub>)/<i>B</i><sub>u</sub>, where <i>B</i><sub>u</sub> is the number of nats in one unit of <i>s</i>. The exact Bayesian drift is constant, as the published bias is. A leaky integrator, whose decay is proportional to its level, would not be exact for this problem. Davidson and colleagues did not present their model as Bayesian and wrote that they did not attempt to define an optimal response for a single ant; the reading is this page's.</p>
+
+      <h3 class="label">Layer 2 · go or wait</h3>
+      <div class="eq"><span class="name">Expected free energy of a policy, one step ahead (textbook eq. 2.6 form: risk + ambiguity)</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo><mo>+</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi mathvariant="normal">H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow></math>
+        <span class="live" id="eq4"></span></div>
+      <p>A <b>policy</b> π is a course of action: here, go or wait. The outcomes <i>o</i> of going are <i>ahead</i> (the trip repays its water) or <i>behind</i> (it does not); the outcome of waiting is <i>none</i>. <i>Q</i>(<i>o</i> | π) is what the ant expects to observe under each policy, given its belief about food. <i>P</i>(<i>o</i>) holds its preferences: it prefers ahead to none, and none to behind. The first term, <b>risk</b>, is how far the expected outcomes are from the preferred ones. The second, <b>ambiguity</b>, is how uncertain the outcome remains even if the state were known. The probabilities of ahead and behind come from the water equation above, so humidity enters here. Lower <i>G</i> is better.</p>
+
+      <div class="eq"><span class="name">Policy posterior, precision, and the bound it implies</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi>E</mi><mo>−</mo><mi>γ</mi><mspace width=".1em"/><mi>G</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mtext>go when</mtext><mspace width=".4em"/><mi>G</mi><mo>(</mo><mtext>wait</mtext><mo>)</mo><mo>−</mo><mi>G</mi><mo>(</mo><mtext>go</mtext><mo>)</mo><mo>&gt;</mo><mfrac><mi>e</mi><mi>γ</mi></mfrac></mrow></math>
+        <span class="live" id="eq5"></span></div>
+      <p>σ here is the softmax function. <i>E</i> is a prior over policies, a habit: it favours waiting by <i>e</i> nats. γ is the <b>precision</b> of beliefs about policies, the quantity that active inference associates with dopamine (Schwartenbeck et al. 2015; Friston et al. 2017). The ant goes when "go" is the more probable policy. Because <i>G</i>(wait) − <i>G</i>(go) rises with the belief that food is rich, this is a bound on the log-odds, <i>B</i>(<i>h</i>, γ), and so an upper line for the count: θ(<i>h</i>, γ) = (<i>B</i>(<i>h</i>, γ) − <i>L</i><sub>0</sub>)/<i>B</i><sub>u</sub>, scaled so that θ = 1 at humidity 0.5 and γ = 1. Raising γ shrinks <i>e</i>/γ, so less evidence is needed. When no belief is enough, θ is infinite and no ant leaves.</p>
+      <blockquote>In a sense, striatal dopamine can be thought of as modulating the balance between inferring what to do and what not to do (Parr 2020).<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 5, p. 94. Written about the basal ganglia of vertebrates, which ants do not have.</cite></blockquote>
+
+      <h3 class="label">Settings of this page</h3>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Quantity</th><th>Value</th><th>Where it comes from</th></tr></thead><tbody id="settings"></tbody></table></div>
+      <p class="note">The model's tests are in <code>simulations/tests/harvester_ants.test.js</code>. They check the log-odds formula against brute-force Bayes, the first-passage analysis against an independent simulation, the expected free energy identities, and the behaviours claimed on this page.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Red harvester ants forage for scattered seeds that one ant can carry, and foragers are not sent out by pheromone trails. The rate at which foragers leave the nest depends on the rate at which foragers return with food. This was shown by keeping returning foragers from the nest for a few minutes (Gordon, Holmes &amp; Nacu 2008; Prabhakar, Dektar &amp; Gordon 2012; Gordon, Dektar &amp; Pinter-Wollman 2013). Colonies differ in how readily they adjust (Gordon, Guetz, Greene &amp; Holmes 2011). The intervals between returning foragers are well described by a Poisson process (Prabhakar, Dektar &amp; Gordon 2012).</p>
+        <p>The link is made inside the entrance, by brief antennal contacts. Pinter-Wollman and colleagues (2013) reported that a forager left the nest 3–8 s after a substantial increase in its interactions with returning foragers, and that when returns were interrupted for more than 4–5 min, waiting foragers went deeper into the nest. Greene, Pinter-Wollman and Gordon (2013) found that the combined odours of a forager's cuticular hydrocarbons and of seeds are needed to stimulate foraging.</p>
+        <p>Davidson and colleagues (2016) tracked individual ants in the entrance chamber. Ants that left to forage tended to have met returning foragers at a higher rate than ants that went back down. Their decision model, used on this page, reproduced the main trends. They state that the data do not tightly constrain its parameters or its form.</p>
+        <p>Colonies differ, and the differences last. Gordon (2013) reported that colonies with more offspring colonies tended to forage less when conditions were dry and showed relatively stable foraging when it was more humid, and that colonies which did not forage at all on many days survived as long as those that foraged more regularly. Gordon, Dektar and Pinter-Wollman (2013) found that the effect of each returning forager on the outgoing rate increases with humidity.</p>
+        <p>Friedman and colleagues (2018) gave foragers dopamine by mouth, which raised brain dopamine 2.67-fold at the dose used in the field. Treated foragers made on average 20.5% more trips than control-treated nestmates in 2016 and 10.3% more in 2017, in the same nine colonies. Foragers given 3-iodotyrosine, an inhibitor of dopamine synthesis, made 19.1% fewer. Colonies that reduced foraging more strongly in dry conditions were more responsive to dopamine. Friedman and colleagues (2020) found that differences among colonies in gene expression in forager brains were associated with the sensitivity of foraging to humidity and with the ratio of dopamine to serotonin in forager brains.</p>
+        <p>The proposal that dopamine reports the precision of beliefs about policies comes from work on vertebrates (Schwartenbeck et al. 2015; Friston et al. 2017). Friedman and colleagues (2021) built an active inference model of ant colony foraging for a different task, trail formation in a T-maze, and suggested that learning of precision would be worth simulating in ant colonies.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p><b>The reading in layer 2 is this page's.</b> None of the field studies tested an active inference model. That dopamine increases trips in the field and that higher policy precision increases trips in this model agree in direction; no more is claimed. Friedman and colleagues (2018) offer several other accounts of their result, among them that dopamine changes an ant's sensitivity to contacts or its perception of its own state.</p>
+        <p><b>How humidity enters is an assumption.</b> The published decision model has a fixed upper line. Davidson and colleagues suggest that conditions may shift the interaction sensitivity or the bias. Here humidity moves the upper line instead, by the expected free energy calculation, and the lower line stays put. The floor of 0.25 on the upper line is a setting.</p>
+        <p><b>Time and size are compressed.</b> A trip here lasts about two minutes so that the feedback can be watched. The ants are drawn several times too large for the mound, which in the field is one to two metres across (Sturgis, Greene &amp; Gordon 2011). There are 220 foragers; colonies have thousands. The light changes through the morning, but only humidity changes the water cost.</p>
+        <p><b>Much of the biology is absent.</b> Patrollers, who go out first and set the day's directions (Greene &amp; Gordon 2007). Neighbouring colonies. Temperature. The spatial clustering of contacts in the chamber. Differences between individual ants. Serotonin, tyramine and octopamine. The water model is a sketch: one rate, one seed value.</p>
+        <p><b>The ant's model of the world is minimal.</b> Two hypotheses about food, one step of planning, fixed preferences. Contacts in the colony on the stage are not exactly Poisson, since returns come in bursts after a removal. The published model includes noise that the Bayesian quantity does not have.</p>
+        <p><b>What did not come out.</b> In the field, foraging usually fell within two to three minutes of a removal. Here it falls within about one, because the published bias rate empties an ant's count in roughly half a minute. Restraint pays in water on dry days in this model and costs water on humid days; over a mixed week the readier colony can end ahead. Raising γ beyond about one and a half times its starting value added few further trips in the tests. The model has no offspring colonies and says nothing about reproductive success.</p>
+        <p>The free energy principle is a modelling framework. This page is an illustration of it and is not evidence for it.</p>
+      </div>
+    </div>
+    <figure class="person" id="researcher">
+      <div class="person-frame"><img src="../assets/v2/daniel_friedman.jpg" alt="Daniel Ari Friedman in the field, wearing a sun hat, with desert mountains behind him" width="640" height="800" loading="lazy"></div>
+      <figcaption>
+        <p class="label">The researcher</p>
+        <h3>Daniel Ari Friedman</h3>
+        <p class="person-role">President &amp; Treasurer, Board of Directors, Active Inference Institute</p>
+        <p>Daniel Friedman studied colonies of the red harvester ant for his doctorate in the Department of Biology at Stanford University (2019). His thesis is titled “Behavioral, physiological, and transcriptomic variation among colonies of the red harvester ant (<i>Pogonomyrmex barbatus</i>)”. With colleagues he reported that brain dopamine affects how often foragers leave the nest (2018), and he is first author of “Active Inferants” (2021), which treats ant colony behaviour as active inference.</p>
+        <p class="note"><a href="../pages/bod.html">Board of Directors</a> · <a href="https://purl.stanford.edu/pb813wm1484" target="_blank" rel="noopener">Thesis record at Stanford</a></p>
+      </figcaption>
+    </figure>
+    <ul class="sources">
+      <li>Davidson, J. D., Arauco-Aliaga, R. P., Crow, S., Gordon, D. M., &amp; Goldman, M. S. (2016). Effect of interactions between harvester ants on forager decisions. <i>Frontiers in Ecology and Evolution</i>, 4, 115. <a href="https://doi.org/10.3389/fevo.2016.00115">doi:10.3389/fevo.2016.00115</a></li>
+      <li>Friedman, D. A., Pilko, A., Skowronska-Krawczyk, D., Krasinska, K., Parker, J. W., Hirsh, J., &amp; Gordon, D. M. (2018). The role of dopamine in the collective regulation of foraging in harvester ants. <i>iScience</i>, 8, 283–294. <a href="https://doi.org/10.1016/j.isci.2018.09.001">doi:10.1016/j.isci.2018.09.001</a></li>
+      <li>Friedman, D. A. (2019). <i>Behavioral, physiological, and transcriptomic variation among colonies of the red harvester ant (Pogonomyrmex barbatus)</i>. PhD thesis, Stanford University. <a href="https://purl.stanford.edu/pb813wm1484">purl.stanford.edu/pb813wm1484</a></li>
+      <li>Friedman, D. A., York, R. A., Hilliard, A. T., &amp; Gordon, D. M. (2020). Gene expression variation in the brains of harvester ant foragers is associated with collective behavior. <i>Communications Biology</i>, 3, 100. <a href="https://doi.org/10.1038/s42003-020-0813-8">doi:10.1038/s42003-020-0813-8</a></li>
+      <li>Friedman, D. A., Tschantz, A., Ramstead, M. J. D., Friston, K., &amp; Constant, A. (2021). Active Inferants: an active inference framework for ant colony behavior. <i>Frontiers in Behavioral Neuroscience</i>, 15, 647732. <a href="https://doi.org/10.3389/fnbeh.2021.647732">doi:10.3389/fnbeh.2021.647732</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i>, 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Gordon, D. M. (2013). The rewards of restraint in the collective regulation of foraging by harvester ant colonies. <i>Nature</i>, 498, 91–93. <a href="https://doi.org/10.1038/nature12137">doi:10.1038/nature12137</a></li>
+      <li>Gordon, D. M., Dektar, K. N., &amp; Pinter-Wollman, N. (2013). Harvester ant colony variation in foraging activity and response to humidity. <i>PLoS ONE</i>, 8(5), e63363. <a href="https://doi.org/10.1371/journal.pone.0063363">doi:10.1371/journal.pone.0063363</a></li>
+      <li>Gordon, D. M., Guetz, A., Greene, M. J., &amp; Holmes, S. (2011). Colony variation in the collective regulation of foraging by harvester ants. <i>Behavioral Ecology</i>, 22(2), 429–435. <a href="https://doi.org/10.1093/beheco/arq218">doi:10.1093/beheco/arq218</a></li>
+      <li>Gordon, D. M., Holmes, S., &amp; Nacu, S. (2008). The short-term regulation of foraging in harvester ants. <i>Behavioral Ecology</i>, 19(1), 217–222. <a href="https://doi.org/10.1093/beheco/arm125">doi:10.1093/beheco/arm125</a></li>
+      <li>Greene, M. J., &amp; Gordon, D. M. (2007). How patrollers set foraging direction in harvester ants. <i>The American Naturalist</i>, 170(6), 943–948. <a href="https://doi.org/10.1086/522843">doi:10.1086/522843</a></li>
+      <li>Greene, M. J., Pinter-Wollman, N., &amp; Gordon, D. M. (2013). Interactions with combined chemical cues inform harvester ant foragers' decisions to leave the nest in search of food. <i>PLoS ONE</i>, 8(1), e52219. <a href="https://doi.org/10.1371/journal.pone.0052219">doi:10.1371/journal.pone.0052219</a></li>
+      <li>Lighton, J. R. B., &amp; Feener, D. H. (1989). Water-loss rate and cuticular permeability in foragers of the desert ant <i>Pogonomyrmex rugosus</i>. <i>Physiological Zoology</i>, 62(6), 1232–1256. <a href="https://doi.org/10.1086/physzool.62.6.30156211">doi:10.1086/physzool.62.6.30156211</a> (A related species. Cited here as Friedman et al. 2018 cite it, for water loss being faster in dry air.)</li>
+      <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Pinter-Wollman, N., Bala, A., Merrell, A., Queirolo, J., Stumpe, M. C., Holmes, S., &amp; Gordon, D. M. (2013). Harvester ants use interactions to regulate forager activation and availability. <i>Animal Behaviour</i>, 86(1), 197–207. <a href="https://doi.org/10.1016/j.anbehav.2013.05.012">doi:10.1016/j.anbehav.2013.05.012</a></li>
+      <li>Prabhakar, B., Dektar, K. N., &amp; Gordon, D. M. (2012). The regulation of ant colony foraging activity without spatial information. <i>PLoS Computational Biology</i>, 8(8), e1002670. <a href="https://doi.org/10.1371/journal.pcbi.1002670">doi:10.1371/journal.pcbi.1002670</a></li>
+      <li>Schwartenbeck, P., FitzGerald, T. H. B., Mathys, C., Dolan, R., &amp; Friston, K. (2015). The dopaminergic midbrain encodes the expected certainty about desired outcomes. <i>Cerebral Cortex</i>, 25(10), 3434–3445. <a href="https://doi.org/10.1093/cercor/bhu159">doi:10.1093/cercor/bhu159</a></li>
+      <li>Sturgis, S. J., Greene, M. J., &amp; Gordon, D. M. (2011). Hydrocarbons on harvester ant (<i>Pogonomyrmex barbatus</i>) middens guide foragers to the nest. <i>Journal of Chemical Ecology</i>, 37(5), 514–524. <a href="https://doi.org/10.1007/s10886-011-9947-y">doi:10.1007/s10886-011-9947-y</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework, and it has not been reviewed by the authors of the studies it draws on.</span>
+  <span><a href="../pages/simulations.html">All simulations</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────────────────────────────────────────────────────────────────────────────
+   HARVESTER-ANT MODEL. No DOM. Two layers, kept apart in the code as on the page.
+
+   LAYER 1 — published ethology of Pogonomyrmex barbatus.
+   (a) The single forager, after Davidson, Arauco-Aliaga, Crow, Gordon & Goldman (2016), eq. 2:
+           ds = dt·( d + k·Σ_j δ(t − t_j) ) + σ·dη(t)
+       s is the decision state of an ant waiting in the entrance chamber; each contact with a returning
+       forager adds k; between contacts s drifts at the constant bias rate d (the paper writes γ; this
+       page keeps γ for the precision of policy beliefs); η is a Wiener process. The ant leaves to forage
+       when s ≥ θ and returns to the deeper nest when s ≤ −1. In the paper θ = 1. Contacts are a Poisson
+       process (their Fig. S2; Prabhakar, Dektar & Gordon 2012 for arrivals at the nest).
+       NOTE: this published model has a CONSTANT bias, not a proportional leak. The paper says a model
+       "including leak" might fit as well; it did not fit one.
+   (b) The colony loop (Gordon, Holmes & Nacu 2008; Gordon et al. 2011; Prabhakar et al. 2012;
+       Pinter-Wollman et al. 2013): foragers that find a seed return; inside the entrance they meet
+       waiting foragers; contacts make waiting foragers leave. Here a returner walks through the entrance
+       chamber in tauC seconds and touches each waiting ant it passes with probability pc.
+   (c) Water (Lighton & Feener 1989; Gordon 2013): an ant outside loses water at a rate that is higher
+       when the air is drier; the fats in a seed give water back. Units: 1 = the water one seed repays.
+       The numbers for (b) and (c) are SETTINGS chosen so that a foraging cycle fits on a screen; they are
+       not measurements.
+
+   LAYER 2 — an active inference reading (interpretation; made for this page; not in the papers above).
+   (d) Sequential Bayes for Poisson contacts. Two hypotheses: food is rich (contacts at rate λ1) or poor
+       (rate λ0 < λ1). For n contacts at times t_1..t_n in (0,t] the likelihood under rate λ is
+       λ^n·exp(−λt), so the log posterior odds are
+           L(t) = L0 + n·ln(λ1/λ0) − (λ1 − λ0)·t.
+       That is: a jump of ln(λ1/λ0) at each contact and a constant downward drift (λ1 − λ0) between
+       contacts: the evidence carried by "no contact yet". This has exactly the form of (a) without noise:
+           L = L0 + Bu·s,   k = ln(λ1/λ0)/Bu,   d = −(λ1 − λ0)/Bu,
+       where Bu is the number of nats in one unit of s. Given k, d and Bu:
+           λ1/λ0 = exp(k·Bu),  λ0 = −d·Bu/(exp(k·Bu) − 1),  and the contact rate at which the odds stand
+       still is r* = −d/k = (λ1 − λ0)/ln(λ1/λ0).
+   (e) Policies "go" and "wait", one step ahead. States: food {rich, poor} × place {in, out}.
+       Outcomes: ahead (the trip ends before the water it costs exceeds the water a seed repays),
+       behind (it does not), none (the ant stayed in). P(ahead | food) comes from layer 1(c): the trip is
+       2·Twalk + an exponential search with mean Tsearch/food, and it breaks even at T* = g/w(h).
+       Preferences C = softmax([u, −c, 0]). Expected free energy G from AIF.efe (risk + ambiguity).
+       Policy posterior Q(π) = σ(ln E − γ·G) with a prior E that favours waiting by e nats.
+       The ant goes when "go" is the more probable policy: G(wait) − G(go; q) > e/γ. Solving for the
+       belief q gives a bound on the log-odds, B(h, γ), and so the upper threshold of (a):
+           θ(h, γ) = (B(h, γ) − L0)/Bu,   Bu = B(hRef, 1) − L0   (so θ = 1 at the reference setting).
+   ─────────────────────────────────────────────────────────────────────────────────────────────── */
+const MODEL = (() => {
+  const P0 = {
+    N: 220, dt: 0.05,
+    /* Davidson et al. 2016: the four published parameter sets have k 0.14–0.26, bias −0.038…+0.044 /s,
+       σ 0.21–0.35, s0 0.02–0.39. These defaults lie inside those ranges; they are not a fit. */
+    k: 0.20, d: -0.03, sigma: 0.20, s0: 0, lower: -1,
+    pc: 0.22, tauC: 5, Tup: 2,           /* contact probability per pass; seconds to cross the chamber; to climb out */
+    Tdeep: 75, Twalk: 14, Tsearch: 90,   /* seconds: rest in the deeper nest; walk across the picture; mean search at food = 1 */
+    g: 1, wd: 0.0115, wh: 0.65,          /* water repaid per seed; water lost per second in bone-dry air; share removed by full humidity */
+    foodRich: 2, foodPoor: 0.5, q0: 0.2, /* the ant's two hypotheses about food, and its prior that food is rich */
+    u: 1, c: 2, e: 0.3, hRef: 0.5        /* log-preferences for ahead (+u) and behind (−c); habit of waiting (nats); reference humidity */
+  };
+  const sig = x => 1 / (1 + Math.exp(-x));
+  const logit = p => Math.log(p / (1 - p));
+
+  /* ── layer 1(c): water ── */
+  const waterRate = (h, P = P0) => P.wd * (1 - P.wh * h);            /* units of water per second outside */
+  const breakEven = (h, P = P0) => P.g / waterRate(h, P);            /* seconds: a trip shorter than this repays its water */
+  const meanTrip = (food, P = P0) => 2 * P.Twalk + P.Tsearch / food; /* seconds outside */
+  const pAhead = (h, food, P = P0) => { const T = breakEven(h, P) - 2 * P.Twalk; return T <= 0 ? 0 : 1 - Math.exp(-T * food / P.Tsearch); };
+
+  /* ── layer 2(e): generative model and expected free energy ── */
+  function gen(h, P = P0) {
+    const p1 = pAhead(h, P.foodRich, P), p0 = pAhead(h, P.foodPoor, P);
+    /* states: 0 rich·in, 1 poor·in, 2 rich·out, 3 poor·out ; outcomes: 0 ahead, 1 behind, 2 none */
+    const A = [[0, 0, p1, p0], [0, 0, 1 - p1, 1 - p0], [1, 1, 0, 0]];
+    const GO = [[0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1]];
+    const WAIT = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+    const C = AIF.softmax([P.u, -P.c, 0]);
+    return { A, B: [GO, WAIT], C, p1, p0 };
+  }
+  function efe(q, h, P = P0) {
+    const m = gen(h, P);
+    const [go, wait] = AIF.evaluatePolicies([q, 1 - q, 0, 0], m.A, m.B, m.C, [[0], [1]]);
+    return { go, wait, dG: wait.G - go.G, p1: m.p1, p0: m.p0, C: m.C };
+  }
+  const policy = (q, h, gamma, P = P0) => { const f = efe(q, h, P); const Q = AIF.policyPosterior([f.go.G, f.wait.G], { gamma, lnE: [0, P.e] }); return { ...f, Qgo: Q[0] }; };
+  /* Log-odds at which "go" becomes the more probable policy. +Infinity: never; −Infinity: always. */
+  function bound(h, gamma, P = P0) {
+    const need = P.e / gamma, f = L => efe(sig(L), h, P).dG - need;
+    let lo = -9, hi = 9;
+    if (f(hi) <= 0) return Infinity;
+    if (f(lo) >= 0) return -Infinity;
+    for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; }
+    return (lo + hi) / 2;
+  }
+  /* ── layer 2(d): the units that tie the log-odds to the published decision state ── */
+  function units(P = P0) {
+    const L0 = logit(P.q0), Bref = bound(P.hRef, 1, P), Bu = Bref - L0;
+    const a = P.k * Bu, drift = P.d * Bu;                 /* nats per contact; nats per second (negative) */
+    const ratio = Math.exp(a), lam0 = -drift / (ratio - 1), lam1 = lam0 * ratio;
+    return { L0, Bref, Bu, a, drift, lam0, lam1, rStar: -P.d / P.k };
+  }
+  const THETA_MIN = 0.25;  /* floor on the upper threshold (a setting): below it an ant would leave before any contact could count */
+  function theta(h, gamma, P = P0, U = units(P)) { const B = bound(h, gamma, P); return B === Infinity ? Infinity : Math.max(THETA_MIN, (B - U.L0) / U.Bu); }
+  const logOdds = (n, t, P = P0, U = units(P)) => U.L0 + n * U.a + U.drift * t;      /* exact, noise-free */
+  /* Brute-force check of (d): Bayes' rule on the two Poisson likelihoods, no logarithms of ratios. */
+  function posteriorBrute(n, t, P = P0, U = units(P)) {
+    const l1 = Math.pow(U.lam1, n) * Math.exp(-U.lam1 * t) * P.q0, l0 = Math.pow(U.lam0, n) * Math.exp(-U.lam0 * t) * (1 - P.q0);
+    return l1 / (l1 + l0);
+  }
+
+  /* ── layer 1(a): first-passage analysis of the published decision process ──
+     Backward equation for the mean decision time T(s) and the probability u(s) of leaving to forage,
+     for jumps of size k at Poisson rate r, drift d and diffusion σ, absorbed at `lower` and at θ:
+         ½σ²·T″ + d·T′ + r·[T(s + k) − T(s)] = −1,   T(lower) = 0, T(s ≥ θ) = 0
+         ½σ²·u″ + d·u′ + r·[u(s + k) − u(s)] =  0,   u(lower) = 0, u(s ≥ θ) = 1
+     Solved on a grid (central second difference, upwind first difference, linear interpolation at s + k). */
+  function firstPassage(o) {
+    const { k, d, sigma, r, s0 } = o, th = o.theta, lo = o.lower ?? -1, M = o.M ?? 240;
+    if (!(th < Infinity)) { /* no upper boundary: every ant returns to the deeper nest */
+      const g2 = firstPassage({ ...o, theta: 60, M }); return { T: g2.T, pGo: 0 }; }
+    if (s0 >= th) return { T: 0, pGo: 1 };
+    const hgrid = (th - lo) / M, n = M - 1, D = 0.5 * sigma * sigma / (hgrid * hgrid);
+    const A = Array.from({ length: n }, () => new Float64Array(n)), bT = new Float64Array(n), bU = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const s = lo + (i + 1) * hgrid; let diag = -2 * D - r;
+      const add = (j, v, uB) => { if (j >= 0 && j < n) A[i][j] += v; else if (j >= n) bU[i] -= v * uB; };
+      add(i - 1, D, 0); add(i + 1, D, 1);
+      if (d < 0) { diag -= -d / hgrid; add(i - 1, -d / hgrid, 0); } else if (d > 0) { diag -= d / hgrid; add(i + 1, d / hgrid, 1); }
+      A[i][i] += diag;
+      const x = (s + k - lo) / hgrid - 1;                      /* index (0-based interior) of s + k */
+      if (x >= n) bU[i] -= r; else { const j = Math.floor(x), w = x - j; add(j, r * (1 - w), 0); add(j + 1, r * w, 1); }
+      bT[i] = -1;
+    }
+    for (let c = 0; c < n; c++) {                               /* Gaussian elimination with partial pivoting */
+      let p = c; for (let i = c + 1; i < n; i++) if (Math.abs(A[i][c]) > Math.abs(A[p][c])) p = i;
+      if (p !== c) { [A[p], A[c]] = [A[c], A[p]]; let t = bT[p]; bT[p] = bT[c]; bT[c] = t; t = bU[p]; bU[p] = bU[c]; bU[c] = t; }
+      const piv = A[c][c];
+      for (let i = c + 1; i < n; i++) { const f = A[i][c] / piv; if (f === 0) continue; const Ai = A[i], Ac = A[c]; for (let j = c; j < n; j++) Ai[j] -= f * Ac[j]; bT[i] -= f * bT[c]; bU[i] -= f * bU[c]; }
+    }
+    const T = new Float64Array(n), Uu = new Float64Array(n);
+    for (let i = n - 1; i >= 0; i--) { let a = bT[i], b = bU[i]; for (let j = i + 1; j < n; j++) { a -= A[i][j] * T[j]; b -= A[i][j] * Uu[j]; } T[i] = a / A[i][i]; Uu[i] = b / A[i][i]; }
+    const x = (s0 - lo) / hgrid - 1, j = Math.max(0, Math.min(n - 2, Math.floor(x))), w = x - j;
+    return { T: T[j] * (1 - w) + T[j + 1] * w, pGo: Uu[j] * (1 - w) + Uu[j + 1] * w };
+  }
+  /* Renewal argument: an ant that gives up rests Tdeep and tries again, so the mean time from first
+     arriving in the chamber to leaving the nest is (T + (1 − pGo)·Tdeep)/pGo. */
+  const timeToLeave = (fp, P = P0) => (fp.pGo > 0 ? (fp.T + (1 - fp.pGo) * P.Tdeep) / fp.pGo : Infinity);
+  /* Independent simulation of one waiting ant (used by the tests; not by the page). */
+  function simulateDecision(o, rnd, dt = 0.005) {
+    let s = o.s0, t = 0, n = 0, spare = null; const sq = o.sigma * Math.sqrt(dt), lo = o.lower ?? -1;
+    for (;;) {
+      let z; if (spare !== null) { z = spare; spare = null; } else { const a = Math.sqrt(-2 * Math.log(1 - rnd())), b = 2 * Math.PI * rnd(); z = a * Math.cos(b); spare = a * Math.sin(b); }
+      s += o.d * dt + sq * z; if (rnd() < o.r * dt) { s += o.k; n++; } t += dt;
+      if (s >= o.theta) return { go: 1, t, n, s }; if (s <= lo) return { go: 0, t, n, s };
+    }
+  }
+
+  /* ── the colony: layer 1(a)+(b)+(c), with θ supplied by layer 2(e) ── */
+  const DEEP = 0, WAIT = 1, OUT = 2, TRANSIT = 3, HELD = 4;
+  function createColony(opt = {}) {
+    const P = { ...P0, ...(opt.params || {}) }, N = P.N, rnd = AIF.rng(opt.seed ?? 1);
+    let spare = null;
+    const gauss = () => { if (spare !== null) { const z = spare; spare = null; return z; } const a = Math.sqrt(-2 * Math.log(1 - rnd())), b = 2 * Math.PI * rnd(); spare = a * Math.sin(b); return a * Math.cos(b); };
+    const expo = m => -m * Math.log(1 - rnd());
+    const c = {
+      P, N, t: 0, steps: 0, acc: 0, h: opt.h ?? 0.5, food: opt.food ?? 1, gamma: opt.gamma ?? 1, treatFactor: 1, removal: false, closed: false,
+      state: new Uint8Array(N), t0: new Float64Array(N), t1: new Float64Array(N), s: new Float32Array(N), slot: new Float32Array(N),
+      n: new Uint16Array(N), treated: new Uint8Array(N), trips: new Uint32Array(N), lastTouch: new Float64Array(N).fill(-1e9), toucher: new Int16Array(N).fill(-1),
+      lastGo: new Uint8Array(N), searchT: new Float32Array(N), held: [],
+      seeds: 0, waterIn: 0, waterOut: 0, nOut: 0, nWait: 0, nDeep: N, nTransit: 0,
+      totOut: 0, totIn: 0, totContacts: 0, totDeepReturn: 0, waitSeconds: 0,
+      binLen: 10, bins: [], cur: { out: 0, in: 0, contacts: 0, waitSec: 0, back: 0 },
+      decisions: [], contactsLog: [], watch: -1, trace: [], U: null, th: [1, 1]
+    };
+    c.water = () => c.waterIn - c.waterOut;
+    const wIdx = new Int32Array(N), rIdx = new Int32Array(N);
+    const retheta = () => { c.U = units(P); c.th = [theta(c.h, c.gamma, P, c.U), theta(c.h, c.gamma * c.treatFactor, P, c.U)]; };
+    retheta();
+    for (let i = 0; i < N; i++) { c.state[i] = DEEP; c.t1[i] = expo(P.Tdeep * (opt.dawn ?? 1.5)); c.slot[i] = 0.08 + 0.84 * rnd(); }
+    c.setHumidity = h => { c.h = Math.max(0, Math.min(1, h)); retheta(); };
+    c.setGamma = g => { c.gamma = g; retheta(); };
+    c.setFood = f => { c.food = f; };
+    c.setParams = o => { Object.assign(P, o); retheta(); };
+    c.setRemoval = on => { c.removal = !!on; };
+    /* Mark a share of the foragers and multiply their policy precision (the page's stand-in for a treatment). */
+    c.treat = (share, factor) => { c.treatFactor = factor; const every = share > 0 ? Math.round(1 / share) : 0; for (let i = 0; i < N; i++) c.treated[i] = every && i % every === 0 ? 1 : 0; c.trips.fill(0); c.tripsSince = c.t; retheta(); };
+    c.tripsSince = 0;
+    c.thetaOf = i => c.th[c.treated[i]];
+    const enterWait = i => { c.state[i] = WAIT; c.t0[i] = c.t; c.s[i] = P.s0; c.n[i] = 0; c.slot[i] = 0.08 + 0.84 * rnd(); c.nWait++; if (i === c.watch) c.trace.push({ t: c.t, s: P.s0, n: 0, ev: 'in' }); };
+    const decide = (i, go) => {
+      c.decisions.push({ t: c.t, T: c.t - c.t0[i], go, n: c.n[i], s: c.s[i], th: c.thetaOf(i) }); if (c.decisions.length > 400) c.decisions.shift();
+      c.nWait--; c.lastGo[i] = go;
+      if (i === c.watch) c.trace.push({ t: c.t, s: c.s[i], n: c.n[i], ev: go ? 'go' : 'deep' });
+      if (go) { c.state[i] = OUT; c.t0[i] = c.t; c.searchT[i] = expo(P.Tsearch / c.food); c.t1[i] = c.t + P.Tup + 2 * P.Twalk + c.searchT[i]; c.nOut++; c.totOut++; c.cur.out++; c.trips[i]++; }
+      else { c.state[i] = DEEP; c.t0[i] = c.t; c.t1[i] = c.t + expo(P.Tdeep); c.nDeep++; c.totDeepReturn++; c.cur.back++; }
+    };
+    const arrive = i => { c.state[i] = TRANSIT; c.t0[i] = c.t; c.t1[i] = c.t + P.tauC; c.nTransit++; c.seeds++; c.waterIn += P.g; c.totIn++; c.cur.in++; };
+    c.step = () => {
+      const dt = P.dt, t = c.t + dt, sq = P.sigma * Math.sqrt(dt), state = c.state; c.t = t; c.steps++;
+      /* release held ants one at a time once removal stops */
+      if (!c.removal && c.held.length && t >= (c.nextRelease || 0)) { arrive(c.held.shift()); c.nextRelease = t + 0.4; }
+      let nOutside = 0, nw = 0, nr = 0;
+      for (let i = 0; i < N; i++) {
+        const st = state[i];
+        if (st === OUT) { if (t - c.t0[i] > P.Tup) nOutside++; if (t >= c.t1[i]) { c.nOut--; if (c.removal) { state[i] = HELD; c.t0[i] = t; c.held.push(i); } else { arrive(i); rIdx[nr++] = i; } } }
+        else if (st === DEEP) { if (t >= c.t1[i] && !c.closed) { c.nDeep--; enterWait(i); } }
+        else if (st === WAIT) {
+          c.s[i] += P.d * dt + (sq ? sq * gauss() : 0);
+          if (c.s[i] >= c.th[c.treated[i]] && !c.closed) decide(i, 1); else if (c.s[i] <= P.lower) decide(i, 0); else wIdx[nw++] = i;
+        }
+        else if (st === TRANSIT) rIdx[nr++] = i;
+      }
+      /* contacts: a returner crossing the chamber touches each waiting ant it passes with probability pc */
+      for (let a = 0; a < nr; a++) {
+        const r = rIdx[a], u1 = (t - c.t0[r]) / P.tauC, u0 = u1 - dt / P.tauC;
+        for (let b = 0; b < nw; b++) { const w = wIdx[b]; if (state[w] === WAIT && c.slot[w] > u0 && c.slot[w] <= u1 && rnd() < P.pc) {
+          c.s[w] += P.k; c.n[w]++; c.lastTouch[w] = t; c.toucher[w] = r; c.totContacts++; c.cur.contacts++;
+          c.contactsLog.push({ t, w, r }); if (c.contactsLog.length > 64) c.contactsLog.shift();
+          if (w === c.watch) c.trace.push({ t, s: c.s[w], n: c.n[w], ev: 'touch' });
+          if (c.s[w] >= c.th[c.treated[w]] && !c.closed) decide(w, 1);
+        } }
+        if (t >= c.t1[r]) { state[r] = DEEP; c.nTransit--; c.t0[r] = t; c.t1[r] = t + expo(P.Tdeep); c.nDeep++; }
+      }
+      c.waterOut += waterRate(c.h, P) * dt * nOutside;
+      c.waitSeconds += c.nWait * dt; c.cur.waitSec += c.nWait * dt;
+      if (c.watch >= 0 && state[c.watch] === WAIT && c.steps % 4 === 0) { c.trace.push({ t, s: c.s[c.watch], n: c.n[c.watch] }); if (c.trace.length > 2400) c.trace.splice(0, 400); }
+      if (c.steps % Math.round(c.binLen / dt) === 0) { c.bins.push({ t, ...c.cur, h: c.h, food: c.food, removal: c.removal }); if (c.bins.length > 720) c.bins.shift(); c.cur = { out: 0, in: 0, contacts: 0, waitSec: 0, back: 0 }; }
+    };
+    /* Advance by elapsed seconds with the fixed step; never more than maxSteps at once. */
+    c.advance = (sec, maxSteps = 1e9) => { c.acc += sec; let n = 0; while (c.acc >= P.dt && n < maxSteps) { c.step(); c.acc -= P.dt; n++; } if (n === maxSteps) c.acc = 0; return n; };
+    c.run = sec => { const n = Math.round(sec / P.dt); for (let i = 0; i < n; i++) c.step(); };
+    c.watchAnt = i => { c.watch = i; c.trace = []; if (i >= 0 && c.state[i] === WAIT) c.trace.push({ t: c.t, s: c.s[i], n: c.n[i], ev: 'in', tin: c.t0[i] }); };
+    /* Measured over the last `sec` seconds of whole bins. Rates per second. */
+    c.recent = (sec = 60) => { const m = Math.max(1, Math.round(sec / c.binLen)), b = c.bins.slice(-m); let o = 0, a = 0, k = 0, w = 0, back = 0; for (const x of b) { o += x.out; a += x.in; k += x.contacts; w += x.waitSec; back += x.back; } const T = b.length * c.binLen || 1; return { out: o / T, in: a / T, contactRate: w > 0 ? k / w : 0, pGo: o + back > 0 ? o / (o + back) : NaN, span: b.length * c.binLen }; };
+    c.exactLogOdds = i => logOdds(c.n[i], c.t - c.t0[i], P, c.U);
+    c.tripsBy = () => { let a = 0, na = 0, b = 0, nb = 0; for (let i = 0; i < N; i++) if (c.treated[i]) { a += c.trips[i]; na++; } else { b += c.trips[i]; nb++; } return { treated: na ? a / na : NaN, control: nb ? b / nb : NaN, nTreated: na, nControl: nb, since: c.tripsSince }; };
+    return c;
+  }
+
+  /* A week for two colonies that differ only in policy precision γ. Each day: a morning of dayLen seconds
+     at that day's humidity, then the entrance closes and everyone still out comes home.
+     weekStart returns a runner; each call of next() computes one colony-day, so a page can stay responsive. */
+  function weekStart(o = {}) {
+    const hum = o.hum || [0.75, 0.55, 0.3, 0.2, 0.45, 0.25, 0.8], dayLen = o.dayLen ?? 900, food = o.food ?? 1, seed = o.seed ?? 11;
+    const mk = gamma => ({ gamma, days: [], col: createColony({ seed, gamma, h: hum[0], food, params: o.params }), seeds: 0, net: 0, trips: 0 });
+    const W = { hum, dayLen, A: mk(o.gammaA ?? 1.6), B: mk(o.gammaB ?? 0.7), i: 0, done: false };
+    const oneDay = (X, dI) => {
+      const col = X.col, s0 = col.seeds, wi = col.waterIn, wo = col.waterOut, tr = col.totOut;
+      col.closed = false; col.setHumidity(hum[dI]); col.run(dayLen);
+      col.closed = true; let guard = 0; while ((col.nOut > 0 || col.nTransit > 0) && guard++ < 4000) col.run(1);
+      for (let i = 0; i < col.N; i++) { if (col.state[i] === WAIT) { col.state[i] = DEEP; col.nWait--; col.nDeep++; } if (col.state[i] === DEEP) col.t1[i] = col.t + ((i * 37) % 97) / 97 * col.P.Tdeep * 2; }  /* next dawn: come up a few at a time */
+      X.days.push({ h: hum[dI], theta: theta(hum[dI], X.gamma, col.P, col.U), trips: col.totOut - tr, seeds: col.seeds - s0, waterIn: col.waterIn - wi, waterOut: col.waterOut - wo, net: (col.waterIn - wi) - (col.waterOut - wo) });
+      X.seeds = col.seeds; X.net = col.water(); X.trips = col.totOut;
+    };
+    W.next = () => { if (W.done) return W; oneDay(W.i % 2 ? W.B : W.A, W.i >> 1); W.i++; if (W.i >= 2 * hum.length) W.done = true; return W; };
+    return W;
+  }
+  function runWeek(o = {}) { const W = weekStart(o); while (!W.done) W.next(); return W; }
+
+  return { P0, AIF, sig, logit, waterRate, breakEven, meanTrip, pAhead, gen, efe, policy, bound, units, theta, THETA_MIN, logOdds, posteriorBrute, firstPassage, timeToLeave, simulateDecision, createColony, weekStart, runWeek, S: { DEEP, WAIT, OUT, TRANSIT, HELD } };
+})();
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. Every number shown is read from MODEL or the colony object. */
+(() => {
+  'use strict';
+  const M = MODEL, AIFv = M.AIF, S = M.S, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+  const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3), f0 = x => Math.round(x).toLocaleString('en-GB');
+  const sgn = (x, d = 0) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+
+  let seedNo = 7;
+  let col = M.createColony({ seed: seedNo });
+  col.run(reduce ? 420 : 50);
+  const ui = { step: 1, maxSeen: 1, speed: 2, running: !reduce, fig: 5, week: null, weekKind: '', treatOn: false, releaseAt: 0, narrow: false, lowQ: false, tReal: 0 };
+  const TITLES = ['Dawn at the nest', 'The count inside one ant', 'Stop the returners', 'Food and feedback', 'Water and the dry day', 'The same decision as inference', 'Dopamine and colonies', 'Free play'];
+  const CAPS = ['Above: the mound at first light. Below: a cut-away of the entrance tunnel, where foragers wait.',
+    'Click a waiting ant in the cut-away to follow its count.', 'Click the mound to take returning foragers away. Click again to release them.',
+    'Returning ants carry a seed. More food brings them back sooner.', 'Dry air raises the line an ant’s count must reach.',
+    'The blue line in the trace is the exact log-odds that food is rich.', 'Treated foragers carry a violet mark.', 'Click an ant to follow it. Click the mound to remove returners.'];
+
+  /* ───────── layout and static layers ───────── */
+  const L = {}; let K = 1, ground = null, strip = null, tufts = [], path = null, colors = {};
+  const TR = [[[0, 0], [0.45, 0.55], [0.9, 1.5], [1.75, 3.1]], [[0, 0], [-0.5, 0.05], [-1.1, 0.5], [-2.0, 0.42]], [[0, 0], [0.5, -0.12], [1.1, -0.2], [2.05, -0.62]]];
+  const bez = (p, t) => { const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0], a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]]; };
+  const proj = (x, z) => { const sc = 1 / (1 + 0.33 * z); return [L.cx + x * L.S * sc, L.cy - z * L.S * 0.4 * sc, sc]; };
+  const scAt = sy => 1 - 0.33 * (L.cy - sy) / (0.4 * L.S);
+  function readColors() { const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim(); colors = { ink: g('--ink'), soft: g('--soft'), faint: g('--faint'), line: g('--line'), accent: g('--accent'), gold: g('--gold'), blue: g('--blue'), green: g('--green'), violet: g('--violet'), card: g('--card'), wash: g('--wash') }; }
+
+  function layout() {
+    const cssW = cv.clientWidth || 800; ui.narrow = cssW < 620;
+    L.W = ui.narrow ? 800 : 1280; L.H = ui.narrow ? 780 : 800; L.Hd = ui.narrow ? 452 : 548; L.Hs = L.H - L.Hd;
+    const dpr = ui.lowQ ? 1 : Math.min(window.devicePixelRatio || 1, cssW < 700 ? 1.5 : 2);
+    const w = Math.round(cssW * dpr), h = Math.round(cssW * L.H / L.W * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    K = w / L.W; L.S = ui.narrow ? 330 : 440; L.cx = L.W * (ui.narrow ? 0.5 : 0.49); L.cy = L.Hd * 0.6; L.R = 0.6;
+    L.ant = ui.narrow ? 38 : 36; L.antS = ui.narrow ? 60 : 50;
+    buildPath(); buildGround(); buildStrip(); buildTufts();
+  }
+  function buildPath() {
+    const W = L.W, Hs = L.Hs, n = ui.narrow;
+    let pts = [[0.07 * W, -34], [0.1 * W, 12], [(n ? 0.25 : 0.225) * W, (n ? 0.6 : 0.66) * Hs], [(n ? 0.87 : 0.84) * W, (n ? 0.66 : 0.7) * Hs], [1.04 * W, 1.08 * Hs]];
+    const A = pts[1], C = pts[3];
+    for (let it = 0; it < 3; it++) { const q = [pts[0]]; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } q.push(pts[pts.length - 1]); pts = q; }
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const near = p => { let b = 0, bd = 1e9; pts.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; b = i; } }); return cum[b]; };
+    path = { pts, cum, sA: near(A), sC: near(C), total: cum[cum.length - 1], hT: n ? 70 : 58, hC: n ? 132 : 106 };
+    path.len = path.sC - path.sA;
+  }
+  function pathAt(u) {
+    const s = clamp(path.sA + u * path.len, 0, path.total - 0.01), cum = path.cum; let i = 1; while (cum[i] < s) i++;
+    const a = path.pts[i - 1], b = path.pts[i], t = (s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+    const sm = (e0, e1, x) => ease(clamp((x - e0) / (e1 - e0), 0, 1));
+    const h = lerp(path.hT, path.hC, sm(0.15, 0.3, u)) - (path.hC - path.hT * 0.9) * sm(0.95, 1.12, u);
+    return { x: lerp(a[0], b[0], t), y: lerp(a[1], b[1], t), ang: Math.atan2(b[1] - a[1], b[0] - a[0]), h };
+  }
+  const offscreen = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * K)); c.height = Math.max(1, Math.round(h * K)); const g = c.getContext('2d'); g.scale(K, K); return [c, g]; };
+  let noiseTile = null;
+  function grain(can, c, alpha) { if (!noiseTile) { noiseTile = document.createElement('canvas'); noiseTile.width = noiseTile.height = 256; const n = noiseTile.getContext('2d'), im = n.createImageData(256, 256), r = AIFv.rng(5); for (let i = 0; i < 65536; i++) { const v = 128 + (r() + r() + r() - 1.5) * 150; im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = clamp(v, 0, 255); im.data[4 * i + 3] = 255; } n.putImageData(im, 0, 0); }
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'overlay'; c.globalAlpha = alpha; c.fillStyle = c.createPattern(noiseTile, 'repeat'); c.fillRect(0, 0, can.width, can.height); c.restore(); }
+  const TONES = ['#a98a6c', '#8f7460', '#b9a48c', '#7d6352', '#c4b29c', '#9c6f52', '#6f5a4d', '#d0c0aa', '#b08e6e', '#5f4d44'];
+  function pebble(c, x, y, rx, ry, tone, rot) {
+    c.fillStyle = 'rgba(58,32,24,.34)'; c.beginPath(); c.ellipse(x - rx * 0.55, y + ry * 0.5, rx * 1.05, ry * 0.72, rot, 0, 6.2832); c.fill();
+    c.fillStyle = tone; c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,244,224,.36)'; c.beginPath(); c.ellipse(x + rx * 0.28, y - ry * 0.3, rx * 0.45, ry * 0.36, rot, 0, 6.2832); c.fill();
+  }
+  function buildGround() {
+    const [can, c] = offscreen(L.W, L.Hd), r = AIFv.rng(1234), W = L.W, H = L.Hd; ground = can;
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#d2bb9c'); gr.addColorStop(0.45, '#cbad8a'); gr.addColorStop(1, '#bf9a76'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 170; i++) { const x = r() * W, y = r() * H, sc = scAt(y), rad = (40 + 150 * r()) * sc, light = r() < 0.5; const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, light ? 'rgba(240,222,192,.15)' : 'rgba(120,78,52,.08)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.save(); c.translate(x, y); c.scale(1, 0.45); c.translate(-x, -y); c.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); c.restore(); }
+    const NG = ui.lowQ ? 6000 : 15000; for (let i = 0; i < NG; i++) { const x = r() * W, y = r() * H, s = (0.6 + r() * 1.2) * scAt(y); c.fillStyle = r() < 0.5 ? 'rgba(255,240,215,' + (0.1 + r() * 0.2) + ')' : 'rgba(80,48,32,' + (0.1 + r() * 0.22) + ')'; c.fillRect(x, y, s * 1.3, s * 0.8); }
+    grain(can, c, 0.3);
+    /* wind ripples, faint */
+    for (let i = 0; i < 90; i++) { const x = r() * W, y = r() * H, sc = scAt(y), len = (60 + r() * 160) * sc; c.strokeStyle = r() < 0.5 ? 'rgba(255,240,214,.07)' : 'rgba(90,56,38,.06)'; c.lineWidth = (2 + r() * 3) * sc; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + len / 2, y + (r() - 0.5) * 8 * sc, x + len, y + (r() - 0.5) * 5); c.stroke(); }
+    /* trunk trails: paths worn clear of small stones */
+    for (const tr of TR) for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 46; i++) { const a = proj(...bez(tr, i / 46)), b = proj(...bez(tr, (i + 1) / 46)); const fa = Math.min(1, (46 - i) / 14); c.strokeStyle = pass ? `rgba(236,220,194,${0.2 * fa})` : `rgba(226,206,178,${0.2 * fa})`; c.lineWidth = (pass ? 12 : 30) * a[2]; c.lineCap = 'round'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    const onTrail = (x, y) => { for (const tr of TR) for (let i = 0; i <= 24; i++) { const p = proj(...bez(tr, i / 24)); if (Math.hypot(x - p[0], (y - p[1]) * 2) < 20 * p[2]) return true; } return false; };
+    for (let i = 0; i < 2400; i++) { const x = r() * W, y = r() * H, sc = scAt(y), s = (1.1 + 5.5 * r() * r() * r()) * sc; if (s > 2.4 * sc && onTrail(x, y)) continue; pebble(c, x, y, s, s * 0.6, TONES[(r() * TONES.length) | 0], r() * 3); }
+    for (let i = 0; i < 9; i++) { const x = r() * W, y = r() * H, sc = scAt(y), s = (9 + 12 * r()) * sc; if (onTrail(x, y) || Math.hypot((x - L.cx) / (L.R * L.S * 1.2), (y - L.cy) / (L.R * L.S * 0.48)) < 1) continue; pebble(c, x, y, s, s * 0.55, TONES[(r() * 5) | 0], r() - 0.5); }
+    /* the mound: a low dome, cleared and covered in fine gravel */
+    const rx = L.R * L.S, ry = rx * 0.4; c.save(); c.translate(L.cx, L.cy); c.scale(1, 0.4);
+    let g = c.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx * 1.12); g.addColorStop(0, 'rgba(228,208,178,.95)'); g.addColorStop(0.6, 'rgba(216,192,160,.8)'); g.addColorStop(1, 'rgba(205,178,146,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx * 1.12, 0, 6.2832); c.fill();
+    g = c.createLinearGradient(-rx, 0, rx, 0); g.addColorStop(0, 'rgba(70,40,26,.4)'); g.addColorStop(0.45, 'rgba(70,40,26,.04)'); g.addColorStop(0.7, 'rgba(255,238,205,.05)'); g.addColorStop(1, 'rgba(255,238,205,.34)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx * 1.02, 0, 6.2832); c.fill(); c.restore();
+    const NGr = ui.lowQ ? 1500 : 3400, GT = ['#b9a590', '#9d8a78', '#cbbba6', '#857466', '#a58f7a', '#4b4340', '#d8cab6', '#93745c', '#6a5c54'];
+    const gp = []; for (let i = 0; i < NGr; i++) { const rr = 0.13 + 0.92 * Math.pow(r(), 0.75), a = r() * 6.2832; gp.push([L.cx + Math.cos(a) * rr * rx + (r() - 0.5) * 6, L.cy + Math.sin(a) * rr * ry + (r() - 0.5) * 4, rr]); }
+    gp.sort((a, b) => a[1] - b[1]);
+    for (const p of gp) { const sc = scAt(p[1]), s = (1.5 + 2.6 * r() * r()) * sc * (p[2] > 0.95 ? 0.8 : 1); pebble(c, p[0], p[1], s, s * 0.62, GT[(r() * GT.length) | 0], r() * 3); }
+    for (let i = 0; i < 330; i++) { const a = 2.6 + r() * 1.5, rr = 0.88 + r() * 0.42, x = L.cx + Math.cos(a) * rr * rx, y = L.cy + Math.sin(a) * rr * ry * (a > 3.14 ? -1 : 1) + 6; c.save(); c.translate(x, y); c.rotate(r() * 3.14); c.fillStyle = ['#dccfa6', '#cdb984', '#e0d5b4', '#b9a372'][(r() * 4) | 0]; c.beginPath(); c.ellipse(0, 0, 2.8 * scAt(y), 0.9 * scAt(y), 0, 0, 6.2832); c.fill(); c.restore(); }
+    /* the entrance */
+    const hx = L.cx, hy = L.cy; c.fillStyle = 'rgba(120,84,58,.5)'; c.beginPath(); c.ellipse(hx - 14, hy + 5, 34, 13, 0, 0, 6.2832); c.fill();
+    for (let i = 0; i < 120; i++) { const a = r() * 6.2832, d = 16 + r() * 22; pebble(c, hx - 10 + Math.cos(a) * d * 1.3, hy + 4 + Math.sin(a) * d * 0.5, 1.4 + r() * 1.4, 1 + r(), ['#a07a5a', '#8a664a', '#b48c68'][(r() * 3) | 0], 0); }
+    g = c.createRadialGradient(hx - 3, hy + 3, 1, hx, hy, 19); g.addColorStop(0, '#0b0605'); g.addColorStop(0.7, '#1c0f0a'); g.addColorStop(1, '#4a2d1e'); c.fillStyle = g; c.beginPath(); c.ellipse(hx, hy, 19, 9.5, 0, 0, 6.2832); c.fill();
+    c.strokeStyle = 'rgba(245,226,196,.55)'; c.lineWidth = 1.6; c.beginPath(); c.ellipse(hx, hy, 19.5, 10, 0, 3.4, 5.9); c.stroke();
+  }
+  function buildTufts() {
+    const r = AIFv.rng(77); tufts = []; let guard = 0;
+    while (tufts.length < (ui.narrow ? 15 : 24) && guard++ < 900) {
+      const x = (r() - 0.5) * 3.4, z = -0.75 + r() * 3.6; if (Math.hypot(x, z) < L.R * 1.25) continue;
+      let ok = true; for (const tr of TR) for (let i = 0; i <= 20; i++) { const p = bez(tr, i / 20); if (Math.hypot(p[0] - x, p[1] - z) < 0.2) ok = false; } if (!ok) continue;
+      const p = proj(x, z); if (p[0] < 10 || p[0] > L.W - 10 || p[1] < 26 || p[1] > L.Hd - 4) continue;
+      const n = 9 + ((r() * 9) | 0), bl = []; for (let i = 0; i < n; i++) bl.push({ bx: (r() - 0.5) * 16, h: 26 + r() * 44, lean: (r() - 0.5) * 1.3, col: ['#d2bd7c', '#b9a66a', '#a9a071', '#8e9167', '#c8b98c', '#7f8a5e'][(r() * 6) | 0], w: 1 + r() * 1.2, ph: r() * 6 });
+      tufts.push({ x: p[0], y: p[1], sc: p[2], bl });
+    }
+    tufts.sort((a, b) => a.y - b.y);
+  }
+  function buildStrip() {
+    const [can, c] = offscreen(L.W, L.Hs), r = AIFv.rng(4321), W = L.W, H = L.Hs; strip = can;
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7f553a'); g.addColorStop(1, '#55331f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 7; i++) { const y0 = 20 + i * H / 7 + r() * 14; c.strokeStyle = 'rgba(40,20,10,.12)'; c.lineWidth = 6 + r() * 12; c.beginPath(); c.moveTo(0, y0); for (let x = 0; x <= W; x += 80) c.lineTo(x, y0 + Math.sin(x * 0.006 + i) * 9 + r() * 5); c.stroke(); }
+    for (let i = 0; i < 6500; i++) { c.fillStyle = r() < 0.5 ? 'rgba(210,170,130,' + (0.05 + r() * 0.14) + ')' : 'rgba(30,14,8,' + (0.06 + r() * 0.16) + ')'; c.fillRect(r() * W, r() * H, 1 + r() * 1.6, 1 + r()); }
+    grain(can, c, 0.45);
+    for (let i = 0; i < 230; i++) { const s = 2 + 9 * r() * r(); pebble(c, r() * W, r() * H, s, s * (0.55 + r() * 0.3), ['#94705a', '#a58468', '#7c5c48', '#b39a82', '#6d5244'][(r() * 5) | 0], r() * 3); }
+    for (let i = 0; i < 16; i++) { const x = r() * W; c.strokeStyle = 'rgba(214,190,150,.4)'; c.lineWidth = 0.8 + r(); c.beginPath(); c.moveTo(x, 6); c.bezierCurveTo(x + (r() - 0.5) * 30, 26, x + (r() - 0.5) * 50, 40, x + (r() - 0.5) * 70, 50 + r() * 50); c.stroke(); }
+    /* the cavity */
+    const fl = [], ce = []; const u0 = -path.sA / path.len, u1 = (path.total - path.sC) / path.len + 1;
+    for (let i = 0; i <= 120; i++) { const u = lerp(u0, u1, i / 120), p = pathAt(u), nx = Math.sin(p.ang), ny = -Math.cos(p.ang); fl.push([p.x - nx * 5, p.y - ny * 5]); ce.push([p.x + nx * (p.h - 5), p.y + ny * (p.h - 5)]); }
+    const outline = () => { c.beginPath(); fl.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); for (let i = ce.length - 1; i >= 0; i--) c.lineTo(ce[i][0], ce[i][1]); c.closePath(); };
+    c.save(); c.shadowColor = 'rgba(20,8,4,.55)'; c.shadowBlur = 16 * K; outline(); c.fillStyle = '#2a170e'; c.fill(); c.restore();
+    g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#ecdcbc'); g.addColorStop(0.22, '#d9c4a2'); g.addColorStop(0.75, '#bfa283'); g.addColorStop(1, '#8a6e56'); outline(); c.fillStyle = g; c.fill();
+    c.save(); outline(); c.clip();
+    c.strokeStyle = 'rgba(60,32,18,.26)'; c.lineWidth = 26; c.lineJoin = 'round'; c.beginPath(); ce.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+    c.strokeStyle = 'rgba(60,32,18,.2)'; c.lineWidth = 9; c.stroke();
+    c.strokeStyle = 'rgba(255,244,220,.3)'; c.lineWidth = 12; c.beginPath(); fl.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+    for (let i = 0; i < 900; i++) { const k = (r() * 120) | 0, t = r(), x = lerp(fl[k][0], ce[k][0], t * t), y = lerp(fl[k][1], ce[k][1], t * t); c.fillStyle = r() < 0.5 ? 'rgba(255,246,226,.3)' : 'rgba(96,60,38,.24)'; c.fillRect(x, y, 1 + r() * 2, 1 + r()); }
+    const A = pathAt(0); g = c.createRadialGradient(A.x, A.y - 20, 4, A.x, A.y, 230); g.addColorStop(0, 'rgba(255,250,232,.75)'); g.addColorStop(1, 'rgba(255,250,232,0)'); c.fillStyle = g; c.fillRect(0, -40, W, H + 40);
+    c.restore();
+    c.strokeStyle = 'rgba(44,24,14,.75)'; c.lineWidth = 1.6; outline(); c.stroke();
+    /* the ground surface in section */
+    c.fillStyle = '#c9a57c'; c.fillRect(0, 0, ce[0][0] - 2, 7); c.fillRect(fl[1][0] + 16, 0, W, 7);
+    c.fillStyle = 'rgba(255,240,214,.5)'; c.fillRect(0, 0, W, 1.5);
+    for (let i = 0; i < 150; i++) { const x = r() * W; if (x > ce[0][0] - 12 && x < fl[1][0] + 26) continue; pebble(c, x, 4 + r() * 3, 1.6 + r() * 2.4, 1.2 + r() * 1.4, GTs[(r() * GTs.length) | 0], 0); }
+    c.fillStyle = 'rgba(12,6,3,.6)'; c.fillRect(0, 0, W, 2);
+  }
+  const GTs = ['#b9a590', '#9d8a78', '#cbbba6', '#857466', '#a58f7a'];
+
+  /* ───────── ants ───────── */
+  function antTop(c, x, y, Lp, ang, ph, carry, mark) {
+    c.save(); c.translate(x, y); c.scale(Lp, Lp * 0.62); c.rotate(ang);
+    c.lineWidth = 0.034; c.strokeStyle = '#45170c'; c.lineCap = 'round'; c.beginPath();
+    for (let i = 0; i < 3; i++) for (let sd = -1; sd <= 1; sd += 2) { const sw = Math.sin(ph + ((i + (sd > 0 ? 1 : 0)) % 2 ? Math.PI : 0)) * 0.075, bx = 0.21 - i * 0.07, fx = (i === 0 ? 0.42 : i === 1 ? 0.13 : -0.2) + sw, fy = sd * (i === 0 ? 0.27 : i === 1 ? 0.32 : 0.3); c.moveTo(bx, sd * 0.04); c.lineTo((bx + fx) / 2 + 0.02, sd * 0.21); c.lineTo(fx, fy); }
+    c.moveTo(0.46, 0.06); c.lineTo(0.53, 0.17); c.lineTo(0.67, 0.13 + Math.sin(ph * 0.7) * 0.03); c.moveTo(0.46, -0.06); c.lineTo(0.53, -0.17); c.lineTo(0.67, -0.13 + Math.cos(ph * 0.7) * 0.03); c.stroke();
+    c.fillStyle = '#6c2311'; c.beginPath(); c.ellipse(-0.3, 0, 0.215, 0.165, 0, 0, 6.2832); c.fill();
+    c.fillStyle = '#8c3018'; c.beginPath(); c.ellipse(-0.07, 0, 0.05, 0.055, 0, 0, 6.2832); c.ellipse(0.015, 0, 0.04, 0.045, 0, 0, 6.2832); c.fill();
+    c.beginPath(); c.ellipse(0.165, 0, 0.15, 0.095, 0, 0, 6.2832); c.fill();
+    c.fillStyle = '#9a381c'; c.beginPath(); c.moveTo(0.3, -0.125); c.lineTo(0.47, -0.14); c.quadraticCurveTo(0.515, 0, 0.47, 0.14); c.lineTo(0.3, 0.125); c.quadraticCurveTo(0.265, 0, 0.3, -0.125); c.fill();
+    c.fillStyle = 'rgba(255,190,150,.42)'; c.beginPath(); c.ellipse(-0.27, -0.045, 0.1, 0.035, 0, 0, 6.2832); c.ellipse(0.39, -0.04, 0.05, 0.03, 0, 0, 6.2832); c.fill();
+    if (mark) { c.fillStyle = '#a999d8'; c.beginPath(); c.ellipse(-0.32, 0, 0.075, 0.06, 0, 0, 6.2832); c.fill(); }
+    if (carry) { c.fillStyle = '#e8d6a2'; c.beginPath(); c.ellipse(0.57, 0, 0.075, 0.05, 0.3, 0, 6.2832); c.fill(); c.strokeStyle = 'rgba(110,80,40,.6)'; c.lineWidth = 0.012; c.beginPath(); c.moveTo(0.51, 0); c.lineTo(0.63, 0.01); c.stroke(); }
+    c.restore();
+  }
+  const SIDEPAL = [0, 0.09, 0.18, 0.27].map(m => { const mix = (hex, t) => { const a = parseInt(hex.slice(1), 16), b = [0xc8, 0xae, 0x8e], ch = [(a >> 16) & 255, (a >> 8) & 255, a & 255].map((v, i) => Math.round(v + (b[i] - v) * t)); return `rgb(${ch[0]},${ch[1]},${ch[2]})`; }; return { head: mix('#96351a', m), mes: mix('#862d16', m), gas: mix('#64200f', m), leg: mix('#4f1b0d', m), far: mix('#8a5a44', m + 0.1), hair: mix('#e0a878', m) }; });
+  /* Side view. (hx, fy): head centre x and foot line; ang: slope of the floor; dir: +1 faces along the path, −1 against it. */
+  function antSide(c, hx, fy, Lp, ang, dir, o) {
+    const pal = SIDEPAL[o.pal || 0], ph = o.ph || 0, mv = o.moving ? 1 : 0;
+    c.save(); c.translate(hx, fy); c.rotate(ang); c.scale(dir * Lp, Lp); c.translate(-0.4, 0); c.lineCap = 'round'; c.lineJoin = 'round';
+    const leg = (i, far) => { const p = ph + ((i + (far ? 1 : 0)) % 2 ? Math.PI : 0), sw = Math.sin(p) * 0.07 * mv, lift = Math.max(0, Math.cos(p)) * 0.04 * mv, bx = 0.25 - i * 0.07, fx = (i === 0 ? 0.42 : i === 1 ? 0.17 : -0.12) + sw + (far ? 0.03 : 0), ky = i === 2 ? -0.25 : -0.2, kx = (bx + fx) / 2 + (i === 2 ? -0.05 : 0.03); c.moveTo(bx, -0.125); c.lineTo(kx, ky); c.lineTo(fx, -0.012 - lift); c.lineTo(fx + 0.03, -0.004 - lift); };
+    c.strokeStyle = pal.far; c.lineWidth = 0.02; c.beginPath(); leg(0, 1); leg(1, 1); leg(2, 1); c.stroke();
+    c.fillStyle = pal.gas; c.beginPath(); c.moveTo(-0.1, -0.17); c.bezierCurveTo(-0.14, -0.33, -0.36, -0.36, -0.47, -0.25); c.bezierCurveTo(-0.55, -0.17, -0.5, -0.07, -0.38, -0.055); c.bezierCurveTo(-0.24, -0.04, -0.11, -0.08, -0.1, -0.17); c.fill(); c.strokeStyle = 'rgba(38,10,4,.55)'; c.lineWidth = 0.012; c.stroke();
+    c.strokeStyle = 'rgba(30,8,4,.3)'; c.lineWidth = 0.011; c.beginPath(); c.ellipse(-0.3, -0.19, 0.035, 0.125, 0.12, -1.35, 1.35); c.stroke(); c.beginPath(); c.ellipse(-0.39, -0.18, 0.03, 0.1, 0.12, -1.3, 1.3); c.stroke();
+    c.fillStyle = 'rgba(255,176,130,.34)'; c.beginPath(); c.ellipse(-0.27, -0.275, 0.11, 0.03, -0.12, 0, 6.2832); c.fill();
+    c.fillStyle = pal.mes; c.beginPath(); c.ellipse(-0.07, -0.168, 0.05, 0.058, 0, 0, 6.2832); c.fill(); c.beginPath(); c.moveTo(0.02, -0.135); c.lineTo(0.0, -0.215); c.quadraticCurveTo(0.03, -0.235, 0.045, -0.2); c.lineTo(0.075, -0.15); c.lineTo(0.075, -0.13); c.fill();
+    c.beginPath(); c.moveTo(0.06, -0.13); c.bezierCurveTo(0.045, -0.24, 0.12, -0.265, 0.2, -0.29); c.bezierCurveTo(0.27, -0.3, 0.32, -0.26, 0.315, -0.2); c.bezierCurveTo(0.31, -0.135, 0.22, -0.108, 0.14, -0.108); c.bezierCurveTo(0.1, -0.108, 0.07, -0.11, 0.06, -0.13); c.fill();
+    c.strokeStyle = pal.mes; c.lineWidth = 0.016; c.beginPath(); c.moveTo(0.075, -0.225); c.lineTo(0.035, -0.285); c.stroke();
+    c.fillStyle = 'rgba(255,176,130,.26)'; c.beginPath(); c.ellipse(0.2, -0.262, 0.07, 0.018, -0.1, 0, 6.2832); c.fill();
+    /* the head: large and nearly square */
+    c.fillStyle = pal.head; c.beginPath(); c.moveTo(0.33, -0.33); c.lineTo(0.455, -0.34); c.quadraticCurveTo(0.52, -0.33, 0.522, -0.25); c.lineTo(0.515, -0.17); c.quadraticCurveTo(0.5, -0.118, 0.44, -0.115); c.lineTo(0.335, -0.118); c.quadraticCurveTo(0.29, -0.13, 0.292, -0.2); c.lineTo(0.298, -0.29); c.quadraticCurveTo(0.3, -0.325, 0.33, -0.33); c.fill(); c.strokeStyle = 'rgba(38,10,4,.5)'; c.lineWidth = 0.011; c.stroke();
+    c.fillStyle = 'rgba(255,186,140,.3)'; c.beginPath(); c.ellipse(0.4, -0.31, 0.07, 0.016, 0, 0, 6.2832); c.fill();
+    c.fillStyle = '#1b0906'; c.beginPath(); c.ellipse(0.405, -0.255, 0.02, 0.03, 0.3, 0, 6.2832); c.fill();
+    c.fillStyle = pal.leg; c.beginPath(); c.moveTo(0.5, -0.185); c.lineTo(0.585, -0.15); c.lineTo(0.51, -0.125); c.fill();
+    /* the beard (psammophore): long hairs under the head */
+    c.strokeStyle = pal.hair; c.lineWidth = 0.008; c.beginPath(); for (let j = 0; j < 7; j++) { const x0 = 0.325 + j * 0.024; c.moveTo(x0, -0.118); c.quadraticCurveTo(x0 + 0.005, -0.07, x0 + 0.045, -0.045 - j * 0.004); } c.stroke();
+    c.strokeStyle = pal.leg; c.lineWidth = 0.024; c.beginPath(); leg(0, 0); leg(1, 0); leg(2, 0); c.stroke();
+    /* antennae: scape, elbow, funiculus */
+    const bx = 0.492, by = -0.275; let ex, ey, tx, ty;
+    if (o.touch) { tx = (o.touch[0]) ; ty = o.touch[1]; ex = bx + (tx - bx) * 0.45; ey = by + (ty - by) * 0.45 - 0.08; }
+    else { const w = Math.sin(ui.tReal * 5 + (o.id || 0)) * 0.025; ex = 0.575; ey = -0.4 + w; tx = 0.74; ty = -0.31 + w * 1.6 + (mv ? 0.03 : 0); }
+    c.lineWidth = 0.015; c.beginPath(); c.moveTo(bx, by); c.lineTo(ex, ey); c.lineTo(tx, ty); c.moveTo(bx - 0.01, by - 0.01); c.lineTo(ex - 0.03, ey - 0.012); c.lineTo(tx - 0.02, ty - 0.04); c.stroke();
+    if (o.mark) { c.fillStyle = '#a999d8'; c.beginPath(); c.ellipse(-0.3, -0.3, 0.07, 0.03, -0.12, 0, 6.2832); c.fill(); }
+    if (o.carry) { c.fillStyle = '#ead9a6'; c.beginPath(); c.ellipse(0.6, -0.14, 0.07, 0.045, 0.4, 0, 6.2832); c.fill(); c.strokeStyle = 'rgba(110,80,40,.7)'; c.lineWidth = 0.01; c.beginPath(); c.moveTo(0.545, -0.15); c.lineTo(0.655, -0.125); c.stroke(); }
+    c.restore();
+  }
+
+  /* ───────── the stage ───────── */
+  const vTouch = new Float64Array(col.N).fill(-1e9), vPartner = new Int16Array(col.N).fill(-1); let lastContactT = 0;
+  const flashes = [];
+  const headPos = new Float32Array(col.N * 2), inStrip = new Uint8Array(col.N), outPos = new Float32Array(col.N * 2), outVis = new Uint8Array(col.N);
+  const sunPhase = () => clamp(col.t / 1500, 0, 1);
+  function stripItem(i, t) {
+    const P = col.P, st = col.state[i], tau = t - col.t0[i]; let u, dir = -1, moving = 0, carry = 0, lane = i % 4, alpha = 1;
+    if (st === S.WAIT) { if (tau < 1.6 && col.t0[i] > 0.1) { u = lerp(1.22, col.slot[i], ease(tau / 1.6)); moving = 1; } else u = col.slot[i]; u += 0.012; }
+    else if (st === S.OUT && tau < P.Tup) { u = lerp(col.slot[i], -0.17, tau / P.Tup); moving = 1; alpha = clamp((P.Tup - tau) / 0.3, 0, 1); }
+    else if (st === S.TRANSIT) { u = tau / P.tauC - 0.012; dir = 1; moving = 1; carry = 1; lane = 1.5; alpha = clamp(tau / 0.25, 0, 1); }
+    else if (st === S.DEEP && col.t0[i] > 0.1 && tau < 2.4) { if (col.lastGo[i]) { if (tau > 1.6) return null; u = 1 + 0.26 * tau / 1.6; carry = 1; lane = 1.5; } else u = lerp(col.slot[i], 1.3, tau / 2.4); dir = 1; moving = 1; alpha = clamp((u < 1.2 ? 1 : (1.3 - u) / 0.1), 0, 1); }
+    else return null;
+    const p = pathAt(u), gap = (p.h - 38) / 4.1, sc = 1 - 0.05 * lane;
+    return { i, u, lane, x: p.x, y: p.y - 5 - lane * gap, ang: p.ang, dir, moving, carry, sc, alpha, ph: u * path.len / L.antS * 13 };
+  }
+  function draw() {
+    const t = col.t, P = col.P, W = L.W, now = ui.tReal;
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+    /* new contacts → antennae and a flash */
+    for (const e of col.contactsLog) if (e.t > lastContactT) { vTouch[e.w] = now; vTouch[e.r] = now; vPartner[e.w] = e.r; vPartner[e.r] = e.w; flashes.push({ w: e.w, r: e.r, t0: now }); }
+    if (col.contactsLog.length) lastContactT = Math.max(lastContactT, col.contactsLog[col.contactsLog.length - 1].t);
+    while (flashes.length && now - flashes[0].t0 > 0.9) flashes.shift();
+
+    /* ── the desert ── */
+    ctx.drawImage(ground, 0, 0, L.W, L.Hd);
+    const sp = sunPhase(), elev = lerp(8, 52, sp) * Math.PI / 180, Ls = Math.min(4.4, 1 / Math.tan(elev)), sdx = -0.95, sdy = 0.16, shA = lerp(0.15, 0.3, sp);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, L.Hd); ctx.clip();
+    { const rx = L.R * L.S, ry = rx * 0.4, len = rx * 0.1 * Ls; const mg = ctx.createRadialGradient(L.cx - rx * 0.55 - len * 0.5, L.cy + ry * 0.12, rx * 0.2, L.cx - rx * 0.55 - len * 0.5, L.cy + ry * 0.12, rx * 0.75 + len); mg.addColorStop(0, `rgba(52,30,34,${shA * 0.9})`); mg.addColorStop(1, 'rgba(52,30,34,0)'); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, L.Hd); ctx.ellipse(L.cx, L.cy, rx * 0.98, ry * 0.98, 0, 0, 6.2832); ctx.clip('evenodd'); ctx.translate(0, L.cy); ctx.scale(1, 0.42); ctx.translate(0, -L.cy); ctx.fillStyle = mg; ctx.fillRect(0, -L.Hd, W, 4 * L.Hd); ctx.restore(); }
+    /* grass: shadows first, then blades */
+    if (!ui.lowQ) { ctx.strokeStyle = `rgba(52,30,34,${shA})`; ctx.lineCap = 'round';
+      for (const tf of tufts) { ctx.lineWidth = 1.5 * tf.sc; ctx.beginPath(); for (const b of tf.bl) { const h = b.h * tf.sc; ctx.moveTo(tf.x + b.bx * tf.sc, tf.y); ctx.lineTo(tf.x + b.bx * tf.sc + sdx * h * Ls * 0.55 + b.lean * 9 * Ls, tf.y + sdy * h * Ls * 0.55 + (b.lean) * 2); } ctx.stroke(); } }
+    /* ants on the ground */
+    const list = []; outVis.fill(0);
+    for (let i = 0; i < col.N; i++) {
+      if (col.state[i] !== S.OUT) continue; const tau = t - col.t0[i] - P.Tup; if (tau < 0) continue;
+      let f, inb = 0; if (tau < P.Twalk) f = tau / P.Twalk; else if (t > col.t1[i] - P.Twalk) { f = (col.t1[i] - t) / P.Twalk; inb = 1; } else continue;
+      const tr = TR[i % 3], e = 0.004, w0 = bez(tr, f), w1 = bez(tr, f + e), tx = w1[0] - w0[0], tz = w1[1] - w0[1], tl = Math.hypot(tx, tz) || 1;
+      const lat = ((inb ? -1 : 1) * 0.035 + 0.02 * Math.sin(f * 11 + i * 1.7) + ((i * 7) % 11 - 5) * 0.004) * Math.min(1, f * 7);
+      const a = proj(w0[0] - tz / tl * lat, w0[1] + tx / tl * lat), b = proj(w1[0] - tz / tl * lat, w1[1] + tx / tl * lat);
+      let ang = Math.atan2((b[1] - a[1]) / 0.62, b[0] - a[0]); if (inb) ang += Math.PI;
+      const al = clamp((1 - f) / 0.1, 0, 1) * clamp(f / 0.02, 0, 1);
+      list.push({ i, x: a[0], y: a[1], sc: a[2], ang, inb, al, ph: f * 150 }); outVis[i] = 1; outPos[2 * i] = a[0]; outPos[2 * i + 1] = a[1];
+    }
+    list.sort((a, b) => a.y - b.y);
+    ctx.fillStyle = `rgba(46,26,32,${shA + 0.06})`;
+    for (const a of list) { const Lp = L.ant * a.sc, off = 0.2 * Lp * Ls; ctx.globalAlpha = a.al; ctx.beginPath(); ctx.ellipse(a.x + sdx * off * 0.5, a.y + sdy * off * 0.5 + 1.5, off * 0.5 + Lp * (0.2 + 0.24 * Math.abs(Math.cos(a.ang))), Lp * 0.11, Math.atan2(sdy, sdx), 0, 6.2832); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    for (const a of list) { ctx.globalAlpha = a.al; antTop(ctx, a.x, a.y, L.ant * a.sc, a.ang, a.ph, a.inb, col.treated[a.i] && ui.treatOn); }
+    ctx.globalAlpha = 1;
+    for (const tf of tufts) for (const b of tf.bl) { const h = b.h * tf.sc, sway = ui.lowQ ? 0 : Math.sin(now * 1.3 + b.ph + tf.x * 0.01) * 0.05, x0 = tf.x + b.bx * tf.sc; ctx.strokeStyle = b.col; ctx.lineWidth = b.w * tf.sc; ctx.beginPath(); ctx.moveTo(x0, tf.y); ctx.quadraticCurveTo(x0 + b.lean * h * 0.25, tf.y - h * 0.62, x0 + (b.lean + sway) * h * 0.75, tf.y - h); ctx.stroke(); }
+    /* the light of the hour */
+    ctx.globalCompositeOperation = 'multiply'; const mc = [255, lerp(212, 250, sp), lerp(176, 240, sp)].map(Math.round); ctx.fillStyle = `rgb(${mc[0]},${mc[1]},${mc[2]})`; ctx.fillRect(0, 0, W, L.Hd);
+    ctx.globalCompositeOperation = 'screen'; let g = ctx.createLinearGradient(W, 0, W * 0.25, L.Hd * 0.6); g.addColorStop(0, `rgba(255,196,120,${lerp(0.34, 0.1, sp)})`); g.addColorStop(1, 'rgba(255,196,120,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, L.Hd);
+    g = ctx.createLinearGradient(0, 0, 0, L.Hd * 0.5); g.addColorStop(0, `rgba(255,240,214,${lerp(0.16, 0.3, sp)})`); g.addColorStop(1, 'rgba(255,240,214,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, L.Hd);
+    ctx.globalCompositeOperation = 'source-over';
+    /* removal: a marked area and the holding tray */
+    const rx = L.R * L.S, ry = rx * 0.4;
+    if (col.removal || col.held.length) {
+      if (col.removal) { ctx.strokeStyle = 'rgba(255,238,220,.9)'; ctx.lineWidth = 2; ctx.setLineDash([9, 7]); ctx.beginPath(); ctx.ellipse(L.cx, L.cy, rx * 1.06, ry * 1.06, 0, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); }
+      const tw = ui.narrow ? 230 : 250, th = ui.narrow ? 96 : 92, tx = 16, ty = L.Hd - th - 16;
+      ctx.fillStyle = 'rgba(30,18,14,.35)'; ctx.fillRect(tx - 6, ty + 8, tw, th); ctx.fillStyle = '#efe9df'; ctx.fillRect(tx, ty, tw, th); ctx.fillStyle = '#fbf8f2'; ctx.fillRect(tx + 6, ty + 6, tw - 12, th - 12); ctx.strokeStyle = '#b9b1a4'; ctx.lineWidth = 1; ctx.strokeRect(tx + 6.5, ty + 6.5, tw - 13, th - 13);
+      const nshow = Math.min(col.held.length, 27); for (let j = 0; j < nshow; j++) { const id = col.held[j], cxn = tx + 24 + (j % 9) * ((tw - 48) / 8), cyn = ty + 20 + ((j / 9) | 0) * 15 + (id % 3) * 2; antTop(ctx, cxn, cyn, 17, (id * 2.4 + Math.sin(now * 2 + id) * 0.3) % 6.28, now * 7 + id, 1, 0); }
+      ctx.fillStyle = '#3a2a22'; ctx.font = `600 ${ui.narrow ? 17 : 13}px ${SANS}`; ctx.textAlign = 'left'; ctx.fillText(`${col.held.length} returners held`, tx + 12, ty + th - 13);
+    }
+    /* the followed ant, outside */
+    if (col.watch >= 0 && outVis[col.watch]) { ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(outPos[2 * col.watch], outPos[2 * col.watch + 1], 24, 13, 0, 0, 6.2832); ctx.stroke(); }
+    ctx.restore();
+
+    /* ── the cut-away ── */
+    ctx.save(); ctx.translate(0, L.Hd); ctx.drawImage(strip, 0, 0, L.W, L.Hs);
+    ctx.beginPath(); ctx.rect(0, 0, W, L.Hs); ctx.clip();
+    const items = []; inStrip.fill(0);
+    for (let i = 0; i < col.N; i++) { const st = col.state[i]; if (st === S.HELD || (st === S.OUT && t - col.t0[i] >= P.Tup)) continue; const it = stripItem(i, t); if (it) { items.push(it); inStrip[i] = st === S.WAIT ? 1 : 2; headPos[2 * i] = it.x; headPos[2 * i + 1] = it.y; } }
+    items.sort((a, b) => b.lane - a.lane || a.x - b.x);
+    for (const it of items) {
+      const i = it.i, Lp = L.antS * it.sc, age = now - vTouch[i]; let touch = null;
+      if (age < 0.75 && vPartner[i] >= 0 && inStrip[vPartner[i]]) { const j = vPartner[i], mx = (headPos[2 * i] + headPos[2 * j]) / 2, my = (headPos[2 * i + 1] + headPos[2 * j + 1]) / 2 - 0.3 * Lp;
+        const dx = mx - it.x, dy = my - it.y, ca = Math.cos(-it.ang), sa = Math.sin(-it.ang), lx = (dx * ca - dy * sa) / (it.dir * Lp) + 0.4, ly = (dx * sa + dy * ca) / Lp, w = clamp(age < 0.45 ? 1 : (0.75 - age) / 0.3, 0, 1);
+        touch = [lerp(0.74, clamp(lx, 0.45, 1.0), w), lerp(-0.31, clamp(ly, -0.6, 0), w)]; }
+      ctx.globalAlpha = it.alpha;
+      antSide(ctx, it.x, it.y, Lp, it.ang, it.dir, { pal: Math.min(3, Math.round(it.lane)), ph: it.ph, moving: it.moving, carry: it.carry, touch, id: i, mark: col.treated[i] && ui.treatOn });
+    }
+    ctx.globalAlpha = 1;
+    for (const fl of flashes) { if (inStrip[fl.w] !== 1) continue; const a = (now - fl.t0) / 0.9, mx = headPos[2 * fl.w] - 0.16 * L.antS, my = headPos[2 * fl.w + 1] - 0.34 * L.antS; ctx.strokeStyle = `rgba(110,214,160,${0.95 * (1 - a)})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(mx, my, 4 + a * 11, 0, 6.2832); ctx.stroke(); }
+    /* the followed ant: a ring and its count as a small gauge */
+    const w = col.watch;
+    if (w >= 0 && inStrip[w]) { const x = headPos[2 * w], y = headPos[2 * w + 1], Lp = L.antS; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(x + (col.state[w] === S.TRANSIT ? -0.4 : 0.4) * Lp * 0.9, y - 0.2 * Lp, Lp * 0.66, Lp * 0.36, pathAt(col.slot[w]).ang * (col.state[w] === S.WAIT ? 1 : 0), 0, 6.2832); ctx.stroke();
+      if (col.state[w] === S.WAIT) { const th = col.thetaOf(w), top = Number.isFinite(th) ? th : 3, gh = ui.narrow ? 54 : 46, gx = x - 6, gy = y - 0.62 * Lp - gh, fr = clamp((col.s[w] + 1) / (top + 1), 0, 1);
+        ctx.fillStyle = 'rgba(20,12,8,.82)'; ctx.fillRect(gx - 5, gy - 5, 22 + (ui.narrow ? 64 : 52), gh + 10); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(gx, gy, 9, gh); ctx.fillStyle = '#f1eee9'; ctx.fillRect(gx, gy + gh * (1 - fr), 9, gh * fr);
+        ctx.fillStyle = '#f1eee9'; ctx.font = `600 ${ui.narrow ? 17 : 13}px ${MONO}`; ctx.textAlign = 'left'; ctx.fillText('s ' + (col.s[w] >= 0 ? '+' : '−') + Math.abs(col.s[w]).toFixed(2), gx + 15, gy + gh * 0.5 + 5); } }
+    /* labels */
+    const fs = ui.narrow ? 16 : 12.5; ctx.font = `600 ${fs}px ${SANS}`; ctx.fillStyle = 'rgba(246,232,210,.92)'; ctx.textAlign = 'left';
+    const lab = (s, x, y, al) => { ctx.textAlign = al || 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '1.4px'; ctx.fillText(s.toUpperCase(), x, y); };
+    const B = pathAt(0.55); lab('entrance', 14, ui.narrow ? L.Hs - 14 : 56); lab('entrance chamber · ' + col.nWait + ' waiting', B.x, B.y - B.h - (ui.narrow ? 12 : 10), 'center'); lab('to the deeper nest', W - 14, L.Hs - 14, 'right'); lab('cut-away', W - 14, 26 + (ui.narrow ? 4 : 0), 'right');
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+    ctx.fillStyle = 'rgba(12,6,3,.85)'; ctx.fillRect(0, L.Hd - 1.5, W, 3);
+    /* leader from the hole on the mound to the opening of the cut-away */
+    const A = pathAt(-0.1); ctx.strokeStyle = 'rgba(255,244,226,.5)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(L.cx - 6, L.cy + 8); ctx.quadraticCurveTo(lerp(L.cx, A.x, 0.75), L.Hd - 40, A.x + 12, L.Hd - 3); ctx.stroke(); ctx.setLineDash([]);
+    /* time and conditions, top left */
+    ctx.font = `600 ${ui.narrow ? 16 : 12.5}px ${SANS}`; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(40,22,14,.78)'; if ('letterSpacing' in ctx) ctx.letterSpacing = '1.4px';
+    ctx.fillText((sp < 0.25 ? 'FIRST LIGHT' : sp < 0.7 ? 'MORNING' : 'LATE MORNING') + ' · HUMIDITY ' + f2(col.h) + ' · FOOD ×' + f1(col.food), 16, ui.narrow ? 28 : 24); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  }
+
+  /* ───────── charts ───────── */
+  function chart(id) { const c = $(id), g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.lineJoin = 'round'; g.lineCap = 'round'; return [g, c.width, c.height]; }
+  const txt = (g, s, x, y, o = {}) => { g.font = o.font || `500 21px ${SANS}`; g.fillStyle = o.color || colors.soft; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic'; g.fillText(s, x, y); };
+  function drawRates() {
+    const [g, W, H] = chart('rates'), b = col.bins.slice(-60), x0 = 56, x1 = W - 96, y0 = 16, y1 = H - 34;
+    const sm = k => b.map((_, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - 2); j <= i; j++) { s += b[j][k]; n++; } return s / n / col.binLen * 60; });
+    const inn = sm('in'), out = sm('out'), mx = Math.max(20, ...inn, ...out), top = Math.ceil(mx / 20) * 20, X = i => x1 - (b.length - 1 - i) * (x1 - x0) / 59, Y = v => y1 - v / top * (y1 - y0);
+    g.strokeStyle = colors.line; g.lineWidth = 1.5; for (const v of [0, top / 2, top]) { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); txt(g, String(v), x0 - 10, Y(v) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint }); }
+    g.fillStyle = colors.accent; g.globalAlpha = 0.16; b.forEach((bin, i) => { if (bin.removal) g.fillRect(X(i) - (x1 - x0) / 59, y0, (x1 - x0) / 59, y1 - y0); }); g.globalAlpha = 1;
+    if (b.some(x => x.removal)) { const i = b.findIndex(x => x.removal); const xl = Math.max(x0 + 4, X(i) - 6), right = xl > x1 - 190; txt(g, 'returners removed', right ? x1 - 4 : xl, y0 + 20, { color: colors.accent, font: `600 19px ${SANS}`, align: right ? 'right' : 'left' }); }
+    if (b.length < 2) { txt(g, 'Counting the first seconds…', (x0 + x1) / 2, (y0 + y1) / 2, { align: 'center' }); return; }
+    const line = (arr, colr, wd) => { g.strokeStyle = colr; g.lineWidth = wd; g.beginPath(); arr.forEach((v, i) => (i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)))); g.stroke(); };
+    line(inn, colors.green, 4); line(out, colors.ink, 3);
+    const li = inn[inn.length - 1], lo = out[out.length - 1]; let yi = Y(li), yo = Y(lo); if (Math.abs(yi - yo) < 24) { const m = (yi + yo) / 2, d = yi <= yo ? -1 : 1; yi = m + d * 12; yo = m - d * 12; }
+    txt(g, 'in ' + Math.round(li), x1 + 10, yi + 7, { color: colors.green, font: `600 21px ${SANS}` }); txt(g, 'out ' + Math.round(lo), x1 + 10, yo + 7, { color: colors.ink, font: `600 21px ${SANS}` });
+    txt(g, '−10 min', x0, H - 6, { color: colors.faint, font: `500 19px ${SANS}` }); txt(g, 'now', x1, H - 6, { align: 'right', color: colors.faint, font: `500 19px ${SANS}` });
+    $('rates').setAttribute('aria-label', `Ants per minute at the entrance over the last ten minutes. Now ${Math.round(li)} coming in and ${Math.round(lo)} going out.`);
+  }
+  let fpCache = { key: '', v: null };
+  function fpNow() { const r = col.recent(120), th = col.th[0], key = [f3(r.contactRate), f3(th), col.P.sigma, col.P.k].join('|'); if (fpCache.key !== key) fpCache = { key, v: M.firstPassage({ k: col.P.k, d: col.P.d, sigma: col.P.sigma, s0: col.P.s0, theta: th, r: r.contactRate, M: 110 }) }; return { fp: fpCache.v, r }; }
+  function decisionStats() { const d = col.decisions.filter(x => x.t > col.t - 120); if (!d.length) return null; return { n: d.length, T: d.reduce((a, x) => a + x.T, 0) / d.length, pGo: d.filter(x => x.go).length / d.length }; }
+  function drawTrace() {
+    const [g, W, H] = chart('trace'), infer = ui.step >= 6, w = col.watch, P = col.P, U = col.U, th = w >= 0 ? col.thetaOf(w) : col.th[0], fin = Number.isFinite(th);
+    const x0 = 56, x1 = W - (infer ? 196 : 124), y0 = 44, y1 = H - 34, top = Math.max(1.35, fin ? th + 0.3 : 2.2), bot = -1.25, t1 = col.t, t0 = t1 - 60, X = t => x0 + (t - t0) / 60 * (x1 - x0), Y = s => y1 - (clamp(s, bot, top) - bot) / (top - bot) * (y1 - y0);
+    g.strokeStyle = colors.line; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke();
+    g.setLineDash([10, 8]); g.strokeStyle = colors.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, Y(-1)); g.lineTo(x1, Y(-1)); if (fin) { g.moveTo(x0, Y(th)); g.lineTo(x1, Y(th)); } g.stroke(); g.setLineDash([]);
+    txt(g, '−1', x0 - 10, Y(-1) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint }); txt(g, '0', x0 - 10, Y(0) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint });
+    if (fin) txt(g, f2(th), x0 - 10, Y(th) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint });
+    txt(g, fin ? 'leave' : 'no upper line: too dry to go', x1 + 10, fin ? Y(th) + 7 : y0 + 12, { font: `600 20px ${SANS}`, color: colors.ink }); txt(g, 'go deeper', x1 + 10, Y(-1) + 7, { font: `600 20px ${SANS}`, color: colors.soft });
+    if (infer) { const pr = s => f2(M.sig(U.L0 + U.Bu * s)); txt(g, 'P(rich)', W - 4, y0 - 22, { align: 'right', font: `600 18px ${SANS}`, color: colors.blue }); if (fin) txt(g, pr(th), W - 4, Y(th) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.blue }); txt(g, pr(0), W - 4, Y(0) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.blue }); txt(g, pr(-1), W - 4, Y(-1) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.blue }); }
+    const tr = col.trace;
+    if (w < 0 || !tr.length) { txt(g, w < 0 ? 'Click a waiting ant in the cut-away.' : 'This ant is not in the entrance just now.', (x0 + x1) / 2, Y(0.5), { align: 'center' }); }
+    else {
+      g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, H); g.clip();
+      if (infer) { g.strokeStyle = colors.blue; g.lineWidth = 6; g.globalAlpha = 0.55; g.beginPath(); let tin = 0, pn = 0, pen = false; for (const p of tr) { if (p.ev === 'in') { tin = p.tin ?? p.t; pn = p.n; pen = false; } const e = s => P.s0 + P.k * s + P.d * (p.t - tin); if (!pen) { g.moveTo(X(p.t), Y(e(p.n))); pen = true; } else { g.lineTo(X(p.t), Y(e(pn))); g.lineTo(X(p.t), Y(e(p.n))); } pn = p.n; if (p.ev === 'go' || p.ev === 'deep') pen = false; } g.stroke(); g.globalAlpha = 1; }
+      g.strokeStyle = colors.ink; g.lineWidth = 3; g.beginPath(); let pen = false, ps = 0; for (const p of tr) { if (p.ev === 'in') pen = false; if (!pen) { g.moveTo(X(p.t), Y(p.s)); pen = true; } else { if (p.ev === 'touch') g.lineTo(X(p.t), Y(ps)); g.lineTo(X(p.t), Y(p.s)); } ps = p.s; if (p.ev === 'go' || p.ev === 'deep') pen = false; } g.stroke();
+      for (const p of tr) { if (p.ev === 'touch') { g.fillStyle = colors.green; g.fillRect(X(p.t) - 2, y1 + 2, 4, 14); g.beginPath(); g.arc(X(p.t), Y(p.s), 5.5, 0, 6.2832); g.fill(); }
+        if (p.ev === 'go' || p.ev === 'deep') { g.fillStyle = p.ev === 'go' ? colors.ink : colors.soft; g.beginPath(); g.arc(X(p.t), Y(p.s), 7, 0, 6.2832); g.fill(); txt(g, p.ev === 'go' ? 'left' : 'gave up', Math.max(x0 + 40, X(p.t)), Y(p.s) + (p.ev === 'go' ? -14 : 28), { align: 'center', font: `600 19px ${SANS}`, color: colors.soft }); } }
+      g.restore();
+    }
+    txt(g, '−60 s', x0, H - 6, { color: colors.faint, font: `500 19px ${SANS}` }); txt(g, 'now', x1, H - 6, { align: 'right', color: colors.faint, font: `500 19px ${SANS}` });
+    const { fp, r } = fpNow(), ds = decisionStats(); let s = '';
+    if (w >= 0) { const st = col.state[w]; s = `<b>Ant ${w + 1}</b> ` + (st === S.WAIT ? `is waiting: s = ${sgn(col.s[w], 2)} after ${col.n[w]} contact${col.n[w] === 1 ? '' : 's'} in ${f1(col.t - col.t0[w])} s` + (infer ? `; exact P(rich) = ${f2(M.sig(col.exactLogOdds(w)))}` : '') + '. ' : st === S.OUT ? 'is out foraging. ' : st === S.TRANSIT ? 'is coming in with a seed. ' : st === S.HELD ? 'is in the tray. ' : 'is in the deeper nest. '); }
+    s += `Contacts in the tunnel: <b>${f3(r.contactRate)}</b> per ant per second (last ${Math.round(r.span)} s). From the equation, an ant leaves with probability <b>${f2(fp.pGo)}</b> and decides in <b>${f1(fp.T)} s</b> on average.` + (ds ? ` The colony, last 2 min: ${f2(ds.pGo)} and ${f1(ds.T)} s over ${ds.n} decisions.` : '');
+    $('tracelive').innerHTML = s;
+    $('trace').setAttribute('aria-label', w >= 0 && col.state[w] === S.WAIT ? `Trace of the decision state of ant ${w + 1}: now ${f2(col.s[w])}, between the lower line at minus one and the upper line at ${fin ? f2(th) : 'infinity'}.` : 'Trace of one ant’s decision state. No ant is being followed in the entrance.');
+  }
+  let thCache = { key: '', pts: [] };
+  function drawFig() {
+    const cvF = $('fig'), show = ui.step >= 5; cvF.hidden = !show; $('figlive').hidden = !show; if (!show) return;
+    const which = ui.step === 8 ? ui.fig : ui.step, [g, W, H] = chart('fig'), P = col.P;
+    if (which === 5) {
+      const key = col.gamma + '|' + P.sigma; if (thCache.key !== key) { thCache = { key, pts: [] }; for (let i = 0; i <= 38; i++) { const h = 0.025 + 0.95 * i / 38; thCache.pts.push([h, M.theta(h, col.gamma, P, col.U)]); } }
+      const x0 = 70, x1 = W - 24, ya0 = 34, ya1 = 222, yb0 = 276, yb1 = H - 46, X = h => x0 + h * (x1 - x0), top = 3, Ya = v => ya1 - Math.min(v, top) / top * (ya1 - ya0);
+      txt(g, 'Upper line θ, in units of the published threshold', x0, 22, { font: `600 19px ${SANS}`, color: colors.soft });
+      g.strokeStyle = colors.line; g.lineWidth = 1.5; for (const v of [0, 1, 2, 3]) { g.beginPath(); g.moveTo(x0, Ya(v)); g.lineTo(x1, Ya(v)); g.stroke(); txt(g, String(v), x0 - 10, Ya(v) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint }); }
+      const firstFin = thCache.pts.find(p => Number.isFinite(p[1])); if (firstFin && firstFin[0] > 0.03) { g.fillStyle = colors.accent; g.globalAlpha = 0.13; g.fillRect(x0, ya0, X(firstFin[0]) - x0, ya1 - ya0); g.globalAlpha = 1; if (X(firstFin[0]) - x0 > 120) txt(g, 'no ant goes', x0 + 8, ya0 + 24, { font: `600 19px ${SANS}`, color: colors.accent }); }
+      g.strokeStyle = colors.ink; g.lineWidth = 3.5; g.beginPath(); let pen = false; for (const [h, v] of thCache.pts) { if (!Number.isFinite(v)) { pen = false; continue; } if (!pen) { g.moveTo(X(h), Ya(v)); pen = true; } else g.lineTo(X(h), Ya(v)); } g.stroke();
+      const thN = col.th[0]; g.strokeStyle = colors.soft; g.lineWidth = 1.5; g.setLineDash([5, 6]); g.beginPath(); g.moveTo(X(col.h), ya0); g.lineTo(X(col.h), yb1); g.stroke(); g.setLineDash([]);
+      if (Number.isFinite(thN)) { g.fillStyle = colors.ink; g.beginPath(); g.arc(X(col.h), Ya(thN), 8, 0, 6.2832); g.fill(); }
+      const mt = M.meanTrip(col.food, P), net = h => P.g - M.waterRate(h, P) * mt, lo = Math.min(-0.6, net(0)), hi = Math.max(0.8, net(1)), Yb = v => yb1 - (v - lo) / (hi - lo) * (yb1 - yb0);
+      txt(g, 'Water left over from a trip of mean length', x0, yb0 - 14, { font: `600 19px ${SANS}`, color: colors.soft });
+      g.fillStyle = colors.accent; g.globalAlpha = 0.13; g.fillRect(x0, Yb(0), x1 - x0, yb1 - Yb(0)); g.globalAlpha = 1;
+      g.strokeStyle = colors.line; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, Yb(0)); g.lineTo(x1, Yb(0)); g.stroke(); txt(g, '0', x0 - 10, Yb(0) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint });
+      g.strokeStyle = colors.gold; g.lineWidth = 3.5; g.beginPath(); g.moveTo(X(0), Yb(net(0))); g.lineTo(X(1), Yb(net(1))); g.stroke(); g.fillStyle = colors.gold; g.beginPath(); g.arc(X(col.h), Yb(net(col.h)), 8, 0, 6.2832); g.fill();
+      txt(g, 'loses water', x1 - 6, yb1 - 8, { align: 'right', font: `600 18px ${SANS}`, color: colors.accent });
+      txt(g, 'dry', x0, H - 10, { font: `500 19px ${SANS}`, color: colors.faint }); txt(g, 'humidity', (x0 + x1) / 2, H - 10, { align: 'center', font: `500 19px ${SANS}`, color: colors.faint }); txt(g, 'humid', x1, H - 10, { align: 'right', font: `500 19px ${SANS}`, color: colors.faint });
+      const w = M.waterRate(col.h, P);
+      $('figlive').innerHTML = `At humidity <b>${f2(col.h)}</b> and γ = ${f2(col.gamma)}: θ = <b>${Number.isFinite(thN) ? f2(thN) : '∞ (no ant goes)'}</b>. A trip of mean length lasts ${f0(mt)} s and spends <b>${f2(w * mt)}</b> of the water its seed repays (${f2(P.g)}). A trip repays its water if it is shorter than ${f0(M.breakEven(col.h, P))} s.`;
+      cvF.setAttribute('aria-label', `Two plots against humidity. The upper threshold is ${Number.isFinite(thN) ? f2(thN) : 'infinite'} at the current humidity of ${f2(col.h)}; a mean trip leaves ${f2(P.g - w * mt)} units of water.`);
+    } else if (which === 6) {
+      const x0 = 70, x1 = W - 26, y0 = 30, y1 = H - 50, X = q => x0 + q * (x1 - x0), N = 60, cur = [], prag = []; let lo = 0, hi = 0;
+      for (let i = 0; i <= N; i++) { const q = 0.005 + 0.99 * i / N, e = M.efe(q, col.h, P), pa = q * e.p1 + (1 - q) * e.p0; cur.push([q, e.dG]); prag.push([q, pa * P.u - (1 - pa) * P.c]); lo = Math.min(lo, e.dG, prag[i][1]); hi = Math.max(hi, e.dG); }
+      const need = P.e / col.gamma; hi = Math.max(hi, need) + 0.15; lo -= 0.1; const Y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+      g.strokeStyle = colors.line; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke(); txt(g, '0', x0 - 10, Y(0) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint });
+      const B = M.bound(col.h, col.gamma, P), qB = Number.isFinite(B) ? M.sig(B) : B > 0 ? 2 : -1;
+      if (qB < 1) { g.fillStyle = colors.green; g.globalAlpha = 0.12; g.fillRect(X(Math.max(0, qB)), y0, x1 - X(Math.max(0, qB)), y1 - y0); g.globalAlpha = 1; txt(g, 'go', Math.min(x1 - 40, X(Math.max(0, qB)) + 10), y0 + 24, { font: `600 20px ${SANS}`, color: colors.green }); }
+      const ln = (arr, c2, wd, dash) => { g.strokeStyle = c2; g.lineWidth = wd; g.setLineDash(dash || []); g.beginPath(); arr.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); g.setLineDash([]); };
+      ln(prag, colors.gold, 2.5, [8, 7]); ln(cur, colors.ink, 3.5);
+      g.strokeStyle = colors.violet; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, Y(need)); g.lineTo(x1, Y(need)); g.stroke(); txt(g, 'e/γ = ' + f2(need), x0 + 8, Y(need) - 10, { font: `600 19px ${SANS}`, color: colors.violet });
+      { const i1 = Math.round(N * 0.3), i2 = Math.round(N * 0.62); txt(g, 'G(wait) − G(go)', X(cur[i1][0]) - 8, Y(cur[i1][1]) - 16, { align: 'right', font: `600 19px ${SANS}`, color: colors.ink }); txt(g, 'preferences only', X(prag[i2][0]) + 10, Y(prag[i2][1]) + 30, { font: `600 18px ${SANS}`, color: colors.gold }); }
+      g.fillStyle = colors.gold; g.fillRect(X(P.q0) - 1.5, y1 - 12, 3, 24); txt(g, 'prior', X(P.q0), y1 + 34, { align: 'center', font: `500 18px ${SANS}`, color: colors.gold });
+      const w = col.watch; let q = P.q0, who = 'at the prior'; if (w >= 0 && col.state[w] === S.WAIT) { q = M.sig(col.exactLogOdds(w)); who = `for ant ${w + 1}`; g.fillStyle = colors.blue; g.beginPath(); g.arc(X(q), Y(M.efe(q, col.h, P).dG), 9, 0, 6.2832); g.fill(); }
+      txt(g, 'poor', x0, H - 8, { font: `500 19px ${SANS}`, color: colors.faint }); txt(g, 'belief that food is rich', (x0 + x1) / 2, H - 8, { align: 'center', font: `500 19px ${SANS}`, color: colors.faint }); txt(g, 'rich', x1, H - 8, { align: 'right', font: `500 19px ${SANS}`, color: colors.faint });
+      const pol = M.policy(q, col.h, col.gamma, P);
+      $('figlive').innerHTML = `Belief ${who}: P(rich) = <b>${f2(q)}</b>. G(go) = risk ${f2(pol.go.risk)} + ambiguity ${f2(pol.go.ambiguity)} = <b>${f2(pol.go.G)}</b> nats; G(wait) = <b>${f2(pol.wait.G)}</b>. Difference ${sgn(pol.dG, 2)} against e/γ = ${f2(need)}: <b>${pol.dG > need ? 'go' : 'wait'}</b>, Q(go) = ${f2(pol.Qgo)}. ` + (Number.isFinite(B) ? `"Go" wins above P(rich) = ${f2(qB)}.` : B > 0 ? 'At this humidity no belief is enough.' : 'At this humidity any belief is enough.');
+      cvF.setAttribute('aria-label', `The difference in expected free energy between waiting and going, against the belief that food is rich. ` + (Number.isFinite(B) ? `Going becomes the more probable policy above a belief of ${f2(qB)}.` : 'There is no belief at which going wins.'));
+    } else {
+      const wk = ui.week; if (!wk) { txt(g, 'Choose a week to run.', W / 2, H / 2, { align: 'center' }); $('figlive').innerHTML = 'Two colonies, the same in everything but γ, are run through seven mornings of 15 model minutes each. This is a separate fast run of the same model, not the stage above.'; cvF.setAttribute('aria-label', 'No week has been run yet.'); return; }
+      const n = wk.hum.length, x0 = 70, x1 = W - 16, gw = (x1 - x0) / n, bw = gw * 0.3, A = wk.A.days, Bd = wk.B.days, all = A.concat(Bd), ya0 = 62, ya1 = 250, yb0 = 290, yb1 = H - 44;
+      const nmax = Math.max(50, ...all.map(d => Math.abs(d.net))), Ya = v => (ya0 + ya1) / 2 - v / nmax * (ya1 - ya0) / 2, smax = Math.max(100, ...all.map(d => d.seeds)), Yb = v => yb1 - v / smax * (yb1 - yb0);
+      txt(g, 'Water: repaid − spent', x0, 24, { font: `600 19px ${SANS}`, color: colors.soft }); txt(g, 'Seeds', x0, yb0 - 10, { font: `600 19px ${SANS}`, color: colors.soft });
+      txt(g, '■ γ = ' + f2(wk.A.gamma), x1 - 170, 24, { font: `600 19px ${SANS}`, color: colors.ink, align: 'right' }); txt(g, '■ γ = ' + f2(wk.B.gamma), x1, 24, { font: `600 19px ${SANS}`, color: colors.violet, align: 'right' });
+      g.strokeStyle = colors.line; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, Ya(0)); g.lineTo(x1, Ya(0)); g.moveTo(x0, yb1); g.lineTo(x1, yb1); g.stroke();
+      txt(g, '0', x0 - 10, Ya(0) + 7, { align: 'right', font: `500 20px ${MONO}`, color: colors.faint }); txt(g, sgn(nmax), x0 - 10, Ya(nmax) + 7, { align: 'right', font: `500 18px ${MONO}`, color: colors.faint }); txt(g, String(Math.round(smax)), x0 - 10, Yb(smax) + 7, { align: 'right', font: `500 18px ${MONO}`, color: colors.faint });
+      for (let d = 0; d < n; d++) { const xc = x0 + gw * (d + 0.5); txt(g, 'h ' + f2(wk.hum[d]), xc, 50, { align: 'center', font: `500 18px ${MONO}`, color: wk.hum[d] < 0.35 ? colors.accent : colors.faint }); txt(g, 'day ' + (d + 1), xc, H - 12, { align: 'center', font: `500 18px ${SANS}`, color: colors.faint });
+        [[A[d], colors.ink, -bw - 2], [Bd[d], colors.violet, 2]].forEach(([day, c2, dx]) => { if (!day) return; g.fillStyle = c2; const y = Ya(day.net); g.fillRect(xc + dx, Math.min(y, Ya(0)), bw, Math.max(2, Math.abs(y - Ya(0)))); g.fillRect(xc + dx, Yb(day.seeds), bw, Math.max(2, yb1 - Yb(day.seeds))); }); }
+      const tot = X => `${f0(X.seeds)} seeds, water ${sgn(X.net)}`;
+      $('figlive').innerHTML = wk.done ? `<b>Colony with γ = ${f2(wk.A.gamma)}</b>: ${tot(wk.A)}. <b>Colony with γ = ${f2(wk.B.gamma)}</b>: ${tot(wk.B)}. On the ${wk.hum.filter(h => h < 0.35).length} dry days (h below 0.35) their water came to ${sgn(A.filter(d => d.h < 0.35).reduce((a, d) => a + d.net, 0))} and ${sgn(Bd.filter(d => d.h < 0.35).reduce((a, d) => a + d.net, 0))}. A separate fast run of the same model; mornings of ${wk.dayLen / 60} model minutes.` : `Running: ${wk.i} of ${2 * n} colony-days…`;
+      cvF.setAttribute('aria-label', wk.done ? `Bar chart of a week for two colonies. Totals: precision ${f2(wk.A.gamma)}, ${tot(wk.A)}; precision ${f2(wk.B.gamma)}, ${tot(wk.B)}.` : 'The week is being computed.');
+    }
+  }
+
+  /* ───────── read-outs, live mathematics, the sentence ───────── */
+  function readouts() {
+    $('rWait').textContent = col.nWait; $('rOut').textContent = col.nOut + (col.held.length ? ' + ' + col.held.length + ' held' : ''); $('rTheta').textContent = Number.isFinite(col.th[0]) ? f2(col.th[0]) : '∞';
+    $('rSeeds').textContent = f0(col.seeds); $('rWater').textContent = `${f0(col.waterIn)} − ${f0(col.waterOut)} = ${sgn(col.water())}`; $('rTime').textContent = mmss(col.t);
+    if (ui.treatOn) { const b = col.tripsBy(), el = $('treatlive'); el.innerHTML = `Since treatment (${mmss(col.t - b.since)} of model time): <b>${f2(b.treated)}</b> trips per treated ant (${b.nTreated} ants, γ × ${f1(col.treatFactor)}), <b>${f2(b.control)}</b> per untreated nestmate` + (b.control > 0 ? `: <b>${sgn(100 * (b.treated / b.control - 1), 0)}%</b>.` : '.') + ' Published: dopamine +20.5% (2016) and +10.3% (2017); inhibitor −19.1% (Friedman et al. 2018). Let it run for twenty minutes or more; early differences are mostly chance.'; }
+  }
+  function maths() {
+    const P = col.P, U = col.U, w = col.watch, wait = w >= 0 && col.state[w] === S.WAIT, { fp, r } = fpNow(), ds = decisionStats(), th = col.th[0];
+    $('eq1').innerHTML = `k = <b>${f2(P.k)}</b> per contact · d = <b>${f3(P.d)}</b> per second · σ = <b>${f2(P.sigma)}</b> · lower line −1 · upper line θ = <b>${Number.isFinite(th) ? f2(th) : '∞'}</b>` + (wait ? ` · ant ${w + 1}: s = ${f2(P.s0)} + ${col.n[w]} × ${f2(P.k)} + (${f3(P.d)}) × ${f1(col.t - col.t0[w])} s + noise = <b>${sgn(col.s[w], 2)}</b>` : '');
+    $('eq2').innerHTML = `r = <b>${f3(r.contactRate)}</b>/s measured in the tunnel · r* = −d/k = ${f3(U.rStar)}/s · mean drift d + k·r = ${sgn(P.d + P.k * r.contactRate, 3)}/s · T(${f1(P.s0)}) = <b>${f1(fp.T)} s</b> · u(${f1(P.s0)}) = <b>${f2(fp.pGo)}</b> · time to leave ${Number.isFinite(M.timeToLeave(fp, P)) ? f0(M.timeToLeave(fp, P)) + ' s' : '∞'}` + (ds ? ` · colony, last 2 min: ${f1(ds.T)} s, ${f2(ds.pGo)}` : '');
+    $('eq3').innerHTML = `L₀ = ${f2(U.L0)} (prior P(rich) = ${f2(P.q0)}) · λ₁ = <b>${f3(U.lam1)}</b>/s · λ₀ = <b>${f3(U.lam0)}</b>/s · ln(λ₁/λ₀) = ${f3(U.a)} = k·B<sub>u</sub> = ${f2(P.k)} × ${f3(U.Bu)} · λ₁ − λ₀ = ${f3(-U.drift)} = −d·B<sub>u</sub>` + (wait ? ` · ant ${w + 1}: L = ${f2(U.L0)} + ${col.n[w]} × ${f3(U.a)} − ${f3(-U.drift)} × ${f1(col.t - col.t0[w])} = <b>${sgn(col.exactLogOdds(w), 2)}</b> nats, P(rich) = ${f2(M.sig(col.exactLogOdds(w)))}` : '');
+    const q = wait ? M.sig(col.exactLogOdds(w)) : P.q0, pol = M.policy(q, col.h, col.gamma, P), need = P.e / col.gamma;
+    $('eq4').innerHTML = `${wait ? 'ant ' + (w + 1) : 'at the prior'}, P(rich) = ${f2(q)} · P(ahead | rich) = ${f2(pol.p1)}, P(ahead | poor) = ${f2(pol.p0)} at humidity ${f2(col.h)} · preferences P(o) = [${pol.C.map(f2).join(', ')}] for ahead, behind, none · G(go) = ${f3(pol.go.risk)} + ${f3(pol.go.ambiguity)} = <b>${f3(pol.go.G)}</b> · G(wait) = ${f3(pol.wait.risk)} + 0 = <b>${f3(pol.wait.G)}</b> nats`;
+    const B = M.bound(col.h, col.gamma, P);
+    $('eq5').innerHTML = `γ = <b>${f2(col.gamma)}</b> · e = ${f2(P.e)} · G(wait) − G(go) = <b>${sgn(pol.dG, 3)}</b> against e/γ = ${f3(need)} · Q(go) = <b>${f2(pol.Qgo)}</b> · bound B = ${Number.isFinite(B) ? sgn(B, 2) + ' nats (P(rich) = ' + f2(M.sig(B)) + ')' : B > 0 ? '∞' : '−∞'} · B<sub>u</sub> = ${f3(U.Bu)} · θ = (B − L₀)/B<sub>u</sub> = <b>${Number.isFinite(th) ? f2(th) : '∞'}</b>${th === M.THETA_MIN ? ' (at its floor)' : ''}`;
+    const mt = M.meanTrip(col.food, P), wr = M.waterRate(col.h, P);
+    $('eq6').innerHTML = `g = ${f2(P.g)} · w(${f2(col.h)}) = ${P.wd} × (1 − ${P.wh} × ${f2(col.h)}) = <b>${wr.toFixed(4)}</b>/s · mean trip 2 × ${P.Twalk} + ${P.Tsearch}/${f1(col.food)} = ${f0(mt)} s · Δwater for a mean trip = <b>${sgn(P.g - wr * mt, 2)}</b> · break-even T* = ${f0(M.breakEven(col.h, P))} s · colony so far: ${f0(col.waterIn)} − ${f0(col.waterOut)} = <b>${sgn(col.water())}</b>`;
+  }
+  function settingsTable() {
+    const P = col.P, rows = [
+      ['Interaction sensitivity k', f2(P.k), 'Setting inside the range of the four fits in Davidson et al. (0.14–0.26)'],
+      ['Bias rate d', f3(P.d) + ' /s', 'Setting inside their range (−0.038 to +0.044 /s)'],
+      ['Noise σ', 'slider, ' + f2(M.P0.sigma) + ' at first', 'Their fits: 0.21–0.35'],
+      ['Starting state s₀', f2(P.s0), 'Their fits: 0.02–0.39'],
+      ['Foragers', String(P.N), 'Setting'],
+      ['Chance a passing returner touches a waiting ant', f2(P.pc), 'Setting'],
+      ['Time to cross the chamber; rest in the deeper nest', P.tauC + ' s; mean ' + P.Tdeep + ' s', 'Settings'],
+      ['Trip: walk each way; mean search at food 1', P.Twalk + ' s; ' + P.Tsearch + ' s', 'Settings, far shorter than in the field'],
+      ['Water: w_d, w_h, g', P.wd + ' /s, ' + P.wh + ', ' + P.g, 'Settings'],
+      ['The ant’s two hypotheses about food', '×' + P.foodRich + ' and ×' + P.foodPoor, 'Layer 2 setting'],
+      ['Prior P(rich); habit e; preferences u, c', [P.q0, P.e, P.u, P.c].join('; '), 'Layer 2 settings'],
+      ['Floor on θ', String(M.THETA_MIN), 'Setting']];
+    $('settings').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  }
+  let lastSay = '';
+  function say(force) {
+    const r = col.recent(60), P = col.P, th = col.th[0]; let s;
+    const io = `${Math.round(r.in * 60)} ants a minute are coming in and ${Math.round(r.out * 60)} are going out`;
+    if (col.removal) s = `Returners are being removed: ${col.held.length} are in the tray. With no contacts, each waiting ant's count slides down at ${f3(-P.d)} a second, and ${Math.round(r.out * 60)} ants a minute are now going out.`;
+    else if (col.held.length) s = `The held ants are being let back in, one at a time. ${io[0].toUpperCase() + io.slice(1)}.`;
+    else if (!Number.isFinite(th)) s = `At a humidity of ${f2(col.h)} no belief about food makes a trip worth its water for this colony, so the upper line is out of reach and no ant leaves. ${col.nOut} are still outside.`;
+    else if (ui.step === 5 || ui.step === 6) s = `At a humidity of ${f2(col.h)} the upper line is at ${f2(th)}. ${io[0].toUpperCase() + io.slice(1)}. The colony's water stands at ${sgn(col.water())} after ${f0(col.seeds)} seeds.`;
+    else if (ui.step === 7 && ui.treatOn) { const b = col.tripsBy(); s = `Treated foragers have made ${f2(b.treated)} trips each and their untreated nestmates ${f2(b.control)}, in ${mmss(col.t - b.since)} of model time.`; }
+    else if (col.t < 240 && r.out * 60 < 12) s = `It is early. ${col.nWait} foragers are waiting in the entrance and ${col.nOut} are outside. ${io[0].toUpperCase() + io.slice(1)}.`;
+    else s = `${io[0].toUpperCase() + io.slice(1)}, with food at ×${f1(col.food)}. ${col.nWait} foragers are waiting and each is touched ${f2(r.contactRate)} times a second.`;
+    if (force || s !== lastSay) { $('say').textContent = s; lastSay = s; }
+    cv.setAttribute('aria-label', `A harvester ant nest in the desert seen from above, with a cut-away of the entrance tunnel below it. ${col.nWait} foragers are waiting in the tunnel and ${col.nOut} are outside. ` + (col.removal ? 'Returning foragers are being removed. ' : '') + `Humidity ${f2(col.h)}, food times ${f1(col.food)}.`);
+  }
+
+  /* ───────── steps and controls ───────── */
+  const mk = $('markers');
+  for (let i = 1; i <= 7; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'mk'; b.textContent = i; b.setAttribute('aria-label', `Step ${i}: ${TITLES[i - 1]}`); b.addEventListener('click', () => setStep(i, true)); li.appendChild(b); mk.appendChild(li); }
+  const tl = document.createElement('p'); tl.className = 'figlive'; tl.id = 'treatlive'; tl.dataset.steps = '7 8'; tl.textContent = 'No foragers are treated.'; $('stepcontrols').appendChild(tl);
+  function setSpeed(v) { ui.speed = v; document.querySelectorAll('#speedseg .btn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sp === v))); }
+  function pickAnt() { let best = -1, bs = -1e9; for (let i = 0; i < col.N; i++) if (col.state[i] === S.WAIT && i !== col.watch && col.t0[i] > bs) { bs = col.t0[i]; best = i; } if (best < 0) for (let i = 0; i < col.N; i++) if (col.state[i] === S.WAIT && i !== col.watch) { best = i; break; } if (best >= 0) col.watchAnt(best); return best; }
+  function setStep(n, user) {
+    ui.step = n; ui.maxSeen = Math.max(ui.maxSeen, n);
+    $('stepno').textContent = n <= 7 ? `Step ${n} of 7` : 'Free play'; $('steptitle').textContent = TITLES[n - 1];
+    document.querySelectorAll('#steptext [data-step]').forEach(d => d.classList.toggle('on', +d.dataset.step === n));
+    document.querySelectorAll('#stepcontrols [data-steps]').forEach(d => { d.hidden = !d.dataset.steps.split(' ').includes(String(n)); });
+    mk.querySelectorAll('.mk').forEach((b, i) => { b.classList.toggle('seen', i + 1 <= ui.maxSeen); if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('back').disabled = n === 1; $('next').disabled = n === 8; $('next').textContent = n === 7 ? 'Finish' : 'Next'; $('free').setAttribute('aria-pressed', String(n === 8));
+    $('cap').textContent = CAPS[n - 1];
+    if (user) { setSpeed([2, 1, 4, 4, 4, 2, 4, ui.speed][n - 1]); if ((n === 2 || n === 6) && (col.watch < 0 || col.state[col.watch] !== S.WAIT)) pickAnt(); $('steptitle').focus({ preventScroll: true }); }
+    document.querySelectorAll('#figseg .btn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.f === ui.fig)));
+    refresh(true);
+  }
+  function setRemoval(on) { col.setRemoval(on); $('removeBtn').setAttribute('aria-pressed', String(on)); $('removeBtn').textContent = on ? 'Release returners' : 'Remove returners'; if (!on) ui.releaseAt = 0; say(true); }
+  function syncInputs() { $('food').value = col.food; $('hum').value = col.h; $('noise').value = col.P.sigma; $('gam').value = col.gamma; outs(); }
+  function outs() { $('foodO').textContent = '×' + f1(+$('food').value); $('humO').textContent = f2(+$('hum').value); $('noiseO').textContent = f2(+$('noise').value); $('gamO').textContent = f2(+$('gam').value); $('tfO').textContent = '×' + f1(+$('tf').value); $('gamBO').textContent = f2(+$('gamB').value); }
+  $('food').addEventListener('input', e => { col.setFood(+e.target.value); outs(); refresh(true); });
+  $('hum').addEventListener('input', e => { col.setHumidity(+e.target.value); outs(); refresh(true); });
+  $('noise').addEventListener('input', e => { col.setParams({ sigma: +e.target.value }); outs(); refresh(true); });
+  $('gam').addEventListener('input', e => { col.setGamma(+e.target.value); outs(); refresh(true); });
+  $('gamB').addEventListener('input', outs);
+  $('tf').addEventListener('input', () => { outs(); if (ui.treatOn) { col.treat(0.25, +$('tf').value); refresh(true); } });
+  $('treat').addEventListener('click', () => { ui.treatOn = !ui.treatOn; col.treat(ui.treatOn ? 0.25 : 0, ui.treatOn ? +$('tf').value : 1); $('treat').setAttribute('aria-pressed', String(ui.treatOn)); $('treat').textContent = ui.treatOn ? 'End the treatment' : 'Treat a quarter'; if (!ui.treatOn) $('treatlive').textContent = 'No foragers are treated.'; refresh(true); });
+  $('pick').addEventListener('click', () => { pickAnt(); refresh(true); });
+  $('removeBtn').addEventListener('click', () => setRemoval(!col.removal));
+  $('run').addEventListener('click', () => { ui.running = !ui.running; $('run').setAttribute('aria-pressed', String(ui.running)); $('run').textContent = ui.running ? 'Pause' : 'Play'; if (ui.running) kick(); });
+  document.querySelectorAll('#speedseg .btn').forEach(b => b.addEventListener('click', () => setSpeed(+b.dataset.sp)));
+  $('back').addEventListener('click', () => setStep(Math.max(1, ui.step - 1), true)); $('next').addEventListener('click', () => setStep(Math.min(8, ui.step + 1), true)); $('free').addEventListener('click', () => setStep(8, true));
+  document.querySelectorAll('#figseg .btn').forEach(b => b.addEventListener('click', () => { ui.fig = +b.dataset.f; setStep(ui.step); }));
+  const WEEKS = { mixed: [0.75, 0.55, 0.3, 0.2, 0.45, 0.25, 0.8], dry: [0.3, 0.2, 0.25, 0.35, 0.15, 0.3, 0.2], humid: [0.7, 0.8, 0.65, 0.75, 0.85, 0.6, 0.8] };
+  function runWeek(kind) {
+    ui.weekKind = kind; ui.fig = 7; document.querySelectorAll('#weekseg .btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === kind)));
+    const wk = M.weekStart({ hum: WEEKS[kind], gammaA: col.gamma, gammaB: +$('gamB').value, food: col.food, params: { sigma: col.P.sigma } }); ui.week = wk;
+    const tick = () => { if (ui.week !== wk) return; wk.next(); drawFig(); if (!wk.done) setTimeout(tick, 0); else { $('say').textContent = `The ${kind} week is done. The colony with γ = ${f2(wk.A.gamma)} ended with ${f0(wk.A.seeds)} seeds and water ${sgn(wk.A.net)}; the colony with γ = ${f2(wk.B.gamma)} with ${f0(wk.B.seeds)} seeds and water ${sgn(wk.B.net)}.`; lastSay = $('say').textContent; } };
+    setStep(ui.step); setTimeout(tick, 30);
+  }
+  document.querySelectorAll('#weekseg .btn').forEach(b => b.addEventListener('click', () => runWeek(b.dataset.w)));
+  $('dawn').addEventListener('click', () => { const keep = { h: col.h, food: col.food, gamma: col.gamma, sigma: col.P.sigma }; seedNo++; col = M.createColony({ seed: seedNo, h: keep.h, food: keep.food, gamma: keep.gamma, params: { sigma: keep.sigma } }); col.run(20); lastContactT = 0; vTouch.fill(-1e9); flashes.length = 0; ui.treatOn = false; $('treat').setAttribute('aria-pressed', 'false'); $('treat').textContent = 'Treat a quarter'; $('treatlive').textContent = 'No foragers are treated.'; setRemoval(false); refresh(true); });
+  document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.try; if (ui.step !== 8) setStep(8); if (!ui.running) $('run').click();
+    if (k === 'remove') { setSpeed(4); setRemoval(true); ui.releaseAt = col.t + 120; }
+    if (k === 'rich' || k === 'poor') { setSpeed(4); col.setFood(k === 'rich' ? 3 : 0.4); }
+    if (k === 'quiet') { setSpeed(2); col.setParams({ sigma: 0 }); pickAnt(); ui.fig = 6; }
+    if (k === 'dry' || k === 'humid') { setSpeed(4); col.setHumidity(k === 'dry' ? 0.15 : 0.85); ui.fig = 5; }
+    if (k === 'dryweek' || k === 'humidweek') runWeek(k === 'dryweek' ? 'dry' : 'humid');
+    syncInputs(); setStep(8); $('stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
+  cv.addEventListener('click', ev => {
+    const rc = cv.getBoundingClientRect(), x = (ev.clientX - rc.left) / rc.width * L.W, y = (ev.clientY - rc.top) / rc.height * L.H;
+    if (y >= L.Hd) { let best = -1, bd = ui.narrow ? 70 : 46; for (let i = 0; i < col.N; i++) if (inStrip[i] === 1) { const d = Math.hypot(headPos[2 * i] + 12 - x, headPos[2 * i + 1] - 10 - (y - L.Hd)); if (d < bd) { bd = d; best = i; } } if (best >= 0) { col.watchAnt(best); refresh(true); } }
+    else if (Math.hypot((x - L.cx) / (L.R * L.S * 1.1), (y - L.cy) / (L.R * L.S * 0.44)) < 1) setRemoval(!col.removal);
+  });
+
+  /* ───────── loop ───────── */
+  let raf = 0, last = 0, visible = true, onScreen = true, slow = 0, lastUi = 0, lastMath = 0;
+  function refresh(force) { readouts(); drawRates(); drawTrace(); drawFig(); maths(); say(force); if (!raf) { draw(); } }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; ui.tReal += dt;
+    if (ui.running) { col.advance(dt * ui.speed, 60); if (ui.releaseAt && col.t >= ui.releaseAt) setRemoval(false); }
+    draw();
+    if (dt > 0.034) { if (++slow > 90 && !ui.lowQ) { ui.lowQ = true; layout(); } } else slow = Math.max(0, slow - 2);
+    if (now - lastUi > 300) { lastUi = now; readouts(); drawTrace(); if (ui.step >= 5 && (ui.step === 6 || (ui.step === 8 && ui.fig === 6))) drawFig(); }
+    if (now - lastMath > 1000) { lastMath = now; drawRates(); maths(); if (ui.step === 5 || (ui.step === 8 && ui.fig === 5)) drawFig(); if (col.steps % 7 < 7) say(false); }
+    if (ui.running && visible && onScreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && ui.running && visible && onScreen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; const nav = $('stepnav'); kick(); }, { threshold: 0.02 }).observe($('stage'));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { $('stepnav').classList.toggle('away', !es[0].isIntersecting); }, { threshold: 0 }).observe($('bench'));
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); refresh(true); }, 120); });
+  const mq = window.matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(() => { readColors(); refresh(true); });
+
+  readColors(); layout(); settingsTable(); syncInputs(); setSpeed(2);
+  if (reduce) { $('run').setAttribute('aria-pressed', 'false'); $('run').textContent = 'Play'; }
+  pickAnt(); setStep(1); draw(); kick();
+  window.HARVESTER = { get col() { return col; }, ui, L };
+})();
+</script>
+</body>
+</html>

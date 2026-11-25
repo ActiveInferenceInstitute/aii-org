@@ -1,0 +1,27 @@
+PASS SF11 index at 587.56 nm is 1.78472 (bet: within 1e-4)  1.78472
+PASS BK7 index at 587.56 nm is 1.51680 (bet: within 1e-4)  1.51680
+PASS flint: index falls as wavelength rises, 400–700 nm (bet: strictly)
+PASS crown: index falls as wavelength rises, 400–700 nm (bet: strictly)
+PASS Abbe number of BK7 from the model is about 64.2 (bet: within 0.3)  64.17
+PASS Abbe number of SF11 from the model is about 25.8 (bet: within 0.3)  25.68
+PASS vector ray trace = i + asin(n sin(A − asin(sin i / n))) − A (bet: < 1e-9 rad over all cases)  1692 rays, worst 5.84e-14
+PASS trace and formula agree on which rays are trapped (bet: no mismatch)  0
+PASS first face: sin i = n sin r (bet: < 1e-12)  -1.1e-16
+PASS refracted directions stay unit length (bet: < 1e-12)
+PASS flint: least deviation found by search = 2 asin(n sin A/2) − A (bet: within 1e-6 rad)  66.309°
+PASS flint: it occurs at incidence asin(n sin A/2) (bet: within 0.05°)  63.15°
+PASS flint: at least deviation the ray inside is parallel to the base (bet: cross product < 1e-9)
+PASS crown: least deviation found by search = 2 asin(n sin A/2) − A (bet: within 1e-6 rad)  38.640°
+PASS crown: it occurs at incidence asin(n sin A/2) (bet: within 0.05°)  49.32°
+PASS crown: at least deviation the ray inside is parallel to the base (bet: cross product < 1e-9)
+PASS flint, violet: just below the trapping incidence the ray is trapped, just above it leaves (bet: both)  57.48°
+PASS flint: violet is trapped at a larger incidence than red (bet: yes)  57.5° vs 50.1°
+PASS crown: nothing is trapped at any incidence the page allows, 35° and up (bet: trapping incidence < 35°)  30.3°
+PASS violet is bent more than red in both glasses (bet: spread > 0)  flint 10.55°, crown 1.57°
+PASS flint spreads the colours at least four times as far as crown (bet: ratio ≥ 4)  6.70
+PASS 650 nm is red, 540 nm green, 450 nm blue (bet: that channel largest)  [[255,0,79],[0,255,121],[116,0,255]]
+PASS luminous efficiency peaks near 555 nm (bet: 550–560)  554 nm
+PASS equal-energy light gives X ≈ Y ≈ Z (bet: within 3%)  0.999 0.999
+PASS every drawn colour is a valid sRGB value (bet: all)
+
+all passed

@@ -1,0 +1,75 @@
+PASS  A: every column sums to 1 (bet: within 1e-12)
+PASS  B(u): every column sums to 1 for all three actions (1e-12)
+PASS  C sums to 1 and eating is the most preferred, glare the least
+PASS  A is 5 × 18, B is 3 × 18 × 18
+PASS  Murky zone has the highest ambiguity: every Silt state exceeds every other state (bet: margin > 0.1 nats)  [silt min 1.094, others max 0.886]
+PASS  Silt ambiguity is close to ln 3 (bet: within 0.02)
+PASS  Scent is informative near food: P(strong | distance 1) > 0.5 > P(strong | distance 3)
+PASS  F: complexity − accuracy = divergence + surprise (bet: 1e-10)  [4.44e-16]
+PASS  F ≥ −ln P(o) for displaced beliefs (bet: F − surprise ≥ −1e-12)  [-2.22e-16]
+PASS  F = −ln P(o) at the exact posterior (bet: 1e-10)  [4.44e-16]
+PASS  G: risk + ambiguity = −epistemic − pragmatic, per policy and per step (bet: 1e-10)  [1.78e-15]
+PASS  Dragging Q towards the prior raises F monotonically (first moment, seed 5)  [0.713 < 0.726 < 0.760 < 0.812 < 0.878]
+PASS  sim.identityGap is what the page prints and is below 1e-12  [1.8e-15]
+PASS  Belief after 4 outcomes and 3 actions equals brute-force sum over all state sequences (bet: 1e-12)  [1.11e-16]
+PASS  …and equals AIF.filter (bet: 1e-12)  [0.00e+0]
+PASS  Flat preferences: pragmatic value is equal across policies and the best policy has the highest epistemic value (5 seeds × H 1–3 × 12 steps)
+PASS  Flat preferences: the first move of the best policy is the most informative available
+PASS  Flat preferences (challenge set-up, seed 21): the fish crosses the Shallows to the patches within 2 moves  [0,1,2,3,3]
+PASS  Known food at Patch 1: straight there, across the Shallows (0,1,2,2)  [0,1,2,2]
+PASS  Known food at Patch 3: straight there, through the Silt (0,5,4,4)  [0,5,4,4]
+PASS  Known food at Patch 2 (equal distance both ways): goes round the Shallows through the Silt (0,5,4,3,3)  [0,5,4,3,3]
+PASS  Same, with horizon 1: the fish never leaves the Reeds  [0,0,0,0,0,0,0]
+PASS  Horizon 1, default preferences: no meals in 60 steps, for 9 seeds (bet: total = 0)  [total 0]
+PASS  Horizon 3 (default): at least 25 meals per 60 steps on average over 9 seeds  [mean 42.8]
+PASS  Default: the fish sets off through the Silt, round the Shallows, for all 9 seeds
+PASS  γ = 0 with sampled actions: fewer than half the meals of γ = 2 (6 seeds, 80 steps)  [64 vs 339]
+PASS  Scent information 0: away from the patches a scent outcome leaves the belief equal to the prior (bet: 1e-12)  [5.55e-17]
+PASS  Entropy of Q(π) is non-increasing in γ from 0 to 8 (3 seeds × 5 moments)
+PASS  At γ = 0, Q(π) is uniform: entropy = ln(number of policies) (1e-12)
+PASS  Q(u) sums to 1 and Q(π) = σ(−γG)
+PASS  Number of policies is 3^H for H = 1..4
+PASS  Deterministic: the same seed replays the same run
+PASS  Changing settings does not reset the world (time, true state, meals and prior unchanged)
+PASS  No forbidden terms or external requests in the page
+PASS  Opening state: the loop is already running at step 1
+PASS  …and time advances by elapsed time (t ≥ 1 after about 2.6 s at 0.6 steps per second)
+PASS  Step 2 (“An observation arrives”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 3 (“Variational free energy”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 4 (“Prediction”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 5 (“Preferences”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 6 (“Policies and counterfactuals”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 7 (“Expected free energy”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Step 8 (“Selection and action”): reached by Next, world not reset, numbers on the figure and live line equal the model's
+PASS  Read-out: F, surprise, lowest G, Q(food), t and meals equal the model (bet: 0.0005)
+PASS  Step 3 slider: λ = 0.6 shows the model's F for that Q, at or above surprise  [1.057]
+PASS  Step 5 sliders set the model's preferences
+PASS  Step 6: horizon 4 gives 81 policies; the picker moves through them in order of G
+PASS  Step 7: switching to epistemic + pragmatic leaves G unchanged
+PASS  Step 8: γ = 0 makes Q(π) uniform on screen and in the model
+PASS  Step 8: “most probable” takes argmax Q(u); two presses advance time by two
+PASS  Run mode switch sets the model
+PASS  Free play: reached from step 8, all sliders visible and showing the model's values
+PASS  Free play sliders set scent, food movement and speed
+PASS  Free play → step 8 → step 5: two-way, no reset, slider still shows the model's value
+PASS  Free play button toggles back to the step it came from
+PASS  “One step” advances one time step
+PASS  Run / pause works (speed 3 per second: at least 2 steps in 0.9 s, bet ≥ 1)  [t 4 → 7]
+PASS  “New pond” restarts at t = 0 and keeps the settings
+PASS  Step 1: B selector works
+PASS  Step 1: pointing at a cell of A reads out its exact value  [A: P(nothing | Patch 1, food at Patch 1) = 0.000]
+PASS  Try this “h1”: sets its settings, restores the rest to defaults, opens free play running, sliders agree
+PASS  Try this “flat”: sets its settings, restores the rest to defaults, opens free play running, sliders agree
+PASS  Try this “scent”: sets its settings, restores the rest to defaults, opens free play running, sliders agree
+PASS  Try this “gamma”: sets its settings, restores the rest to defaults, opens free play running, sliders agree
+PASS  Try this “walk”: returns to step 1
+PASS  Full tables are written out: A, three B, C and D
+PASS  Canvases have role="img" and a described state
+PASS  390 px wide: no horizontal scroll at any step
+PASS  390 px wide: every visible button is at least 44 px high
+PASS  390 px wide: step navigation is fixed in view
+PASS  Reduced motion: starts paused at t = 0 with a Run button
+PASS  Reduced motion: stepping still works
+PASS  Zero page errors, console errors and external requests across all page tests
+
+73 passed, 0 failed

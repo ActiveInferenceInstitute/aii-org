@@ -1,0 +1,71 @@
+PASS  1a Kalman posterior mean equals grid Bayes (≤0.05 px, ≤0.5 px/s)
+        worst |Δμy| = 0.0000 px, |Δμv| = 0.0000 px/s
+PASS  1b Kalman posterior covariance equals grid Bayes (≤1 %)
+        worst relative difference = 0.000 %
+PASS  1c F = ½ε²/S + ½ln(2πS) equals −ln p(y) from the grid (≤0.002 nats)
+        worst |F + ln evidence| = 1.21e-13 nats
+PASS  2  minimum of the Laplace free energy = Kalman posterior mean
+        descent → (209.065, -37.914), Kalman → (209.065, -37.914)
+PASS  3a iterated prediction = closed-form fog covariance (≤1e-9)
+        relative difference 6.66e-16
+PASS  3b in the game, the belief grows in the fog exactly by the process-noise prediction (≤1e-9, ≥40 crossings)
+        127 crossings, worst relative difference 2.55e-15
+PASS  3c closed-form fog covariance matches 40 000 simulated balls (≤3 %)
+        analytic (2960.0, 3941.7, 7100.0), simulated (2942.8, 3913.1, 7053.4)
+PASS  4a trust right: innovations consistent and white
+        44958 glimpses: mean ε²/S = 0.997, mean ε/√S = 0.002, lag-1 r = -0.003
+PASS  4b eyes over-trusted (precision ×16): ε²/S > 2 and innovations anticorrelated
+        mean ε²/S = 13.884, lag-1 r = -0.137
+PASS  4c prediction over-trusted (precision ÷16): ε²/S < 0.6 and innovations correlated
+        mean ε²/S = 0.087, lag-1 r = 0.279
+PASS  5a folded predictive distribution matches simulated bounces (20 bins, ≤0.006)
+        mean bounces per ball 1.51; worst bin difference 0.0016
+PASS  5b folded mean and s.d. match simulation (≤1 px, ≤2 %)
+        model 192.61 ± 120.53 px; simulated 192.28 ± 120.57 px (unfolded prediction 863.5 ± 261.7)
+PASS  5c the folded mean minimises the expected squared miss (≤1.5 px; identity ≤1 %)
+        simulated minimiser 192.0 px, model mean 192.61 px; E[(y−a)²] simulated vs Var+(mean−a)²: 31831 vs 32111; 15271 vs 15277; 57840 vs 57539
+PASS  6a predicted crossing distribution is calibrated in the game
+        1881 approaches: mean PIT 0.499, share in [0.1, 0.9] = 0.803
+PASS  6b the intercept band narrows during the approach (≥95 %)
+        1881 of 1881
+PASS  6c miss probabilities are probabilities, and out-of-reach ≤ stay
+PASS  7a tracking error minimal at the true precision, ≥3 % worse at ÷16 and ×16
+        noise 10, gusts 50: rms 9.97 / 7.27 / 8.05 px at ÷16 / true / ×16; jitter 4.09 / 6.13 / 7.58
+        noise 30, gusts 40: rms 21.85 / 13.03 / 14.94 px at ÷16 / true / ×16; jitter 3.40 / 7.06 / 10.92
+        noise 6, gusts 160: rms 8.68 / 6.77 / 7.51 px at ÷16 / true / ×16; jitter 5.20 / 6.48 / 8.29
+PASS  7b belief jitter per glimpse rises with trust in the eyes
+PASS  8a deterministic by seed
+PASS  8b independent of frame rate (60 Hz, 144 Hz, irregular)
+PASS  8c no tunnelling at 3 × maximum speed (2700 px/s, 11.3 px per step)
+        540 hits, 189 misses, 540 reversals for 540 hit/wall events
+PASS  9a agent returns ≥97 % of balls at default settings
+        369 hits, 0 misses
+PASS  9b belief is wider and free energy higher at the first glimpse after fog
+        738 reappearances: mean s.d. 15.6 px vs median 6.2 px; mean F 4.35 vs 3.90 nats
+PASS  9c over-trusting noisy eyes makes the paddle tremble (≥1.3 × mean speed)
+        mean |paddle speed| 183.6 px/s at ×64 vs 126.1 px/s when right
+PASS  9d coach sentence computed from the play
+        In the fog your paddle followed the last seen position; the ball had moved 61 px further. The agent's prediction was 11 px from where it reappeared.
+PASS  10a rally length rises under the stated rule (≥4 ×, ≥27/30 runs)
+        mean rally 0.33 → 2.42; rose in 30 of 30 runs
+PASS  10b control does not learn (<2 ×)
+        mean rally 0.27 → 0.33
+PASS  10c predictable feedback beats control (≥4 ×)
+        2.42 vs 0.33
+PASS  10d surprise falls with predictable feedback (≥25 %), not in the control (<5 %)
+        surprise per ball 4.24 → 2.22; control 4.64 → 4.61
+PASS  11a Club: the scripted follower wins 25–60 % of points
+        follower 185 points, agent 247 (42.8 % to the follower); follower won 21 of 60 matches; mean match 78 s
+PASS  11b Master: the agent wins ≥85 % of points and ≥90 % of matches
+        follower 15 points, agent 300 (4.8 % to the follower); follower won 0 of 60 matches; mean match 118 s
+PASS  11c Novice: the follower wins ≥65 % of points and ≥75 % of matches
+        follower 290 points, agent 114 (71.8 % to the follower); follower won 56 of 60 matches; mean match 31 s
+PASS  11d every match ends at 5, names its winner and then stands still
+PASS  11e Master is the full model and is the default of create()
+        master: u_max 220 px/s, noise × 1, delay 0 steps
+PASS  11f the reflex acts on the prediction held `delay` steps earlier, exactly, and respects u_max
+        club: delay 24 steps (100 ms), 27232 steps checked, worst difference 0 px; fastest paddle 110.0 px/s for u_max 110
+PASS  11g the level's sensory noise is real and the assumed precision matches it
+        novice: glimpse s.d. 30.35 px for 3 × 10 px; assumed variance 900.0 px²
+
+36 passed, 0 failed

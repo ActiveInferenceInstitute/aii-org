@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ink that keeps its form — Active Inference Institute</title>
+<meta name="description" content="Drop ink into water and compare passive diffusion, whose entropy keeps rising, with a flow on surprisal that counters the same random fluctuations and keeps the entropy of the ink bounded.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+#view{touch-action:manipulation;cursor:crosshair}
+.stage .cap{bottom:8px}
+.note.below{margin-top:12px}
+.controls+.controls{margin-top:12px}
+#chart{display:block;width:100%;height:200px;margin:0 0 12px}
+.read dt .sub{display:block;font:400 12.5px/1.3 var(--sans);color:var(--faint)}
+.panel .note{margin-top:12px;font-size:13px}
+.figstage{margin-top:18px}
+.figstage canvas{touch-action:auto}
+.note.grow{flex:1 1 260px;font-family:var(--mono);font-size:13px;line-height:1.55}
+.prose h3{margin-top:0}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:20px;align-items:start;margin:4px 0 18px}
+.bsay{margin-top:14px;max-width:60ch}
+.steps li>div{min-width:0}
+.eq .live{white-space:normal;overflow-wrap:anywhere}
+math{max-width:100%}
+blockquote b{font-style:italic;font-weight:400}
+@media (max-width:900px){ .bgrid{grid-template-columns:1fr} }
+@media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1 1 0;padding:0 8px;font-size:11.5px;letter-spacing:.04em} .eq{padding:14px 12px} .eq math{font-size:.92em} blockquote{font-size:17px} }
+@media (max-width:700px){ .stage .cap{position:static;padding:8px 12px 10px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="Ink.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 1–3</span><span>Beginner</span><span>New edition</span></p>
+    <h1>Ink that keeps its <em>form</em></h1>
+    <p class="lede">A drop of ink in still water spreads until it is everywhere. Give the same particles, with the same random jostling, a flow that carries them back towards likely places, and the ink keeps its form. Things that persist counter random fluctuations with their average flow, and so keep the entropy of their states bounded.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="Ink in a shallow white dish of water, seen from above."></canvas><p class="cap" id="cap"></p></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Water">
+          <button class="btn" id="m-passive" aria-pressed="false">Passive water</button>
+          <button class="btn" id="m-self" aria-pressed="true">Self-organising flow</button>
+        </div>
+        <button class="btn primary" id="drop">Drop ink</button>
+        <button class="btn" id="clear">Clear</button>
+        <button class="btn" id="play" aria-pressed="false">Pause</button>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="gamma">Random fluctuations, Γ <output id="o-gamma">1.0</output></label><input type="range" id="gamma" min="0.2" max="3" step="0.1" value="1"><small>How hard the water jostles each particle. A setting.</small></div>
+        <div class="field"><label for="q">Solenoidal flow, q <output id="o-q">1.5</output></label><input type="range" id="q" min="0" max="3" step="0.1" value="1.5"><small>Flow along the contours of surprisal. Acts only when the flow is on.</small></div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Shape of the steady state">
+          <button class="btn" id="s-one" aria-pressed="true">One basin</button>
+          <button class="btn" id="s-two" aria-pressed="false">Two basins</button>
+          <button class="btn" id="s-ring" aria-pressed="false">Ring</button>
+        </div>
+        <button class="btn" id="contours" aria-pressed="true">Surprisal contours</button>
+        <button class="btn" id="path" aria-pressed="false">Follow one path</button>
+      </div>
+      <p class="note below">Tap or click the water to drop ink where you like. Time and length are in arbitrary units; entropy is in nats.</p>
+    </div>
+    <aside>
+      <div class="panel"><h2>Entropy of the ink</h2>
+        <canvas id="chart" role="img" aria-label="Entropy of the ink against time."></canvas>
+        <dl class="read">
+          <dt>Time</dt><dd id="r-t">0.0</dd>
+          <dt>Entropy of the ink, measured</dt><dd id="r-H">–</dd>
+          <dt id="r-predlab">Entropy of the steady state</dt><dd id="r-pred">–</dd>
+          <dt>Rate of change of entropy</dt><dd id="r-rate">–</dd>
+          <dt>Surprisal along 64 paths, time average</dt><dd id="r-paths">–</dd>
+          <dt>Surprisal along one path, time average</dt><dd id="r-one">–</dd>
+          <dt>Mean turning ⟨x ∧ f⟩ <span class="sub">expected 2q = <span id="r-2q">3.0</span></span></dt><dd id="r-turn">–</dd>
+        </dl>
+        <p class="note">Entropy is counted on a fixed grid of 640 unit squares, so it cannot exceed ln 640 = <span id="r-hmax">6.46</span> nats. Time averages cover the last 30 time units.</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Drop ink into passive water.</b> Before you press: will the entropy level off before the ink reaches the walls? Watch the measured curve follow the prediction for a spreading Gaussian cloud, and keep climbing towards ln 640. In passive water nothing depends on where the ink is, so nothing brings it back.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>The same drop and the same noise, now with a flow.</b> Each particle gets exactly the random kicks it got in step 1. The only change is a drift down the gradient of surprisal. Predict where the entropy will settle, then compare the three numbers: measured entropy, entropy of the steady state, and surprisal averaged along paths.<br><button class="btn" data-step="2">Set it up for me</button></div></li>
+      <li><div><b>Raise the noise.</b> The fluctuations become three times stronger. Will the cloud grow? It does not: in a system with this steady state the flow that counters the fluctuations must grow with them. Then switch to passive water and back, and watch the ink disperse and gather again.<br><button class="btn" data-step="3">Set it up for me</button></div></li>
+      <li><div><b>Add solenoidal flow.</b> Now the ink circulates along the contours of surprisal. Predict what happens to the entropy and to the shape of the cloud. Both stay as they were. Only the turning changes, and it equals 2q.<br><button class="btn" data-step="4">Set it up for me</button></div></li>
+      <li><div><b>Change the shape of the steady state.</b> With two basins the ink first fills the nearer one, then leaks across the saddle until both hold the same amount. The followed path wanders from basin to basin. The form is more complex; the rule is the same.<br><button class="btn" data-step="5">Set it up for me</button></div></li>
+      <li><div><b>Draw a boundary.</b> The last panel asks what it takes for one part of a system to be set apart from another. Predict whether two variables that never touch can still be correlated.<br><button class="btn" data-step="6">Take me there</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="figure"><p class="kicker">From the textbook</p><h2>Figure 3.3, drawn again</h2>
+    <div class="prose"><p>One particle starts at (5, 5) in each system. Both receive the same sequence of random kicks, number for number. On the left the particle also follows the flow; in the middle it does not. The settings are those of the dish above.</p></div>
+    <div class="stage figstage"><canvas id="fig33" role="img" aria-label="Three plots: a path with flow, a path without flow, and contours of surprisal."></canvas></div>
+    <div class="controls"><button class="btn" id="fignoise">New noise</button><p class="note grow" id="figread"></p></div>
+    <blockquote><b>Left:</b> Path taken by a 2-dimensional random dynamical system with a (nonequilibrium<sup>1</sup>) steady state. This can be interpreted as minimizing its surprise, which is shown in the contour plot on the right. <b>Right:</b> The center is the least surprising region; the circles moving away from the center represent progressively more surprising regions. <b>Middle:</b> In contrast, this plot shows the trajectory of a system starting in the same place (5, 5), with random fluctuations of the same amplitude, whose dynamics bear no relation to surprise. Not only does it enter more surprising regions of space; it also fails to achieve any sort of steady state, dissipating in an unconstrained fashion over time. The scope of Active Inference is restricted to systems like that on the left—which counter random fluctuations with their average flow and thereby retain their form over time.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, caption to figure 3.3, p. 48. The superscript refers to a note in the book.</cite></blockquote>
+    <div class="prose"><p>The book is careful about how little this is. The self-organising ink is not alive and does not infer anything. It has the least that any persisting thing must have.</p></div>
+    <blockquote>Figure 3.3 shows a very simple example of a system equipped with a random attractor. This is analogous to a thermostat, which (in cybernetic parlance) has a single set-point and cannot learn or plan.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, p. 49.</cite></blockquote>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Each ink particle has a position <i>x</i> = (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) in the dish. The water jostles it at random. We write the jostling as d<i>W</i>, an increment of Brownian motion, and its strength as Γ.</p>
+      <div class="eq"><span class="name">Passive water · model: INK.step, mode 'passive'</span>
+        <math display="block"><mrow><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi mathvariant="normal">Γ</mi></mrow></msqrt><mspace width="0.2em"/><mi>d</mi><mi>W</mi><mo>,</mo><mspace width="1.2em"/><mo>⟨</mo><msup><mrow><mo>|</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>⟩</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">Γ</mi><mi>t</mi></mrow></math>
+        <span class="live" id="l-msd"></span></div>
+      <p>The mean squared distance from the starting point grows in proportion to time. Nothing in the equation refers to where the particle is.</p>
+      <p><b>Surprisal</b> (also called surprise) measures how unlikely a state is under a probability density: ℑ(<i>x</i>) = −ln <i>p</i>(<i>x</i>). <b>Entropy</b> is its average. For a system that visits states in proportion to a steady-state density <i>p</i>*, the average over the density equals the average over time along a path.</p>
+      <div class="eq"><span class="name">Entropy is average surprisal · textbook eq. 3.1 · model: INK.stats, INK.pathSurprisal</span>
+        <math display="block"><mrow><mi>H</mi><mo>[</mo><mi>p</mi><mo>]</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mi>p</mi></msub><mo>[</mo><mi>ℑ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo><mo>=</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mi>p</mi></msub><mo>[</mo><mi>ln</mi><mspace width="0.15em"/><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow></math>
+        <span class="live" id="l-ent"></span></div>
+      <p>A Gaussian cloud whose variance is σ² along each axis has entropy ln(2π<i>e</i>σ²). In passive water σ² = σ<sub>0</sub>² + 2Γ<i>t</i>, so the entropy rises without limit until the walls intervene.</p>
+      <div class="eq"><span class="name">Entropy of a spreading drop · model: INK.passiveTheory</span>
+        <math display="block"><mrow><mi>H</mi><mo>=</mo><mi>ln</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>e</mi><mspace width="0.1em"/><msup><mi>σ</mi><mn>2</mn></msup><mo>)</mo><mo>,</mo><mspace width="1.2em"/><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi mathvariant="normal">Γ</mi><mi>t</mi></mrow></math>
+        <span class="live" id="l-gauss"></span></div>
+      <p>The self-organising flow adds one term. The particle drifts along (<i>Q</i> − Γ)∇ℑ, where ℑ is the surprisal of the steady-state density <i>p</i>*. The part −Γ∇ℑ runs downhill towards likely states and undoes what the fluctuations do. The part <i>Q</i>∇ℑ, with <i>Q</i> antisymmetric, runs along the contours of surprisal and changes nothing about the density. It is called solenoidal flow.</p>
+      <div class="eq"><span class="name">Self-organising flow · model: INK.flow, INK.step, mode 'self'</span>
+        <math display="block"><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mo>(</mo><mi>Q</mi><mo>−</mo><mi mathvariant="normal">Γ</mi><mo>)</mo><mo>∇</mo><mi>ℑ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="0.2em"/><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mrow><mn>2</mn><mi mathvariant="normal">Γ</mi></mrow></msqrt><mspace width="0.2em"/><mi>d</mi><mi>W</mi><mo>,</mo><mspace width="1.2em"/><mi>ℑ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mspace width="0.15em"/><msup><mi>p</mi><mo>*</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>Q</mi><mo>=</mo><mi>q</mi><mspace width="0.2em"/><mrow><mo>(</mo><mtable columnspacing="0.9em" rowspacing="0.2em"><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math>
+        <span class="live" id="l-flow"></span></div>
+      <p>Two consequences can be checked on the ink. The spread of the cloud, its covariance, is that of <i>p</i>* whatever the values of Γ and <i>q</i>. And the mean turning of the flow about the centre, ⟨<i>x</i> ∧ <i>f</i>⟩ = ⟨<i>x</i><sub>1</sub><i>f</i><sub>2</sub> − <i>x</i><sub>2</sub><i>f</i><sub>1</sub>⟩, an angular momentum per unit mass, equals 2<i>q</i> for any shape of steady state.</p>
+      <div class="eq"><span class="name">What the solenoidal flow changes, and what it does not · model: INK.stats</span>
+        <math display="block"><mrow><mi>Cov</mi><mo>[</mo><mi>x</mi><mo>]</mo><mo>=</mo><msub><mi>Cov</mi><msup><mi>p</mi><mo>*</mo></msup></msub><mo>[</mo><mi>x</mi><mo>]</mo><mo>,</mo><mspace width="1.2em"/><mo>⟨</mo><mi>x</mi><mo>∧</mo><mi>f</mi><mo>⟩</mo><mo>=</mo><mn>2</mn><mi>q</mi></mrow></math>
+        <span class="live" id="l-cov"></span></div>
+      <p class="note">With one basin, <i>p</i>* is Gaussian with covariance Σ and the flow is an Ornstein–Uhlenbeck process. The two-basin density is an equal mixture of two Gaussians, and the ring is <i>p</i>* ∝ exp(−(|<i>x</i>| − 5)² / 2·1.1²); their surprisal and its gradient are written in closed form in the model. The equations are stepped by the Euler–Maruyama method with a fixed step of 0.01.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="boundary"><p class="kicker">One step further</p><h2>A boundary</h2>
+    <div class="prose">
+      <p>So far the ink has been one thing. To speak of a thing and its surroundings we need a boundary. In the free energy principle the boundary is statistical. A <b>Markov blanket</b> <i>b</i> separates internal states μ from external states η when, once <i>b</i> is known, μ and η tell us nothing more about each other.</p>
+      <p>Here is the smallest exact example: three numbers (η, <i>b</i>, μ) that follow the same kind of flow as the ink, with a Gaussian steady state. The matrix Π lists how strongly each pair is coupled. External and internal are not coupled directly, so Π<sub>ημ</sub> = 0. Each touches only the blanket.</p>
+    </div>
+    <div class="stage figstage"><canvas id="bview" role="img" aria-label="Three plots about a Markov blanket in a linear Gaussian system."></canvas></div>
+    <div class="bgrid">
+      <div>
+        <div class="controls"><div class="field"><label for="bc"><span>Direct coupling, Π<sub>ημ</sub></span> <output id="o-bc">0.00</output></label><input type="range" id="bc" min="-0.4" max="0.4" step="0.05" value="0"><small>At zero the blanket holds. Move it to couple inside and outside directly.</small></div>
+        <button class="btn" id="bnew">New sample</button></div>
+        <p id="bsay" aria-live="polite" class="bsay"></p>
+      </div>
+      <div class="panel"><h2>Measured on 1,500 samples · exact</h2><dl class="read">
+        <dt>Correlation of η and μ</dt><dd id="b-rm">–</dd>
+        <dt>Partial correlation, given b</dt><dd id="b-rp">–</dd>
+        <dt>Slope of the synchronisation map</dt><dd id="b-sync">–</dd>
+      </dl></div>
+    </div>
+    <div class="prose">
+      <div class="eq"><span class="name">Markov blanket and synchronisation map · model: INK.blanket, INK.blanketExact</span>
+        <math display="block"><mrow><mi>p</mi><mo>(</mo><mi>η</mi><mo>,</mo><mi>μ</mi><mo>|</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>p</mi><mo>(</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width="0.15em"/><mi>p</mi><mo>(</mo><mi>μ</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width="0.5em"/><mo>⇔</mo><mspace width="0.5em"/><msub><mi mathvariant="normal">Π</mi><mrow><mi>η</mi><mi>μ</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>
+        <math display="block"><mrow><mi>σ</mi><mo>(</mo><mi mathvariant="bold">μ</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi mathvariant="bold">η</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></math>
+        <span class="live" id="l-blanket"></span></div>
+      <p>The left plot shows that η and μ are correlated although they never interact directly. The middle plot removes from each what the blanket explains; nothing is left to relate them. The right plot shows why this matters. For every value of the blanket there is a most likely internal state <b>μ</b>(<i>b</i>) and a most likely external state <b>η</b>(<i>b</i>), and one is a function of the other. Da Costa and colleagues call this function the synchronisation map σ. It is the sense in which internal states can be read as carrying beliefs about what lies outside.</p>
+      <p class="note">A caution. This example is linear and Gaussian, where all of the above is exact. Whether, and in what sense, Markov blankets of this kind exist in nonlinear, sparsely coupled systems, and what follows when they do, is an active research question (Aguilera et al. 2022; Biehl et al. 2021).</p>
+      <blockquote>In brief, a Markov blanket is the set of variables that mediate all (statistical) interactions between a system and its environment.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, p. 43.</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Particles in still water spread by diffusion, and their mean squared displacement grows in proportion to time (Einstein 1905). The entropy of a Gaussian density is the logarithm of its spread (Shannon 1948).</p>
+        <p>For a random dynamical system with a steady-state density, the flow can be written as (<i>Q</i> − Γ)∇ℑ, a part that descends the surprisal of that density and a solenoidal part that circulates on its contours (Friston &amp; Ao 2012; Friston 2019; Parr, Da Costa &amp; Friston 2020). The long-term average of surprise is entropy (textbook eq. 3.1).</p>
+        <p>In linear Gaussian systems conditional independence is a zero in the precision matrix, and the most likely internal state given the blanket is a function of the most likely external state (Da Costa et al. 2021).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates part of it. It is not evidence for it.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>There is no inference here and no free energy. The ink has no model of anything. Bounded entropy is the least a persisting thing must have, and a thermostat has it too. With <i>q</i> = 0 the self-organising ink is at equilibrium, like sediment settling in a bowl; only with <i>q</i> above zero is the steady state a nonequilibrium one.</p>
+        <p>We chose the steady state and wrote down the flow that has it. In a real system the steady state is a consequence of its dynamics. We also kept Γ and <i>Q</i> constant; in general both may vary with the state, which adds a further term to the flow.</p>
+        <p>The particles do not interact and the water does not move. Real ink in a dish is carried mostly by currents in the water; diffusion alone would be far slower. Units are arbitrary. The picture is a smoothed density of the simulated particles, drawn as pigment absorbing light.</p>
+        <p>The time step of 0.01 biases the steady-state spread by about one per cent at the largest <i>q</i>. The entropy estimate from bin counts is biased low by roughly (occupied bins − 1) / 2<i>N</i> (Paninski 2003). The walls reflect, which barely touches steady states that sit well inside the dish.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 3, section 3.3, eq. 3.1 and figure 3.3. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K. &amp; Ao, P. (2012). Free energy, value, and attractors. <i>Computational and Mathematical Methods in Medicine</i>, 2012, 937860. <a href="https://doi.org/10.1155/2012/937860">doi:10.1155/2012/937860</a></li>
+      <li>Friston, K. (2013). Life as we know it. <i>Journal of the Royal Society Interface</i>, 10, 20130475. <a href="https://doi.org/10.1098/rsif.2013.0475">doi:10.1098/rsif.2013.0475</a></li>
+      <li>Friston, K. (2019). A free energy principle for a particular physics. arXiv:1906.10184. <a href="https://doi.org/10.48550/arXiv.1906.10184">doi:10.48550/arXiv.1906.10184</a></li>
+      <li>Parr, T., Da Costa, L. &amp; Friston, K. (2020). Markov blankets, information geometry and stochastic thermodynamics. <i>Philosophical Transactions of the Royal Society A</i>, 378, 20190159. <a href="https://doi.org/10.1098/rsta.2019.0159">doi:10.1098/rsta.2019.0159</a></li>
+      <li>Da Costa, L., Friston, K., Heins, C. &amp; Pavliotis, G. A. (2021). Bayesian mechanics for stationary processes. <i>Proceedings of the Royal Society A</i>, 477, 20210518. <a href="https://doi.org/10.1098/rspa.2021.0518">doi:10.1098/rspa.2021.0518</a></li>
+      <li>Aguilera, M., Millidge, B., Tschantz, A. &amp; Buckley, C. L. (2022). How particular is the physics of the free energy principle? <i>Physics of Life Reviews</i>, 40, 24–50. <a href="https://doi.org/10.1016/j.plrev.2021.11.001">doi:10.1016/j.plrev.2021.11.001</a></li>
+      <li>Biehl, M., Pollock, F. A. &amp; Kanai, R. (2021). A technical critique of some parts of the free energy principle. <i>Entropy</i>, 23(3), 293. <a href="https://doi.org/10.3390/e23030293">doi:10.3390/e23030293</a></li>
+      <li>Einstein, A. (1905). Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen. <i>Annalen der Physik</i>, 322, 549–560. <a href="https://doi.org/10.1002/andp.19053220806">doi:10.1002/andp.19053220806</a></li>
+      <li>Uhlenbeck, G. E. &amp; Ornstein, L. S. (1930). On the theory of the Brownian motion. <i>Physical Review</i>, 36, 823–841. <a href="https://doi.org/10.1103/PhysRev.36.823">doi:10.1103/PhysRev.36.823</a></li>
+      <li>Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell System Technical Journal</i>, 27, 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">doi:10.1002/j.1538-7305.1948.tb01338.x</a></li>
+      <li>Paninski, L. (2003). Estimation of entropy and mutual information. <i>Neural Computation</i>, 15, 1191–1253. <a href="https://doi.org/10.1162/089976603321780272">doi:10.1162/089976603321780272</a></li>
+      <li>Kloeden, P. E. &amp; Platen, E. (1992). <i>Numerical Solution of Stochastic Differential Equations</i>. Springer. <a href="https://doi.org/10.1007/978-3-662-12616-5">doi:10.1007/978-3-662-12616-5</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="Ink.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL — ink in water. Pure calculation, no drawing, no DOM. Runs under Node (see tests/living_ink_v2.test.js).
+
+   State space: positions x = (x1, x2) in a dish [-LX, LX] × [-LY, LY] (arbitrary length units), time in arbitrary units.
+
+   (1) Passive water: pure diffusion, dx = sqrt(2Γ) dW.                      [step(), mode 'passive']
+       Mean squared displacement in two dimensions: <|x − x0|²> = 4Γt (Einstein 1905).
+       A Gaussian drop stays Gaussian with variance σ² = σ0² + 2Γt per axis and differential entropy ln(2πe σ²).
+   (2) Self-organising flow (Parr, Pezzulo & Friston 2022, ch. 3; Friston & Ao 2012; Friston 2019):
+         dx = (Q − Γ) ∇ℑ(x) dt + sqrt(2Γ) dW,     ℑ(x) = −ln p*(x),          [step(), mode 'self'; shape().grad]
+       with Γ = γ·I (scalar amplitude of the fluctuations) and Q = q·[[0, −1], [1, 0]] antisymmetric (solenoidal).
+       So the flow is f = (−γ g1 − q g2, q g1 − γ g2) with g = ∇ℑ.
+       p* is the steady-state density for every γ > 0 and every q: substitute p* into the Fokker–Planck equation,
+       dp/dt = −∇·(f p) + γ∇²p. With p*∇ℑ = −∇p*, f p* = (γ − Q)∇p*, and ∇·(Q∇p*) = 0 because Q is antisymmetric,
+       so the time derivative of p* is −γ∇²p* + γ∇²p* = 0.
+   (3) Mean turning. For any such steady state, E[x ∧ f] = E[x1 f2 − x2 f1] = 2q.
+       Derivation: with M = Q − Γ, f_i = M_ij ∂_jℑ, and integration by parts gives E[x_i ∂_jℑ] = δ_ij
+       (because p*∂_jℑ = −∂_j p*). Hence E[x1 f2 − x2 f1] = M_21 − M_12 = q − (−q) = 2q, whatever the shape of p*.
+       Tested numerically for all three shapes.
+   (4) Entropy and surprisal (textbook eq. 3.1): H[p] = E_p[ℑ]. The entropy of the ink is estimated from counts in
+       unit-area bins (plug-in estimate; its sampling bias is about −(K − 1)/2N for K occupied bins, Paninski 2003).
+       Because the bins have unit area the discrete entropy needs no offset to be compared with differential entropy.
+   Integration: Euler–Maruyama with fixed step DT (Kloeden & Platen 1992). For pure diffusion it is exact; with flow it
+   biases the stationary covariance by O(DT) (the test computes that bias from the discrete Lyapunov equation).
+   Walls reflect. The steady states used here put less than one part in 10^4 of their mass outside the dish. */
+const INK = (() => {
+  'use strict';
+  /* seeded generator: copied unchanged from simulations/kit/aif-core.js (AIF.rng) */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  const LX = 16, LY = 10, DT = 0.01, BIN = 1, TWO_PI = 2 * Math.PI;
+  const TRACERS = 64, WINDOW = 30;                 // paths followed; averaging window in time units
+
+  /* erf: Chebyshev fit to erfc, absolute error < 1.2e-7 (Press et al., Numerical Recipes, §6.2) */
+  function erf(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? 1 - r : r - 1;
+  }
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+
+  /* ── Steady-state densities p*(x) with surprisal ℑ = −ln p* and its gradient in closed form ── */
+  function shape(kind) {
+    const G = new Float64Array(2);
+    if (kind === 'one') {                                    // Gaussian N(0, Σ): the flow is an Ornstein–Uhlenbeck process
+      const S = [[5, 1.5], [1.5, 2.5]], det = S[0][0] * S[1][1] - S[0][1] * S[1][0];
+      const P00 = S[1][1] / det, P01 = -S[0][1] / det, P11 = S[0][0] / det, c = Math.log(TWO_PI * Math.sqrt(det));
+      return { kind, G, S, det, name: 'one basin',
+        I: (x, y) => 0.5 * (P00 * x * x + 2 * P01 * x * y + P11 * y * y) + c,
+        grad: (x, y) => { G[0] = P00 * x + P01 * y; G[1] = P01 * x + P11 * y; },
+        Imin: c, exact: { h: Math.log(TWO_PI * Math.E) + 0.5 * Math.log(det), cov: [S[0][0], S[0][1], S[1][1]] } };
+    }
+    if (kind === 'two') {                                    // two lobes: ½N(−a, s²I) + ½N(+a, s²I), a on the x1 axis
+      const a = 2.6, s2 = 2.0, c = Math.log(2 * TWO_PI * s2);
+      const I = (x, y) => { const d1 = ((x + a) * (x + a) + y * y) / (2 * s2), d2 = ((x - a) * (x - a) + y * y) / (2 * s2), m = Math.min(d1, d2);
+        return m - Math.log(Math.exp(m - d1) + Math.exp(m - d2)) + c; };
+      return { kind, G, a, s2, name: 'two basins', I,
+        grad: (x, y) => { const d1 = ((x + a) * (x + a) + y * y) / (2 * s2), d2 = ((x - a) * (x - a) + y * y) / (2 * s2), m = Math.min(d1, d2);
+          const e1 = Math.exp(m - d1), e2 = Math.exp(m - d2), w1 = e1 / (e1 + e2);
+          G[0] = (w1 * (x + a) + (1 - w1) * (x - a)) / s2; G[1] = y / s2; },
+        Imin: null, exact: { cov: [s2 + a * a, 0, s2] } };
+    }
+    if (kind === 'ring') {                                   // ring: p* ∝ exp(−(|x| − R)² / 2s²)
+      const R = 5, s = 1.1, s2 = s * s;
+      const Z = TWO_PI * (s2 * Math.exp(-R * R / (2 * s2)) + R * s * Math.sqrt(Math.PI / 2) * (1 + erf(R / (s * Math.SQRT2))));
+      const c = Math.log(Z);
+      return { kind, G, R, s, name: 'ring',
+        I: (x, y) => { const r = Math.hypot(x, y) - R; return r * r / (2 * s2) + c; },
+        grad: (x, y) => { const r = Math.hypot(x, y); if (r < 1e-9) { G[0] = 0; G[1] = 0; return; } const k = (r - R) / (s2 * r); G[0] = k * x; G[1] = k * y; },
+        Imin: c, exact: {} };
+    }
+    throw new Error('unknown shape ' + kind);
+  }
+
+  /* Moments of p* by quadrature on a fine grid (midpoint rule): mass, covariance, differential entropy, min of ℑ. */
+  function quadMoments(sh, half = 24, h = 0.06) {
+    const n = Math.round(2 * half / h); let m = 0, mx = 0, my = 0, xx = 0, xy = 0, yy = 0, H = 0, Imin = Infinity;
+    for (let j = 0; j < n; j++) { const y = -half + (j + 0.5) * h;
+      for (let i = 0; i < n; i++) { const x = -half + (i + 0.5) * h, I = sh.I(x, y), p = Math.exp(-I);
+        if (I < Imin) Imin = I; m += p; mx += p * x; my += p * y; xx += p * x * x; xy += p * x * y; yy += p * y * y; H += p * I; } }
+    const a = h * h; m *= a; mx *= a / m; my *= a / m;
+    return { mass: m, mean: [mx, my], cov: [xx * a / m - mx * mx, xy * a / m - mx * my, yy * a / m - my * my], h: H * a / m, Imin };
+  }
+  const cache = {};
+  /* Reference values for a shape: closed form where there is one, quadrature otherwise. */
+  function reference(kind) {
+    if (cache[kind]) return cache[kind];
+    const sh = shape(kind), qd = quadMoments(sh), b = binnedSteady(sh);
+    return (cache[kind] = { h: sh.exact.h !== undefined ? sh.exact.h : qd.h, hExact: sh.exact.h !== undefined,
+      cov: sh.exact.cov || qd.cov, Imin: sh.Imin !== null ? sh.Imin : qd.Imin, binned: b });
+  }
+  /* p* integrated over the entropy bins of the dish (6×6 midpoints per bin), renormalised to the dish. */
+  function binnedSteady(sh, lx = LX, ly = LY) {
+    const nx = Math.round(2 * lx / BIN), ny = Math.round(2 * ly / BIN), p = new Float64Array(nx * ny), m = 6, h = BIN / m; let tot = 0;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0;
+      for (let v = 0; v < m; v++) for (let u = 0; u < m; u++) s += Math.exp(-sh.I(-lx + i * BIN + (u + 0.5) * h, -ly + j * BIN + (v + 0.5) * h));
+      s *= h * h; p[j * nx + i] = s; tot += s; }
+    let H = 0; for (let k = 0; k < p.length; k++) { p[k] /= tot; if (p[k] > 0) H -= p[k] * Math.log(p[k]); }
+    return { p, H, massInDish: tot, nx, ny };
+  }
+
+  /* ── The ensemble of ink particles ── */
+  function createSim(opt = {}) {
+    const N = opt.N || 8000;
+    const s = { N, n: 0, ptr: 0, LX: opt.LX || LX, LY: opt.LY || LY, walls: opt.walls !== false,
+      x: new Float64Array(N), y: new Float64Array(N), x0: new Float64Array(N), y0: new Float64Array(N),
+      wx: new Float64Array(N), wy: new Float64Array(N), comp: new Uint16Array(N), born: new Float64Array(N),
+      mode: opt.mode || 'passive', gamma: opt.gamma !== undefined ? opt.gamma : 1, q: opt.q || 0,
+      shape: shape(opt.shape || 'one'), t: 0, clock: 0, drops: [], seed: opt.seed === undefined ? 3 : opt.seed,
+      ringN: Math.round(WINDOW / DT), ringA: null, ringB: null, ringI: 0, ringFill: 0, sumA: 0, sumB: 0 };
+    s.rand = rng(s.seed); s.ringA = new Float64Array(s.ringN); s.ringB = new Float64Array(s.ringN);
+    return s;
+  }
+  function reseed(s, seed) { s.seed = seed; s.rand = rng(seed); }
+  function resetAverages(s) { s.ringI = 0; s.ringFill = 0; s.sumA = 0; s.sumB = 0; }
+  function clear(s) { s.n = 0; s.ptr = 0; s.t = 0; s.clock = 0; s.drops = []; resetAverages(s); }
+  const fold = (v, L) => { while (v > L || v < -L) v = v > L ? 2 * L - v : -2 * L - v; return v; };
+  function setMode(s, mode) { if (mode === s.mode) return; s.mode = mode; if (mode === 'self') s.drops.forEach(d => { d.valid = false; }); }
+  function setShape(s, kind) { s.shape = shape(kind); resetAverages(s); }
+
+  /* Drop `count` particles as a Gaussian blob of standard deviation s0 at (cx, cy). When the buffer is full the oldest ink is replaced. */
+  function drop(s, cx, cy, count, s0 = 0.5) {
+    count = Math.min(count, s.N); if (s.drops.length > 60000) return;
+    const id = s.drops.length; const d = { cx, cy, v0: s0 * s0, c0: s.clock, count: 0, valid: s.mode === 'passive' }; s.drops.push(d);
+    for (let k = 0; k < count; k++) {
+      const i = s.ptr; if (i < s.n) s.drops[s.comp[i]].count--;
+      const m = Math.sqrt(-2 * Math.log(1 - s.rand())), a = TWO_PI * s.rand();
+      let px = cx + s0 * m * Math.cos(a), py = cy + s0 * m * Math.sin(a);
+      if (s.walls) { px = fold(px, s.LX); py = fold(py, s.LY); }
+      s.x[i] = s.x0[i] = px; s.y[i] = s.y0[i] = py; s.wx[i] = 0; s.wy[i] = 0; s.comp[i] = id; s.born[i] = s.clock; d.count++;
+      s.ptr = (s.ptr + 1) % s.N; if (s.n < s.N) s.n++;
+    }
+    if (id === 0 || s.ptr <= count) resetAverages(s);      // the followed paths (the first particles) have been replaced
+    return d;
+  }
+
+  /* The flow f(x) = (Q − Γ)∇ℑ(x), written into out[0..1]. This is the equation shown on the page. */
+  function flow(sh, gamma, q, x, y, out) { sh.grad(x, y); const g0 = sh.G[0], g1 = sh.G[1]; out[0] = -gamma * g0 - q * g1; out[1] = q * g0 - gamma * g1; return out; }
+
+  /* One Euler–Maruyama step of length DT for every particle. The random numbers are drawn in the same order in both
+     modes, so two runs with the same seed and the same drops receive identical fluctuations. */
+  function step(s) {
+    const g = s.gamma, sd = Math.sqrt(2 * g * DT), self = s.mode === 'self', q = s.q, sh = s.shape, G = sh.G, r = s.rand;
+    const x = s.x, y = s.y, wx = s.wx, wy = s.wy, Lx = s.LX, Ly = s.LY, walls = s.walls, n = s.n;
+    for (let i = 0; i < n; i++) {
+      const m = sd * Math.sqrt(-2 * Math.log(1 - r())), a = TWO_PI * r();
+      const dwx = m * Math.cos(a), dwy = m * Math.sin(a);
+      let px = x[i], py = y[i];
+      if (self) { sh.grad(px, py); const g0 = G[0], g1 = G[1]; px += (-g * g0 - q * g1) * DT; py += (q * g0 - g * g1) * DT; }
+      px += dwx; py += dwy; wx[i] += dwx; wy[i] += dwy;
+      if (walls) { if (px > Lx || px < -Lx) px = fold(px, Lx); if (py > Ly || py < -Ly) py = fold(py, Ly); }
+      x[i] = px; y[i] = py;
+    }
+    s.t += DT; s.clock += g * DT;
+    if (n > 0) {                                             // surprisal along the followed paths
+      const k = Math.min(TRACERS, n); let a = 0; for (let i = 0; i < k; i++) a += sh.I(x[i], y[i]); a /= k;
+      const b = sh.I(x[0], y[0]), j = s.ringI;
+      if (s.ringFill === s.ringN) { s.sumA -= s.ringA[j]; s.sumB -= s.ringB[j]; } else s.ringFill++;
+      s.ringA[j] = a; s.ringB[j] = b; s.sumA += a; s.sumB += b; s.ringI = (j + 1) % s.ringN;
+    }
+  }
+  function run(s, steps) { for (let k = 0; k < steps; k++) step(s); }
+  /* Time-averaged surprisal over the last WINDOW time units: mean over the followed paths, and for one path alone. */
+  function pathSurprisal(s) { const f = s.ringFill; return f ? { many: s.sumA / f, one: s.sumB / f, span: f * DT, paths: Math.min(TRACERS, s.n) } : null; }
+
+  /* Measurements on the ensemble. */
+  function stats(s) {
+    const n = s.n, Lx = s.LX, Ly = s.LY, nx = Math.round(2 * Lx / BIN), ny = Math.round(2 * Ly / BIN), cnt = new Uint32Array(nx * ny);
+    const sh = s.shape, G = sh.G, g = s.gamma, q = s.q;
+    let mx = 0, my = 0, xx = 0, xy = 0, yy = 0, I = 0, L = 0, msd = 0, wsd = 0, inside = 0, clk = 0;
+    for (let i = 0; i < n; i++) { const x = s.x[i], y = s.y[i];
+      mx += x; my += y; xx += x * x; xy += x * y; yy += y * y; I += sh.I(x, y);
+      sh.grad(x, y); L += x * (q * G[0] - g * G[1]) - y * (-g * G[0] - q * G[1]);
+      const dx = x - s.x0[i], dy = y - s.y0[i]; msd += dx * dx + dy * dy; wsd += s.wx[i] * s.wx[i] + s.wy[i] * s.wy[i]; clk += s.clock - s.born[i];
+      const bi = Math.floor((x + Lx) / BIN), bj = Math.floor((y + Ly) / BIN);
+      if (bi >= 0 && bi < nx && bj >= 0 && bj < ny) { cnt[bj * nx + bi]++; inside++; } }
+    let H = 0, occ = 0; for (let k = 0; k < cnt.length; k++) if (cnt[k]) { const p = cnt[k] / inside; H -= p * Math.log(p); occ++; }
+    if (n) { mx /= n; my /= n; xx = xx / n - mx * mx; xy = xy / n - mx * my; yy = yy / n - my * my; I /= n; L /= n; msd /= n; wsd /= n; clk /= n; }
+    return { n, H, occupied: occ, bins: nx * ny, Hmax: Math.log(nx * ny), bias: n ? -(occ - 1) / (2 * inside) : 0, counts: cnt, inside,
+      mean: [mx, my], cov: [xx, xy, yy], meanSurprisal: I, turning: s.mode === 'self' ? L : 0, turningOfFlow: L,
+      msd, noiseMsd: wsd, fourGammaT: 4 * clk };
+  }
+
+  /* Mass of a Gaussian N(m, sig²), reflected at ±L (method of images), in each of nb equal bins of [−L, L]. */
+  function axisMasses(m, sig, L, nb, out) {
+    if (sig > 8 * L) { for (let b = 0; b < nb; b++) out[b] = 1 / nb; return out; }
+    const K = Math.ceil(6 * sig / (4 * L)) + 1, w = 2 * L / nb;
+    const F = x => { let a = 0; for (let k = -K; k <= K; k++) a += Phi((x - m - 4 * k * L) / sig) + Phi((x - (2 * L - m) - 4 * k * L) / sig); return a; };
+    let prev = F(-L); for (let b = 0; b < nb; b++) { const cur = F(-L + (b + 1) * w); out[b] = cur - prev; prev = cur; }
+    return out;
+  }
+  /* Exact prediction for passive water: every drop is a Gaussian of variance v0 + 2∫Γdt, reflected at the walls.
+     Returns the entropy of that density on the same bins as the measurement. `ahead` looks ahead by that much time. */
+  function passiveTheory(s, ahead = 0) {
+    const live = s.drops.filter(d => d.count > 0);
+    if (!live.length || live.some(d => !d.valid) || !s.walls) return { available: false };
+    const nx = Math.round(2 * s.LX / BIN), ny = Math.round(2 * s.LY / BIN), p = new Float64Array(nx * ny), ax = new Float64Array(nx), ay = new Float64Array(ny);
+    let tot = 0, v = 0;
+    for (const d of live) { const sig2 = d.v0 + 2 * (s.clock - d.c0) + 2 * s.gamma * ahead, sig = Math.sqrt(sig2);
+      axisMasses(d.cx, sig, s.LX, nx, ax); axisMasses(d.cy, sig, s.LY, ny, ay);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) p[j * nx + i] += d.count * ax[i] * ay[j];
+      tot += d.count; v += d.count * sig2; }
+    let H = 0; for (let k = 0; k < p.length; k++) { const pk = p[k] / tot; if (pk > 1e-300) H -= pk * Math.log(pk); }
+    const sigma2 = v / tot;
+    return { available: true, H, p, single: live.length === 1, sigma2, hGauss: Math.log(TWO_PI * Math.E * sigma2), Hmax: Math.log(nx * ny) };
+  }
+  /* Least-squares slope of y against t over the last `span` of t. */
+  function lsSlope(t, y, span) {
+    const n = t.length; if (n < 3) return NaN; const t1 = t[n - 1]; let k = n - 1; while (k > 0 && t[k - 1] >= t1 - span) k--;
+    const m = n - k; if (m < 3) return NaN; let st = 0, sy = 0; for (let i = k; i < n; i++) { st += t[i]; sy += y[i]; } st /= m; sy /= m;
+    let a = 0, b = 0; for (let i = k; i < n; i++) { a += (t[i] - st) * (y[i] - sy); b += (t[i] - st) * (t[i] - st); } return b > 0 ? a / b : NaN;
+  }
+
+  /* ── Textbook Figure 3.3: one path from (5, 5) under each system, with identical noise increments, no walls. ── */
+  function figure33(opt = {}) {
+    const gamma = opt.gamma !== undefined ? opt.gamma : 1, q = opt.q !== undefined ? opt.q : 1, T = opt.T || 40, sh = shape(opt.kind || 'one');
+    const start = opt.start || [5, 5], n = Math.round(T / DT), r = rng(opt.seed === undefined ? 33 : opt.seed), sd = Math.sqrt(2 * gamma * DT), G = sh.G;
+    const sx = new Float64Array(n + 1), sy = new Float64Array(n + 1), px = new Float64Array(n + 1), py = new Float64Array(n + 1);
+    const sI = new Float64Array(n + 1), pI = new Float64Array(n + 1), dwx = new Float64Array(n), dwy = new Float64Array(n);
+    sx[0] = px[0] = start[0]; sy[0] = py[0] = start[1]; sI[0] = pI[0] = sh.I(start[0], start[1]);
+    let aS = 0, aP = 0;
+    for (let k = 0; k < n; k++) {
+      const m = sd * Math.sqrt(-2 * Math.log(1 - r())), a = TWO_PI * r(); dwx[k] = m * Math.cos(a); dwy[k] = m * Math.sin(a);
+      sh.grad(sx[k], sy[k]);
+      sx[k + 1] = sx[k] + (-gamma * G[0] - q * G[1]) * DT + dwx[k]; sy[k + 1] = sy[k] + (q * G[0] - gamma * G[1]) * DT + dwy[k];
+      px[k + 1] = px[k] + dwx[k]; py[k + 1] = py[k] + dwy[k];
+      sI[k + 1] = sh.I(sx[k + 1], sy[k + 1]); pI[k + 1] = sh.I(px[k + 1], py[k + 1]); aS += sI[k + 1]; aP += pI[k + 1];
+    }
+    return { n, T, dt: DT, gamma, q, kind: sh.kind, sx, sy, px, py, sI, pI, dwx, dwy, meanIs: aS / n, meanIp: aP / n };
+  }
+
+  /* ── A boundary: linear Gaussian Markov blanket (Da Costa et al. 2021). States x = (η external, b blanket, μ internal).
+     dx = −γ Π x dt + sqrt(2γ) dW has steady state N(0, Π⁻¹); this is the flow above with ℑ = ½ xᵀΠx + const and Q = 0.
+     Conditional independence of η and μ given b ⇔ Π_ημ = 0 ⇔ partial correlation −Π_ημ / sqrt(Π_ηη Π_μμ) = 0.
+     Most likely states given the blanket (conditional means): η(b) = Σ_ηb Σ_bb⁻¹ b,  μ(b) = Σ_μb Σ_bb⁻¹ b.
+     Synchronisation map σ(μ(b)) = η(b): here the straight line of slope Σ_ηb / Σ_μb.
+     Euler–Maruyama with step h (here 0.02) gives precision Π − (h/2)Π² exactly for this symmetric flow, so the simulated
+     partial correlation carries a bias of about 0.005, far below the sampling error. ── */
+  function inv3(m) {
+    const [a, b, c] = m[0], [d, e, f] = m[1], [g, h, i] = m[2];
+    const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
+    return [[A / det, -(b * i - c * h) / det, (b * f - c * e) / det], [B / det, (a * i - c * g) / det, -(a * f - c * d) / det], [C / det, -(a * h - b * g) / det, (a * e - b * d) / det]];
+  }
+  function blanketPrecision(c = 0) { return [[1, -0.7, c], [-0.7, 1.6, -0.8], [c, -0.8, 1.2]]; }
+  function blanketExact(c = 0) {
+    const P = blanketPrecision(c), S = inv3(P);
+    return { P, S, rMarginal: S[0][2] / Math.sqrt(S[0][0] * S[2][2]), rPartial: -P[0][2] / Math.sqrt(P[0][0] * P[2][2]),
+      slopeEta: S[0][1] / S[1][1], slopeMu: S[2][1] / S[1][1], sync: S[0][1] / S[2][1] };
+  }
+  function blanket(opt = {}) {
+    const c = opt.c || 0, n = opt.n || 1500, T = opt.T || 8, gamma = 1, DT = opt.dt || 0.02, steps = Math.round(T / DT), r = rng(opt.seed === undefined ? 5 : opt.seed);
+    const ex = blanketExact(c), P = ex.P, sd = Math.sqrt(2 * gamma * DT);
+    const eta = new Float64Array(n), b = new Float64Array(n), mu = new Float64Array(n);
+    for (let k = 0; k < steps; k++) for (let i = 0; i < n; i++) {
+      const m1 = sd * Math.sqrt(-2 * Math.log(1 - r())), a1 = TWO_PI * r(), m2 = sd * Math.sqrt(-2 * Math.log(1 - r())), a2 = TWO_PI * r();
+      const e = eta[i], bb = b[i], u = mu[i];
+      eta[i] = e - gamma * (P[0][0] * e + P[0][1] * bb + P[0][2] * u) * DT + m1 * Math.cos(a1);
+      b[i] = bb - gamma * (P[1][0] * e + P[1][1] * bb + P[1][2] * u) * DT + m1 * Math.sin(a1);
+      mu[i] = u - gamma * (P[2][0] * e + P[2][1] * bb + P[2][2] * u) * DT + m2 * Math.cos(a2);
+    }
+    const v = [eta, b, mu], mean = v.map(a => a.reduce((p, q) => p + q, 0) / n), C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (let i = 0; i < n; i++) for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) C[p][q] += (v[p][i] - mean[p]) * (v[q][i] - mean[q]) / n;
+    const Pm = inv3(C), slopeEta = C[0][1] / C[1][1], slopeMu = C[2][1] / C[1][1];
+    const resEta = new Float64Array(n), resMu = new Float64Array(n);       // what is left of η and μ once b is regressed out
+    for (let i = 0; i < n; i++) { resEta[i] = eta[i] - mean[0] - slopeEta * (b[i] - mean[1]); resMu[i] = mu[i] - mean[2] - slopeMu * (b[i] - mean[1]); }
+    const order = Array.from({ length: n }, (_, i) => i).sort((p, q) => b[p] - b[q]), groups = [], ng = 9;
+    for (let k = 0; k < ng; k++) { const lo = Math.floor(k * n / ng), hi = Math.floor((k + 1) * n / ng); let sb = 0, se = 0, sm = 0;
+      for (let j = lo; j < hi; j++) { const i = order[j]; sb += b[i]; se += eta[i]; sm += mu[i]; }
+      groups.push({ b: sb / (hi - lo), eta: se / (hi - lo), mu: sm / (hi - lo), count: hi - lo }); }
+    return { c, n, T, exact: ex, eta, b, mu, resEta, resMu, cov: C, groups,
+      rMarginal: C[0][2] / Math.sqrt(C[0][0] * C[2][2]), rPartial: -Pm[0][2] / Math.sqrt(Pm[0][0] * Pm[2][2]),
+      slopeEta, slopeMu, sync: slopeEta / slopeMu };
+  }
+
+  return { rng, LX, LY, DT, BIN, TRACERS, WINDOW, erf, Phi, shape, quadMoments, reference, binnedSteady, createSim, reseed, resetAverages, clear,
+    setMode, setShape, drop, flow, step, run, pathSurprisal, stats, axisMasses, passiveTheory, lsSlope, figure33, inv3, blanketPrecision, blanketExact, blanket };
+})();
+if (typeof window !== 'undefined') window.INK = INK;
+if (typeof module !== 'undefined') module.exports = INK;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from INK (the model block above). */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = Math.min(innerWidth, screen.width || innerWidth) < 700;
+  const N = narrow ? 6000 : 12000, SPEED = 2, SEED = 3;         // particles; model time units per second; noise seed
+  const sim = INK.createSim({ N, mode: 'self', gamma: 1, q: 1.5, shape: 'one', seed: SEED });
+  const LX = INK.LX, LY = INK.LY, DT = INK.DT;
+  const fx = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d).replace('-', '−') : '–');
+  let running = !reduced, showContours = true, showPath = false, needsDraw = true, lastStats = null, lastPred = null, lastRate = NaN, ref = INK.reference('one');
+  let announced = '', changedAt = 0, trail = [], dropRand = INK.rng(41);
+  const hist = { t: [], H: [], pred: [], path: [], marks: [] };
+
+  /* ── stage geometry (logical 1280 × 800) ── */
+  const view = $('view'), ctx = view.getContext('2d');
+  const S = 34, X0 = 96, Y0 = 28, W = 2 * LX * S, H = 2 * LY * S;
+  const px = x => X0 + (x + LX) * S, py = y => Y0 + (LY - y) * S;
+  let k = 1, u = 1;                                            // device px per logical px; logical px per CSS px
+  function sizeStage() {
+    const w = view.clientWidth || 640, dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 2);
+    const bw = Math.round(w * dpr), bh = Math.round(bw * 0.625);
+    if (view.width !== bw || view.height !== bh) { view.width = bw; view.height = bh; }
+    k = bw / 1280; u = 1280 / w; needsDraw = true;
+  }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r); c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r); c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r); c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r); c.closePath(); }
+
+  /* ── ink layer: particles → density buffer → blur → pigment absorbing light over a porcelain floor ── */
+  const BW = 400, BH = 250, CELL = 2 * LX / BW;
+  const acc = new Float32Array(BW * BH), tmp = new Float32Array(BW * BH), dens = new Float32Array(BW * BH), shad = new Float32Array(BW * BH);
+  const inkCv = document.createElement('canvas'); inkCv.width = BW; inkCv.height = BH; const ictx = inkCv.getContext('2d'), img = ictx.createImageData(BW, BH);
+  const floorV = new Float32Array(BW * BH), CW = BW >> 1, CH = (BH >> 1) + 1, caus = new Float32Array((CW + 1) * (CH + 1));
+  for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
+    const d = Math.min(x, y, BW - 1 - x, BH - 1 - y) / 26, e = d >= 1 ? 1 : d * d * (3 - 2 * d);
+    floorV[y * BW + x] = (0.90 + 0.10 * e) * (1.025 - 0.05 * (x / BW * 0.6 + y / BH * 0.4));
+  }
+  const LUT = new Float32Array(4097); for (let i = 0; i <= 4096; i++) LUT[i] = Math.exp(-i / 256);
+  const ex = v => (v >= 16 ? 0 : LUT[(v * 256) | 0]);
+  function boxH(src, dst, r) { const n = 1 / (2 * r + 1);
+    for (let y = 0; y < BH; y++) { const o = y * BW; let s = 0; for (let x = -r; x <= r; x++) s += src[o + (x < 0 ? 0 : x)];
+      for (let x = 0; x < BW; x++) { dst[o + x] = s * n; const a = x + r + 1, b = x - r; s += src[o + (a >= BW ? BW - 1 : a)] - src[o + (b < 0 ? 0 : b)]; } } }
+  function boxV(src, dst, r) { const n = 1 / (2 * r + 1);
+    for (let x = 0; x < BW; x++) { let s = 0; for (let y = -r; y <= r; y++) s += src[(y < 0 ? 0 : y) * BW + x];
+      for (let y = 0; y < BH; y++) { dst[y * BW + x] = s * n; const a = y + r + 1, b = y - r; s += src[(a >= BH ? BH - 1 : a) * BW + x] - src[(b < 0 ? 0 : b) * BW + x]; } } }
+  let wall = 0, firstInk = true;
+  function renderInk(blend) {
+    acc.fill(0);
+    for (let i = 0; i < sim.n; i++) { const gx = (sim.x[i] + LX) / CELL - 0.5, gy = (LY - sim.y[i]) / CELL - 0.5, ix = Math.floor(gx), iy = Math.floor(gy);
+      if (ix < 0 || iy < 0 || ix >= BW - 1 || iy >= BH - 1) { const cx = ix < 0 ? 0 : ix >= BW ? BW - 1 : ix, cy = iy < 0 ? 0 : iy >= BH ? BH - 1 : iy; acc[cy * BW + cx] += 1; continue; }
+      const tx = gx - ix, ty = gy - iy, o = iy * BW + ix; acc[o] += (1 - tx) * (1 - ty); acc[o + 1] += tx * (1 - ty); acc[o + BW] += (1 - tx) * ty; acc[o + BW + 1] += tx * ty; }
+    boxH(acc, tmp, 3); boxV(tmp, acc, 3); boxH(acc, tmp, 3); boxV(tmp, acc, 3); boxH(acc, tmp, 2); boxV(tmp, acc, 2);
+    const a = firstInk ? 1 : blend; firstInk = false; for (let i = 0; i < dens.length; i++) dens[i] += a * (acc[i] - dens[i]);
+    boxH(dens, tmp, 6); boxV(tmp, shad, 6);
+    /* caustic light on the floor: two warped sine lattices, bright along their zero lines */
+    const t = wall; for (let y = 0; y <= CH; y++) for (let x = 0; x <= CW; x++) {
+      const X = x * 2, Y = y * 2, a1 = Math.sin(X * 0.071 + 1.6 * Math.sin(Y * 0.043 + t * 0.31)) * Math.sin(Y * 0.066 + 1.6 * Math.sin(X * 0.037 - t * 0.27));
+      const a2 = Math.sin((X + Y) * 0.049 + 1.3 * Math.sin((X - Y) * 0.031 + t * 0.22) + 2) * Math.sin((X - Y) * 0.052 + 1.3 * Math.sin((X + Y) * 0.027 - t * 0.19));
+      const r1 = 1 - Math.abs(a1), r2 = 1 - Math.abs(a2), c1 = r1 * r1 * r1 * r1, c2 = r2 * r2 * r2 * r2;
+      caus[y * (CW + 1) + x] = 0.972 + 0.03 * (c1 * c1 + 0.6 * c2 * c2) - 0.012 * (a1 * a1 + a2 * a2); }
+    const K = 9000 / sim.N, d = img.data, C1 = CW + 1;
+    for (let y = 0; y < BH; y++) { const sy = y - 7 < 0 ? 0 : y - 7, cy = y >> 1, oy = y & 1;
+      for (let x = 0; x < BW; x++) { const i = y * BW + x, sx = x - 6 < 0 ? 0 : x - 6, cx = x >> 1, ox = x & 1, ci = cy * C1 + cx;
+        const c = 0.25 * (caus[ci] + caus[ci + ox] + caus[ci + oy * C1] + caus[ci + oy * C1 + ox]);
+        const tau = K * dens[i]; let ts = K * shad[sy * BW + sx] * 0.55; if (ts > 2.2) ts = 2.2;
+        const light = floorV[i] * c * ex(ts * 0.42), j = i * 4, sc = 1 - ex(tau * 0.5);
+        d[j] = 247 * light * ex(tau) + 9 * sc; d[j + 1] = 245 * light * ex(tau * 0.74) + 12 * sc; d[j + 2] = 239 * light * ex(tau * 0.4) + 30 * sc; d[j + 3] = 255; } }
+    ictx.putImageData(img, 0, 0);
+  }
+
+  /* ── contours of surprisal (marching squares) ── */
+  function contour(I, x0, x1, y0, y1, nx, ny, level) {
+    const dx = (x1 - x0) / nx, dy = (y1 - y0) / ny, v = new Float64Array((nx + 1) * (ny + 1)), segs = [];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v[j * (nx + 1) + i] = I(x0 + i * dx, y0 + j * dy) - level;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = v[j * (nx + 1) + i], b = v[j * (nx + 1) + i + 1], c = v[(j + 1) * (nx + 1) + i + 1], d = v[(j + 1) * (nx + 1) + i];
+      const id = (a > 0 ? 1 : 0) | (b > 0 ? 2 : 0) | (c > 0 ? 4 : 0) | (d > 0 ? 8 : 0); if (id === 0 || id === 15) continue;
+      const B = () => [x0 + (i + a / (a - b)) * dx, y0 + j * dy], R = () => [x0 + (i + 1) * dx, y0 + (j + b / (b - c)) * dy], T = () => [x0 + (i + d / (d - c)) * dx, y0 + (j + 1) * dy], L = () => [x0 + i * dx, y0 + (j + a / (a - d)) * dy];
+      const add = (p, q) => segs.push(p[0], p[1], q[0], q[1]);
+      switch (id) { case 1: case 14: add(L(), B()); break; case 2: case 13: add(B(), R()); break; case 3: case 12: add(L(), R()); break; case 4: case 11: add(R(), T()); break;
+        case 6: case 9: add(B(), T()); break; case 7: case 8: add(L(), T()); break; case 5: add(L(), T()); add(B(), R()); break; case 10: add(L(), B()); add(R(), T()); break; }
+    }
+    return segs;
+  }
+  const LEVELS = [0.5, 2, 4.5];
+  let contourSets = [];
+  function buildContours() {
+    contourSets = LEVELS.map(l => { const segs = contour(sim.shape.I, -LX, LX, -LY, LY, 160, 100, ref.Imin + l); let best = -1e9, bx = 0, by = 0;
+      const sg = l === LEVELS[0] ? -1 : 1; for (let i = 0; i < segs.length; i += 4) { const s = sg * (segs[i] * 0.83 + segs[i + 1] * 0.56); if (s > best) { best = s; bx = segs[i]; by = segs[i + 1]; } }
+      return { level: l, segs, lx: bx, ly: by }; });
+  }
+
+  /* ── drawing the stage ── */
+  function drawStage() {
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.fillStyle = '#0d0f12'; ctx.fillRect(0, 0, 1280, 800);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 34 * k; ctx.shadowOffsetY = 14 * k;
+    let g = ctx.createLinearGradient(0, Y0 - 22, 0, Y0 + H + 22); g.addColorStop(0, '#fdfcfa'); g.addColorStop(1, '#e3dfd7');
+    ctx.fillStyle = g; rr(ctx, X0 - 24, Y0 - 22, W + 48, H + 44, 48); ctx.fill(); ctx.restore();
+    g = ctx.createLinearGradient(X0, Y0, X0 + W * 0.6, Y0 + H); g.addColorStop(0, '#c9c4ba'); g.addColorStop(0.5, '#e2ded6'); g.addColorStop(1, '#f6f4ee');
+    ctx.fillStyle = g; rr(ctx, X0 - 11, Y0 - 11, W + 22, H + 22, 36); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.2; rr(ctx, X0 - 11, Y0 - 11, W + 22, H + 22, 36); ctx.stroke();
+    ctx.save(); rr(ctx, X0, Y0, W, H, 26); ctx.clip();
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(inkCv, X0, Y0, W, H);
+    g = ctx.createRadialGradient(X0 + W * 0.2, Y0 + H * 0.12, 0, X0 + W * 0.2, Y0 + H * 0.12, 520); g.addColorStop(0, 'rgba(255,255,255,.13)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(X0, Y0, W, H);
+    if (showContours && contourSets.length) {
+      ctx.lineWidth = Math.max(0.9, 0.8 * u); ctx.strokeStyle = 'rgba(190,66,36,.82)'; ctx.beginPath();
+      for (const c of contourSets) { const s = c.segs; for (let i = 0; i < s.length; i += 4) { ctx.moveTo(px(s[i]), py(s[i + 1])); ctx.lineTo(px(s[i + 2]), py(s[i + 3])); } }
+      ctx.stroke();
+      ctx.font = `500 ${11 * u}px ui-monospace,Menlo,Consolas,monospace`; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      contourSets.forEach((c, i) => { const txt = '+' + c.level, x = px(c.lx) + (i ? 5 : -5) * u, y = py(c.ly) + (i ? -7 : 8) * u; ctx.textAlign = i ? 'left' : 'right';
+        ctx.lineWidth = 3.5 * u; ctx.strokeStyle = 'rgba(250,249,245,.88)'; ctx.strokeText(txt, x, y); ctx.fillStyle = '#a83a1e'; ctx.fillText(txt, x, y); });
+    }
+    if (showPath && trail.length > 2) {
+      ctx.lineWidth = 1.3 * u; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(168,58,30,.9)'; ctx.beginPath(); ctx.moveTo(px(trail[0]), py(trail[1]));
+      for (let i = 2; i < trail.length; i += 2) ctx.lineTo(px(trail[i]), py(trail[i + 1])); ctx.stroke();
+      const hx = px(trail[trail.length - 2]), hy = py(trail[trail.length - 1]);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx, hy, 5.5 * u, 0, 7); ctx.fill(); ctx.fillStyle = '#c54a2a'; ctx.beginPath(); ctx.arc(hx, hy, 3.6 * u, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(70,60,48,.16)'; ctx.lineWidth = 2; rr(ctx, X0, Y0, W, H, 26); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2; rr(ctx, X0 + 2, Y0 + 2, W - 4, H - 4, 24); ctx.stroke();
+  }
+
+  /* ── chart of entropy against time ── */
+  const chart = $('chart'), cctx = chart.getContext('2d');
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function drawChart() {
+    const w = chart.clientWidth, h = chart.clientHeight; if (!w) return; const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (chart.width !== Math.round(w * dpr)) { chart.width = Math.round(w * dpr); chart.height = Math.round(h * dpr); }
+    const c = cctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const colText = css('--soft'), colLine = css('--line'), colAcc = css('--accent'), colInk = css('--ink');
+    const l = 30, r = 8, t = 24, b = 22, pw = w - l - r, ph = h - t - b, y0 = 0, y1 = 7;
+    const t0 = hist.t.length ? hist.t[0] : 0, t1 = Math.max(t0 + 30, hist.t.length ? hist.t[hist.t.length - 1] : 0);
+    const X = v => l + (v - t0) / (t1 - t0) * pw, Y = v => t + (1 - (Math.min(Math.max(v, y0), y1 + 0.3) - y0) / (y1 - y0)) * ph;
+    c.font = '500 10.5px ui-monospace,Menlo,Consolas,monospace'; c.textBaseline = 'middle'; c.lineWidth = 1;
+    for (let v = 0; v <= 6; v += 2) { c.strokeStyle = colLine; c.beginPath(); c.moveTo(l, Y(v) + 0.5); c.lineTo(w - r, Y(v) + 0.5); c.stroke(); c.fillStyle = colText; c.textAlign = 'right'; c.fillText(String(v), l - 6, Y(v)); }
+    c.setLineDash([2, 3]); c.strokeStyle = colText; c.beginPath(); c.moveTo(l, Y(Math.log(640)) + 0.5); c.lineTo(w - r, Y(Math.log(640)) + 0.5); c.stroke(); c.setLineDash([]);
+    c.textAlign = 'right'; c.fillStyle = colText; c.fillText('ln 640', w - r, Y(Math.log(640)) - 8);
+    c.textAlign = 'center'; const stepT = t1 - t0 > 240 ? 100 : t1 - t0 > 100 ? 50 : t1 - t0 > 45 ? 20 : 10;
+    for (let v = Math.ceil(t0 / stepT) * stepT; v <= t1; v += stepT) if (X(v) < w - r - 44) c.fillText(String(v), X(v), h - 9);
+    c.textAlign = 'right'; c.fillText('time', w - r, h - 9 - 0); c.textAlign = 'left'; c.fillText('nats', 2, 10);
+    for (const m of hist.marks) if (m.t >= t0) { c.strokeStyle = colLine; c.beginPath(); c.moveTo(X(m.t) + 0.5, t); c.lineTo(X(m.t) + 0.5, t + ph); c.stroke(); }
+    const line = (ys, style, width, dash, alpha) => { c.save(); c.beginPath(); c.rect(l, t - 4, pw, ph + 8); c.clip(); c.globalAlpha = alpha; c.strokeStyle = style; c.lineWidth = width; c.setLineDash(dash); c.beginPath(); let pen = false;
+      for (let i = 0; i < ys.length; i++) { const v = ys[i]; if (!Number.isFinite(v)) { pen = false; continue; } if (pen) c.lineTo(X(hist.t[i]), Y(v)); else { c.moveTo(X(hist.t[i]), Y(v)); pen = true; } } c.stroke(); c.restore(); };
+    line(hist.path, colAcc, 1, [], 0.45); line(hist.pred, colInk, 1.2, [5, 4], 0.9); line(hist.H, colAcc, 2.2, [], 1);
+    /* key */
+    const key = [['measured', colAcc, 2.2, [], 1], ['predicted', colInk, 1.2, [5, 4], .9], ['along paths', colAcc, 1, [], .45]]; let kx = l + 8; c.font = '500 11px ui-sans-serif,system-ui,sans-serif'; c.textAlign = 'left';
+    for (const [name, col, lw, dash, al] of key) { c.save(); c.globalAlpha = al; c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash); c.beginPath(); c.moveTo(kx, 10); c.lineTo(kx + 18, 10); c.stroke(); c.restore(); c.fillStyle = colText; c.fillText(name, kx + 23, 10); kx += 30 + c.measureText(name).width + 8; }
+  }
+
+  /* ── measurement, read-outs and the live sentence ── */
+  function measure(record) {
+    const st = INK.stats(sim), ps = INK.pathSurprisal(sim); lastStats = st;
+    let pred = NaN, predLab = '';
+    if (sim.mode === 'passive') { const th = INK.passiveTheory(sim); lastPred = th; pred = th.available ? th.H : NaN; predLab = th.available ? 'Predicted for a spreading drop' : 'Prediction (needs ink dropped in passive water)'; }
+    else { lastPred = null; pred = ref.binned.H; predLab = 'Entropy of the steady state'; }
+    if (record && sim.n) { hist.t.push(sim.t); hist.H.push(st.H); hist.pred.push(pred); hist.path.push(ps ? ps.many : NaN);
+      if (hist.t.length > 2400) for (const key of ['t', 'H', 'pred', 'path']) hist[key] = hist[key].filter((_, i) => i % 2 === 0 || i > 2300); }
+    lastRate = INK.lsSlope(hist.t, hist.H, 2);
+    $('r-t').textContent = fx(sim.t, 1); $('r-H').textContent = sim.n ? fx(st.H) : '–'; $('r-predlab').textContent = predLab; $('r-pred').textContent = sim.n ? fx(pred) : '–';
+    $('r-rate').textContent = sim.n ? fx(lastRate, 3) : '–'; $('r-paths').textContent = ps ? fx(ps.many) : '–'; $('r-one').textContent = ps ? fx(ps.one) : '–';
+    $('r-turn').textContent = sim.n ? fx(st.turning) : '–'; $('r-2q').textContent = fx(sim.mode === 'self' ? 2 * sim.q : 0, 1);
+    liveMaths(st, ps); drawChart();
+    if (sim.n && sim.t - changedAt > 10) {
+      if (sim.mode === 'self' && Math.abs(lastRate) < 0.012 && Math.abs(st.H - ref.binned.H) < 0.1 && announced !== 'steady') { announced = 'steady'; narrate('steady'); }
+      if (sim.mode === 'passive' && st.H > st.Hmax - 0.06 && announced !== 'full') { announced = 'full'; narrate('full'); }
+    }
+  }
+  function liveMaths(st, ps) {
+    const g = sim.gamma;
+    $('l-msd').textContent = sim.n ? `Γ = ${fx(g, 1)}. Random kicks summed along each path: ⟨|w|²⟩ = ${fx(st.noiseMsd, 1)}, against 4∫Γ dt = ${fx(st.fourGammaT, 1)}. Distance actually travelled, walls included: ⟨|x − x₀|²⟩ = ${fx(st.msd, 1)}.` : 'No ink in the dish.';
+    $('l-ent').textContent = sim.n ? `Ink now: H = ${fx(st.H)} nats (${fx(st.H / Math.LN2)} bits) from ${st.occupied} occupied bins of ${st.bins}; sampling bias about ${fx(st.bias, 3)}. Steady state p*: H = ${fx(ref.h)}${ref.hExact ? '' : ' (by quadrature)'}, ${fx(ref.binned.H)} on the same bins. Surprisal averaged over the ink now: ${fx(st.meanSurprisal)}; along 64 paths over ${ps ? fx(ps.span, 0) : '0'} time units: ${ps ? fx(ps.many) : '–'}.` : 'No ink in the dish.';
+    const th = lastPred;
+    $('l-gauss').textContent = sim.mode === 'passive' && th && th.available && th.single ? `σ² = ${fx(th.sigma2)} → ln(2πeσ²) = ${fx(th.hGauss)}. The same Gaussian, reflected at the walls and counted on the bins: ${fx(th.H)}. Measured: ${fx(st.H)}. Rate 2Γ/σ² = ${fx(2 * g / th.sigma2, 3)}, measured ${fx(lastRate, 3)}.`
+      : sim.mode === 'passive' && th && th.available ? `Several drops: the prediction is the sum of their Gaussians, counted on the bins: ${fx(th.H)}. Measured: ${fx(st.H)}.` : 'Applies to ink dropped in passive water. Try step 1.';
+    if (sim.n) { const x = sim.x[0], y = sim.y[0], f = INK.flow(sim.shape, g, sim.q, x, y, [0, 0]), g0 = sim.shape.G[0], g1 = sim.shape.G[1];
+      $('l-flow').textContent = `Γ = ${fx(g, 1)}, q = ${fx(sim.q, 1)}. For the followed particle at x = (${fx(x)}, ${fx(y)}): ℑ = ${fx(sim.shape.I(x, y))}, ∇ℑ = (${fx(g0)}, ${fx(g1)}), flow (Q − Γ)∇ℑ = (${fx(-g * g0)} ${-sim.q * g1 < 0 ? '−' : '+'} ${fx(Math.abs(sim.q * g1))}, ${fx(sim.q * g0)} ${-g * g1 < 0 ? '−' : '+'} ${fx(Math.abs(g * g1))}) = (${fx(f[0])}, ${fx(f[1])})${sim.mode === 'self' ? '' : '. The flow is switched off in passive water'}.`;
+      $('l-cov').textContent = `Covariance of the ink: [${fx(st.cov[0])}, ${fx(st.cov[1])}; ${fx(st.cov[1])}, ${fx(st.cov[2])}]; of p*: [${fx(ref.cov[0])}, ${fx(ref.cov[1])}; ${fx(ref.cov[1])}, ${fx(ref.cov[2])}]. Mean turning ⟨x ∧ f⟩ = ${fx(st.turning)}; 2q = ${fx(sim.mode === 'self' ? 2 * sim.q : 0)}${sim.mode === 'self' ? '' : ' (flow off)'}.`;
+    } else { $('l-flow').textContent = 'No ink in the dish.'; $('l-cov').textContent = 'No ink in the dish.'; }
+  }
+  function narrate(ev) {
+    const st = lastStats || INK.stats(sim), ps = INK.pathSurprisal(sim), g = fx(sim.gamma, 1), q = fx(sim.q, 1), Hs = fx(ref.binned.H); let s;
+    if (!sim.n) s = 'The dish is clear. Tap the water, or press Drop ink.';
+    else if (sim.mode === 'passive') {
+      if (ev === 'full') s = `The ink has spread almost evenly. Its entropy is ${fx(st.H)} nats, close to ln 640 = 6.46, the most this grid allows. Nothing in passive water brings it back.`;
+      else if (ev === 'mode') s = `Flow off. The particles keep receiving the same random kicks, of strength Γ = ${g}, and nothing counters them. The ink disperses; its entropy is ${fx(st.H)} nats and rising.`;
+      else if (ev === 'gamma') s = `Fluctuations set to Γ = ${g}. In passive water the variance of the cloud grows by 2Γ per unit time, so it now spreads ${sim.gamma >= 1 ? 'faster' : 'more slowly'}.`;
+      else if (ev === 'q') s = `Solenoidal flow set to q = ${q}, but it is part of the flow, and the flow is off in passive water.`;
+      else if (ev === 'shape') s = 'The contours show the surprisal of the chosen steady state. In passive water the ink ignores them.';
+      else s = `Ink in passive water: random kicks of strength Γ = ${g} and nothing else. The entropy of the ink starts at ${fx(st.H)} nats and climbs as it spreads.`;
+    } else {
+      if (ev === 'steady') s = `The ink has settled. Its entropy holds at ${fx(st.H)} nats; the steady state has ${Hs}; surprisal averaged along 64 paths is ${ps ? fx(ps.many) : '–'}. Every particle is still moving. The form stays.`;
+      else if (ev === 'mode') s = `Flow on. The same random kicks continue, and now each particle also drifts down the gradient of surprisal. The ink gathers; its entropy is ${fx(st.H)} nats, heading for ${Hs}.`;
+      else if (ev === 'gamma') s = `Fluctuations set to Γ = ${g}. The flow −Γ∇ℑ that counters them is scaled by the same Γ, so the steady state is unchanged: its entropy is still ${Hs} nats.`;
+      else if (ev === 'q') s = `Solenoidal flow set to q = ${q}. The ink circulates along the contours with mean turning 2q = ${fx(2 * sim.q, 1)}. The steady-state density and its entropy, ${Hs} nats, do not depend on q.`;
+      else if (ev === 'shape') s = `The steady state now has ${sim.shape.name === 'ring' ? 'the shape of a ring' : sim.shape.name}, with entropy ${Hs} nats. The ink reorganises to match it.`;
+      else s = `Ink in the self-organising flow: random kicks of strength Γ = ${g}, countered by a drift down the gradient of surprisal${sim.q > 0 ? `, with solenoidal flow q = ${q}` : ''}. Its entropy is ${fx(st.H)} nats, heading for ${Hs}.`;
+    }
+    $('say').textContent = s; labels();
+  }
+  function labels() {
+    const st = lastStats || INK.stats(sim), g = fx(sim.gamma, 1), q = fx(sim.q, 1);
+    view.setAttribute('aria-label', `Ink in a shallow white dish of water, seen from above. ${sim.mode === 'passive' ? 'Passive water' : 'Self-organising flow with ' + sim.shape.name}. ${sim.n ? `Entropy of the ink ${fx(st.H)} nats` : 'No ink'}. ${running ? 'Running' : 'Paused'}.`);
+    $('cap').textContent = `${sim.mode === 'passive' ? 'Passive water' : 'Self-organising flow · ' + sim.shape.name} · Γ = ${g} · q = ${q}${running ? '' : ' · paused'}${showContours && !narrow ? ' · red lines: surprisal above its least value, in nats' : ''}`;
+  }
+
+  /* ── actions ── */
+  const mark = () => { changedAt = sim.t; announced = ''; hist.marks.push({ t: sim.t }); };
+  function resetHist() { hist.t = []; hist.H = []; hist.pred = []; hist.path = []; hist.marks = []; trail = []; changedAt = 0; announced = ''; firstInk = true; }
+  function syncControls() {
+    $('m-passive').setAttribute('aria-pressed', sim.mode === 'passive'); $('m-self').setAttribute('aria-pressed', sim.mode === 'self');
+    for (const s of ['one', 'two', 'ring']) $('s-' + s).setAttribute('aria-pressed', sim.shape.kind === s);
+    $('gamma').value = sim.gamma; $('o-gamma').textContent = fx(sim.gamma, 1); $('q').value = sim.q; $('o-q').textContent = fx(sim.q, 1);
+    $('contours').setAttribute('aria-pressed', showContours); $('path').setAttribute('aria-pressed', showPath);
+    $('play').textContent = running ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', !running);
+  }
+  function setMode(m) { if (m === sim.mode) return; INK.setMode(sim, m); mark(); syncControls(); measure(false); narrate('mode'); needsDraw = true; figDirty = true; }
+  function setShape(kind) { if (kind === sim.shape.kind) return; INK.setShape(sim, kind); ref = INK.reference(kind); buildContours(); mark(); syncControls(); measure(false); narrate('shape'); needsDraw = true; figDirty = true; }
+  function dropAt(x, y, count) { INK.drop(sim, x, y, count); if (sim.drops.length === 1) resetHist(); mark(); renderInk(1); measure(true); narrate('drop'); needsDraw = true; }
+  function fresh(mode, kind, gamma, q) { INK.clear(sim); INK.reseed(sim, SEED); INK.setMode(sim, mode); if (kind !== sim.shape.kind) { INK.setShape(sim, kind); ref = INK.reference(kind); buildContours(); }
+    sim.gamma = gamma; sim.q = q; resetHist(); INK.drop(sim, 5, 5, N); renderInk(1); }
+  function preset(n) {
+    if (n === 6) { $('boundary').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); $('bc').value = 0; updateBlanket(); $('bc').focus({ preventScroll: true }); return; }
+    let ev = 'drop';
+    if (n === 1) fresh('passive', 'one', 1, 0);
+    else if (n === 2) fresh('self', 'one', 1, 0);
+    else if (!sim.n || sim.mode !== 'self' && n !== 3) fresh('self', 'one', 1, 0);
+    if (n === 3) { if (sim.mode !== 'self') INK.setMode(sim, 'self'); sim.gamma = 3; mark(); ev = 'gamma'; }
+    if (n === 4) { sim.gamma = 1; sim.q = 2.5; showPath = true; mark(); ev = 'q'; }
+    if (n === 5) { INK.setShape(sim, 'two'); ref = INK.reference('two'); buildContours(); sim.gamma = 1; sim.q = 1.5; showPath = true; mark(); ev = 'shape'; }
+    running = true; syncControls(); measure(true); narrate(ev); needsDraw = true; figDirty = true; kick();
+    $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  $('m-passive').onclick = () => setMode('passive'); $('m-self').onclick = () => setMode('self');
+  for (const s of ['one', 'two', 'ring']) $('s-' + s).onclick = () => setShape(s);
+  $('gamma').oninput = e => { sim.gamma = +e.target.value; $('o-gamma').textContent = fx(sim.gamma, 1); figDirty = true; };
+  $('gamma').onchange = () => { mark(); measure(false); narrate('gamma'); };
+  $('q').oninput = e => { sim.q = +e.target.value; $('o-q').textContent = fx(sim.q, 1); figDirty = true; };
+  $('q').onchange = () => { mark(); measure(false); narrate('q'); };
+  $('drop').onclick = () => dropAt((dropRand() - 0.5) * 20, (dropRand() - 0.5) * 12, sim.n ? Math.round(N / 6) : N);
+  $('clear').onclick = () => { INK.clear(sim); resetHist(); dens.fill(0); renderInk(1); measure(false); narrate('clear'); needsDraw = true; };
+  $('play').onclick = () => { running = !running; syncControls(); labels(); kick(); };
+  $('contours').onclick = () => { showContours = !showContours; syncControls(); labels(); needsDraw = true; kick(); };
+  $('path').onclick = () => { showPath = !showPath; syncControls(); needsDraw = true; kick(); };
+  view.addEventListener('click', e => { const r = view.getBoundingClientRect(), lx = (e.clientX - r.left) / r.width * 1280, ly = (e.clientY - r.top) / r.height * 800;
+    const x = (lx - X0) / S - LX, y = LY - (ly - Y0) / S; if (Math.abs(x) < LX && Math.abs(y) < LY) dropAt(x, y, sim.n ? Math.round(N / 6) : N); });
+  document.querySelectorAll('[data-step]').forEach(b => { b.onclick = () => preset(+b.dataset.step); });
+
+  /* ── Figure 3.3 ── */
+  const fig = $('fig33'), fctx = fig.getContext('2d'); let figSeed = 33, figDirty = true, figData = null;
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif", MONO = 'ui-monospace,Menlo,Consolas,monospace';
+  function sizeCanvas(cv, hFor) { const w = cv.parentElement.clientWidth, h = hFor(w), dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 2);
+    cv.style.height = h + 'px'; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = '#0d0f12'; c.fillRect(0, 0, w, h); return { w, h, c }; }
+  function plotLayout(w, n, maxP) { const wide = w >= 640, pad = wide ? 46 : 44, gap = wide ? 56 : 0; const p = wide ? Math.min(maxP, (w - 2 * pad - (n - 1) * gap) / n) : Math.min(300, w - pad - 22);
+    const left = wide ? (w - (n * p + (n - 1) * gap)) / 2 + 8 : (w - p) / 2 + 12; const boxes = []; for (let i = 0; i < n; i++) boxes.push(wide ? { x: left + i * (p + gap), y: 44, p } : { x: left, y: 44 + i * (p + 84), p });
+    return { boxes, bottom: wide ? 44 + p + 44 : 44 + n * (p + 84) - 40, wide }; }
+  function frame(c, b, R, title, xl, yl, ticks) { c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1; c.strokeRect(b.x + 0.5, b.y + 0.5, b.p, b.p);
+    c.fillStyle = 'rgba(241,238,233,.92)'; c.font = `600 12px ${SANS}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(title, b.x, b.y - 12);
+    c.font = `500 10.5px ${MONO}`; c.fillStyle = 'rgba(241,238,233,.6)';
+    for (const v of ticks) { const X = b.x + (v + R) / (2 * R) * b.p, Y = b.y + (R - v) / (2 * R) * b.p; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(String(v).replace('-', '−'), X, b.y + b.p + 6); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(String(v).replace('-', '−'), b.x - 6, Y);
+      c.strokeStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.moveTo(X + 0.5, b.y + b.p); c.lineTo(X + 0.5, b.y + b.p - 4); c.moveTo(b.x, Y + 0.5); c.lineTo(b.x + 4, Y + 0.5); c.stroke(); }
+    c.font = `italic 12px Georgia,serif`; c.fillStyle = 'rgba(241,238,233,.75)'; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(xl, b.x + b.p / 2, b.y + b.p + 21);
+    c.save(); c.translate(b.x - 31, b.y + b.p / 2); c.rotate(-Math.PI / 2); c.textBaseline = 'middle'; c.fillText(yl, 0, 0); c.restore(); }
+  function drawFigure() {
+    figDirty = false; const F = figData = INK.figure33({ seed: figSeed, gamma: sim.gamma, q: sim.q, kind: sim.shape.kind, T: 40 });
+    let far = 0; for (let i = 0; i <= F.n; i++) far = Math.max(far, Math.abs(F.px[i]), Math.abs(F.py[i])); const R2 = Math.max(20, Math.ceil(far / 10) * 10);
+    let L; const { w, c } = sizeCanvas(fig, w => { L = plotLayout(w, 3, 300); return L.bottom + 190; });
+    const path = (b, R, xs, ys, col) => { c.save(); c.beginPath(); c.rect(b.x, b.y, b.p, b.p); c.clip(); c.strokeStyle = col; c.lineWidth = 1; c.lineJoin = 'round'; c.beginPath();
+      for (let i = 0; i <= F.n; i += 2) { const X = b.x + (xs[i] + R) / (2 * R) * b.p, Y = b.y + (R - ys[i]) / (2 * R) * b.p; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke();
+      const X = b.x + (5 + R) / (2 * R) * b.p, Y = b.y + (R - 5) / (2 * R) * b.p; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(X, Y, 4.5, 0, 7); c.stroke();
+      c.fillStyle = 'rgba(241,238,233,.9)'; c.font = `500 11px ${MONO}`; c.textAlign = R > 10 ? 'right' : 'left'; c.textBaseline = R > 10 ? 'top' : 'bottom'; c.fillText('(5, 5)', X + (R > 10 ? -8 : 7), Y + (R > 10 ? 5 : -4));
+      const n = F.n, Xe = b.x + (xs[n] + R) / (2 * R) * b.p, Ye = b.y + (R - ys[n]) / (2 * R) * b.p; c.fillStyle = col; c.beginPath(); c.arc(Xe, Ye, 3.5, 0, 7); c.fill(); c.restore(); };
+    const [b1, b2, b3] = L.boxes;
+    frame(c, b1, 10, 'With flow: x(t)', 'x₁', 'x₂', [-10, -5, 0, 5, 10]); path(b1, 10, F.sx, F.sy, '#a9cdee');
+    frame(c, b2, R2, 'Without flow: x(t)', 'x₁', 'x₂', [-R2, -R2 / 2, 0, R2 / 2, R2]);
+    c.setLineDash([3, 3]); c.strokeStyle = 'rgba(255,255,255,.3)'; const q0 = b2.x + (R2 - 10) / (2 * R2) * b2.p, qs = 20 / (2 * R2) * b2.p; c.strokeRect(q0 + 0.5, b2.y + (R2 - 10) / (2 * R2) * b2.p + 0.5, qs, qs); c.setLineDash([]);
+    c.fillStyle = 'rgba(241,238,233,.55)'; c.font = `500 10.5px ${SANS}`; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('range of the left plot', q0, b2.y + (R2 - 10) / (2 * R2) * b2.p - 3);
+    path(b2, R2, F.px, F.py, '#a9cdee');
+    frame(c, b3, 10, 'Surprisal ℑ(x)', 'x₁', 'x₂', [-10, -5, 0, 5, 10]);
+    c.save(); c.beginPath(); c.rect(b3.x, b3.y, b3.p, b3.p); c.clip(); const lv = [0.5, 2, 4.5, 8, 12.5, 18];
+    lv.forEach((l, i) => { const s = contour(sim.shape.I, -10, 10, -10, 10, 100, 100, ref.Imin + l); c.strokeStyle = `rgba(232,124,94,${0.95 - i * 0.11})`; c.lineWidth = 1; c.beginPath(); let best = -1e9, bx = 0, by = 0;
+      for (let j = 0; j < s.length; j += 4) { c.moveTo(b3.x + (s[j] + 10) / 20 * b3.p, b3.y + (10 - s[j + 1]) / 20 * b3.p); c.lineTo(b3.x + (s[j + 2] + 10) / 20 * b3.p, b3.y + (10 - s[j + 3]) / 20 * b3.p); const sc = -s[j] * 0.83 - s[j + 1] * 0.56; if (sc > best) { best = sc; bx = s[j]; by = s[j + 1]; } }
+      c.stroke(); if (s.length && i < 4 && Math.abs(bx) < 8.6 && Math.abs(by) < 9) { c.fillStyle = '#f0a48f'; c.font = `500 10.5px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'top'; c.textAlign = 'right'; c.fillText('+' + l, b3.x + (bx + 10) / 20 * b3.p - 3, b3.y + (10 - by) / 20 * b3.p + 3); } });
+    c.restore();
+    /* surprisal along the two paths */
+    const sx0 = L.wide ? b1.x : b1.x, sw = (L.wide ? b3.x + b3.p : b1.x + b1.p) - sx0, sy0 = L.bottom + 34, sh = 110; let top = 10; for (let i = 0; i <= F.n; i++) top = Math.max(top, F.pI[i], F.sI[i]); top = Math.ceil(top / 10) * 10;
+    c.fillStyle = 'rgba(241,238,233,.92)'; c.font = `600 12px ${SANS}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(L.wide ? 'Surprisal along each path, in nats' : 'Surprisal, nats', sx0, sy0 - 12);
+    c.strokeStyle = 'rgba(255,255,255,.22)'; c.strokeRect(sx0 + 0.5, sy0 + 0.5, sw, sh); c.font = `500 10.5px ${MONO}`; c.fillStyle = 'rgba(241,238,233,.6)';
+    for (const v of [0, top / 2, top]) { c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(String(v), sx0 - 6, sy0 + sh - v / top * sh); }
+    for (const v of [0, 10, 20, 30, 40]) { c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(String(v), sx0 + v / 40 * sw, sy0 + sh + 6); }
+    c.font = `italic 12px Georgia,serif`; c.fillStyle = 'rgba(241,238,233,.75)'; c.textAlign = 'right'; c.fillText('time', sx0 + sw, sy0 + sh + 21);
+    const trace = (ys, col, lw) => { c.save(); c.beginPath(); c.rect(sx0, sy0, sw, sh); c.clip(); c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let i = 0; i <= F.n; i += 4) { const X = sx0 + i / F.n * sw, Y = sy0 + sh - ys[i] / top * sh; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.restore(); };
+    trace(F.pI, '#f3bdaa', 1); trace(F.sI, '#e06a48', 1.4);
+    c.font = `500 11px ${SANS}`; c.textBaseline = 'alphabetic'; c.textAlign = 'right'; c.fillStyle = '#f3bdaa'; c.fillText('without flow', sx0 + sw, sy0 - 12);
+    c.fillStyle = '#e06a48'; c.fillText('with flow', sx0 + sw - c.measureText('without flow').width - 14, sy0 - 12);
+    $('figread').textContent = `Mean surprisal along the path over 40 time units: with flow ${fx(F.meanIs)} nats, without flow ${fx(F.meanIp)} nats. Entropy of the steady state: ${fx(ref.h)} nats. Γ = ${fx(F.gamma, 1)}, q = ${fx(F.q, 1)}, ${sim.shape.name}, noise seed ${figSeed}.`;
+    fig.setAttribute('aria-label', `Three plots. Left: a path with flow from (5, 5) stays within about ${fx(Math.sqrt(ref.cov[0] + ref.cov[2]), 1)} units of the centre. Middle: a path without flow, given the same noise, wanders as far as ${fx(far, 0)} units. Right: contours of surprisal. Below: surprisal along each path; its mean is ${fx(F.meanIs)} nats with flow and ${fx(F.meanIp)} nats without.`);
+  }
+  $('fignoise').onclick = () => { figSeed++; drawFigure(); };
+
+  /* ── A boundary ── */
+  const bv = $('bview'); let bSeed = 5, bData = null;
+  function updateBlanket() {
+    const cval = +$('bc').value; $('o-bc').textContent = fx(cval, 2); const B = bData = INK.blanket({ c: cval, seed: bSeed }), E = B.exact;
+    let L; const { c } = sizeCanvas(bv, w => { L = plotLayout(w, 3, 270); return L.bottom + 8; });
+    const R = 4.5, tk = [-4, -2, 0, 2, 4];
+    const scatter = (b, xs, ys, title, xl, yl, r) => { frame(c, b, R, title, xl, yl, tk); c.save(); c.beginPath(); c.rect(b.x, b.y, b.p, b.p); c.clip(); c.fillStyle = 'rgba(241,238,233,.38)';
+      for (let i = 0; i < B.n; i++) c.fillRect(b.x + (xs[i] + R) / (2 * R) * b.p - 0.9, b.y + (R - ys[i]) / (2 * R) * b.p - 0.9, 1.8, 1.8); c.restore();
+      c.fillStyle = '#f1eee9'; c.font = `500 12px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('r = ' + fx(r), b.x + 8, b.y + 8); };
+    scatter(L.boxes[0], B.mu, B.eta, 'External against internal', 'internal μ', 'external η', B.rMarginal);
+    scatter(L.boxes[1], B.resMu, B.resEta, 'With the blanket accounted for', 'μ − μ(b)', 'η − η(b)', B.rPartial);
+    const b = L.boxes[2]; frame(c, b, R, 'Synchronisation map', 'most likely μ given b', 'most likely η given b', tk); c.save(); c.beginPath(); c.rect(b.x, b.y, b.p, b.p); c.clip();
+    const X = v => b.x + (v + R) / (2 * R) * b.p, Y = v => b.y + (R - v) / (2 * R) * b.p; c.strokeStyle = '#8fbce6'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(-R), Y(-R * E.sync)); c.lineTo(X(R), Y(R * E.sync)); c.stroke();
+    for (const g of B.groups) { c.fillStyle = '#8fd1b4'; c.beginPath(); c.arc(X(g.mu), Y(g.eta), 3.6, 0, 7); c.fill(); c.strokeStyle = '#0d0f12'; c.lineWidth = 1; c.stroke(); }
+    c.restore(); c.font = `500 11px ${SANS}`; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#8fbce6'; c.fillText('σ, exact', b.x + 8, b.y + 8); c.fillStyle = '#8fd1b4'; c.fillText('measured in 9 bands of b', b.x + 8, b.y + 24);
+    $('b-rm').textContent = `${fx(B.rMarginal)} · ${fx(E.rMarginal)}`; $('b-rp').textContent = `${fx(B.rPartial)} · ${fx(E.rPartial)}`; $('b-sync').textContent = `${fx(B.sync)} · ${fx(E.sync)}`;
+    const P = E.P; $('l-blanket').textContent = `Π = [${P.map(r => r.map(v => fx(v, 2)).join(', ')).join('; ')}], rows and columns in the order η, b, μ. Partial correlation −Π_ημ/√(Π_ηη Π_μμ) = ${fx(E.rPartial, 3)}; measured ${fx(B.rPartial, 3)}. Most likely states: η(b) = ${fx(E.slopeEta, 3)}·b and μ(b) = ${fx(E.slopeMu, 3)}·b, so σ(μ) = ${fx(E.sync, 3)}·μ; measured slope ${fx(B.sync, 3)}.`;
+    $('bsay').textContent = cval === 0 ? `With no direct coupling, η and μ are correlated (r = ${fx(B.rMarginal)}) only through the blanket. Once b is accounted for, the correlation left is ${fx(B.rPartial)}, zero within sampling error. The blanket holds.`
+      : `With direct coupling Π_ημ = ${fx(cval, 2)}, a correlation of ${fx(B.rPartial)} remains after b is accounted for (exact value ${fx(E.rPartial)}). The variable b is no longer a Markov blanket: inside and outside now inform each other directly.`;
+    bv.setAttribute('aria-label', `Three plots. External against internal states: correlation ${fx(B.rMarginal)}. The same with the blanket accounted for: correlation ${fx(B.rPartial)}. Synchronisation map: a straight line of slope ${fx(E.sync)} relating the most likely internal state to the most likely external state.`);
+  }
+  $('bc').oninput = updateBlanket; $('bnew').onclick = () => { bSeed++; updateBlanket(); };
+
+  /* ── frame loop ── */
+  let raf = 0, last = 0, accT = 0, sinceMeasure = 0, frameMs = 16, frameNo = 0, visible = true, maxSteps = 10, inkEvery = 1;
+  function tick(now) {
+    raf = 0; const dtReal = Math.min(0.1, (now - last) / 1000 || 0); last = now; frameNo++;
+    if (running && sim.n) {
+      accT += dtReal * SPEED; let steps = Math.min(maxSteps, Math.floor(accT / DT)); accT -= steps * DT; if (accT > maxSteps * DT) accT = 0;
+      const t0 = performance.now(); for (let i = 0; i < steps; i++) INK.step(sim);
+      if (steps) { trail.push(sim.x[0], sim.y[0]); if (trail.length > 1800) trail.splice(0, 2); }
+      wall += dtReal; sinceMeasure += steps * DT;
+      if (frameNo % inkEvery === 0) renderInk(0.16);
+      if (sinceMeasure >= 0.25) { sinceMeasure = 0; measure(true); }
+      drawStage(); frameMs += 0.05 * (performance.now() - t0 - frameMs);
+      if (frameNo % 90 === 0) { if (frameMs > 22) { inkEvery = 2; maxSteps = 6; } else if (frameMs < 9) { inkEvery = 1; maxSteps = 10; } }
+    } else if (needsDraw) { renderInk(1); drawStage(); }
+    needsDraw = false;
+    if (figDirty && frameNo % 12 === 0) drawFigure();
+    if (visible && (running && sim.n || needsDraw || figDirty)) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  let onScreen = true; const vis = () => { visible = onScreen && document.visibilityState !== 'hidden'; if (visible) kick(); };
+  document.addEventListener('visibilitychange', vis);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; vis(); }, { rootMargin: '200px' }).observe($('stage'));
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { sizeStage(); drawChart(); drawFigure(); updateBlanket(); kick(); }, 120); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawChart);
+
+  /* ── start: a drop at (5, 5) spiralling in under the self-organising flow ── */
+  sizeStage(); buildContours(); INK.drop(sim, 5, 5, N);
+  if (reduced) { INK.run(sim, 300); for (let i = 0; i < 3; i++) { measure(true); } }
+  renderInk(1); syncControls(); measure(true); narrate('drop'); drawStage(); drawFigure(); updateBlanket(); kick();
+  window.INKVIEW = { sim, hist, get stats() { return lastStats; }, get fig() { return figData; }, get blanket() { return bData; }, get running() { return running; } };
+})();
+</script>
+</body>
+</html>

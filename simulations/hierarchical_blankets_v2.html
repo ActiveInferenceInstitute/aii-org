@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hierarchical Markov blankets — Active Inference Institute</title>
+<meta name="description" content="Compute the Markov blankets of cells, organs and an organism in an exact linear model, test the conditional independence they claim, and break it with one extra link.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.stage canvas{cursor:crosshair}
+.stage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stage .cap{position:static;padding:8px 14px 10px;border-top:1px solid var(--stage-line);min-height:3.6em}
+#mstage{margin-bottom:14px}
+.read dd small{font:400 12px/1.3 var(--sans);color:var(--soft)}
+.read dt small{display:block;font:400 12.5px/1.35 var(--sans);color:var(--faint)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font:500 12.5px/1.3 var(--sans);color:var(--soft)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rowc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%}
+.steps p{margin:.35em 0 0}
+.steps .pred{font-style:italic;color:var(--soft)}
+.prose h3{margin-top:1.2em}
+.prose ul{margin:0 0 .9em 1.2em} .prose li{margin:.25em 0}
+.rule{background:var(--card);border:1px solid var(--line);padding:14px 18px;margin:14px 0}
+.rule ol{margin:.3em 0 0 1.3em} .rule li{margin:.3em 0}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)}
+@media (max-width:900px){ #mstage{margin-top:4px} }
+@media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1;padding:0 6px;letter-spacing:.04em;font-size:11.5px} .field{flex-basis:100%} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="hierarchical_blankets.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapter 3</span><span>Advanced</span><span>New edition</span></p>
+    <h1>Hierarchical Markov <em>blankets</em></h1>
+    <p class="lede">A Markov blanket is not a membrane you draw. It is a pattern of conditional independence that you can compute: once the blanket is known, the inside of a thing tells you nothing more about its outside. Below, 108 coupled units form 19 cells, four organs and one organism. Every boundary on the picture is found by calculation, and every one can be checked.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="1080" tabindex="0" role="img" aria-label="Tissue view of the simulated system."></canvas><p class="cap" id="cap"></p></div>
+      <div class="key" aria-hidden="true"><span><i style="background:#7fb0dc"></i>internal</span><span><i style="background:#7cc0a2"></i>sensory</span><span><i style="background:#d6b24a"></i>active</span><span><i style="background:#8d949c"></i>no interior found</span><span><i style="background:#e06a48"></i>dependence that a blanket should remove</span></div>
+      <div class="controls">
+        <div class="rowc">
+          <div class="seg" role="group" aria-label="Scale">
+            <button class="btn" id="zCell" aria-pressed="true">Cell</button><button class="btn" id="zOrgan" aria-pressed="false">Organ</button><button class="btn" id="zBody" aria-pressed="false">Organism</button>
+          </div>
+          <div class="seg" role="group" aria-label="Choose a thing at this scale">
+            <button class="btn" id="prev" aria-label="Previous thing at this scale">◂ Previous</button><button class="btn" id="next" aria-label="Next thing at this scale">Next ▸</button>
+          </div>
+          <button class="btn primary" id="play" aria-pressed="true">Pause</button>
+        </div>
+        <div class="field"><label for="zoom">Zoom between scales <output id="zoomO">cell</output></label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"><small>Slide from one cell, to its organ, to the whole organism.</small></div>
+        <div class="rowc">
+          <div class="seg" role="group" aria-label="How the system was built">
+            <button class="btn" id="mTuned" aria-pressed="true">Blanket in Π</button><button class="btn" id="mSparse" aria-pressed="false">Sparse coupling only</button>
+          </div>
+          <button class="btn" id="lesion" aria-pressed="false">Lesion a sensory unit</button>
+          <button class="btn" id="collect">Collect 4,000 samples</button>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+        <div class="field"><label for="byp">Bypass link, gain <output id="bypO">0 (cut)</output></label><input type="range" id="byp" min="0" max="0.8" step="0.02" value="0"><small>An internal unit drives an outside unit directly, past the blanket.</small></div>
+        <div class="field"><label for="lam">Coupling inside the chosen cell <output id="lamO">100%</output></label><input type="range" id="lam" min="0" max="1" step="0.01" value="1"><small>Weaken it and the cell stops standing out from its surroundings.</small></div>
+      </div>
+    </div>
+    <aside>
+      <div class="stage" id="mstage"><canvas id="mat" width="880" height="1100" tabindex="0" role="img" aria-label="Precision matrix of the chosen thing and its neighbours."></canvas><p class="cap" id="mcap"></p></div>
+      <div class="panel"><h2>Does the blanket separate?</h2>
+        <dl class="read">
+          <dt>Chosen thing</dt><dd id="rThing">–</dd>
+          <dt>Units: internal · sensory · active · outside</dt><dd id="rCount">–</dd>
+          <dt>I(μ; η | b), exact<small>information inside and outside still share, given the blanket</small></dt><dd id="rCmi">–</dd>
+          <dt>Largest |ρ| given b, exact<small>over every internal–outside pair</small></dt><dd id="rRho">–</dd>
+          <dt>Same pair, from samples<small id="rN">estimate ± one standard error</small></dt><dd id="rEst">–</dd>
+          <dt>Largest |Π| in the μ–η block</dt><dd id="rPi">–</dd>
+          <dt>I(μ; b)<small>information the inside shares with its blanket</small></dt><dd id="rBind">–</dd>
+          <dt>Lyapunov residual</dt><dd id="rRes">–</dd>
+        </dl>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Pick a cell and see its computed blanket.</b>
+        <p class="pred">Predict: which units of this cell will the calculation place in the blanket, and which inside?</p>
+        <p>Use Previous and Next, or click a cell. Blue units are internal, green sensory, gold active. Nothing was labelled by hand: the roles are read from which unit drives which. On the right, the same partition orders the rows of the precision matrix Π.</p>
+        <button class="btn" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>Check the independence number.</b>
+        <p class="pred">Predict: the exact value is zero. Will an estimate from a finite recording be zero too?</p>
+        <p>Collect samples. The exact conditional mutual information is zero to sixteen decimal places. The estimate from data is not: it comes with an error bar, and the claim is that zero lies inside it. Conditional independence is a statistical statement.</p>
+        <button class="btn" data-step="2">Set it up for me</button></div></li>
+      <li><div><b>Add a bypass link and watch it rise.</b>
+        <p class="pred">Predict: one extra wire from an internal unit to an outside unit. How much dependence will it create?</p>
+        <p>The red arrow goes past the blanket. The block of Π that was empty fills in, and the independence number climbs by many orders of magnitude. The recomputed partition also changes: the unit that now drives the outside is no longer internal, and the cell at the receiving end can lose its interior altogether. Cut the link and the zero returns.</p>
+        <button class="btn" data-step="3">Set it up for me</button></div></li>
+      <li><div><b>Compare “sparse coupling only” with a true blanket.</b>
+        <p class="pred">Predict: the wiring diagram stays exactly the same. Does the independence stay?</p>
+        <p>In this second system not one coupling changes; only the noise amplitudes of the units differ. The partition read from the wiring is identical, yet a small dependence between inside and outside remains at every scale. Sparse coupling does not by itself give a blanket in Π (Aguilera et al. 2022).</p>
+        <button class="btn" data-step="4">Set it up for me</button></div></li>
+      <li><div><b>Zoom out through three scales.</b>
+        <p class="pred">Predict: if only the blankets of cells are kept, will there still be blankets among them?</p>
+        <p>At the organ scale the units are cells, each described by its blanket alone. Some cells turn out to be internal to the organ, one sensory, one active. At the organism scale the same thing happens again with organs. The drawing uses one language at every scale, and so does the matrix.</p>
+        <button class="btn" data-step="5">Set it up for me</button></div></li>
+      <li><div><b>Dissolve a cell, then let it recover.</b>
+        <p class="pred">Predict: what is left of a blanket when there is nothing strongly coupled inside it?</p>
+        <p>Weaken the coupling inside one cell. The information its interior shares with its blanket falls towards nothing. Somewhere between a third and an eighth of full strength, depending on the cell, the partition no longer finds it: its units scatter into fragments with no interior. Restore the coupling and the cell is found again.</p>
+        <button class="btn" data-step="6">Dissolve</button> <button class="btn" data-step="7">Restore</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The textbook introduces the idea in one sentence.</p>
+      <blockquote>In brief, a Markov blanket is the set of variables that mediate all (statistical) interactions between a system and its environment.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, p. 43</cite></blockquote>
+      <p>And it gives the rule, due to Pearl (1988), for finding one when the dependencies are known.</p>
+      <blockquote>The blanket for a given variable comprises its parents (the variables it depends on), its children (the variables that depend on it) and, in some settings, the other parents of its children.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, box 3.1, p. 43</cite></blockquote>
+
+      <p>Write <i>μ</i> for internal states, <i>η</i> for external states and <i>b</i> for blanket states. The blanket is made of sensory states <i>s</i> and active states <i>a</i>. The definition is a statement about probabilities.</p>
+      <div class="eq"><span class="name">Markov blanket (textbook box 3.1)</span>
+        <math display="block"><mrow><mi>p</mi><mo>(</mo><mi>μ</mi><mo>,</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>p</mi><mo>(</mo><mi>μ</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width=".2em"/><mi>p</mi><mo>(</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width="1.2em"/><mo>⟺</mo><mspace width="1.2em"/><msub><mi>Π</mi><mrow><mi>μ</mi><mi>η</mi></mrow></msub><mo>=</mo><mn>0</mn><mspace width=".6em"/><mtext>(for a Gaussian)</mtext></mrow></math>
+        <span class="live" id="eq1"></span></div>
+
+      <p>The system here is the simplest one in which this can be checked exactly. Each of the 108 units has one number, <i>x</i><sub>i</sub>. Units pull on each other through a coupling matrix <i>J</i>, and each is shaken by its own random noise of amplitude Γ<sub>ii</sub>. Left to run, the system settles into a steady state, a Gaussian with covariance Σ. That covariance is the solution of the Lyapunov equation, and its inverse Π is the precision matrix.</p>
+      <div class="eq"><span class="name">Process, steady state and precision (model: <code>lyap</code>, <code>inv</code>)</span>
+        <math display="block"><mrow><mover><mi>x</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi>J</mi><mi>x</mi><mo>+</mo><mi>ω</mi><mo>,</mo><mspace width="1em"/><mi>J</mi><mi>Σ</mi><mo>+</mo><mi>Σ</mi><msup><mi>J</mi><mo>⊤</mo></msup><mo>=</mo><mn>2</mn><mi>Γ</mi><mo>,</mo><mspace width="1em"/><mi>Π</mi><mo>=</mo><msup><mi>Σ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>
+        <span class="live" id="eq2"></span></div>
+
+      <p>Two numbers measure how well a blanket does its job. The first is the partial correlation between one internal unit <i>i</i> and one external unit <i>j</i> once the blanket is known. It uses the covariance that is left after the blanket has explained what it can.</p>
+      <div class="eq"><span class="name">Partial correlation given the blanket (model: <code>condCov</code>, <code>partialCorr</code>)</span>
+        <math display="block"><mrow><msub><mi>ρ</mi><mrow><mi>i</mi><mi>j</mi><mo>|</mo><mi>b</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>Σ</mi><mrow><mi>i</mi><mi>j</mi><mo>|</mo><mi>b</mi></mrow></msub><msqrt><mrow><msub><mi>Σ</mi><mrow><mi>i</mi><mi>i</mi><mo>|</mo><mi>b</mi></mrow></msub><msub><mi>Σ</mi><mrow><mi>j</mi><mi>j</mi><mo>|</mo><mi>b</mi></mrow></msub></mrow></msqrt></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>Σ</mi><mrow><mo>·</mo><mo>|</mo><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>Σ</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>Σ</mi><mrow><mi>x</mi><mi>b</mi></mrow></msub><msubsup><mi>Σ</mi><mrow><mi>b</mi><mi>b</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>Σ</mi><mrow><mi>b</mi><mi>x</mi></mrow></msub></mrow></math>
+        <span class="live" id="eq3"></span></div>
+
+      <p>The second gathers every internal–external pair into one figure: the conditional mutual information, in nats. It is zero exactly when the blanket condition holds.</p>
+      <div class="eq"><span class="name">Conditional mutual information (model: <code>cmi</code>)</span>
+        <math display="block"><mrow><mi>I</mi><mo>(</mo><mi>μ</mi><mo>;</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><mi>ln</mi><mo>|</mo><msub><mi>Σ</mi><mrow><mi>μ</mi><mo>|</mo><mi>b</mi></mrow></msub><mo>|</mo><mo>+</mo><mi>ln</mi><mo>|</mo><msub><mi>Σ</mi><mrow><mi>η</mi><mo>|</mo><mi>b</mi></mrow></msub><mo>|</mo><mo>−</mo><mi>ln</mi><mo>|</mo><msub><mi>Σ</mi><mrow><mi>μ</mi><mi>η</mi><mo>|</mo><mi>b</mi></mrow></msub><mo>|</mo><mo>]</mo></mrow></math>
+        <span class="live" id="eq4"></span></div>
+
+      <p>How can a system be built so that Π has the zero block and the couplings still run one way, from outside to sensory to internal to active and out again? The route is the decomposition of a steady-state flow into a dissipative part Γ and a solenoidal part <i>Q</i>, where <i>Q</i> is antisymmetric (textbook chapter 3; Friston 2019). Choose a sparse Π first, then a <i>Q</i> that cancels the unwanted couplings.</p>
+      <div class="eq"><span class="name">The tuned system (model: <code>Builder.finish</code>)</span>
+        <math display="block"><mrow><mi>J</mi><mo>=</mo><mo>(</mo><mi>Γ</mi><mo>−</mo><mi>Q</mi><mo>)</mo><mspace width=".15em"/><mi>Π</mi><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>=</mo><mo>−</mo><msup><mi>Q</mi><mo>⊤</mo></msup><mspace width="1em"/><mo>⟹</mo><mspace width="1em"/><mi>J</mi><msup><mi>Π</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>Π</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>J</mi><mo>⊤</mo></msup><mo>=</mo><mn>2</mn><mi>Γ</mi></mrow></math>
+        <span class="live" id="eq5"></span></div>
+      <p>The “sparse coupling only” system keeps this <i>J</i> entry for entry and gives the units unequal noise amplitudes, a setting drawn once between 0.41 and 2.46 times the tuned value. The Lyapunov equation then returns a different Σ, and nothing obliges its inverse to keep the zero block.</p>
+
+      <h3 class="label">How the partition is found</h3>
+      <div class="rule">
+        <ol>
+          <li><b>Which things there are.</b> A coupling counts as strong if it is at least half as strong as the strongest coupling at both of its ends (the half is a setting). Units joined by strong couplings form one thing. Friston (2013, 2019) also uses the strength of coupling to decide which states belong together; his method is spectral, this one is simpler.</li>
+          <li><b>Roles</b> (Friston 2013). Within a thing, <i>sensory</i> units are those driven by something outside it. <i>Active</i> units are blanket units that are not driven from outside: they drive something outside, or drive a sensory unit. The rest are <i>internal</i>.</li>
+          <li><b>Check</b> (Pearl 1988). The parents, children and other parents of children of the internal units all lie within sensory plus active. The test file verifies this for every thing at every scale.</li>
+          <li><b>Next scale</b> (Palacios et al. 2020; Friston 2019). Each thing is now described by its blanket units alone. Its internal units are eliminated: <math><mrow><msub><mi>J</mi><mtext>eff</mtext></msub><mo>=</mo><msub><mi>J</mi><mrow><mi>b</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mi>J</mi><mrow><mi>b</mi><mi>μ</mi></mrow></msub><msubsup><mi>J</mi><mrow><mi>μ</mi><mi>μ</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi>J</mi><mrow><mi>μ</mi><mi>b</mi></mrow></msub></mrow></math>. Steps 1 to 3 are repeated on the things. The blanket units themselves are kept, not their principal eigenmodes as in Friston (2019), because the system is small and the statistics of the kept units are then exact.</li>
+        </ol>
+        <p class="note" id="eq6" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The Markov blanket is Pearl’s (1988) construct: the set of variables that screens a variable off from the rest of a network. For Gaussian variables, conditional independence given all the others is a zero in the precision matrix (Lauritzen 1996). Both are standard.</p>
+        <p>Friston (2013) proposed dividing the states of a self-organising system into internal, sensory, active and external, with the blanket read from the coupling between states. Kirchhoff et al. (2018) argued that living systems are nested: blankets of blankets, from cells to organisms. Palacios et al. (2020) simulated collections of cells that arrange themselves into such a hierarchy, and Friston (2019) gave a recursive scheme in which the blanket states at one scale become the states of things at the next.</p>
+        <p>The limits are also published. Aguilera et al. (2022) showed, in linear systems like this one, that sparse coupling does not in general give the conditional independence the blanket requires. Biehl et al. (2021) raised related technical objections. Bruineberg et al. (2022) distinguish Pearl’s blanket, a property of a model, from the stronger reading in which the blanket is a real boundary of a real thing.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>It is linear, Gaussian and at steady state. Real cells are none of these. The exactness shown here is a property of this special case.</li>
+          <li>Nothing here minimises free energy and no unit has a generative model. The page shows the statistical separation that the free energy principle starts from, not the inference built on it.</li>
+          <li>The structure was planted. In Palacios et al. (2020) each cell is an active inference agent and the hierarchy emerges; here the couplings were written down so that it exists, and the algorithm’s task is to find it.</li>
+          <li>The tuned system is fine-tuned by construction. Whether real systems come close to such tuning is the open question that Aguilera et al. (2022) raise.</li>
+          <li>The partition is not unique. It depends on a strength threshold, and other choices of internal states give other valid blankets.</li>
+          <li>Coarse-graining keeps blanket units as they are. Friston (2019) keeps their slow eigenmodes, which also separates time scales. That is not done here.</li>
+          <li>The blankets are in the steady-state density. Independence of whole histories is a different and stronger condition.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 3, section 3.2 and box 3.1. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Pearl, J. (1988). <i>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference</i>. Morgan Kaufmann.</li>
+      <li>Lauritzen, S. L. (1996). <i>Graphical Models</i>. Oxford University Press.</li>
+      <li>Friston, K. (2013). Life as we know it. <i>Journal of the Royal Society Interface</i>, 10, 20130475. <a href="https://doi.org/10.1098/rsif.2013.0475">doi:10.1098/rsif.2013.0475</a></li>
+      <li>Kirchhoff, M., Parr, T., Palacios, E., Friston, K. &amp; Kiverstein, J. (2018). The Markov blankets of life: autonomy, active inference and the free energy principle. <i>Journal of the Royal Society Interface</i>, 15, 20170792. <a href="https://doi.org/10.1098/rsif.2017.0792">doi:10.1098/rsif.2017.0792</a></li>
+      <li>Friston, K. (2019). A free energy principle for a particular physics. arXiv:1906.10184. <a href="https://doi.org/10.48550/arXiv.1906.10184">doi:10.48550/arXiv.1906.10184</a></li>
+      <li>Palacios, E. R., Razi, A., Parr, T., Kirchhoff, M. &amp; Friston, K. (2020). On Markov blankets and hierarchical self-organisation. <i>Journal of Theoretical Biology</i>, 486, 110089. <a href="https://doi.org/10.1016/j.jtbi.2019.110089">doi:10.1016/j.jtbi.2019.110089</a></li>
+      <li>Biehl, M., Pollock, F. A. &amp; Kanai, R. (2021). A technical critique of some parts of the free energy principle. <i>Entropy</i>, 23(3), 293. <a href="https://doi.org/10.3390/e23030293">doi:10.3390/e23030293</a></li>
+      <li>Aguilera, M., Millidge, B., Tschantz, A. &amp; Buckley, C. L. (2022). How particular is the physics of the free energy principle? <i>Physics of Life Reviews</i>, 40, 24–50. <a href="https://doi.org/10.1016/j.plrev.2021.11.001">doi:10.1016/j.plrev.2021.11.001</a></li>
+      <li>Bruineberg, J., Dołęga, K., Dewhurst, J. &amp; Baltieri, M. (2022). The Emperor’s New Markov Blankets. <i>Behavioral and Brain Sciences</i>, 45, e183. <a href="https://doi.org/10.1017/S0140525X21002351">doi:10.1017/S0140525X21002351</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="hierarchical_blankets.html">Original version</a></span>
+</div></footer>
+<script id="model">
+/* MODEL — hierarchical Markov blankets in an exact linear Gaussian system. No DOM.
+   -------------------------------------------------------------------------------------------
+   Process      dx/dt = -J x + w,   <w w'> = 2*Gamma          (Ornstein-Uhlenbeck)
+   Steady state J*Sigma + Sigma*J' = 2*Gamma  (Lyapunov equation; lyap()),  Pi = inv(Sigma).
+   Blanket      mu _||_ eta | b   <=>   the block Pi[mu,eta] of the precision matrix is zero
+                (textbook box 3.1; for Gaussians this is exact).
+
+   HOW THE "TUNED" SYSTEM IS BUILT (derivation; follows the Helmholtz decomposition of the
+   flow, f = (Q - Gamma) grad I with I(x) = x' Pi x / 2, textbook ch. 3; Friston 2019):
+     choose a sparse symmetric positive-definite Pi and an antisymmetric Q, set Gamma = g*Id and
+         J = (Gamma - Q) Pi .
+     Then J Sigma + Sigma J' = (Gamma - Q) + (Gamma - Q)' = 2 Gamma, so Sigma = inv(Pi) exactly.
+   A "port" is a pair of units (s, a). In rotated coordinates e = (s+a)/sqrt2, d = (s-a)/sqrt2:
+     Pi couples e to the cell's interior units mu, and d to other cells; Q couples e and d with
+     Q[e,d] = -g. Writing rows of J' = (g - Q') Pi' :
+         row e = g (Pi'[e,.] + Pi'[d,.]),   row d = g (Pi'[d,.] - Pi'[e,.]) - sum_k Q'[d,k] Pi'[k,.]
+     so  row s ~ row e + row d  has no entry on mu (s is not driven by the interior), and
+         row a ~ row e - row d  has no entry outside the cell when the outside enters through d only
+     (a is not driven from outside). That is the flow structure eta -> s -> mu -> a -> eta.
+   Two-way link between ports c,k:   Pi'[d_c,d_k] = 2w.            J[s_c,(s_k,a_k)] = 2 g w (1,-1).
+   One-way link, sender c -> receiver j, with Q'[d_c,d_j] = kappa, requires (solving the four
+   conditions "a_c, a_j, s_c not driven across the link"):
+         Pi'[e_c,d_c] = -beta_c,  Pi'[e_j,d_j] = +beta_c,
+         Pi'[(e_c,d_c),(e_j,d_j)] = kappa/(2g) * [[-beta_c, -beta_j],[beta_c, beta_j]],
+     which leaves exactly one coupling across the link:  J[s_j, a_c] = -kappa (beta_c + beta_j).
+   Every one of these statements is checked numerically in the test file (zeros of J to 1e-12,
+   Lyapunov residual, zero blocks of Pi), not taken on trust.
+   The "sparse coupling only" system keeps J entry for entry and changes only the noise
+   amplitudes Gamma_ii; the Lyapunov solution then has no reason to keep the zero block
+   (Aguilera et al. 2022).
+   ------------------------------------------------------------------------------------------- */
+const MODEL = (function () {
+  'use strict';
+  /* seeded generator: identical to AIF.rng in the family's core library */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const gauss = r => { let u = 0; while (u < 1e-12) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+
+  /* ---------- small dense linear algebra (matrices are arrays of Float64Array rows) ---------- */
+  const zeros = (n, m) => { const A = new Array(n); for (let i = 0; i < n; i++) A[i] = new Float64Array(m === undefined ? n : m); return A; };
+  const eye = n => { const A = zeros(n); for (let i = 0; i < n; i++) A[i][i] = 1; return A; };
+  const copy = A => A.map(r => Float64Array.from(r));
+  const tr = A => { const n = A.length, m = n ? A[0].length : 0, B = zeros(m, n); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) B[j][i] = A[i][j]; return B; };
+  function mul(A, B) {
+    const n = A.length, m = B.length, p = m ? B[0].length : 0, C = zeros(n, p);
+    for (let i = 0; i < n; i++) { const Ai = A[i], Ci = C[i]; for (let k = 0; k < m; k++) { const a = Ai[k]; if (a === 0) continue; const Bk = B[k]; for (let j = 0; j < p; j++) Ci[j] += a * Bk[j]; } }
+    return C;
+  }
+  const mulT = (A, B) => mul(A, tr(B));                       // A B'
+  const pick = (A, rows, cols) => { const B = zeros(rows.length, cols.length); for (let i = 0; i < rows.length; i++) for (let j = 0; j < cols.length; j++) B[i][j] = A[rows[i]][cols[j]]; return B; };
+  const maxAbs = A => { let m = 0; for (const r of A) for (let j = 0; j < r.length; j++) { const v = Math.abs(r[j]); if (v > m) m = v; } return m; };
+  /* Gauss-Jordan inverse with partial pivoting; returns null if singular */
+  function inv(A) {
+    const n = A.length, M = copy(A), I = eye(n);
+    for (let c = 0; c < n; c++) {
+      let p = c, best = Math.abs(M[c][c]);
+      for (let r = c + 1; r < n; r++) { const v = Math.abs(M[r][c]); if (v > best) { best = v; p = r; } }
+      if (!(best > 1e-300)) return null;
+      if (p !== c) { let t = M[p]; M[p] = M[c]; M[c] = t; t = I[p]; I[p] = I[c]; I[c] = t; }
+      const d = 1 / M[c][c], Mc = M[c], Ic = I[c];
+      for (let j = 0; j < n; j++) { Mc[j] *= d; Ic[j] *= d; }
+      for (let r = 0; r < n; r++) { if (r === c) continue; const f = M[r][c]; if (f === 0) continue; const Mr = M[r], Ir = I[r]; for (let j = 0; j < n; j++) { Mr[j] -= f * Mc[j]; Ir[j] -= f * Ic[j]; } }
+    }
+    return I;
+  }
+  /* Cholesky factor L (A = L L'); null if A is not positive definite */
+  function chol(A, jitter) {
+    const n = A.length, L = zeros(n);
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+      let s = A[i][j]; const Li = L[i], Lj = L[j];
+      for (let k = 0; k < j; k++) s -= Li[k] * Lj[k];
+      if (i === j) { if (jitter) s += jitter; if (!(s > 0)) return null; Li[i] = Math.sqrt(s); } else Li[j] = s / Lj[j];
+    }
+    return L;
+  }
+  const logdet = A => { if (!A.length) return 0; const L = chol(A); if (!L) return NaN; let s = 0; for (let i = 0; i < L.length; i++) s += Math.log(L[i][i]); return 2 * s; };
+  /* matrix exponential: scaling and squaring with a degree-13 Taylor series */
+  function expm(A) {
+    const n = A.length; let norm = 0;
+    for (const r of A) { let s = 0; for (let j = 0; j < n; j++) s += Math.abs(r[j]); if (s > norm) norm = s; }
+    let sq = 0; while (norm > 0.25) { norm /= 2; sq++; }
+    const f = Math.pow(2, -sq), As = A.map(r => r.map(v => v * f));
+    let E = eye(n), term = eye(n);
+    for (let k = 1; k <= 13; k++) { term = mul(term, As); const c = 1 / k; for (let i = 0; i < n; i++) { const t = term[i], e = E[i]; for (let j = 0; j < n; j++) { t[j] *= c; e[j] += t[j]; } } }
+    for (let k = 0; k < sq; k++) E = mul(E, E);
+    return E;
+  }
+  /* Lyapunov solver:  J S + S J' = C  (C symmetric).  Cayley transform A = (I+hJ)^-1 (I-hJ) turns it into
+     S = W + A S A',  W = 2h (I+hJ)^-1 C (I+hJ)^-T,  summed by Smith's doubling S <- S + A S A', A <- A A.
+     Returns null when J is not stable (the series does not converge). */
+  function lyap(J, C) {
+    const n = J.length; let norm = 0;
+    for (const r of J) { let s = 0; for (let j = 0; j < n; j++) s += Math.abs(r[j]); if (s > norm) norm = s; }
+    const h = 4 / Math.max(norm, 1e-9);
+    const P = zeros(n), M = zeros(n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { P[i][j] = (i === j ? 1 : 0) + h * J[i][j]; M[i][j] = (i === j ? 1 : 0) - h * J[i][j]; }
+    const Pi_ = inv(P); if (!Pi_) return null;
+    let A = mul(Pi_, M), S = mulT(mul(Pi_, C), Pi_);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) S[i][j] *= 2 * h;
+    for (let it = 0; it < 60; it++) {
+      const a = maxAbs(A);
+      /* stop when the neglected term A S A' is below 1e-18 |S| */
+      if (a < 1e-9) { for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const v = 0.5 * (S[i][j] + S[j][i]); S[i][j] = v; S[j][i] = v; } return S; }
+      if (!(a < 1e8)) return null;
+      const AS = mul(A, S), ASA = mulT(AS, A);
+      for (let i = 0; i < n; i++) { const s = S[i], t = ASA[i]; for (let j = 0; j < n; j++) s[j] += t[j]; }
+      A = mul(A, A);
+    }
+    return null;
+  }
+  /* largest entry of J S + S J' - C */
+  function lyapResidual(J, S, C) {
+    const JS = mul(J, S), n = J.length; let m = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = Math.abs(JS[i][j] + JS[j][i] - C[i][j]); if (v > m) m = v; }
+    return m;
+  }
+
+  /* ---------- statistics of a Gaussian with covariance S ---------- */
+  /* covariance of the units X given the units B:  S_XX - S_XB inv(S_BB) S_BX  */
+  function condCov(S, X, B) {
+    const Sxx = pick(S, X, X); if (!B.length) return Sxx;
+    const Sbb = inv(pick(S, B, B)), Sxb = pick(S, X, B), K = mul(Sxb, Sbb);
+    for (let i = 0; i < X.length; i++) for (let j = 0; j < X.length; j++) { let s = 0; const Ki = K[i], Sj = Sxb[j]; for (let k = 0; k < B.length; k++) s += Ki[k] * Sj[k]; Sxx[i][j] -= s; }
+    return Sxx;
+  }
+  /* partial correlation of units i and j given the set B (and nothing else) */
+  function partialCorr(S, i, j, B) { const C = condCov(S, [i, j], B); return C[0][1] / Math.sqrt(C[0][0] * C[1][1]); }
+  /* all internal-external partial correlations given the blanket; returns the largest */
+  function maxPartial(S, I, B, E) {
+    if (!I.length || !E.length) return { val: 0, i: -1, j: -1, rho: [] };
+    const X = I.concat(E), C = condCov(S, X, B); let val = 0, bi = I[0], bj = E[0]; const rho = [];
+    for (let a = 0; a < I.length; a++) { const row = new Float64Array(E.length); for (let b = 0; b < E.length; b++) { const r = C[a][I.length + b] / Math.sqrt(C[a][a] * C[I.length + b][I.length + b]); row[b] = r; if (Math.abs(r) > Math.abs(val)) { val = r; bi = I[a]; bj = E[b]; } } rho.push(row); }
+    return { val, i: bi, j: bj, rho };
+  }
+  /* conditional mutual information I(mu; eta | b) in nats, from covariances:
+       I = 1/2 [ ln|S_mu|b| + ln|S_eta|b| - ln|S_(mu,eta)|b| ]                                  */
+  function cmi(S, I, B, E) {
+    if (!I.length || !E.length) return { I: 0, ldI: 0, ldE: 0, ldIE: 0 };
+    const X = I.concat(E), C = condCov(S, X, B), a = I.map((_, k) => k), b = E.map((_, k) => I.length + k);
+    const ldI = logdet(pick(C, a, a)), ldE = logdet(pick(C, b, b)), ldIE = logdet(C);
+    return { I: Math.max(0, 0.5 * (ldI + ldE - ldIE)), ldI, ldE, ldIE };
+  }
+  /* the same quantity from the precision matrix P of the whole level (independent route, used as a check):
+       I = -1/2 ln det( Id - inv(P_mm) P_me inv(P_ee) P_em )                                    */
+  function cmiFromPrecision(P, I, E) {
+    if (!I.length || !E.length) return 0;
+    const Pmm = inv(pick(P, I, I)), Pee = inv(pick(P, E, E)), Pme = pick(P, I, E);
+    const R = mul(mul(Pmm, Pme), mulT(Pee, Pme)), n = I.length, D = zeros(n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) D[i][j] = (i === j ? 1 : 0) - R[i][j];
+    /* det by elimination (D is not symmetric) */
+    let ld = 0; const M = copy(D);
+    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (p !== c) { const t = M[p]; M[p] = M[c]; M[c] = t; } ld += Math.log(Math.abs(M[c][c])); for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; for (let j = c; j < n; j++) M[r][j] -= f * M[c][j]; } }
+    return -0.5 * ld;
+  }
+  /* mutual information I(X; Y) in nats between two unit sets */
+  function mutualInfo(S, X, Y) { if (!X.length || !Y.length) return 0; return Math.max(0, 0.5 * (logdet(pick(S, X, X)) + logdet(pick(S, Y, Y)) - logdet(pick(S, X.concat(Y), X.concat(Y))))); }
+
+  /* ---------- building a planted system ---------- */
+  const SQ2 = Math.SQRT2;
+  const TUNE = { b: 0.5, m: 1.15, ee: 0, eps: 0.9, ko: 0.6, wo: 0.25, kb: 0.27, ke: 0.12, we: 0.065, wee: 0.25, ab: 2.0, bb: 1.6 };
+  function Builder(gamma) {
+    const units = [], cells = [], piE = [], qE = [], links = [];
+    const setPi = (i, j, v) => piE.push([i, j, v]), setQ = (i, j, v) => qE.push([i, j, v]);
+    function addCell(o) {
+      const c = Object.assign({ id: cells.length, mu: [], ports: [], units: [] }, o);
+      const nMu = o.nMu || 2, pm = 0;
+      for (let k = 0; k < nMu; k++) { const u = units.length; units.push({ id: u, cell: c.id, kind: 'mu', port: -1, planted: 'internal' }); c.mu.push(u); c.units.push(u); setPi(u, u, pm); }
+      for (let k = 0; k < nMu; k++) for (let l = 0; l < k; l++) setPi(c.mu[k], c.mu[l], o.qMu === undefined ? -0.35 : o.qMu);
+      cells.push(c); return c;
+    }
+    /* reflex coupling inside a cell: the e-coordinates of two ports are linked in Pi (stays within the cell) */
+    function linkPorts(c, v) { for (let k = 0; k < c.ports.length; k++) for (let l = 0; l < k; l++) setPi(c.ports[k].e, c.ports[l].e, v); }
+    /* type: 'bi' two-way, 'out' sender of a one-way link, 'in' receiver. Units are stored as (s, a); in the
+       rotated coordinates used during construction the same two indices hold (e, d). */
+    function addPort(c, type, o) {
+      o = o || {};
+      const s = units.length, a = s + 1, alpha = o.alpha || (type === 'bi' ? TUNE.ab : type === 'out' ? 2.4 : 2.0), beta = o.beta || (type === 'bi' ? TUNE.bb : type === 'out' ? 0.9 : 1.3);
+      units.push({ id: s, cell: c.id, kind: 's', port: c.ports.length, ptype: type, planted: type === 'out' ? 'internal' : 'sensory' });
+      units.push({ id: a, cell: c.id, kind: 'a', port: c.ports.length, ptype: type, planted: 'active' });
+      c.units.push(s, a);
+      const p = { cell: c.id, type, s, a, e: s, d: a, alpha, beta, eps: 0, to: [] };
+      c.ports.push(p);
+      setPi(s, s, alpha); setPi(a, a, beta); setQ(s, a, -gamma);
+      if (type === 'bi') { p.eps = o.eps === undefined ? TUNE.eps : o.eps; setPi(s, a, p.eps); }
+      const pv = o.p === undefined ? -0.62 : o.p;
+      c.mu.forEach((m, k) => setPi(m, s, SQ2 * pv * (o.alt && k % 2 ? -1 : 1)));
+      return p;
+    }
+    function linkBi(pc, pk, w) { setPi(pc.d, pk.d, 2 * w); pc.to.push(pk.cell); pk.to.push(pc.cell); links.push({ type: 'bi', from: pc, to: pk, w }); }
+    function linkOne(pc, pj, kappa) {           // pc: 'out' port (sender), pj: 'in' port (receiver)
+      const bc = pc.beta, bj = pj.beta, f = kappa / (2 * gamma);
+      pc.eps = -bc; pj.eps = bc; setPi(pc.e, pc.d, -bc); setPi(pj.e, pj.d, bc);
+      setPi(pc.e, pj.e, -f * bc); setPi(pc.e, pj.d, -f * bj); setPi(pc.d, pj.e, f * bc); setPi(pc.d, pj.d, f * bj);
+      setQ(pc.d, pj.d, kappa); pc.to.push(pj.cell); pj.to.push(pc.cell); links.push({ type: 'one', from: pc, to: pj, kappa });
+    }
+    function finish() {
+      const n = units.length, Pp = zeros(n), Qp = zeros(n), T = eye(n);
+      for (const [i, j, v] of piE) { Pp[i][j] = v; Pp[j][i] = v; }
+      /* interior units: self-precision set from their couplings, so that Pi is safely positive definite */
+      for (const u of units) if (u.kind === 'mu') { let s = 0; for (let j = 0; j < n; j++) if (j !== u.id) s += Math.abs(Pp[u.id][j]); Pp[u.id][u.id] = TUNE.b + TUNE.m * s * (cells[u.cell].muScale || 1); }
+      for (const [i, j, v] of qE) { Qp[i][j] = v; Qp[j][i] = -v; }
+      for (const c of cells) for (const p of c.ports) { const r = 1 / SQ2; T[p.s][p.s] = r; T[p.s][p.a] = r; T[p.a][p.s] = r; T[p.a][p.a] = -r; }
+      const Pi0 = mul(mul(T, Pp), T), Q0 = mul(mul(T, Qp), T), G = zeros(n);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { G[i][j] = (i === j ? gamma : 0) - Q0[i][j]; }
+      const J0 = mul(G, Pi0);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (Math.abs(J0[i][j]) < 1e-13) J0[i][j] = 0; if (Math.abs(Pi0[i][j]) < 1e-13) Pi0[i][j] = 0; }
+      return { n, gamma, units, cells, links, Pi0, Q0, J0, pd: !!chol(Pi0) };
+    }
+    return { addCell, addPort, linkBi, linkOne, linkPorts, finish, units, cells };
+  }
+
+  /* The page's system: an organism of four organs, each of four cells, in an environment of three cells.
+     Coupling strengths are settings; three well-separated scales (within cells, within organs, between organs). */
+  function buildOrganism() {
+    const b = Builder(1), D = Math.PI / 180;
+    const K_ORGAN = TUNE.ko, W_ORGAN = TUNE.wo, K_BODY = TUNE.kb, K_ENV = TUNE.ke, W_ENV = TUNE.we, W_EE = TUNE.wee;
+    const organs = [
+      { name: 'organ 1', cx: -262, cy: 0, th: -125, s: -1 }, { name: 'organ 2', cx: 0, cy: -232, th: 150, s: 1 },
+      { name: 'organ 3', cx: 0, cy: 232, th: -130, s: -1 }, { name: 'organ 4', cx: 262, cy: 0, th: 150, s: 1 }];
+    const R = 74, RC = 45, O = [];
+    organs.forEach((o, k) => {
+      const at = (q, lab, nMu) => b.addCell({ organ: k, role2: lab, nMu, cx: o.cx + R * Math.cos((o.th + q) * D), cy: o.cy + R * Math.sin((o.th + q) * D), r: RC });
+      const S = at(0, 'S', 2), M1 = at(90 * o.s, 'M', 2), M2 = at(180 * o.s, 'M', 3), A = at(-90 * o.s, 'A', 2);
+      const so = b.addPort(S, 'out'), mi = b.addPort(M1, 'in'), mb = b.addPort(M1, 'bi'), m2 = b.addPort(M2, 'bi', { alt: true }), ab = b.addPort(A, 'bi');
+      b.linkOne(so, mi, K_ORGAN); b.linkBi(mb, m2, -W_ORGAN); b.linkBi(mb, ab, -W_ORGAN); b.linkBi(m2, ab, W_ORGAN);
+      O.push({ S, M1, M2, A, cells: [S.id, M1.id, M2.id, A.id], name: o.name, cx: o.cx, cy: o.cy, r: R + RC + 12 });
+    });
+    const env = [b.addCell({ organ: 4, role2: 'E', nMu: 1, cx: 408, cy: 372, r: 38 }), b.addCell({ organ: 4, role2: 'E', nMu: 1, cx: -408, cy: -372, r: 38 }), b.addCell({ organ: 4, role2: 'E', nMu: 2, cx: -392, cy: 372, r: 40 })];
+    const one = (X, Y, k) => b.linkOne(b.addPort(X, 'out'), b.addPort(Y, 'in'), k);
+    one(O[0].A, O[1].S, K_BODY); one(O[1].A, O[2].S, K_BODY); one(O[2].A, O[1].S, K_BODY); one(O[2].A, O[3].S, K_BODY);
+    one(O[3].A, env[0], K_ENV);
+    const e0 = b.addPort(env[0], 'bi'), e1 = b.addPort(env[1], 'bi'), e2 = b.addPort(env[2], 'bi'), s0 = b.addPort(O[0].S, 'bi');
+    b.linkBi(e0, e2, -W_EE); b.linkBi(e2, e1, -W_EE); b.linkBi(e1, s0, -W_ENV);
+    if (TUNE.ee) for (const c of b.cells) b.linkPorts(c, TUNE.ee);
+    const base = b.finish();
+    base.organs = O.map((o, k) => ({ id: k, name: o.name, cells: o.cells, cx: o.cx, cy: o.cy, r: o.r, role3: ['S', 'M', 'M', 'A'][k] }));
+    base.organs.push({ id: 4, name: 'environment', cells: env.map(c => c.id), cx: 0, cy: 0, r: 0, role3: 'E' });
+    layout(base);
+    return base;
+  }
+  /* positions of units inside their cells (drawing data only; no effect on the mathematics) */
+  function layout(base) {
+    const gap = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    for (const c of base.cells) {
+      const used = [];
+      c.ports.forEach(p => {
+        let dx = 0, dy = 0; p.to.forEach(k => { dx += base.cells[k].cx - c.cx; dy += base.cells[k].cy - c.cy; });
+        let ang = Math.atan2(dy, dx);
+        for (let t = 0; t < 12; t++) { if (used.every(a => gap(a, ang) > 0.95)) break; ang += 0.35; }
+        used.push(ang); p.ang = ang;
+        const S = base.units[p.s], A = base.units[p.a], r = c.r, q = 0.3;
+        if (p.type === 'out') { A.x = c.cx + r * Math.cos(ang); A.y = c.cy + r * Math.sin(ang); S.x = c.cx + 0.56 * r * Math.cos(ang); S.y = c.cy + 0.56 * r * Math.sin(ang); }
+        else { S.x = c.cx + r * Math.cos(ang - q); S.y = c.cy + r * Math.sin(ang - q); A.x = c.cx + r * Math.cos(ang + q); A.y = c.cy + r * Math.sin(ang + q); }
+      });
+      /* interior units go where the membrane is emptiest, so that the outline drawn around the units is round */
+      c.mu.forEach(u => {
+        let best = 0, bd = -1; for (let t = 0; t < 72; t++) { const a = t * Math.PI / 36; let d = 9; for (const x of used) d = Math.min(d, gap(a, x)); if (d > bd) { bd = d; best = a; } }
+        used.push(best); const rr = c.r * 0.66; base.units[u].x = c.cx + rr * Math.cos(best); base.units[u].y = c.cy + rr * Math.sin(best);
+      });
+    }
+  }
+  /* a random planted system of cells, for testing the partition (levels: units -> cells) */
+  function randomPlanted(seed) {
+    const r = rng(seed), U = (a, b) => a + (b - a) * r();
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const b = Builder(1), nc = 3 + Math.floor(r() * 5), cells = [];
+      for (let k = 0; k < nc; k++) { const nMu = 1 + Math.floor(r() * 3); cells.push(b.addCell({ organ: 0, nMu, muScale: nMu, qMu: -U(0.1, 0.4), cx: 0, cy: 0, r: 1 })); }
+      const pairs = []; for (let k = 1; k < nc; k++) pairs.push([Math.floor(r() * k), k]);          // random spanning tree
+      const extra = Math.floor(r() * 3); for (let x = 0; x < extra; x++) { const i = Math.floor(r() * nc), j = Math.floor(r() * nc); if (i !== j && !pairs.some(p => (p[0] === i && p[1] === j) || (p[0] === j && p[1] === i))) pairs.push([i, j]); }
+      const bi = {}; const biPort = c => bi[c.id] || (bi[c.id] = b.addPort(c, 'bi', { alpha: U(1.9, 2.1), beta: U(1.5, 1.7), eps: (r() < 0.5 ? -1 : 1) * U(0.4, 0.7), p: (r() < 0.5 ? -1 : 1) * U(0.64, 0.72) }));
+      for (const [i, j] of pairs) {
+        if (r() < 0.5) b.linkBi(biPort(cells[i]), biPort(cells[j]), (r() < 0.5 ? -1 : 1) * U(0.06, 0.12));
+        else { const flip = r() < 0.5, X = cells[flip ? j : i], Y = cells[flip ? i : j]; b.linkOne(b.addPort(X, 'out', { p: -U(0.64, 0.72) }), b.addPort(Y, 'in', { p: -U(0.64, 0.72), beta: U(1.2, 1.4) }), U(0.1, 0.27)); }
+      }
+      const base = b.finish(); if (base.pd) { base.attempts = attempt + 1; return base; }
+    }
+    return null;
+  }
+
+  /* ---------- the particular partition ---------- */
+  const PHI = 0.5;      // setting: a link is "strong" if it is at least PHI of the strongest link at BOTH of its ends
+  const TOL = 1e-9;     // couplings smaller than this count as absent
+  /* Step 1 (which things there are; after Friston 2013, 2019, who use the strength of coupling to pick the
+     states that belong together): items joined by strong links form a cluster.
+     Step 2 (roles; Friston 2013; Pearl 1988): within a cluster,
+        sensory  = members driven by something outside the cluster,
+        active   = members not driven from outside that drive something outside, or that drive a sensory member,
+        internal = the rest.
+     With this rule the blanket of the internal set, parents + children + parents of children, lies inside
+     sensory + active (proved in comments of the test file and checked there).
+     W[i][j]: symmetric strength; adj[i][j] true when j drives i. */
+  function partition(W, adj, phi) {
+    const n = W.length, m = new Float64Array(n), par = new Int32Array(n);
+    phi = phi === undefined ? PHI : phi;
+    for (let i = 0; i < n; i++) { par[i] = i; for (let j = 0; j < n; j++) if (j !== i && W[i][j] > m[i]) m[i] = W[i][j]; }
+    const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) if (W[i][j] > TOL && W[i][j] >= phi * Math.max(m[i], m[j])) par[find(i)] = find(j);
+    const idx = new Map(), clusters = [], of = new Int32Array(n), role = new Array(n);
+    for (let i = 0; i < n; i++) { const f = find(i); if (!idx.has(f)) { idx.set(f, clusters.length); clusters.push({ id: clusters.length, members: [], internal: [], sensory: [], active: [] }); } of[i] = idx.get(f); clusters[of[i]].members.push(i); }
+    for (const c of clusters) {
+      const S = new Set(), A = new Set();
+      for (const i of c.members) { for (let j = 0; j < n; j++) if (of[j] !== c.id && adj[i][j]) { S.add(i); break; } }
+      for (const i of c.members) { if (S.has(i)) continue; let out = false; for (let j = 0; j < n && !out; j++) if (of[j] !== c.id && adj[j][i]) out = true; if (!out) for (const k of S) if (adj[k][i]) { out = true; break; } if (out) A.add(i); }
+      for (const i of c.members) { const r = S.has(i) ? 'sensory' : A.has(i) ? 'active' : 'internal'; role[i] = r; c[r].push(i); }
+    }
+    return { clusters, of, role, strongest: m };
+  }
+  /* Pearl / Friston-2013 blanket of a set I in a directed graph: parents, children, parents of children */
+  function pearlBlanket(adj, I) {
+    const n = adj.length, inI = new Uint8Array(n), bl = new Set(); I.forEach(i => inI[i] = 1);
+    const ch = [];
+    for (const i of I) for (let j = 0; j < n; j++) { if (inI[j]) continue; if (adj[i][j]) bl.add(j); if (adj[j][i]) { bl.add(j); ch.push(j); } }
+    for (const c of ch) for (let j = 0; j < n; j++) if (!inI[j] && j !== c && adj[c][j]) bl.add(j);
+    return Array.from(bl).sort((a, b) => a - b);
+  }
+  /* adiabatic elimination of the units `drop`: J_eff = J_kk - J_kd inv(J_dd) J_dk  (Schur complement) */
+  function eliminate(J, keep, drop) {
+    const Jkk = pick(J, keep, keep); if (!drop.length) return Jkk;
+    const Jdd = inv(pick(J, drop, drop)); if (!Jdd) return Jkk;
+    const X = mul(mul(pick(J, keep, drop), Jdd), pick(J, drop, keep));
+    for (let i = 0; i < keep.length; i++) for (let j = 0; j < keep.length; j++) { Jkk[i][j] -= X[i][j]; if (Math.abs(Jkk[i][j]) < 1e-12) Jkk[i][j] = 0; }
+    return Jkk;
+  }
+  /* Three levels. Level 1: items are units. Level L+1: items are the clusters found at level L; the state of
+     an item is its blanket (sensory + active) units, its internal units having been eliminated
+     (Palacios et al. 2020; Friston 2019: "the states of things at one scale are the blankets of things at
+     the scale below"). We keep the blanket units themselves, not their eigenmodes: the system is small enough
+     that nothing needs to be compressed, and the marginal covariance of the kept units is then exact. */
+  function hierarchy(J, nLevels) {
+    const n = J.length, levels = [];
+    let units = []; for (let i = 0; i < n; i++) units.push(i);          // global unit ids alive at this level
+    let Jl = J, itemUnits = units.map(u => [u]);                         // global units forming each item's state
+    for (let L = 0; L < (nLevels || 3); L++) {
+      const pos = new Map(); units.forEach((u, k) => pos.set(u, k));
+      const ni = itemUnits.length, W = zeros(ni), adj = zeros(ni);
+      for (let a = 0; a < ni; a++) for (let b = 0; b < ni; b++) {
+        if (a === b) continue; let w = 0, d = 0;
+        for (const u of itemUnits[a]) for (const v of itemUnits[b]) { const x = Math.abs(Jl[pos.get(u)][pos.get(v)]), y = Math.abs(Jl[pos.get(v)][pos.get(u)]); if (x + y > w) w = x + y; if (x > TOL) d = 1; }
+        W[a][b] = w; adj[a][b] = d;
+      }
+      const part = partition(W, adj);
+      for (const c of part.clusters) {
+        const g = k => [].concat(...c[k].map(i => itemUnits[i]));
+        c.I = g('internal'); c.S = g('sensory'); c.A = g('active'); c.B = c.S.concat(c.A);
+        const inC = new Set(c.I.concat(c.B)); c.E = units.filter(u => !inC.has(u));
+      }
+      levels.push({ L, units, J: Jl, itemUnits, W, adj, part });
+      /* next level */
+      const drop = [], keep = [], nextItems = [];
+      for (const c of part.clusters) { drop.push(...c.I); if (c.B.length) { nextItems.push(c.B.slice()); keep.push(...c.B); } else nextItems.push([]); }
+      keep.sort((a, b) => a - b);
+      Jl = eliminate(Jl, keep.map(u => pos.get(u)), drop.map(u => pos.get(u)));
+      units = keep; itemUnits = nextItems;
+    }
+    return levels;
+  }
+
+  /* ---------- the system under the visitor's settings ---------- */
+  function makeNoise(base, seed, spread) {             // heterogeneous noise amplitudes for the "sparse coupling only" system
+    const r = rng(seed), g = new Float64Array(base.n);
+    for (let i = 0; i < base.n; i++) g[i] = base.gamma * Math.exp(spread * (2 * r() - 1));
+    return g;
+  }
+  const DEFAULTS = { mode: 'tuned', spread: 0.9, noiseSeed: 7, bypass: null, dissolve: null, lesion: -1 };
+  /* cfg.bypass = {from, to, g}: unit `to` is driven directly by unit `from` with gain g  (J[to][from] -= g)
+     cfg.dissolve = {cell, lambda}: every coupling between two units of that planted cell is multiplied by lambda
+     cfg.lesion = unit: all couplings to and from the unit are cut (its own decay stays)                        */
+  function makeSystem(base, cfg) {
+    cfg = Object.assign({}, DEFAULTS, cfg || {});
+    const n = base.n, J = copy(base.J0);
+    if (cfg.dissolve && cfg.dissolve.lambda !== 1) { const us = base.cells[cfg.dissolve.cell].units; for (const u of us) for (const v of us) if (u !== v) J[u][v] *= cfg.dissolve.lambda; }
+    if (cfg.lesion >= 0) { const u = cfg.lesion; for (let v = 0; v < n; v++) if (v !== u) { J[u][v] = 0; J[v][u] = 0; } }
+    if (cfg.bypass && cfg.bypass.g) J[cfg.bypass.to][cfg.bypass.from] -= cfg.bypass.g;
+    const gam = cfg.mode === 'sparse' ? makeNoise(base, cfg.noiseSeed, cfg.spread) : new Float64Array(n).fill(base.gamma);
+    const C = zeros(n); for (let i = 0; i < n; i++) C[i][i] = 2 * gam[i];
+    const Sigma = lyap(J, C);
+    const sys = { base, cfg, n, J, gam, C, Sigma, stable: !!Sigma && !!chol(Sigma) };
+    if (!sys.stable) return sys;
+    sys.Pi = inv(Sigma); sys.residual = lyapResidual(J, Sigma, C);
+    sys.levels = hierarchy(J, 3);
+    for (const lv of sys.levels) { lv.Sigma = pick(Sigma, lv.units, lv.units); lv.Pi = lv.L === 0 ? sys.Pi : inv(lv.Sigma); lv.pos = new Map(); lv.units.forEach((u, k) => lv.pos.set(u, k)); }
+    return sys;
+  }
+  /* the numbers for one thing: how well the blanket B separates the inside I from the outside E.
+     c is a cluster of some level (it carries I, B, E as lists of unit ids); S is a covariance matrix over all
+     units (the exact Sigma by default). The cluster may come from another system (the reference partition). */
+  function verify(sys, c, S) {
+    S = S || sys.Sigma;
+    const out = { nI: c.I.length, nB: c.B.length, nE: c.E.length };
+    const mp = maxPartial(S, c.I, c.B, c.E), ci = cmi(S, c.I, c.B, c.E);
+    out.maxRho = mp.val; out.pair = [mp.i, mp.j]; out.cmi = ci.I; out.terms = ci;
+    out.binding = mutualInfo(S, c.I, c.B);
+    if (S === sys.Sigma && sys.Pi) {                       // the block of the precision matrix that should vanish
+      const all = c.I.concat(c.B, c.E), P = all.length === sys.n ? sys.Pi : inv(pick(S, all, all)), pos = new Map(); all.forEach((u, k) => pos.set(u, all.length === sys.n ? u : k));
+      let zb = 0; for (const i of c.I) for (const j of c.E) { const v = Math.abs(P[pos.get(i)][pos.get(j)]); if (v > zb) zb = v; } out.maxPiBlock = zb;
+    }
+    return out;
+  }
+
+  /* ---------- exact sampling of the process, and finite-sample estimates ---------- */
+  /* x(t+h) = M x(t) + L z,  M = expm(-J h),  L L' = Sigma - M Sigma M'  (exact for any h) */
+  function makeSampler(sys, h, seed) {
+    const n = sys.n, M = expm(sys.J.map(r => r.map(v => -v * h))), MS = mul(M, sys.Sigma), V = mulT(MS, M);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) V[i][j] = sys.Sigma[i][j] - V[i][j];
+    for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const v = 0.5 * (V[i][j] + V[j][i]); V[i][j] = v; V[j][i] = v; }
+    const L = chol(V, 1e-13), L0 = chol(sys.Sigma), r = rng(seed), z = new Float64Array(n);
+    let x = new Float64Array(n), y = new Float64Array(n);
+    const draw = (F, out, add) => { for (let i = 0; i < n; i++) z[i] = gauss(r); for (let i = 0; i < n; i++) { let s = add ? out[i] : 0; const Fi = F[i]; for (let j = 0; j <= i; j++) s += Fi[j] * z[j]; out[i] = s; } };
+    draw(L0, x, false);                                   // start in the stationary state
+    const smp = { h, t: 0, get x() { return x; }, M, V,
+      setState(v) { x.set(v); },
+      step() { for (let i = 0; i < n; i++) { let s = 0; const Mi = M[i]; for (let j = 0; j < n; j++) s += Mi[j] * x[j]; y[i] = s; } draw(L, y, true); const t = x; x = y; y = t; smp.t += h; return x; } };
+    return smp;
+  }
+  /* running sums of x x' in batches; estimates are made from the pooled covariance, standard errors by a
+     delete-one-batch jackknife (successive samples are correlated in time, so batches, not samples, are the
+     independent units). */
+  function makeEstimator(n, batchSize, maxBatches) {
+    const est = { n, batchSize, maxBatches: maxBatches || 24, batches: [], cur: zeros(n), curN: 0, total: zeros(n), N: 0,
+      add(x) {
+        const c = est.cur; for (let i = 0; i < n; i++) { const xi = x[i], ci = c[i]; for (let j = 0; j <= i; j++) ci[j] += xi * x[j]; }
+        if (++est.curN >= batchSize) {
+          for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) est.total[i][j] += c[i][j];
+          est.batches.push(c); est.N += est.curN;
+          if (est.batches.length > est.maxBatches) { const o = est.batches.shift(); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) est.total[i][j] -= o[i][j]; est.N -= batchSize; }
+          est.cur = zeros(n); est.curN = 0;
+        }
+      },
+      /* sample covariance of the listed units (the process has mean zero by construction), optionally leaving out one batch */
+      cov(idx, leaveOut) {
+        const m = idx.length, S = zeros(m), o = leaveOut === undefined ? null : est.batches[leaveOut], N = est.N - (o ? batchSize : 0);
+        for (let a = 0; a < m; a++) for (let b = 0; b <= a; b++) { const i = Math.max(idx[a], idx[b]), j = Math.min(idx[a], idx[b]); const v = (est.total[i][j] - (o ? o[i][j] : 0)) / N; S[a][b] = v; S[b][a] = v; }
+        return S;
+      },
+      /* estimate of a statistic f(S_sub) with jackknife standard error; idx lists the units f needs */
+      estimate(idx, f) {
+        const B = est.batches.length; if (B < 2) return { value: NaN, se: NaN, B, N: est.N };
+        const value = f(est.cov(idx)); let mean = 0; const th = [];
+        for (let k = 0; k < B; k++) { const v = f(est.cov(idx, k)); th.push(v); mean += v / B; }
+        let s = 0; for (const v of th) s += (v - mean) * (v - mean);
+        return { value, se: Math.sqrt((B - 1) / B * s), B, N: est.N };
+      },
+      /* partial correlation of i and j given the units Bk */
+      partial(i, j, Bk) { const idx = [i, j].concat(Bk), loc = Bk.map((_, k) => k + 2); return est.estimate(idx, S => partialCorr(S, 0, 1, loc)); }
+    };
+    return est;
+  }
+
+  return { rng, gauss, zeros, eye, copy, tr, mul, mulT, pick, inv, chol, logdet, expm, lyap, lyapResidual, maxAbs,
+    condCov, partialCorr, maxPartial, cmi, cmiFromPrecision, mutualInfo,
+    Builder, buildOrganism, randomPlanted, layout, partition, pearlBlanket, eliminate, hierarchy, PHI, TOL,
+    makeSystem, verify, makeSampler, makeEstimator, DEFAULTS, TUNE };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from MODEL. */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), mv = $('mat'), mx = mv.getContext('2d');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COL = { internal: [127, 176, 220], sensory: [124, 192, 162], active: [214, 178, 74], none: [141, 148, 156], accent: [224, 106, 72], violet: [169, 153, 216], ink: [241, 238, 233] };
+  const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const sup = n => String(n).split('').map(c => SUP[c]).join('');
+  const sci = x => { if (!(Math.abs(x) >= 1e-12)) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); let m = x / Math.pow(10, e); if (Math.abs(m) >= 9.95) return sci(Math.sign(x) * Math.pow(10, e + 1)); return m.toFixed(1) + '×10' + sup(e); };
+  const nats = x => x < 1e-12 ? '0 nats (below 10⁻¹²)' : (x >= 0.01 ? x.toFixed(3) : sci(x)) + ' nats';
+  const rho4 = x => (Math.abs(x) < 5e-5 ? (Math.abs(x) < 1e-10 ? '0.0000' : sci(x)) : (x < 0 ? '−' : '') + Math.abs(x).toFixed(4));
+  const SCALE = ['cell', 'organ', 'organism'];
+
+  /* ---------- state ---------- */
+  const base = MODEL.buildOrganism(), n = base.n, U = base.units;
+  const ref = MODEL.makeSystem(base, { mode: 'tuned' });           // intact system: its partition is the reference for every check
+  const refPi0 = base.Pi0;
+  let cfg = { mode: 'tuned', bypass: null, dissolve: null, lesion: -1 };
+  let sys = ref, sampler = null, est = null, geo = null, ver = [null, null, null], watch = null, estNow = null;
+  let selCell = ref.levels[0].part.of[base.cells[5].units[0]];
+  let z = 1, zTarget = 1, running = !reduce, hoverU = -1, hoverPair = null, hoverBlock = null, lastEvent = 'start', collecting = 0, matDirty = true, readDirty = true, sayDirty = true;
+  let prevX = new Float64Array(n), curX = new Float64Array(n), stepPhase = 1, sd = new Float64Array(n).fill(1), disp = new Float64Array(n);
+  const H = 0.2, STEPS_PER_S = 7.5, BATCH = 400, MAXB = 40;
+  const level = () => Math.max(0, Math.min(2, Math.round(z) - 1));
+  const refThing = L => { const p = ref.levels; if (L === 0) return p[0].part.clusters[selCell]; const o = p[1].part.of[selCell]; if (L === 1) return p[1].part.clusters[o]; const b = p[2].part.clusters[p[2].part.of[o]]; return b.I.length ? b : (p[2].part.clusters.find(c => c.I.length) || b); };
+  const cellName = k => 'cell ' + (base.units[ref.levels[0].part.clusters[k].members[0]].cell + 1);
+  const organOfRefCluster = o => base.cells[base.units[ref.levels[1].part.clusters[o].members.map(i => ref.levels[1].itemUnits[i][0]).find(u => u !== undefined)].cell].organ;
+  const thingName = L => { if (L === 0) return cellName(selCell); const o = ref.levels[1].part.of[selCell], og = base.organs[organOfRefCluster(o)]; if (L === 1) return og.name === 'environment' ? 'the environment cells' : og.name; return 'the organism'; };
+  const uname = u => 'unit ' + (u + 1);
+
+  /* ---------- geometry of the computed partition (rebuilt whenever the system changes) ---------- */
+  function hull(pts) {
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (p.length < 3) return p;
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+    for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    lo.pop(); up.pop(); return lo.concat(up);
+  }
+  function blob(pts, pad) {                       // rounded outline at distance pad from the convex hull of pts
+    const h = hull(pts), m = h.length, path = new Path2D(); let cx = 0, cy = 0; for (const q of h) { cx += q[0] / m; cy += q[1] / m; }
+    if (m === 1) { path.arc(h[0][0], h[0][1], pad, 0, 2 * Math.PI); return { path, cx, cy, r: pad }; }
+    let first = true, r = 0;
+    for (let i = 0; i < m; i++) {
+      const a = h[(i + m - 1) % m], b = h[i], c = h[(i + 1) % m];
+      let a1 = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2, a2 = Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.PI / 2; let d = a2 - a1; while (d < 0) d += 2 * Math.PI; while (d > 2 * Math.PI) d -= 2 * Math.PI;
+      const k = Math.max(2, Math.ceil(d / 0.25));
+      for (let s = 0; s <= k; s++) { const t = a1 + d * s / k, x = b[0] + pad * Math.cos(t), y = b[1] + pad * Math.sin(t); if (first) { path.moveTo(x, y); first = false; } else path.lineTo(x, y); }
+      r = Math.max(r, Math.hypot(b[0] - cx, b[1] - cy) + pad);
+    }
+    path.closePath(); return { path, cx, cy, r };
+  }
+  function buildGeo() {
+    const L = sys.levels, g = { cells: [], organs: [], bodies: [], links: [], inner: [] };
+    const pts = us => us.map(u => [U[u].x, U[u].y]);
+    const unitsOf1 = k => L[0].part.clusters[k].members;                                    // level-1 cluster -> units
+    const unitsOf2 = k => [].concat(...L[1].part.clusters[k].members.map(unitsOf1));        // level-2 cluster -> units
+    L[0].part.clusters.forEach((c, k) => { const b = blob(pts(c.members), 12); b.k = k; b.thing = c.I.length > 0 && c.B.length > 0; b.role2 = L[1].part.role[k]; b.c2 = L[1].part.of[k]; g.cells.push(b); });
+    L[1].part.clusters.forEach((c, k) => { if (c.members.length < 2 || !c.I.length) return; const b = blob(pts(unitsOf2(k)), 21); b.k = k; b.thing = c.I.length > 0; b.role3 = L[2].part.role[k]; b.c3 = L[2].part.of[k]; g.organs.push(b); });
+    L[2].part.clusters.forEach((c, k) => { if (c.members.length < 2) return; const b = blob(pts([].concat(...c.members.map(unitsOf2))), 36); b.k = k; b.thing = c.I.length > 0; g.bodies.push(b); });
+    const of1 = L[0].part.of, J = sys.J;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (i === j) continue; const v = Math.abs(J[i][j]); if (v < MODEL.TOL) continue;
+      if (U[i].cell !== U[j].cell) g.links.push({ from: j, to: i, w: v, byp: !!(cfg.bypass && cfg.bypass.g && cfg.bypass.from === j && cfg.bypass.to === i) }); else if (j < i || Math.abs(J[j][i]) < MODEL.TOL) g.inner.push({ a: i, b: j, w: Math.max(v, Math.abs(J[j][i])) }); }
+    /* colours of every unit at each level: [r,g,b,alpha-scale] */
+    g.ucol = [0, 1, 2].map(() => new Array(n));
+    const alive2 = new Set(L[1].units), alive3 = new Set(L[2].units);
+    for (let u = 0; u < n; u++) {
+      const k1 = of1[u], c1 = L[0].part.clusters[k1];
+      g.ucol[0][u] = { c: c1.I.length && c1.B.length ? COL[L[0].part.role[u]] : COL.none, a: 1 };
+      const k2 = L[1].part.of[k1], c2 = L[1].part.clusters[k2];
+      g.ucol[1][u] = { c: c2.I.length ? COL[L[1].part.role[k1]] : COL.none, a: alive2.has(u) ? 1 : 0.28 };
+      const k3 = L[2].part.of[k2], c3 = L[2].part.clusters[k3];
+      g.ucol[2][u] = { c: c3.I.length ? COL[L[2].part.role[k2]] : COL.none, a: alive3.has(u) ? 1 : 0.28 };
+    }
+    geo = g;
+  }
+
+  /* ---------- the system ---------- */
+  function nearestOutside(from, c, wantMu) {
+    let best = -1, bd = 1e18; for (const u of c.E) { if (wantMu && U[u].kind !== 'mu') continue; const d = Math.hypot(U[u].x - U[from].x, U[u].y - U[from].y); if (d < bd) { bd = d; best = u; } } return best;
+  }
+  function rebuild(full) {
+    const s = MODEL.makeSystem(base, cfg);
+    if (!s.stable) { lastEvent = 'unstable'; sayDirty = true; return false; }
+    sys = s; buildGeo();
+    for (let i = 0; i < n; i++) sd[i] = Math.sqrt(sys.Sigma[i][i]);
+    for (let L = 0; L < 3; L++) ver[L] = MODEL.verify(sys, refThing(L));
+    pickWatch();
+    if (full) newSampler();
+    matDirty = readDirty = sayDirty = true; return true;
+  }
+  function pickWatch() {
+    const L = level(), c = refThing(L), v = ver[L];
+    if (!c.I.length || !c.E.length) { watch = null; return; }
+    if (cfg.bypass && cfg.bypass.g && c.I.includes(cfg.bypass.from) && c.E.includes(cfg.bypass.to)) watch = { i: cfg.bypass.from, j: cfg.bypass.to, c };
+    else if (Math.abs(v.maxRho) > 1e-9) watch = { i: v.pair[0], j: v.pair[1], c };
+    else { const i = c.I[0]; watch = { i, j: nearestOutside(i, c, L === 0), c }; }
+    watch.exact = MODEL.partialCorr(sys.Sigma, watch.i, watch.j, c.B);
+    watch.cc = MODEL.condCov(sys.Sigma, [watch.i, watch.j], c.B);
+  }
+  let samplerTimer = 0;
+  function newSampler() {
+    const old = sampler; sampler = MODEL.makeSampler(sys, H, 20240 + (old ? Math.round(old.t / H) % 100000 : 0));
+    if (old) sampler.setState(old.x);
+    curX.set(sampler.x); prevX.set(sampler.x); est = MODEL.makeEstimator(n, BATCH, MAXB);
+    for (let k = 0; k < 4 * BATCH; k++) est.add(sampler.step());            // a first 1,600 samples so that an estimate exists
+    prevX.set(curX); curX.set(sampler.x); stepPhase = 1; refreshEstimate();
+  }
+  function refreshEstimate() { estNow = watch && est ? est.partial(watch.i, watch.j, watch.c.B) : null; readDirty = matDirty = true; }
+  function change(ev, live) {                      // live: slider being dragged -> postpone the sampler
+    lastEvent = ev; clearTimeout(samplerTimer);
+    if (live) { if (rebuild(false)) { estNow = null; samplerTimer = setTimeout(() => { newSampler(); sayDirty = true; wake(); }, 220); } }
+    else rebuild(true);
+    syncControls(); wake();
+  }
+
+  /* ---------- drawing: the tissue ---------- */
+  let W = 700, Hh = 600, dpr = 1, cam = { cx: 0, cy: 0, half: 100, s: 1 }, mW = 430, mH = 560, slow = 0;
+  function resize() {
+    const cw = cv.parentElement.clientWidth, mw = mv.parentElement.clientWidth; dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2); if (slow > 30) dpr = Math.min(dpr, 1);
+    W = cw; Hh = Math.round(cw < 520 ? cw * 1.02 : Math.min(cw * 0.95, 690)); cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); cv.style.height = Hh + 'px';
+    mW = mw; mH = Math.round(mw + 208); mv.width = Math.round(mW * dpr); mv.height = Math.round(mH * dpr); mv.style.height = mH + 'px'; matDirty = true;
+  }
+  function camera() {
+    const c1 = geo && ref ? cellCentre(selCell) : [0, 0], o = organCentre(), t = Math.max(1, Math.min(3, z));
+    const k1 = { x: c1[0] * 0.75 + o[0] * 0.25, y: c1[1] * 0.75 + o[1] * 0.25, h: 128 }, k2 = { x: o[0], y: o[1], h: 176 }, k3 = { x: 0, y: 0, h: 478 };
+    const a = t < 2 ? k1 : k2, b = t < 2 ? k2 : k3, f = t < 2 ? t - 1 : t - 2, e = f * f * (3 - 2 * f);
+    cam.cx = a.x + (b.x - a.x) * e; cam.cy = a.y + (b.y - a.y) * e; cam.half = a.h * Math.pow(b.h / a.h, e); cam.s = Math.min(W, Hh) / (2 * cam.half);
+  }
+  const refCentres = {};
+  function cellCentre(k) { if (!refCentres['c' + k]) { const m = ref.levels[0].part.clusters[k].members; let x = 0, y = 0; m.forEach(u => { x += U[u].x / m.length; y += U[u].y / m.length; }); refCentres['c' + k] = [x, y]; } return refCentres['c' + k]; }
+  function organCentre() { const o = ref.levels[1].part.of[selCell]; if (!refCentres['o' + o]) { const m = ref.levels[1].part.clusters[o].members; let x = 0, y = 0; m.forEach(k => { const c = cellCentre(k); x += c[0] / m.length; y += c[1] / m.length; }); refCentres['o' + o] = [x, y]; } return refCentres['o' + o]; }
+  const sx = x => W / 2 + (x - cam.cx) * cam.s, sy = y => Hh / 2 + (y - cam.cy) * cam.s;
+  const wts = () => [0, 1, 2].map(L => Math.max(0, 1 - Math.abs(z - (L + 1))));
+  function mixCol(u, w) { let r = 0, g = 0, b = 0, a = 0; for (let L = 0; L < 3; L++) { const q = geo.ucol[L][u]; r += w[L] * q.c[0]; g += w[L] * q.c[1]; b += w[L] * q.c[2]; a += w[L] * q.a; } return [r, g, b, a]; }
+  function selSets() {             // which current clusters correspond to the chosen things (by majority of units)
+    const pick = (list, units) => { let best = -1, bn = 0; const set = new Set(units); list.forEach((b, i) => { const us = b.units; let c = 0; for (const u of us) if (set.has(u)) c++; if (c > bn) { bn = c; best = i; } }); return best; };
+    return pick;
+  }
+  function drawTissue(t) {
+    camera(); const w = wts(), L = level();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
+    const bg = ctx.createRadialGradient(W / 2, Hh / 2, 20, W / 2, Hh / 2, Math.max(W, Hh) * 0.75); bg.addColorStop(0, '#141a20'); bg.addColorStop(1, '#0b0d10'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, Hh);
+    ctx.save(); ctx.translate(W / 2, Hh / 2); ctx.scale(cam.s, cam.s); ctx.translate(-cam.cx, -cam.cy);
+    const s1 = ref.levels[0].part.clusters[selCell], s2 = refThing(1), s3 = refThing(2);
+    const has = (members, u) => members.indexOf(u) >= 0;
+    /* organism and organ envelopes */
+    for (const b of geo.bodies) { const on = b.thing; ctx.fillStyle = rgba(COL.ink, 0.022 + 0.02 * w[2]); ctx.fill(b.path); ctx.lineWidth = 7; ctx.strokeStyle = rgba(COL.ink, on ? 0.07 + 0.16 * w[2] : 0.05); ctx.stroke(b.path); ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(COL.ink, on ? 0.25 + 0.4 * w[2] : 0.15); ctx.stroke(b.path); }
+    for (const b of geo.organs) {
+      const c3 = b.thing && sys.levels[2].part.clusters[b.c3].I.length ? COL[b.role3] : COL.none, col = [0, 1, 2].map(i => COL.ink[i] * (1 - w[2]) + c3[i] * w[2]);
+      const sel = L === 1 && sys.levels[1].part.clusters[b.k].members.some(k => has(sys.levels[0].part.clusters[k].members, s1.members[0]));
+      ctx.fillStyle = rgba(col, 0.03 + 0.05 * w[2] + 0.02 * w[1]); ctx.fill(b.path); ctx.lineWidth = 5; ctx.strokeStyle = rgba(col, 0.07 + 0.1 * (w[1] + w[2])); ctx.stroke(b.path);
+      ctx.lineWidth = sel ? 1.8 : 1.1; ctx.strokeStyle = rgba(col, (sel ? 0.75 : 0.22) + 0.25 * w[2]); ctx.stroke(b.path);
+    }
+    /* couplings between cells */
+    ctx.lineCap = 'round';
+    for (const l of geo.links) {
+      const a = U[l.from], b = U[l.to], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, bend = Math.min(14, d * 0.12), mxp = (a.x + b.x) / 2 - uy * bend, myp = (a.y + b.y) / 2 + ux * bend;
+      const ex = b.x - ux * 5.2, ey = b.y - uy * 5.2;
+      ctx.strokeStyle = l.byp ? rgba(COL.accent, 0.95) : rgba(COL.ink, 0.16 + 0.3 * Math.min(1, l.w)); ctx.lineWidth = l.byp ? 1.8 : 0.5 + 0.9 * Math.min(1, l.w);
+      if (l.byp) ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mxp, myp, ex, ey); ctx.stroke(); ctx.setLineDash([]);
+      const hx = ex - mxp, hy = ey - myp, hd = Math.hypot(hx, hy) || 1, vx = hx / hd, vy = hy / hd, hs = l.byp ? 5 : 3.2;
+      ctx.fillStyle = l.byp ? rgba(COL.accent, 1) : rgba(COL.ink, 0.5); ctx.beginPath(); ctx.moveTo(ex + vx * 1.2, ey + vy * 1.2); ctx.lineTo(ex - vx * hs - vy * hs * 0.55, ey - vy * hs + vx * hs * 0.55); ctx.lineTo(ex - vx * hs + vy * hs * 0.55, ey - vy * hs - vx * hs * 0.55); ctx.closePath(); ctx.fill();
+    }
+    /* cells: translucent bodies with a membrane */
+    for (const b of geo.cells) {
+      const c2ok = sys.levels[1].part.clusters[b.c2].I.length > 0, c2 = c2ok ? COL[b.role2] : COL.none, cb = sys.levels[1].part.clusters[b.c2], c3i = sys.levels[2].part.of[b.c2], c3ok = sys.levels[2].part.clusters[c3i].I.length > 0, c3 = c3ok ? COL[sys.levels[2].part.role[b.c2]] : COL.none;
+      const base0 = b.thing ? [150, 176, 196] : COL.none, col = [0, 1, 2].map(i => base0[i] * w[0] + c2[i] * w[1] + c3[i] * w[2]);
+      const mem = sys.levels[0].part.clusters[b.k].members, sel = L === 0 && has(mem, s1.members[0]), act = mem.reduce((a, u) => a + Math.abs(disp[u]), 0) / mem.length;
+      const gr = ctx.createRadialGradient(b.cx, b.cy, 2, b.cx, b.cy, b.r); gr.addColorStop(0, rgba(col, 0.2 + 0.07 * Math.min(1.5, act))); gr.addColorStop(0.75, rgba(col, 0.1)); gr.addColorStop(1, rgba(col, 0.05));
+      ctx.fillStyle = gr; ctx.fill(b.path);
+      ctx.lineWidth = 4.2; ctx.strokeStyle = rgba(col, b.thing ? 0.2 : 0.1); if (!b.thing) ctx.setLineDash([3, 3]); ctx.stroke(b.path);
+      ctx.lineWidth = sel ? 1.5 : 0.9; ctx.strokeStyle = rgba(sel ? COL.ink : col, sel ? 0.95 : 0.6); ctx.stroke(b.path); ctx.setLineDash([]);
+    }
+    /* couplings inside cells */
+    if (w[0] > 0.03) { ctx.lineWidth = 0.45; for (const l of geo.inner) { ctx.strokeStyle = rgba(COL.ink, w[0] * (0.05 + 0.13 * Math.min(1, l.w / 2))); ctx.beginPath(); ctx.moveTo(U[l.a].x, U[l.a].y); ctx.lineTo(U[l.b].x, U[l.b].y); ctx.stroke(); } }
+    /* units, pulsing with their simulated states (in standard deviations) */
+    const rU = 3.5 + 0.9 * w[0] + 1.4 * w[2] + 0.6 * w[1];
+    for (let u = 0; u < n; u++) {
+      const q = mixCol(u, w), v = Math.tanh(disp[u] * 0.8), r = rU * (0.92 + 0.34 * v) * (q[3] < 0.6 ? 0.72 : 1), lesioned = cfg.lesion === u;
+      if (q[3] > 0.6 && v > 0.05) { ctx.fillStyle = rgba(q, 0.16 * v); ctx.beginPath(); ctx.arc(U[u].x, U[u].y, r * 2.1, 0, 6.2832); ctx.fill(); }
+      ctx.fillStyle = rgba([q[0] * (0.62 + 0.38 * (v + 1) / 2), q[1] * (0.62 + 0.38 * (v + 1) / 2), q[2] * (0.62 + 0.38 * (v + 1) / 2)], 0.25 + 0.75 * q[3]); ctx.beginPath(); ctx.arc(U[u].x, U[u].y, r, 0, 6.2832); ctx.fill();
+      ctx.lineWidth = 0.5; ctx.strokeStyle = 'rgba(8,10,12,.7)'; ctx.stroke();
+      if (lesioned) { ctx.strokeStyle = rgba(COL.accent, 1); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(U[u].x - 5, U[u].y - 5); ctx.lineTo(U[u].x + 5, U[u].y + 5); ctx.moveTo(U[u].x + 5, U[u].y - 5); ctx.lineTo(U[u].x - 5, U[u].y + 5); ctx.stroke(); }
+    }
+    ctx.restore();
+    /* highlights and labels in screen space */
+    const ring = (u, col, rr) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx(U[u].x), sy(U[u].y), rr || Math.max(8, rU * cam.s + 4), 0, 6.2832); ctx.stroke(); };
+    const hl = new Set(); if (hoverU >= 0) hl.add(hoverU); if (hoverPair) { hl.add(hoverPair[0]); hl.add(hoverPair[1]); } if (hoverBlock) hoverBlock.forEach(u => hl.add(u));
+    hl.forEach(u => ring(u, 'rgba(255,255,255,.95)'));
+    if (watch && !hl.size) { ring(watch.i, rgba(COL.accent, 0.9), Math.max(7, rU * cam.s + 3)); ring(watch.j, rgba(COL.accent, 0.9), Math.max(7, rU * cam.s + 3)); }
+    ctx.font = '600 11px ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textBaseline = 'middle';
+    const label = (txt, x, y, col, al) => { ctx.textAlign = al || 'center'; const m = ctx.measureText(txt).width, x0 = al === 'left' ? x - 4 : al === 'right' ? x - m - 4 : x - m / 2 - 4; ctx.fillStyle = 'rgba(11,13,16,.78)'; ctx.fillRect(x0, y - 9, m + 8, 18); ctx.fillStyle = col; ctx.fillText(txt, x, y); };
+    const out = (px, py, cx0, cy0, d) => { const dx = px - cx0, dy = py - cy0, m = Math.hypot(dx, dy) || 1; return [px + dx / m * d, py + dy / m * d]; };
+    const keep = (x, y) => [Math.max(46, Math.min(W - 46, x)), Math.max(14, Math.min(Hh - 14, y))];
+    if (w[0] > 0.55) {                 // roles of units in the chosen cell (as currently computed)
+      const p = sys.levels[0].part, k = p.of[s1.members[0]], c = p.clusters[k], g = geo.cells[k], a = (w[0] - 0.55) / 0.45;
+      if (c.I.length && c.B.length) for (const r of ['internal', 'sensory', 'active']) { if (!c[r].length) continue; const u = c[r][r === 'internal' ? 0 : c[r].length - 1]; let q = r === 'internal' ? [sx(g.cx), sy(g.cy) + 2] : out(sx(U[u].x), sy(U[u].y), sx(g.cx), sy(g.cy), 26); q = keep(q[0], q[1]); ctx.globalAlpha = a; label(r, q[0], q[1], rgba(COL[r], 1)); ctx.globalAlpha = 1; }
+      else { const q = keep(sx(g.cx), sy(g.cy) - g.r * cam.s - 12); ctx.globalAlpha = a; label('no interior found', q[0], q[1], rgba(COL.none, 1)); ctx.globalAlpha = 1; }
+    }
+    if (w[1] > 0.55) {                 // roles of cells in the chosen organ
+      const p0 = sys.levels[0].part, p = sys.levels[1].part, k2 = p.of[p0.of[s1.members[0]]], c = p.clusters[k2], a = (w[1] - 0.55) / 0.45, og = geo.organs.find(b => b.k === k2);
+      if (og && c.I.length) for (const it of c.members) { const g = geo.cells[it], r = p.role[it]; let q = out(sx(g.cx), sy(g.cy), sx(og.cx), sy(og.cy), g.r * cam.s + 13); q = keep(q[0], q[1]); ctx.globalAlpha = a; label(r + ' cell', q[0], q[1], rgba(COL[r], 1)); ctx.globalAlpha = 1; }
+    }
+    if (w[2] > 0.55) {                 // roles of organs in the organism
+      const p = sys.levels[2].part, a = (w[2] - 0.55) / 0.45; ctx.globalAlpha = a;
+      for (const og of geo.organs) { const c3 = p.clusters[og.c3]; const txt = c3.I.length ? og.role3 + ' organ' : 'outside'; const q = keep(sx(og.cx), sy(og.cy) - og.r * cam.s - 11); label(txt, q[0], q[1], rgba(c3.I.length ? COL[og.role3] : COL.none, 1)); }
+      for (const g of geo.cells) { if (sys.levels[1].part.clusters[g.c2].I.length) continue; const q = keep(sx(g.cx), sy(g.cy) + (g.cy < cam.cy ? 1 : -1) * (g.r * cam.s + 12)); label('outside', q[0], q[1], rgba(COL.none, 1)); }
+      ctx.globalAlpha = 1;
+    }
+    /* scale bar: what one drawn thing is at this zoom */
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(241,238,233,.62)'; ctx.font = '500 11px ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+    ctx.fillText('scale: ' + SCALE[L] + (L === 0 ? ' — its units are single states' : L === 1 ? ' — its units are cells (their blankets)' : ' — its units are organs (blankets of blankets)'), 12, 16);
+    if (!running) { ctx.textAlign = 'right'; ctx.fillText('paused', W - 12, 16); }
+  }
+
+  /* ---------- drawing: the precision matrix and the two gauges ---------- */
+  let mLay = null;
+  function matrixOrder() {
+    const L = level(), c = refThing(L); let E = c.E.slice();
+    const cap = L === 0 ? 40 : 64, room = Math.max(4, cap - c.I.length - c.B.length);
+    if (E.length > room) { const cc = L === 0 ? cellCentre(selCell) : organCentre(); const must = cfg.bypass && cfg.bypass.g ? cfg.bypass.to : (watch ? watch.j : -1);
+      E.sort((a, b) => (a === must ? -1 : 0) - (b === must ? -1 : 0) || Math.hypot(U[a].x - cc[0], U[a].y - cc[1]) - Math.hypot(U[b].x - cc[0], U[b].y - cc[1])); E = E.slice(0, room); }
+    E.sort((a, b) => U[a].cell - U[b].cell || a - b);
+    return { L, c, order: c.I.concat(c.S, c.A, E), nI: c.I.length, nS: c.S.length, nA: c.A.length, nE: E.length, totalE: c.E.length };
+  }
+  function drawMatrix() {
+    matDirty = false; const o = matrixOrder(), L = o.L, c = o.c, N = o.order.length;
+    mx.setTransform(dpr, 0, 0, dpr, 0, 0); mx.clearRect(0, 0, mW, mH); mx.fillStyle = '#0d0f12'; mx.fillRect(0, 0, mW, mH);
+    const all = c.I.concat(c.B, c.E), P = all.length === n ? sys.Pi : MODEL.inv(MODEL.pick(sys.Sigma, all, all)), pos = new Map(); all.forEach((u, k) => pos.set(u, all.length === n ? u : k));
+    const padL = 22, padT = 56, size = Math.min(mW - padL - 10, mH - padT - 208), cs = size / N, x0 = padL, y0 = padT;
+    mLay = { x0, y0, cs, N, order: o.order, o, P, pos };
+    const sans = 'ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif', mono = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+    let pmax = 0; for (const a of o.order) for (const b of o.order) if (a !== b) pmax = Math.max(pmax, Math.abs(P[pos.get(a)][pos.get(b)]));
+    const isI = k => k < o.nI, isE = k => k >= o.nI + o.nS + o.nA;
+    for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
+      const v = P[pos.get(o.order[r])][pos.get(o.order[q])], av = Math.abs(v), leak = (isI(r) && isE(q)) || (isE(r) && isI(q));
+      if (leak) { const a = av < 1e-12 ? 0 : Math.max(0, Math.min(1, (Math.log10(av) + 7) / 6.5)); mx.fillStyle = a ? rgba(COL.accent, 0.25 + 0.75 * a) : '#12151a'; }
+      else if (r === q) mx.fillStyle = rgba(COL.violet, 0.9);
+      else { const a = av < 1e-12 ? 0 : Math.pow(Math.min(1, av / pmax), 0.55); mx.fillStyle = a ? rgba(v < 0 ? COL.violet : [118, 150, 205], 0.12 + 0.8 * a) : '#161a20'; }
+      mx.fillRect(x0 + q * cs + 0.35, y0 + r * cs + 0.35, cs - 0.7, cs - 0.7);
+    }
+    /* block outlines and labels */
+    const segs = [['internal', 0, o.nI, COL.internal], ['sensory', o.nI, o.nS, COL.sensory], ['active', o.nI + o.nS, o.nA, COL.active], ['external', o.nI + o.nS + o.nA, o.nE, COL.none]];
+    mx.font = '600 10.5px ' + sans; mx.textBaseline = 'alphabetic'; mx.textAlign = 'left';
+    mLay.segs = segs; let tx = 12; mLay.words = [];
+    segs.forEach(([name, a, len, col]) => {
+      const xa = x0 + a * cs, xb = x0 + (a + len) * cs, txt = name + ' ' + len, tw = mx.measureText(txt).width;
+      mx.fillStyle = rgba(col, len ? 1 : 0.4); mx.fillRect(tx, y0 - 26, 8, 8); mx.fillText(txt, tx + 12, y0 - 18.5); mLay.words.push([tx, tx + tw + 14, name]); tx += tw + 26;
+      if (!len) return;
+      mx.fillRect(xa + 0.5, y0 - 7, xb - xa - 1, 3.5); mx.fillRect(x0 - 7, y0 + a * cs + 0.5, 3.5, len * cs - 1);
+      mx.strokeStyle = 'rgba(241,238,233,.5)'; mx.lineWidth = 1; mx.strokeRect(xa, y0 + a * cs, xb - xa, len * cs);
+    });
+    if (o.nI && o.nE) { const xe = x0 + (o.nI + o.nS + o.nA) * cs, we = o.nE * cs, hi = o.nI * cs; mx.strokeStyle = rgba(COL.accent, 1); mx.lineWidth = 1.6; mx.strokeRect(xe, y0, we, hi); mx.strokeRect(x0, y0 + (o.nI + o.nS + o.nA) * cs, hi, we);
+      mx.font = '600 10.5px ' + sans; mx.textAlign = 'right'; const zb = ver[L].maxPiBlock, zt = 'Π[μ,η]: ' + (zb < 1e-12 ? 'zero block' : 'largest |entry| ' + sci(zb)), zw = mx.measureText(zt).width; mx.fillStyle = 'rgba(13,15,18,.86)'; mx.fillRect(x0 + N * cs - zw - 6, y0 + hi + 3, zw + 6, 15); mx.fillStyle = rgba(COL.accent, 1); mx.fillText(zt, x0 + N * cs - 2, y0 + hi + 14); }
+    if (hoverU >= 0 || hoverPair) { const us = hoverPair || [hoverU, hoverU]; mx.strokeStyle = 'rgba(255,255,255,.9)'; mx.lineWidth = 1.2; const r = o.order.indexOf(us[0]), q = o.order.indexOf(us[1]);
+      if (r >= 0) mx.strokeRect(x0, y0 + r * cs, N * cs, cs); if (q >= 0) mx.strokeRect(x0 + q * cs, y0, cs, N * cs); }
+    mx.fillStyle = 'rgba(241,238,233,.62)'; mx.font = '500 11px ' + sans; mx.textAlign = 'left';
+    mx.fillText('Π, precision matrix at ' + SCALE[L] + ' scale' + (o.nE < o.totalE ? ` (${N} of ${all.length} units)` : ` (${N} units)`), 12, 15);
+    /* gauge 1: I(mu; eta | b) on a log axis, one lane for each of the three nested things */
+    const gy = y0 + size + 50, gx0 = 74, gx1 = mW - 14, lg = v => gx0 + (gx1 - gx0) * (Math.max(-16, Math.min(0, Math.log10(Math.max(v, 1e-16)))) + 16) / 16;
+    mx.fillStyle = 'rgba(241,238,233,.62)'; mx.font = '500 11px ' + sans; mx.textAlign = 'left'; mx.fillText('I(μ; η | b), exact, in nats (log scale)', 12, gy - 24);
+    mx.fillStyle = 'rgba(255,255,255,.055)'; mx.fillRect(gx0, gy - 14, lg(1e-12) - gx0, 58); mx.strokeStyle = 'rgba(255,255,255,.22)'; mx.lineWidth = 1; mx.beginPath(); mx.moveTo(gx0, gy + 44.5); mx.lineTo(gx1, gy + 44.5); mx.stroke();
+    mx.font = '500 9.5px ' + sans; mx.fillStyle = 'rgba(241,238,233,.45)'; mx.fillText('numerical zero', gx0 + 5, gy - 4);
+    mx.font = '500 9.5px ' + mono;
+    for (let e = -16; e <= 0; e += 4) { const x = lg(Math.pow(10, e)); mx.strokeStyle = 'rgba(255,255,255,.22)'; mx.beginPath(); mx.moveTo(x + 0.5, gy + 44); mx.lineTo(x + 0.5, gy + 49); mx.stroke(); mx.fillStyle = 'rgba(241,238,233,.55)'; mx.textAlign = e === -16 ? 'left' : e === 0 ? 'right' : 'center'; mx.fillText(e === 0 ? '1' : '10' + sup(e), x, gy + 60); }
+    for (let l = 0; l < 3; l++) { const v = ver[l], y = gy + 7 + l * 14.5, on = l === L; mx.font = (on ? '600 ' : '500 ') + '10.5px ' + sans; mx.textAlign = 'left'; mx.fillStyle = on ? 'rgba(241,238,233,.95)' : 'rgba(241,238,233,.5)'; mx.fillText(SCALE[l], 12, y + 3.5);
+      if (!v || !v.nI || !v.nE) continue; const x = lg(v.cmi); mx.strokeStyle = 'rgba(255,255,255,.1)'; mx.beginPath(); mx.moveTo(gx0, y + 0.5); mx.lineTo(gx1, y + 0.5); mx.stroke();
+      mx.fillStyle = rgba(v.cmi < 1e-12 ? COL.sensory : COL.accent, on ? 1 : 0.6); mx.beginPath(); mx.arc(Math.max(gx0 + 4, x), y, on ? 4.5 : 3.2, 0, 6.2832); mx.fill(); }
+    /* gauge 2: the watched pair, exact value and estimate with error bar */
+    const hy = gy + 96, R = 0.2, hx0 = 14, hx = v => hx0 + (gx1 - hx0) * (Math.max(-R, Math.min(R, v)) + R) / (2 * R);
+    mx.textAlign = 'left'; mx.font = '500 11px ' + sans; mx.fillStyle = 'rgba(241,238,233,.62)';
+    mx.fillText(watch ? `ρ(${uname(watch.i)}, ${uname(watch.j)} | b): exact and from samples` : 'no interior at this scale: nothing to separate', 12, hy - 10);
+    mx.strokeStyle = 'rgba(255,255,255,.22)'; mx.beginPath(); mx.moveTo(hx0, hy + 22.5); mx.lineTo(gx1, hy + 22.5); mx.stroke(); mx.font = '500 9.5px ' + mono;
+    for (const v of [-0.2, -0.1, 0, 0.1, 0.2]) { const x = hx(v); mx.beginPath(); mx.moveTo(x + 0.5, hy + 22); mx.lineTo(x + 0.5, hy + 27); mx.stroke(); mx.fillStyle = 'rgba(241,238,233,.55)'; mx.textAlign = v === -0.2 ? 'left' : v === 0.2 ? 'right' : 'center'; mx.fillText(v === 0 ? '0' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), x, hy + 38); }
+    if (watch) { const xe = hx(watch.exact); mx.strokeStyle = rgba(COL.ink, 0.95); mx.lineWidth = 2; mx.beginPath(); mx.moveTo(xe, hy - 2); mx.lineTo(xe, hy + 22); mx.stroke();
+      if (estNow && isFinite(estNow.value)) { const a = hx(estNow.value - 2 * estNow.se), b = hx(estNow.value + 2 * estNow.se), xm = hx(estNow.value); mx.strokeStyle = rgba(COL.sensory, 1); mx.lineWidth = 2; mx.beginPath(); mx.moveTo(a, hy + 10); mx.lineTo(b, hy + 10); mx.moveTo(a, hy + 5); mx.lineTo(a, hy + 15); mx.moveTo(b, hy + 5); mx.lineTo(b, hy + 15); mx.stroke(); mx.fillStyle = rgba(COL.sensory, 1); mx.beginPath(); mx.arc(xm, hy + 10, 4, 0, 6.2832); mx.fill(); }
+      mx.font = '500 9.5px ' + sans; mx.textAlign = 'left'; mx.fillStyle = 'rgba(241,238,233,.5)'; mx.fillText('white line: exact · green: estimate ± 2 standard errors' + (estNow ? `, ${estNow.N.toLocaleString('en-GB')} samples` : ''), 12, hy + 54); }
+    mv.setAttribute('aria-label', `Precision matrix at ${SCALE[L]} scale for ${thingName(L)}, ordered internal, sensory, active, external. Largest entry in the internal–external block: ${ver[L].nI && ver[L].nE ? sci(ver[L].maxPiBlock) : 'not applicable'}. Conditional mutual information ${nats(ver[L].cmi)}.`);
+  }
+
+  /* ---------- read-outs ---------- */
+  function readouts() {
+    readDirty = false; const L = level(), v = ver[L], c = refThing(L);
+    $('rThing').textContent = thingName(L); $('rCount').textContent = `${v.nI} · ${c.S.length} · ${c.A.length} · ${v.nE}`;
+    const none = !v.nI || !v.nE;
+    $('rCmi').textContent = none ? 'no interior' : nats(v.cmi); $('rRho').textContent = none ? '–' : rho4(Math.abs(v.maxRho));
+    $('rEst').textContent = estNow && isFinite(estNow.value) ? `${rho4(estNow.value)} ± ${estNow.se.toFixed(4)}` : (watch ? 'collecting…' : '–');
+    $('rN').textContent = watch ? `${uname(watch.i)} and ${uname(watch.j)}; ` + (estNow ? `${estNow.N.toLocaleString('en-GB')} samples, ± one standard error` : 'estimate ± one standard error') : 'estimate ± one standard error';
+    $('rPi').textContent = none ? '–' : (v.maxPiBlock < 1e-12 ? '0 (below 10⁻¹²)' : sci(v.maxPiBlock)); $('rBind').textContent = none ? '–' : nats(v.binding); $('rRes').textContent = sci(sys.residual) === '0' ? 'below 10⁻¹²' : sci(sys.residual);
+    /* live terms under the equations */
+    $('eq1').textContent = none ? `${thingName(L)}: no interior at this scale.` : `${thingName(L)}: block Π[μ,η] has ${v.nI} × ${v.nE} entries; largest |entry| = ${v.maxPiBlock < 1e-12 ? '0 (below 10⁻¹²)' : sci(v.maxPiBlock)}; largest |ρ| given b = ${rho4(Math.abs(v.maxRho))}`;
+    let gmin = Infinity, gmax = 0; for (let i = 0; i < n; i++) { gmin = Math.min(gmin, sys.gam[i]); gmax = Math.max(gmax, sys.gam[i]); }
+    $('eq2').textContent = `n = ${n} units; Γ diagonal, from ${gmin.toFixed(2)} to ${gmax.toFixed(2)}; max |JΣ + ΣJᵀ − 2Γ| = ${sci(sys.residual) === '0' ? 'below 10⁻¹²' : sci(sys.residual)}`;
+    if (watch) { const C = watch.cc; $('eq3').textContent = `${uname(watch.i)}, ${uname(watch.j)}, blanket of ${thingName(L)} (${v.nB} units): Σij|b = ${Math.abs(C[0][1]) < 1e-12 ? '0' : C[0][1].toFixed(5)}, Σii|b = ${C[0][0].toFixed(4)}, Σjj|b = ${C[1][1].toFixed(4)}  →  ρ = ${rho4(watch.exact)}` + (estNow && isFinite(estNow.value) ? `;  from ${estNow.N.toLocaleString('en-GB')} samples: ${rho4(estNow.value)} ± ${estNow.se.toFixed(4)}` : ''); } else $('eq3').textContent = 'no interior at this scale.';
+    $('eq4').textContent = none ? 'no interior at this scale.' : `ln|Σμ|b| = ${v.terms.ldI.toFixed(6)}, ln|Ση|b| = ${v.terms.ldE.toFixed(6)}, ln|Σμη|b| = ${v.terms.ldIE.toFixed(6)}  →  I = ½ × ${sci(v.terms.ldI + v.terms.ldE - v.terms.ldIE) === '0' ? '0' : sci(v.terms.ldI + v.terms.ldE - v.terms.ldIE)} = ${nats(v.cmi)}`;
+    let dP = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) dP = Math.max(dP, Math.abs(sys.Pi[i][j] - refPi0[i][j]));
+    const intact = !cfg.dissolve && cfg.lesion < 0 && !(cfg.bypass && cfg.bypass.g);
+    $('eq5').textContent = `γ = ${base.gamma}; chosen Π has ${countNZ(refPi0)} non-zero entries of ${n * n}; J has ${countNZ(sys.J)}. Largest |Π from the Lyapunov equation − chosen Π| now = ${dP < 1e-12 ? '0 (below 10⁻¹²)' : sci(dP)}` + (cfg.mode === 'sparse' ? ' (noise amplitudes changed)' : intact ? '' : ' (couplings changed)');
+    const p = sys.levels; $('eq6').textContent = `Found now: ${p[0].part.clusters.length} things among ${n} units; ${p[1].part.clusters.length} among those; ${p[2].part.clusters.length} among those. Units kept at each scale: ${p[0].units.length}, ${p[1].units.length}, ${p[2].units.length}. Threshold setting: ${MODEL.PHI}.`;
+  }
+  const countNZ = A => { let c = 0; for (const r of A) for (let j = 0; j < r.length; j++) if (Math.abs(r[j]) > 1e-12) c++; return c; };
+  function say() {
+    sayDirty = false; const L = level(), v = ver[L], name = thingName(L), p = sys.levels, none = !v.nI || !v.nE; let s = '';
+    const roleNow = u => p[0].part.role[u];
+    const base1 = none ? `At this scale ${name} has no interior, so there is nothing for a blanket to separate.` : `For ${name}, with ${v.nI} internal and ${v.nB} blanket units, inside and outside share ${nats(v.cmi)} once the blanket is known; the largest partial correlation is ${rho4(Math.abs(v.maxRho))}.`;
+    if (lastEvent === 'unstable') s = 'That setting makes the system unstable: it has no steady state, so the previous one is still shown.';
+    else if (cfg.bypass && cfg.bypass.g) { const b = cfg.bypass, bl = b.L; const vb = ver[bl]; s = `${uname(b.from)} now drives ${uname(b.to)} directly with gain ${b.g.toFixed(2)}. Given the old blanket of ${thingName(bl)}, their partial correlation is ${rho4(MODEL.partialCorr(sys.Sigma, b.from, b.to, refThing(bl).B))} and inside and outside share ${nats(vb.cmi)}.` + (bl === 0 ? ` The recomputed partition calls ${uname(b.from)} ${roleNow(b.from)}; ${p[0].part.clusters.filter(c => c.I.length && c.B.length).length} of ${ref.levels[0].part.clusters.length} cells still have an interior.` : ''); }
+    else if (cfg.dissolve && cfg.dissolve.lambda < 1) { const v0 = ver[0], c = ref.levels[0].part.clusters[selCell], whole = new Set(c.members.map(u => p[0].part.of[u])).size === 1; s = `Coupling inside ${cellName(selCell)} is at ${Math.round(cfg.dissolve.lambda * 100)}%. Its interior shares ${nats(v0.binding)} with its blanket. ` + (whole ? 'The partition still finds it as one thing.' : `The partition no longer finds it: its ${c.members.length} units fall into ${new Set(c.members.map(u => p[0].part.of[u])).size} fragments.`); }
+    else if (cfg.lesion >= 0) { const v0 = ver[0]; s = `${uname(cfg.lesion)}, a sensory unit of ${cellName(selCell)}, is cut off. Against the old blanket the cell’s interior and the outside now share ${nats(v0.cmi)} (largest partial correlation ${rho4(Math.abs(v0.maxRho))}); the partition is recomputed without that unit.`; }
+    else if (cfg.mode === 'sparse') s = `Sparse coupling only: the couplings and the partition are unchanged, but the noise amplitudes differ. ` + base1 + ` Across the three scales the shared information is ${[0, 1, 2].map(l => ver[l].nI && ver[l].nE ? nats(ver[l].cmi).replace(' nats', '').replace(' (below 10⁻¹²)', '') : '–').join(', ')} nats.`;
+    else s = base1 + (none ? '' : ' The blanket separates them exactly.');
+    if (estNow && isFinite(estNow.value) && watch && lastEvent === 'collect') s += ` From ${estNow.N.toLocaleString('en-GB')} samples the estimate for ${uname(watch.i)} and ${uname(watch.j)} is ${rho4(estNow.value)} ± ${estNow.se.toFixed(4)}; the exact value is ${rho4(watch.exact)}.`;
+    $('say').textContent = s;
+    $('cap').textContent = L === 0 ? `Each dot is one unit; its size and brightness follow its simulated state. Outlines are drawn around the units that the partition groups into one thing. Chosen: ${name}.` : L === 1 ? `Cells are now the units. Each is described by its blanket alone (bright dots); interiors are dimmed. Colour shows the role of each cell in its organ. Chosen: ${name}.` : `Organs are now the units, each described by the blankets of its blanket cells. Colour shows the role of each organ in the organism.`;
+    cv.setAttribute('aria-label', `Tissue view at ${SCALE[L]} scale. ${p[0].part.clusters.length} cells, ${p[1].part.clusters.filter(c => c.I.length).length} organs with an interior, shown with computed internal, sensory and active roles. ` + s);
+    $('mcap').textContent = `Rows and columns are ordered internal, sensory, active, external. Violet: non-zero precision. The red-outlined block links inside to outside and must be empty for a blanket. Hover or use the arrow keys to read an entry.`;
+  }
+  function syncControls() {
+    const L = level(); $('zCell').setAttribute('aria-pressed', L === 0); $('zOrgan').setAttribute('aria-pressed', L === 1); $('zBody').setAttribute('aria-pressed', L === 2);
+    $('zoomO').textContent = SCALE[L]; $('zoom').value = zTarget; $('zoom').setAttribute('aria-valuetext', SCALE[L]);
+    $('mTuned').setAttribute('aria-pressed', cfg.mode === 'tuned'); $('mSparse').setAttribute('aria-pressed', cfg.mode === 'sparse');
+    const g = cfg.bypass ? cfg.bypass.g : 0; $('byp').value = g; $('bypO').textContent = g ? g.toFixed(2) : '0 (cut)';
+    const l = cfg.dissolve ? cfg.dissolve.lambda : 1; $('lam').value = l; $('lamO').textContent = Math.round(l * 100) + '%';
+    $('lesion').setAttribute('aria-pressed', cfg.lesion >= 0); $('play').textContent = running ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', running);
+    $('prev').disabled = $('next').disabled = L === 2;
+  }
+
+  /* ---------- actions ---------- */
+  function clearInterventions() { cfg.bypass = null; cfg.dissolve = null; cfg.lesion = -1; }
+  function setZoom(v, instant) { zTarget = Math.max(1, Math.min(3, v)); if (instant || reduce) z = zTarget; onLevelMaybe(); syncControls(); wake(); }
+  let lastLevel = 0;
+  function onLevelMaybe() { const L = level(); if (L !== lastLevel) { lastLevel = L; pickWatch(); refreshEstimate(); sayDirty = true; syncControls(); } }
+  function select(k) { if (k === selCell) return; selCell = k; clearInterventions(); change('select'); }
+  function step(dir) {
+    const L = level();
+    if (L === 0) { const N = ref.levels[0].part.clusters.length; select((selCell + dir + N) % N); }
+    else if (L === 1) { const cl = ref.levels[1].part.clusters, N = cl.length; let o = ref.levels[1].part.of[selCell]; for (let t = 0; t < N; t++) { o = (o + dir + N) % N; if (cl[o].I.length) break; } select(cl[o].internal.length ? cl[o].internal[0] : cl[o].members[0]); }
+  }
+  function setBypass(g, live) {
+    const L = cfg.bypass && cfg.bypass.g ? cfg.bypass.L : level(), c = refThing(L);
+    if (!c.I.length || !c.E.length) return;
+    if (!cfg.bypass || cfg.bypass.L !== L || !c.I.includes(cfg.bypass.from)) { const from = c.I[0]; cfg.bypass = { from, to: nearestOutside(from, c, L === 0), g: 0, L }; }
+    cfg.bypass.g = g; change('bypass', live);
+  }
+  function setLambda(l, live) { const cell = U[ref.levels[0].part.clusters[selCell].members[0]].cell; cfg.dissolve = l < 1 ? { cell, lambda: l } : null; change('dissolve', live); }
+  function toggleLesion() { cfg.lesion = cfg.lesion >= 0 ? -1 : ref.levels[0].part.clusters[selCell].S[0]; change('lesion'); }
+  function collect(k) { collecting += k; lastEvent = 'collect'; wake(); }
+  const steps = {
+    1: () => { clearInterventions(); cfg.mode = 'tuned'; selCell = ref.levels[0].part.of[base.cells[5].units[0]]; setZoom(1); change('select'); },
+    2: () => { clearInterventions(); cfg.mode = 'tuned'; setZoom(1); change('select'); collect(4000); },
+    3: () => { cfg.mode = 'tuned'; cfg.dissolve = null; cfg.lesion = -1; cfg.bypass = null; setZoom(Math.round(zTarget)); setBypass(0.6); },
+    4: () => { clearInterventions(); cfg.mode = 'sparse'; change('mode'); collect(8000); },
+    5: () => { clearInterventions(); change('select'); z = 1; zTarget = 3; tour = true; if (reduce) { z = 3; tour = false; onLevelMaybe(); } syncControls(); wake(); },
+    6: () => { cfg.bypass = null; cfg.lesion = -1; setZoom(1); setLambda(0.08); },
+    7: () => { clearInterventions(); change('select'); }
+  };
+  let tour = false;
+
+  /* ---------- pointer and keyboard ---------- */
+  function unitAt(px, py) { let best = -1, bd = 14; for (let u = 0; u < n; u++) { const d = Math.hypot(sx(U[u].x) - px, sy(U[u].y) - py); if (d < bd) { bd = d; best = u; } } return best; }
+  function describeUnit(u) { const p = sys.levels[0].part, c = p.clusters[p.of[u]]; return `${uname(u)}: ${c.I.length && c.B.length ? p.role[u] + ' state' : 'a unit with no interior around it'} of cell ${U[u].cell + 1}; state now ${(disp[u]).toFixed(2)} standard deviations.`; }
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), u = unitAt(e.clientX - r.left, e.clientY - r.top); if (u !== hoverU) { hoverU = u; hoverPair = null; hoverBlock = null; matDirty = true; if (u >= 0) $('cap').textContent = describeUnit(u); else sayDirty = true; wake(); } });
+  cv.addEventListener('pointerleave', () => { if (hoverU >= 0) { hoverU = -1; matDirty = sayDirty = true; wake(); } });
+  cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let u = unitAt(px, py);
+    if (u < 0) { let bd = 1e9; for (let k = 0; k < n; k++) { const d = Math.hypot(sx(U[k].x) - px, sy(U[k].y) - py); if (d < bd) { bd = d; u = k; } } if (bd > 60) return; }
+    const k = ref.levels[0].part.of[u], L = level(); if (L === 2) return;
+    if (L === 0) select(k); else { const cl = ref.levels[1].part.clusters[ref.levels[1].part.of[k]]; if (cl.I.length) select(cl.internal.includes(k) ? k : cl.internal[0]); else select(k); } });
+  let cur = [0, 0];
+  function matHover(r, q) { if (!mLay) return; r = Math.max(0, Math.min(mLay.N - 1, r)); q = Math.max(0, Math.min(mLay.N - 1, q)); cur = [r, q]; const a = mLay.order[r], b = mLay.order[q], v = mLay.P[mLay.pos.get(a)][mLay.pos.get(b)];
+    hoverPair = [a, b]; hoverU = -1; hoverBlock = null; matDirty = true; const pc = a === b ? null : -v / Math.sqrt(mLay.P[mLay.pos.get(a)][mLay.pos.get(a)] * mLay.P[mLay.pos.get(b)][mLay.pos.get(b)]);
+    $('mcap').textContent = a === b ? `Π[${a + 1}, ${a + 1}] = ${v.toFixed(4)}: the precision of ${uname(a)} given all the others at this scale.` : `Π[${a + 1}, ${b + 1}] = ${Math.abs(v) < 1e-12 ? '0' : Math.abs(v) < 1e-4 ? sci(v) : v.toFixed(4)}. Partial correlation of ${uname(a)} and ${uname(b)} given all the others: ${rho4(pc)}.`; wake(); }
+  mv.addEventListener('pointermove', e => { if (!mLay) return; const r = mv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, q = Math.floor((px - mLay.x0) / mLay.cs), rr = Math.floor((py - mLay.y0) / mLay.cs);
+    if (rr >= 0 && rr < mLay.N && q >= 0 && q < mLay.N) matHover(rr, q);
+    else if (py < mLay.y0 && py > mLay.y0 - 34) { const wd = mLay.words.find(w => px >= w[0] && px <= w[1]), sg = py < mLay.y0 - 12 ? (wd && mLay.segs.find(s => s[0] === wd[2])) : mLay.segs.find(s => q >= s[1] && q < s[1] + s[2]); if (sg) { hoverBlock = mLay.order.slice(sg[1], sg[1] + sg[2]); hoverPair = null; hoverU = -1; $('mcap').textContent = `${sg[0]} block: ${sg[2]} units, ringed on the left.`; matDirty = true; wake(); } }
+    else if (hoverPair || hoverBlock) { hoverPair = null; hoverBlock = null; matDirty = sayDirty = true; wake(); } });
+  mv.addEventListener('pointerleave', () => { hoverPair = null; hoverBlock = null; matDirty = sayDirty = true; wake(); });
+  mv.addEventListener('keydown', e => { const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); matHover(cur[0] + d[0], cur[1] + d[1]); });
+  mv.addEventListener('blur', () => { hoverPair = null; matDirty = sayDirty = true; wake(); });
+  cv.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); } else if (e.key === '+' || e.key === '=') setZoom(zTarget + 0.25); else if (e.key === '-') setZoom(zTarget - 0.25); });
+
+  $('zCell').onclick = () => setZoom(1); $('zOrgan').onclick = () => setZoom(2); $('zBody').onclick = () => setZoom(3);
+  $('zoom').oninput = e => { tour = false; setZoom(+e.target.value, true); };
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('play').onclick = () => { running = !running; syncControls(); wake(); };
+  $('mTuned').onclick = () => { cfg.mode = 'tuned'; change('mode'); }; $('mSparse').onclick = () => { cfg.mode = 'sparse'; change('mode'); };
+  $('byp').oninput = e => setBypass(+e.target.value, true); $('byp').onchange = e => setBypass(+e.target.value, false);
+  $('lam').oninput = e => setLambda(+e.target.value, true); $('lam').onchange = e => setLambda(+e.target.value, false);
+  $('lesion').onclick = toggleLesion; $('collect').onclick = () => collect(4000);
+  $('reset').onclick = () => { clearInterventions(); cfg.mode = 'tuned'; selCell = ref.levels[0].part.of[base.cells[5].units[0]]; tour = false; setZoom(1, true); change('reset'); };
+  document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { steps[b.dataset.step](); $('stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); });
+
+  /* ---------- the loop ---------- */
+  let raf = 0, last = 0, visible = true, onScreen = true, estClock = 0;
+  function simStep() { prevX.set(curX); sampler.step(); curX.set(sampler.x); est.add(sampler.x); }
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.1, last ? (t - last) / 1000 : 0.016); last = t; if (dt > 0.05) slow++; else if (slow > 0) slow -= 0.25;
+    let more = false;
+    if (Math.abs(z - zTarget) > 0.002) { const rate = tour ? 0.55 : 3.2; z += Math.sign(zTarget - z) * Math.min(Math.abs(zTarget - z), rate * dt * (tour ? 1 : Math.max(0.25, Math.abs(zTarget - z)))); onLevelMaybe(); if (tour) $('zoom').value = z; more = true; } else if (z !== zTarget) { z = zTarget; tour = false; onLevelMaybe(); }
+    if (sampler) {
+      if (collecting > 0) { const t0 = performance.now(); let k = 0; while (collecting > 0 && k < 1500 && performance.now() - t0 < 9) { simStep(); collecting--; k++; } stepPhase = 1; more = true; if (collecting <= 0) { refreshEstimate(); sayDirty = true; } else if ((estClock += dt) > 0.3) { estClock = 0; refreshEstimate(); } }
+      else if (running) { stepPhase += dt * STEPS_PER_S; let k = 0; while (stepPhase >= 1 && k < 3) { simStep(); stepPhase -= 1; k++; } if (stepPhase > 1) stepPhase = 1; more = true; if ((estClock += dt) > 1) { estClock = 0; refreshEstimate(); } }
+      const f = Math.min(1, stepPhase), e = f * f * (3 - 2 * f); for (let i = 0; i < n; i++) disp[i] = (prevX[i] + (curX[i] - prevX[i]) * e) / sd[i];
+    }
+    drawTissue(t); if (matDirty) drawMatrix(); if (readDirty) readouts(); if (sayDirty && hoverU < 0 && !hoverPair && !hoverBlock) say(); else if (sayDirty) sayDirty = false;
+    if (more && visible && onScreen) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) wake(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); if (onScreen) wake(); }, { threshold: 0.02 }).observe($('stage').parentElement.parentElement);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); wake(); }, 80); });
+
+  resize(); rebuild(true); syncControls(); say(); wake();
+  window.VIEW = { get sys() { return sys; }, get ver() { return ver; }, get est() { return estNow; }, get watch() { return watch; }, get z() { return z; }, get cfg() { return cfg; }, get sel() { return selCell; }, ref, level, refThing, get collecting() { return collecting; } };
+})();
+</script>
+</body>
+</html>

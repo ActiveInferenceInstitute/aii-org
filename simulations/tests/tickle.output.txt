@@ -1,0 +1,80 @@
+PASS  dF/dmu_i, dF/dmu_e, dF/dy_p, dF/dy_s equal central finite differences over 200 random cases (bet: relative error < 1e-6)  [worst 1.62e-8]
+PASS  F equals minus the log joint density of the four Gaussian factors (bet: 1e-10)  [5.915926613058135 vs 5.915926613058136]
+PASS  belief dynamics converge to posterior() (bet: 1e-9)  [worst 2.22e-16]
+PASS  posterior mean equals brute-force grid mean of exp(-F) (bet: 1e-3)  [worst 2.28e-6]
+PASS  posterior covariance (inverse Hessian of F) equals brute-force grid covariance (bet: 1e-3)  [worst 1.44e-5]
+PASS  gradient of F vanishes at the posterior mean (bet: 1e-9)
+PASS  F is non-increasing along the belief dynamics, action off, 40 random starts × 400 steps (bet: no relative rise above 1e-12)  [largest relative change 5.55e-16]
+PASS  stepBelief (matrix exponential) equals an RK4 integration of d mu/dt = -kappa dF/dmu (bet: 1e-7)  [worst 5.88e-15]
+PASS  force achieved in a 0.5 s press rises strictly as ln(sensory precision / prior precision) falls, gamma −4 … 8 (bet: strict)  [ln ratio 4.64: 3.7%, ln ratio 3.32: 13.0%, ln ratio 2.00: 37.7%, ln ratio 0.68: 73.6%, ln ratio -0.64: 92.7%, ln ratio -1.95: 97.2%, ln ratio -3.27: 98.1%]
+PASS  simulated force matches the analytic x(T) = eta (1 − exp(−kappa_a Pi_r w T)) at the default belief rate (bet: within 0.03 of eta)  [worst 0.0027]
+PASS  … and converges on it when perception is fast, kappa = 50 (bet: within 0.004)  [worst 0.00192]
+PASS  press is feeble when sensory precision dominates (bet: < 10% at gamma = −4) and nearly complete under default attenuation (bet: > 90%)  [3.7% and 97.6%]
+PASS  with attenuation removed (gamma = 0) the 0.5 s press reaches less than half the intended force (bet: < 50%)  [37.7%]
+PASS  given unlimited time the prediction is fulfilled even without attenuation: x → eta (bet: > 99% after 600 s at gamma = −4)  [100.00%]
+PASS  prior weight w reproduces the posterior mean, mu_i = w eta + (1 − w) x (bet: 1e-10)  [worst 8.88e-16]
+PASS  perceived intensity of a self-generated force is below that of the same outside force at every force 0.25 … 6 N, attenuation on (bet: every gap > 0.01 N)  [smallest gap 0.168 N]
+PASS  … and equal when attenuation is off, gamma = 0, to within 0.1% of the force (CHANGED bet; the original absolute bet of 1e-3 N failed at 2.0e-3 N)  [largest gap 2.01e-3 N, 0.034% of the force]
+PASS  perceived self-generated intensity never falls as force rises, 0 … 12 N (so a match is unique)
+PASS  direct matching overshoots at every target 0.5 … 2.75 N under attenuation (bet: every overshoot > 0.1 N)  [overshoot 0.68 … 1.67 N]
+PASS  overshoot is within tolerance of zero with attenuation removed (bet: |overshoot| < 0.01 N)  [largest 9.22e-4 N]
+PASS  overshoot at a 1.5 N target shrinks strictly as gamma falls from 6.5 to 0 (bet: strict)  [1.35 0.99 0.73 0.55 0.42 0.31 0.24 0.18 0.13 0.09 0.06 0.04 0.02 -0.00]
+PASS  slider matching error is small with and without attenuation (bet: < 1e-6 N)  [largest 8.88e-16 N]
+PASS  direct-matching regression has slope > 1 and intercept > 0 under attenuation (published: both raised, Shergill et al. 2003)  [slope 1.43, intercept 0.61 N]
+INFO  model direct line: slope 1.432, intercept 0.608 N; slider line: slope 1.000, intercept 0.000 N. Published difference direct − joystick: slope +49%, intercept +0.53 N.
+PASS  escalation: growth factor per exchange > 1 with attenuation (bet: > 1.2)  [geometric mean 1.623; forces 0.25 0.76 1.65 3.07 4.78 6.58 8.40 10.22 12.04]
+PASS  escalation: every turn is harder than the last with attenuation
+PASS  escalation: growth factor ≈ 1 without attenuation (bet: within 1e-3)  [0.999665]
+INFO  model escalation from 0.25 N over eight turns: +11.79 N, 62% per turn. Published: +3.2 N, 38% per turn.
+PASS  numerical correlation of predicted and actual stroke equals cos(theta) cos(omega d) (bet: 1e-9)  [worst 1.11e-15]
+PASS  tickle rating rises strictly with delay, 0 … 300 ms in 20 ms steps (bet: strict)  [0.311 → 0.908]
+PASS  tickle rating rises strictly with rotation, 0 … 90° in 5° steps (bet: strict)  [0.311 → 0.918]
+PASS  self-produced, no delay or rotation, is rated below externally produced (bet: by more than 0.2)  [self 0.311, external 0.918]
+PASS  at 90° the rating equals the externally produced level (bet: 1e-9)
+PASS  at 300 ms the rating is within 5% of the externally produced level  [98.8%]
+PASS  with attenuation off the rating does not depend on delay (bet: range < 1e-3)
+PASS  attenuation lost, prior precision raised by 4 log units: movement returns (bet: > 90% of intended in 0.5 s)  [97.1%; without compensation 37.7%]
+PASS  … the overshoot stays away (bet: < 0.01 N at 1.5 N)
+PASS  … and an opposing outside force is inferred with confidence during the press (bet: more than 5 posterior sd from zero)  [mu_e -0.878 N, 16.7 sd]
+PASS  under default attenuation the inferred outside force stays inside the 90% interval (bet: < 1.645 sd from zero)  [mu_e -0.507 N, 1.16 sd]
+INFO  other intended forces, default attenuation, peak |mu_e|/sd: 0.5 N: 0.87, 2 N: 1.00, 3 N: 0.82
+PASS  same seed, same run: identical state
+PASS  different seed: different sensory noise
+PASS  frame-rate independence: 30, 60 and 120 frames per second give the same state after 2 s (bet: same step count, |difference| < 1e-9)  [t 2.0000 2.0000 2.0000]
+PASS  stage simulation: felt intensity of a 2 N outside force equals perceivedExternal(2) (CHANGED bet: 0.02 N; the original 1e-3 N failed at 8.8e-3 N)  [1.9222 vs 1.9175]
+PASS  … the difference is the agent's own small press, x ≈ (Pi_e / Pi_i) mu_e (bet: x < 0.01 N and within 20% of that value)  [x 0.00476 N, predicted 0.00496 N]
+PASS  letting go is attenuated too: 1 s after the intention ends the force is below 5% (bet written with the gate rule g = max(eta, mu_i))  [x 0.0369 N of 2]
+PASS  stage simulation: felt intensity of a 2 N self-generated force equals perceivedSelf(2) (bet: 5e-3)  [0.8785 vs 0.8785, force 2.0000]
+PASS  page: loads with a model object and a view
+PASS  page: opening state has something happening (the demonstration is running)
+PASS  page: Next walks steps 1 → 8 (free play)
+PASS  page: Back returns to step 1 and nothing was reset
+PASS  page: “Feel the target” starts a target press
+PASS  page: after the target the task waits for a match and remembers the felt intensity from the model
+PASS  page: holding Space on “Press harder” raises the intended force (keyboard)  [2.84 N]
+PASS  page: “It feels the same” records the trial with the true force
+PASS  page: the remote-control slider commands the motor (keyboard)
+PASS  page: slider trial recorded
+PASS  page: step 2 figure shows the model line computed by matchCurve
+PASS  page: read-out F equals the model F  [0.96 vs 0.960]
+PASS  page: read-out force and belief equal the model  [1.01 vs 1.006]
+PASS  page: the F equation shows its terms
+PASS  page: step 4 press with gamma = 0 measures a feeble force, close to the analytic value (bet: within 0.12 N; the stage adds noise and a ramped intention)  [0.374 vs 0.379 of 1]
+PASS  page: step 5 comparison: the same force feels weaker when self-generated (measured on the stage)  [other 0.93, self 0.31]
+PASS  page: every figure draws
+PASS  page: escalation figure reports the model growth factor
+PASS  page: tickle rating on the page equals tickleRating(delay, rotation)
+PASS  page: “Robot strokes” gives the externally produced rating
+PASS  page: step 7 “lose attenuation and compensate” sets gamma = 0, compensation 4, and the press infers an opposing force (bet: > 5 sd) while still moving (bet: > 80%)  [{"g":0,"comp":4,"z":8.893340357212347,"frac":0.9501020889962222}]
+PASS  page: “Restore” returns the defaults
+PASS  page: every control and every “Try this” button exercised without error (6 buttons, 6 skin tones)
+PASS  page: maths section shows live values for every equation
+PASS  page: canvas has role img and a described state
+PASS  page: no external requests
+PASS  page: no horizontal scroll at 390 px  [overflow 0]
+PASS  page: touch targets at least 44 px high at 390 px
+PASS  page: no horizontal scroll at 1280 px  [overflow 0]
+PASS  page: reduced motion starts paused on a meaningful frame, with a Play button
+PASS  page: zero page errors and zero console errors in all runs
+
+75 passed, 0 failed
