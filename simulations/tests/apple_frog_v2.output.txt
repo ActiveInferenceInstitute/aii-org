@@ -1,0 +1,92 @@
+PASS settings are the textbook's: P(frog)=0.1, P(jumps|frog)=0.81, P(jumps|apple)=0.01 (bet: exact)
+PASS eq 2.2: P(jumps) = 0.09 (bet: |err| < 1e-12)  0.09000000000000002
+PASS fig 2.1: posterior P(frog | jumps) = 0.9 (bet: |err| < 1e-12)  0.8999999999999999
+PASS p.19: surprise −ln 0.09 "= 2.4 nats" (bet: rounds to 2.4)  2.4079
+PASS eq 2.4: Bayesian surprise "≈ 1.8 nats" (bet: rounds to 1.8)  1.7578
+PASS p.19: prior of all frogs gives surprise "about 0.2 nats" (bet: rounds to 0.2)  0.2107
+PASS p.21: prior of all apples gives surprise 4.6 nats and Bayesian surprise 0 (bet: 4.6, exactly 0)  4.6052, 0
+PASS posterior and surprise equal a brute-force joint table (bet: < 1e-12)  0.00e+0
+PASS F equals E_Q[ln Q − ln P(y,x)] computed directly (bet: < 1e-10)  1.78e-15
+PASS F = complexity − accuracy (bet: < 1e-10)  0.00e+0
+PASS F = divergence + surprise (bet: < 1e-10)  8.88e-16
+PASS F = energy − entropy (bet: < 1e-10)  1.78e-15
+PASS F ≥ surprise for every Q (bet: min gap ≥ −1e-12)  4.54e-7
+PASS F = surprise at the exact posterior (bet: < 1e-10)  8.88e-16
+PASS ∂F/∂Q(frog) = log-odds of Q − log-odds of posterior, vs finite difference (bet: relative error < 1e-5)  8.66e-10
+PASS page claim: F(Q) is lowest at Q(frog) = posterior = 0.9 (bet: argmin on a 0.001 grid is 0.900)  0.9
+PASS page claim: the curve touches the surprise line at one point only (bet: exactly 1 grid point within 1e-9)  1
+PASS step 3 text: F at Q = 0.5 with textbook numbers (bet: equals −½ln(0.081·0.009) − ln 2 within 1e-12)
+PASS priors, likelihoods and beliefs of exactly 0 or 1: no NaN, bound holds (bet: 0 bad of 4802)  0
+PASS P(y) = 0 is reported as impossible: posterior null, surprise ∞, F ∞ (bet: every such case)
+PASS both likelihoods 0 and "jumps": impossible (bet: flag true, evidence exactly 0)
+PASS prior exactly 1: posterior stays 1 and Bayesian surprise is exactly 0 (bet: exact)
+PASS page claim (step 2): with prior P(frog) exactly 0, fifty jumps leave it at 0 (bet: exactly 0)  0
+PASS page claim (step 4): equal likelihoods give posterior = prior, Bayesian surprise 0, surprise −ln 0.3 > 0 (bet: 1e-12)  0.09999999999999998, -1.6e-16
+PASS posterior-as-next-prior equals the batch posterior from all data at once (bet: < 1e-10)  4.33e-15
+PASS accumulated log evidence equals ln P(all observations) computed in one go (bet: < 1e-9)  5.33e-15
+PASS the final belief does not depend on the order of observations (bet: < 1e-10)  1.49e-14
+PASS page claim (step 2): from a 0.99 apple prior, one jump is not enough and two are (bet: belief < 0.5 then > 0.5)  0.450 → 0.985
+PASS looking at a new tree restarts from the slider prior (bet: third step prior exactly 0.1)  0.1
+PASS an impossible observation in a run: log evidence −∞ from then on, belief kept, no NaN (bet: exact)  0.1
+PASS page claim: with perception running F never rises (bet: no increase > 1e-12 in 300 runs)
+PASS page claim: perception carries Q to the exact posterior, where F = surprise (bet: reached exactly within 400 steps)
+PASS the path of Q does not depend on the frame rate: 60 steps of 1/60 s = 20 steps of 1/20 s (bet: < 1e-9)  7.77e-16
+PASS a belief of exactly 0 can still be moved to the posterior (bet: reaches 0.9)  0.9
+PASS a posterior of exactly 1 is reached without NaN (bet: reaches 1)  1
+PASS expected surprise equals −Σ Q(y|u) ln C(y) computed by hand (bet: < 1e-9)  1.7833, 0.3025
+PASS page claim (step 6): after the jump, looking away is preferred (bet: S(away) < S(stay) and Q(away) > 0.5)  Q(away) = 0.815
+PASS choice probabilities are σ(−S) and sum to 1 (bet: < 1e-12)
+PASS page claim (step 6): with no preference (0.50) the two choices are equally good (bet: |ΔS| < 1e-12, Q = 0.5)
+PASS before any observation the belief is the prior, so the choices tie (bet: exact)
+PASS full G = expected surprise − epistemic value = risk + ambiguity (bet: < 1e-10)  4.44e-16
+PASS with textbook numbers the full G gives the same ordering as expected surprise (bet: G(away) < G(stay))  1.643 vs 0.099
+PASS same seed, same run (bet: identical outcomes and belief)
+PASS a real frog jumps with the frequency of its likelihood, 0.81 (bet: within 0.01 over 20000 draws)  0.8127
+PASS page claim (step 5): twelve looks at a real frog leave the belief near frog (bet: P(frog) > 0.99, seed 3)  1.000000
+PASS opening state: textbook numbers and one jump already observed (bet: posterior 0.9, n = 1)
+PASS another tree holds a frog with the prior probability 0.1 (bet: within 0.01 over 20000 looks)  0.0987
+
+all passed
+
+Note: one bet failed on the first run and was fixed in the model, not loosened:
+"a posterior of exactly 1 is reached without NaN" gave 0.9999999999999039, because log-odds lose precision near 1.
+MODEL.perceive now also arrives when Q is within 1e-9 of the target in probability. The bet is unchanged.
+
+── Page tests (Playwright, Chromium, file://, 1280×800 and 390×844) ──
+PASS 1280: opening: posterior 0.900, surprise 2.41, Bayesian surprise 1.76, Q settles at 0.90, F 2.41  0.900 2.41 1.76 0.90 2.41
+PASS 1280: no horizontal scroll
+PASS 1280: read-outs equal the model for 96 slider settings incl. 0 and 1; no NaN; impossible cases say so  0
+PASS 1280: F and F − surprise equal the model for 7 hand-set beliefs (incl. Q = 0 and 1 → ∞)
+PASS 1280: letting perception run returns Q to the posterior  0.90
+PASS 1280: preference 0.50: both choices chosen with 0.50  Keep looking here|0.730|0.69|0.50|Look at another tree|0.090|0.69|0.50
+PASS 1280: choice table equals the model  1.78 0.30 0.81 1.78 0.30 0.81
+PASS 1280: step 1: the sentence compares the guess with the posterior  The thing jumped. The model gave that a probability of 0.090, a surprise of 2.41 nats. Bayes’ rule moves P(frog) from 0.10 to 0.90, a Bayesian surprise of 1.76 nats. You guessed 0.30; the posterior is 0.90.
+PASS 1280: step 2: 0.450 after one jump, 0.985 after two  0.450 0.985
+PASS 1280: step 3: Q held at 0.50, F 2.92 > surprise 2.41 (first written as 3.14: arithmetic slip in the test, corrected after the run)  2.92
+PASS 1280: step 4: posterior = prior 0.100, Bayesian surprise 0.00, surprise 1.20
+PASS 1280: step 5: 12 observations recorded  −9.18
+PASS 1280: step 6: sentence reports the action route  The observer looked at another tree, and the thing there stayed still. The model gave that a probability of 0.910, a surprise of 0.09 nats. Bayes’ rule moves P(frog) from 0.10 to 0.02, a Bayesian surprise of 0.05 nats. This is the action route: the surprise here is 0.09 nats, against 2.41 for the last observation on the old bough.
+PASS 1280: aria-label of the stage describes the state
+PASS 1280: no external requests
+PASS 1280: no horizontal scroll at the end
+PASS 1280: buttons at least 44 px tall
+PASS 1280: zero page errors and console errors
+PASS 390: opening: posterior 0.900, surprise 2.41, Bayesian surprise 1.76, Q settles at 0.90, F 2.41  0.900 2.41 1.76 0.90 2.41
+PASS 390: no horizontal scroll
+PASS 390: read-outs equal the model for 96 slider settings incl. 0 and 1; no NaN; impossible cases say so  0
+PASS 390: F and F − surprise equal the model for 7 hand-set beliefs (incl. Q = 0 and 1 → ∞)
+PASS 390: letting perception run returns Q to the posterior  0.90
+PASS 390: preference 0.50: both choices chosen with 0.50  Keep looking here|0.730|0.69|0.50|Look at another tree|0.090|0.69|0.50
+PASS 390: choice table equals the model  1.78 0.30 0.81 1.78 0.30 0.81
+PASS 390: step 1: the sentence compares the guess with the posterior  The thing jumped. The model gave that a probability of 0.090, a surprise of 2.41 nats. Bayes’ rule moves P(frog) from 0.10 to 0.90, a Bayesian surprise of 1.76 nats. You guessed 0.30; the posterior is 0.90.
+PASS 390: step 2: 0.450 after one jump, 0.985 after two  0.450 0.985
+PASS 390: step 3: Q held at 0.50, F 2.92 > surprise 2.41 (first written as 3.14: arithmetic slip in the test, corrected after the run)  2.92
+PASS 390: step 4: posterior = prior 0.100, Bayesian surprise 0.00, surprise 1.20
+PASS 390: step 5: 12 observations recorded  −9.18
+PASS 390: step 6: sentence reports the action route  The observer looked at another tree, and the thing there stayed still. The model gave that a probability of 0.910, a surprise of 0.09 nats. Bayes’ rule moves P(frog) from 0.10 to 0.02, a Bayesian surprise of 0.05 nats. This is the action route: the surprise here is 0.09 nats, against 2.41 for the last observation on the old bough.
+PASS 390: aria-label of the stage describes the state
+PASS 390: no external requests
+PASS 390: no horizontal scroll at the end
+PASS 390: buttons at least 44 px tall
+PASS 390: zero page errors and console errors
+page tests passed

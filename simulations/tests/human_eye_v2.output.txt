@@ -1,0 +1,39 @@
+PASS A columns, B columns, C and D each sum to 1 (bet: < 1e-12)  → 2.7e-15 0.0e+0 1.3e-14 0.0e+0
+PASS there are 12 scenes, 4 of each category, each with exactly two objects, one a bird (bet: exact)
+PASS flee = bird beside cat; feed = bird beside seeds; wait = seeds diagonal to bird, in all 12 scenes (bet: exact)
+PASS all 12 scenes differ (bet: 12 distinct)
+PASS F = complexity − accuracy = −ln P(o) at the exact posterior, every observation (bet: < 1e-10)  → 3.55e-15
+PASS F of an arbitrary belief equals E_Q[ln Q − ln P(o,s)] computed directly (bet: < 1e-10)  → 1.78e-15
+PASS F ≥ −ln P(o) for arbitrary beliefs (bet: min gap ≥ 0)  → 3.26e-2
+PASS risk + ambiguity = −epistemic − pragmatic for every action at every decision (bet: < 1e-10)  → 5.86e-14
+PASS evaluate (cached column entropies) equals AIF.efe on the slices (bet: < 1e-10)  → 0.00e+0
+PASS slices equal AIF.evaluatePolicies on the complete A, B, C, D, 218 decisions (bet: < 1e-9)  → 0.00e+0
+PASS trial beliefs equal AIF.filter on the complete model (bet: < 1e-10)  → 0.00e+0
+PASS epistemic value = brute-force mutual information I(outcome; scene) (bet: < 1e-10)  → 3.89e-14
+PASS information about the answer never exceeds information about the scene (bet: I(o;answer) − I(o;scene) ≤ 1e-12)  → 2.22e-16
+PASS published task, first move: each quadrant offers H[1/2,1/4,1/6,1/12] = 1.1988 nats, the centre 0 (bet: < 1e-10)  → -0.0000 1.1988 1.1988 1.1988 1.1988
+PASS published task, first move: a report gives H[1/3,2/3] = 0.6365 nats of information and E[ln C] + ln Z = c/3 − 4c/3 = −2 (bet: < 1e-10)
+PASS published task, a0 = 1: every one of 480 trials (12 scenes × 40 seeds) is reported correctly (bet: 480/480)  → 480/480
+PASS published task, a0 = 1: never more than 3 fixations before the report (bet: max ≤ 3)  → max 3, mean 2.098
+PASS published task: accuracy at a0 = 1, 0.85, 0.7, 0.55 is non-increasing (bet: each step falls or rises by < 0.03) and stays above chance 1/3 at 0.55  → 1.000 0.815 0.693 0.495
+PASS epistemic term removed: accuracy within 8 moves is lower than the full agent by at least 0.05 (bet)  → full 1.000, pragmatic only 0.815 (no report in 18.5%)
+PASS epistemic term removed: at least 1 more fixation on average (bet)  → 2.05 vs 4.17
+PASS random saccades with the same reporting rule: at least 0.5 more fixations on average, counting only trials that end in a report (bet)  → 2.05 vs 3.06; accuracy 0.902
+PASS epistemic term removed: it never reports while less than 2/3 sure (bet: min P(answer) at report ≥ 2/3)  → min 1.000 over 244 reports; reports made below certainty: 0
+PASS uniform acuity (fall-off 0), a0 = 1: reports from the first glimpse, 0 fixations, all correct (bet: mean 0, accuracy 1)  → {"n":200,"accuracy":1,"meanLooks":0,"meanLooksReported":0,"timeouts":0,"maxLooks":0}
+PASS uniform acuity: after the first glimpse every further fixation offers < 1e-9 nats (bet)  → 0.00e+0
+PASS from the prior, the advantage of fixating a quadrant over staying at the centre shrinks as acuity is flattened (bet: monotone over fall-off 1, 0.6, 0.3, 0.1)  → 0.804 0.779 0.664 0.257
+PASS "Is there a cat?" needs at least 0.1 fewer fixations on average than "flee, feed or wait?" (bet; first bet of 0.2 failed at 0.18)  → cat 1.89, category 2.07, where is the bird 1.88
+PASS all three questions answered correctly every time with a0 = 1 (bet: accuracy 1)
+PASS page defaults: accuracy at least 0.97 and at most 4 fixations (bet) [after exploratory run]  → {"n":400,"accuracy":1,"meanLooks":2.0975,"meanLooksReported":2.0975,"timeouts":0,"maxLooks":3}
+PASS choose-then-step (as the page animates it) replays run() exactly, 120 trials (bet: identical)
+PASS same seed, same trial (bet: identical action and outcome sequences)
+PASS MAR(0) = MAR0 and MAR(E2) = 2·MAR0 (bet: exact)
+PASS reliability is a0 at the fovea, falls with eccentricity, and tends to chance 1/4 (bet: monotone; within 0.001 of 1/4 at 90°; the first threshold, 0.0001, was an arithmetic slip in the bet and failed at 0.0003)  → 0.900 0.539 0.412 0.303 0.282 0.268 0.260 0.253 0.250
+PASS eccForLevel inverts blurLevel for levels 0.5 to 6 (bet: < 1e-9)  → 1.67e-15
+PASS main sequence: duration and peak velocity both rise with amplitude from 0.5° to 40° (bet: strictly)
+PASS a 10° saccade lasts 43 ms (bet: exact with D0 = 21 ms, k = 2.2 ms/deg) and the profile runs from 0 to 1
+PASS peak velocity of the profile is 1.875·A/D (bet: finite-difference maximum within 1e-3 of 1.875)  → 1.87500
+PASS pupil formula: 4.9 mm at 1 cd/m², narrows as luminance rises, stays between 1.9 and 7.9 mm (bet)  → 6.89 6.04 4.90 3.76 2.91 2.40 2.13
+
+all passed

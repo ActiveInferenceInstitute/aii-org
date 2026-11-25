@@ -24,22 +24,19 @@
   <title>Scientific Advisory Board — Active Inference Institute</title>
 <link rel="stylesheet" href="../site.css">
 <style>
-/* ═══ SAB PAGE STYLES ═══ */
-.sc { padding: 80px 40px; }
-.si { max-width: 760px; margin: 0 auto; }
-.mc { text-align: center; margin-bottom: 32px; font-size: 13px; color: var(--grey-light); font-family: Georgia, serif; letter-spacing: 1px; text-transform: uppercase; }
-
-.lede { font-size: 1.05rem; color: var(--grey-mid); line-height: 1.8; margin-bottom: 22px; }
-
-.roster-link { margin: 36px 0 28px; }
-.roster-link a { display: inline-block; padding: 14px 32px; border: 1px solid var(--accent); color: var(--accent-deep); text-decoration: none; font-size: 0.95rem; transition: all 0.25s; }
-.roster-link a:hover { background: var(--accent); color: var(--white); }
-
-.roster-note { font-size: 0.95rem; color: var(--grey-mid); line-height: 1.8; }
-.roster-note a { color: var(--accent-deep); text-decoration: none; transition: color 0.2s; }
-.roster-note a:hover { color: var(--accent-light); text-decoration: underline; }
-
-@media (max-width: 768px) { .sc { padding: 60px 20px; } }
+/* roster page only; everything else is the shared aii- system in site.css */
+.sb-two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.sb-role .aii-lead { color: var(--ink); max-width: 30em; }
+.sb-role .aii-prose { margin-top: 22px; max-width: 34em; color: var(--soft); }
+.sb-role .aii-prose p { margin: 0; }
+.sb-roster { background: var(--card); border: 1px solid var(--line); border-top: 1px solid var(--ink); padding: clamp(24px, 3.2vw, 38px); }
+.sb-roster .aii-eyebrow { margin-bottom: 20px; }
+.sb-roster .aii-btn { width: 100%; text-align: center; line-height: 1.3; padding: 14px 18px; display: block; }
+.sb-nw { white-space: nowrap; }
+.sb-note { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.7; color: var(--soft); }
+.sb-note a { color: var(--accent-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
+.sb-note a:hover { color: var(--ink); }
+@media (max-width: 900px) { .sb-two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -47,20 +44,23 @@
 <div id="site-header"></div>
 <main id="main-content" tabindex="-1">
 
-<section class="page-hero">
+<section class="aii-pagehero"><div class="aii-wrap">
+  <span class="aii-eyebrow">Our People</span>
   <h1>Scientific Advisory Board</h1>
   <p>Guiding the Institute's research direction and academic rigour across neuroscience, AI, philosophy, and complex systems.</p>
-</section>
+</div></section>
 
-<section class="sc">
-<div class="si">
-<p class="mc">Current membership</p>
-<p class="lede">The Scientific Advisory Board is a group of external experts who advise the Institute on scientific and technical matters. Its members help guide research priorities, uphold rigour across the Institute's programmes and publications, and connect the Institute to the broader scientific community, complementing the Board of Directors and the Officers.</p>
-<p class="lede">The SAB is re-formed each year. Current membership and the recorded 2022&ndash;2025 cohorts are maintained in the Institute's registry and published on the Institute's structure pages. That published roster is the canonical membership record; this page links it rather than repeating a list that can fall out of step.</p>
-<p class="roster-link"><a href="https://sab.activeinference.institute/" target="_blank" rel="noopener">Current Scientific Advisory Board &rarr;</a></p>
-<p class="roster-note">The Institute welcomes scientists and scholars who can contribute expertise across Active Inference, the Free Energy Principle, and adjacent fields. <a href="https://sabform.activeinference.institute/" target="_blank" rel="noopener">Apply to the SAB &rarr;</a></p>
+<section class="aii-band first"><div class="aii-wrap sb-two">
+<div class="sb-role">
+<p class="aii-lead">The Scientific Advisory Board is a group of external experts who advise the Institute on scientific and technical matters. Its members help guide research priorities, uphold rigour across the Institute's programmes and publications, and connect the Institute to the broader scientific community, complementing the Board of Directors and the Officers.</p>
+<div class="aii-prose"><p>The SAB is re-formed each year. Current membership and the recorded 2022&ndash;2025 cohorts are maintained in the Institute's registry and published on the Institute's structure pages. That published roster is the canonical membership record; this page links it rather than repeating a list that can fall out of step.</p></div>
 </div>
-</section>
+<aside class="sb-roster" aria-labelledby="sb-current">
+<h2 class="aii-eyebrow" id="sb-current">Current membership</h2>
+<p><a class="aii-btn solid" href="https://sab.activeinference.institute/" target="_blank" rel="noopener">Current Scientific Advisory <span class="sb-nw">Board &rarr;</span></a></p>
+<p class="sb-note">The Institute welcomes scientists and scholars who can contribute expertise across Active Inference, the Free Energy Principle, and adjacent fields. <a href="https://sabform.activeinference.institute/" target="_blank" rel="noopener">Apply to the SAB &rarr;</a></p>
+</aside>
+</div></section>
 
 </main>
 <div id="site-footer"></div>

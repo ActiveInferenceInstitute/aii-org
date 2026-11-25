@@ -1,0 +1,95 @@
+PASS model block has no DOM access (bet: no "document", no "getElementById")
+PASS seeded generator replays exactly (bet: identical)
+PASS one: closed-form gradient of surprisal equals finite difference (bet: < 1e-5)  3.95e-10
+PASS one: exp(−ℑ) integrates to 1 by quadrature (bet: |mass − 1| < 1e-4)  1.000000
+PASS one: closed-form covariance equals quadrature (bet: < 1e-3)  5.0000 1.5000 2.5000
+PASS one: entropy ln(2πe)+½ln|Σ| equals −∫p ln p by quadrature (bet: < 1e-4)  4.00152 vs 4.00152
+PASS one: steady state lies inside the dish (bet: mass outside < 1e-4)  2.50e-10
+PASS two: closed-form gradient of surprisal equals finite difference (bet: < 1e-5)  3.39e-10
+PASS two: exp(−ℑ) integrates to 1 by quadrature (bet: |mass − 1| < 1e-4)  1.000000
+PASS two: closed-form covariance equals quadrature (bet: < 1e-3)  8.7600 0.0000 2.0000
+PASS two: steady state lies inside the dish (bet: mass outside < 1e-4)  1.49e-12
+PASS ring: closed-form gradient of surprisal equals finite difference (bet: < 1e-5)  3.52e-9
+PASS ring: exp(−ℑ) integrates to 1 by quadrature (bet: |mass − 1| < 1e-4)  1.000000
+PASS ring: steady state lies inside the dish (bet: mass outside < 1e-4)  6.54e-7
+PASS erf(1) (bet: within 2e-7 of 0.8427007929)
+PASS passive: <|x − x0|²> = 4Γt at t = 5, Γ = 0.8 (bet: within 5%)  16.2839 vs 16.0000
+PASS passive: model reports 4∫Γdt = 16 (bet: < 1e-9)  16.0000000000
+PASS passive: measured bin entropy equals the reflected-Gaussian prediction at t = 0.5, 1, 2, 4 (bet: within 0.04 nats)  t=0.5: 3.119/3.126  t=1: 3.676/3.685  t=2: 4.294/4.304  t=4: 4.925/4.957
+PASS passive: σ² = σ0² + 2Γt (bet: σ² = 8.25 at t = 4, < 1e-9)  8.2500000000
+PASS passive: binned prediction is within 0.03 nats of ln(2πeσ²) once σ² ≥ 4 and the walls are far  4.9566 vs 4.9481
+PASS passive: predicted entropy rises monotonically (bet: true)
+PASS passive with walls: prediction tends to ln 640 = 6.4615 (bet: within 1e-3 once Γt ≈ 304)  6.46147
+PASS passive with walls: measured entropy rises to ln 640 (bet: within 0.06 nats; plug-in bias ≈ −0.027)  6.4370 (bias estimate -0.0266)
+PASS method of images conserves probability (bet: |Σ − 1| < 1e-6)  1.00000000e+0
+PASS same seed: after one step the two modes differ by exactly flow × dt (bet: < 1e-12)  1.32e-15
+PASS same seed: accumulated fluctuations identical in both modes after 201 steps (bet: exactly 0)  0
+PASS self-organising: summed fluctuations still obey <|w|²> = 4Γt (bet: within 12% with 500 particles)  8.5985 vs 8.0400
+PASS OU: Lyapunov equation AΣ + ΣAᵀ = 2Γ holds for every q tried (bet: < 1e-12)  8.88e-16
+PASS OU q=0: Euler scheme's own stationary covariance is within 0.08 of Σ (bet)  5.0050 1.5000 2.5050
+PASS OU q=0: measured stationary covariance equals Σ = [5, 1.5, 2.5] (bet: each entry within 0.12)  5.0038 1.5030 2.5249
+PASS OU q=1: Euler scheme's own stationary covariance is within 0.08 of Σ (bet)  5.0097 1.5037 2.5104
+PASS OU q=1: measured stationary covariance equals Σ = [5, 1.5, 2.5] (bet: each entry within 0.12)  5.0159 1.5005 2.5212
+PASS OU q=3: Euler scheme's own stationary covariance is within 0.08 of Σ (bet)  5.0598 1.5234 2.5416
+PASS OU q=3: measured stationary covariance equals Σ = [5, 1.5, 2.5] (bet: each entry within 0.12)  5.0537 1.5079 2.5338
+PASS OU: covariance unchanged as q goes 0 → 3 (bet: entries differ by < 0.15)  -0.0499 -0.0049 -0.0089
+PASS OU: tripling the noise Γ leaves the stationary covariance at Σ (bet: each entry within 0.15)  4.9929 1.4685 2.5027
+PASS OU: mean turning <x ∧ f> = 2q (bet: |error| < 0.05 + 5% of 2q)  q=0: -0.004  q=1: 2.014  q=3: 6.084
+PASS OU: turning is proportional to q with slope 2 (bet: 2 ± 0.1)  2.029
+PASS OU q=2: angular momentum measured from the paths, <x ∧ Δx>/dt = 2q = 4 (bet: within 0.25)  4.034
+PASS two q=0: histogram of ink matches p* (bet: KL < 0.02 nats)  0.0012
+PASS two q=0: measured entropy equals entropy of binned p* (bet: within 0.05 nats)  4.1714 vs 4.1711
+PASS two q=0: mean turning <x ∧ f> = 2q (bet: within 0.05 + 5% of 2q)  -0.005
+PASS two q=2: histogram of ink matches p* (bet: KL < 0.02 nats)  0.0009
+PASS two q=2: measured entropy equals entropy of binned p* (bet: within 0.05 nats)  4.1812 vs 4.1711
+PASS two q=2: mean turning <x ∧ f> = 2q (bet: within 0.05 + 5% of 2q)  4.044
+PASS ring q=0: histogram of ink matches p* (bet: KL < 0.02 nats)  0.0073
+PASS ring q=0: measured entropy equals entropy of binned p* (bet: within 0.05 nats)  4.9890 vs 4.9939
+PASS ring q=0: mean turning <x ∧ f> = 2q (bet: within 0.05 + 5% of 2q)  0.000
+PASS ring q=2: histogram of ink matches p* (bet: KL < 0.02 nats)  0.0012
+PASS ring q=2: measured entropy equals entropy of binned p* (bet: within 0.05 nats)  4.9945 vs 4.9939
+PASS ring q=2: mean turning <x ∧ f> = 2q (bet: within 0.05 + 5% of 2q)  4.044
+PASS two basins: ink dropped at (5,5) starts in the right-hand basin (bet: < 15% on the left at t = 3)  0.031
+PASS two basins: by t = 150 it is shared between the basins (bet: left fraction 0.5 ± 0.05)  0.495
+PASS reference: h = ln(2πe) + ½ ln|Σ| = 4.0015 (bet: < 1e-4)  4.00152
+PASS OU q=1: ensemble mean of surprisal equals h (bet: within 0.03 nats)  4.0087 vs 4.0015
+PASS OU q=1: measured bin entropy equals entropy of binned p* (bet: within 0.05 nats)  4.0230 vs 4.0306
+PASS binning with unit-area bins shifts the Gaussian entropy by less than 0.05 nats (bet)  0.0291
+PASS OU: surprisal averaged along ONE path for 4000 time units equals h (bet: within 0.1 nats)  3.9675 vs 4.0015
+PASS OU: 64 paths averaged over the 30-unit window agree with h (bet: within 0.15 nats)  4.0635 vs 4.0015 over 30.0
+PASS running-window sum equals a direct mean of the stored window (bet: < 1e-9)  2.66e-15
+PASS self-organising: entropy stays put at t = 20, 40, 60 (bet: spread < 0.06 nats)  4.030 4.017 4.014
+PASS passive: entropy keeps rising and exceeds the self-organising value by > 1.5 nats at t = 60 (bet)  5.901 6.182 6.291
+PASS recovery: switching the flow on in dispersed ink brings entropy back to the steady value (bet: within 0.06 nats after 30 time units)  4.007
+PASS prediction for passive water is withdrawn once the flow has acted (bet: available = false)
+PASS lsSlope recovers a known slope (bet: < 1e-9)
+PASS Fig 3.3: both paths start at (5, 5) (bet: exact)
+PASS Fig 3.3: the two paths receive identical noise; increments differ only by flow × dt (bet: < 1e-12)  2.22e-15
+PASS Fig 3.3 over 200 noise seeds: steady path ends with <|x|²> = tr Σ = 7.5 (bet: within 20%)  6.524
+PASS Fig 3.3 over 200 noise seeds: passive path ends with <|x|²> = 50 + 4ΓT = 210 (bet: within 20%)  208.85
+PASS Fig 3.3 default seed: mean surprisal along the steady path is below that along the passive path (bet: true)  4.260 vs 36.247
+PASS blanket: Σ = Π⁻¹ agrees with Gauss–Jordan (bet: < 1e-12)  4.44e-16
+PASS blanket: Π_ημ = 0 gives exact partial correlation 0 and marginal correlation ≠ 0 (bet: partial = 0, |marginal| > 0.3)  marginal 0.4698
+PASS blanket: conditional mean slopes equal −Π_ηb/Π_ηη = 0.7 and −Π_μb/Π_μμ = 0.6667 (bet: < 1e-12)  0.700000 0.666667
+PASS blanket: synchronisation map slope Σ_ηb/Σ_μb = Π_ηbΠ_μμ/(Π_μbΠ_ηη) = 1.05 (bet: < 1e-12)  1.050000
+PASS blanket: simulated covariance equals Π⁻¹ (bet: each entry within 0.2)  0.100
+PASS blanket: simulated partial correlation of η and μ given b is zero (bet: |r| < 0.07 with 1500 samples)  -0.0081
+PASS blanket: simulated marginal correlation matches the exact value (bet: within 0.06)  0.4879 vs 0.4698
+PASS blanket: binned conditional means lie on the synchronisation map (bet: max deviation < 0.25)  0.234
+PASS blanket: measured map slope (bet: within 0.12 of 1.05)  1.075
+PASS blanket: correlation of the regression residuals equals the partial correlation from the precision matrix (bet: < 1e-9)  2.32e-15
+PASS blanket broken (Π_ημ = 0.3): exact partial correlation −0.3/√1.2 = −0.2739, simulated within 0.07 (bet)  -0.2681
+PASS page has at least two textbook quotations (bet: ≥ 2)  3
+PASS quotation 1 is in the textbook character for character (bet: exact substring)  Left: Path taken by a 2-dimensional random dynamical system …
+PASS quotation 2 is in the textbook character for character (bet: exact substring)  Figure 3.3 shows a very simple example of a system equipped …
+PASS quotation 3 is in the textbook character for character (bet: exact substring)  In brief, a Markov blanket is the set of variables that medi…
+PASS no forbidden words anywhere in the file (bet: none)
+PASS no decorative physics carried over (bet: no "298 K", "10²¹", "thermodynamic entropy")
+PASS no external requests (bet: no http(s) src, no @import, no url(http)
+PASS no exclamation marks in the reading text (bet: none)
+
+all passed
+
+real	20m36.571s
+user	11m55.661s
+sys	0m2.691s

@@ -43,3 +43,57 @@ This directory contains 16 standalone educational simulation HTML files. The pub
 | `human_ai_fep(experiment_only_for_discussion_AICACP).html` | Retained for discussion and not linked from the public catalogue; unlisted is not a privacy boundary |
 
 The public catalogue in [`pages/simulations.html`](../pages/simulations.html) is the source of truth for presented entries. Preserve the 12-main-plus-three-supplemental exposure unless its owner explicitly approves a change. Most files use Canvas 2D; `human_eye.html` also requires working WebGL. No external graphics-library installation is needed. Some simulations request Google Fonts.
+
+## New editions
+
+Each catalogue simulation also has a new edition, listed beside the original on [`pages/simulations.html`](../pages/simulations.html). The originals are unchanged. New editions are single self-contained files with no external requests; each keeps its calculations in a `<script id="model">` block that runs under Node, shows every equation with live values, and lists its sources and what it leaves out.
+
+| Original | New edition | Title |
+|----------|-------------|-------|
+| `Ink.html` | `living_ink_v2.html` | Ink that keeps its form |
+| `Apple-Frog.html` | `apple_frog_v2.html` | Apple or frog? Perception as inference |
+| `fep_surprise.html` | `fep_surprise_v2.html` | The fish that expects its water |
+| `school6.html` | `fish_school_v2.html` | A school with no leader |
+| `fep_tutorial.html` | `fep_tutorial_v2.html` | From beliefs to action: the complete loop |
+| `self_evidencing_tree.html` | `self_evidencing_tree_v2.html` | The self-evidencing tree |
+| `ant_colony.html` | `ant_colony_v2.html` | A trail is a belief written in the ground |
+| `active_inference_network.html` | `active_inference_network_v2.html` | Agents that model one another fall into step |
+| `t_maze_fep.html` | `t_maze_fep_v2.html` | The T-maze: looking before choosing |
+| `hierarchical_blankets.html` | `hierarchical_blankets_v2.html` | Hierarchical Markov blankets |
+| `dopamine_daniel.html` | `dopamine_dial_v2.html` | The dopamine dial: confidence in what to do |
+| `tree_with_quiz.html` | `tree_quiz_v2.html` | Predict, then test: the tree quiz |
+| `cochlea.html` | `cochlea_v2.html` | The cochlea listens |
+| `human_eye.html` | `human_eye_v2.html` | The eye asks questions |
+| `t_maze_crr.html` | `t_maze_learning_v2.html` | T-Maze: learning, habit and reversal |
+
+### The arcade
+
+| File | Game | Idea |
+|------|------|------|
+| `arcade.html` | Front page | Three original games in classic genres |
+| `arcade_maze.html` | Forage | Beliefs about what cannot be seen; the value of looking |
+| `arcade_rally.html` | Rally | Prediction and precision in a bat-and-ball game |
+| `arcade_hill.html` | Hill | Planning over a horizon |
+
+### Kit and tests
+
+- `kit/BRIEF.md` — the rules every new edition follows (content, notation, pedagogy, look, engineering, testing).
+- `kit/shell.template` — the shared page shell and styles.
+- `kit/aif-core.js` — a small library for exact discrete-state active inference, pasted into the discrete pieces.
+- `tests/<name>.test.js` — model checks for each page, with the pass threshold written beside each check; `tests/<name>.output.txt` is the recorded output. Run one with `node simulations/tests/<name>.test.js` from the repository root. Some take several minutes. Checks that failed are kept in the record, and each page says where its model did not do what was expected.
+- `tests/references_ledger.md` — the verification record for every cited work.
+
+New-edition thumbnails are in `assets/v2/`.
+
+### Research in focus
+
+`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site.
+
+### New walk-throughs
+
+| File | Title | Idea |
+|------|-------|------|
+| `perception_flips.html` | The cube that flips | Bistable perception: unexplained evidence accumulates until the percept switches |
+| `tickle.html` | Why you can’t tickle yourself | Sensory attenuation: precision turned down for self-made sensations; force matching and the tickle |
+| `harvester_ants.html` | When to go out | Collective regulation of foraging in red harvester ants; evidence accumulation, water and restraint; an active inference reading labelled as interpretation |
+| `woodlice.html` | Of woodlice and shade | Orthokinesis: speed depends on place, density follows 1/v; surprisal, entropy, and a game of protecting the animals by shaping their world |

@@ -86,9 +86,11 @@
           </div>
         </div>
       </div>
+      <div class="nav-item"><a href="${basePath}pages/simulations.html">Simulations</a></div>
       <div class="nav-item"><a href="${basePath}pages/research.html">Research</a></div>
       <div class="nav-item"><a href="https://symposium.activeinference.institute/" target="_blank" rel="noopener">Symposium</a></div>
       <div class="nav-item"><a href="${basePath}index.html#community">Community</a></div>
+      <div class="nav-item"><a href="https://donate.activeinference.institute/" target="_blank" rel="noopener">Support</a></div>
       <div class="nav-cta-wrap"><a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="nav-cta">Get Involved</a></div>
     </nav>
     <button class="mobile-menu-btn" aria-label="Toggle menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -129,7 +131,9 @@
     </div>
   </div>
   <div class="mobile-nav-section"><a href="https://symposium.activeinference.institute/" target="_blank">Symposium</a></div>
+  <div class="mobile-nav-section"><a href="${basePath}pages/simulations.html">Simulations</a></div>
   <div class="mobile-nav-section"><a href="${basePath}pages/research.html">Research</a></div>
+  <div class="mobile-nav-section"><a href="https://donate.activeinference.institute/" target="_blank" rel="noopener">Support</a></div>
   <div class="mobile-nav-section"><a href="${basePath}index.html#community">Community</a></div>
   <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="mobile-nav-cta">Get Involved</a>
 </nav>`;
@@ -150,6 +154,7 @@
           <li><a href="${basePath}pages/bod.html">Our People</a></li>
           <li><a href="${basePath}pages/history.html">History</a></li>
           <li><a href="https://activeinference.institute/working-groups/" target="_blank">Working Groups</a></li>
+          <li><a href="https://donate.activeinference.institute/" target="_blank" rel="noopener">Support the Institute</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -168,6 +173,7 @@
           <li><a href="https://www.youtube.com/c/ActiveInference" target="_blank">YouTube</a></li>
           <li><a href="https://github.com/ActiveInferenceInstitute" target="_blank">GitHub</a></li>
           <li><a href="https://symposium.activeinference.institute/" target="_blank">Symposium</a></li>
+          <li><a href="https://newsletter.activeinference.institute/" target="_blank" rel="noopener">Newsletter</a></li>
         </ul>
       </div>
     </div>

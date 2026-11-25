@@ -3,1036 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta name="description" content="The Active Inference Institute is a volunteer-led 501(c)(3) nonprofit advancing the Free Energy Principle and Active Inference through open-science education, research, and community.">
   <meta name="author" content="The Active Inference Institute">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Active Inference Institute">
-  <meta property="og:title" content="The Active Inference Institute">
-  <meta property="og:description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta property="og:title" content="Active Inference Institute">
+  <meta property="og:description" content="An open-science institute for adaptive systems across minds, machines, and complex systems.">
   <meta property="og:url" content="https://activeinference.org/">
   <meta property="og:image" content="https://activeinference.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Active Inference Institute">
-  <meta name="twitter:description" content="The Active Inference Institute — an open-science institute for adaptive systems across minds, machines, and complex systems, advancing the Free Energy Principle and Active Inference.">
+  <meta name="twitter:title" content="Active Inference Institute">
+  <meta name="twitter:description" content="An open-science institute for adaptive systems across minds, machines, and complex systems.">
   <meta name="twitter:image" content="https://activeinference.org/assets/og-image.png">
   <link rel="canonical" href="https://activeinference.org/">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <title>The Active Inference Institute</title>
+  <title>Active Inference Institute</title>
   <link rel="stylesheet" href="site.css">
   <style>
-    /* ═══ INDEX PAGE STYLES ═══ */
-    /* ═══ HERO ═══ */
-    .hero { min-height: 100vh; position: relative; overflow: hidden; background: var(--black); }
-    .hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; will-change: opacity; }
-    .hero-content {
-      position: relative; z-index: 10; max-width: 1200px; margin: 0 auto;
-      padding: 180px 40px 100px; display: flex; flex-direction: column;
-      align-items: center; text-align: center; min-height: 100vh; justify-content: center;
-    }
-    .hero-logo-area { margin-bottom: 60px; will-change: opacity; }
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 400;
-      margin-bottom: 28px; line-height: 1.35; max-width: 750px;
-      color: var(--white); transition: color 0.3s ease;
-    }
-    .hero-tagline {
-      font-size: 1.2rem; margin-bottom: 48px; line-height: 1.8;
-      max-width: 640px; color: rgba(255,255,255,0.7); transition: color 0.3s ease;
-    }
-    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .hero .btn-outline {
-      border: 1px solid rgba(255,255,255,0.4); color: var(--white);
-      background: transparent; transition: all 0.3s ease;
-    }
-    .hero .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); }
-    
-
-    /* ═══ STATS ═══ */
-    .stats-section { background: var(--white); padding: 80px 40px; border-bottom: 1px solid var(--grey-border); position: relative; }
-    .stats-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--accent); }
-    .stats-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
-    .stat-item { text-align: center; }
-    .stat-item h3 { font-size: 3rem; font-weight: 400; color: var(--accent); margin-bottom: 10px; letter-spacing: -1px; }
-    .stat-item p { color: var(--grey-mid); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-family: Georgia, 'Times New Roman', serif; }
-
-
-    /* ═══ SECTIONS ═══ (shared rules in site.css) */
-    /* Mission */
-    .mission-section { background: var(--white); }
-    .mission-content { max-width: 750px; margin: 0 auto; text-align: center; }
-    .mission-content p { font-size: 1.2rem; color: var(--grey-mid); margin-bottom: 24px; line-height: 1.85; }
-    .mission-vision {
-      font-size: 1.5rem;
-      color: var(--grey-dark);
-      margin-bottom: 24px;
-      line-height: 1.55;
-      font-style: italic;
-    }
-    
-    .mission-welcome {
-      margin-top: 36px;
-      font-size: 1rem;
-      color: var(--grey-light);
-    }
-
-
-    /* VMO */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /* History */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /* People */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /* Pillars */
-    .pillars-section { background: #f8f8f7; }
-    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .pillar-card { text-align: center; padding: 56px 36px; border: 1px solid var(--grey-border); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); background: #ffffff; position: relative; }
-    .pillar-card::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 3px; background: var(--accent); transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-    .pillar-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
-    .pillar-card:hover::after { width: 60px; }
-    .pillar-card h3 { font-size: 1.4rem; font-weight: 400; margin-bottom: 18px; color: var(--grey-dark); }
-    .pillar-card p { color: var(--grey-mid); font-size: 1rem; line-height: 1.75; }
-    .current-section { background: #ffffff; }
-    .current-link { margin-top: 20px; }
-    .current-link a { color: var(--accent-deep); font-size: 0.95rem; text-decoration: none; transition: color 0.2s; }
-    .current-link a:hover { color: var(--accent-light); text-decoration: underline; }
-
-    /* Programs */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /* Tutorials */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    /* Quote */
-    .quote-section { background: var(--white); padding: 100px 40px; text-align: center; border-top: 1px solid var(--grey-border); position: relative; }
-    .quote-section::before { content: '\201C'; position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-size: 4rem; font-family: Georgia, 'Times New Roman', serif; color: var(--accent); opacity: 0.15; line-height: 1; }
-    .quote-inner { max-width: 800px; margin: 0 auto; }
-    blockquote { font-size: 1.8rem; font-style: italic; color: var(--grey-dark); margin-bottom: 32px; line-height: 1.55; }
-    .quote-author { color: var(--grey-light); font-size: 1rem; }
-    .quote-author strong { color: var(--grey-mid); }
-
-    /* CTA */
-    .cta-section { background: var(--accent); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
-    .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%, rgba(0,0,0,0.05) 100%); pointer-events: none; }
-    .cta-inner { max-width: 700px; margin: 0 auto; position: relative; }
-    .cta-section h2 { font-size: 2.2rem; font-weight: 400; color: var(--white); margin-bottom: 20px; }
-    .cta-section p { color: rgba(255,255,255,0.9); font-size: 1.15rem; margin-bottom: 36px; line-height: 1.7; }
-    .cta-section .btn { background: var(--white); color: var(--accent); padding: 16px 40px; font-size: 15px; }
-    .cta-section .btn:hover { background: var(--grey-pale); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
-
-    /* ═══ RESPONSIVE ═══ */
-    @media (max-width: 1024px) {
-      .stats-inner { grid-template-columns: repeat(2, 1fr); }
-      .pillars-grid { grid-template-columns: 1fr; }
-    }
-      
-      
-      
-      
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      
-      
-      
-    }
-    @media (max-width: 900px) {
-      .header-inner { padding: 0 16px; height: 60px; }
-    }
-    @media (max-width: 768px) {
-      .logo-container canvas { width: 200px !important; height: 32px !important; }
-      .hero { min-height: 100vh; }
-      .hero-content { padding: 100px 20px 60px; min-height: 100vh; }
-      .hero-logo-area { margin-bottom: 40px; transform: scale(0.8); }
-      .hero h1 { font-size: 1.75rem; margin-bottom: 20px; }
-      .hero-tagline { font-size: 1rem; margin-bottom: 36px; }
-      .hero-cta { flex-direction: column; width: 100%; max-width: 280px; }
-      .hero-cta .btn { width: 100%; text-align: center; }
-      .section { padding: 60px 20px; }
-      .section-header h2 { font-size: 1.8rem; }
-      .stats-section { padding: 50px 20px; }
-      .stats-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
-      .stat-item h3 { font-size: 2.2rem; }
-      .pillar-card { padding: 36px 24px; }
-      .pillar-card h3 { font-size: 1.2rem; }
-      
-      
-      
-      
-      
-      blockquote { font-size: 1.3rem; }
-      .cta-section { padding: 60px 20px; }
-      .cta-section h2 { font-size: 1.6rem; }
-      /* footer responsive rules live in site.css */
-      
-      
-      
-      
-    }
-    @media (max-width: 480px) {
-      .stats-inner { grid-template-columns: 1fr; gap: 24px; }
-      .stat-item h3 { font-size: 2.5rem; }
-      .hero h1 { font-size: 1.5rem; }
-      .hero-tagline { font-size: 0.95rem; }
-      .section-header h2 { font-size: 1.5rem; }
-      
-      
-    }
+    /* home page only: the hero. Everything else uses the shared aii- components in site.css */
+    .hp-hero{background:#0a0a0a;color:#faf9f8;position:relative;overflow:hidden;isolation:isolate;text-align:center;padding-top:72px}
+    .hp-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 38%,rgba(180,70,45,.10) 0%,rgba(10,10,10,0) 68%)}
+    #bench{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+    .hp-hero-in{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(48px,6vw,84px)}
+    .hp-lock{height:clamp(190px,21vw,230px);max-width:760px;margin:0 auto;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+    .hp-hero h1{font:400 clamp(26px,3.3vw,40px)/1.24 var(--serif);letter-spacing:-.008em;margin:clamp(10px,1.6vw,20px) auto 16px;max-width:26ch;color:#faf9f8}
+    .hp-hero .hp-sub{font:400 clamp(17px,1.5vw,19.5px)/1.65 var(--serif);color:rgba(250,249,248,.72);max-width:36em;margin:0 auto}
+    .hp-hero .aii-acts{justify-content:center}
+    .hp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .hp-facts div{padding:22px clamp(14px,2.4vw,30px);border-right:1px solid var(--line);font:400 16.5px/1.5 var(--serif);color:var(--soft)}
+    .hp-facts div:last-child{border-right:0}
+    .hp-facts b{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:6px}
+    .hp-what{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,80px);align-items:center}
+    .hp-what figure{margin:0}
+    .hp-what figcaption{margin-top:10px;font:400 13.5px/1.5 var(--sans);color:var(--faint)}
+    .hp-vm .aii-eyebrow{margin-top:clamp(30px,4vw,44px)}
+    .hp-vm .aii-eyebrow:first-child{margin-top:0}
+    .hp-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+    .hp-support>div{padding:clamp(40px,6vw,80px) var(--aii-pad)}
+    .hp-support .join{background:var(--accent);color:#fff}
+    .hp-support .give{background:#0a0a0a;color:#faf9f8}
+    .hp-support h2{font:400 clamp(26px,3.2vw,38px)/1.15 var(--serif);color:inherit}
+    .hp-support p{margin:14px 0 26px;max-width:30em;color:rgba(255,255,255,.88)}
+    .hp-support .inner{max-width:calc(var(--aii-max)/2 - 20px)}
+    .hp-support .join .inner{margin-left:auto}
+    @media (max-width:900px){.hp-what,.hp-support{grid-template-columns:1fr}.hp-support .join .inner{margin-left:0}.hp-facts{grid-template-columns:1fr}.hp-facts div{border-right:0;border-bottom:1px solid var(--line)}.hp-facts div:last-child{border-bottom:0}.hp-hero{padding-top:60px}}
   </style>
 </head>
 <body>
 
 <div id="site-header"></div>
-
-<!-- Hero -->
 <main id="main-content" tabindex="-1">
-<section class="hero">
-  <canvas id="hero-canvas" class="hero-canvas"></canvas>
-  <div class="hero-content">
-    <div class="hero-logo-area"><canvas id="hero-logo" role="img" aria-label="Active Inference Institute logo"></canvas></div>
+
+<section class="hp-hero" id="top">
+  <canvas id="bench" aria-hidden="true"></canvas>
+  <div class="aii-wrap hp-hero-in">
+    <div class="hp-lock" id="lock" role="img" aria-label="Active Inference Institute logo. Established 2020. Act, Serve, Infer."></div>
     <h1>An open-science institute for adaptive systems across minds, machines, and complex systems</h1>
-    <p class="hero-tagline">Advancing the Free Energy Principle and Active Inference - a mathematically principled framework for understanding adaptive behaviour in natural and artificial systems.</p>
-    <div class="hero-cta">
-      <a href="https://www.youtube.com/c/ActiveInference" target="_blank" rel="noopener" class="btn btn-primary">Watch Introduction</a>
-      <a href="#community" class="btn btn-outline">Join the Community</a>
+    <p class="hp-sub">Advancing the Free Energy Principle and Active Inference - a mathematically principled framework for understanding adaptive behaviour in natural and artificial systems.</p>
+    <div class="aii-acts">
+      <a href="https://www.youtube.com/c/ActiveInference" target="_blank" rel="noopener" class="aii-btn solid">Watch Introduction</a>
+      <a href="#community" class="aii-btn on-dark">Join the Community</a>
     </div>
   </div>
 </section>
 
-<!-- Stats -->
-<section class="stats-section">
-  <div class="stats-inner">
-    <div class="stat-item"><h3>7+</h3><p>Textbook Cohorts</p></div>
-    <div class="stat-item"><h3>2,000+</h3><p>Community Members</p></div>
-    <div class="stat-item"><h3>700+</h3><p>Livestreams</p></div>
-    <div class="stat-item"><h3>501(c)(3)</h3><p>Nonprofit</p></div>
+<!-- At a glance: three plain facts about the organisation -->
+<section class="aii-band first tight"><div class="aii-wrap">
+  <div class="hp-facts">
+    <div><b>Who we are</b>A volunteer-led 501(c)(3) nonprofit following open science principles.</div>
+    <div><b>What we work on</b>The accessibility, rigour, and applicability of the Free Energy Principle and Active Inference.</div>
+    <div><b>Who it is for</b>All backgrounds, time zones, and levels of familiarity are welcome.</div>
   </div>
-  <p style="text-align:center; margin-top: 24px; font-size: 11px; color: var(--grey-light); letter-spacing: 0.5px;">Figures as of August 2026</p>
-</section>
+</div></section>
 
-<!-- Mission -->
-<section class="section mission-section" id="about">
-  <div class="section-inner">
-    <div class="mission-content">
-      <p class="section-label">Our Vision</p>
-      <p class="mission-vision">A world where active inference, a framework of adaptive behavior grounded in first principles, is known, taught, and applied across science, engineering, and everyday life.</p>
-      <p class="section-label" style="margin-top: 48px;">Our Mission</p>
+<!-- The Institute in numbers -->
+<section class="aii-band wash" id="numbers"><div class="aii-wrap">
+  <div class="aii-head"><span class="aii-eyebrow">The Institute in numbers</span><h2 class="aii-h2">Six years of open work</h2></div>
+  <div class="aii-stats">
+    <div><b>694</b><span>video sessions</span><small>Livestreams, lectures and recorded courses in the public archive</small></div>
+    <div><b>6</b><span>annual symposia</span><small>The Applied Active Inference Symposium, every year since 2021</small></div>
+    <div><b>9</b><span>textbook cohorts</span><small>Completed on the 2022 textbook; a new cohort is reading <cite>Fundamentals of Active Inference</cite></small></div>
+    <div><b>2,000+</b><span>community members</span><small>Across time zones, on the Institute’s public channels</small></div>
+    <div><b>35</b><span>public repositories</span><small>Open-source code, research materials and learning resources</small></div>
+    <div><b>28</b><span>Institute-hosted projects</span><small>Alongside 39 projects in the wider ecosystem</small></div>
+  </div>
+  <p class="aii-source">Figures from <a href="https://activeinference.institute/" target="_blank" rel="noopener">activeinference.institute</a>, read on 25 November 2026. Community members as of August 2026. The Institute has been a recognised 501(c)(3) nonprofit since 2024.</p>
+</div></section>
+
+<!-- What is active inference -->
+<section class="aii-band" id="what"><div class="aii-wrap hp-what">
+  <div>
+    <span class="aii-eyebrow">New to this?</span>
+    <h2 class="aii-h2">What is active inference?</h2>
+    <p class="aii-lead" style="margin-top:16px">Active Inference connects perception, action, uncertainty, and model-based adaptation.</p>
+    <div class="aii-prose" style="margin-top:18px">
+      <p>It is a mathematically principled framework for understanding adaptive behaviour in natural and artificial systems. The Institute presents it as a shared framework for scientific inquiry, engineering practice, education, and collective sensemaking.</p>
+      <p>The idea is easiest to meet in one small animal. Woodlice gather in damp shade without knowing where it is: they simply move faster in the sun and slower in the shade.</p>
+    </div>
+    <div class="aii-acts"><a class="aii-btn solid" href="simulations/woodlice.html">Start with the woodlice</a><a class="aii-btn" href="pages/education.html">Courses and textbook groups</a></div>
+  </div>
+  <figure>
+    <a class="aii-frame" href="simulations/woodlice.html" style="display:block"><img src="assets/v2/woodlice.jpg" alt="Woodlice on sunlit garden paving beside a piece of bark, from the Institute’s introductory simulation" loading="lazy" width="800" height="500"></a>
+    <figcaption>From “Of woodlice and shade”, one of the Institute’s interactive simulations.</figcaption>
+  </figure>
+</div></section>
+
+<!-- Vision and mission: the agreed wording, unchanged -->
+<section class="aii-band wash" id="about"><div class="aii-wrap aii-two hp-vm">
+  <div>
+    <span class="aii-eyebrow">Our Vision</span>
+    <p class="aii-statement">A world where active inference, a framework of adaptive behavior grounded in first principles, is known, taught, and applied across science, engineering, and everyday life.</p>
+  </div>
+  <div>
+    <span class="aii-eyebrow">Our Mission</span>
+    <div class="aii-prose">
       <p>To translate the science of how natural systems adapt and self-organize, known as active inference, into practical tools, resources, and educational experiences that empower people, communities, and technology to enhance decision making and reduce uncertainty.</p>
-      <p class="mission-welcome">All backgrounds, time zones, and levels of familiarity are welcome. We are a volunteer-led 501(c)(3) nonprofit following open science principles.</p>
+      <p style="color:var(--soft)">All backgrounds, time zones, and levels of familiarity are welcome. We are a volunteer-led 501(c)(3) nonprofit following open science principles.</p>
+      <p><a class="aii-more" href="pages/vision-mission.html">Vision, mission and goals &rarr;</a></p>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- Pillars -->
-<section class="section pillars-section" id="education">
-  <div class="section-inner">
-    <div class="section-header">
-      <p class="section-label">What We Do</p>
-      <h2>Act, Serve, Infer</h2>
-    </div>
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <h3>Accessibility</h3>
-        <p>Reducing barriers through standardized educational resources, open-source tools like RxInfer.jl, and the Active Inference Ontology - creating clear pathways from novice to expert.</p>
-      </div>
-      <div class="pillar-card">
-        <h3>Rigour</h3>
-        <p>Moving beyond demonstration to falsifiable empirical testing. Benchmarking against alternative frameworks, adversarial collaboration, and honest engagement with the theory's scope and limitations.</p>
-      </div>
-      <div class="pillar-card">
-        <h3>Applicability</h3>
-        <p>Bridging simulation to deployment. Grand challenge programs in AI safety, computational psychiatry, and complex ecological systems modeling.</p>
-      </div>
-    </div>
+<!-- What we do -->
+<section class="aii-band" id="education"><div class="aii-wrap">
+  <div class="aii-head"><span class="aii-eyebrow">What We Do</span><h2 class="aii-h2">Act, Serve, Infer</h2></div>
+  <div class="aii-grid c3">
+    <div class="aii-card"><h3>Accessibility</h3><p>Reducing barriers through standardized educational resources, open-source tools like RxInfer.jl, and the Active Inference Ontology - creating clear pathways from novice to expert.</p><p class="aii-go"><a class="aii-more" href="pages/education.html">Education &rarr;</a></p></div>
+    <div class="aii-card"><h3>Rigour</h3><p>Moving beyond demonstration to falsifiable empirical testing. Benchmarking against alternative frameworks, adversarial collaboration, and honest engagement with the theory's scope and limitations.</p><p class="aii-go"><a class="aii-more" href="pages/research.html">Research &rarr;</a></p></div>
+    <div class="aii-card"><h3>Applicability</h3><p>Bridging simulation to deployment. Grand challenge programs in AI safety, computational psychiatry, and complex ecological systems modeling.</p><p class="aii-go"><a class="aii-more" href="pages/tools.html">Tools &rarr;</a></p></div>
   </div>
-</section>
+</div></section>
 
 <!-- Current -->
-<section class="section current-section" id="current">
-  <div class="section-inner">
-    <div class="section-header">
-      <p class="section-label">Current</p>
-      <h2>Working Groups and the 6th Symposium</h2>
-    </div>
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <h3>Working Groups</h3>
-        <p>The Institute proposes open, chartered working groups: one Field Working Group for field-level comparison and a shared assessment method, and domain working groups that pair Active Inference experts with domain practitioners. The draft Charter and Operating Procedures are open for public review.</p>
-        <p class="current-link"><a href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener">Working Groups &rarr;</a></p>
-      </div>
-      <div class="pillar-card">
-        <h3>6th Symposium &middot; 12&ndash;13 November 2026</h3>
-        <p>The 6th Applied Active Inference Symposium runs online and free on 12&ndash;13 November 2026, with the Charter Development Session for the Working Groups. Programme and registration are open to everyone.</p>
-        <p class="current-link"><a href="https://symposium.activeinference.institute/" target="_blank" rel="noopener">Programme and registration &rarr;</a></p>
-      </div>
-      <div class="pillar-card">
-        <h3>Active Inference Journal</h3>
-        <p>The Institute's open-access publishing venue for research, proceedings, and records, including symposium transcripts and the Active Inference Institute and Ecosystem overview.</p>
-        <p class="current-link"><a href="https://activeinferenceinstitute.github.io/ActiveInferenceJournal/" target="_blank" rel="noopener">Journal &rarr;</a></p>
-      </div>
-    </div>
+<section class="aii-band wash" id="current"><div class="aii-wrap">
+  <div class="aii-head split"><div><span class="aii-eyebrow">Current</span><h2 class="aii-h2">Working Groups and the 6th Symposium</h2></div><a class="aii-more" href="https://newsletter.activeinference.institute/" target="_blank" rel="noopener">Monthly newsletter &rarr;</a></div>
+  <div class="aii-grid c3">
+    <div class="aii-card"><span class="aii-tag">Event · November 2026</span><h3>6th Symposium &middot; 12&ndash;13 November 2026</h3><p>The 6th Applied Active Inference Symposium took place online on 12&ndash;13 November 2026. The final 2026 Presenter Program was published on November 21, 2026.</p><p class="aii-go"><a class="aii-more" href="https://www.youtube.com/watch?v=-v4IaFY9MZI" target="_blank" rel="noopener">Day 1 recording &rarr;</a><a class="aii-more" href="https://www.youtube.com/watch?v=ccze9ay8D0o" target="_blank" rel="noopener">Day 2 recording &rarr;</a><a class="aii-more" href="https://zenodo.org/records/24409077" target="_blank" rel="noopener">Presenter Program &rarr;</a></p></div>
+    <div class="aii-card"><span class="aii-tag">Governance</span><h3>Working Groups</h3><p>The Institute proposes open, chartered working groups: one Field Working Group for field-level comparison and a shared assessment method, and domain working groups that pair Active Inference experts with domain practitioners. The draft Charter and Operating Procedures are open for public review.</p><p class="aii-go"><a class="aii-more" href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener">Working Groups &rarr;</a></p></div>
+    <div class="aii-card"><span class="aii-tag">Publishing</span><h3>Active Inference Journal</h3><p>The Institute's open-access publishing venue for research, proceedings, and records, including symposium transcripts and the Active Inference Institute and Ecosystem overview.</p><p class="aii-go"><a class="aii-more" href="https://activeinferenceinstitute.github.io/ActiveInferenceJournal/" target="_blank" rel="noopener">Journal &rarr;</a></p></div>
   </div>
-</section>
+</div></section>
+
+<!-- Simulations: linked from here, housed in their own section of the site -->
+<section class="aii-band" id="simulations"><div class="aii-wrap">
+  <div class="aii-head split"><div><span class="aii-eyebrow">Learn by Doing</span><h2 class="aii-h2">Interactive Simulations</h2><p class="aii-lead">Hands-on demonstrations of the Free Energy Principle and Active Inference, built as companions to the foundational textbook.</p></div><a class="aii-more" href="pages/simulations.html">All simulations &rarr;</a></div>
+  <div class="aii-grid c4">
+    <a class="aii-shot" href="pages/simulations.html#walk-throughs"><img src="assets/v2/woodlice.jpg" alt="" loading="lazy"><div><span class="aii-tag">Beginner</span><b>Of woodlice and shade</b></div></a>
+    <a class="aii-shot" href="pages/simulations.html"><img src="assets/v2/cochlea_v2.jpg" alt="" loading="lazy"><div><span class="aii-tag">Intermediate</span><b>The cochlea listens</b></div></a>
+    <a class="aii-shot" href="pages/simulations.html#walk-throughs"><img src="assets/v2/harvester_ants.jpg" alt="" loading="lazy"><div><span class="aii-tag">Intermediate</span><b>When to go out</b></div></a>
+    <a class="aii-shot" href="pages/simulations.html"><img src="assets/v2/t_maze_fep_v2.jpg" alt="" loading="lazy"><div><span class="aii-tag">Advanced</span><b>The T-maze</b></div></a>
+  </div>
+</div></section>
 
 <!-- Quote -->
-<section class="quote-section">
-  <div class="quote-inner">
-    <blockquote>"The brain is fundamentally an inference machine, trying to predict its sensory inputs."</blockquote>
-    <p class="quote-author"><strong>Karl Friston FRS</strong><br>Scientific Director, Wellcome Centre for Human Neuroimaging<br>Member, <a href="pages/sab.html" style="color: inherit;">Scientific Advisory Board</a></p>
-  </div>
-</section>
+<section class="aii-band wash"><div class="aii-wrap aii-quote">
+  <blockquote>"The brain is fundamentally an inference machine, trying to predict its sensory inputs."</blockquote>
+  <p><strong>Karl Friston FRS</strong><br>Scientific Director, Wellcome Centre for Human Neuroimaging<br>Member, <a href="pages/sab.html" style="color:inherit">Scientific Advisory Board</a></p>
+</div></section>
 
-<!-- CTA -->
-<section class="cta-section" id="community">
-  <div class="cta-inner">
+<!-- Join and support -->
+<section class="hp-support" id="community">
+  <div class="join"><div class="inner">
     <h2>Join the Ecosystem</h2>
     <p>Whether you are a neuroscientist, AI researcher, philosopher, engineer, or simply curious - there is a place for you here.</p>
-    <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="btn">Get Started</a>
-  </div>
+    <a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="aii-btn on-accent">Get Started</a>
+  </div></div>
+  <div class="give"><div class="inner">
+    <h2>Support the Institute</h2>
+    <p>Support open education, research and community infrastructure through the Institute's public donation pathway.</p>
+    <a href="https://donate.activeinference.institute/" target="_blank" rel="noopener" class="aii-btn on-dark">Donate</a>
+  </div></div>
 </section>
 
-<!-- Footer -->
-
 </main>
-
 <div id="site-footer"></div>
 
+<script id="model">
+/* BENCH: a glass prism, computed. No drawing, no DOM; runs under Node.
+   Refractive index from the Sellmeier equation, n²(λ) = 1 + Σ B_k λ² / (λ² − C_k), λ in micrometres (Schott catalogue constants).
+   Refraction by Snell's law in vector form at each face. Colour of each wavelength from the CIE 1931 observer
+   (analytic fits of Wyman, Sloan & Shirley 2013) converted to sRGB. Fresnel reflection losses are left out. */
+const BENCH = (() => {
+  const GLASS = {
+    flint: { name: 'dense flint, SF11', B: [1.73759695, 0.313747346, 1.89878101], C: [0.013188707, 0.0623068142, 155.23629] },
+    crown: { name: 'crown, BK7', B: [1.03961212, 0.231792344, 1.01046945], C: [0.00600069867, 0.0200179144, 103.560653] }
+  };
+  const APEX = Math.PI / 3, DEG = 180 / Math.PI;
+  const index = (glass, nm) => { const g = GLASS[glass], l2 = (nm / 1000) ** 2; let s = 1; for (let k = 0; k < 3; k++) s += g.B[k] * l2 / (l2 - g.C[k]); return Math.sqrt(s); };
+  /* scalar textbook form: deviation of a ray meeting the first face at incidence i (radians); null if trapped by total internal reflection */
+  const deviation = (n, i) => { const r1 = Math.asin(Math.sin(i) / n), r2 = APEX - r1, s = n * Math.sin(r2); return s > 1 || r2 < 0 ? null : i + Math.asin(s) - APEX; };
+  const minDeviation = n => 2 * Math.asin(n * Math.sin(APEX / 2)) - APEX;          /* reached when the ray inside runs parallel to the base */
+  const minIncidence = n => Math.asin(n * Math.sin(APEX / 2));
+  const trapIncidence = n => { const rc = Math.asin(1 / n), r1 = APEX - rc; return r1 <= 0 ? 0 : Math.asin(Math.min(1, n * Math.sin(r1))); }; /* below this the ray cannot leave the second face */
+  /* vector optics */
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], unit = a => { const m = Math.hypot(a[0], a[1]); return [a[0] / m, a[1] / m]; };
+  const rot = (a, t) => [a[0] * Math.cos(t) - a[1] * Math.sin(t), a[0] * Math.sin(t) + a[1] * Math.cos(t)];
+  /* d: unit direction of travel; nrm: unit normal pointing against d; eta = n_from / n_to */
+  const refract = (d, nrm, eta) => { const c = -dot(nrm, d), k = 1 - eta * eta * (1 - c * c); if (k < 0) return null; const f = eta * c - Math.sqrt(k); return [eta * d[0] + f * nrm[0], eta * d[1] + f * nrm[1]]; };
+  /* an equilateral prism of side s: V[0], V[1] the base corners, V[2] the apex; turned by `turn` about its centroid at `at` */
+  const prism = (s, at = [0, 0], turn = 0) => { const h = s * Math.sqrt(3) / 2; return [[-s / 2, -h / 3], [s / 2, -h / 3], [0, 2 * h / 3]].map(v => { const r = rot(v, turn); return [r[0] + at[0], r[1] + at[1]]; }); };
+  const outward = (a, b, c) => { const e = sub(b, a); let n = unit([e[1], -e[0]]); if (dot(n, sub(c, a)) > 0) n = [-n[0], -n[1]]; return n; };
+  const hit = (p, d, a, b) => { const e = sub(b, a), den = d[0] * e[1] - d[1] * e[0]; if (Math.abs(den) < 1e-12) return null; const w = sub(a, p), t = (w[0] * e[1] - w[1] * e[0]) / den, u = (w[0] * d[1] - w[1] * d[0]) / den; return t > 1e-9 && u >= -1e-9 && u <= 1 + 1e-9 ? { t, p: [p[0] + d[0] * t, p[1] + d[1] * t] } : null; };
+  /* trace one ray of index n entering the face V0–V2 at its midpoint with incidence i; returns points and directions */
+  function trace(V, n, i) {
+    const N1 = outward(V[0], V[2], V[1]), E = [(V[0][0] + V[2][0]) / 2, (V[0][1] + V[2][1]) / 2];
+    const side = dot(rot([-N1[0], -N1[1]], i), sub(V[2], V[0])) > 0 ? 1 : -1;      /* travelling up the face, from the base side towards the apex, as in the textbook figure */
+    const din = rot([-N1[0], -N1[1]], side * i), inside = refract(din, N1, 1 / n);
+    const out = { enter: E, din, inside, exit: null, dout: null, state: 'trapped' };
+    const h2 = hit(E, inside, V[2], V[1]), hb = hit(E, inside, V[0], V[1]);
+    if (hb && (!h2 || hb.t < h2.t)) { out.exit = hb.p; out.state = 'base'; return out; }
+    if (!h2) return out;
+    out.exit = h2.p; const N2 = outward(V[2], V[1], V[0]), d = refract(inside, [-N2[0], -N2[1]], n);
+    if (d) { out.dout = d; out.state = 'out'; out.deviation = Math.acos(Math.max(-1, Math.min(1, dot(din, d)))); }
+    return out;
+  }
+  /* CIE 1931 colour-matching functions, Wyman et al. (2013) multi-lobe fits; then XYZ → linear sRGB (D65) */
+  const lobe = (x, mu, s1, s2) => { const t = (x - mu) / (x < mu ? s1 : s2); return Math.exp(-0.5 * t * t); };
+  const xyz = nm => [1.056 * lobe(nm, 599.8, 37.9, 31.0) + 0.362 * lobe(nm, 442.0, 16.0, 26.7) - 0.065 * lobe(nm, 501.1, 20.4, 26.2),
+    0.821 * lobe(nm, 568.8, 46.9, 40.5) + 0.286 * lobe(nm, 530.9, 16.3, 31.1), 1.217 * lobe(nm, 437.0, 11.8, 36.0) + 0.681 * lobe(nm, 459.0, 26.0, 13.8)];
+  const linear = nm => { const [X, Y, Z] = xyz(nm); return [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.2040 * Y + 1.0570 * Z]; };
+  /* a displayable colour: out-of-gamut wavelengths are brought in by adding white, then scaled; `y` is its luminance weight */
+  const colour = nm => { let c = linear(nm); const lo = Math.min(...c); if (lo < 0) c = c.map(v => v - lo); const hi = Math.max(...c, 1e-9), y = xyz(nm)[1];
+    return { rgb: c.map(v => Math.round(255 * Math.pow(v / hi, 1 / 2.2))), y }; };
+  const WAVES = Array.from({ length: 49 }, (_, k) => 400 + k * 6.25);               /* 400 … 700 nm */
+  return { GLASS, APEX, DEG, index, deviation, minDeviation, minIncidence, trapIncidence, refract, prism, trace, rot, xyz, linear, colour, WAVES };
+})();
+if (typeof module !== 'undefined') module.exports = BENCH;
+</script>
 <script>
-// ═══════════════════════════════════════════════════════════════════════════
-// LIVING BACKGROUND
-// ═══════════════════════════════════════════════════════════════════════════
+/* VIEW. The Institute's mark is drawn once and stays still. A triple click on it lets a beam of white light
+   through a glass prism for a few seconds: computed by BENCH, drawn faintly, then gone. No sound. */
+(() => {
+  const B = BENCH, D = B.DEG, hero = document.getElementById('top'), cv = document.getElementById('bench'), g = cv.getContext('2d'), lock = document.getElementById('lock');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, BREATH = Math.PI * Math.PI;
+  const lk = document.createElement('canvas'), lg = lk.getContext('2d'); lk.setAttribute('aria-hidden', 'true'); lk.style.cssText = 'display:block;width:100%;height:100%'; lock.appendChild(lk);
+  const PHI = 1.618033988749895; let X0 = 0, Y0 = 0, LW = 0, LH = 0, visible = true;
+  const COL = B.WAVES.map(nm => B.colour(nm));
+  let W = 0, H = 0, dpr = 1, L = null, V = null, eggStart = -1, raf = 0;
+  const HOLD = 14, IN = 2.2, OUT = 3.5;                                           /* seconds: how long the light stays, and its fades */
 
-const PI = Math.PI, TAU = PI * 2;
-const φ = 1.618033988749895;
-const ψ = 0.618033988749895;
-const BREATH = PI * PI; // ~10 second cycle
-const Ω = 1 / TAU;
-
-// ═══ HERO BACKGROUND CANVAS ═══
-const heroCanvas = document.getElementById('hero-canvas');
-const heroCtx = heroCanvas.getContext('2d');
-const heroSection = document.querySelector('.hero');
-
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let heroVisible = true;
-
-function resizeHeroCanvas() {
-  const D = Math.min(devicePixelRatio || 1, 2);
-  const W = heroSection.offsetWidth;
-  const H = heroSection.offsetHeight;
-  heroCanvas.width = W * D;
-  heroCanvas.height = H * D;
-  heroCanvas.style.width = W + 'px';
-  heroCanvas.style.height = H + 'px';
-  heroCtx.setTransform(1, 0, 0, 1, 0, 0);
-  heroCtx.scale(D, D);
-}
-resizeHeroCanvas();
-window.addEventListener('resize', resizeHeroCanvas);
-
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; },
-    { threshold: 0.05 }).observe(heroSection);
-}
-
-// Subtle gradient waves - breath rhythm
-function drawBreathWaves(ctx, t, W, H) {
-  const breathPhase = (t % BREATH) / BREATH;
-  const breathAmp = Math.sin(breathPhase * TAU) * 0.5 + 0.5;
-  
-  // Very subtle radial gradient that pulses - warm tones
-  const gradient = ctx.createRadialGradient(
-    W * 0.5, H * 0.4, 0,
-    W * 0.5, H * 0.4, W * 0.8
-  );
-  
-  const intensity = 0.025 + breathAmp * 0.015;
-  gradient.addColorStop(0, `rgba(180, 70, 45, ${intensity})`);
-  gradient.addColorStop(0.5, `rgba(100, 50, 40, ${intensity * 0.5})`);
-  gradient.addColorStop(1, 'rgba(13, 13, 13, 0)');
-  
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, W, H);
-}
-
-let heroT = 0;
-let heroBgRunning = false;
-
-function animateHeroBackground() {
-  if (document.hidden || !heroVisible) { heroBgRunning = false; return; }
-  const W = heroSection.offsetWidth;
-  const H = heroSection.offsetHeight;
-  
-  heroT += 0.016;
-  
-  // Clear with deep background
-  heroCtx.fillStyle = '#0d0d0d';
-  heroCtx.fillRect(0, 0, W, H);
-  
-  // Subtle breath waves only - no particles
-  drawBreathWaves(heroCtx, heroT, W, H);
-  
-  requestAnimationFrame(animateHeroBackground);
-}
-
-function startHeroBg() {
-  if (heroBgRunning) return;
-  heroBgRunning = true;
-  requestAnimationFrame(animateHeroBackground);
-}
-
-startHeroBg();
-document.addEventListener('visibilitychange', startHeroBg);
-if ('IntersectionObserver' in window) {} // heroVisible observer above gates the loop
-
-// ═══ HERO LOGO ═══
-const heroLogoCanvas = document.getElementById('hero-logo');
-const hlCtx = heroLogoCanvas.getContext('2d');
-
-// Mobile detection and responsive sizing
-function isMobile() {
-  return window.innerWidth <= 768;
-}
-
-let HLW, HLH, CX, CY, sc, TX_OFFSET, FONT_MAIN, FONT_EST, FONT_ASI;
-
-function calculateLogoDimensions() {
-  const mobile = isMobile();
-  HLW = mobile ? Math.min(360, window.innerWidth - 40) : 600;
-  HLH = mobile ? 280 : 200;
-  
-  // Mobile: center the pi symbol, stack text below
-  // Desktop: pi on left, text to right
-  if (mobile) {
-    CX = HLW / 2;
-    CY = 70;
-    sc = 55;
-    TX_OFFSET = 0; // Text centered below
-    FONT_MAIN = 28;
-    FONT_EST = 13;
-    FONT_ASI = 15;
-  } else {
-    CX = 90;
-    CY = HLH / 2 + 10;
-    sc = 70;
-    TX_OFFSET = CX + 55;
-    FONT_MAIN = 38;
-    FONT_EST = 15;
-    FONT_ASI = 18;
+  function pi(c, cx, cy, s) {
+    c.beginPath(); c.moveTo(cx - .52 * s, cy - .28 * s); c.quadraticCurveTo(cx - .50 * s, cy - .42 * s, cx - .38 * s, cy - .44 * s); c.bezierCurveTo(cx - .15 * s, cy - .45 * s, cx + .25 * s, cy - .44 * s, cx + .42 * s, cy - .44 * s);
+    c.quadraticCurveTo(cx + .54 * s, cy - .43 * s, cx + .56 * s, cy - .30 * s); c.quadraticCurveTo(cx + .50 * s, cy - .36 * s, cx + .38 * s, cy - .36 * s); c.lineTo(cx - .32 * s, cy - .36 * s); c.quadraticCurveTo(cx - .44 * s, cy - .36 * s, cx - .52 * s, cy - .28 * s); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(cx - .18 * s, cy - .36 * s); c.lineTo(cx - .06 * s, cy - .36 * s); c.bezierCurveTo(cx - .12 * s, cy - .18 * s, cx - .22 * s, cy + .05 * s, cx - .26 * s, cy + .22 * s); c.bezierCurveTo(cx - .28 * s, cy + .32 * s, cx - .30 * s, cy + .48 * s, cx - .26 * s, cy + .58 * s);
+    c.quadraticCurveTo(cx - .30 * s, cy + .66 * s, cx - .36 * s, cy + .62 * s); c.bezierCurveTo(cx - .43 * s, cy + .58 * s, cx - .46 * s, cy + .50 * s, cx - .42 * s, cy + .38 * s); c.bezierCurveTo(cx - .36 * s, cy + .12 * s, cx - .22 * s, cy - .12 * s, cx - .18 * s, cy - .36 * s); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(cx + .22 * s, cy - .36 * s); c.lineTo(cx + .32 * s, cy - .36 * s); c.bezierCurveTo(cx + .28 * s, cy - .16 * s, cx + .22 * s, cy + .02 * s, cx + .20 * s, cy + .18 * s); c.bezierCurveTo(cx + .18 * s, cy + .32 * s, cx + .20 * s, cy + .46 * s, cx + .26 * s, cy + .56 * s);
+    c.quadraticCurveTo(cx + .24 * s, cy + .65 * s, cx + .18 * s, cy + .62 * s); c.bezierCurveTo(cx + .10 * s, cy + .60 * s, cx + .06 * s, cy + .52 * s, cx + .10 * s, cy + .38 * s); c.bezierCurveTo(cx + .14 * s, cy + .12 * s, cx + .18 * s, cy - .12 * s, cx + .22 * s, cy - .36 * s); c.closePath(); c.fill();
   }
-}
+  const mini = (c, x, y, s, tilt) => { c.save(); c.translate(x, y); c.rotate(tilt); pi(c, 0, 0, s); c.restore(); };
 
-function resizeHeroLogo() {
-  calculateLogoDimensions();
-  const D = devicePixelRatio || 1;
-  heroLogoCanvas.width = HLW * D;
-  heroLogoCanvas.height = HLH * D;
-  heroLogoCanvas.style.width = HLW + 'px';
-  heroLogoCanvas.style.height = HLH + 'px';
-  hlCtx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
-  hlCtx.scale(D, D);
-}
-
-resizeHeroLogo();
-window.addEventListener('resize', () => { resizeHeroLogo(); if (REDUCED) drawHeroLogoStatic(); });
-
-// ═══ DIEGETIC AUDIO SYSTEM ═══
-// Sonifies the visual events: prism flash, spectral dispersion, breath
-let audioCtx = null;
-let audioEnabled = false;
-let lastSoundPhase = -1;
-
-function initAudio() {
-  if (audioCtx) return;
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-}
-
-// Prism: white noise burst → filtered sweep (light hitting prism)
-function playPrismHit() {
-  if (!audioCtx || !audioEnabled) return;
-  const now = audioCtx.currentTime;
-  
-  // Noise burst
-  const bufferSize = audioCtx.sampleRate * 0.15;
-  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+  function layout() {
+    const hr = hero.getBoundingClientRect(), r = lock.getBoundingClientRect(); W = Math.round(hr.width); H = Math.round(hr.height); dpr = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const x0 = r.left - hr.left, y0 = r.top - hr.top, h = r.height, w = r.width, wide = w >= 560; X0 = x0; Y0 = y0; LW = w; LH = h; lk.width = Math.round(w * dpr); lk.height = Math.round(h * dpr);
+    if (wide) { const sc = h * .40, fs = h * .22, cy = y0 + h * .46; lg.font = `600 ${fs}px Georgia,"Times New Roman",Times,serif`; const tw = lg.measureText('Active Inference').width, total = sc * 1.35 + tw, cx = x0 + (w - total) / 2 + sc * .56, tx = cx + sc * .80;
+      L = { wide, s: h * .34, P: [cx - sc * 1.55, cy - h * .04], cx, cy: cy + h * .02, sc, tx, fs, y1: cy - fs * .52, y2: cy + fs * .58, ya: cy + fs * 1.78, fa: fs * .46, fe: fs * .40, aim: [tx + tw * .62, cy] };
+    } else { const sc = Math.min(58, w * .16), fs = Math.min(31, w * .084); lg.font = `600 ${fs}px Georgia,"Times New Roman",Times,serif`; const tw = lg.measureText('Active Inference').width, total = sc * 1.3 + tw, cx = x0 + (w - total) / 2 + sc * .56, cy = y0 + h * .56, tx = cx + sc * .80;
+      L = { wide, s: Math.min(60, w * .16), P: [x0 + w * .10, y0 + h * .13], cx, cy, sc, tx, fs, y1: cy - fs * .50, y2: cy + fs * .62, ya: cy + fs * 1.9, fa: fs * .54, fe: fs * .46, aim: [x0 + w, y0 + h * .30] }; }
+    const n = B.index('flint', 550), t0 = B.trace(B.prism(L.s, L.P, 0), n, B.minIncidence(n));
+    V = B.prism(L.s, L.P, Math.atan2(L.aim[1] - t0.exit[1], L.aim[0] - t0.exit[0]) - Math.atan2(t0.dout[1], t0.dout[0]));
+    paint(performance.now());
   }
-  
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = buffer;
-  
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(2000, now);
-  filter.frequency.exponentialRampToValueAtTime(8000, now + 0.1);
-  filter.Q.value = 2;
-  
-  const gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(0.15, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-  
-  noise.connect(filter).connect(gain).connect(audioCtx.destination);
-  noise.start(now);
-}
 
-// Spectral dispersion: ascending harmonic series (ROYGBIV frequencies)
-function playSpectralSweep() {
-  if (!audioCtx || !audioEnabled) return;
-  const now = audioCtx.currentTime;
-  
-  // Frequencies mapped to visible spectrum (Red=low, Violet=high)
-  const freqs = [220, 277, 330, 392, 494, 587, 698]; // A3 to F5 (roughly)
-  
-  freqs.forEach((freq, i) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    
-    const delay = i * 0.08;
-    const attack = 0.05;
-    const decay = 0.4;
-    
-    gain.gain.setValueAtTime(0, now + delay);
-    gain.gain.linearRampToValueAtTime(0.08, now + delay + attack);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + attack + decay);
-    
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(now + delay);
-    osc.stop(now + delay + attack + decay + 0.1);
-  });
-}
-
-// Text shimmer: soft granular texture
-function playTextShimmer() {
-  if (!audioCtx || !audioEnabled) return;
-  const now = audioCtx.currentTime;
-  
-  for (let i = 0; i < 12; i++) {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    
-    osc.type = 'sine';
-    osc.frequency.value = 800 + Math.random() * 1200;
-    
-    const delay = i * 0.06 + Math.random() * 0.03;
-    gain.gain.setValueAtTime(0, now + delay);
-    gain.gain.linearRampToValueAtTime(0.025, now + delay + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.15);
-    
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(now + delay);
-    osc.stop(now + delay + 0.2);
+  function fan(c, rays, a, onText) {
+    c.save(); c.globalCompositeOperation = onText ? 'source-atop' : 'lighter'; c.lineCap = 'round'; const len = Math.hypot(W, H);
+    for (let k = 0; k < rays.length; k++) { const r = rays[k]; if (r.state !== 'out') continue; let [R, G, Bl] = COL[k].rgb; const w = .35 + .65 * Math.sqrt(COL[k].y);
+      if (onText) { const p = v => Math.round(v + (255 - v) * .5); R = p(R); G = p(G); Bl = p(Bl); }
+      const gr = c.createLinearGradient(r.exit[0], r.exit[1], r.exit[0] + r.dout[0] * len * .7, r.exit[1] + r.dout[1] * len * .7), q = onText ? .24 * a : .15 * w * a;
+      gr.addColorStop(0, `rgba(${R},${G},${Bl},${q})`); gr.addColorStop(.5, `rgba(${R},${G},${Bl},${q * .45})`); gr.addColorStop(1, `rgba(${R},${G},${Bl},0)`);
+      c.strokeStyle = gr; c.lineWidth = onText ? 6 : 1.6; c.beginPath(); c.moveTo(r.exit[0], r.exit[1]); c.lineTo(r.exit[0] + r.dout[0] * len, r.exit[1] + r.dout[1] * len); c.stroke();
+      if (!onText) { c.globalAlpha = .10; c.lineWidth = 11; c.stroke(); c.globalAlpha = 1; } }
+    c.restore();
   }
-}
 
-// Breath tone: gentle sine pad that swells
-function playBreathTone(phase) {
-  if (!audioCtx || !audioEnabled) return;
-  const now = audioCtx.currentTime;
-  
-  const fundamental = 110; // A2
-  const harmonics = [1, 2, 3, 5];
-  
-  harmonics.forEach((h, i) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    
-    osc.type = 'sine';
-    osc.frequency.value = fundamental * h;
-    
-    const amp = 0.04 / (i + 1);
-    gain.gain.setValueAtTime(amp * phase, now);
-    gain.gain.linearRampToValueAtTime(amp * 0.3, now + 0.5);
-    
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.6);
-  });
-}
-
-// Triple-click to replay with sound
-let clickCount = 0;
-let clickTimer = null;
-
-heroLogoCanvas.addEventListener('click', () => {
-  clickCount++;
-  
-  if (clickTimer) clearTimeout(clickTimer);
-  
-  clickTimer = setTimeout(() => {
-    if (clickCount >= 3) {
-      // Triple click - replay with sound
-      initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      audioEnabled = true;
-      logoT = 0;
-      lastSoundPhase = -1;
-    }
-    clickCount = 0;
-  }, 300);
-});
-
-heroLogoCanvas.style.cursor = 'pointer';
-heroLogoCanvas.title = 'Triple-click to replay with sound';
-
-let logoT = 0;
-let logoRunning = false;
-let logoSettled = false; // true once intro (flash + wave) is complete
-
-function drawHeroLogo() {
-  if (document.hidden || !heroVisible) { logoRunning = false; return; }
-  hlCtx.clearRect(0, 0, HLW, HLH);
-  logoT += 0.016;
-  
-  const mobile = isMobile();
-  
-  // ═══ PHASE DYNAMICS ═══
-  const ξ = logoT * ψ;                           // Phase accumulation  
-  const β = (logoT % BREATH) / BREATH;           // Breath cycle
-  const breathMod = Math.sin(β * TAU);
-  const C = Math.min(1, logoT * 0.3);            // Animation progress
-  const Cs = C * C * (3 - 2 * C);                // Smoothstep transfer function
-  
-  // ═══ PRISM FLASH → TEXT WAVE ═══
-  const T1 = 1.8, T2 = 2.5;                      // Flash duration, wave duration
-  const pFlash = Math.min(1, logoT / T1);
-  const pWave = Math.max(0, (logoT - 1.2) / T2);
-  
-  // ═══ SOUND TRIGGERS ═══
-  if (audioEnabled) {
-    // Prism hit at start
-    if (lastSoundPhase < 0 && logoT > 0.1) {
-      playPrismHit();
-      lastSoundPhase = 0;
-    }
-    // Spectral dispersion
-    if (lastSoundPhase < 1 && pFlash > 0.3) {
-      playSpectralSweep();
-      lastSoundPhase = 1;
-    }
-    // Text shimmer
-    if (lastSoundPhase < 2 && pWave > 0.1) {
-      playTextShimmer();
-      lastSoundPhase = 2;
-    }
-    // First breath tone after animation completes, then disable further sounds
-    if (lastSoundPhase === 2 && Cs > 0.9) {
-      playBreathTone(0.7);
-      lastSoundPhase = 3;
-      // Disable audio after intro sequence
-      setTimeout(() => { audioEnabled = false; }, 600);
-    }
+  function paint(tm) {
+    const e = eggStart < 0 ? -1 : Math.max(0, (tm - eggStart) / 1000), a = e < 0 ? 0 : Math.max(0, Math.min(1, e / IN, (HOLD - e) / OUT));
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    let rays = null;
+    if (a > 0) { const c0 = B.minIncidence(B.index('flint', 550)) * D, i = (c0 + (still ? 0 : 4.5 * Math.sin(e * 2 * Math.PI / BREATH))) / D; rays = B.WAVES.map(nm => B.trace(V, B.index('flint', nm), i));
+      const mid = rays[24], E = mid.enter, far = Math.hypot(W, H);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; const bd = g.createLinearGradient(E[0] - mid.din[0] * far * .4, E[1] - mid.din[1] * far * .4, E[0], E[1]); bd.addColorStop(0, 'rgba(255,255,255,0)'); bd.addColorStop(1, `rgba(255,255,255,${.45 * a})`);
+      g.strokeStyle = bd; g.lineWidth = 1.4; g.beginPath(); g.moveTo(E[0] - mid.din[0] * far, E[1] - mid.din[1] * far); g.lineTo(E[0], E[1]); g.stroke(); g.restore();
+      g.beginPath(); g.moveTo(V[0][0], V[0][1]); g.lineTo(V[1][0], V[1][1]); g.lineTo(V[2][0], V[2][1]); g.closePath(); g.fillStyle = `rgba(200,222,240,${.07 * a})`; g.fill(); g.strokeStyle = `rgba(240,246,250,${.42 * a})`; g.lineWidth = 1; g.lineJoin = 'round'; g.stroke();
+      g.save(); g.globalCompositeOperation = 'lighter'; g.lineWidth = 1; for (let k = 0; k < rays.length; k += 3) { const r = rays[k]; if (!r.exit) continue; const [R, G, Bl] = COL[k].rgb; g.strokeStyle = `rgba(${R},${G},${Bl},${.16 * a})`; g.beginPath(); g.moveTo(r.enter[0], r.enter[1]); g.lineTo(r.exit[0], r.exit[1]); g.stroke(); } g.restore();
+      fan(g, rays, a, false); }
+    lg.setTransform(dpr, 0, 0, dpr, -X0 * dpr, -Y0 * dpr); lg.clearRect(X0, Y0, LW, LH); lg.fillStyle = '#fff';
+    /* the dance, as in the original logo: the mark breathes on a π² second cycle and the two small figures bob in turn */
+    const ts = tm / 1000, br = still ? 0 : Math.sin(ts * 2 * Math.PI / BREATH), bob = still ? 0 : Math.sin(ts * PHI * .8) * L.sc * .0215, sway = still ? 0 : Math.sin(ts * PHI * .8) * .05;
+    lg.save(); lg.translate(L.cx, L.cy); lg.scale(1 + br * .012, 1 + br * .012); pi(lg, 0, 0, L.sc); lg.restore();
+    mini(lg, L.cx - L.sc * .115, L.cy - L.sc * .555 - bob, L.sc * .16, -.3 + sway); mini(lg, L.cx + L.sc * .143, L.cy - L.sc * .555 + bob, L.sc * .16, .35 - sway);
+    lg.textBaseline = 'middle'; lg.textAlign = 'left'; lg.font = `600 ${L.fs}px Georgia,"Times New Roman",Times,serif`; lg.fillText('Active Inference', L.tx, L.y1); lg.fillText('Institute', L.tx, L.y2);
+    const wI = lg.measureText('Institute').width; lg.font = `600 ${L.fa}px Georgia,"Times New Roman",Times,serif`; lg.fillStyle = 'rgba(255,255,255,.9)';
+    const ax = L.tx + L.fs * .3; lg.fillText('Act', ax, L.ya); const w1 = lg.measureText('Act').width, gap = L.fa * 1.5; lg.fillText('Serve', ax + w1 + gap, L.ya); const w2 = lg.measureText('Serve').width; lg.fillText('Infer', ax + w1 + w2 + gap * 2, L.ya);
+    lg.fillStyle = 'rgba(255,255,255,.5)'; lg.textAlign = 'center'; lg.fillText('·', ax + w1 + gap / 2, L.ya); lg.fillText('·', ax + w1 + w2 + gap * 1.5, L.ya);
+    if (rays) fan(lg, rays, a, true);
+    lg.textAlign = 'left'; lg.font = `italic ${L.fe}px Georgia,"Times New Roman",Times,serif`; lg.fillStyle = 'rgba(201,162,39,.9)'; lg.fillText('Est. 2020', L.tx + wI + L.fs * .42, L.y2 + L.fs * .04);
+    return e >= 0 && e < HOLD;
   }
-  
-  if (pFlash < 1) drawPrismFlash(hlCtx, pFlash);
-  
-  // ═══ PI SYMBOL ═══
-  const s = 1 + breathMod * 0.012 * Cs;
-  hlCtx.save();
-  hlCtx.translate(CX, CY);
-  hlCtx.scale(s, s);
-  hlCtx.translate(-CX, -CY);
-  hlCtx.fillStyle = '#fff';
-  drawPiPath(hlCtx, CX, CY, sc);
-  hlCtx.fill();
-  hlCtx.restore();
-  
-  // ═══ CHILDREN - φ-locked oscillation ═══
-  const cφ = logoT * φ * 0.8;
-  const miniScale = mobile ? 0.14 : 0.16;
-  drawMiniPi(hlCtx, CX - 8, CY - sc*0.44 - 8 - Math.sin(cφ)*1.5*Cs, miniScale, -0.3);
-  drawMiniPi(hlCtx, CX + 10, CY - sc*0.44 - 8 - Math.sin(cφ+PI)*1.5*Cs, miniScale, 0.35);
-  
-  // ═══ TEXT WITH CHROMATIC WAVE ═══
-  if (mobile) {
-    // Mobile: stacked layout, centered below pi
-    const textCenterX = HLW / 2;
-    const textStartY = CY + sc * 0.7 + 20;
-    
-    drawSpectralText(hlCtx, 'Active Inference', textCenterX, textStartY, FONT_MAIN, Cs, pWave, logoT, 0, 1);
-    drawSpectralText(hlCtx, 'Institute', textCenterX, textStartY + 36, FONT_MAIN, Cs, pWave, logoT, 0.15, 1);
-    
-    // Est. 2020 - centered
-    const estP = Math.max(0, (pWave - 0.3) / 0.7);
-    const estΔ = estP > 0 && estP < 1 ? Math.sin(estP * PI) * 0.3 : 0;
-    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.textAlign = 'center';
-    hlCtx.fillStyle = `rgba(${201+estΔ*50|0},${162+estΔ*40|0},39,${Cs*0.85})`;
-    hlCtx.fillText('Est. 2020', textCenterX, textStartY + 72);
-    
-    // Act - Serve - Infer centered at bottom
-    const WY = HLH - 25;
-    drawSpectralText(hlCtx, 'Act', textCenterX - 70, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.35, 1);
-    drawSpectralText(hlCtx, 'Serve', textCenterX, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.45, 1);
-    drawSpectralText(hlCtx, 'Infer', textCenterX + 70, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.55, 1);
-    
-    hlCtx.font = `400 ${FONT_ASI - 2}px Georgia`;
-    hlCtx.fillStyle = `rgba(255,255,255,${Cs*0.5})`;
-    hlCtx.textAlign = 'center';
-    hlCtx.fillText('-', textCenterX - 35, WY);
-    hlCtx.fillText('-', textCenterX + 35, WY);
-  } else {
-    // Desktop: original horizontal layout
-    const TX = CX + 55;
-    drawSpectralText(hlCtx, 'Active Inference', TX, CY-20, FONT_MAIN, Cs, pWave, logoT, 0);
-    drawSpectralText(hlCtx, 'Institute', TX, CY+25, FONT_MAIN, Cs, pWave, logoT, 0.15);
-    
-    // Est. 2020 - phase-delayed shimmer
-    const estP = Math.max(0, (pWave - 0.3) / 0.7);
-    const estΔ = estP > 0 && estP < 1 ? Math.sin(estP * PI) * 0.3 : 0;
-    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.textAlign = 'left';
-    hlCtx.fillStyle = `rgba(${201+estΔ*50|0},${162+estΔ*40|0},39,${Cs*0.85})`;
-    hlCtx.fillText('Est. 2020', TX + 175, CY + 26);
-    
-    // Act - Serve - Infer with staggered wave
-    const WY = HLH - 30;
-    drawSpectralText(hlCtx, 'Act', TX+50, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.35, 1);
-    drawSpectralText(hlCtx, 'Serve', TX+145, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.45, 1);
-    drawSpectralText(hlCtx, 'Infer', TX+245, WY, FONT_ASI, Cs*0.9, pWave, logoT, 0.55, 1);
-    
-    hlCtx.font = '400 14px Georgia';
-    hlCtx.fillStyle = `rgba(255,255,255,${Cs*0.5})`;
-    hlCtx.textAlign = 'center';
-    hlCtx.fillText('-', TX+97, WY);
-    hlCtx.fillText('-', TX+195, WY);
-  }
-  
-  // Intro complete: prism flash finished (~T1) and spectral wave fully passed (~1.2+T2+1)
-  if (logoT > 1.2 + T2 + 1.2) {
-    logoSettled = true;
-    return; // stop the loop; final frame is already drawn
-  }
-  
-  requestAnimationFrame(drawHeroLogo);
-}
-
-function startHeroLogo() {
-  if (logoRunning || logoSettled || REDUCED) return;
-  logoRunning = true;
-  requestAnimationFrame(drawHeroLogo);
-}
-
-// Reduced motion: draw one static frame (no animation, no audio triggers)
-function drawHeroLogoStatic() {
-  // Single render with intro phases expired: plain white text, no prism/wave
-  hlCtx.clearRect(0, 0, HLW, HLH);
-  const mobile = isMobile();
-  hlCtx.fillStyle = '#fff';
-  drawPiPath(hlCtx, CX, CY, sc);
-  hlCtx.fill();
-  const miniScale = mobile ? 0.14 : 0.16;
-  drawMiniPi(hlCtx, CX - 8, CY - sc*0.44 - 8, miniScale, -0.3);
-  drawMiniPi(hlCtx, CX + 10, CY - sc*0.44 - 8, miniScale, 0.35);
-  hlCtx.textBaseline = 'middle';
-  if (mobile) {
-    const textCenterX = HLW / 2;
-    const textStartY = CY + sc * 0.7 + 20;
-    hlCtx.font = `600 ${FONT_MAIN}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.textAlign = 'center';
-    hlCtx.fillStyle = '#fff';
-    hlCtx.fillText('Active Inference', textCenterX, textStartY);
-    hlCtx.fillText('Institute', textCenterX, textStartY + 36);
-    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.fillStyle = 'rgba(201,162,39,0.85)';
-    hlCtx.fillText('Est. 2020', textCenterX, textStartY + 72);
-    const WY = HLH - 25;
-    hlCtx.font = `600 ${FONT_ASI}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.fillStyle = 'rgba(255,255,255,0.9)';
-    hlCtx.fillText('Act', textCenterX - 70, WY);
-    hlCtx.fillText('Serve', textCenterX, WY);
-    hlCtx.fillText('Infer', textCenterX + 70, WY);
-    hlCtx.font = `400 ${FONT_ASI - 2}px Georgia`;
-    hlCtx.fillStyle = 'rgba(255,255,255,0.5)';
-    hlCtx.fillText('-', textCenterX - 35, WY);
-    hlCtx.fillText('-', textCenterX + 35, WY);
-  } else {
-    const TX = CX + 55;
-    hlCtx.font = `600 ${FONT_MAIN}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.textAlign = 'left';
-    hlCtx.fillStyle = '#fff';
-    hlCtx.fillText('Active Inference', TX, CY-20);
-    hlCtx.fillText('Institute', TX, CY+25);
-    hlCtx.font = `italic ${FONT_EST}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.fillStyle = 'rgba(201,162,39,0.85)';
-    hlCtx.fillText('Est. 2020', TX + 175, CY + 26);
-    const WY = HLH - 30;
-    hlCtx.font = `600 ${FONT_ASI}px Georgia, "Times New Roman", Times, serif`;
-    hlCtx.fillStyle = 'rgba(255,255,255,0.9)';
-    hlCtx.fillText('Act', TX+50, WY);
-    hlCtx.fillText('Serve', TX+145, WY);
-    hlCtx.fillText('Infer', TX+245, WY);
-    hlCtx.font = '400 14px Georgia';
-    hlCtx.fillStyle = 'rgba(255,255,255,0.5)';
-    hlCtx.textAlign = 'center';
-    hlCtx.fillText('-', TX+97, WY);
-    hlCtx.fillText('-', TX+195, WY);
-  }
-}
-
-if (REDUCED) {
-  drawHeroLogoStatic();
-} else {
-  startHeroLogo();
-  document.addEventListener('visibilitychange', startHeroLogo);
-}
-
-// ═══ SPECTRAL TEXT - Chromatic dispersion wave ═══
-// Models: Gaussian wave packet, Cauchy dispersion n(λ)=A+B/λ², 
-// phase velocity v(λ)=c/n(λ), group velocity, interference
-function drawSpectralText(ctx, txt, x, y, sz, α, wP, t, delay, ctr) {
-  const p = Math.max(0, Math.min(1, (wP - delay) / (1 - delay)));
-  ctx.font = `600 ${sz}px Georgia, "Times New Roman", Times, serif`;
-  ctx.textAlign = ctr ? 'center' : 'left';
-  ctx.textBaseline = 'middle';
-  
-  if (p <= 0) { ctx.fillStyle = `rgba(255,255,255,${α})`; ctx.fillText(txt, x, y); return; }
-  
-  const m = ctx.measureText(txt), W = m.width, x0 = ctr ? x - W/2 : x;
-  const λ0 = 0.12, σ = 0.09, k = TAU/λ0;           // Wave packet params - wider σ
-  const A = 1, B = 0.018;                           // Cauchy coefficients
-  
-  // ROYGBIV with refractive indices - vivid rainbow
-  const S = [
-    {h:0,s:100,l:55,n:A+B/0.16},    {h:30,s:100,l:55,n:A+B/0.13},
-    {h:55,s:100,l:50,n:A+B/0.11},   {h:120,s:100,l:45,n:A+B/0.09},
-    {h:200,s:100,l:55,n:A+B/0.07},  {h:260,s:100,l:60,n:A+B/0.05},
-    {h:290,s:100,l:60,n:A+B/0.04}
-  ];
-  
-  const wf = p * 1.6;  // Wave front position
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
-  
-  for (let i = 0; i < S.length; i++) {
-    const c = S[i], Δn = (c.n - S[0].n) * 0.6;     // Chromatic aberration
-    for (let j = 0; j < txt.length; j++) {
-      const cx = x0 + ctx.measureText(txt.slice(0,j)).width;
-      const ξ = (cx - x0) / W;                      // Normalized position
-      const d = ξ - (wf - Δn);                      // Distance from wave front
-      // Gaussian envelope × carrier wave
-      const env = Math.exp(-d*d / (2*σ*σ));
-      const carrier = 0.5 + 0.5 * Math.cos(k*ξ - t*4);
-      const I = env * carrier * (p < 1 ? 1 : Math.max(0, 2-p*2));
-      if (I > 0.01) {
-        ctx.fillStyle = `hsla(${c.h},${c.s}%,${c.l}%,${I*α*0.95})`;
-        ctx.fillText(txt[j], cx, y);
-      }
-    }
-  }
-  ctx.restore();
-  ctx.fillStyle = `rgba(255,255,255,${α})`;
-  ctx.fillText(txt, x, y);
-}
-
-// ═══ PRISM FLASH - Newton's dispersion ═══
-function drawPrismFlash(ctx, p) {
-  const S = [{h:0,s:100,l:55},{h:30,s:100,l:55},{h:55,s:100,l:50},
-             {h:120,s:100,l:45},{h:200,s:100,l:55},{h:260,s:100,l:60},{h:290,s:100,l:60}];
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
-  
-  if (p < 0.3) {
-    // Incident white light
-    const q = p / 0.3, bx = CX - 100 + q * 80;
-    const g = ctx.createLinearGradient(bx-40, CY, bx, CY);
-    g.addColorStop(0, 'rgba(255,255,255,0)');
-    g.addColorStop(1, `rgba(255,255,255,${q*0.85})`);
-    ctx.beginPath();
-    ctx.moveTo(bx-40, CY-12);
-    ctx.lineTo(bx, CY);
-    ctx.lineTo(bx-40, CY+12);
-    ctx.closePath();
-    ctx.fillStyle = g;
-    ctx.fill();
-  } else if (p < 0.7) {
-    // Dispersion - Snell's law at each λ
-    const q = (p-0.3)/0.4, e = q*q*(3-2*q);
-    for (let i = 0; i < S.length; i++) {
-      const θ = -0.35 + i/(S.length-1) * 0.7;
-      const r = 30 + e * 70;
-      ctx.beginPath();
-      ctx.moveTo(CX+25, CY);
-      ctx.lineTo(CX+25 + Math.cos(θ)*r, CY + Math.sin(θ)*r);
-      ctx.strokeStyle = `hsla(${S[i].h},${S[i].s}%,${S[i].l}%,${0.5+e*0.5})`;
-      ctx.lineWidth = 3.5 - e*0.5;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    }
-  } else {
-    // Fade & propagate toward text
-    const q = (p-0.7)/0.3, a = (1-q)*0.75;
-    for (let i = 0; i < S.length; i++) {
-      const θ = -0.35 + i/(S.length-1) * 0.7;
-      const r = 100 + q*50;
-      ctx.beginPath();
-      ctx.moveTo(CX+25+q*30, CY);
-      ctx.lineTo(CX+25+q*30 + Math.cos(θ)*r, CY + Math.sin(θ)*r);
-      ctx.strokeStyle = `hsla(${S[i].h},${S[i].s}%,${S[i].l}%,${a})`;
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
-}
-
-// ═══ PI PATH - single continuous path, no gaps ═══
-function drawPiPath(ctx, cx, cy, s) {
-  // Top bar
-  ctx.beginPath();
-  ctx.moveTo(cx-0.52*s, cy-0.28*s);
-  ctx.quadraticCurveTo(cx-0.50*s, cy-0.42*s, cx-0.38*s, cy-0.44*s);
-  ctx.bezierCurveTo(cx-0.15*s, cy-0.45*s, cx+0.25*s, cy-0.44*s, cx+0.42*s, cy-0.44*s);
-  ctx.quadraticCurveTo(cx+0.54*s, cy-0.43*s, cx+0.56*s, cy-0.30*s);
-  ctx.quadraticCurveTo(cx+0.50*s, cy-0.36*s, cx+0.38*s, cy-0.36*s);
-  ctx.lineTo(cx-0.32*s, cy-0.36*s);
-  ctx.quadraticCurveTo(cx-0.44*s, cy-0.36*s, cx-0.52*s, cy-0.28*s);
-  ctx.closePath();
-  ctx.fill();
-  
-  // Left leg - separate fill
-  ctx.beginPath();
-  ctx.moveTo(cx-0.18*s, cy-0.36*s);
-  ctx.lineTo(cx-0.06*s, cy-0.36*s);
-  ctx.bezierCurveTo(cx-0.12*s, cy-0.18*s, cx-0.22*s, cy+0.05*s, cx-0.26*s, cy+0.22*s);
-  ctx.bezierCurveTo(cx-0.28*s, cy+0.32*s, cx-0.30*s, cy+0.48*s, cx-0.26*s, cy+0.58*s);
-  ctx.quadraticCurveTo(cx-0.30*s, cy+0.66*s, cx-0.36*s, cy+0.62*s);
-  ctx.bezierCurveTo(cx-0.43*s, cy+0.58*s, cx-0.46*s, cy+0.50*s, cx-0.42*s, cy+0.38*s);
-  ctx.bezierCurveTo(cx-0.36*s, cy+0.12*s, cx-0.22*s, cy-0.12*s, cx-0.18*s, cy-0.36*s);
-  ctx.closePath();
-  ctx.fill();
-  
-  // Right leg - separate fill
-  ctx.beginPath();
-  ctx.moveTo(cx+0.22*s, cy-0.36*s);
-  ctx.lineTo(cx+0.32*s, cy-0.36*s);
-  ctx.bezierCurveTo(cx+0.28*s, cy-0.16*s, cx+0.22*s, cy+0.02*s, cx+0.20*s, cy+0.18*s);
-  ctx.bezierCurveTo(cx+0.18*s, cy+0.32*s, cx+0.20*s, cy+0.46*s, cx+0.26*s, cy+0.56*s);
-  ctx.quadraticCurveTo(cx+0.24*s, cy+0.65*s, cx+0.18*s, cy+0.62*s);
-  ctx.bezierCurveTo(cx+0.10*s, cy+0.60*s, cx+0.06*s, cy+0.52*s, cx+0.10*s, cy+0.38*s);
-  ctx.bezierCurveTo(cx+0.14*s, cy+0.12*s, cx+0.18*s, cy-0.12*s, cx+0.22*s, cy-0.36*s);
-  ctx.closePath();
-  ctx.fill();
-}
-
-function drawMiniPi(ctx, x, y, scale, tilt) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(tilt);
-  ctx.scale(scale, scale);
-  
-  const s = 70;
-  ctx.fillStyle = '#fff';
-  
-  ctx.beginPath();
-  ctx.moveTo(-0.52*s, -0.28*s);
-  ctx.quadraticCurveTo(-0.50*s, -0.42*s, -0.38*s, -0.44*s);
-  ctx.bezierCurveTo(-0.15*s, -0.45*s, 0.25*s, -0.44*s, 0.42*s, -0.44*s);
-  ctx.quadraticCurveTo(0.54*s, -0.43*s, 0.56*s, -0.30*s);
-  ctx.quadraticCurveTo(0.50*s, -0.36*s, 0.38*s, -0.36*s);
-  ctx.lineTo(-0.32*s, -0.36*s);
-  ctx.quadraticCurveTo(-0.44*s, -0.36*s, -0.52*s, -0.28*s);
-  ctx.fill();
-  
-  ctx.beginPath();
-  ctx.moveTo(-0.18*s, -0.38*s);
-  ctx.bezierCurveTo(-0.22*s, -0.12*s, -0.36*s, 0.12*s, -0.42*s, 0.38*s);
-  ctx.bezierCurveTo(-0.46*s, 0.50*s, -0.43*s, 0.58*s, -0.36*s, 0.62*s);
-  ctx.quadraticCurveTo(-0.30*s, 0.66*s, -0.26*s, 0.58*s);
-  ctx.bezierCurveTo(-0.30*s, 0.48*s, -0.28*s, 0.32*s, -0.26*s, 0.22*s);
-  ctx.bezierCurveTo(-0.22*s, 0.05*s, -0.12*s, -0.18*s, -0.06*s, -0.36*s);
-  ctx.fill();
-  
-  ctx.beginPath();
-  ctx.moveTo(0.22*s, -0.38*s);
-  ctx.bezierCurveTo(0.18*s, -0.12*s, 0.14*s, 0.12*s, 0.10*s, 0.38*s);
-  ctx.bezierCurveTo(0.06*s, 0.52*s, 0.10*s, 0.60*s, 0.18*s, 0.62*s);
-  ctx.quadraticCurveTo(0.24*s, 0.65*s, 0.26*s, 0.56*s);
-  ctx.bezierCurveTo(0.20*s, 0.46*s, 0.18*s, 0.32*s, 0.20*s, 0.18*s);
-  ctx.bezierCurveTo(0.22*s, 0.02*s, 0.28*s, -0.16*s, 0.32*s, -0.36*s);
-  ctx.fill();
-  
-  ctx.restore();
-}
-
-
-
+  function frame(tm) { raf = 0; if (document.hidden || !visible) return; const on = paint(tm); if (eggStart >= 0 && !on) { eggStart = -1; paint(tm); } if (!still || eggStart >= 0) raf = requestAnimationFrame(frame); }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  /* three clicks or taps on the mark, each within 0.7 s of the last */
+  let clicks = 0, lastClick = 0;
+  function tap(e) { const now = performance.now(); clicks = now - lastClick < 700 ? clicks + 1 : 1; lastClick = now; if (e.detail >= 3) clicks = 3;
+    if (clicks >= 3) { clicks = 0; lastClick = 0; eggStart = eggStart < 0 ? now : -1; if (eggStart < 0) paint(now); kick(); if (still && eggStart >= 0) setTimeout(() => { eggStart = -1; paint(performance.now()); }, HOLD * 1000); } }
+  lock.addEventListener('click', tap);
+  lock.addEventListener('dblclick', e => e.preventDefault()); lock.addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { threshold: .02 }).observe(hero);
+  document.addEventListener('visibilitychange', kick);
+  new ResizeObserver(layout).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  layout(); kick();
+})();
 </script>
 <script src="site-components.js"></script>
-
 </body>
 </html>

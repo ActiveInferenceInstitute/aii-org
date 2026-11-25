@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Listening Cochlea — Active Inference Institute</title>
+<meta name="description" content="Play tones, chirps and vowels into a model of the inner ear, and watch a listener that predicts the next tone turn the cochlear amplifier up and down.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── piece-specific rules ── */
+.organ{display:block}
+.stage.hero-stage{background:#07080a}
+.stage.hero-stage canvas{cursor:grab;touch-action:pan-y}
+.stage.hero-stage canvas.zoomed{touch-action:none}
+.stage.hero-stage canvas.drag{cursor:grabbing}
+.stage .cap{font-size:11.5px;right:230px}
+.zoomer{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.zoomer button{font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.34);background:rgba(7,8,10,.62);color:#f1eee9;cursor:pointer}
+.zoomer button:hover{background:#f1eee9;color:#0a0a0a}
+.zoomer button.sym{font:400 22px/1 var(--sans);padding:0}
+.play-row{gap:10px}
+.play-row .btn{min-height:52px;padding:0 20px;font-size:13px}
+.play-row .seg{flex-wrap:wrap}
+.play-row .seg .btn{padding:0 16px}
+.ctl-label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);flex:0 0 100%;margin:6px 0 -2px}
+.seg{flex-wrap:wrap}
+.seg .btn{padding:0 14px}
+.pick{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.pick label{font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.pick select{font:500 14px/1.2 var(--sans);min-height:44px;padding:0 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;width:100%}
+#micmsg{flex:0 0 100%;min-height:1.4em}
+#micmsg.on{color:var(--accent-deep);font-weight:600}
+.key{margin-top:14px;max-width:none;columns:2 340px;column-gap:32px;font-size:14px}
+.key b{color:var(--text);font-weight:600}
+.key span{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline}
+.measure{margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);padding-top:clamp(18px,3vw,28px)}
+.measure>.label{margin-bottom:14px}
+.measure .stage canvas{cursor:crosshair}
+#io{display:block;width:100%;height:auto;margin-top:12px}
+.read dt small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--faint)}
+.panel .note{margin-top:10px}
+.eq p.say{font:400 15.5px/1.5 var(--serif);margin-top:10px;color:var(--text)}
+.eq math{margin:6px 0}
+.steps .btn+.btn{margin-left:8px}
+@media (max-width:700px){ .hero-stage .cap{position:static;padding:10px 12px 12px;color:rgba(241,238,233,.7)} .hero-stage .zoomer{position:static;padding:10px 12px 0;justify-content:flex-start} }
+@media (max-width:520px){ .play-row .seg{display:grid;grid-template-columns:1fr 1fr;width:100%} .play-row .seg .btn{border-bottom:1px solid var(--ink)} .play-row>.btn{flex:1 1 46%} .steps .btn+.btn{margin-left:0} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="cochlea.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Beyond the textbook</span><span>Intermediate</span><span>New edition</span></p>
+    <h1>The cochlea <em>listens</em></h1>
+    <p class="lede">Hearing is active. The inner ear amplifies faint sounds far more than loud ones, and the brain can turn that amplifier up or down. In this model the brain predicts the next tone, turns the ear down where it knows what is coming, and turns it up where it expects to learn something.</p>
+  </section>
+
+  <section class="organ" aria-label="Simulation">
+    <div class="stage hero-stage" id="stage"><canvas id="view" width="1160" height="725" tabindex="0" role="img" aria-label="A human cochlea, two and a half turns, lit where sound lands."></canvas><p class="cap" id="cap"></p>
+      <div class="zoomer" role="group" aria-label="Zoom">
+        <button type="button" class="sym" id="zout" aria-label="Zoom out">−</button>
+        <button type="button" class="sym" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zall">Whole</button>
+        <button type="button" id="zsound" aria-label="Zoom to the hair cells where the sound lands">Hair cells</button>
+      </div>
+    </div>
+    <div class="controls play-row">
+      <div class="seg" role="group" aria-label="Sound to play" id="kinds">
+        <button class="btn" data-kind="tone">Play tone</button>
+        <button class="btn" data-kind="chirp">Chirp</button>
+        <button class="btn" data-kind="pair">Two tones</button>
+        <button class="btn" data-kind="oddball">Oddball sequence</button>
+        <button class="btn" data-kind="vowel" data-vowel="a">Vowel “ah”</button>
+        <button class="btn" data-kind="vowel" data-vowel="i">“ee”</button>
+        <button class="btn" data-kind="vowel" data-vowel="u">“oo”</button>
+        <button class="btn" data-kind="none">Silence</button>
+      </div>
+      <button class="btn primary" id="mic" aria-pressed="false">Use my microphone</button>
+      <button class="btn" id="snd" aria-pressed="false">Sound: off</button>
+      <button class="btn" id="play" aria-pressed="true">Pause</button>
+      <p class="note" id="micmsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="controls">
+      <div class="field"><label for="freq">Frequency <output id="o-freq"></output></label><input type="range" id="freq" min="0" max="1000" step="1" value="525"><small>Tone, and the lower of two tones. Moves the glowing place.</small></div>
+      <div class="field"><label for="lev">Input level <output id="o-lev"></output></label><input type="range" id="lev" min="0" max="90" step="1" value="30"><small>The model’s input in decibels. Your loudspeaker is not calibrated.</small></div>
+      <div class="field"><label for="eff">Efferent attenuation <output id="o-eff"></output></label><input type="range" id="eff" min="0" max="20" step="1" value="0"><small>How far the brainstem turns the amplifier down, everywhere.</small></div>
+      <div class="field"><label for="place">Selected place <output id="o-place"></output></label><input type="range" id="place" min="0" max="1000" step="1" value="400"><small>Or click the cochlea. The ring marks it.</small></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="amp" aria-pressed="true">Amplifier: on</button>
+      <button class="btn" id="pred" aria-pressed="true">Prediction sets gain: on</button>
+      <button class="btn" id="reset">Reset listener</button>
+      <div class="pick"><label for="attend">Attend to a band</label><select id="attend"></select></div>
+      <div class="pick"><label for="health">Hearing</label><select id="health"></select></div>
+    </div>
+    <p class="note key" id="key"></p>
+
+    <div class="measure">
+      <p class="label">Measurements from the same model</p>
+      <div class="bench">
+        <div>
+          <div class="stage"><canvas id="charts" width="700" height="440" role="img" aria-label="The basilar membrane unrolled with its travelling wave, the listener’s prediction and the gain of each band, and the surprise at each tone."></canvas><p class="cap" id="cap2"></p></div>
+          <div class="panel" style="margin-top:14px"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+        </div>
+        <aside>
+          <div class="panel"><h2>At the selected place</h2>
+            <dl class="read">
+              <dt>Best frequency</dt><dd id="r-cf"></dd>
+              <dt>Distance from base</dt><dd id="r-mm"></dd>
+              <dt>Amplifier state μ</dt><dd id="r-mu"></dd>
+              <dt>Gain from the amplifier</dt><dd id="r-gain"></dd>
+              <dt>Growth of response<small>dB out per dB in</small></dt><dd id="r-slope"></dd>
+              <dt>Sharpness of tuning, Q10</dt><dd id="r-q10"></dd>
+              <dt>Threshold shift</dt><dd id="r-thr"></dd>
+            </dl>
+            <canvas id="io" width="820" height="400" role="img" aria-label="Input–output curve and tuning curve at the selected place."></canvas>
+            <p class="note" id="r-note"></p>
+          </div>
+          <div class="panel"><h2>What the listener believes</h2>
+            <dl class="read">
+              <dt>Last tone</dt><dd id="l-tone"></dd>
+              <dt>Predicted probability of it</dt><dd id="l-p"></dd>
+              <dt>Surprise</dt><dd id="l-s"></dd>
+              <dt>Bayesian surprise</dt><dd id="l-bs"></dd>
+              <dt>Precision of its band, Π</dt><dd id="l-pi"></dd>
+              <dt>Weighted error, ξ = Π·ε</dt><dd id="l-xi"></dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Play a quiet tone, then a loud one.</b> Before you press, guess which gets more help from the amplifier. Watch how bright and how narrow the glow is each time. In the measurements below the stage, the pale dashed outline on the ribbon is the same ear with its amplifier off. Compare the two, and read “Gain from the amplifier”.<br><button class="btn" data-try="quiet">Quiet tone, 20 dB</button><button class="btn" data-try="loud">Loud tone, 80 dB</button></div></li>
+      <li><div><b>Sweep a chirp.</b> A chirp glides from high to low pitch. Predict which way the light will travel along the spiral. High frequencies peak near the base, by the middle ear, and low ones near the apex.<br><button class="btn" data-try="chirp">Play the chirp</button></div></li>
+      <li><div><b>Run the oddball sequence.</b> The same tone repeats, and now and then a higher one replaces it. Each tone flashes red in proportion to its surprise. Watch the flashes shrink as the listener learns the standard, and jump at each deviant. Watch the violet row of outer hair cells too: it dims in the band the listener can predict. The surprise trace and the violet bars below the stage give the numbers.<br><button class="btn" data-try="oddball">Start a fresh sequence</button></div></li>
+      <li><div><b>Attend to the deviant’s band.</b> Attention here means affording a band more precision. Predict what happens to the glow when a deviant arrives.<br><button class="btn" data-try="attend">Attend to 1.7–3.2 kHz</button></div></li>
+      <li><div><b>Switch the amplifier off.</b> Guess what a quiet tone will look like without outer hair cells at work. The glow turns dim and broad, the violet row goes dark and the resting shimmer stops. Then read the gain, the growth of response and the sharpness of tuning.<br><button class="btn" data-try="off">Quiet tone, amplifier off</button></div></li>
+      <li><div><b>Lose the outer hair cells of the basal turn, then restore them.</b> Damage often takes this pattern, with high frequencies going first. Move the selected place across the damaged edge and read the threshold shift. Press “Hair cells” on the stage to look at the damaged stretch closely.<br><button class="btn" data-try="loss">Basal-turn loss, 4 kHz tone</button><button class="btn" data-try="restore">Restore normal hearing</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Five equations run this page. The numbers under each are the current ones, so you can check the arithmetic.</p>
+
+      <div class="eq"><span class="name">1 · Where each frequency lands (Greenwood 1990)</span>
+        <math display="block"><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>A</mi><mo>(</mo><msup><mn>10</mn><mrow><mi>a</mi><mi>x</mi></mrow></msup><mo>−</mo><mi>k</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><msub><mi>log</mi><mn>10</mn></msub><mo>(</mo><mfrac><mi>F</mi><mi>A</mi></mfrac><mo>+</mo><mi>k</mi><mo>)</mo></math>
+        <p class="say"><i>x</i> is the position along the basilar membrane as a proportion of its length, measured from the apex. <i>F</i> is the frequency, in hertz, that excites that place best. For a human ear <i>A</i> = 165.4, <i>a</i> = 2.1, <i>k</i> = 0.88, and the membrane is 35 mm long.</p>
+        <span class="live" id="eq1"></span></div>
+
+      <div class="eq"><span class="name">2 · The amplifier at one place (Eguíluz et al. 2000; Hudspeth 2008)</span>
+        <math display="block"><mover><mi>z</mi><mo>˙</mo></mover><mo>=</mo><mo>(</mo><mi>μ</mi><mo>+</mo><mi>i</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>)</mo><mi>z</mi><mo>−</mo><msup><mrow><mo>|</mo><mi>z</mi><mo>|</mo></mrow><mn>2</mn></msup><mi>z</mi><mo>+</mo><mi>F</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>ω</mi><mi>t</mi></mrow></msup></math>
+        <math display="block"><msup><mi>R</mi><mn>2</mn></msup><mo>[</mo><msup><mrow><mo>(</mo><mi>μ</mi><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mo>]</mo><mo>=</mo><msup><mi>F</mi><mn>2</mn></msup><mo>,</mo><mspace width="1em"/><mi>d</mi><mo>=</mo><mi>ω</mi><mo>−</mo><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub><mo>(</mo><mfrac><mi>f</mi><mi>CF</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></math>
+        <p class="say">Each place on the membrane is an oscillator with complex amplitude <i>z</i>. Its own frequency is ω₀, the sound drives it with force <i>F</i> at frequency ω, and μ says how close it sits to the point where it would start to ring by itself (the Hopf bifurcation, at μ = 0). The second line is the steady size <i>R</i> = |<i>z</i>| of the response; <i>d</i> is the mistuning between the tone <i>f</i> and the place’s best frequency CF. Time at each place is counted in its own unit, so that ω₀ = 8 everywhere. The force is <i>F</i> = |μ<sub>on</sub>|<sup>3/2</sup>·10<sup>(L−30)/20</sup> for an input of <i>L</i> decibels. When several tones sound together, each sees μ lowered by twice the summed <i>R</i>² of the others.</p>
+        <span class="live" id="eq2"></span></div>
+
+      <div class="eq"><span class="name">3 · Compression: quiet sounds get the most gain</span>
+        <math display="block"><mi>R</mi><mo>(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mi>μ</mi><mo>)</mo><mo>=</mo><mi>F</mi><mo>,</mo><mspace width="1em"/><mfrac><mrow><mi>d</mi><mi>ln</mi><mi>R</mi></mrow><mrow><mi>d</mi><mi>ln</mi><mi>F</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mi>μ</mi></mrow><mrow><mn>3</mn><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mi>μ</mi></mrow></mfrac></math>
+        <p class="say">This is equation 2 for a tone exactly at the place’s best frequency (<i>d</i> = 0). At the bifurcation, μ = 0, it gives <i>R</i> = <i>F</i><sup>1/3</sup>: the response grows by only one third of a decibel per decibel, and the gain <i>R</i>/<i>F</i> = <i>F</i><sup>−2/3</sup> is largest for the faintest sounds. Far from the bifurcation the response is <i>F</i>/|μ|: one decibel per decibel, and no gain.</p>
+        <span class="live" id="eq3"></span></div>
+
+      <div class="eq"><span class="name">4 · The listener’s prediction and its two surprises</span>
+        <math display="block"><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo><mo>=</mo><mfrac><msub><mi>α</mi><mi>b</mi></msub><msub><mi>α</mi><mn>0</mn></msub></mfrac><mo>,</mo><mspace width="1em"/><mtext>surprise</mtext><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo></math>
+        <math display="block"><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mtext>posterior</mtext><mo>‖</mo><mtext>prior</mtext><mo>]</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo><mo>+</mo><mi>ψ</mi><mo>(</mo><msub><mi>α</mi><mi>b</mi></msub><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mi>ψ</mi><mo>(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>)</mo></math>
+        <p class="say">The listener divides the membrane into eight bands of equal length and keeps a count α<sub><i>b</i></sub> of the tones heard in each band, starting from one in each (a Dirichlet distribution). α₀ is the sum of the counts. Its prediction for the next tone is the share of counts in each band. Surprise is the negative log of the probability it gave to the tone that came. Bayesian surprise is how far that one tone moved its beliefs: the Kullback–Leibler divergence from the beliefs before to the beliefs after; ψ is the digamma function. Both are exact here.</p>
+        <span class="live" id="eq4"></span></div>
+
+      <div class="eq"><span class="name">5 · Precision sets the gain</span>
+        <math display="block"><mi>ln</mi><msub><mi>Π</mi><mi>b</mi></msub><mo>=</mo><mi>κ</mi><mo>(</mo><mo>−</mo><mi>ln</mi><msub><mi>P</mi><mi>b</mi></msub><mo>−</mo><mi>ln</mi><mi>B</mi><mo>)</mo><mo>+</mo><mi>ln</mi><msub><mi>a</mi><mi>b</mi></msub><mo>−</mo><mfrac><mrow><mi>E</mi><mi>ln</mi><mn>10</mn></mrow><mn>20</mn></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>μ</mi><mi>b</mi></msub><mo>=</mo><mfrac><msub><mi>μ</mi><mtext>on</mtext></msub><msub><mi>Π</mi><mi>b</mi></msub></mfrac><mo>,</mo><mspace width="1em"/><mi>ξ</mi><mo>=</mo><msub><mi>Π</mi><mi>b</mi></msub><mi>ε</mi></math>
+        <p class="say">Π<sub><i>b</i></sub> is the precision the listener affords band <i>b</i>: the weight it gives to what arrives there. A band predicted more strongly than chance (<i>P<sub>b</sub></i> above 1/<i>B</i>, with <i>B</i> = 8 bands) is turned down; a band where a tone would be surprising is turned up; κ = 0.5. Attention multiplies the attended band’s precision by <i>a<sub>b</sub></i> = 2. The first two terms together are kept within a factor of four either way. <i>E</i> is the efferent attenuation in decibels. Because the small-signal gain of the oscillator is 1/|μ|, dividing μ by Π makes gain proportional to precision. ε = 1 − <i>P</i> is the prediction error for the band that sounded, and ξ is that error weighted by precision. Where outer hair cells are lost, μ stays at μ<sub>off</sub> whatever Π is.</p>
+        <span class="live" id="eq5"></span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Each frequency excites one stretch of the basilar membrane best, high frequencies near the base and low ones near the apex. Greenwood (1990) fitted the map used here to measurements in several species.</p>
+        <p>The ear has an active process. Outer hair cells feed energy into the membrane’s motion. The result is amplification of faint sounds, sharp tuning, and compression of a very wide range of sound levels into a narrow range of motion. Hudspeth (2008) reviews the evidence, and Eguíluz and colleagues (2000) showed that these features follow together if each place sits close to a Hopf bifurcation.</p>
+        <p>The brain controls this process. Medial olivocochlear fibres run from the brainstem to the outer hair cells and reduce the amplifier’s gain, most of all for quiet sounds (Guinan 2006).</p>
+        <p>In active inference, precision is the confidence placed in a signal, and it acts as a gain on prediction errors. Attention is the setting of that gain (Feldman &amp; Friston 2010). Turning the gain down on sensations one can predict is called sensory attenuation (Brown et al. 2013). The brain’s response to an unexpected tone, the mismatch negativity, has been modelled as a prediction error or belief update (Garrido et al. 2009; Lieder et al. 2013). Friston and colleagues (2021) and Holmes and colleagues (2021) treat listening itself, and selective attention to speech, as active inference.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The link between the listener and the ear is this page’s own simplest choice. No published model fits a rule from predicted probability to olivocochlear gain, and experiments on whether attention changes the human cochlea give mixed results. Read equation 5 as an illustration of precision as gain, not as a finding.</p>
+        <p>The surprise trace is the listener’s exact surprise. That such quantities map onto an evoked potential measured at the scalp is the modelling claim tested by Lieder and colleagues (2013). This page does not demonstrate it. Their models are also richer: they learn transitions between tones and include forgetting, and they compare several candidate quantities. This listener only counts.</p>
+        <p>The oscillators here are not coupled through the cochlear fluid. Each responds on its own, at its steady state, so onsets and ringing are left out. The delay that makes the fine structure appear to travel is drawn in, as three cycles of each place’s best frequency; it is not computed. A single oscillator also ties gain to sharpness: both change by the same factor. A real ear has more gain than the 26 dB here, and a real passive membrane cuts off steeply on the apical side of the peak.</p>
+        <p>Tones that sound together interact only through suppression. Distortion tones made by the ear, and spontaneous emissions (μ above zero), are left out. Harmonics of a vowel are treated as unrelated tones. The middle ear, the inner hair cells’ own transduction and the auditory nerve are not modelled; the hair cells on the stage move with the computed membrane response, with their motion enlarged, and the nerve pulses are drawn at a rate set from that response by the rule stated under the stage. The resting shimmer, the afterglow and the blood moving in the stria are illustrative. The spiral is a plan view with proportions close to those of a human cochlea, not a reconstruction of one. Input levels are the model’s own decibels: a loudspeaker or microphone on a web page is not calibrated.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Greenwood, D. D. (1990). A cochlear frequency-position function for several species—29 years later. <i>Journal of the Acoustical Society of America</i> 87, 2592–2605. <a href="https://doi.org/10.1121/1.399052">doi:10.1121/1.399052</a></li>
+      <li>Eguíluz, V. M., Ospeck, M., Choe, Y., Hudspeth, A. J. &amp; Magnasco, M. O. (2000). Essential nonlinearities in hearing. <i>Physical Review Letters</i> 84, 5232–5235. <a href="https://doi.org/10.1103/PhysRevLett.84.5232">doi:10.1103/PhysRevLett.84.5232</a></li>
+      <li>Hudspeth, A. J. (2008). Making an effort to listen: mechanical amplification in the ear. <i>Neuron</i> 59, 530–545. <a href="https://doi.org/10.1016/j.neuron.2008.07.012">doi:10.1016/j.neuron.2008.07.012</a></li>
+      <li>Guinan, J. J. (2006). Olivocochlear efferents: anatomy, physiology, function, and the measurement of efferent effects in humans. <i>Ear and Hearing</i> 27, 589–607. <a href="https://doi.org/10.1097/01.aud.0000240507.83072.e7">doi:10.1097/01.aud.0000240507.83072.e7</a></li>
+      <li>Feldman, H. &amp; Friston, K. J. (2010). Attention, uncertainty, and free-energy. <i>Frontiers in Human Neuroscience</i> 4, 215. <a href="https://doi.org/10.3389/fnhum.2010.00215">doi:10.3389/fnhum.2010.00215</a></li>
+      <li>Brown, H., Adams, R. A., Parees, I., Edwards, M. &amp; Friston, K. (2013). Active inference, sensory attenuation and illusions. <i>Cognitive Processing</i> 14, 411–427. <a href="https://doi.org/10.1007/s10339-013-0571-3">doi:10.1007/s10339-013-0571-3</a></li>
+      <li>Garrido, M. I., Kilner, J. M., Stephan, K. E. &amp; Friston, K. J. (2009). The mismatch negativity: a review of underlying mechanisms. <i>Clinical Neurophysiology</i> 120, 453–463. <a href="https://doi.org/10.1016/j.clinph.2008.11.029">doi:10.1016/j.clinph.2008.11.029</a></li>
+      <li>Lieder, F., Daunizeau, J., Garrido, M. I., Friston, K. J. &amp; Stephan, K. E. (2013). Modelling trial-by-trial changes in the mismatch negativity. <i>PLoS Computational Biology</i> 9, e1002911. <a href="https://doi.org/10.1371/journal.pcbi.1002911">doi:10.1371/journal.pcbi.1002911</a></li>
+      <li>Friston, K. J., Sajid, N., Quiroga-Martinez, D. R., Parr, T., Price, C. J. &amp; Holmes, E. (2021). Active listening. <i>Hearing Research</i> 399, 107998. <a href="https://doi.org/10.1016/j.heares.2020.107998">doi:10.1016/j.heares.2020.107998</a></li>
+      <li>Holmes, E., Parr, T., Griffiths, T. D. &amp; Friston, K. J. (2021). Active inference, selective attention, and the cocktail party problem. <i>Neuroscience &amp; Biobehavioral Reviews</i> 131, 1288–1304. <a href="https://doi.org/10.1016/j.neubiorev.2021.09.038">doi:10.1016/j.neubiorev.2021.09.038</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 5, on precision as gain and sensory attenuation. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Peterson, G. E. &amp; Barney, H. L. (1952). Control methods used in a study of the vowels. <i>Journal of the Acoustical Society of America</i> 24, 175–184. Source of the vowel formant frequencies.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="cochlea.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+if (typeof module !== 'undefined') module.exports = AIF;
+
+/* ═══ The cochlea model. No DOM. ═══
+   1. Place–frequency map: Greenwood (1990), human constants.
+   2. Cochlear amplifier: one Hopf oscillator per place (Eguíluz et al. 2000; Hudspeth 2008).
+   3. Efferent control: the medial olivocochlear system lowers amplifier gain (Guinan 2006) = μ moves away from 0.
+   4. Listener: a Dirichlet model of which band the next tone falls in (cf. Lieder et al. 2013), exact.
+   5. Precision as gain (Feldman & Friston 2010; Brown et al. 2013): the listener's precision per band scales μ. */
+const MODEL = (() => {
+  /* ── 1. Greenwood (1990): F(x) = A(10^{a x} − k), x = proportion of length measured FROM THE APEX. ── */
+  const GW = { A: 165.4, a: 2.1, k: 0.88, lengthMm: 35 };
+  const greenwood = x => GW.A * (Math.pow(10, GW.a * x) - GW.k);
+  const greenwoodInv = f => Math.log10(f / GW.A + GW.k) / GW.a;
+  const mmFromBase = x => GW.lengthMm * (1 - x);
+
+  /* ── 2. Hopf oscillator at one place.
+     ż = (μ + iω₀) z − |z|² z + F e^{iωt}.
+     Time at each place is counted in its own unit, chosen so that ω₀ = Q0 at every place; a tone of
+     frequency f then has ω = Q0·f/CF and detuning d = ω − ω₀ = Q0 (f/CF − 1).
+     Steady state z = R e^{i(ωt+φ)}. Substituting: iωR = (μ + iω₀)R − R³ + F e^{−iφ}, so
+       F e^{−iφ} = R[(R² − μ) + i d]   ⇒   R²[(μ − R²)² + d²] = F²,   φ = −atan2(d, R² − μ).
+     On resonance (d = 0): R(R² − μ) = F. At μ = 0, R = F^{1/3}. For μ ≪ 0 and small F, R = F/|μ| (linear).
+     With u = R², g(u) = u[(u − μ)² + d²] − F² is increasing and convex for μ ≤ 0 (g′ = (u−μ)² + d² + 2u(u−μ) > 0,
+     g″ = 6u − 4μ ≥ 0), so the root is unique and Newton's method from an upper bound converges monotonically. */
+  const PAR = {
+    Q0: 8,            // natural frequency in units of the oscillator's own rate scale (sets passive sharpness)
+    muOn: -0.05,      // healthy resting amplifier: just below the bifurcation
+    muOff: -1,        // amplifier off (outer hair cells silent): far from the bifurcation
+    kneeDb: 30,       // input level (dB) at which F = |muOn|^{3/2}, where compression begins
+    kappa: 0.5,       // exponent of the prediction → precision rule (a setting of this page)
+    attend: 2,        // precision factor afforded to the attended band (a setting; 2 = +6 dB)
+    clip: 4,          // listener precision is kept within 1/clip … clip (±12 dB; a setting)
+    nBands: 8         // listener's frequency bands: equal lengths of membrane
+  };
+  const force = L => Math.pow(-PAR.muOn, 1.5) * Math.pow(10, (L - PAR.kneeDb) / 20);
+  const dB = r => 20 * Math.log10(r);
+  const detune = (f, cf) => PAR.Q0 * (f / cf - 1);
+
+  function hopfR(mu, d, F) {
+    if (!(F > 0)) return 0;
+    const F2 = F * F, lin = mu * mu + d * d;
+    let u = Math.pow(F2, 1 / 3); if (lin > 0) u = Math.min(u, F2 / lin);   // both are upper bounds on the root
+    for (let i = 0; i < 60; i++) {
+      const a = u - mu, g = u * (a * a + d * d) - F2, gp = a * a + d * d + 2 * u * a;
+      const du = g / gp; u -= du; if (Math.abs(du) <= 1e-15 * u) break;
+    }
+    return Math.sqrt(Math.max(u, 0));
+  }
+  const hopfPhase = (mu, d, R) => -Math.atan2(d, R * R - mu);
+
+  /* Several tones at once (harmonic balance, following the two-tone analysis of the same normal form).
+     With z = Σ_j R_j e^{i(ω_j t + φ_j)} and incommensurate ω_j, the part of |z|² z at ω_j is (R_j² + 2 Σ_{k≠j} R_k²) z_j.
+     Each component therefore obeys the single-tone equation with μ replaced by μ_j = μ − 2 Σ_{k≠j} R_k²:
+     a second tone pushes the oscillator away from the bifurcation (two-tone suppression).
+     Distortion products (2f₁ − f₂ …) are left out. Solved by Gauss–Seidel sweeps. Tested against direct integration. */
+  function hopfMulti(mu, ds, Fs, out) {
+    const K = ds.length, R = out || new Array(K);
+    if (K === 1) { R[0] = hopfR(mu, ds[0], Fs[0]); return R; }
+    let tot = 0; for (let j = 0; j < K; j++) { R[j] = hopfR(mu, ds[j], Fs[j]); tot += R[j] * R[j]; }
+    for (let it = 0; it < 200; it++) {
+      let change = 0;
+      for (let j = 0; j < K; j++) {
+        const old = R[j], others = tot - old * old;
+        const r = hopfR(mu - 2 * others, ds[j], Fs[j]);
+        tot += r * r - old * old; R[j] = r; change = Math.max(change, Math.abs(r - old));
+      }
+      if (change < 1e-12 + 1e-10 * Math.sqrt(tot)) break;
+    }
+    return R;
+  }
+
+  /* On-resonance read-outs, all in closed form from R(R² − μ) = F.
+     slope: d ln R / d ln F = F / (R · dF/dR) = (R² − μ)/(3R² − μ)   → 1 when linear, 1/3 at the bifurcation.
+     Q10 of the iso-level response: the detuning d₁₀ at which R falls to R₀/√10 solves
+       d₁₀² = F²/R² − (μ − R²)², R = R₀/√10; full width 2 d₁₀ in units where CF = Q0, so Q10 = Q0/(2 d₁₀). */
+  const slopeAtCF = (mu, F) => { const R = hopfR(mu, 0, F), r2 = R * R; return (r2 - mu) / (3 * r2 - mu); };
+  function q10(mu, F) {
+    const R0 = hopfR(mu, 0, F), R = R0 / Math.sqrt(10), r2 = R * R;
+    const d10 = Math.sqrt(F * F / r2 - (mu - r2) * (mu - r2));
+    return { q10: PAR.Q0 / (2 * d10), d10, twoSided: d10 < PAR.Q0 };  // lower skirt exists only if CF − Δf > 0
+  }
+  const gainDb = (mu, F) => dB(hopfR(mu, 0, F) / hopfR(PAR.muOff, 0, F));
+  /* Threshold: the input level at which the on-resonance response reaches the response of the healthy
+     resting place to 0 dB. By construction a healthy place has threshold 0 dB. Bisection on level. */
+  function thresholdDb(mu) {
+    const crit = hopfR(PAR.muOn, 0, force(0));
+    let lo = -60, hi = 140;
+    for (let i = 0; i < 60; i++) { const m = 0.5 * (lo + hi); if (hopfR(mu, 0, force(m)) < crit) lo = m; else hi = m; }
+    return 0.5 * (lo + hi);
+  }
+
+  /* ── 4. Listener: Dirichlet counts α over bands. Exact.
+     Predictive probability      P(b | past) = α_b / α₀,  α₀ = Σ α.
+     Surprise                    −ln P(b | past).
+     Bayesian surprise           KL[Dir(α + e_b) ‖ Dir(α)] (posterior from prior), from the general Dirichlet KL
+       KL[Dir(α′)‖Dir(α)] = lnΓ(α′₀) − Σ lnΓ(α′_k) − lnΓ(α₀) + Σ lnΓ(α_k) + Σ (α′_k − α_k)(ψ(α′_k) − ψ(α′₀)),
+     which for one new count reduces to  −ln P(b) + ψ(α_b + 1) − ψ(α₀ + 1). Both forms are tested against quadrature. */
+  function lgamma(x) {
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1; const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    let a = c[0]; const t = x + g + 0.5; for (let i = 1; i < g + 2; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+  function digamma(x) {
+    let r = 0; while (x < 6) { r -= 1 / x; x += 1; }
+    const f = 1 / (x * x);
+    return r + Math.log(x) - 0.5 / x - f * (1 / 12 - f * (1 / 120 - f * (1 / 252 - f * (1 / 240 - f / 132))));
+  }
+  function klDirichlet(aq, ap) {
+    const sq = AIF.sum(aq), sp = AIF.sum(ap); let v = lgamma(sq) - lgamma(sp);
+    for (let k = 0; k < aq.length; k++) v += -lgamma(aq[k]) + lgamma(ap[k]) + (aq[k] - ap[k]) * (digamma(aq[k]) - digamma(sq));
+    return v;
+  }
+  const predict = alpha => AIF.normalise(alpha);
+  function observe(alpha, b) {
+    const P = predict(alpha), a0 = AIF.sum(alpha), post = alpha.map((a, k) => a + (k === b ? 1 : 0));
+    return { P, posterior: post, surprise: -Math.log(P[b]), bayesianSurprise: klDirichlet(post, alpha),
+      bayesianSurpriseClosed: -Math.log(P[b]) + digamma(alpha[b] + 1) - digamma(a0 + 1),
+      error: P.map((p, k) => (k === b ? 1 : 0) - p) };          // ε = o − P, outcome prediction error
+  }
+
+  /* ── 5. Precision as gain.
+     The listener's precision for band b (a rule chosen for this page, in the spirit of sensory attenuation):
+       ln Π_b = κ(−ln P_b − ln B) + [b attended]·ln a,  clipped to ±ln(clip),  then  − E·ln10/20 for efferent attenuation E dB.
+     A band predicted more strongly than chance (P_b > 1/B) is turned down; a band in which a tone would be
+     surprising is turned up. Gain is precision: the small-signal gain of the oscillator is 1/|μ|, and μ_b = μ_on/Π_b.
+     Outer-hair-cell health h ∈ [0,1] interpolates |μ| geometrically towards μ_off; with h = 0 there is nothing to control. */
+  function precisions(alpha, opt) {
+    const o = opt || {}, B = alpha.length, P = predict(alpha), lc = Math.log(PAR.clip);
+    return P.map((p, b) => {
+      let l = (o.predictive === false ? 0 : PAR.kappa * (-Math.log(p) - Math.log(B))) + (o.attend === b ? Math.log(PAR.attend) : 0);
+      l = Math.max(-lc, Math.min(lc, l));
+      return Math.exp(l - (o.efferentDb || 0) * Math.LN10 / 20);
+    });
+  }
+  const muFrom = (Pi, h) => -Math.pow(-PAR.muOn / Pi, h) * Math.pow(-PAR.muOff, 1 - h);
+  const bandOfX = x => Math.max(0, Math.min(PAR.nBands - 1, Math.floor(x * PAR.nBands)));
+  const bandOfF = f => bandOfX(greenwoodInv(f));
+  const bandEdges = () => Array.from({ length: PAR.nBands + 1 }, (_, k) => greenwood(k / PAR.nBands));
+  const HEALTH = {
+    normal: { label: 'Normal', h: x => 1 },
+    basal: { label: 'Outer-hair-cell loss, basal turn', h: x => 1 - Math.max(0, Math.min(1, (x - 0.5) / 0.08)) },   // lost above ≈ 1.7–2.4 kHz
+    partial: { label: 'Partial loss throughout', h: x => 0.5 }
+  };
+
+  /* ── Stimuli. A stimulus is a list of sinusoidal components {f (Hz), L (dB), ph}. The same list drives the
+     oscillator bank and is turned into the samples that are played. ── */
+  const VOWELS = {   // formant centre frequencies (Hz), adult male averages of Peterson & Barney (1952); bandwidths are settings
+    a: { label: 'a', F: [730, 1090, 2440] }, i: { label: 'i', F: [270, 2290, 3010] }, u: { label: 'u', F: [300, 870, 2240] } };
+  const VOWEL_BW = [80, 100, 140], VOWEL_F0 = 120;
+  function vowelComponents(key, L) {
+    const v = VOWELS[key], raw = [];
+    for (let n = 1; n * VOWEL_F0 <= 4000; n++) {
+      const f = n * VOWEL_F0; let g = -12 * Math.log2(n);                 // glottal source: −12 dB per octave
+      for (let k = 0; k < 3; k++) { const Fk = v.F[k], bw = VOWEL_BW[k];  // each formant: a second-order resonance
+        g += dB(Fk * Fk / Math.sqrt(Math.pow(Fk * Fk - f * f, 2) + Math.pow(bw * f, 2))); }
+      g += 6 * Math.log2(n);                                              // radiation at the lips: +6 dB per octave
+      raw.push({ f, g });
+    }
+    const top = Math.max(...raw.map(r => r.g));
+    return raw.filter(r => r.g > top - 45).map(r => ({ f: r.f, L: L + r.g - top, ph: 0 }));   // strongest harmonic at level L
+  }
+  const CHIRP = { f0: 8000, f1: 125, dur: 3, period: 4 };
+  const chirpFreq = t => CHIRP.f0 * Math.pow(CHIRP.f1 / CHIRP.f0, Math.min(1, t / CHIRP.dur));
+  const ODD = { standard: 1000, deviant: 2000, pDeviant: 0.15, soa: 0.6, dur: 0.3 };
+  const PAIR = { ratio: 1.2, probeDb: 40 };
+  /* spec = {kind, f, L, vowel}; t = seconds since the stimulus began. */
+  function components(spec, t) {
+    switch (spec.kind) {
+      case 'tone': return [{ f: spec.f, L: spec.L, ph: 0 }];
+      case 'pair': return [{ f: spec.f, L: PAIR.probeDb, ph: 0 }, { f: Math.round(spec.f * PAIR.ratio), L: spec.L, ph: 0 }];
+      case 'chirp': { const tt = t % CHIRP.period; return tt < CHIRP.dur ? [{ f: chirpFreq(tt), L: spec.L, ph: 0 }] : []; }
+      case 'vowel': return vowelComponents(spec.vowel || 'a', spec.L);
+      case 'list': return spec.list;
+      default: return [];
+    }
+  }
+  /* Samples for playback. 100 dB maps to amplitude 0.25 (a device cannot be calibrated from a web page). */
+  const amp = L => 0.25 * Math.pow(10, (L - 100) / 20);
+  function waveform(spec, sr, seconds) {
+    const n = Math.round(sr * seconds), y = new Float32Array(n), ramp = Math.round(0.01 * sr);
+    if (spec.kind === 'chirp') {
+      const k = Math.log(CHIRP.f1 / CHIRP.f0) / CHIRP.dur, a = amp(spec.L), nd = Math.round(CHIRP.dur * sr);
+      for (let i = 0; i < Math.min(n, nd); i++) { const t = i / sr, ph = 2 * Math.PI * CHIRP.f0 * (Math.exp(k * t) - 1) / k;  // ∫ f dt
+        const w = Math.min(1, i / ramp, (nd - 1 - i) / ramp); y[i] = a * w * Math.sin(ph); }
+      return y;
+    }
+    const comps = components(spec, 0);
+    for (const c of comps) { const a = amp(c.L), w = 2 * Math.PI * c.f / sr; for (let i = 0; i < n; i++) y[i] += a * Math.sin(w * i + c.ph); }
+    if (spec.gate) for (let i = 0; i < ramp; i++) { const w = i / ramp; y[i] *= w; y[n - 1 - i] *= w; }
+    for (let i = 0; i < n; i++) y[i] = Math.max(-1, Math.min(1, y[i]));
+    return y;
+  }
+
+  /* ── The simulation: places, listener, stimulus clock. Deterministic for a given seed. ── */
+  function createSim(opt) {
+    const o = opt || {}, N = o.places || 360;
+    const xs = Float64Array.from({ length: N }, (_, i) => (i + 0.5) / N), cfs = xs.map(greenwood);
+    const S = {
+      N, xs, cfs, t: 0, tStim: 0, rnd: AIF.rng(o.seed == null ? 1 : o.seed),
+      spec: { kind: 'oddball', f: 1000, L: 30, vowel: 'a' },
+      ampOn: true, efferentDb: 0, attend: -1, predictive: true, health: 'normal',
+      alpha: new Array(PAR.nBands).fill(1), Pi: null, mu: new Float64Array(N),
+      tone: null, toneIndex: 0, sinceDeviant: 99, trace: [], last: null, micList: [],
+      env: new Float64Array(N), envOff: new Float64Array(N), comps: [], Rk: [], version: 0
+    };
+    const STEP = 1 / 120;
+    function refreshGain() {
+      S.Pi = precisions(S.alpha, { attend: S.attend, efferentDb: S.efferentDb, predictive: S.predictive });
+      const hf = HEALTH[S.health].h;
+      for (let i = 0; i < N; i++) S.mu[i] = S.ampOn ? muFrom(S.Pi[bandOfX(xs[i])], hf(xs[i])) : PAR.muOff;
+      S.version++;
+    }
+    function resetListener() { S.alpha = new Array(PAR.nBands).fill(1); S.trace = []; S.last = null; S.toneIndex = 0; S.sinceDeviant = 99; refreshGain(); }
+    function setStimulus(spec) { S.spec = Object.assign({}, S.spec, spec); S.tStim = 0; S.tone = null; S.version++; }
+    function currentComponents() {
+      if (S.spec.kind === 'oddball') return S.tone && S.tone.on ? [{ f: S.tone.f, L: S.spec.L, ph: 0 }] : [];
+      if (S.spec.kind === 'mic') return S.micList;
+      return components(S.spec, S.tStim);
+    }
+    /* One tone of the oddball sequence: the listener predicts, hears, and updates; the new precisions set the gain. */
+    function nextTone() {
+      const canDeviate = S.toneIndex >= 3 && S.sinceDeviant >= 2;
+      const dev = canDeviate && S.rnd() < ODD.pDeviant, f = dev ? ODD.deviant : ODD.standard, b = bandOfF(f);
+      const PiBefore = S.Pi[b], ob = observe(S.alpha, b);
+      S.alpha = ob.posterior; S.toneIndex++; S.sinceDeviant = dev ? 0 : S.sinceDeviant + 1;
+      S.last = { n: S.toneIndex, f, band: b, deviant: dev, P: ob.P[b], surprise: ob.surprise, bayesianSurprise: ob.bayesianSurprise,
+        Pi: PiBefore, error: ob.error[b], xi: PiBefore * ob.error[b], alphaB: S.alpha[b] - 1, alpha0: AIF.sum(S.alpha) - 1 };
+      S.trace.push(S.last); if (S.trace.length > 400) S.trace.shift();
+      S.tone = { f, on: true, start: S.tStim, muted: false };
+      /* the tone is heard with the gain that was in force when it arrived; the gain for the next tone is set when it ends */
+      S.version++; return S.last;
+    }
+    const events = [];
+    function stepOnce() {
+      S.t += STEP; S.tStim += STEP;
+      if (S.spec.kind === 'oddball') {
+        const k = Math.floor(S.tStim / ODD.soa), ph = S.tStim - k * ODD.soa;
+        if (!S.tone || S.tone.k !== k) { const ev = nextTone(); S.tone.k = k; events.push({ type: 'tone', tone: ev }); }
+        else if (S.tone.on && ph >= ODD.dur) { S.tone.on = false; refreshGain(); events.push({ type: 'toneEnd' }); }
+      } else if (S.spec.kind === 'chirp') S.version++;
+    }
+    /* Advance by elapsed time with a fixed internal step; returns the events that happened. */
+    let acc = 0;
+    function advance(dt) { acc += Math.min(dt, 0.25); events.length = 0; while (acc >= STEP) { stepOnce(); acc -= STEP; } return events.slice(); }
+    /* Response of the whole bank to the current components: R[k][i], envelope (root-sum-square), and the same with the amplifier off. */
+    let doneVersion = -1; const dsBuf = [], FsBuf = [], rBuf = [];
+    function respond() {
+      if (doneVersion === S.version) return S; doneVersion = S.version;
+      const comps = S.comps = currentComponents(), K = comps.length;
+      S.Rk = comps.map(() => new Float64Array(N)); S.Ph = comps.map(() => new Float64Array(N)); S.RkOff = comps.map(() => new Float64Array(N));
+      dsBuf.length = FsBuf.length = rBuf.length = K;
+      for (let k = 0; k < K; k++) FsBuf[k] = force(comps[k].L);
+      for (let i = 0; i < N; i++) {
+        let e = 0, e0 = 0;
+        if (K) {
+          for (let k = 0; k < K; k++) dsBuf[k] = detune(comps[k].f, cfs[i]);
+          hopfMulti(S.mu[i], dsBuf, FsBuf, rBuf); for (let k = 0; k < K; k++) { S.Rk[k][i] = rBuf[k]; e += rBuf[k] * rBuf[k]; }
+          for (let k = 0; k < K; k++) { const r2 = rBuf[k] * rBuf[k]; S.Ph[k][i] = hopfPhase(S.mu[i] - 2 * (e - r2), dsBuf[k], rBuf[k]); }
+          hopfMulti(PAR.muOff, dsBuf, FsBuf, rBuf); for (let k = 0; k < K; k++) { S.RkOff[k][i] = rBuf[k]; e0 += rBuf[k] * rBuf[k]; }
+        }
+        S.env[i] = Math.sqrt(e); S.envOff[i] = Math.sqrt(e0);
+      }
+      return S;
+    }
+    /* Everything shown for one place x (proportion from apex), for a probe tone at that place's own frequency at level L. */
+    function probe(x, L) {
+      const hf = HEALTH[S.health].h, b = bandOfX(x), mu = S.ampOn ? muFrom(S.Pi[b], hf(x)) : PAR.muOff, F = force(L), R = hopfR(mu, 0, F);
+      const q = q10(mu, F);
+      return { x, cf: greenwood(x), mm: mmFromBase(x), band: b, mu, F, R, responseDb: dB(R), gainDb: gainDb(mu, F), slope: slopeAtCF(mu, F),
+        q10: q.q10, q10TwoSided: q.twoSided, thresholdDb: thresholdDb(mu), health: hf(x), Pi: S.Pi[b] };
+    }
+    /* Response at place x to the current sound, component by component (for the equation read-out and the hair cells). */
+    function atPlace(x) {
+      respond(); const i = Math.max(0, Math.min(N - 1, Math.round(x * N - 0.5))), comps = S.comps;
+      let others = 0; for (let k = 0; k < comps.length; k++) others += S.Rk[k][i] * S.Rk[k][i];
+      return { i, mu: S.mu[i], cf: cfs[i], env: S.env[i], envOff: S.envOff[i], parts: comps.map((c, k) => {
+        const R = S.Rk[k][i], d = detune(c.f, cfs[i]), muEff = S.mu[i] - 2 * (others - R * R);
+        return { f: c.f, L: c.L, F: force(c.L), d, R, muEff, phase: hopfPhase(muEff, d, R) }; }) };
+    }
+    /* Place of the largest response and a plain summary. */
+    function peak() { respond(); let m = 0, im = -1; for (let i = 0; i < N; i++) if (S.env[i] > m) { m = S.env[i]; im = i; }
+      return im < 0 ? null : { i: im, x: xs[im], cf: cfs[im], mm: mmFromBase(xs[im]), R: m, Roff: S.envOff[im], gainDb: dB(m / S.envOff[im]) }; }
+    refreshGain();
+    return { S, advance, respond, probe, atPlace, peak, refreshGain, resetListener, setStimulus, nextTone, STEP,
+      set(k, v) { S[k] = v; refreshGain(); } };
+  }
+
+  /* ── Display mappings used by the stage. They turn computed responses into light. They are settings, stated on the page,
+     kept here so that the picture and the tests use the same numbers. ──
+     glow(R)         brightness 0…1, linear in the response level: 0 at floorDb, 1 at topDb (model units).
+     pulseRate(R)    pulses per second drawn on one afferent fibre: rest + (max − rest)·glow². The nerve itself is not modelled.
+     efferentRate(Π) pulses per second drawn on one efferent fibre: efferentPerDb for each dB by which precision Π turns a band down.
+     flash(s)        size 0…1 of the flash at a tone whose surprise is s nats: s / flashNats, capped at 1. */
+  const DISPLAY = { floorDb: -60, topDb: 0, restRate: 0.03, maxRate: 6, efferentPerDb: 0.05, flashNats: 4, afterglow: 0.3 };
+  const glow = R => (R > 0 ? Math.max(0, Math.min(1, (dB(R) - DISPLAY.floorDb) / (DISPLAY.topDb - DISPLAY.floorDb))) : 0);
+  const pulseRate = R => { const g = glow(R); return DISPLAY.restRate + (DISPLAY.maxRate - DISPLAY.restRate) * g * g; };
+  const efferentRate = Pi => DISPLAY.efferentPerDb * Math.max(0, -dB(Pi));
+  const flash = s => Math.max(0, Math.min(1, s / DISPLAY.flashNats));
+
+  return { DISPLAY, glow, pulseRate, efferentRate, flash, GW, PAR, VOWELS, VOWEL_F0, CHIRP, ODD, PAIR, HEALTH, greenwood, greenwoodInv, mmFromBase, force, dB, detune, hopfR, hopfPhase, hopfMulti,
+    slopeAtCF, q10, gainDb, thresholdDb, lgamma, digamma, klDirichlet, predict, observe, precisions, muFrom, bandOfX, bandOfF, bandEdges,
+    vowelComponents, chirpFreq, components, amp, waveform, createSim, AIF };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, sound, the frame loop. All numbers shown come from window.MODEL. */
+(() => {
+'use strict';
+const M = window.MODEL, sim = M.createSim({ seed: 7 }), S = sim.S, P = M.PAR, DSP = M.DISPLAY;
+const $ = id => document.getElementById(id);
+const cv = $('view'), sctx = cv.getContext('2d'), stage = $('stage'), cc = $('charts'), cctx = cc.getContext('2d');
+let ctx = cctx;                                   // the chart helpers below draw through ctx
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2, TRAVEL = 3 /* cycles of delay at the best place: a drawing setting */, VIS_HZ = 1.3;
+const C = { ink: '#f1eee9', dim: 'rgba(241,238,233,.66)', faint: 'rgba(241,238,233,.36)', line: 'rgba(255,255,255,.13)', wave: '#ffe6cf',
+  accent: '#f08462', blue: '#86b6e0', violet: '#b7a6ea', green: '#93d2b4', ghost: 'rgba(150,186,222,.75)' };
+const SANS = 'ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif', MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+let running = !reduce, soundOn = false, selX = M.greenwoodInv(1000), W = 1160, H = 725, Wc = 700, Hc = 440, dpr = 1, cdpr = 1, quality = 1;
+var inFrame = false; let theta = 0, scale = 0.15, lay = null, visible = true, onScreen = true, chartsOn = true, lastT = 0, slow = 0, slowN = 0, clock = 0, frameDt = 0, frameNo = 0;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const fmtHz = f => f >= 9950 ? (f / 1000).toFixed(1) + ' kHz' : f >= 1000 ? (f / 1000).toFixed(2) + ' kHz' : f.toFixed(0) + ' Hz';
+const sgn = (v, d = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const num = (v, d = 3) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const sci = v => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); return (v / Math.pow(10, e)).toFixed(3) + '×10' + String(e).replace('-', '−').split('').map(c => ({ '−': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }[c])).join(''); };
+const g4 = v => (Math.abs(v) >= 0.001 && Math.abs(v) < 1000 ? num(v, Math.abs(v) < 0.1 ? 5 : 4) : sci(v));
+const bandEdges = M.bandEdges(), bandName = b => `${fmtHz(bandEdges[b]).replace(' Hz', '')}–${fmtHz(bandEdges[b + 1])}`;
+/* a small seeded generator for the view's own random choices (pulse timing, specks); the model has its own */
+let vseed = 20240611; const vrnd = () => { vseed = (vseed + 0x6D2B79F5) | 0; let t = Math.imul(vseed ^ (vseed >>> 15), 1 | vseed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const hash = (a, b) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+/* ───────── layout ───────── */
+const ZMAX = 64;
+const cam = { x: 0, y: 0, z: 1 }, camT = { x: 0, y: 0, z: 1 }; let anchor = null, camS = null, staticAt = 0, staticDirty = true;
+const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+function layout(keep) {
+  const kc = keep && G ? [camT.x, camT.y, camT.z] : null;
+  W = Math.max(300, Math.round(stage.clientWidth || 1160)); const narrow = W < 600;
+  H = Math.round(narrow ? W * 1.40 : W < 900 ? W * 0.74 : W * 0.625);
+  dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2) * quality;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  Wc = Math.max(280, Math.round(cc.parentNode.clientWidth || 700)); const cn = Wc < 560, p = cn ? 8 : 12;
+  cdpr = Math.min(window.devicePixelRatio || 1, 2);
+  lay = { narrow: cn, fs: cn ? 10 : 11 }; let y = p;
+  lay.ribbon = { x: p, y, w: Wc - 2 * p, h: cn ? 200 : 186 }; y += lay.ribbon.h;
+  lay.strip = { x: p, y, w: Wc - 2 * p, h: 102 }; y += 102 + 8;
+  lay.trace = { x: p, y, w: Wc - 2 * p, h: cn ? 164 : 124 }; y += lay.trace.h;
+  Hc = y + (cn ? 50 : 34);
+  cc.width = Math.round(Wc * cdpr); cc.height = Math.round(Hc * cdpr);
+  buildGeo(); cam.x = camT.x = kc ? kc[0] : W / 2; cam.y = camT.y = kc ? kc[1] : H / 2; cam.z = camT.z = kc ? kc[2] : 1; anchor = null; staticDirty = true; dynKey = ''; particles.length = 0; markZoom();
+}
+
+/* ───────── the cochlea: geometry in overview pixels ("world" units), analytic so that it stays smooth at any zoom ─────────
+   Place along the membrane is arc length along the spiral, so the model's 360 places are equally spaced along it, as along
+   the real membrane. 35 mm of membrane fix the scale: hair cells are spaced 10 µm apart, close to the real spacing. */
+let G = null;
+function buildGeo() {
+  const narrow = W < 600, Rb = narrow ? Math.min(W * 0.405, H * 0.335) : Math.min(H * 0.40, W * 0.29);
+  const cx = narrow ? W * 0.5 : W * 0.5, cy = narrow ? H * 0.5 : H * 0.495, Ra = Rb * 0.2, th0 = 0.70 * Math.PI, turns = 2.5, NT = 2400;
+  const rad = u => Ra + (Rb - Ra) * Math.pow(1 - u, 1.15), ang = u => th0 + u * turns * TAU, hwF = u => Rb * (0.122 - 0.056 * u);
+  const sT = new Float64Array(NT + 1); let x0 = cx + rad(0) * Math.cos(ang(0)), y0 = cy + rad(0) * Math.sin(ang(0));
+  for (let i = 1; i <= NT; i++) { const u = i / NT, x = cx + rad(u) * Math.cos(ang(u)), y = cy + rad(u) * Math.sin(ang(u)); sT[i] = sT[i - 1] + Math.hypot(x - x0, y - y0); x0 = x; y0 = y; }
+  const Stot = sT[NT], pxmm = Stot / M.GW.lengthMm;
+  const uOfS = s => { s = clamp(s, 0, Stot); let lo = 0, hi = NT; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (sT[m] < s) lo = m; else hi = m; } return (lo + (s - sT[lo]) / (sT[hi] - sT[lo])) / NT; };
+  const sOfU = u => { const f = clamp(u, 0, 1) * NT, i = Math.min(NT - 1, Math.floor(f)); return sT[i] + (sT[i + 1] - sT[i]) * (f - i); };
+  /* one point of the canal: centre, radial unit vector n (pointing away from the modiolus), and the offsets along n of each structure */
+  const pt = u => { const th = ang(u), r = rad(u), c = Math.cos(th), s = Math.sin(th), hw = hwF(u), k = (1 + 0.5 * u) * pxmm, bo = 0.60 * hw, bw = Math.min(pxmm * (0.12 + 0.38 * u), hw * 1.1), bi = bo - bw, sv = sOfU(u);
+    return { u, x: cx + r * c, y: cy + r * s, nx: c, ny: s, hw, bi, bo, bw, k, s: sv, fi: (1 - sv / Stot) * S.N - 0.5 }; };
+  const exit = narrow ? [W + 30, cy + Rb * 1.36] : [W + 40, cy + Rb * 0.66], tc = narrow ? [cx + Rb * 0.5, cy + Rb * 1.15] : [cx + Rb * 0.8, cy + Rb * 0.86];
+  G = { Rb, Ra, cx, cy, rad, ang, hwF, Stot, pxmm, uOfS, sOfU, pt, narrow, exit, tc, sp: pxmm * 0.010, uOfX: x => uOfS((1 - x) * Stot), xOfS: s => 1 - s / Stot };
+  /* vestibule at the base: the canal opens into a bulb that carries the two windows */
+  const b0 = pt(0), b1 = pt(0.002), tl = Math.hypot(b0.x - b1.x, b0.y - b1.y), tx = (b0.x - b1.x) / tl, ty = (b0.y - b1.y) / tl, hw0 = b0.hw;
+  const px = -ty, py = tx, side = (px * b0.nx + py * b0.ny) > 0 ? 1 : -1, ox = px * side, oy = py * side, vx = b0.x + tx * hw0 * 0.62 + ox * hw0 * 0.30, vy = b0.y + ty * hw0 * 0.62 + oy * hw0 * 0.30;
+  G.vest = { vx, vy, tx, ty, hw0, ox, oy, oval: [vx + tx * hw0 * 0.45 + ox * hw0 * 0.82, vy + ty * hw0 * 0.45 + oy * hw0 * 0.82], round: [vx + tx * hw0 * 0.80 - ox * hw0 * 0.50, vy + ty * hw0 * 0.80 - oy * hw0 * 0.50] };
+  /* minimap polyline */
+  G.mini = []; for (let i = 0; i <= 150; i++) { const q = pt(i / 150); G.mini.push([q.x, q.y]); }
+}
+/* offsets across the canal, in world units, of the parts of the organ of Corti (q.k = pixels per mm, scaled up a little towards the apex) */
+const oIHC = q => q.bi - 0.006 * q.k, oPil1 = q => q.bi + 0.014 * q.k, oPil2 = q => q.bi + 0.032 * q.k, oOHC = (q, r) => q.bi + (0.046 + 0.012 * r) * q.k,
+  oHen = q => q.bi + 0.088 * q.k, oLimIn = q => Math.max(-q.hw * 0.96, q.bi - 0.085 * q.k), oLimOut = q => q.bi - 0.024 * q.k, oTM = q => q.bi + 0.081 * q.k,
+  oGang = q => -q.hw - 0.024 * G.Rb, oShell = q => q.hw + 0.045 * G.Rb;
+
+/* the stretches of canal in view for a camera, sampled every stepPx screen pixels */
+function ranges(c, stepPx) {
+  const NTEST = 600, raw = []; let a = -1;
+  for (let i = 0; i <= NTEST; i++) { const u = i / NTEST, th = G.ang(u), r = G.rad(u), X = (G.cx + r * Math.cos(th) - c.x) * c.z + W / 2, Y = (G.cy + r * Math.sin(th) - c.y) * c.z + H / 2, m = (G.hwF(u) + 0.07 * G.Rb) * c.z + 40;
+    const v = X > -m && X < W + m && Y > -m && Y < H + m;
+    if (v && a < 0) a = i; if (a >= 0 && (!v || i === NTEST)) { raw.push([Math.max(0, a - 1) / NTEST, Math.min(NTEST, v ? i : i) / NTEST]); a = -1; } }
+  return raw.map(([ua, ub]) => { const sa = G.sOfU(ua), sb = G.sOfU(ub), n = Math.max(2, Math.min(2600, Math.ceil((sb - sa) * c.z / stepPx))), pts = new Array(n + 1);
+    for (let j = 0; j <= n; j++) pts[j] = G.pt(G.uOfS(sa + (sb - sa) * j / n)); return { sa, sb, pts }; });
+}
+function pathBand(g, pts, f1, f2) { g.beginPath(); for (let i = 0; i < pts.length; i++) { const q = pts[i], o = f1(q); i ? g.lineTo(q.x + q.nx * o, q.y + q.ny * o) : g.moveTo(q.x + q.nx * o, q.y + q.ny * o); }
+  for (let i = pts.length - 1; i >= 0; i--) { const q = pts[i], o = f2(q); g.lineTo(q.x + q.nx * o, q.y + q.ny * o); } g.closePath(); }
+function pathLine(g, pts, f) { g.beginPath(); for (let i = 0; i < pts.length; i++) { const q = pts[i], o = f(q); i ? g.lineTo(q.x + q.nx * o, q.y + q.ny * o) : g.moveTo(q.x + q.nx * o, q.y + q.ny * o); } }
+function eachS(R, sp, fn, max = 4000) { const k0 = Math.ceil(R.sa / sp), k1 = Math.floor(R.sb / sp); if (k1 - k0 > max) return false; for (let k = k0; k <= k1; k++) fn(G.pt(G.uOfS(k * sp)), k); return true; }
+const worldT = (g, c, d) => g.setTransform(d * c.z, 0, 0, d * c.z, d * (W / 2 - c.x * c.z), d * (H / 2 - c.y * c.z));
+
+/* ───────── static tissue: three layers (deep, middle, top) rendered once per camera, then only composited ───────── */
+const layers = [0, 1, 2].map(() => document.createElement('canvas'));
+const glowCv = document.createElement('canvas'), glowCv2 = document.createElement('canvas'), glowCv3 = document.createElement('canvas');
+function trunkPoint(t, j, out) { const c = [G.cx, G.cy], k = G.tc, e = G.exit, a = 1 - t, x = a * a * c[0] + 2 * a * t * k[0] + t * t * e[0], y = a * a * c[1] + 2 * a * t * k[1] + t * t * e[1];
+  const dx = 2 * a * (k[0] - c[0]) + 2 * t * (e[0] - k[0]), dy = 2 * a * (k[1] - c[1]) + 2 * t * (e[1] - k[1]), l = Math.hypot(dx, dy) || 1, w = G.Rb * (0.028 + 0.05 * t) * j; out[0] = x - dy / l * w; out[1] = y + dx / l * w; return out; }
+function renderStatic() {
+  const c = { x: cam.x, y: cam.y, z: cam.z }, z = c.z, Rb = G.Rb, px = n => n / z, R = ranges(c, 2.5), hf = M.HEALTH[S.health].h;
+  for (const L of layers) { if (L.width !== cv.width || L.height !== cv.height) { L.width = cv.width; L.height = cv.height; } }
+  const g0 = layers[0].getContext('2d'), g1 = layers[1].getContext('2d'), g2 = layers[2].getContext('2d');
+  for (const g of [g0, g1, g2]) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); worldT(g, c, dpr); g.lineJoin = g.lineCap = 'round'; }
+  const organA = 1 - sstep(8, 12, z), cellA = sstep(8, 12, z);
+  /* ── deep layer: the bone, the nerve, the lower fluid chamber ── */
+  { const g = g0, bg = g.createRadialGradient(G.cx, G.cy, Rb * 0.1, G.cx, G.cy, Rb * 2.4);
+    bg.addColorStop(0, 'rgba(74,44,32,.60)'); bg.addColorStop(0.45, 'rgba(40,24,22,.42)'); bg.addColorStop(1, 'rgba(10,10,14,0)');
+    g.fillStyle = bg; g.fillRect(c.x - W / z, c.y - H / z, 2 * W / z, 2 * H / z);
+    /* auditory nerve trunk, leaving under the coil */
+    const o = [0, 0]; g.lineCap = 'butt';
+    for (let j = -1; j <= 1.001; j += 0.125) { g.beginPath(); for (let t = 0; t <= 1.0001; t += 0.04) { trunkPoint(t, j, o); t ? g.lineTo(o[0], o[1]) : g.moveTo(o[0], o[1]); }
+      const hv = hash(Math.round(j * 100), 3); g.strokeStyle = hv > 0.8 ? 'rgba(183,166,234,.20)' : `rgba(240,216,150,${0.05 + 0.08 * hv})`; g.lineWidth = Math.max(px(0.7), Rb * 0.006); g.stroke(); }
+    g.beginPath(); for (let t = 0; t <= 1.0001; t += 0.04) { trunkPoint(t, 0, o); t ? g.lineTo(o[0], o[1]) : g.moveTo(o[0], o[1]); } g.strokeStyle = 'rgba(236,206,140,.05)'; g.lineWidth = Rb * 0.13; g.stroke(); g.lineCap = 'round';
+    /* otic capsule: dense bone around the canal, softly lit */
+    g.save(); g.shadowColor = 'rgba(240,214,180,.5)'; g.shadowBlur = Math.min(90, Rb * 0.13 * z * dpr);
+    for (const r of R) { pathBand(g, r.pts, q => -oShell(q), oShell); g.fillStyle = 'rgba(214,190,160,.10)'; g.fill(); } g.restore();
+    const v = G.vest; g.beginPath(); g.ellipse(v.vx, v.vy, v.hw0 * 1.38, v.hw0 * 1.2, Math.atan2(v.ty, v.tx), 0, TAU); g.fillStyle = 'rgba(222,200,172,.14)'; g.fill();
+    for (const r of R) { pathBand(g, r.pts, q => -oShell(q), oShell); g.fillStyle = 'rgba(226,206,180,.05)'; g.fill(); g.strokeStyle = 'rgba(244,228,206,.13)'; g.lineWidth = px(0.8); g.stroke(); }
+    /* modiolus: the hollow bony core where the fibres gather */
+    const mg = g.createRadialGradient(G.cx, G.cy, 0, G.cx, G.cy, Rb * 0.72); mg.addColorStop(0, 'rgba(246,224,160,.20)'); mg.addColorStop(0.35, 'rgba(240,214,170,.07)'); mg.addColorStop(1, 'rgba(236,214,180,0)');
+    g.fillStyle = mg; g.beginPath(); g.arc(G.cx, G.cy, Rb * 0.72, 0, TAU); g.fill();
+    /* fibres from the spiral ganglion down the modiolus to the trunk */
+    const spF = Math.max(G.sp, 5 / z);
+    g.lineWidth = px(0.6);
+    for (const r of R) eachS(r, spF, (q, k) => { const bx = q.x + q.nx * oGang(q), by = q.y + q.ny * oGang(q), dx = bx - G.cx, dy = by - G.cy, cs = Math.cos(0.6) * 0.55, sn = Math.sin(0.6) * 0.55;
+      g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(G.cx + dx * cs - dy * sn, G.cy + dx * sn + dy * cs, G.cx + Math.cos(k * 2.4) * Rb * 0.035, G.cy + Math.sin(k * 2.4) * Rb * 0.035);
+      g.strokeStyle = `rgba(244,226,160,${0.035 + 0.05 * hash(k, 1)})`; g.stroke(); });
+    /* Rosenthal's canal with the cell bodies of the spiral ganglion */
+    for (const r of R) { pathLine(g, r.pts, oGang); g.strokeStyle = 'rgba(244,222,150,.13)'; g.lineWidth = Rb * 0.030; g.stroke(); }
+    const spG = Math.max(G.sp * 0.8, 2.6 / z); g.fillStyle = 'rgba(252,238,180,.32)';
+    for (const r of R) eachS(r, spG, (q, k) => { const o2 = oGang(q) + (hash(k, 7) - 0.5) * Rb * 0.024, rr = Math.max(px(0.7), G.pxmm * 0.004 * (0.8 + 0.5 * hash(k, 8))); g.beginPath(); g.arc(q.x + q.nx * o2, q.y + q.ny * o2, rr, 0, TAU); g.fill(); });
+    /* nerve seen end-on at the centre */
+    for (let k = 0; k < 90; k++) { const a = k * 2.399963, rr = Rb * 0.062 * Math.sqrt((k + 0.5) / 90); g.beginPath(); g.arc(G.cx + Math.cos(a) * rr, G.cy + Math.sin(a) * rr, Math.max(px(0.6), Rb * 0.0042), 0, TAU); g.fillStyle = `rgba(252,236,176,${0.12 + 0.25 * hash(k, 2)})`; g.fill(); }
+    /* the canal itself: perilymph of the scala tympani, deep below the membrane */
+    g.beginPath(); g.ellipse(v.vx, v.vy, v.hw0 * 1.12, v.hw0 * 0.96, Math.atan2(v.ty, v.tx), 0, TAU); g.fillStyle = 'rgba(46,18,28,.95)'; g.fill(); if (z < 8) { g.strokeStyle = 'rgba(244,220,204,.38)'; g.lineWidth = px(1); g.stroke(); }
+    for (const r of R) { pathBand(g, r.pts, q => -q.hw, q => q.hw); g.fillStyle = 'rgba(40,15,26,.96)'; g.fill(); }
+    for (const r of R) { pathBand(g, r.pts, q => -q.hw * 0.6, q => q.hw * 0.7); g.fillStyle = 'rgba(120,48,62,.20)'; g.fill(); pathBand(g, r.pts, q => -q.hw * 0.25, q => q.hw * 0.4); g.fillStyle = 'rgba(140,60,70,.12)'; g.fill(); }
+    { const e = G.pt(1); g.beginPath(); g.arc(e.x, e.y, e.hw, 0, TAU); g.fillStyle = 'rgba(50,21,31,.95)'; g.fill(); }
+  }
+  /* ── middle layer: the partition — bony shelf, basilar membrane, organ of Corti, stria ── */
+  { const g = g1;
+    /* osseous spiral lamina with the nerve fibres running in it */
+    for (const r of R) { pathBand(g, r.pts, q => -q.hw, q => q.bi); g.fillStyle = 'rgba(232,214,184,.085)'; g.fill(); }
+    const spN = Math.max(G.sp, 2.6 / z); g.lineWidth = px(0.55);
+    for (const r of R) { g.beginPath(); eachS(r, spN, (q, k) => { const a = oIHC(q), b = oGang(q), w = (hash(k, 4) - 0.5) * spN * 0.5, tx = -q.ny * w, ty = q.nx * w; g.moveTo(q.x + q.nx * a, q.y + q.ny * a); g.lineTo(q.x + q.nx * b + tx, q.y + q.ny * b + ty); });
+      g.strokeStyle = `rgba(180,232,206,${0.08 + 0.10 * sstep(2, 6, z)})`; g.stroke(); }
+    /* scala media: endolymph over the organ, between the limbus and the stria */
+    for (const r of R) { pathBand(g, r.pts, oLimIn, q => q.hw * 0.80); g.fillStyle = 'rgba(86,146,224,.17)'; g.fill(); }
+    /* spiral limbus */
+    for (const r of R) { pathBand(g, r.pts, oLimIn, oLimOut); g.fillStyle = 'rgba(206,150,170,.22)'; g.fill(); }
+    /* spiral ligament and stria vascularis with its capillaries */
+    for (const r of R) { pathBand(g, r.pts, q => q.hw * 0.80, q => q.hw); g.fillStyle = 'rgba(170,66,62,.42)'; g.fill(); }
+    const wl = G.pxmm * 0.16;
+    for (let j = 0; j < 3; j++) for (const r of R) { pathLine(g, r.pts, q => q.hw * (0.90 + 0.028 * Math.sin(q.s / wl * TAU * (1 + 0.31 * j) + j * 2.1) + 0.012 * Math.sin(q.s / wl * TAU * 0.37 + j) + (j - 1) * 0.03));
+      g.strokeStyle = j === 1 ? 'rgba(255,120,100,.55)' : 'rgba(236,96,84,.40)'; g.lineWidth = Math.max(px(j === 1 ? 0.7 : 0.5), G.pxmm * 0.006); g.stroke(); }
+    if (z > 2.5) { g.strokeStyle = 'rgba(236,96,84,.4)'; g.lineWidth = Math.max(px(0.6), G.pxmm * 0.004); for (const r of R) { g.beginPath(); eachS(r, wl * 0.37, (q, k) => { const a = q.hw * (0.84 + 0.04 * hash(k, 5)), b = q.hw * (0.93 + 0.04 * hash(k, 6)), w = (hash(k, 9) - 0.5) * wl * 0.3; g.moveTo(q.x + q.nx * a, q.y + q.ny * a); g.lineTo(q.x + q.nx * b - q.ny * w, q.y + q.ny * b + q.nx * w); }); g.stroke(); } }
+    /* basilar membrane with its radial fibres: narrow and stiff at the base, wide and floppy at the apex */
+    for (const r of R) { pathBand(g, r.pts, q => q.bi, q => q.bo); g.fillStyle = 'rgba(250,226,186,.30)'; g.fill(); g.strokeStyle = 'rgba(255,242,216,.38)'; g.lineWidth = px(0.7); g.stroke(); }
+    const spB = Math.max(G.pxmm * 0.004, 2.4 / z); g.strokeStyle = 'rgba(255,246,224,.20)'; g.lineWidth = px(0.5);
+    for (const r of R) { g.beginPath(); eachS(r, spB, q => { g.moveTo(q.x + q.nx * q.bi, q.y + q.ny * q.bi); g.lineTo(q.x + q.nx * q.bo, q.y + q.ny * q.bo); }, 9000); g.stroke(); }
+    /* organ of Corti seen from far: one inner row and a band of three outer rows (drawn cell by cell when zoomed in) */
+    if (organA > 0.01) { g.globalAlpha = organA;
+      for (const r of R) { pathLine(g, r.pts, oIHC); g.strokeStyle = 'rgba(170,236,208,.85)'; g.lineWidth = Math.max(px(1), G.pxmm * 0.008); g.setLineDash([px(1.2), px(1.6)]); g.stroke(); g.setLineDash([]);
+        pathLine(g, r.pts, q => (oPil1(q) + oPil2(q)) / 2); g.strokeStyle = 'rgba(250,236,214,.5)'; g.lineWidth = Math.max(px(0.6), G.pxmm * 0.012); g.stroke();
+        pathLine(g, r.pts, q => oOHC(q, 1)); g.strokeStyle = 'rgba(150,134,200,.36)'; g.lineWidth = Math.max(px(1.4), G.pxmm * 0.03); g.stroke(); }
+      g.globalAlpha = 1; }
+    /* supporting cells of the reticular lamina, seen from above when close */
+    if (cellA > 0.01) { g.globalAlpha = cellA;
+      for (const r of R) { pathBand(g, r.pts, oPil1, oPil2); g.fillStyle = 'rgba(244,226,206,.26)'; g.fill();
+        pathBand(g, r.pts, oHen, q => oHen(q) + 0.03 * q.k); g.fillStyle = 'rgba(214,160,150,.20)'; g.fill();
+        g.strokeStyle = 'rgba(255,244,230,.34)'; g.lineWidth = px(0.7); g.beginPath();
+        eachS(r, G.sp * 0.5, q => { const a = oPil1(q), b = oPil2(q); g.moveTo(q.x + q.nx * a, q.y + q.ny * a); g.lineTo(q.x + q.nx * b, q.y + q.ny * b); }); g.stroke();
+        g.strokeStyle = 'rgba(240,196,186,.20)'; g.beginPath();
+        eachS(r, G.sp * 1.3, (q, k) => { const a = oHen(q) + 0.015 * q.k, rr = 0.0052 * G.pxmm; for (let m = 0; m < 2; m++) { const cx2 = q.x + q.nx * (a + (m - 0.5) * 0.014 * q.k) - q.ny * m * G.sp * 0.65, cy2 = q.y + q.ny * (a + (m - 0.5) * 0.014 * q.k) + q.nx * m * G.sp * 0.65; g.moveTo(cx2 + rr, cy2); g.arc(cx2, cy2, rr, 0, TAU); } }); g.stroke(); }
+      g.globalAlpha = 1; }
+    /* walls */
+    for (const r of R) { pathLine(g, r.pts, q => -q.hw); g.strokeStyle = 'rgba(246,226,208,.42)'; g.lineWidth = px(0.9); g.stroke(); pathLine(g, r.pts, q => q.hw); g.strokeStyle = 'rgba(246,226,208,.60)'; g.lineWidth = px(1.1); g.stroke(); }
+    /* apex (helicotrema) and the two windows */
+    const e = G.pt(1); g.beginPath(); g.arc(e.x, e.y, e.hw, -Math.PI, Math.PI); g.strokeStyle = 'rgba(246,226,208,.40)'; g.lineWidth = px(0.9); g.stroke();
+    const v = G.vest, hw0 = v.hw0, ow = v.oval, rw = v.round;
+    g.strokeStyle = 'rgba(255,240,214,.9)'; g.lineWidth = px(2.2); g.beginPath(); g.moveTo(ow[0] - v.tx * hw0 * 0.42, ow[1] - v.ty * hw0 * 0.42); g.lineTo(ow[0] + v.tx * hw0 * 0.42, ow[1] + v.ty * hw0 * 0.42); g.stroke();
+    g.strokeStyle = 'rgba(150,200,240,.9)'; g.lineWidth = px(1.8); g.beginPath(); g.moveTo(rw[0] - v.tx * hw0 * 0.3, rw[1] - v.ty * hw0 * 0.3); g.quadraticCurveTo(rw[0] - v.ox * hw0 * 0.2, rw[1] - v.oy * hw0 * 0.2, rw[0] + v.tx * hw0 * 0.3, rw[1] + v.ty * hw0 * 0.3); g.stroke();
+  }
+  /* ── top layer: light on the upper fluid chamber (scala vestibuli) and on the bone ── */
+  { const g = g2; g.lineCap = 'butt';
+    for (const r of R) { pathLine(g, r.pts, q => -q.hw * 0.9); g.strokeStyle = 'rgba(8,4,8,.30)'; g.lineWidth = Rb * 0.024; g.stroke(); pathLine(g, r.pts, q => q.hw * 0.97); g.strokeStyle = 'rgba(8,4,8,.22)'; g.lineWidth = Rb * 0.012; g.stroke(); }
+    for (const r of R) { pathLine(g, r.pts, q => -q.hw * 0.52); g.strokeStyle = 'rgba(255,236,224,.045)'; g.lineWidth = Rb * 0.05; g.stroke();
+      pathLine(g, r.pts, q => -q.hw * 0.62); g.strokeStyle = 'rgba(255,244,236,.07)'; g.lineWidth = Rb * 0.012; g.stroke();
+      pathLine(g, r.pts, q => oLimIn(q)); g.strokeStyle = 'rgba(190,220,250,.22)'; g.lineWidth = px(0.7); g.stroke();      // Reissner's membrane meets the limbus here
+      pathLine(g, r.pts, q => oShell(q) - Rb * 0.012); g.strokeStyle = 'rgba(255,240,220,.10)'; g.lineWidth = Rb * 0.01; g.stroke(); }
+  }
+  camS = c; staticAt = performance.now(); staticDirty = false; staticHealth = S.health;
+}
+let staticHealth = '';
+
+/* ───────── what the stage shows of the model, per place ───────── */
+const restA = new Float32Array(S.N), lum = new Float32Array(S.N), yn = new Float32Array(S.N), gainF = new Float32Array(S.N), actF = new Float32Array(S.N);
+function dispAt(i, fdom) { let y = 0; const cs = S.comps; for (let k = 0; k < cs.length; k++) { const R = S.Rk[k][i]; if (R < 1e-9) continue;
+  y += R * Math.cos(theta * cs[k].f / fdom + S.Ph[k][i] - TAU * TRAVEL * Math.min(cs[k].f / S.cfs[i], 4)); } return y; }
+function dominant() { let f = 1000, L = -1e9; for (const c of S.comps) if (c.L > L) { L = c.L; f = c.f; } return f; }
+function updatePlaces(fdom, dt) {
+  const hf = M.HEALTH[S.health].h, decay = dt > 0 ? Math.exp(-dt / DSP.afterglow) : 0;
+  for (let i = 0; i < S.N; i++) { const e = S.env[i], g = M.glow(e), v = Math.pow(g, 1.4);
+    lum[i] = Math.max(v, lum[i] * decay); yn[i] = e > 1e-9 ? clamp(dispAt(i, fdom) / e, -1, 1) : 0;
+    gainF[i] = clamp(1 + M.dB(P.muOn / S.mu[i]) / 26, 0, 1.5); actF[i] = S.ampOn ? hf(S.xs[i]) : 0;
+    /* resting light (illustrative, not from the model): slow patches drifting along the living outer hair cells */
+    restA[i] = 0.22 * actF[i] * Math.min(1, gainF[i]) * Math.max(0, 0.25 * Math.sin(i * 0.105 + clock * 0.52) + 0.25 * Math.sin(i * 0.043 - clock * 0.33 + 1.7) + 0.2 * Math.sin(i * 0.021 + clock * 0.17 + 4) - 0.12); }
+}
+const smp = (arr, fi) => { const f = clamp(fi, 0, S.N - 1), i = Math.min(S.N - 2, f | 0), t = f - i; return arr[i] + (arr[i + 1] - arr[i]) * t; };
+
+/* ───────── nerve pulses ─────────
+   Afferent (green): from an inner hair cell across the bony shelf to the ganglion, down the modiolus and out along the trunk.
+   Efferent (violet): the same way back, ending on the outer hair cells. Rates are MODEL.pulseRate and MODEL.efferentRate. */
+const particles = [], flashes = [];
+function spawn(q, eff, slowF) { const o = eff ? oOHC(q, 1) : oIHC(q), g = oGang(q), bx = q.x + q.nx * g, by = q.y + q.ny * g, dx = bx - G.cx, dy = by - G.cy, cs = Math.cos(0.6) * 0.55, sn = Math.sin(0.6) * 0.55, j = vrnd() * 2 - 1, a = vrnd() * TAU;
+  particles.push({ ax: q.x + q.nx * o, ay: q.y + q.ny * o, bx, by, kx: G.cx + dx * cs - dy * sn, ky: G.cy + dx * sn + dy * cs, cx: G.cx + Math.cos(a) * G.Rb * 0.035, cy: G.cy + Math.sin(a) * G.Rb * 0.035, j, eff, p: eff ? 1 : 0, v: 1 / (1.7 * slowF), sl: slowF }); }
+const tp = [0, 0];
+function pulseXY(m, out) { const p = m.p; if (p < 0.26) { const t = p / 0.26; out[0] = m.ax + (m.bx - m.ax) * t; out[1] = m.ay + (m.by - m.ay) * t; }
+  else if (p < 0.70) { const t = (p - 0.26) / 0.44, a = 1 - t; out[0] = a * a * m.bx + 2 * a * t * m.kx + t * t * m.cx; out[1] = a * a * m.by + 2 * a * t * m.ky + t * t * m.cy; }
+  else { const t = (p - 0.70) / 0.30, e = Math.min(1, t * 5); trunkPoint(t, m.j * 0.8, out); out[0] = m.cx * (1 - e) + out[0] * e; out[1] = m.cy * (1 - e) + out[1] * e; }
+  return out; }
+function stepPulses(dt, dyn) {
+  const cap = (G.narrow ? 320 : 760) * (quality < 1 ? 0.6 : 1), slowF = Math.max(1, cam.z / 4), spF = Math.max(G.sp, 5 / cam.z);
+  if (dt > 0) for (const r of dyn) { const k0 = Math.ceil(r.sa / spF), k1 = Math.floor(r.sb / spF);
+    for (let k = k0; k <= k1; k++) { if (particles.length >= cap) break; const s = k * spF, fi = G.xOfS(s) * S.N - 0.5, i = clamp(Math.round(fi), 0, S.N - 1);
+      if (vrnd() < M.pulseRate(S.env[i]) * dt) spawn(G.pt(G.uOfS(s)), false, slowF);
+      const er = M.efferentRate(S.Pi[M.bandOfX(S.xs[i])]); if (er > 0 && vrnd() < er * dt) spawn(G.pt(G.uOfS(s)), true, slowF); } }
+  for (let n = particles.length - 1; n >= 0; n--) { const m = particles[n]; m.p += (m.eff ? -1 : 1) * m.v * dt; if (m.p > 1 || m.p < 0) { particles[n] = particles[particles.length - 1]; particles.pop(); } }
+}
+
+/* ───────── the stage, every frame: composite the tissue, then draw light and motion ───────── */
+function T(s, x, y, o = {}) { const g = sctx; g.font = `${o.w || 500} ${o.size || 11}px ${o.mono ? MONO : SANS}`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
+  if (o.halo !== false) { g.lineJoin = 'round'; g.strokeStyle = 'rgba(7,8,10,.82)'; g.lineWidth = 3; g.strokeText(s, x, y); } g.fillStyle = o.fill || C.dim; g.fillText(s, x, y); }
+const SX = x => (x - cam.x) * cam.z + W / 2, SY = y => (y - cam.y) * cam.z + H / 2;
+function nearestPlace(wx, wy) { let best = 0, bd = 1e18; for (let i = 0; i <= 720; i++) { const u = i / 720, q = G.pt(u), o = (q.bi + q.bo) / 2, d = (q.x + q.nx * o - wx) ** 2 + (q.y + q.ny * o - wy) ** 2; if (d < bd) { bd = d; best = u; } }
+  let lo = Math.max(0, best - 1 / 720), hi = Math.min(1, best + 1 / 720); for (let it = 0; it < 14; it++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3, f = u => { const q = G.pt(u), o = (q.bi + q.bo) / 2; return (q.x + q.nx * o - wx) ** 2 + (q.y + q.ny * o - wy) ** 2; }; if (f(m1) < f(m2)) hi = m2; else lo = m1; }
+  const u = (lo + hi) / 2, q = G.pt(u); return { u, q, x: G.xOfS(q.s), d: Math.sqrt(bd) }; }
+let dynR = [], dynKey = '', hud = { a: '', b: '', c: '' }, hudAt = -1e9;
+function drawStage(dt) {
+  const g = sctx, z = cam.z, Rb = G.Rb, fdom = dominant(), ov = 1 - sstep(1.25, 2.2, z), px = n => n / z;
+  updatePlaces(fdom, dt);
+  const key = cam.x.toFixed(2) + ',' + cam.y.toFixed(2) + ',' + z.toFixed(4) + ',' + quality; if (key !== dynKey) { dynR = ranges(cam, quality < 1 ? 6 : 4); dynKey = key; }
+  if (staticDirty || staticHealth !== S.health || !camS) renderStatic();
+  else if ((camS.x !== cam.x || camS.y !== cam.y || camS.z !== z)) { const settled = Math.abs(camT.z - z) < 1e-3 * z && Math.abs(camT.x - cam.x) < 0.02 / z && Math.abs(camT.y - cam.y) < 0.02 / z && !drag;
+    const k = z / camS.z; if (settled || ((k > 1.7 || k < 0.6) && performance.now() - staticAt > 260)) renderStatic(); }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#07080a'; g.fillRect(0, 0, W, H);
+  /* layers, with a little parallax under the pointer (illustrative depth) */
+  { const k = z / camS.z, tx = W / 2 + (camS.x - cam.x) * z - W / 2 * k, ty = H / 2 + (camS.y - cam.y) * z - H / 2 * k, par = [[-7, -5], [0, 0], [5, 3.5]];
+    g.imageSmoothingEnabled = true;
+    for (let n = 0; n < 2; n++) { g.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tx + par[n][0] * tilt.x), dpr * (ty + par[n][1] * tilt.y)); g.drawImage(layers[n], 0, 0, W, H); } }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* resting life (illustrative): the whole organ breathes very slightly */
+  const breathe = 0.5 + 0.5 * Math.sin(clock * TAU * 0.16);
+  { const gr = g.createRadialGradient(SX(G.cx), SY(G.cy), 0, SX(G.cx), SY(G.cy), Rb * 1.25 * z); gr.addColorStop(0, `rgba(255,214,150,${0.02 + 0.04 * breathe})`); gr.addColorStop(0.6, `rgba(210,150,110,${0.006 + 0.02 * breathe})`); gr.addColorStop(1, 'rgba(210,150,110,0)');
+    g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  /* ── glow: the computed response, as light. Soft passes go through small canvases so they bloom. ── */
+  const zf = 1 / (1 + 0.16 * (z - 1)), zr = 0.08 + 0.92 * zf, zb = zf * (0.3 + 0.7 * zf);
+  const gs = 4, gw = Math.ceil(W / gs), gh = Math.ceil(H / gs);
+  if (glowCv.width !== gw || glowCv.height !== gh) { glowCv.width = gw; glowCv.height = gh; glowCv2.width = Math.ceil(gw / 3); glowCv2.height = Math.ceil(gh / 3); }
+  const gg = glowCv.getContext('2d'); gg.setTransform(1, 0, 0, 1, 0, 0); gg.clearRect(0, 0, gw, gh); gg.globalCompositeOperation = 'lighter'; gg.lineCap = 'butt';
+  gg.setTransform(z / gs, 0, 0, z / gs, (W / 2 - cam.x * z) / gs, (H / 2 - cam.y * z) / gs);
+  let any = false;
+  for (const r of dynR) { const pts = r.pts; for (let i = 0; i < pts.length - 1; i++) { const q = pts[i], q2 = pts[i + 1], l = smp(lum, q.fi), lr = smp(restA, q.fi); if (l < 0.012 && lr < 0.012) continue; any = true;
+      const w = 0.5 + 0.5 * smp(yn, q.fi), mid = (q.bi + q.bo) / 2, a = Math.max(lr, Math.pow(l, 1.5) * 2.2 * (0.42 + 0.58 * w));
+      const hwid = (q.bw + q.hw * 0.9) / 2 + px(3), hw2 = (q2.bw + q2.hw * 0.9) / 2 + px(3), mid2 = (q2.bi + q2.bo) / 2;
+      gg.fillStyle = `rgba(255,${112 + 118 * l | 0},${36 + 110 * l * l | 0},${Math.min(1, a)})`; gg.beginPath(); gg.moveTo(q.x + q.nx * (mid - hwid), q.y + q.ny * (mid - hwid)); gg.lineTo(q2.x + q2.nx * (mid2 - hw2), q2.y + q2.ny * (mid2 - hw2));
+      gg.lineTo(q2.x + q2.nx * (mid2 + hw2), q2.y + q2.ny * (mid2 + hw2)); gg.lineTo(q.x + q.nx * (mid + hwid), q.y + q.ny * (mid + hwid)); gg.closePath(); gg.fill(); } }
+  /* deviant flash: a burst at the place of the tone, sized by its surprise */
+  for (let n = flashes.length - 1; n >= 0; n--) { const f = flashes[n]; f.t += dt; if (f.t > 1.1) { flashes.splice(n, 1); continue; } }
+  if (any || flashes.length) {
+    for (const f of flashes) { const q = G.pt(G.uOfX(f.x)), o = (q.bi + q.bo) / 2, k = 1 - f.t / 1.1, rr = Rb * (0.10 + 0.55 * f.a) * (0.35 + 0.65 * Math.sqrt(f.t / 1.1));
+      const gr = gg.createRadialGradient(q.x + q.nx * o, q.y + q.ny * o, 0, q.x + q.nx * o, q.y + q.ny * o, rr); gr.addColorStop(0, `rgba(255,150,110,${0.9 * f.a * k * k})`); gr.addColorStop(1, 'rgba(240,110,80,0)'); gg.fillStyle = gr; gg.beginPath(); gg.arc(q.x + q.nx * o, q.y + q.ny * o, rr, 0, TAU); gg.fill(); }
+    const g2 = glowCv2.getContext('2d'); g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, glowCv2.width, glowCv2.height); g2.imageSmoothingEnabled = true; g2.drawImage(glowCv, 0, 0, glowCv2.width, glowCv2.height);
+    g.globalCompositeOperation = 'lighter'; g.imageSmoothingEnabled = true; g.globalAlpha = zb; g.drawImage(glowCv2, 0, 0, W, H); g.drawImage(glowCv, 0, 0, W, H); g.globalAlpha = zb * 0.5; g.drawImage(glowCv2, 0, 0, W, H); g.globalAlpha = 1; }
+  /* ── the membrane itself: lit ribbon, displaced by the travelling wave (motion enlarged) ── */
+  worldT(g, cam, dpr); g.globalCompositeOperation = 'lighter'; g.lineCap = 'butt'; g.lineJoin = 'round';
+  const amp = q => Math.min(q.bw * 0.5 + px(2.5), q.hw * 0.26);
+  for (const r of dynR) { const pts = r.pts; let pa = null;
+    for (let i = 0; i < pts.length; i++) { const q = pts[i], l = smp(lum, q.fi); if (l < 0.02) { pa = null; continue; } const y1 = smp(yn, q.fi), d = y1 * amp(q) * Math.min(1, l * 1.6);
+      const cur = [q.x + q.nx * (q.bi + d), q.y + q.ny * (q.bi + d), q.x + q.nx * (q.bo + d), q.y + q.ny * (q.bo + d), l];
+      if (pa) { const a = (l + pa[4]) / 2; g.beginPath(); g.moveTo(pa[0], pa[1]); g.lineTo(cur[0], cur[1]); g.lineTo(cur[2], cur[3]); g.lineTo(pa[2], pa[3]); g.closePath(); g.fillStyle = `rgba(255,${176 + 50 * a | 0},${90 + 110 * a * a | 0},${0.7 * zr * Math.pow(a, 1.4) * (0.55 + 0.45 * y1)})`; g.fill();
+        g.beginPath(); g.moveTo(pa[0], pa[1]); g.lineTo(cur[0], cur[1]); g.moveTo(pa[2], pa[3]); g.lineTo(cur[2], cur[3]); g.strokeStyle = `rgba(255,240,210,${0.7 * a})`; g.lineWidth = px(0.9); g.stroke(); }
+      pa = cur; }
+    /* crests: light travelling with the wave */
+    for (let i = 0; i < pts.length - 1; i++) { const q = pts[i], q2 = pts[i + 1], l = smp(lum, q.fi); if (l < 0.03) continue; const y1 = smp(yn, q.fi), a = l * Math.max(0, y1) * 0.85 * zr, d = y1 * amp(q) * Math.min(1, l * 1.6), d2 = smp(yn, q2.fi) * amp(q2) * Math.min(1, l * 1.6), mid = (q.bi + q.bo) / 2, mid2 = (q2.bi + q2.bo) / 2;
+      if (a < 0.02) continue; const h1 = q.bw * 0.36 + px(0.3), h2 = q2.bw * 0.36 + px(0.3); g.fillStyle = `rgba(255,244,214,${a})`; g.beginPath(); g.moveTo(q.x + q.nx * (mid + d - h1), q.y + q.ny * (mid + d - h1)); g.lineTo(q2.x + q2.nx * (mid2 + d2 - h2), q2.y + q2.ny * (mid2 + d2 - h2));
+      g.lineTo(q2.x + q2.nx * (mid2 + d2 + h2), q2.y + q2.ny * (mid2 + d2 + h2)); g.lineTo(q.x + q.nx * (mid + d + h1), q.y + q.ny * (mid + d + h1)); g.closePath(); g.fill(); }
+    /* hair-cell rows seen from far: outer row (violet) shows the gain the listener has set; both light up with the response */
+    if (z < 12) { const far = 1 - sstep(8, 12, z);
+      for (let i = 0; i < pts.length - 1; i++) { const q = pts[i], q2 = pts[i + 1], l = smp(lum, q.fi), gf = smp(gainF, q.fi), act = smp(actF, q.fi), y1 = smp(yn, q.fi);
+        const a = far * Math.min(1, 0.08 * gf * gf + 0.9 * l * act * (0.45 + 0.55 * Math.abs(y1))); if (a > 0.015) { const o = oOHC(q, 1), o2 = oOHC(q2, 1); g.strokeStyle = `rgba(206,186,255,${a})`; g.lineWidth = Math.max(px(1.8), q.k * 0.03); g.beginPath(); g.moveTo(q.x + q.nx * o, q.y + q.ny * o); g.lineTo(q2.x + q2.nx * o2, q2.y + q2.ny * o2); g.stroke(); }
+        const b = far * l * Math.max(0, y1) * 0.9; if (b > 0.02) { const o = oIHC(q), o2 = oIHC(q2); g.strokeStyle = `rgba(190,255,226,${b})`; g.lineWidth = Math.max(px(1.4), q.k * 0.012); g.beginPath(); g.moveTo(q.x + q.nx * o, q.y + q.ny * o); g.lineTo(q2.x + q2.nx * o2, q2.y + q2.ny * o2); g.stroke(); } } }
+  }
+  /* resting shimmer (illustrative): faint glints along the living outer hair cells */
+  { const spS = Math.max(G.sp * 2, 6 / z), tt = clock * 0.9, n0 = Math.floor(tt), fr = tt - n0, ease = fr * fr * (3 - 2 * fr); g.fillStyle = 'rgba(255,226,170,1)';
+    for (const r of dynR) { const k0 = Math.ceil(r.sa / spS), k1 = Math.floor(r.sb / spS); if (k1 - k0 > 1600) continue;
+      for (let k = k0; k <= k1; k++) { const v = hash(k, n0) * (1 - ease) + hash(k, n0 + 1) * ease; if (v < 0.72) continue; const q = G.pt(G.uOfS(k * spS)), act = smp(actF, q.fi) * Math.min(1, smp(gainF, q.fi)); if (act < 0.05) continue;
+        const o = oOHC(q, (k % 3)), a = Math.min(1, (v - 0.72) / 0.2) * act, rr = px(0.9), X = q.x + q.nx * o, Y = q.y + q.ny * o; g.globalAlpha = 0.7 * a; g.fillRect(X - rr, Y - rr, 2 * rr, 2 * rr); g.globalAlpha = 0.16 * a; g.fillRect(X - rr * 3, Y - rr * 3, 6 * rr, 6 * rr); } } g.globalAlpha = 1; }
+  /* blood moving in the capillaries of the stria (illustrative) */
+  { const n = 70, wl = G.pxmm * 0.16; g.fillStyle = 'rgba(255,150,130,1)'; for (let k = 0; k < n; k++) { const s = ((k / n + clock * 0.004 * (0.7 + 0.6 * hash(k, 11))) % 1) * G.Stot, q = G.pt(G.uOfS(s)), X = SX(q.x), Y = SY(q.y); if (X < -60 || X > W + 60 || Y < -60 || Y > H + 60) continue;
+      const o = q.hw * (0.895 + 0.05 * Math.sin(q.s / wl * TAU * 1.31 + 2.1)), rr = Math.max(px(1.1), G.pxmm * 0.004); g.globalAlpha = 0.5; g.fillRect(q.x + q.nx * o - rr, q.y + q.ny * o - rr, 2 * rr, 2 * rr); } g.globalAlpha = 1; }
+  /* ── hair cells one by one, when close ── */
+  if (z >= 8) drawCells(g, z);
+  /* ── nerve pulses ── */
+  stepPulses(running ? dt : 0, dynR);
+  { g.lineCap = 'round'; const lw = px(G.narrow ? 1.3 : 1.5), tl = [0, 0];
+    for (let pass = 0; pass < 2; pass++) { g.strokeStyle = pass ? 'rgba(206,186,255,1)' : 'rgba(176,255,220,1)';
+      for (const m of particles) { if (!!m.eff !== !!pass) continue; pulseXY(m, tp); const p0 = m.p; m.p = clamp(p0 - (m.eff ? -1 : 1) * (p0 < 0.26 ? 0.03 : p0 < 0.7 ? 0.012 : 0.006) / m.sl, 0, 1); pulseXY(m, tl); m.p = p0;
+        const a = p0 < 0.26 ? 1 : p0 < 0.7 ? 0.5 - 0.25 * (p0 - 0.26) / 0.44 : 0.2 * (1 - (p0 - 0.7) / 0.3 * 0.5); g.globalAlpha = a * (m.eff ? 0.6 : 0.95); g.lineWidth = p0 < 0.7 ? lw : lw * 0.7; g.beginPath(); g.moveTo(tl[0], tl[1]); g.lineTo(tp[0], tp[1]); g.stroke();
+        if (p0 < 0.3) { g.globalAlpha = a * 0.25; g.lineWidth = lw * 3; g.stroke(); } } } g.globalAlpha = 1; g.lineCap = 'butt'; }
+  /* the centre brightens with the traffic arriving there */
+  { let nA = 0; for (const m of particles) if (!m.eff && m.p > 0.55) nA++; const a = Math.min(0.4, nA / 400); if (a > 0.01) { const gr = g.createRadialGradient(G.cx, G.cy, 0, G.cx, G.cy, Rb * 0.2); gr.addColorStop(0, `rgba(200,255,226,${a})`); gr.addColorStop(1, 'rgba(200,255,226,0)'); g.fillStyle = gr; g.beginPath(); g.arc(G.cx, G.cy, Rb * 0.2, 0, TAU); g.fill(); } }
+  /* stapes: the piston that brings the sound in (its stroke is enlarged) */
+  { const v = G.vest, hw0 = v.hw0, L = S.comps.reduce((a, c2) => Math.max(a, c2.L), -99), st = S.comps.length ? Math.sin(theta) * hw0 * 0.10 * clamp(L / 60, 0.25, 1.3) : 0, ow = [v.oval[0] - v.ox * st, v.oval[1] - v.oy * st];
+    g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(255,240,214,.92)'; g.lineWidth = px(1.3); const hd = [ow[0] + v.ox * hw0 * 0.95 + v.tx * hw0 * 0.1, ow[1] + v.oy * hw0 * 0.95 + v.ty * hw0 * 0.1];
+    for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(ow[0] + s2 * v.tx * hw0 * 0.32, ow[1] + s2 * v.ty * hw0 * 0.32); g.quadraticCurveTo(ow[0] + s2 * v.tx * hw0 * 0.42 + v.ox * hw0 * 0.6, ow[1] + s2 * v.ty * hw0 * 0.42 + v.oy * hw0 * 0.6, hd[0], hd[1]); g.stroke(); }
+    g.lineWidth = px(2.4); g.beginPath(); g.moveTo(ow[0] - v.tx * hw0 * 0.36, ow[1] - v.ty * hw0 * 0.36); g.lineTo(ow[0] + v.tx * hw0 * 0.36, ow[1] + v.ty * hw0 * 0.36); g.stroke();
+    g.beginPath(); g.arc(hd[0], hd[1], hw0 * 0.07, 0, TAU); g.fillStyle = 'rgba(255,240,214,.92)'; g.fill(); }
+  /* top layer of tissue (light on the upper chamber) */
+  { const k = z / camS.z, tx = W / 2 + (camS.x - cam.x) * z - W / 2 * k, ty = H / 2 + (camS.y - cam.y) * z - H / 2 * k; g.globalCompositeOperation = 'source-over'; g.setTransform(dpr * k, 0, 0, dpr * k, dpr * (tx + 5 * tilt.x), dpr * (ty + 3.5 * tilt.y)); g.drawImage(layers[2], 0, 0, W, H); }
+  /* ── markers in world space: attended band, selected place, flash rings ── */
+  worldT(g, cam, dpr); g.globalCompositeOperation = 'source-over';
+  if (S.attend >= 0) for (const r of dynR) { g.beginPath(); let st = false; for (const q of r.pts) { if (M.bandOfX(G.xOfS(q.s)) !== S.attend) { st = false; continue; } const o = q.hw + Rb * 0.02, x = q.x + q.nx * o, y = q.y + q.ny * o; st ? g.lineTo(x, y) : g.moveTo(x, y); st = true; } g.strokeStyle = C.violet; g.lineWidth = px(2.2); g.stroke(); }
+  { const q = G.pt(G.uOfX(selX)), o = (q.bi + q.bo) / 2, rr = Math.max(px(7), q.bw * 0.5 + px(4)) ; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = px(1.3); g.beginPath(); g.arc(q.x + q.nx * o, q.y + q.ny * o, Math.min(rr, px(26)), 0, TAU); g.stroke(); }
+  for (const f of flashes) { const q = G.pt(G.uOfX(f.x)), o = (q.bi + q.bo) / 2, k = f.t / 1.1; g.strokeStyle = `rgba(240,132,98,${(1 - k) * Math.min(1, 0.25 + f.a)})`; g.lineWidth = px(1 + 2.5 * f.a);
+    g.beginPath(); g.arc(q.x + q.nx * o, q.y + q.ny * o, Rb * (0.05 + 0.5 * f.a * Math.sqrt(k)), 0, TAU); g.stroke(); }
+  /* ── screen space: labels and instruments ── */
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (flashes.length) { let a = 0; for (const f of flashes) a = Math.max(a, f.a * Math.pow(1 - f.t / 1.1, 2)); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(240,110,80,${0.10 * a})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+    const f = flashes[flashes.length - 1], q = G.pt(G.uOfX(f.x)), o = q.hw + Rb * 0.16; if (f.a > 0.2) T(`surprise ${f.s.toFixed(2)} nats`, clamp(SX(q.x + q.nx * o), 70, W - 70), clamp(SY(q.y + q.ny * o), 60, H - 70), { align: 'center', fill: `rgba(255,170,140,${Math.min(1, 1.6 * (1 - f.t / 1.1))})`, w: 600, size: G.narrow ? 11 : 12.5, mono: true }); }
+  drawLabels(g, z, ov);
+  drawHud(g, z);
+}
+
+/* hair cells, bundles and the tectorial membrane, drawn individually along the visible stretch (surface view, from the scala media) */
+function drawCells(g, z) {
+  const A = sstep(8, 12, z), px = n => n / z, sp = G.sp, hf = M.HEALTH[S.health].h; if (A < 0.01) return;
+  worldT(g, cam, dpr); g.globalCompositeOperation = 'source-over'; g.lineCap = 'round';
+  const detail = z > 15;
+  for (const r of dynR) { const k0 = Math.ceil(r.sa / sp) - 1, k1 = Math.floor(r.sb / sp) + 1; if (k1 - k0 > 1300) continue;
+    for (let k = k0; k <= k1; k++) {
+      const q = G.pt(G.uOfS(k * sp)), X = SX(q.x), Y = SY(q.y), m = q.hw * z + 30; if (X < -m || X > W + m || Y < -m || Y > H + m) continue;
+      const l = smp(lum, q.fi), y1 = smp(yn, q.fi) * Math.min(1, l * 1.6), act = S.ampOn ? hf(G.xOfS(q.s)) : 0, gf = smp(gainF, q.fi), tx = -q.ny, ty = q.nx, th = Math.atan2(q.ny, q.nx);
+      /* inner hair cell: flask seen from above, with a nearly straight bundle; it lights on the excitatory half of each cycle */
+      { const o = oIHC(q), cx2 = q.x + q.nx * o, cy2 = q.y + q.ny * o, fl = l * Math.max(0, y1 / Math.max(0.2, Math.min(1, l * 1.6))), rr = 0.0042 * G.pxmm;
+        g.globalAlpha = A; g.beginPath(); g.ellipse(cx2, cy2, rr * 0.86, rr * 1.0, th, 0, TAU); g.fillStyle = `rgba(${96 + 130 * fl | 0},${196 + 59 * fl | 0},${168 + 60 * fl | 0},${0.55 + 0.45 * fl})`; g.fill(); g.strokeStyle = 'rgba(214,250,236,.8)'; g.lineWidth = px(0.8); g.stroke();
+        if (fl > 0.05) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = A * fl * 0.5; g.beginPath(); g.arc(cx2, cy2, rr * 2.1, 0, TAU); g.fillStyle = 'rgba(170,255,220,1)'; g.fill(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = A; }
+        const d = y1 * rr * 0.35, bx = cx2 + q.nx * (rr * 0.25 + d), by = cy2 + q.ny * (rr * 0.25 + d); g.beginPath(); g.moveTo(bx + tx * rr * 0.8 - q.nx * rr * 0.12, by + ty * rr * 0.8 - q.ny * rr * 0.12); g.quadraticCurveTo(bx + q.nx * rr * 0.16, by + q.ny * rr * 0.16, bx - tx * rr * 0.8 - q.nx * rr * 0.12, by - ty * rr * 0.8 - q.ny * rr * 0.12);
+        g.strokeStyle = 'rgba(255,252,240,.95)'; g.lineWidth = Math.max(px(1), rr * 0.16); g.stroke(); }
+      /* outer hair cells: three rows; each shortens and fattens as it is deflected (somatic motility), if the amplifier works */
+      for (let row = 0; row < 3; row++) { const sh = (row === 1 ? 0.5 : 0) * sp, o = oOHC(q, row), cx2 = q.x + q.nx * o + tx * sh, cy2 = q.y + q.ny * o + ty * sh, r0 = 0.0035 * G.pxmm, rr = r0 * (1 + 0.22 * act * y1);
+        if (act < 0.5 && hash(k, 40 + row) > act * 2) { g.globalAlpha = A * 0.5; g.strokeStyle = 'rgba(190,190,200,.5)'; g.lineWidth = px(0.8); g.beginPath(); g.moveTo(cx2 - q.nx * r0 * 0.7, cy2 - q.ny * r0 * 0.7); g.lineTo(cx2 + q.nx * r0 * 0.7, cy2 + q.ny * r0 * 0.7); g.moveTo(cx2 - tx * r0 * 0.7, cy2 - ty * r0 * 0.7); g.lineTo(cx2 + tx * r0 * 0.7, cy2 + ty * r0 * 0.7); g.stroke(); continue; }
+        const live = Math.min(1, 0.35 + 0.5 * gf) * (S.ampOn ? 1 : 0.45), pump = act * l * Math.abs(y1);
+        g.globalAlpha = A; g.beginPath(); g.arc(cx2, cy2, rr, 0, TAU); g.fillStyle = `rgba(${150 + 80 * pump | 0},${130 + 90 * pump | 0},${220 + 35 * pump | 0},${live * (0.6 + 0.4 * pump)})`; g.fill(); g.strokeStyle = `rgba(232,222,255,${0.45 + 0.4 * live})`; g.lineWidth = px(0.8); g.stroke();
+        if (pump > 0.05) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = A * pump * 0.45; g.beginPath(); g.arc(cx2, cy2, rr * 1.9, 0, TAU); g.fillStyle = 'rgba(206,186,255,1)'; g.fill(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = A; }
+        /* bundle: a V (W in life) with its point towards the stria */
+        const d = y1 * r0 * 0.42, vx = cx2 + q.nx * (r0 * 0.62 + d), vy = cy2 + q.ny * (r0 * 0.62 + d), bx = cx2 + q.nx * (-r0 * 0.05 + d * 0.5), by = cy2 + q.ny * (-r0 * 0.05 + d * 0.5);
+        g.beginPath(); g.moveTo(bx + tx * r0 * 0.78, by + ty * r0 * 0.78); g.lineTo(vx, vy); g.lineTo(bx - tx * r0 * 0.78, by - ty * r0 * 0.78); g.strokeStyle = 'rgba(255,252,240,.95)'; g.lineWidth = Math.max(px(1), r0 * 0.15); g.lineJoin = 'round'; g.stroke();
+        if (detail) { g.lineWidth = Math.max(px(0.6), r0 * 0.07); g.strokeStyle = 'rgba(255,252,240,.5)'; g.beginPath(); g.moveTo(bx + tx * r0 * 0.55, by + ty * r0 * 0.55 + 0); g.lineTo(vx - q.nx * r0 * 0.22, vy - q.ny * r0 * 0.22); g.lineTo(bx - tx * r0 * 0.55, by - ty * r0 * 0.55); g.stroke(); } }
+    }
+    /* tectorial membrane: a gel sheet over the bundles, sheared by the wave (motion enlarged) */
+    const pts = r.pts; g.globalAlpha = A; g.beginPath();
+    for (let i = 0; i < pts.length; i++) { const q = pts[i], o = oLimOut(q) - 0.02 * q.k; i ? g.lineTo(q.x + q.nx * o, q.y + q.ny * o) : g.moveTo(q.x + q.nx * o, q.y + q.ny * o); }
+    for (let i = pts.length - 1; i >= 0; i--) { const q = pts[i], o = oTM(q) - smp(yn, q.fi) * Math.min(1, smp(lum, q.fi) * 1.6) * 0.004 * q.k; g.lineTo(q.x + q.nx * o, q.y + q.ny * o); }
+    g.closePath(); g.fillStyle = 'rgba(140,196,240,.13)'; g.fill();
+    g.beginPath(); for (let i = 0; i < pts.length; i++) { const q = pts[i], o = oTM(q) - smp(yn, q.fi) * Math.min(1, smp(lum, q.fi) * 1.6) * 0.004 * q.k; i ? g.lineTo(q.x + q.nx * o, q.y + q.ny * o) : g.moveTo(q.x + q.nx * o, q.y + q.ny * o); }
+    g.strokeStyle = 'rgba(196,230,252,.62)'; g.lineWidth = px(1.2); g.stroke();
+    g.strokeStyle = 'rgba(196,230,252,.10)'; g.lineWidth = px(0.7); g.beginPath();
+    for (let k = k0; k <= k1; k++) { const q = G.pt(G.uOfS((k + 0.3) * sp)), a = oLimOut(q) - 0.02 * q.k, b = oTM(q), w = sp * 0.5; g.moveTo(q.x + q.nx * a, q.y + q.ny * a); g.lineTo(q.x + q.nx * b + q.ny * w, q.y + q.ny * b - q.nx * w); } g.stroke();
+    g.globalAlpha = 1;
+  }
+}
+
+/* labels: at the whole-organ view the landmarks; closer in, the tissue under the centre of the view */
+function drawLabels(g, z, ov) {
+  const Rb = G.Rb, nar = G.narrow, fs = nar ? 10 : 11.5;
+  const lead = (x1, y1, x2, y2, a = 0.42) => { g.strokeStyle = `rgba(241,238,233,${a})`; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  if (ov > 0.02) { g.globalAlpha = ov;
+    for (const f of [10000, 5000, 2000, 1000, 500, 200]) { const q = G.pt(G.uOfX(M.greenwoodInv(f))), a = q.hw + Rb * 0.012, x1 = SX(q.x + q.nx * a), y1 = SY(q.y + q.ny * a), x2 = SX(q.x + q.nx * (a + Rb * 0.03)), y2 = SY(q.y + q.ny * (a + Rb * 0.03));
+      lead(x1, y1, x2, y2, 0.6); T(f >= 1000 ? f / 1000 + ' kHz' : f + ' Hz', SX(q.x + q.nx * (a + Rb * 0.045)) + (q.nx > 0.3 ? 2 : q.nx < -0.3 ? -2 : 0), SY(q.y + q.ny * (a + Rb * 0.045)) + 3.5 + (q.ny > 0.5 ? 6 : q.ny < -0.5 ? -4 : 0), { align: q.nx > 0.3 ? 'left' : q.nx < -0.3 ? 'right' : 'center', size: fs - 1.5, mono: true, fill: 'rgba(241,238,233,.8)' }); }
+    const v = G.vest, e = G.pt(1), b0 = G.pt(0);
+    { const x = SX(v.oval[0] + v.ox * v.hw0 * 1.15), y = SY(v.oval[1] + v.oy * v.hw0 * 1.15), tx2 = nar ? 12 : SX(G.cx - Rb * 1.72), ty2 = nar ? H - 36 : SY(G.cy + Rb * 0.80); lead(x, y, nar ? tx2 + 70 : tx2 + 150, nar ? ty2 - 30 : ty2 - 4);
+      T('BASE · 20 kHz', tx2, ty2 - 16, { fill: C.ink, w: 600, size: fs - 0.5 }); T(nar ? 'stapes: sound enters here' : 'stapes in the oval window:', tx2, ty2, { size: fs }); if (!nar) T('sound enters here', tx2, ty2 + 14, { size: fs }); }
+    { const x = SX(e.x), y = SY(e.y), tx2 = nar ? W - 12 : SX(G.cx + Rb * 1.42), ty2 = nar ? 84 : SY(G.cy - Rb * 0.78); lead(x, y, tx2 - (nar ? 40 : 0), ty2 + 5); T('APEX · 20 Hz', tx2, ty2, { fill: C.ink, w: 600, size: fs - 0.5, align: nar ? 'right' : 'left' }); if (!nar) T('low pitch lands here', tx2, ty2 + 14, { size: fs }); }
+    { const o = [0, 0]; trunkPoint(0.72, 0, o); const y = SY(o[1]); if (nar) { T('auditory nerve, to the brain', W - 12, H - 10, { align: 'right', size: fs, fill: C.green }); }
+      else { T('auditory nerve, to the brainstem', W - 16, y + Rb * 0.2, { align: 'right', size: fs, fill: C.green }); T('efferent fibres run back along it', W - 16, y + Rb * 0.2 + 15, { align: 'right', size: fs, fill: C.violet }); } }
+    if (!nar) { const q = G.pt(0.09), x = SX(q.x + q.nx * oShell(q)), y = SY(q.y + q.ny * oShell(q)), tx2 = 22, ty2 = SY(G.cy - Rb * 0.42); lead(x, y, tx2 + 96, ty2 + 4);
+      T('basal turn: the membrane', tx2, ty2 - 10, { size: fs }); T('is narrow and stiff', tx2, ty2 + 4, { size: fs }); }
+    g.globalAlpha = 1; }
+  /* tissue labels under the view centre */
+  const mid = sstep(2.4, 3.4, z) * (1 - sstep(8, 10.5, z)), deep = sstep(10, 13, z);
+  if (mid > 0.02 || deep > 0.02) { const np = nearestPlace(cam.x, cam.y), sC = np.q.s, list = deep > 0.02 ? [
+      ['afferent nerve fibres', q => q.bi - 0.12 * q.k, C.green], ['spiral limbus', q => (oLimIn(q) + oLimOut(q)) / 2], ['inner hair cells, one row', oIHC, C.green], ['pillar cells over the tunnel of Corti', q => (oPil1(q) + oPil2(q)) / 2],
+      ['outer hair cells, three rows', q => oOHC(q, 1), C.violet], ['tectorial membrane, outer edge', oTM, C.blue], ['basilar membrane fibres', q => Math.min(q.bo - 0.01 * q.k, q.bi + 0.15 * q.k)]] : [
+      ['spiral ganglion', oGang], ['bony shelf carrying the nerve fibres', q => (-q.hw + q.bi) / 2], ['organ of Corti: hair cells', q => oOHC(q, 0), C.violet], ['basilar membrane', q => q.bo - q.bw * 0.2],
+      ['scala media: endolymph', q => (q.bo + 0.8 * q.hw) / 2, C.blue], ['stria vascularis', q => 0.9 * q.hw, C.accent], ['bone of the otic capsule', q => q.hw + Rb * 0.03]];
+    const a = Math.max(mid, deep), n = list.length, yTop = nar ? 78 : 104, dy = nar ? 17 : 21, st = (nar ? 22 : 40) / z; g.globalAlpha = a;
+    const items = list.map((it, k) => { const q = G.pt(G.uOfS(sC + (k - (n - 1) / 2) * st)), o = it[1](q); return { s: it[0], col: it[2], x: SX(q.x + q.nx * o), y: SY(q.y + q.ny * o) }; }).sort((p1, p2) => p1.y - p2.y);
+    items.forEach((it, k) => { const ty2 = yTop + k * dy; g.font = `500 ${fs}px ${SANS}`; const tw = g.measureText(it.s).width; lead(14 + tw + 5, ty2 - 3.5, it.x, it.y, 0.5); g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(it.x, it.y, 1.8, 0, TAU); g.fill(); T(it.s, 14, ty2, { size: fs, fill: it.col || 'rgba(241,238,233,.88)' }); });
+    if (mid > deep && !nar) T('Scala vestibuli lies above this plane and scala tympani below it; both hold perilymph.', 14, yTop + n * dy + 6, { size: fs - 1, fill: C.faint });
+    g.globalAlpha = 1; }
+}
+
+/* head-up display: what is sounding, the input spectrum, and the minimap when zoomed */
+function drawHud(g, z) {
+  const nar = G.narrow, now = performance.now();
+  if (now - hudAt > 140 || !running) { hudAt = now; const k = S.spec.kind, pk = sim.peak(), cs = S.comps;
+    hud.a = k === 'mic' ? 'Microphone' : k === 'oddball' ? (S.tone && S.tone.on ? `${fmtHz(S.tone.f)} · ${S.spec.L} dB${S.last && S.last.deviant ? ' · deviant' : ''}` : 'Oddball sequence') : k === 'none' ? 'Silence' : k === 'chirp' ? (cs.length ? `Chirp · ${fmtHz(cs[0].f)}` : 'Chirp') : k === 'pair' ? `${fmtHz(cs[0].f)} + ${fmtHz(cs[1].f)}` : k === 'vowel' ? `Vowel “${{ a: 'ah', i: 'ee', u: 'oo' }[S.spec.vowel]}” · ${S.spec.L} dB` : `${fmtHz(S.spec.f)} · ${S.spec.L} dB`;
+    hud.b = pk ? `peak ${pk.mm.toFixed(1)} mm from the base · ${fmtHz(pk.cf)}` : k === 'oddball' || k === 'chirp' ? 'between sounds' : 'no sound: resting shimmer only'; hud.c = pk ? `amplifier ${sgn(pk.gainDb, 1)} dB` : k === 'oddball' || k === 'chirp' ? '' : '(illustrative)'; }
+  T(hud.a, 14, nar ? 24 : 30, { size: nar ? 15 : 19, w: 600, fill: C.ink });
+  if (nar) { T(hud.b, 14, 41, { size: 9.5, mono: true, fill: 'rgba(255,214,150,.92)' }); T(hud.c, 14, 54, { size: 9.5, mono: true, fill: 'rgba(255,214,150,.92)' }); } else T(hud.b + (!hud.c ? '' : hud.c[0] === '(' ? ' ' : ' · ') + hud.c, 14, 51, { size: 12, mono: true, fill: 'rgba(255,214,150,.92)' });
+  if (mic.state === 'on') { g.fillStyle = C.accent; g.beginPath(); g.arc(20, nar ? 66 : 70, 4, 0, TAU); g.fill(); T('listening', 30, nar ? 70 : 74, { fill: C.accent, w: 600 }); }
+  /* input spectrum (the components the model receives) */
+  const sw = nar ? 104 : 190, sh = nar ? 30 : 46, sx = W - sw - 14, sy = nar ? 12 : 16;
+  if (!nar || z < 1.3) { g.fillStyle = 'rgba(7,8,10,.5)'; g.fillRect(sx - 6, sy - 4, sw + 12, sh + 22); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.strokeRect(sx - 5.5, sy - 3.5, sw + 11, sh + 21);
+    const fx = f => sx + sw * Math.log(f / 20) / Math.log(1000); g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(sx, sy + sh + 0.5); g.lineTo(sx + sw, sy + sh + 0.5); g.stroke();
+    g.globalCompositeOperation = 'lighter'; for (const c2 of S.comps) { if (c2.f < 20 || c2.f > 20000) continue; const h = sh * clamp(c2.L / 100, 0, 1); g.fillStyle = 'rgba(255,190,90,.85)'; g.fillRect(fx(c2.f) - 1.2, sy + sh - h, 2.4, h); } g.globalCompositeOperation = 'source-over';
+    for (const f of nar ? [100, 1000, 10000] : [20, 100, 1000, 10000]) T(f >= 1000 ? f / 1000 + 'k' : '' + f, fx(f), sy + sh + 12, { align: f === 20 ? 'left' : 'center', size: 9.5, mono: true, fill: C.faint, halo: false });
+    T(nar ? 'INPUT, Hz' : 'INPUT SPECTRUM · Hz · 0–100 dB', sx, sy + 6, { size: 9, w: 600, fill: C.faint, halo: false }); }
+  /* minimap: you are here */
+  const ma = sstep(1.3, 2.0, z); if (ma > 0.02) { const ms = nar ? 86 : 132, mx = W - ms - 14, my = nar ? 12 : 16 + sh + 34, k = ms / (2.5 * G.Rb), X = x => mx + ms / 2 + (x - G.cx) * k, Y = y => my + ms / 2 + (y - G.cy) * k;
+    g.globalAlpha = ma; g.fillStyle = 'rgba(7,8,10,.62)'; g.fillRect(mx, my, ms, ms + 30); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.strokeRect(mx + 0.5, my + 0.5, ms - 1, ms + 29);
+    g.beginPath(); G.mini.forEach((p2, i) => (i ? g.lineTo(X(p2[0]), Y(p2[1])) : g.moveTo(X(p2[0]), Y(p2[1])))); g.strokeStyle = 'rgba(241,226,200,.55)'; g.lineWidth = nar ? 2.2 : 3.2; g.lineJoin = 'round'; g.stroke();
+    g.globalCompositeOperation = 'lighter'; g.lineWidth = nar ? 2.2 : 3.2; for (let i = 0; i < G.mini.length - 1; i++) { const q = G.mini[i], q2 = G.mini[i + 1]; const fi = G.xOfS(G.sOfU(i / 150)) * S.N - 0.5, l2 = smp(lum, fi); if (l2 < 0.05) continue; g.strokeStyle = `rgba(255,190,90,${l2})`; g.beginPath(); g.moveTo(X(q[0]), Y(q[1])); g.lineTo(X(q2[0]), Y(q2[1])); g.stroke(); } g.globalCompositeOperation = 'source-over';
+    const vw = W / z * k, vh = H / z * k, vx = X(cam.x), vy = Y(cam.y); g.strokeStyle = '#fff'; g.lineWidth = 1.2; if (vw > 7) g.strokeRect(vx - vw / 2, vy - vh / 2, vw, vh); else { g.beginPath(); g.arc(vx, vy, 4.5, 0, TAU); g.stroke(); g.beginPath(); g.arc(vx, vy, 1.3, 0, TAU); g.fillStyle = '#fff'; g.fill(); }
+    const np = nearestPlace(cam.x, cam.y); T('YOU ARE HERE', mx + 6, my + ms + 11, { size: 9, w: 600, fill: C.faint, halo: false }); T(`${M.mmFromBase(np.x).toFixed(1)} mm · ${fmtHz(M.greenwood(np.x))}`, mx + 6, my + ms + 24, { size: nar ? 9.5 : 10.5, mono: true, fill: C.ink, halo: false });
+    g.globalAlpha = 1;
+    /* scale bar */
+    const mmPx = G.pxmm * z, bar = mmPx >= 300 ? 0.1 : mmPx >= 60 ? 0.5 : mmPx >= 30 ? 1 : 5, bx = 14, by = H - (nar ? 14 : 44); g.globalAlpha = ma; g.strokeStyle = 'rgba(241,238,233,.85)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(bx, by - 4); g.lineTo(bx, by); g.lineTo(bx + bar * mmPx, by); g.lineTo(bx + bar * mmPx, by - 4); g.stroke();
+    T(bar >= 1 ? bar + ' mm' : bar * 1000 + ' µm', bx + bar * mmPx + 6, by + 3, { size: 10.5, mono: true, fill: C.ink }); g.globalAlpha = 1; }
+  /* cross-section inset when close: the same place, cut across */
+  const ia = sstep(5, 7, z); if (ia > 0.02) { const iw = nar ? Math.min(210, W - 28) : 330, ih = Math.round(iw * 0.62), ix = nar ? 14 : W - iw - 14, iy = nar ? H - ih - 34 : H - ih - 64, np = nearestPlace(cam.x, cam.y);
+    g.globalAlpha = ia; g.fillStyle = 'rgba(9,10,13,.86)'; g.fillRect(ix, iy, iw, ih); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+    const keep = ctx, kl = lay; ctx = g; lay = { narrow: true, fs: nar ? 9 : 10 }; drawCorti({ x: ix, y: iy, w: iw, h: ih }, clamp(np.x, 0.002, 0.998), !nar); ctx = keep; lay = kl; g.globalAlpha = 1; }
+}
+
+function text(s, x, y, o = {}) { ctx.font = `${o.w || 500} ${o.size || lay.fs}px ${o.mono ? MONO : SANS}`;
+  ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic'; ctx.fillStyle = o.fill || C.dim; ctx.fillText(s, x, y); }
+function heading(s, r) { text(s.toUpperCase(), r.x + 2, r.y + 12, { size: lay.narrow ? 9.5 : 10, w: 600, fill: C.faint }); }
+const placeYn = x => { const fi = x * S.N - 0.5; return clamp(smp(yn, fi) * Math.min(1, smp(lum, fi) * 1.6), -1, 1); };
+
+/* ───────── the unrolled membrane ───────── */
+function ribbonX(r) { const L = r.x + (lay.narrow ? 6 : 14), R = r.x + r.w - (lay.narrow ? 8 : 14); return { L, R, pw: R - L, px: x => L + (1 - x) * (R - L) }; }
+function drawRibbon(fdom) {
+  const r = lay.ribbon, { L, R, pw, px } = ribbonX(r), top = r.y + 22, bot = r.y + r.h - 40, yc = (top + bot) / 2, A = (bot - top) / 2 - 14, N = S.N;
+  for (let b = 0; b < P.nBands; b++) { const x0 = px((b + 1) / P.nBands), x1 = px(b / P.nBands);
+    if (b === S.attend) { ctx.fillStyle = 'rgba(183,166,234,.13)'; ctx.fillRect(x0, top, x1 - x0, bot - top + 4); text('attended', (x0 + x1) / 2, bot, { align: 'center', size: lay.fs - 1, fill: C.violet, w: 600 }); } else if (b % 2) { ctx.fillStyle = 'rgba(255,255,255,.022)'; ctx.fillRect(x0, top, x1 - x0, bot - top + 4); } }
+  heading(lay.narrow ? 'Membrane, unrolled' : 'Basilar membrane, unrolled · the travelling wave', r);
+  ctx.lineJoin = 'round';
+  const X = new Float32Array(N), Yv = new Float32Array(N), E = new Float32Array(N), E0 = new Float32Array(N), HB = new Float32Array(N);
+  for (let i = 0; i < N; i++) { X[i] = px(S.xs[i]); Yv[i] = clamp(dispAt(i, fdom) / scale, -1.25, 1.25) * A; E[i] = Math.min(1.25, S.env[i] / scale) * A; E0[i] = Math.min(1.25, S.envOff[i] / scale) * A; HB[i] = 6 + 13 * (1 - S.xs[i]); }
+  /* envelope fill */
+  ctx.beginPath(); for (let i = N - 1; i >= 0; i--) ctx.lineTo(X[i], yc - E[i]); for (let i = 0; i < N; i++) ctx.lineTo(X[i], yc + E[i]); ctx.closePath(); ctx.fillStyle = 'rgba(255,190,150,.07)'; ctx.fill();
+  /* ribbon surface: clamped at both edges, bulging in the middle */
+  const far = i => [X[i] + HB[i] * 0.55, yc - HB[i] * 0.8 - 0.28 * Yv[i]], near = i => [X[i] - HB[i] * 0.55, yc + HB[i] * 0.8 - 0.28 * Yv[i]];
+  ctx.beginPath(); for (let i = N - 1; i >= 0; i--) { const a = far(i); ctx.lineTo(a[0], a[1]); } for (let i = 0; i < N; i++) { const a = near(i); ctx.lineTo(a[0], a[1]); } ctx.closePath();
+  ctx.fillStyle = 'rgba(246,226,190,.17)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,240,214,.5)'; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,240,214,.24)'; ctx.lineWidth = 0.6; const stepF = quality < 1 ? 4 : 2;
+  ctx.beginPath(); for (let i = 0; i < N; i += stepF) { const a = far(i), b = near(i), cx2 = 2 * X[i] - (a[0] + b[0]) / 2, cy2 = 2 * (yc - Yv[i]) - (a[1] + b[1]) / 2; ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(cx2, cy2, b[0], b[1]); } ctx.stroke();
+  /* amplifier-off outline (same ear, same sound, μ = μ_off) */
+  ctx.setLineDash([4, 3]); ctx.strokeStyle = C.ghost; ctx.lineWidth = 1;
+  for (const sg of [-1, 1]) { ctx.beginPath(); for (let i = N - 1; i >= 0; i--) ctx.lineTo(X[i], yc + sg * E0[i]); ctx.stroke(); } ctx.setLineDash([]);
+  /* envelope and fine structure */
+  ctx.strokeStyle = 'rgba(255,200,165,.75)'; ctx.lineWidth = 1; for (const sg of [-1, 1]) { ctx.beginPath(); for (let i = N - 1; i >= 0; i--) ctx.lineTo(X[i], yc + sg * E[i]); ctx.stroke(); }
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = N - 1; i >= 0; i--) ctx.lineTo(X[i], yc - Yv[i]); ctx.stroke();
+  /* key */
+  const kx = R - (lay.narrow ? 150 : 250), ky = r.y + 9;
+  ctx.strokeStyle = 'rgba(255,200,165,.9)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + 18, ky); ctx.stroke(); text(lay.narrow ? 'now' : 'envelope now', kx + 23, ky + 3.5, { size: lay.fs - 1 });
+  const kx2 = kx + (lay.narrow ? 52 : 110); ctx.setLineDash([4, 3]); ctx.strokeStyle = C.ghost; ctx.beginPath(); ctx.moveTo(kx2, ky); ctx.lineTo(kx2 + 18, ky); ctx.stroke(); ctx.setLineDash([]); text('amplifier off', kx2 + 23, ky + 3.5, { size: lay.fs - 1 });
+  /* axes: Hz along the Greenwood map, and mm from the base */
+  const ay = bot + 8; ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, ay); ctx.lineTo(R, ay); ctx.stroke();
+  const ticks = lay.narrow ? [20000, 5000, 2000, 1000, 500, 200, 20] : [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 20];
+  for (const f of ticks) { const x = px(M.greenwoodInv(f)); ctx.strokeStyle = C.faint; ctx.beginPath(); ctx.moveTo(x, ay); ctx.lineTo(x, ay + 4); ctx.stroke();
+    text(f >= 1000 ? f / 1000 + 'k' : '' + f, x, ay + 15, { align: f === 20000 ? 'left' : f === 20 ? 'right' : 'center', mono: true, size: lay.fs - 0.5, fill: C.dim }); }
+  for (let mm = 5; mm <= 30; mm += 5) { const x = px(1 - mm / M.GW.lengthMm); ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(x, ay - 3); ctx.lineTo(x, ay); ctx.stroke(); text(mm + (mm === 5 && !lay.narrow ? ' mm' : ''), x, ay + 28, { align: 'center', mono: true, size: lay.fs - 1.5, fill: C.faint }); }
+  text(lay.narrow ? 'mm' : 'base · Hz', L, ay + 28, { size: lay.fs - 1.5, fill: C.faint }); text('apex', R, ay + 28, { align: 'right', size: lay.fs - 1.5, fill: C.faint });
+  /* selected place */
+  const sx = px(selX); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx, top + 6); ctx.lineTo(sx, ay); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(sx - 4, top); ctx.lineTo(sx + 4, top); ctx.lineTo(sx, top + 6); ctx.closePath(); ctx.fill();
+  text(fmtHz(M.greenwood(selX)), sx > R - 80 ? sx - 8 : sx + 8, top + 7, { align: sx > R - 80 ? 'right' : 'left', mono: true, size: lay.fs - 0.5, fill: C.ink });
+}
+
+/* ───────── the listener's strip: prediction and precision per band, aligned with the ribbon ───────── */
+function bandGainDb(b) { const x = (b + 0.5) / P.nBands, i = clamp(Math.round(x * S.N - 0.5), 0, S.N - 1); return M.dB(P.muOn / S.mu[i]); }
+function drawStrip() {
+  const r = lay.strip, { L, R, px } = ribbonX(r), Pr = M.predict(S.alpha), hf = M.HEALTH[S.health].h;
+  const y1 = r.y + 13, hP = 30, yP = y1 + 8 + hP, y2 = yP + 18, z = y2 + 20;
+  text(lay.narrow ? 'Prediction for the next tone, P(band)' : 'The listener’s prediction for the next tone, P(band)', L, y1, { fill: C.blue, size: lay.fs });
+  text(lay.narrow ? 'Gain of each band, dB (set by precision Π)' : 'Small-signal gain of each band against a healthy resting ear, dB (set by precision Π)', L, y2, { fill: C.violet, size: lay.fs });
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, yP + 0.5); ctx.lineTo(R, yP + 0.5); ctx.moveTo(L, z + 0.5); ctx.lineTo(R, z + 0.5); ctx.stroke();
+  for (let b = 0; b < P.nBands; b++) { const x0 = px((b + 1) / P.nBands) + 2, x1 = px(b / P.nBands) - 2, w = x1 - x0, xm = (x0 + x1) / 2;
+    const h = Math.max(1, hP * Pr[b]); ctx.fillStyle = 'rgba(134,182,224,.85)'; ctx.fillRect(x0, yP - h, w, h);
+    text(Pr[b].toFixed(2), xm, yP - h - 3 < y1 + 12 ? yP - 4 : yP - h - 3, { align: 'center', mono: true, size: lay.fs - 1, fill: yP - h - 3 < y1 + 12 ? '#0d0f12' : C.blue });
+    const g = bandGainDb(b), lost = !S.ampOn || hf((b + 0.5) / P.nBands) < 1, gh = clamp(g, -34, 12) * 0.82;
+    ctx.fillStyle = lost ? 'rgba(170,170,176,.6)' : 'rgba(183,166,234,.9)'; if (g >= 0) ctx.fillRect(x0, z - gh, w, Math.max(1, gh)); else ctx.fillRect(x0, z, w, Math.max(1, -gh));
+    text(sgn(g, 1), xm, g >= 0 ? z + 11 : z - 4, { align: 'center', mono: true, size: lay.fs - 1, fill: lost ? 'rgba(200,200,206,.9)' : C.violet });
+ }
+}
+
+/* ───────── organ of Corti ───────── */
+function drawCorti(r, x, labels) {
+  const yn = placeYn(x), k = Math.min(r.w / 136, (r.h - 34) / 78), ox = r.x + (r.w - 125 * k) / 2, oy = r.y + 20 + ((r.h - 34) - 78 * k) / 2 - 24 * k;
+  const pr = sim.probe(x, +$('lev').value), act = S.ampOn ? pr.health : 0, D = 3.0;
+  text(('Cut across here · ' + fmtHz(pr.cf)).toUpperCase(), r.x + 8, r.y + 15, { size: 9.5, w: 600, fill: C.faint });
+  const ride = X => -yn * D * Math.sin(Math.PI * clamp((X - 27) / 91, 0, 1));
+  const U = (X, Y, rd = 1) => [ox + X * k, oy + (Y + rd * ride(X)) * k];
+  const blob = (pts, fill, stroke, rd = 1, lw = 1) => { const p = pts.map(q => U(q[0], q[1], rd)), n = p.length; ctx.beginPath();
+    ctx.moveTo((p[n - 1][0] + p[0][0]) / 2, (p[n - 1][1] + p[0][1]) / 2); for (let i = 0; i < n; i++) { const q = p[(i + 1) % n]; ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + q[0]) / 2, (p[i][1] + q[1]) / 2); }
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } };
+  const curve = (pts, stroke, lw, rd = 1) => { const p = pts.map(q => U(q[0], q[1], rd)); ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); const e = p[p.length - 1]; ctx.lineTo(e[0], e[1]); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); };
+  const nucleus = (X, Y, rx, ry) => { const c = U(X, Y); ctx.beginPath(); ctx.ellipse(c[0], c[1], rx * k, ry * k, 0, 0, TAU); ctx.fillStyle = 'rgba(60,34,60,.55)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,240,230,.35)'; ctx.lineWidth = 0.6; ctx.stroke(); };
+  ctx.lineCap = ctx.lineJoin = 'round';
+  /* endolymph wash above the organ */
+  /* bone of the spiral lamina, spiral limbus, spiral ligament */
+  blob([[-3, 66], [16, 67], [27, 75], [30, 80], [27, 85], [-3, 93]], 'rgba(236,220,192,.24)', 'rgba(244,230,206,.45)', 0);
+  blob([[-3, 66], [-3, 44], [5, 36], [14, 35.5], [20, 41], [19.5, 50], [24, 59], [24, 67], [12, 67.5]], 'rgba(196,128,150,.30)', 'rgba(236,180,190,.45)', 0);
+  blob([[117, 60], [128, 56], [128, 99], [118, 97], [113, 85], [115, 72]], 'rgba(206,104,92,.26)', 'rgba(236,150,136,.4)', 0);
+  /* tectorial membrane: a gelatinous flap hinged on the limbus */
+  const tm = [[7, 35], [26, 32], [54, 31.5], [78, 34.5], [90, 40.5], [89, 46.8], [72, 47.4], [48, 48.4], [30, 48.8], [20, 44]];
+  blob(tm, 'rgba(150,196,226,.20)', 'rgba(196,226,246,.55)', 0.85);
+  ctx.save(); ctx.globalAlpha = 0.5; for (let j = 0; j < 5; j++) curve([[14 + j, 37.5 + j * 1.5], [40, 35 + j * 2.4], [66, 35 + j * 2.3], [88 - j * 0.3, 39 + j * 1.5]], 'rgba(206,232,248,.35)', 0.6, 0.85); ctx.restore();
+  /* basilar membrane */
+  const bm = []; for (let X = 27; X <= 118; X += 3.5) bm.push([X, 81.6]); curve(bm, 'rgba(250,232,196,.85)', 3.4 * k * 0.8); curve(bm.map(q => [q[0], q[1] + 2.6]), 'rgba(236,200,170,.35)', 1);
+  /* supporting cells: Claudius, Hensen, Deiters, border cells */
+  for (let X = 104; X < 116; X += 4) blob([[X, 80], [X + 0.4, 75.6], [X + 3.6, 75.6], [X + 4, 80]], 'rgba(214,150,140,.28)', 'rgba(240,196,186,.4)');
+  blob([[88.5, 52], [93, 50.5], [98, 56], [101.5, 68], [102, 79.5], [91, 79.5], [90, 66]], 'rgba(214,150,140,.28)', 'rgba(240,196,186,.45)');
+  blob([[29.5, 79.5], [30, 62], [33.5, 54], [36, 56.5], [33.5, 67], [34, 79.5]], 'rgba(214,150,140,.26)', 'rgba(240,196,186,.4)');
+  blob([[40.5, 79.5], [42, 70], [45, 59.5], [47.5, 61], [45.5, 79.5]], 'rgba(214,150,140,.22)', 'rgba(240,196,186,.35)');
+  /* tunnel of Corti between the pillar cells */
+  { const a = U(45.5, 79.5), b = U(62, 79.5), c = U(53.5, 55); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath(); ctx.fillStyle = 'rgba(24,34,56,.75)'; ctx.fill(); }
+  /* outer hair cells: body length follows the local response where the amplifier works */
+  const tops = [65, 74, 83], L0 = 18.5, len = L0 * (1 - 0.16 * yn * act), ohcBase = [];
+  for (const X of tops) { const lean = 1.6, yb = 51.4 + len; ohcBase.push([X + lean, yb]);
+    /* Deiters' cell: a cup under the hair cell and a thin process back up to the surface */
+    blob([[X - 3.4, 79.5], [X - 3.0 + lean, yb + 1.5], [X - 1.6 + lean, yb - 1.6], [X + lean, yb + 0.6], [X + 1.6 + lean, yb - 1.6], [X + 3.4 + lean, yb + 1.2], [X + 4.2, 79.5]], 'rgba(214,150,140,.26)', 'rgba(240,196,186,.4)');
+    curve([[X + 3.6 + lean, yb], [X + 4.8, 60], [X + 4.4, 51.6]], 'rgba(240,196,186,.4)', 0.8);
+    const body = [[X - 2.7, 51.4], [X - 2.7 + lean * 0.5, 51.4 + len * 0.5], [X - 2.6 + lean, yb - 1.4], [X + lean, yb + 0.9], [X + 2.6 + lean, yb - 1.4], [X + 2.7 + lean * 0.5, 51.4 + len * 0.5], [X + 2.7, 51.4]];
+    const a = U(X, 51.4), b = U(X + lean, yb), gr = ctx.createLinearGradient(a[0] - 2.7 * k, 0, a[0] + 2.7 * k, 0); gr.addColorStop(0, `rgba(160,140,226,${0.34 + 0.3 * act})`); gr.addColorStop(0.5, `rgba(214,200,252,${0.44 + 0.36 * act})`); gr.addColorStop(1, `rgba(150,130,216,${0.34 + 0.3 * act})`);
+    blob(body, gr, 'rgba(232,222,255,.8)', 1, 0.9); nucleus(X + lean * 0.86, yb - 4.2, 1.7, 1.5);
+    curve([[X - 2.8, 51.4], [X + 2.8, 51.4]], 'rgba(255,246,230,.9)', 1.6); }
+  /* pillar cells */
+  curve([[45.5, 79.5], [47.5, 66], [52.5, 54.5]], 'rgba(244,222,206,.85)', 2.2 * k * 0.55); curve([[62, 79.5], [59, 66], [54.5, 54.5]], 'rgba(244,222,206,.85)', 2.2 * k * 0.55);
+  blob([[49.5, 52.6], [57.5, 51.8], [58.2, 54.2], [54, 55.6], [49.8, 55]], 'rgba(244,222,206,.7)', 'rgba(255,240,226,.6)');
+  /* inner hair cell: a flask */
+  { const body = [[37.6, 53], [42.6, 52.8], [43.2, 58], [42.4, 66], [39.4, 72.4], [35.4, 71.4], [34.2, 65], [36.2, 58]], a = U(34, 60), gr = ctx.createLinearGradient(a[0], 0, a[0] + 9 * k, 0);
+    gr.addColorStop(0, 'rgba(110,196,170,.5)'); gr.addColorStop(0.5, 'rgba(176,236,214,.72)'); gr.addColorStop(1, 'rgba(110,196,170,.5)'); blob(body, gr, 'rgba(214,250,236,.85)', 1, 0.9); nucleus(38.6, 65.4, 2, 1.8);
+    curve([[37.2, 52.9], [43, 52.7]], 'rgba(255,246,230,.9)', 1.6); }
+  /* reticular lamina: the stiff surface that holds the tops of the hair cells */
+  curve([[33.5, 53.6], [44, 52.6], [50, 52.6]], 'rgba(255,240,226,.55)', 1); curve([[58, 51.8], [70, 51.4], [88, 51.8]], 'rgba(255,240,226,.55)', 1);
+  /* hair bundles: deflected towards the tall edge when the membrane moves towards the scala vestibuli */
+  const bundle = (X, Y, hs, sp2) => { const a = yn * 0.5; hs.forEach((h, j) => { const bx = X + (j - (hs.length - 1) / 2) * sp2, p0 = U(bx, Y), tipX = bx + Math.sin(a) * h + (j - 1) * 0.15, tipY = Y - Math.cos(a) * h, c = U(X, Y), sc = k;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(c[0] + (tipX - X) * sc, c[1] + (tipY - Y) * sc); ctx.strokeStyle = 'rgba(255,250,236,.95)'; ctx.lineWidth = Math.max(0.9, 0.5 * k * 0.5); ctx.stroke(); }); };
+  bundle(40.2, 52.6, [2.6, 3.4, 4.2], 1.1); for (const X of tops) bundle(X, 51.2, [3.2, 4.3, 5.4], 1.25);
+  /* nerve fibres: afferents from the inner hair cell; olivocochlear efferents cross the tunnel to the outer hair cells */
+  for (let j = 0; j < 3; j++) { curve([[37 + j * 1.1, 72 - (j === 1 ? 0 : 0.6)], [34, 75.5 + j * 0.3], [27, 78.6 + j * 0.5], [14, 79.5 + j * 1.2], [-3, 80 + j * 1.6]], 'rgba(147,210,180,.9)', 1.1, j === 0 ? 1 : 0.6);
+    const c = U(37 + j * 1.1, 72 - (j === 1 ? 0 : 0.6)); ctx.beginPath(); ctx.arc(c[0], c[1], 1.6, 0, TAU); ctx.fillStyle = C.green; ctx.fill(); }
+  const effA = act > 0 ? clamp(0.4 + 0.6 * (-M.dB(pr.Pi) / 20), 0.25, 1) : 0.2;
+  ohcBase.forEach((b, j) => { curve([[-3, 86 + j * 1.3], [14, 85 + j], [26, 82.5], [32, 78.5], [40, 74.5 + j * 0.5], [53, 72 + j * 0.8], [60, 73.5 + j], [b[0] - 1, b[1] + 2.2], [b[0], b[1] + 1]], `rgba(183,166,234,${effA})`, 1.1, 0.7);
+    const c = U(b[0], b[1] + 1.2); ctx.beginPath(); ctx.arc(c[0], c[1], 1.7, 0, TAU); ctx.fillStyle = `rgba(183,166,234,${Math.min(1, effA + 0.2)})`; ctx.fill(); });
+  if (!labels) return;
+  /* labels with leaders */
+  const lab = (s, X, Y, tx, ty, o = {}) => { const a = U(X, Y), b = [ox + tx * k, oy + ty * k]; ctx.strokeStyle = C.faint; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1] + (o.up ? 3 : -4)); ctx.stroke(); text(s, b[0], b[1] + (o.up ? -1 : 7), Object.assign({ align: 'center', size: lay.fs - 0.5 }, o)); };
+  lab('tectorial membrane', 56, 32.5, 62, 27, { up: 1 });
+  lab(lay.narrow ? 'inner cell' : 'inner hair cell', 36, 62, 30, 90, { fill: C.green });
+  lab('outer hair cells', 86.5, 58, 113, 40, { fill: C.violet, up: 1 });
+  lab('basilar membrane', 104, 83.5, 104, 90);
+  lab('tunnel of Corti', 53.5, 70, 66, 90);
+  text('afferent fibres, to the brain', ox - 4 * k, oy + 101.5 * k, { fill: C.green, size: lay.fs - 0.5 });
+  text('efferent fibres, from the brainstem', ox + 129 * k, oy + 101.5 * k, { fill: C.violet, size: lay.fs - 0.5, align: 'right' });
+}
+
+/* ───────── surprise trace ───────── */
+function drawTrace() {
+  const r = lay.trace, L = r.x + 34, R = r.x + r.w - 10, top = r.y + (lay.narrow ? 40 : 26), bot = r.y + r.h - 18, tr = S.trace;
+  heading(lay.narrow ? 'Surprise per tone · nats' : 'Surprise at each tone of the oddball sequence · nats', r);
+  const bw = lay.narrow ? 8 : 10, nShow = Math.floor((R - L) / bw), show = tr.slice(-nShow);
+  let ymax = 2.6; for (const t of show) ymax = Math.max(ymax, t.surprise * 1.08);
+  const Y = v => bot - (bot - top) * v / ymax;
+  for (let v = 0; v <= ymax; v += 1) { ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, Y(v) + 0.5); ctx.lineTo(R, Y(v) + 0.5); ctx.stroke(); text(v.toFixed(0), L - 6, Y(v) + 3.5, { align: 'right', mono: true, size: lay.fs - 1 }); }
+  const kx = lay.narrow ? r.x + 2 : R - 300, ky = r.y + (lay.narrow ? 26 : 9);
+  ctx.fillStyle = C.accent; ctx.fillRect(kx, ky - 4, 9, 8); text(lay.narrow ? '−ln P' : 'surprise, −ln P', kx + 13, ky + 3.5, { size: lay.fs - 1 });
+  const kx2 = kx + (lay.narrow ? 54 : 108); ctx.fillStyle = '#ffe0d2'; ctx.fillRect(kx2 + 2, ky - 4, 4, 8); text('Bayesian surprise', kx2 + 11, ky + 3.5, { size: lay.fs - 1 });
+  const kx3 = kx2 + (lay.narrow ? 100 : 118); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.moveTo(kx3, ky + 4); ctx.lineTo(kx3 + 8, ky + 4); ctx.lineTo(kx3 + 4, ky - 3); ctx.closePath(); ctx.fill(); text('deviant', kx3 + 12, ky + 3.5, { size: lay.fs - 1 });
+  if (!show.length) { text('Run the oddball sequence to fill this trace.', (L + R) / 2, (top + bot) / 2, { align: 'center', fill: C.dim, size: lay.fs + 1 }); return; }
+  show.forEach((t, j) => { const x = L + j * bw + 1;
+    ctx.fillStyle = t.deviant ? C.accent : 'rgba(240,132,98,.55)'; ctx.fillRect(x, Y(t.surprise), bw - 3, Math.max(1, bot - Y(t.surprise)));
+    ctx.fillStyle = '#ffe0d2'; ctx.fillRect(x + (bw - 3) / 2 - 1.5, Y(t.bayesianSurprise), 3, Math.max(1, bot - Y(t.bayesianSurprise)));
+    if (t.deviant) { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.moveTo(x - 1, bot + 10); ctx.lineTo(x + bw - 2, bot + 10); ctx.lineTo(x + (bw - 3) / 2, bot + 3); ctx.closePath(); ctx.fill(); } });
+  const last = show[show.length - 1]; text('tone ' + last.n, Math.min(R, L + show.length * bw), bot + 14, { align: 'right', mono: true, size: lay.fs - 1.5, fill: C.faint });
+}
+
+/* ───────── frame ───────── */
+function drawCharts(fdom) {
+  ctx = cctx; ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0); ctx.clearRect(0, 0, Wc, Hc);
+  drawRibbon(fdom); drawStrip(); drawTrace();
+  set('cap2', S.comps.length ? `Wave slowed ${Math.round(fdom / VIS_HZ).toLocaleString('en-GB')} times. Ribbon height = ${g4(scale)} model units.` : 'Silence between sounds.');
+}
+function draw(dt = 0) {
+  sim.respond();
+  const fdom = dominant(); let peak = 0; for (let i = 0; i < S.N; i++) if (S.env[i] > peak) peak = S.env[i];
+  if (peak > 0 && !inFrame) scale = peak;
+  drawStage(dt);
+  if (chartsOn && (!inFrame || frameNo % 2 === 0)) drawCharts(fdom);
+}
+function frame(t) {
+  raf = 0; if (!running || !visible || !onScreen) return;
+  const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0; lastT = t; frameNo++;
+  if (dt > 0.034) { if (++slow > 40 && quality === 1 && slowN++ < 1) { quality = 0.7; layout(true); } } else slow = Math.max(0, slow - 1);
+  if (mic.state === 'on') micRead();
+  const ev = sim.advance(dt); theta += TAU * VIS_HZ * dt; clock += dt;
+  sim.respond(); let peak = 0; for (let i = 0; i < S.N; i++) if (S.env[i] > peak) peak = S.env[i];
+  if (peak > 0) scale *= Math.exp(clamp(Math.log(peak / scale), -1, 1) * Math.min(1, dt * (peak > scale ? 14 : 5)));
+  camStep(dt); const kt = 1 - Math.exp(-dt * 6); tilt.x += (tilt.tx - tilt.x) * kt; tilt.y += (tilt.ty - tilt.y) * kt;
+  handle(ev); inFrame = true; draw(dt); inFrame = false;
+  if ((S.spec.kind === 'chirp' || S.spec.kind === 'mic') && t - lastRead > 220) { lastRead = t; readouts(false); }
+  raf = requestAnimationFrame(frame);
+}
+let raf = 0, lastRead = 0, soonId = 0;
+function kick() { if (running && visible && onScreen) { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } } else draw(); }
+function redraw() { if (!raf && !soonId) soonId = requestAnimationFrame(() => { soonId = 0; if (!raf) draw(); }); }
+
+/* ───────── camera: wheel, pinch, drag, keys and buttons ───────── */
+function markZoom() { cv.classList.toggle('zoomed', camT.z > 1.02); }
+function clampCam(c) { if (c.z <= 1.001) { c.z = 1; c.x = W / 2; c.y = H / 2; return; } const m = G.Rb * 1.3; c.x = clamp(c.x, G.cx - m, G.cx + m); c.y = clamp(c.y, G.cy - m, G.cy + m); }
+function camStep(dt) {
+  if (cam.z === camT.z && cam.x === camT.x && cam.y === camT.y) return; const k = 1 - Math.exp(-dt * 8);
+  cam.z = Math.exp(Math.log(cam.z) + (Math.log(camT.z) - Math.log(cam.z)) * k); if (Math.abs(camT.z - cam.z) < 4e-4 * cam.z) cam.z = camT.z;
+  if (anchor && cam.z !== camT.z) { cam.x = anchor.wx - (anchor.sx - W / 2) / cam.z; cam.y = anchor.wy - (anchor.sy - H / 2) / cam.z; }
+  else { cam.x += (camT.x - cam.x) * k; cam.y += (camT.y - cam.y) * k; if (Math.abs(camT.x - cam.x) < 0.03 / cam.z && Math.abs(camT.y - cam.y) < 0.03 / cam.z) { cam.x = camT.x; cam.y = camT.y; } }
+}
+function camApply(now) { clampCam(camT); markZoom(); if (now || !running || reduce) { cam.x = camT.x; cam.y = camT.y; cam.z = camT.z; anchor = null; } kick(); if (!running) redraw(); }
+function zoomAt(sx, sy, f, now) { const z1 = clamp(camT.z * f, 1, ZMAX); if (z1 === camT.z) return false;
+  const wx = (sx - W / 2) / cam.z + cam.x, wy = (sy - H / 2) / cam.z + cam.y; camT.z = z1; camT.x = wx - (sx - W / 2) / z1; camT.y = wy - (sy - H / 2) / z1; const bx = camT.x, by = camT.y; clampCam(camT);
+  anchor = bx === camT.x && by === camT.y ? { wx, wy, sx, sy } : null; camApply(now); return true; }
+function zoomWhole() { camT.z = 1; anchor = null; camApply(); }
+function flyTo(x, z) { const q = G.pt(G.uOfX(clamp(x, 0.002, 0.998))), o = z > 6 ? oOHC(q, 0) : 0; camT.x = q.x + q.nx * o; camT.y = q.y + q.ny * o; camT.z = z; anchor = null; camApply(); }
+function alongBy(dir) { const np = nearestPlace(camT.x, camT.y), s = clamp(np.q.s + dir * 90 / camT.z, 0, G.Stot), q = G.pt(G.uOfS(s)), o = oOHC(q, 0); camT.x = q.x + q.nx * o; camT.y = q.y + q.ny * o; anchor = null; camApply(); }
+const ptrs = new Map(); let drag = null, pinch = null;
+const posOf = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+cv.addEventListener('pointerdown', e => { const p = posOf(e); ptrs.set(e.pointerId, p); try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (ptrs.size === 1) drag = { x: p[0], y: p[1], cx: camT.x, cy: camT.y, moved: false };
+  else if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch = { d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, z: camT.z }; drag = null; } });
+cv.addEventListener('pointermove', e => { const p = posOf(e);
+  if (e.pointerType === 'mouse' && !reduce) { tilt.tx = clamp(p[0] / W * 2 - 1, -1, 1); tilt.ty = clamp(p[1] / H * 2 - 1, -1, 1); if (!running) { tilt.x = tilt.tx; tilt.y = tilt.ty; redraw(); } }
+  if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, p);
+  if (pinch && ptrs.size >= 2) { const a = [...ptrs.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1; zoomAt((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2, pinch.z * d / pinch.d / camT.z, true); }
+  else if (drag) { const dx = p[0] - drag.x, dy = p[1] - drag.y; if (Math.hypot(dx, dy) > 5) drag.moved = true;
+    if (drag.moved && camT.z > 1.02) { cv.classList.add('drag'); camT.x = drag.cx - dx / cam.z; camT.y = drag.cy - dy / cam.z; camApply(true); } } });
+function ptrEnd(e, click) { if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); cv.classList.remove('drag');
+  if (click && drag && !drag.moved && !pinch) { const np = nearestPlace((p[0] - W / 2) / cam.z + cam.x, (p[1] - H / 2) / cam.z + cam.y); if (np.d * cam.z < Math.max(30, np.q.hw * cam.z)) setSel(np.x); }
+  if (ptrs.size < 2) pinch = null; if (ptrs.size === 0) { drag = null; redraw(); } else if (ptrs.size === 1 && !pinch) { const q = [...ptrs.values()][0]; drag = { x: q[0], y: q[1], cx: camT.x, cy: camT.y, moved: true }; } }
+cv.addEventListener('pointerup', e => ptrEnd(e, true)); cv.addEventListener('pointercancel', e => ptrEnd(e, false));
+cv.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; if (!running) { tilt.x = tilt.y = 0; redraw(); } });
+cv.addEventListener('wheel', e => { const f = clamp(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.07 : e.ctrlKey ? 0.012 : 0.0024)), 0.4, 2.5);
+  if ((f < 1 && camT.z <= 1.001) || (f > 1 && camT.z >= ZMAX)) return; e.preventDefault(); const p = posOf(e); zoomAt(p[0], p[1], f); }, { passive: false });
+cv.addEventListener('dblclick', e => { const p = posOf(e); zoomAt(p[0], p[1], 2.6); });
+cv.addEventListener('keydown', e => { const k = e.key; let used = true;
+  if (k === '+' || k === '=' || k === 'ArrowUp') zoomAt(W / 2, H / 2, 1.7); else if (k === '-' || k === '_' || k === 'ArrowDown') { if (camT.z <= 1.001) used = false; else zoomAt(W / 2, H / 2, 1 / 1.7); }
+  else if (k === '0' || k === 'Home' || k === 'Escape') { if (camT.z <= 1.001) used = false; else zoomWhole(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowRight') { const d = k === 'ArrowRight' ? 1 : -1; if (camT.z > 1.02) alongBy(d); else setSel(selX - d * 0.01); }
+  else if (k === 'Enter' || k === ' ') flyTo(selX, Math.max(camT.z, 40)); else used = false;
+  if (used) e.preventDefault(); });
+$('zin').addEventListener('click', () => zoomAt(W / 2, H / 2, 2));
+$('zout').addEventListener('click', () => zoomAt(W / 2, H / 2, 0.5));
+$('zall').addEventListener('click', zoomWhole);
+$('zsound').addEventListener('click', () => { const pk = sim.peak(); flyTo(pk ? pk.x : selX, 40); });
+
+/* ───────── read-outs ───────── */
+const set = (id, s) => { const e = $(id); if (e.textContent !== s) e.textContent = s; };
+function themeVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function drawIO(pr, L) {
+  const c = $('io'), g = c.getContext('2d'), cw = c.clientWidth || 380, ch = Math.round(cw * 0.5), d = Math.min(2, window.devicePixelRatio || 1);
+  if (c.width !== Math.round(cw * d)) { c.width = Math.round(cw * d); c.height = Math.round(ch * d); }
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, cw, ch);
+  const ink = themeVar('--ink'), soft = themeVar('--soft'), line = themeVar('--line'), accent = themeVar('--accent'), faint = themeVar('--faint');
+  const T = (s, x, y, o = {}) => { g.font = `${o.w || 500} ${o.size || 10.5}px ${o.mono ? 'ui-monospace,Menlo,Consolas,monospace' : 'ui-sans-serif,system-ui,Arial,sans-serif'}`; g.textAlign = o.align || 'left'; g.fillStyle = o.fill || soft; g.fillText(s, x, y); };
+  const gap = 22, pw = (cw - gap) / 2, top = 18, bot = ch - 26;
+  /* left: input–output at the place's best frequency */
+  { const x0 = 26, x1 = pw - 2, X = v => x0 + (x1 - x0) * v / 90, lo = -55, hi = 12, Y = v => bot - (bot - top) * (clamp(v, lo, hi) - lo) / (hi - lo);
+    T('RESPONSE, dB', 0, 10, { size: 9.5, w: 600 }); g.strokeStyle = line; g.lineWidth = 1; g.strokeRect(x0 + 0.5, top + 0.5, x1 - x0, bot - top);
+    for (const v of [0, 30, 60, 90]) T('' + v, X(v), bot + 12, { align: 'center', mono: true, size: 9.5 }); T('input level, dB', (x0 + x1) / 2, ch - 2, { align: 'center', size: 9.5 });
+    for (const v of [-40, -20, 0]) { T(String(v).replace('-', '−'), x0 - 4, Y(v) + 3, { align: 'right', mono: true, size: 9.5 }); }
+    const curve = (mu, col, dash, lw) => { g.beginPath(); for (let l = 0; l <= 90; l += 1) { const y = Y(M.dB(M.hopfR(mu, 0, M.force(l)))); l ? g.lineTo(X(l), y) : g.moveTo(X(l), y); } g.setLineDash(dash); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); g.setLineDash([]); };
+    curve(P.muOff, faint, [4, 3], 1.2); curve(pr.mu, ink, [], 1.8);
+    T('off', X(22), Y(M.dB(M.hopfR(P.muOff, 0, M.force(22)))) + 13, { size: 9.5, fill: faint });
+    g.fillStyle = accent; g.beginPath(); g.arc(X(L), Y(pr.responseDb), 3.5, 0, TAU); g.fill();
+    T(pr.slope.toFixed(2) + ' dB/dB', clamp(X(L) + 6, x0 + 4, x1 - 62), clamp(Y(pr.responseDb) + 14, top + 12, bot - 4), { fill: accent, mono: true, size: 10 }); }
+  /* right: iso-level tuning curve around the best frequency */
+  { const x0 = pw + gap + 22, x1 = cw - 2, lo = -30, Y = v => top + (bot - top) * (clamp(v, lo, 0) / lo), X = ratio => x0 + (x1 - x0) * (Math.log2(ratio) + 1) / 2;
+    T('TUNING, dB RE PEAK', pw + gap, 10, { size: 9.5, w: 600 }); g.strokeStyle = line; g.strokeRect(x0 + 0.5, top + 0.5, x1 - x0, bot - top);
+    for (const v of [0.5, 1, 2]) T(v === 1 ? 'CF' : v + '×', X(v), bot + 12, { align: 'center', mono: true, size: 9.5 }); T('tone frequency', (x0 + x1) / 2, ch - 2, { align: 'center', size: 9.5 });
+    for (const v of [0, -10, -20]) T(String(v).replace('-', '−'), x0 - 4, Y(v) + 3, { align: 'right', mono: true, size: 9.5 });
+    g.strokeStyle = line; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x0, Y(-10)); g.lineTo(x1, Y(-10)); g.stroke(); g.setLineDash([]);
+    const curve = (mu, col, dash, lw) => { const R0 = M.hopfR(mu, 0, pr.F); g.beginPath(); for (let j = 0; j <= 200; j++) { const ratio = Math.pow(2, -1 + j / 100), y = Y(M.dB(M.hopfR(mu, M.detune(ratio, 1), pr.F) / R0)); j ? g.lineTo(X(ratio), y) : g.moveTo(X(ratio), y); } g.setLineDash(dash); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); g.setLineDash([]); };
+    curve(P.muOff, faint, [4, 3], 1.2); curve(pr.mu, ink, [], 1.8);
+    T('Q10 ' + pr.q10.toFixed(pr.q10 < 10 ? 2 : 1), x1 - 4, bot - 6, { align: 'right', fill: accent, mono: true, size: 10 }); }
+}
+function readouts(announce) {
+  const L = +$('lev').value, pr = sim.probe(selX, L), at = sim.atPlace(selX), last = S.last;
+  set('r-cf', fmtHz(pr.cf)); set('r-mm', pr.mm.toFixed(1) + ' mm'); set('r-mu', num(pr.mu, 4)); set('r-gain', sgn(pr.gainDb, 1) + ' dB');
+  set('r-slope', pr.slope.toFixed(2)); set('r-q10', pr.q10.toFixed(pr.q10 < 10 ? 2 : 1) + (pr.q10TwoSided ? '' : ' (upper skirt)')); set('r-thr', sgn(pr.thresholdDb, 1) + ' dB');
+  set('r-note', `For a probe tone at this place’s best frequency, at ${L} dB. Solid: this place now. Dashed: amplifier off.`);
+  drawIO(pr, L);
+  if (last) { set('l-tone', `${last.n}: ${last.f} Hz${last.deviant ? ', deviant' : ''}`); set('l-p', last.P.toFixed(3)); set('l-s', `${last.surprise.toFixed(3)} nats`); set('l-bs', `${last.bayesianSurprise.toFixed(3)} nats`); set('l-pi', `${last.Pi.toFixed(3)} (${sgn(M.dB(last.Pi), 1)} dB)`); set('l-xi', last.xi.toFixed(3)); }
+  else for (const id of ['l-tone', 'l-p', 'l-s', 'l-bs', 'l-pi', 'l-xi']) set(id, '—');
+  /* equations */
+  const x = selX;
+  set('eq1', `Selected place: x = ${x.toFixed(4)}  →  F = 165.4 × (10^(2.1 × ${x.toFixed(4)}) − 0.88) = ${M.greenwood(x).toFixed(1)} Hz, ${M.mmFromBase(x).toFixed(2)} mm from the base.  Back again: x = log₁₀(${M.greenwood(x).toFixed(1)}/165.4 + 0.88)/2.1 = ${M.greenwoodInv(M.greenwood(x)).toFixed(4)}.`);
+  if (at.parts.length) { const p = at.parts.reduce((a, b) => (b.R > a.R ? b : a)), r2 = p.R * p.R, lhs = r2 * ((p.muEff - r2) ** 2 + p.d * p.d);
+    set('eq2', `Strongest component at the selected place: ${p.f.toFixed(0)} Hz at ${p.L.toFixed(1)} dB, F = ${g4(p.F)}. CF = ${at.cf.toFixed(0)} Hz, d = 8 × (${p.f.toFixed(0)}/${at.cf.toFixed(0)} − 1) = ${num(p.d, 3)}. μ = ${num(p.muEff, 4)}${Math.abs(p.muEff - at.mu) > 1e-9 ? ` (${num(at.mu, 4)} lowered by the other tones)` : ''}. R = ${g4(p.R)}.  Check: R²[(μ − R²)² + d²] = ${sci(lhs)};  F² = ${sci(p.F * p.F)}.`); }
+  else set('eq2', 'No sound at this instant, so F = 0 and R = 0 at every place.');
+  set('eq3', `Probe at the selected place, ${L} dB: μ = ${num(pr.mu, 4)}, F = ${g4(pr.F)}, R = ${g4(pr.R)}.  R(R² − μ) = ${g4(pr.R * (pr.R * pr.R - pr.mu))} = F.  Slope = (${g4(pr.R * pr.R)} ${pr.mu < 0 ? '+' : '−'} ${g4(Math.abs(pr.mu))}) / (3 × ${g4(pr.R * pr.R)} ${pr.mu < 0 ? '+' : '−'} ${g4(Math.abs(pr.mu))}) = ${pr.slope.toFixed(3)} dB per dB.  Gain over amplifier off: ${sgn(pr.gainDb, 2)} dB.`);
+  if (last) { const d1 = M.digamma(last.alphaB + 1), d0 = M.digamma(last.alpha0 + 1);
+    set('eq4', `Tone ${last.n} (${last.f} Hz, band ${bandName(last.band)}): before it, α_b = ${last.alphaB} and α₀ = ${last.alpha0}, so P = ${last.alphaB}/${last.alpha0} = ${last.P.toFixed(4)}.  Surprise = ${last.surprise.toFixed(4)} nats (${(last.surprise / Math.LN2).toFixed(3)} bits).  D_KL = ${last.surprise.toFixed(4)} + ψ(${last.alphaB + 1}) − ψ(${last.alpha0 + 1}) = ${last.surprise.toFixed(4)} + ${num(d1, 4)} − ${num(d0, 4)} = ${last.bayesianSurprise.toFixed(4)} nats.`); }
+  else set('eq4', 'No tone of the oddball sequence has been heard yet. Every band has α = 1, so P = 1/8 = 0.1250 for each.');
+  { const b = pr.band, Pb = M.predict(S.alpha)[b], t1 = S.predictive ? P.kappa * (-Math.log(Pb) - Math.log(P.nBands)) : 0, t2 = S.attend === b ? Math.log(P.attend) : 0, raw = t1 + t2, cl = clamp(raw, -Math.log(P.clip), Math.log(P.clip));
+    set('eq5', `Band of the selected place (${bandName(b)}): P_b = ${Pb.toFixed(4)}.  κ(−ln P_b − ln 8) = ${S.predictive ? `0.5 × (${num(-Math.log(Pb), 3)} − 2.079) = ${num(t1, 3)}` : '0 (prediction-set gain is off)'};  ln a_b = ${num(t2, 3)}${raw !== cl ? `;  sum ${num(raw, 3)} clipped to ${num(cl, 3)}` : ''};  E = ${S.efferentDb} dB.  Π_b = ${S.Pi[b].toFixed(4)} (${sgn(M.dB(S.Pi[b]), 1)} dB).  μ_b = −0.05/${S.Pi[b].toFixed(4)} = ${num(P.muOn / S.Pi[b], 4)}${Math.abs(pr.mu - P.muOn / S.Pi[b]) > 1e-9 ? `; with the outer hair cells as they are here, μ = ${num(pr.mu, 4)}` : ''}.` + (last ? `  Last tone: ε = 1 − ${last.P.toFixed(4)} = ${last.error.toFixed(4)}, Π = ${last.Pi.toFixed(4)}, ξ = ${last.xi.toFixed(4)}.` : '')); }
+  if (announce !== false) describe();
+}
+function describe(msg) {
+  const k = S.spec.kind, L = +$('lev').value, pk = sim.peak(), pr = sim.probe(selX, L); let s = msg || '';
+  if (!s) {
+    if (k === 'oddball') { const t = S.last; s = t ? `Tone ${t.n} was ${t.deviant ? 'a deviant' : 'the standard'}, ${t.f} Hz. The listener gave it probability ${t.P.toFixed(2)}, so its surprise was ${t.surprise.toFixed(2)} nats. The band of the standard is now held at ${sgn(bandGainDb(M.bandOfF(M.ODD.standard)), 1)} dB of gain and the band of the deviant at ${sgn(bandGainDb(M.bandOfF(M.ODD.deviant)), 1)} dB.` : 'The oddball sequence is about to start.'; }
+    else if (k === 'mic') s = 'The microphone is driving the model. Levels are not calibrated.';
+    else if (!pk) s = 'Silence.';
+    else { const what = k === 'tone' ? `A ${S.spec.f} Hz tone at ${L} dB` : k === 'pair' ? `A ${S.spec.f} Hz tone at ${M.PAIR.probeDb} dB with a ${Math.round(S.spec.f * M.PAIR.ratio)} Hz tone at ${L} dB` : k === 'chirp' ? `The chirp, now at ${fmtHz(S.comps[0].f)},` : `The vowel “${{ a: 'ah', i: 'ee', u: 'oo' }[S.spec.vowel]}” at ${L} dB`;
+      s = `${what} peaks ${pk.mm.toFixed(1)} mm from the base, where the best frequency is ${fmtHz(pk.cf)}. There the amplifier adds ${pk.gainDb.toFixed(1)} dB.`;
+      if (k === 'pair') { const at = sim.atPlace(M.greenwoodInv(S.spec.f)), p = at.parts[0], alone = M.hopfR(at.mu, p.d, p.F); s += ` At its own place the lower tone’s response is ${M.dB(p.R / alone).toFixed(1)} dB against the same tone alone: the second tone suppresses it.`; } }
+    if (k !== 'oddball' && k !== 'mic') s += ` At the selected place a probe tone grows by ${pr.slope.toFixed(2)} dB per dB and Q10 is ${pr.q10.toFixed(1)}.`;
+    if (!S.ampOn) s += ' The amplifier is off.';
+  }
+  set('say', s);
+  cv.setAttribute('aria-label', `A human cochlea seen from above: a spiral of two and a half turns, glowing gold where the sound lands, with pulses running along the nerve fibres to its centre. ${camT.z > 1.02 ? `Zoomed in ${camT.z.toFixed(0)} times. ` : ''}${s}`);
+  cc.setAttribute('aria-label', `The basilar membrane unrolled as a ribbon carrying the travelling wave, the listener’s prediction and the gain of each band, and the surprise at each tone. ${s}`);
+}
+function handle(ev) { for (const e of ev) { if (e.type === 'tone') { if (soundOn) playTone(e.tone.f); flashes.push({ x: M.greenwoodInv(e.tone.f), a: M.flash(e.tone.surprise), s: e.tone.surprise, t: 0 }); readouts(false); if (e.tone.deviant || e.tone.n <= 2 || e.tone.n % 8 === 0) describe(); } else if (e.type === 'toneEnd') readouts(false); } }
+
+/* ───────── sound: the samples played are built by MODEL.waveform from the same components ───────── */
+const audio = { ctx: null, gain: null, src: null, timer: 0 };
+function audioCtx() { if (!audio.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; audio.ctx = new AC(); audio.gain = audio.ctx.createGain(); audio.gain.connect(audio.ctx.destination); }
+  if (audio.ctx.state === 'suspended') audio.ctx.resume(); return audio.ctx; }
+function stopSrc() { if (audio.src) { try { audio.src.stop(); } catch (e) {} audio.src.disconnect(); audio.src = null; } }
+function buffer(spec, seconds) { const a = audio.ctx, y = M.waveform(spec, a.sampleRate, seconds), b = a.createBuffer(1, y.length, a.sampleRate); b.getChannelData(0).set(y); return b; }
+function playTone(f) { const a = audioCtx(); if (!a) return; const s = a.createBufferSource(); s.buffer = buffer({ kind: 'tone', f, L: S.spec.L, gate: true }, M.ODD.dur); s.connect(audio.gain); s.start(); }
+function syncSound() {
+  clearTimeout(audio.timer); audio.timer = setTimeout(() => {
+    stopSrc(); const k = S.spec.kind; if (!soundOn || !running || document.hidden || k === 'oddball' || k === 'mic') return;
+    const a = audioCtx(); if (!a) return; const s = a.createBufferSource();
+    s.buffer = buffer(S.spec, k === 'chirp' ? M.CHIRP.period : 1); s.loop = true; s.connect(audio.gain);
+    audio.gain.gain.cancelScheduledValues(a.currentTime); audio.gain.gain.setValueAtTime(0, a.currentTime); audio.gain.gain.linearRampToValueAtTime(1, a.currentTime + 0.02);
+    if (k === 'chirp') S.tStim = 0; s.start(); audio.src = s; }, 60);
+}
+function closeAudio() { clearTimeout(audio.timer); stopSrc(); if (audio.ctx) { try { audio.ctx.close(); } catch (e) {} audio.ctx = null; audio.gain = null; } }
+
+/* ───────── microphone: asked for only on the button; one owner; always torn down ───────── */
+const mic = { state: 'off', token: 0, stream: null, ctx: null, node: null, an: null, bins: null };
+function micUI(msg) { const b = $('mic'), on = mic.state === 'on'; b.textContent = on ? 'Stop microphone' : mic.state === 'asking' ? 'Waiting for permission…' : 'Use my microphone'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const m = $('micmsg'); m.textContent = msg != null ? msg : on ? 'Listening. The sound is analysed inside this page and is not stored or sent anywhere. Levels are not calibrated.' : ''; m.classList.toggle('on', on); }
+function micTeardown() { if (mic.stream) for (const t of mic.stream.getTracks()) { t.onended = null; try { t.stop(); } catch (e) {} }
+  if (mic.node) { try { mic.node.disconnect(); } catch (e) {} } if (mic.ctx) { try { mic.ctx.close(); } catch (e) {} }
+  mic.stream = mic.ctx = mic.node = mic.an = mic.bins = null; }
+function micStop(msg) { mic.token++; micTeardown(); const was = mic.state; mic.state = 'off'; S.micList = [];
+  if (S.spec.kind === 'mic') setKind('tone'); micUI(msg != null ? msg : was === 'on' ? 'Microphone stopped.' : ''); }
+async function micStart() {
+  if (mic.state !== 'off') return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AC) { micUI('This browser does not offer a microphone to the page. Everything else works without it.'); return; }
+  const my = ++mic.token; mic.state = 'asking'; micUI('');
+  let stream = null;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (err) { if (my === mic.token) { mic.state = 'off'; micUI(err && (err.name === 'NotAllowedError' || err.name === 'SecurityError') ? 'The microphone was not allowed. Nothing was recorded. Everything else on the page works without it.' : 'No microphone could be opened. Everything else on the page works without it.'); } return; }
+  if (my !== mic.token || document.hidden) { for (const t of stream.getTracks()) t.stop(); if (my === mic.token) { mic.state = 'off'; micUI(''); } return; }
+  try { mic.stream = stream; mic.ctx = new AC(); mic.node = mic.ctx.createMediaStreamSource(stream); mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 4096; mic.an.smoothingTimeConstant = 0.6; mic.node.connect(mic.an);
+    mic.bins = new Float32Array(mic.an.frequencyBinCount); for (const t of stream.getTracks()) t.onended = () => micStop('The microphone was disconnected.'); }
+  catch (err) { micTeardown(); mic.state = 'off'; micUI('The microphone could not be started. Everything else on the page works without it.'); return; }
+  mic.state = 'on'; stopSrc(); S.spec.kind = 'mic'; S.tStim = 0; S.version++; markKind(); micUI(); if (!running) setRunning(true); readouts(); kick();
+}
+/* analyser spectrum → the same kind of component list every other sound uses (0 dB full scale shown as 100 dB; not calibrated) */
+function micRead() { const an = mic.an; if (!an) return; an.getFloatFrequencyData(mic.bins); const hz = mic.ctx.sampleRate / an.fftSize, list = [];
+  for (let j = 0; j < 40; j++) { const f0 = 80 * Math.pow(150, j / 40), f1 = 80 * Math.pow(150, (j + 1) / 40); let m = -Infinity; for (let b = Math.max(1, Math.floor(f0 / hz)); b <= Math.min(mic.bins.length - 1, Math.ceil(f1 / hz)); b++) if (mic.bins[b] > m) m = mic.bins[b];
+    const L = m + 100; if (L > 20) list.push({ f: Math.sqrt(f0 * f1), L: Math.min(L, 95), ph: j * 2.4 }); }
+  S.micList = list; S.version++; }
+
+/* ───────── controls ───────── */
+function markKind() { for (const b of document.querySelectorAll('#kinds .btn')) b.setAttribute('aria-pressed', b.dataset.kind === S.spec.kind && (b.dataset.kind !== 'vowel' || b.dataset.vowel === S.spec.vowel) ? 'true' : 'false'); }
+function setKind(kind, vowel) { if (kind !== 'mic' && mic.state !== 'off') { mic.token++; micTeardown(); mic.state = 'off'; S.micList = []; micUI('Microphone stopped.'); }
+  sim.setStimulus({ kind, vowel: vowel || S.spec.vowel, f: freqOf(+$('freq').value), L: +$('lev').value }); markKind(); syncSound(); readouts(); kick(); }
+const freqOf = v => Math.round(100 * Math.pow(80, v / 1000)), freqTo = f => Math.round(1000 * Math.log(f / 100) / Math.log(80));
+function outputs() { set('o-freq', freqOf(+$('freq').value) + ' Hz'); set('o-lev', $('lev').value + ' dB'); set('o-eff', $('eff').value + ' dB'); set('o-place', fmtHz(M.greenwood(selX))); }
+function setRunning(v) { running = v; const b = $('play'); b.textContent = v ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', v ? 'true' : 'false'); if (!v) { stopSrc(); if (raf) { cancelAnimationFrame(raf); raf = 0; } } else syncSound(); kick(); }
+function setSel(x) { selX = clamp(x, 0.002, 0.998); $('place').value = Math.round(selX * 1000); outputs(); readouts(); redraw(); }
+function setAmp(v) { sim.set('ampOn', v); const b = $('amp'); b.textContent = 'Amplifier: ' + (v ? 'on' : 'off'); b.setAttribute('aria-pressed', v ? 'true' : 'false'); }
+function setLevel(L) { $('lev').value = L; S.spec.L = L; S.version++; }
+function setFreq(f) { $('freq').value = freqTo(f); S.spec.f = freqOf(+$('freq').value); S.version++; }
+
+for (const b of document.querySelectorAll('#kinds .btn')) b.addEventListener('click', () => setKind(b.dataset.kind, b.dataset.vowel));
+$('play').addEventListener('click', () => setRunning(!running));
+$('snd').addEventListener('click', () => { soundOn = !soundOn; const b = $('snd'); b.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  if (soundOn) { if (!audioCtx()) { soundOn = false; b.textContent = 'Sound: unavailable'; b.setAttribute('aria-pressed', 'false'); return; } syncSound(); } else closeAudio(); });
+$('mic').addEventListener('click', () => { if (mic.state === 'off') micStart(); else micStop(); });
+$('reset').addEventListener('click', () => { sim.resetListener(); if (S.spec.kind === 'oddball') S.tStim = 0, S.tone = null; readouts(false); describe('The listener has forgotten what it heard. Every band is again equally likely, and every band has the same gain.'); redraw(); });
+$('freq').addEventListener('input', () => { S.spec.f = freqOf(+$('freq').value); S.version++; outputs(); syncSound(); readouts(); redraw(); });
+$('lev').addEventListener('input', () => { S.spec.L = +$('lev').value; S.version++; outputs(); syncSound(); readouts(); redraw(); });
+$('eff').addEventListener('input', () => { sim.set('efferentDb', +$('eff').value); outputs(); readouts(); redraw(); });
+$('place').addEventListener('input', () => setSel(+$('place').value / 1000));
+$('amp').addEventListener('click', () => { setAmp(!S.ampOn); readouts(); redraw(); });
+$('pred').addEventListener('click', () => { sim.set('predictive', !S.predictive); const b = $('pred'); b.textContent = 'Prediction sets gain: ' + (S.predictive ? 'on' : 'off'); b.setAttribute('aria-pressed', S.predictive ? 'true' : 'false'); readouts(); redraw(); });
+{ const a = $('attend'); a.add(new Option('No band', '-1')); for (let b = P.nBands - 1; b >= 0; b--) a.add(new Option(bandName(b), String(b))); a.value = '-1';
+  a.addEventListener('change', () => { sim.set('attend', +a.value); readouts(); redraw(); });
+  const h = $('health'); for (const k of Object.keys(M.HEALTH)) h.add(new Option(M.HEALTH[k].label, k)); h.addEventListener('change', () => { sim.set('health', h.value); readouts(); redraw(); }); }
+/* choose a place by clicking the ribbon (the stage has its own handler) */
+cc.addEventListener('pointerdown', e => { const b = cc.getBoundingClientRect(), x = (e.clientX - b.left) * Wc / b.width, y = (e.clientY - b.top) * Hc / b.height, r = lay.ribbon;
+  if (y >= r.y && y <= lay.strip.y + lay.strip.h && x >= r.x && x <= r.x + r.w) { const g = ribbonX(r); setSel(1 - (x - g.L) / g.pw); } });
+
+/* guided steps */
+const TRY = {
+  quiet() { base(); setFreq(1000); setLevel(20); setKind('tone'); },
+  loud() { base(); setFreq(1000); setLevel(80); setKind('tone'); },
+  chirp() { base(); setLevel(50); setKind('chirp'); },
+  oddball() { base(); setLevel(30); setKind('oddball'); },
+  attend() { base(true); setLevel(30); $('attend').value = String(M.bandOfF(M.ODD.deviant)); sim.set('attend', M.bandOfF(M.ODD.deviant)); if (S.spec.kind !== 'oddball') setKind('oddball'); selX = M.greenwoodInv(M.ODD.deviant); setSel(selX); },
+  off() { base(); setAmp(false); setFreq(1000); setLevel(20); setKind('tone'); },
+  loss() { base(); $('health').value = 'basal'; sim.set('health', 'basal'); setFreq(4000); setLevel(40); selX = M.greenwoodInv(4000); setKind('tone'); setSel(selX); },
+  restore() { base(); setFreq(4000); setLevel(40); selX = M.greenwoodInv(4000); setKind('tone'); setSel(selX); }
+};
+function base(keepListener) { setAmp(true); $('health').value = 'normal'; sim.set('health', 'normal'); $('eff').value = 0; sim.set('efferentDb', 0); if (!S.predictive) $('pred').click();
+  if (!keepListener) { $('attend').value = '-1'; sim.set('attend', -1); sim.resetListener(); } selX = M.greenwoodInv(1000); $('place').value = Math.round(selX * 1000); }
+for (const b of document.querySelectorAll('[data-try]')) b.addEventListener('click', () => { if (camT.z > 1.02) zoomWhole(); TRY[b.dataset.try](); outputs(); readouts(); redraw();
+  const rc = stage.getBoundingClientRect(); if (rc.top < 0 || rc.top > innerHeight * 0.6) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+
+/* ───────── life cycle ───────── */
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (!visible) { stopSrc(); if (mic.state !== 'off') micStop('The microphone was stopped because the page was hidden.'); if (audio.ctx && audio.ctx.state === 'running') audio.ctx.suspend(); } else { if (soundOn) syncSound(); kick(); } });
+addEventListener('pagehide', () => { if (mic.state !== 'off') micStop(''); closeAudio(); });
+addEventListener('beforeunload', () => { mic.token++; micTeardown(); closeAudio(); });
+if ('IntersectionObserver' in window) { new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold: 0.02 }).observe(stage);
+  new IntersectionObserver(es => { chartsOn = es[0].isIntersecting; if (chartsOn) redraw(); }, { threshold: 0.01 }).observe(cc); }
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = Math.round(stage.clientWidth), w2 = Math.round(cc.parentNode.clientWidth); if (w !== W || w2 !== Wc) { layout(); readouts(false); redraw(); } }, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => readouts(false));
+
+/* how the picture maps the model: the numbers are the model's display settings */
+$('key').innerHTML = `<b>Reading the picture.</b> <b>Gold glow</b>: the computed response at each of the model’s ${S.N} places. Brightness follows the response in decibels, dark at ${String(DSP.floorDb).replace('-', '−')} dB and full at ${DSP.topDb} dB in model units. The <b>ripple</b> is the same response, slowed and enlarged so it can be seen. <b>Violet row</b>: the outer hair cells, brighter where the listener turns the gain up, dark where the amplifier is off or the cells are lost. <b>Green pulses</b>: each drawn nerve fibre fires ${DSP.restRate} times a second at rest, rising to ${DSP.maxRate} with the square of the glow at its place; the nerve is not modelled and the timing is random. <b>Violet pulses</b> run back to the ear at ${DSP.efferentPerDb} a second for each decibel a band is turned down. The <b>red flash</b> at a tone of the oddball sequence is its surprise divided by ${DSP.flashNats} nats. The shimmer in silence, the ${DSP.afterglow} s afterglow, the blood moving in the stria and the tilt under the pointer are illustrative. Hair cells are drawn 10 µm apart, close to their real spacing.`;
+$('cap').textContent = matchMedia('(pointer: coarse)').matches ? 'Pinch or use + and − to zoom. Drag to move. Tap to select a place.' : 'Scroll or use + and − to zoom. Drag to move. Click to select a place.';
+
+/* opening state: the oddball sequence, already a few tones in, a tone sounding */
+sim.setStimulus({ kind: 'oddball', L: 30, f: 1000 }); for (let k = 0; k < 53; k++) sim.advance(0.15);
+layout(); markKind(); outputs(); micUI(''); setRunning(running); readouts(); draw();
+window.__view = { sim, mic, cam, camT, particles, flashes, setQuality(q) { quality = q; slowN = 9; layout(true); redraw(); }, zoomAt, flyTo, zoomWhole, get state() { return { running, soundOn, selX, W, H, scale, kind: S.spec.kind, z: cam.z }; } };
+})();
+</script>
+</body>
+</html>

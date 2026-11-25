@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A trail is a belief written in the ground — Active Inference Institute</title>
+<meta name="description" content="Watch a colony of active inference ants find food, commit to a trail and abandon it, and measure the double-bridge experiment yourself.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific ── */
+.stage{background:#14110d}
+.stage .cap{position:static;padding:9px 14px 10px;background:#14110d;color:rgba(241,238,233,.82)}
+.stage canvas{cursor:crosshair}
+.chart{margin-top:14px;background:var(--card);border:1px solid var(--line);padding:14px 16px 10px}
+.chart canvas{display:block;width:100%;height:auto}
+.lens{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:12px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font:500 13px/1.3 var(--sans);margin:4px 0 12px}
+.bars i{display:block;height:8px;background:var(--wash);position:relative}
+.bars i b{position:absolute;inset:0 auto 0 0;background:var(--blue)}
+.bars span:last-child,.bars span.n{font:500 13px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+table.moves{width:100%;border-collapse:collapse;font:500 13px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+table.moves th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}
+table.moves th:first-child,table.moves td:first-child{text-align:left;padding-left:0;font-family:var(--sans)}
+table.moves td{text-align:right;padding:5px 0 5px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+table.moves tr.chosen td{color:var(--accent-deep);font-weight:700}
+table.moves tr.blocked td{color:var(--faint)}
+.sub{font:600 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:10px 0 4px}
+.exps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
+.exp{background:var(--card);border:1px solid var(--line);padding:18px}
+.exp h3{font:600 17px/1.3 var(--serif);color:var(--ink);margin-bottom:6px}
+.exp p{font-size:15.5px;line-height:1.5;margin-bottom:10px}
+.exp .res{font:400 14px/1.5 var(--sans);color:var(--text);margin-top:12px;min-height:1.5em}
+.exp table{width:100%;border-collapse:collapse;font:500 13px/1.35 var(--mono);font-variant-numeric:tabular-nums;margin-top:8px}
+.exp th{font:600 11.5px/1.3 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--soft);text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}
+.exp td{text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}
+.exp th:first-child,.exp td:first-child{text-align:left;padding-left:0}
+.seedrow{display:grid;grid-template-columns:54px 1fr 46px;gap:8px;align-items:center;font:500 12.5px/1.2 var(--mono);margin:3px 0}
+.seedrow i{display:block;height:10px;background:var(--wash);position:relative}
+.seedrow i b{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.seedrow i::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--faint)}
+.prog{height:3px;background:var(--wash);margin-top:10px;position:relative}.prog>i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.prose h3{margin-top:4px}
+.prose ul{margin:0 0 .9em 1.1em}.prose li{margin:.25em 0}
+.eq math{display:block;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;font:500 13.5px/1.3 var(--sans);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.seg .btn{padding:0 14px}
+@media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1;padding:0 6px;font-size:11.5px;letter-spacing:.04em} table.moves{font-size:12px} }
+.prose .b{font-weight:700;color:var(--ink)}
+.field label>span{min-width:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="ant_colony.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 4 and 7</span><span>Intermediate</span><span>New edition</span></p>
+    <h1>A trail is a <em>belief</em> written in the ground</h1>
+    <p class="lede">Each ant here senses only the three cells in front of it, infers where the trail lies, and picks the move with the lowest expected free energy. Nobody plans the route. Because every ant that walks also marks the ground that the next ant senses, the colony as a whole finds food, commits to a path, and lets it go when the food is gone.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" tabindex="0" aria-label="Ants on sandy ground, seen from above."></canvas><p class="cap" id="cap"></p></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Arena">
+          <button class="btn" id="sc-open" aria-pressed="true">Open ground</button>
+          <button class="btn" id="sc-bridge" aria-pressed="false">Double bridge</button>
+          <button class="btn" id="sc-single" aria-pressed="false">One source</button>
+        </div>
+        <button class="btn primary" id="play" aria-pressed="true">Pause</button>
+        <button class="btn" id="reset">Restart</button>
+        <button class="btn" id="move" hidden>Move the food</button>
+        <div class="seg" role="group" aria-label="Speed of time">
+          <button class="btn" id="sp1" aria-pressed="true">1×</button>
+          <button class="btn" id="sp3" aria-pressed="false">3×</button>
+          <button class="btn" id="sp8" aria-pressed="false">8×</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="gamma"><span>Precision γ</span> <output id="o-gamma"></output></label><input type="range" id="gamma" min="-2" max="5" step="0.25"><small>How firmly each ant picks its best move. A setting.</small></div>
+        <div class="field"><label for="lambda"><span>Evaporation λ</span> <output id="o-lambda"></output></label><input type="range" id="lambda" min="-2" max="-0.5" step="0.05"><small>Rate at which pheromone fades, per second. A setting.</small></div>
+        <div class="field"><label for="cphi"><span>Preference for pheromone c<sub>φ</sub></span> <output id="o-cphi"></output></label><input type="range" id="cphi" min="0" max="8" step="0.5"><small>0 makes <b>C</b> flat over pheromone. A setting.</small></div>
+      </div>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="overlay" checked> Show the pheromone stain</label>
+        <label class="check"><input type="checkbox" id="outlay"> Outbound ants also lay trail</label>
+        <button class="btn" id="nextant">Inspect another ant</button>
+      </div>
+      <div class="chart"><p class="label" id="chart-title">Over time</p><canvas id="chart" width="900" height="250" role="img" aria-label="Chart of colony measurements over time."></canvas></div>
+    </div>
+    <aside>
+      <div class="panel"><h2>The colony, measured</h2>
+        <dl class="read">
+          <dt>Time</dt><dd id="r-t">0 s</dd>
+          <dt>Ants out, of which carrying</dt><dd id="r-ants">0 · 0</dd>
+          <dt>Food delivered per minute <span class="note">(last 60 s)</span></dt><dd id="r-rate">0</dd>
+          <dt id="r-share-l">Traffic on short · long branch <span class="note">(crossings, last 30 s)</span></dt><dd id="r-share">—</dd>
+          <dt>Trail entropy H <span class="note">(nats; maximum <span id="r-hmax"></span>)</span></dt><dd id="r-h">—</dd>
+          <dt>Mean G of the moves chosen <span class="note">(nats, last 8 s)</span></dt><dd id="r-g">—</dd>
+        </dl>
+      </div>
+      <div class="panel"><h2>One ant: <span id="a-id"></span></h2>
+        <canvas class="lens" id="lens" width="640" height="320" role="img" aria-label="The selected ant and the three cells it senses."></canvas>
+        <dl class="read">
+          <dt>Outcomes: pheromone level left · ahead · right</dt><dd id="a-lv">—</dd>
+          <dt>Food sensed</dt><dd id="a-food">—</dd>
+          <dt>Nest bearing</dt><dd id="a-home">—</dd>
+        </dl>
+        <p class="sub">Posterior: where the trail lies, Q(s)</p>
+        <div class="bars" id="a-post"></div>
+        <p class="sub">Expected free energy of each move (nats)</p>
+        <table class="moves"><thead><tr><th>Move</th><th>Risk</th><th>Ambig.</th><th>G</th><th>Q(u)</th></tr></thead><tbody id="a-moves"></tbody></table>
+        <p class="note" id="a-note" style="margin-top:8px"></p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Watch a trail form.</b> Before you press the button, guess: will the first dark stain appear near the nest, or near the food? Then watch. An ant that finds food walks home and marks the ground as it goes. Each ant after it prefers to sense pheromone ahead, so it follows the mark and thickens it.<br><button class="btn" data-step="form">Start on clean ground</button></div></li>
+      <li><div><b>The double bridge.</b> Two paths lead from the nest to the food. One is about a third longer. Decide now which one the colony will end up using, and how sure you are. Then run it, and read the share of traffic on each branch. Run it several times: the answer is not always the same.<br><button class="btn" data-step="bridge">Set up the bridge</button></div></li>
+      <li><div><b>Move the food.</b> Let a trail settle, then move the food. Predict how long ants will keep walking to the empty place. The old trail is a belief that is no longer true; it lasts until it evaporates.<br><button class="btn" data-step="move">Settle a trail, then move the food</button></div></li>
+      <li><div><b>Turn precision both ways.</b> Low precision (γ = 0.5) makes every ant pick its moves almost at random. High precision (γ = 32) makes every ant take its best move every time. Predict which gives the sharper trail, and which is more likely to lock on to the longer branch.<br><button class="btn" data-step="lowg">Bridge, low precision</button> <button class="btn" data-step="highg">Bridge, high precision</button></div></li>
+      <li><div><b>Remove the preference.</b> Make the preferences flat over pheromone. The ants still lay it, and still sense it, but no longer prefer it. Predict what happens to the stain, to the ants that are not carrying food, and to the food delivered per minute.<br><button class="btn" data-step="flat">Remove the preference</button> <button class="btn" data-step="restore">Restore it</button></div></li>
+      <li><div><b>Inspect one ant.</b> Tap an ant on the stage, or use the button. The panel shows what it sensed, what it inferred, the expected free energy of its three moves and the one it took. Check the sums by eye against the equations below.<br><button class="btn" data-step="inspect">Follow an ant that is carrying food</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="exp"><p class="kicker">Measured, not asserted</p><h2>Four experiments</h2>
+    <div class="prose"><p>Each button runs fresh colonies in the background, with the settings stated, and reports what came out. Different seeds give different colonies. The runs take up to a minute.</p></div>
+    <div class="exps">
+      <div class="exp"><h3>a. Which branch wins</h3><p>Double bridge, 8 colonies (seeds 1 to 8), 300 s each, with the settings now on the sliders. The bar is the share of crossings on the short branch in the last 60 s.</p><button class="btn" data-exp="bridge">Run 8 colonies</button><div class="prog"><i></i></div><div class="res" id="x-bridge" aria-live="polite"></div></div>
+      <div class="exp"><h3>b. Time to switch</h3><p>One food source. After 150 s it is moved. For four evaporation rates, 3 colonies each: how long until the old trail has faded to a tenth, and until deliveries from the new place reach half the old rate.</p><button class="btn" data-exp="switch">Run 12 colonies</button><div class="prog"><i></i></div><div class="res" id="x-switch" aria-live="polite"></div></div>
+      <div class="exp"><h3>c. Precision</h3><p>Double bridge at γ = 0.5, 4 and 32, 6 colonies each, 300 s. Commitment is |2 × share − 1|: 0 means even traffic, 1 means one branch only.</p><button class="btn" data-exp="gamma">Run 18 colonies</button><div class="prog"><i></i></div><div class="res" id="x-gamma" aria-live="polite"></div></div>
+      <div class="exp"><h3>d. No preference, no recruitment</h3><p>One food source, 240 s, 4 colonies with c<sub>φ</sub> = 4 and 4 with c<sub>φ</sub> = 0 (flat <b>C</b> over pheromone). "On trail" is the share of ants without food that stand on marked ground.</p><button class="btn" data-exp="flat">Run 8 colonies</button><div class="prog"><i></i></div><div class="res" id="x-flat" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The numbers under each equation are those of the ant now selected, at its last decision point. A decision point is the moment an ant arrives on a new cell. Hidden states <i>s</i> are things the ant cannot see directly; outcomes <i>o</i> are what its senses report; a move <i>u</i> is turn left, forward or turn right.</p>
+      <p>The ant has three hidden-state factors, each with its own sense. <b>Trail</b>: the trail lies left, ahead, right, or nowhere near; sensed as a pheromone level from 0 to <span id="m-top"></span> in each of three forward cells. <b>Food</b>: left, ahead, right or none; sensed directly at short range. <b>Home</b>: the bearing of the nest in steps of 45°; sensed with some noise.</p>
+
+      <div class="eq"><span class="name">1 · Perception: where is the trail</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><munder><mo>∑</mo><mi>s′</mi></munder><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s′</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>s′</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal" style="font-weight:700">A</mi><mo>,</mo><mspace width=".6em"/><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal" style="font-weight:700">D</mi></mrow></math>
+        <span class="live" id="l-post"></span></div>
+      <p>This is exact Bayes, so the variational free energy <i>F</i> equals the surprise −ln <i>P</i>(<i>o</i>). <b>A</b> says that a cell on the trail tends to read high and a cell off it tends to read low. <b>D</b> is the same at every decision point: this ant does not carry a belief from one step to the next.</p>
+
+      <div class="eq"><span class="name">2 · Expected free energy of a move</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mtext>factors</mtext></munder><mo>[</mo><munder><munder><mrow><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi mathvariant="normal" style="font-weight:700">C</mi><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>risk</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="normal">𝔼</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>ambiguity</mtext></munder><mo>]</mo></mrow></math>
+        <span class="live" id="l-g"></span></div>
+      <p><i>Q</i>(<i>s</i> | <i>u</i>) = <b>B</b>(<i>u</i>) <i>Q</i>(<i>s</i>) is where the trail will lie after the move: turning towards it brings it straight ahead. <i>Q</i>(<i>o</i> | <i>u</i>) = <b>A</b> <i>Q</i>(<i>s</i> | <i>u</i>) is what the ant then expects to sense. <b>C</b> is what it prefers to sense. Risk is the gap between the two. Ambiguity is how uninformative the expected senses are. The three factors are independent, so their terms add exactly. Lower <i>G</i> is better.</p>
+      <p><b>C</b> is where the task lives. Every ant prefers strong pheromone, most of all straight ahead. An ant without food also prefers to sense food; on the bridge it prefers, in addition, to have the nest behind it. When it picks food up, <b>C</b> switches: it no longer cares about food and prefers the nest straight ahead. Nothing else in the ant changes.</p>
+
+      <div class="eq"><span class="name">3 · Choosing</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi mathvariant="normal" style="font-weight:700">E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>)</mo></mrow></math>
+        <span class="live" id="l-q"></span></div>
+      <p>σ is the softmax. <b>E</b> is a habit that favours going forward. γ is the precision of the ant's beliefs about what to do. The move is drawn from <i>Q</i>(<i>u</i>). A move into a wall is not offered. The free energy <i>F</i> of the present outcome is the same for all three moves, so it cancels here.</p>
+
+      <div class="eq"><span class="name">4 · The ground</span>
+        <math display="block"><mrow><mfrac><mrow><mo>∂</mo><mi>c</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>λ</mi><mi>c</mi><mo>+</mo><mi>D</mi><msup><mo>∇</mo><mn>2</mn></msup><mi>c</mi><mo>+</mo><mi>ρ</mi><mo>·</mo><mo>(</mo><mtext>ants on the cell</mtext><mo>)</mo></mrow></math>
+        <span class="live" id="l-c"></span></div>
+      <p><i>c</i> is the pheromone on a cell. It evaporates at rate λ, spreads a little, and is laid at rate ρ by each ant standing on the cell. These are rates per second of simulated time. The decay over one internal step <i>h</i> is exp(−λ<i>h</i>), so the picture does not depend on how fast your screen redraws.</p>
+
+      <div class="eq"><span class="name">5 · How committed the colony is</span>
+        <math display="block"><mrow><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mi>ln</mi><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><mspace width="1em"/><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>c</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
+        <span class="live" id="l-h"></span></div>
+      <p>The trail entropy treats the pheromone field as a probability distribution over cells. It is low when the pheromone sits on few cells and reaches ln <i>N</i> when it is spread evenly over all <i>N</i> walkable cells. On the bridge it falls when the colony drops one branch.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>“We actively carve our ecological niches to render them more predictable and less surprising.”<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, box 3.3, p. 60</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Many ants lay chemical trails and follow them, and a trail that is not renewed fades (Hölldobler &amp; Wilson 1990). Argentine ants mark the ground while they explore as well as on the way home, and a colony offered two equal branches ends up using mostly one of them (Deneubourg et al. 1990). Offered a short and a long branch, colonies mostly choose the short one (Goss et al. 1989). The explanation given there is timing: ants that take the short branch reach the far end and come back first, so that branch is marked first. A bridge here has branches of 68 and 88 cells.</p>
+        <p>Coordination through marks left in a shared environment is called stigmergy (Grassé 1959). Changing your surroundings in ways that change what you and others later sense is niche construction; Constant et al. (2018) give an account of it under the free energy principle, in which the environment comes to carry information that agents would otherwise have to hold themselves.</p>
+        <p>Friedman et al. (2021) built a colony of active inference ants that forage in a T-maze, lay pheromone on the way home and find the food again when it changes arm. They compared a preference that rises with pheromone level with a flat one. This page is a reconstruction in that spirit, not a copy.</p>
+        <h3 class="label" style="margin-top:18px">How this differs from Friedman et al. (2021)</h3>
+        <ul>
+          <li><span class="b">The ant.</span> Theirs has nine hidden states (its own cell and the eight around it), senses pheromone at ten levels, has nine one-step policies (stay, or step to a neighbour) and takes the one with the least expected free energy. Ours has three factors (trail, food and nest bearing), senses seven levels in three forward cells, has three turning moves, and draws its move from a softmax with precision γ.</li>
+          <li><span class="b">Preferences.</span> In both, <b>C</b> rises with pheromone level; experiment d repeats their comparison with a flat <b>C</b>. Their homeward ant walks at random with a bias towards the nest. Here the homeward drive is put into <b>C</b>: picking up food switches the preferred outcomes from food to "nest ahead", read from a noisy compass that stands in for path integration (Müller &amp; Wehner 1988).</li>
+          <li><span class="b">The ground.</span> Their pheromone is laid only on the way home and decays with a small probability per step. Ours evaporates and spreads at stated rates per second. On the bridge only, ants also lay it on the way out, as Argentine ants do, and outbound ants prefer the nest behind them; the tick box turns outbound laying off.</li>
+          <li><span class="b">The arenas.</span> Their T-maze is replaced by open ground, a double bridge and a movable source. The measurements and all parameter values are ours.</li>
+        </ul>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>Memory and learning. The ant's <b>A</b>, <b>B</b> and <b>D</b> are fixed, each decision starts from the same prior, and it plans one step ahead.</li>
+          <li>Bodies. Ants pass through one another; there is no crowding, no contact, and no recruitment inside the nest. Walls are handled outside inference: a blocked move is simply not offered, and an ant with no free move turns on the spot.</li>
+          <li>Chemistry. Real colonies use several pheromones with different lifetimes, and trail lifetimes of many minutes. Here there is one, and it fades in seconds so that you can watch.</li>
+          <li>Navigation. The compass always points straight at the nest. On the bridge this limits how much longer the long branch can be: every stretch must lead towards the nest.</li>
+          <li>The grid. Eight headings and square cells. Diagonal steps take longer, but a trail is still made of squares.</li>
+          <li>The colony has no model of its own. "The colony believes" is shorthand for a pattern in the ground that changes what each ant senses.</li>
+        </ul>
+        <h3 class="label" style="margin-top:18px">What the test runs found</h3>
+        <p id="found">From the test file that ships with this page (300 s per colony on the bridge). With trail laid both ways and γ = 4, the short branch won in 10 of 12 colonies. With trail laid only on the way home, it won in 7 of 10; we had bet on 8. At γ = 32 every colony locked on to one branch, and in 5 of 12 it was the long one. At γ = 0.5 none committed. Without the preference for pheromone, deliveries fell from about 670 to about 115 a minute; homing ants still left a stain, so the trail entropy barely moved, which we had not expected. After the food was moved, the old trail faded in about ln 10/λ seconds, but the switch was quickest at a middling evaporation rate: medians of 95, 70, 58 and 75 s for λ = 0.025, 0.05, 0.1 and 0.2 per second.</p>
+        <p>This page illustrates how the framework can be applied. It is not evidence that ants, or colonies, perform these calculations.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Friedman, D. A., Tschantz, A., Ramstead, M. J. D., Friston, K. &amp; Constant, A. (2021). Active Inferants: an active inference framework for ant colony behavior. <i>Frontiers in Behavioral Neuroscience</i> 15, 647732. <a href="https://doi.org/10.3389/fnbeh.2021.647732">doi:10.3389/fnbeh.2021.647732</a></li>
+      <li>Constant, A., Ramstead, M. J. D., Veissière, S. P. L., Campbell, J. O. &amp; Friston, K. J. (2018). A variational approach to niche construction. <i>Journal of the Royal Society Interface</i> 15, 20170685. <a href="https://doi.org/10.1098/rsif.2017.0685">doi:10.1098/rsif.2017.0685</a></li>
+      <li>Deneubourg, J.-L., Aron, S., Goss, S. &amp; Pasteels, J. M. (1990). The self-organizing exploratory pattern of the Argentine ant. <i>Journal of Insect Behavior</i> 3, 159–168. <a href="https://doi.org/10.1007/BF01417909">doi:10.1007/BF01417909</a></li>
+      <li>Goss, S., Aron, S., Deneubourg, J.-L. &amp; Pasteels, J. M. (1989). Self-organized shortcuts in the Argentine ant. <i>Naturwissenschaften</i> 76, 579–581. <a href="https://doi.org/10.1007/BF00462870">doi:10.1007/BF00462870</a></li>
+      <li>Hölldobler, B. &amp; Wilson, E. O. (1990). <i>The Ants</i>. Harvard University Press.</li>
+      <li>Grassé, P.-P. (1959). La reconstruction du nid et les coordinations interindividuelles chez <i>Bellicositermes natalensis</i> et <i>Cubitermes</i> sp. La théorie de la stigmergie: essai d’interprétation du comportement des termites constructeurs. <i>Insectes Sociaux</i> 6, 41–80. <a href="https://doi.org/10.1007/BF02223791">doi:10.1007/BF02223791</a></li>
+      <li>Müller, M. &amp; Wehner, R. (1988). Path integration in desert ants, <i>Cataglyphis fortis</i>. <i>Proceedings of the National Academy of Sciences</i> 85, 5287–5290. <a href="https://doi.org/10.1073/pnas.85.14.5287">doi:10.1073/pnas.85.14.5287</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i> 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i> 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="ant_colony.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────── The colony model ─────────────────────────
+   A reconstruction, for teaching, in the spirit of Friedman, Tschantz, Ramstead, Friston & Constant (2021),
+   "Active Inferants", Front. Behav. Neurosci. 15:647732. In that paper each ant is a one-step discrete active
+   inference agent whose nine hidden states are its own cell and the eight around it, whose outcomes are ten levels
+   of pheromone, whose C rises with pheromone level ("strict") or is flat, and which lays pheromone on the way home.
+   This model differs (see the page); it is not their code. No DOM access. Deterministic given a seed.
+
+   WORLD (generative process)
+     A grid of W×H cells. Each ant stands on a cell with one of eight headings and walks to a neighbouring cell at
+     constant speed (a diagonal step takes √2 times longer). When it arrives it is at a DECISION POINT: it senses,
+     infers, evaluates its three moves and picks one. Pheromone c(x,y,t) obeys first-order kinetics in continuous time,
+         ∂c/∂t = −λ c + D ∇²c + Σ_ants ρ δ(ant on cell),
+     integrated with a fixed step h: decay by exp(−λh) (exact), deposit ρh, explicit diffusion D h ∇² (no-flux walls).
+     Nothing depends on the display frame rate.
+
+   ANT (generative model). Three independent hidden-state factors, each with its own outcome modality:
+     trail  s ∈ {left, ahead, right, none}  where the trail lies relative to the heading
+            o = (ℓ_l, ℓ_f, ℓ_r), each ℓ ∈ {0..6}: discretised pheromone in the left-forward, forward, right-forward cells
+            A: P(ℓ_m | s) = on(ℓ) if s = m, off(ℓ) otherwise;  on ∝ exp(κ_on ℓ), off ∝ exp(−κ_off ℓ)
+     food   s ∈ {left, ahead, right, none};  o ∈ {food left, food ahead, food right, nothing}
+     home   s ∈ {0..7}: bearing of the nest relative to the heading in steps of 45° (0 = straight ahead)
+            o ∈ {0..7}: a noisy reading of that bearing (a stand-in for path integration)
+     B(u), u ∈ {turn left, forward, turn right}: a rigid rotation of each bearing by the turn, plus a slip ε.
+     C: ln C_trail(o) = c_φ (ℓ_f + ½ℓ_l + ½ℓ_r)/6 in both conditions;
+        not carrying: ln C_food = c_food·[½, 1, ½, 0], ln C_home(k) = −c_out·cos(k·45°)  (c_out = 0 on open ground: flat);
+        carrying:     C_food flat, ln C_home(k) = c_home·cos(k·45°).
+        Setting c_φ = 0 gives the flat-preference colony that the paper compares with the "strict" one.
+        Switching C when food is picked up is this model's way of sending an ant home.
+     D: a fixed prior at every decision point (the ant carries no belief from one step to the next).
+   Because the factors are independent in A, B and C, Q(s) and Q(o) are products and
+     G(u) = G_trail(u) + G_food(u) + G_home(u)   exactly  (tested against the brute-force joint).
+   Each term is AIF.efe: risk + ambiguity. Policy posterior: Q(u) = σ(ln E − γ G), E a habit that favours "forward".
+   The variational free energy F of the state belief is the same for all three one-step policies (they share the
+   same present observation), so it cancels in the softmax and is omitted there.
+   Since D is fixed, the posterior and G depend only on the outcome, so they are tabulated once per parameter set.
+   MODEL.inspect() recomputes them directly from A, B, C, D for one ant; the test checks table = direct. */
+const MODEL = (() => {
+  const W = 96, H = 60, HSTEP = 1 / 30;
+  const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
+  const DL = [1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2];
+  const TURN = [-1, 0, 1], MOVES = ['turn left', 'forward', 'turn right'];
+  const BEAR = ['left', 'ahead', 'right', 'none'];
+
+  const DEFAULTS = {
+    gamma: 4,        // precision of policy beliefs
+    cPhi: 4,         // log-preference for the strongest pheromone level straight ahead (0 = flat C over pheromone)
+    cFood: 6, cHome: 5, cOut: 0, habit: 2.5,
+    kOn: 0.8, kOff: 1.4, slip: 0.1,
+    pFood: 0.9, pHome: 0.8,
+    dTrail: [0.2, 0.2, 0.2, 0.4], dFood: [0.05, 0.05, 0.05, 0.85],
+    lambda: 0.05,    // evaporation rate, per second
+    rho: 3,          // deposition rate while carrying, units per second
+    rhoOut: 0,       // deposition rate while not carrying
+    diff: 0.08,      // diffusion, cells² per second
+    theta: 0.25, ratio: 2.5,   // sensor: level 0 below θ, then one level per factor `ratio`
+    speed: 6,        // cells per second
+    nAnts: 200, release: 6,   // ants, and ants leaving the nest per second at the start
+    foodRange: 6,
+    nl: 7,           // number of pheromone levels each sensor can report
+    half: 1.3        // half-width of the bridge walkways, cells
+  };
+
+  /* On the bridge only: outbound ants also prefer the nest behind them, and lay trail on the way out (Deneubourg et al. 1990). */
+  const BRIDGE_DEFAULTS = { cOut: 2, rhoOut: 3 };
+
+  /* ---------- generative model and its tables ---------- */
+  function rot4(s, u) { if (s === 3) return 3; const nb = (s - 1) - TURN[u]; return Math.abs(nb) <= 1 ? nb + 1 : 3; }
+  function bearingB(n, map, eps) {
+    return [0, 1, 2].map(u => { const M = Array.from({ length: n }, () => Array(n).fill(eps / n));
+      for (let s = 0; s < n; s++) M[map(s, u)][s] += 1 - eps; return M; });
+  }
+  function levelDists(p) {
+    const lv = [...Array(p.nl).keys()];
+    return { on: AIF.softmax(lv.map(l => p.kOn * l)), off: AIF.softmax(lv.map(l => -p.kOff * l)) };
+  }
+  const GMKEYS = ['cPhi', 'cFood', 'cHome', 'cOut', 'habit', 'kOn', 'kOff', 'slip', 'pFood', 'pHome', 'dTrail', 'dFood', 'nl'], gmCache = new Map();
+  function buildGM(p) { const key = JSON.stringify(GMKEYS.map(k => p[k])); if (!gmCache.has(key)) { if (gmCache.size > 24) gmCache.clear(); gmCache.set(key, buildGM0(p)); } return gmCache.get(key); }
+  function buildGM0(p) {
+    const { on, off } = levelDists(p), NL = p.nl, NO = NL * NL * NL;
+    const At = Array.from({ length: NO }, () => Array(4).fill(0)), lnCt = Array(NO);
+    for (let l = 0; l < NL; l++) for (let f = 0; f < NL; f++) for (let r = 0; r < NL; r++) {
+      const o = (l * NL + f) * NL + r;
+      At[o][0] = on[l] * off[f] * off[r]; At[o][1] = off[l] * on[f] * off[r];
+      At[o][2] = off[l] * off[f] * on[r]; At[o][3] = off[l] * off[f] * off[r];
+      lnCt[o] = p.cPhi * (f + 0.5 * l + 0.5 * r) / (NL - 1);
+    }
+    const trail = { A: At, B: bearingB(4, rot4, p.slip), C: [AIF.softmax(lnCt), AIF.softmax(lnCt)], D: p.dTrail.slice() };
+    const Af = Array.from({ length: 4 }, () => Array(4).fill(0));
+    for (let s = 0; s < 3; s++) for (let o = 0; o < 4; o++) Af[o][s] = o === s ? p.pFood : (1 - p.pFood) / 3;
+    for (let o = 0; o < 4; o++) Af[o][3] = o === 3 ? 0.94 : 0.02;
+    const food = { A: Af, B: bearingB(4, rot4, p.slip),
+      C: [AIF.softmax([0.5, 1, 0.5, 0].map(x => x * p.cFood)), [0.25, 0.25, 0.25, 0.25]], D: p.dFood.slice() };
+    const Ah = Array.from({ length: 8 }, () => Array(8).fill(0));
+    for (let s = 0; s < 8; s++) for (let o = 0; o < 8; o++) { const d = Math.min((o - s + 8) % 8, (s - o + 8) % 8);
+      Ah[o][s] = d === 0 ? p.pHome : d === 1 ? (1 - p.pHome) * 0.4 : (1 - p.pHome) * 0.2 / 5; }
+    const home = { A: Ah, B: bearingB(8, (s, u) => (s - TURN[u] + 8) % 8, p.slip),
+      C: [AIF.softmax([...Array(8).keys()].map(k => -p.cOut * Math.cos(k * Math.PI / 4))), AIF.softmax([...Array(8).keys()].map(k => p.cHome * Math.cos(k * Math.PI / 4)))],
+      D: Array(8).fill(1 / 8) };
+    const gm = { trail, food, home };
+    for (const k of ['trail', 'food', 'home']) gm[k].table = tabulate(gm[k]);
+    gm.lnE = [0, p.habit, 0];
+    return gm;
+  }
+  /* For every outcome o and carrying state c: posterior Q(s|o) and, for each move u, risk and ambiguity. */
+  function factorEval(f, o, carry) {
+    const b = AIF.bayes(f.D, f.A, o);
+    const moves = [0, 1, 2].map(u => AIF.efe(AIF.matVec(f.B[u], b.posterior), f.A, f.C[carry]));
+    return { posterior: b.posterior, surprise: b.surprise, moves };
+  }
+  function tabulate(f) {
+    const no = f.A.length, same = f.C[0] === f.C[1] || f.C[0].every((x, i) => x === f.C[1][i]);
+    const T = [0, 1].map(() => ({ risk: new Float64Array(no * 3), amb: new Float64Array(no * 3), G: new Float64Array(no * 3) }));
+    for (let o = 0; o < no; o++) for (let c = 0; c < 2; c++) {
+      if (c === 1 && same) { for (const k of ['risk', 'amb', 'G']) for (let u = 0; u < 3; u++) T[1][k][o * 3 + u] = T[0][k][o * 3 + u]; continue; }
+      const e = factorEval(f, o, c);
+      for (let u = 0; u < 3; u++) { T[c].risk[o * 3 + u] = e.moves[u].risk; T[c].amb[o * 3 + u] = e.moves[u].ambiguity; T[c].G[o * 3 + u] = e.moves[u].G; }
+    }
+    return T;
+  }
+  function level(c, p) { return c < p.theta ? 0 : Math.min(p.nl - 1, 1 + Math.floor(Math.log(c / p.theta) / Math.log(p.ratio))); }
+
+  /* ---------- arenas ---------- */
+  function segDist(px, py, ax, ay, bx, by) { const vx = bx - ax, vy = by - ay; let t = ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy || 1);
+    t = Math.max(0, Math.min(1, t)); return Math.hypot(px - ax - t * vx, py - ay - t * vy); }
+  function polyDist(px, py, P) { let d = 1e9; for (let i = 0; i + 1 < P.length; i++) d = Math.min(d, segDist(px, py, P[i][0], P[i][1], P[i + 1][0], P[i + 1][1])); return d; }
+  function polyLen(P) { let L = 0; for (let i = 0; i + 1 < P.length; i++) L += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); return L; }
+  const BRIDGE = { nest: [9, 17], food: [87, 17], short: [[16, 17], [21, 12], [75, 12], [80, 17]], long: [[16, 17], [45, 46], [51, 46], [80, 17]], gateX: 48, half: 1.3, pad: 6.2 };
+  function arena(kind, half, over) {
+    const walk = new Uint8Array(W * H), branch = new Uint8Array(W * H);
+    if (kind !== 'bridge') { for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) walk[y * W + x] = 1;
+      return { walk, branch, nest: [22, 30] }; }
+    const g = Object.assign({}, BRIDGE, half ? { half } : {}, over || {});
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const dn = Math.hypot(x - g.nest[0], y - g.nest[1]), df = Math.hypot(x - g.food[0], y - g.food[1]);
+      const ds = polyDist(x, y, g.short), dl = polyDist(x, y, g.long);
+      const stem = Math.min(segDist(x, y, g.nest[0], g.nest[1], 16, 17), segDist(x, y, g.food[0], g.food[1], 80, 17));
+      if (dn <= g.pad || df <= g.pad || stem <= g.half || ds <= g.half || dl <= g.half) walk[y * W + x] = 1;
+      if (x > 22 && x < 74) { if (ds <= g.half) branch[y * W + x] = 1; else if (dl <= g.half) branch[y * W + x] = 2; }
+    }
+    return { walk, branch, nest: g.nest.slice(), lengths: [polyLen(g.short), polyLen(g.long)] };
+  }
+
+  /* ---------- a colony ---------- */
+  function create(opts = {}) {
+    const scenario = opts.scenario || 'open', p = Object.assign({}, DEFAULTS, scenario === 'bridge' ? BRIDGE_DEFAULTS : {}, opts.params || {}), rnd = AIF.rng(opts.seed ?? 1);
+    const ar = arena(scenario, p.half, opts.bridge), walk = ar.walk, nest = ar.nest;
+    const sim = { W, H, p, scenario, seed: opts.seed ?? 1, t: 0, acc: 0, walk, branch: ar.branch, nest, lengths: ar.lengths || null,
+      field: new Float64Array(W * H), tmp: new Float64Array(W * H), ants: [], foods: [], gm: buildGM(p),
+      delivered: 0, deliveries: [], gates: [[], []], gateTotal: [0, 0], released: 0, gen: 0, move: null, events: [],
+      gBuckets: new Float64Array(8), nBuckets: new Float64Array(8), bucketT: 0, nWalk: 0, pickups: 0, watch: -1, watchInfo: null };
+    for (let i = 0; i < W * H; i++) sim.nWalk += walk[i];
+    if (scenario === 'bridge') sim.foods.push({ x: BRIDGE.food[0], y: BRIDGE.food[1], amount: Infinity, initial: Infinity, gen: 0 });
+    else if (scenario === 'single') sim.foods.push({ x: 68, y: 13, amount: Infinity, initial: Infinity, gen: 0 });
+    else { sim.foods.push({ x: 60, y: 12, amount: 1400, initial: 1400, gen: 0 }); sim.foods.push({ x: 76, y: 45, amount: 2200, initial: 2200, gen: 0 }); }
+    for (let i = 0; i < p.nAnts; i++) sim.ants.push({ id: i, x: nest[0], y: nest[1], tx: nest[0], ty: nest[1], d: Math.floor(rnd() * 8), prog: 0, dist: 1,
+      carrying: 0, active: false, walked: rnd() * 10, ot: 0, of: 3, oh: 0, u: 1, G: 0, q: [0, 1, 0], blocked: [false, false, false], gen: 0, decisions: 0 });
+    sim.rnd = rnd;
+    sim.setParams = q => { Object.assign(p, q); sim.gm = buildGM(p); };
+    sim.step = () => step(sim);
+    sim.advance = seconds => { sim.acc += seconds; let n = 0; while (sim.acc >= HSTEP - 1e-12) { step(sim); sim.acc -= HSTEP; n++; } return n; };
+    sim.moveFood = () => moveFood(sim);
+    return sim;
+  }
+  const isWalk = (sim, x, y) => x >= 0 && y >= 0 && x < W && y < H && sim.walk[y * W + x] === 1;
+
+  /* What an ant senses where it stands: three outcome indices. */
+  function sense(sim, a) {
+    const p = sim.p, NL = p.nl, lv = [0, 0, 0], conc = [0, 0, 0];
+    for (let m = 0; m < 3; m++) { const dir = (a.d + TURN[m] + 8) & 7; let c = 0;
+      const x1 = a.x + DX[dir], y1 = a.y + DY[dir];
+      if (isWalk(sim, x1, y1)) { c = sim.field[y1 * W + x1]; const x2 = x1 + DX[dir], y2 = y1 + DY[dir]; c = isWalk(sim, x2, y2) ? 0.5 * (c + sim.field[y2 * W + x2]) : 0.5 * c; }
+      conc[m] = c; lv[m] = level(c, p); }
+    let of = 3, best = p.foodRange;
+    for (const f of sim.foods) { if (f.amount <= 0) continue; const d = Math.hypot(f.x - a.x, f.y - a.y);
+      if (d < best) { const k = ((Math.round(Math.atan2(f.y - a.y, f.x - a.x) / (Math.PI / 4)) - a.d) % 8 + 8) % 8; if (k === 7 || k === 0 || k === 1) { best = d; of = k === 7 ? 0 : k === 0 ? 1 : 2; } } }
+    const oh = ((Math.round(Math.atan2(sim.nest[1] - a.y, sim.nest[0] - a.x) / (Math.PI / 4)) - a.d) % 8 + 8) % 8;
+    return { lv, conc, ot: (lv[0] * NL + lv[1]) * NL + lv[2], of, oh };
+  }
+  /* G for the three moves from the tables, and the policy posterior Q(u) = σ(ln E − γG) over the moves the body can make. */
+  const _G = [0, 0, 0], _q = [0, 0, 0];
+  function decide(sim, a) {
+    const s = sense(sim, a), gm = sim.gm, c = a.carrying, g = sim.p.gamma;
+    const Tt = gm.trail.table[c].G, Tf = gm.food.table[c].G, Th = gm.home.table[c].G;
+    let any = false, mx = -Infinity;
+    for (let u = 0; u < 3; u++) { const dir = (a.d + TURN[u] + 8) & 7; const ok = isWalk(sim, a.x + DX[dir], a.y + DY[dir]); a.blocked[u] = !ok;
+      _G[u] = Tt[s.ot * 3 + u] + Tf[s.of * 3 + u] + Th[s.oh * 3 + u];
+      _q[u] = ok ? gm.lnE[u] - g * _G[u] : -Infinity; if (ok) { any = true; if (_q[u] > mx) mx = _q[u]; } }
+    a.ot = s.ot; a.of = s.of; a.oh = s.oh;
+    if (!any) { a.u = -1; a.q[0] = a.q[1] = a.q[2] = 0; return -1; }
+    let z = 0; for (let u = 0; u < 3; u++) { _q[u] = a.blocked[u] ? 0 : Math.exp(_q[u] - mx); z += _q[u]; }
+    let r = sim.rnd() * z, u = 0; for (; u < 2; u++) { r -= _q[u]; if (r < 0) break; }
+    while (a.blocked[u]) u = (u + 1) % 3;
+    for (let k = 0; k < 3; k++) a.q[k] = _q[k] / z;
+    a.u = u; a.G = _G[u]; a.decisions++;
+    const b = sim.bucketT; sim.gBuckets[b] += _G[u]; sim.nBuckets[b] += 1;
+    return u;
+  }
+  function arrive(sim, a) {
+    const p = sim.p;
+    if (sim.scenario === 'bridge' && a.tx !== a.x) { const gx = BRIDGE.gateX;
+      if ((a.x < gx && a.tx >= gx) || (a.x >= gx && a.tx < gx)) { const br = sim.branch[a.ty * W + a.tx]; if (br) { sim.gates[br - 1].push(sim.t); sim.gateTotal[br - 1]++; } } }
+    a.x = a.tx; a.y = a.ty;
+    if (a.carrying) { if (Math.hypot(a.x - sim.nest[0], a.y - sim.nest[1]) <= 2.2) { a.carrying = 0; a.d = (a.d + 4) & 7; sim.delivered++; sim.deliveries.push(sim.t, a.gen); } }
+    else for (const f of sim.foods) if (f.amount > 0 && Math.hypot(a.x - f.x, a.y - f.y) <= 1.6) { f.amount--; a.carrying = 1; a.gen = f.gen; a.d = (a.d + 4) & 7; sim.pickups++;
+      if (f.amount <= 0) { f.emptyAt = sim.t; sim.events.push({ t: sim.t, type: 'empty', x: f.x, y: f.y }); } break; }
+    const watched = a.id === sim.watch, info = watched ? inspect(sim, a) : null;
+    const u = decide(sim, a);
+    if (watched) { info.chosen = u; info.t = sim.t; sim.watchInfo = info; }
+    if (u < 0) { a.d = (a.d + (sim.rnd() < 0.5 ? 2 : 6)) & 7; a.tx = a.x; a.ty = a.y; a.dist = 0.5; return; }
+    a.d = (a.d + TURN[u] + 8) & 7; a.tx = a.x + DX[a.d]; a.ty = a.y + DY[a.d]; a.dist = DL[a.d];
+  }
+  function step(sim) {
+    const p = sim.p, h = HSTEP, F = sim.field, N = W * H;
+    // pheromone: exact first-order decay over h, then diffusion with no-flux walls
+    const k = Math.exp(-p.lambda * h);
+    for (let i = 0; i < N; i++) F[i] *= k;
+    if (p.diff > 0) { const T = sim.tmp, a = p.diff * h, wk = sim.walk;
+      for (let y = 1; y < H - 1; y++) for (let x = 1, i = y * W + 1; x < W - 1; x++, i++) { if (!wk[i]) { T[i] = 0; continue; }
+        const c = F[i]; let s = 0; if (wk[i - 1]) s += F[i - 1] - c; if (wk[i + 1]) s += F[i + 1] - c; if (wk[i - W]) s += F[i - W] - c; if (wk[i + W]) s += F[i + W] - c;
+        T[i] = c + a * s; }
+      sim.field = T; sim.tmp = F; }
+    const Fd = sim.field, wk = sim.walk;
+    // release ants from the nest
+    const due = Math.min(p.nAnts, Math.floor(sim.t * p.release) + 1);
+    while (sim.released < due && sim.released < sim.ants.length) sim.ants[sim.released++].active = true;
+    const adv = p.speed * h;
+    for (let i = 0; i < sim.released; i++) { const a = sim.ants[i];
+      const rate = a.carrying ? p.rho : p.rhoOut;
+      if (rate > 0) { const cx = a.prog < 0.5 ? a.x : a.tx, cy = a.prog < 0.5 ? a.y : a.ty, i0 = cy * W + cx, q = rate * h * 0.125; let rest = rate * h;
+        if (wk[i0 - 1]) { Fd[i0 - 1] += q; rest -= q; } if (wk[i0 + 1]) { Fd[i0 + 1] += q; rest -= q; } if (wk[i0 - W]) { Fd[i0 - W] += q; rest -= q; } if (wk[i0 + W]) { Fd[i0 + W] += q; rest -= q; }
+        Fd[i0] += rest; }
+      a.prog += adv / a.dist; if (a.tx !== a.x || a.ty !== a.y) a.walked += adv;
+      while (a.prog >= 1) { a.prog -= 1; const od = a.dist; arrive(sim, a); a.prog *= od / a.dist; }
+    }
+    sim.t += h;
+    const nb = Math.floor(sim.t) % 8; if (nb !== sim.bucketT) { sim.bucketT = nb; sim.gBuckets[nb] = 0; sim.nBuckets[nb] = 0; }
+    // exhausted food is replaced elsewhere after 10 s (open ground only)
+    if (sim.scenario === 'open') for (const f of sim.foods) if (f.amount <= 0 && sim.t - f.emptyAt > 10) {
+      for (let tries = 0; tries < 200; tries++) { const x = 6 + Math.floor(sim.rnd() * (W - 12)), y = 6 + Math.floor(sim.rnd() * (H - 12));
+        const far = sim.foods.every(g => g === f || Math.hypot(g.x - x, g.y - y) > 22);
+        if (Math.hypot(x - sim.nest[0], y - sim.nest[1]) > 26 && Math.hypot(x - f.x, y - f.y) > 20 && far) { f.x = x; f.y = y; break; } }
+      f.amount = f.initial = 1200 + Math.floor(sim.rnd() * 800); f.gen = ++sim.gen; sim.events.push({ t: sim.t, type: 'placed', x: f.x, y: f.y }); }
+    if (sim.move && sim.move.switchTime === null) trackSwitch(sim);
+  }
+
+  /* ---------- measurements ---------- */
+  function entropy(sim) { const F = sim.field; let z = 0; for (let i = 0; i < F.length; i++) z += F[i];
+    if (!(z > 1e-9)) return { H: null, Hmax: Math.log(sim.nWalk), mass: z };
+    let Hh = 0; for (let i = 0; i < F.length; i++) { const q = F[i] / z; if (q > 0) Hh -= q * Math.log(q); }
+    return { H: Hh, Hmax: Math.log(sim.nWalk), mass: z }; }
+  function countSince(arr, t0, stride = 1) { let n = 0; for (let i = arr.length - stride; i >= 0 && arr[i] >= t0; i -= stride) n++; return n; }
+  function perMinute(sim, win = 60) { const w = Math.min(win, sim.t); if (w < 1) return 0; return countSince(sim.deliveries, sim.t - w, 2) * 60 / w; }
+  function share(sim, win = 30) { const a = countSince(sim.gates[0], sim.t - win), b = countSince(sim.gates[1], sim.t - win);
+    return { short: a, long: b, shareShort: a + b ? a / (a + b) : null }; }
+  function meanG(sim) { let g = 0, n = 0; for (let i = 0; i < 8; i++) { g += sim.gBuckets[i]; n += sim.nBuckets[i]; } return n ? g / n : null; }
+  /* Share of ants not carrying food that stand on a cell holding at least sensor level 2 of pheromone. */
+  function onTrail(sim) { let n = 0, k = 0; const c2 = sim.p.theta * sim.p.ratio; for (let i = 0; i < sim.released; i++) { const a = sim.ants[i]; if (a.carrying) continue; n++; if (sim.field[a.y * W + a.x] >= c2) k++; } return n ? k / n : null; }
+  function counts(sim) { let c = 0; for (let i = 0; i < sim.released; i++) c += sim.ants[i].carrying; return { out: sim.released, carrying: c }; }
+
+  /* ---------- moving the food (one-source arena) ---------- */
+  function bandMass(sim, ax, ay, bx, by) { let m = 0; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++)
+      if (Math.hypot(x - sim.nest[0], y - sim.nest[1]) > 20 && segDist(x, y, ax, ay, bx, by) <= 6) m += sim.field[y * W + x]; return m; }
+  function moveFood(sim) {
+    const f = sim.foods[0], old = [f.x, f.y]; const pre = countSince(sim.deliveries, sim.t - 30, 2) / 30;
+    f.y = H - 1 - f.y; f.gen = ++sim.gen;
+    sim.move = { t: sim.t, old, now: [f.x, f.y], preRate: pre, mass0: bandMass(sim, sim.nest[0], sim.nest[1], old[0], old[1]), abandonTime: null, switchTime: null, lastCheck: sim.t };
+    sim.events.push({ t: sim.t, type: 'moved', x: f.x, y: f.y });
+    return sim.move;
+  }
+  /* abandonTime: old-trail pheromone mass (a band 6 cells either side of the old route, beyond 20 cells from the nest)
+     has fallen to 10 % of its value at the move.  switchTime: deliveries of food from the NEW place, over the last
+     20 s, have reached half the delivery rate of the 30 s before the move. */
+  function trackSwitch(sim) { const mv = sim.move; if (sim.t - mv.lastCheck < 0.5) return; mv.lastCheck = sim.t;
+    if (mv.abandonTime === null && bandMass(sim, sim.nest[0], sim.nest[1], mv.old[0], mv.old[1]) <= 0.1 * mv.mass0) mv.abandonTime = sim.t - mv.t;
+    let n = 0; const d = sim.deliveries, gen = sim.foods[0].gen; for (let i = d.length - 2; i >= 0 && d[i] >= sim.t - 20; i -= 2) if (d[i + 1] === gen) n++;
+    if (mv.preRate > 0 && n / 20 >= 0.5 * mv.preRate) mv.switchTime = sim.t - mv.t; }
+
+  /* ---------- one ant in full, computed directly from A, B, C, D (not from the tables) ---------- */
+  function inspect(sim, a) {
+    const gm = sim.gm, c = a.carrying, s = sense(sim, a);
+    const ft = factorEval(gm.trail, s.ot, c), ff = factorEval(gm.food, s.of, c), fh = factorEval(gm.home, s.oh, c);
+    const moves = [0, 1, 2].map(u => { const dir = (a.d + TURN[u] + 8) & 7;
+      const risk = ft.moves[u].risk + ff.moves[u].risk + fh.moves[u].risk, ambiguity = ft.moves[u].ambiguity + ff.moves[u].ambiguity + fh.moves[u].ambiguity;
+      return { name: MOVES[u], risk, ambiguity, G: risk + ambiguity, parts: [ft.moves[u].G, ff.moves[u].G, fh.moves[u].G], blocked: !isWalk(sim, a.x + DX[dir], a.y + DY[dir]) }; });
+    const free = moves.map((m, u) => u).filter(u => !moves[u].blocked);
+    const q = [0, 0, 0]; if (free.length) { const qq = AIF.policyPosterior(free.map(u => moves[u].G), { gamma: sim.p.gamma, lnE: free.map(u => gm.lnE[u]) }); free.forEach((u, i) => q[u] = qq[i]); }
+    return { levels: s.lv, conc: s.conc, foodOutcome: s.of, homeOutcome: s.oh, carrying: c,
+      trailPosterior: ft.posterior, foodPosterior: ff.posterior, homePosterior: fh.posterior, moves, q, gamma: sim.p.gamma, lnE: gm.lnE.slice() };
+  }
+
+  /* ---------- experiments: objects that can be advanced a little at a time ---------- */
+  function bridgeJob(seed, params = {}, T = 420) {
+    const sim = create({ scenario: 'bridge', seed, params }), series = [];
+    return { sim, T, advance(sec) { const end = Math.min(T, sim.t + sec); while (sim.t < end - 1e-9) { sim.advance(Math.min(5, end - sim.t)); if (series.length < Math.floor(sim.t / 5)) series.push(share(sim, 30).shareShort); } return sim.t >= T - 1e-9; },
+      result() { const s = share(sim, 60); return { seed, shareShort: s.shareShort, crossings: s.short + s.long, perMinute: perMinute(sim), series, entropy: entropy(sim).H }; } };
+  }
+  function switchJob(seed, params = {}, Tpre = 150, Tmax = 600) {
+    const sim = create({ scenario: 'single', seed, params }); let moved = false;
+    return { sim, T: Tpre + Tmax, advance(sec) { const end = sim.t + sec;
+        while (sim.t < end - 1e-9) { if (!moved && sim.t >= Tpre - 1e-9) { sim.moveFood(); moved = true; } sim.advance(Math.min(1, end - sim.t));
+          if (moved && (sim.move.switchTime !== null || sim.t - sim.move.t >= Tmax)) return true; } return false; },
+      result() { const m = sim.move || {}; return { seed, lambda: sim.p.lambda, preRate: (m.preRate || 0) * 60, abandonTime: m.abandonTime ?? null, switchTime: m.switchTime ?? null }; } };
+  }
+  function openJob(seed, params = {}, T = 240) {
+    const sim = create({ scenario: 'single', seed, params });
+    return { sim, T, advance(sec) { sim.advance(Math.min(sec, T - sim.t)); return sim.t >= T - 1e-9; },
+      result() { const e = entropy(sim); return { seed, perMinute: perMinute(sim), entropy: e.H, Hmax: e.Hmax, delivered: sim.delivered, meanG: meanG(sim), onTrail: onTrail(sim) }; } };
+  }
+  const run = job => { while (!job.advance(30)); return job.result(); };
+
+  return { W, H, HSTEP, DX, DY, DL, TURN, MOVES, BEAR, DEFAULTS, BRIDGE_DEFAULTS, BRIDGE, buildGM, factorEval, levelDists, level, arena, create, sense, decide, inspect,
+    entropy, perMinute, share, meanG, counts, onTrail, bandMass, bridgeJob, switchJob, openJob, run, polyLen };
+})();
+if (typeof module !== 'undefined') module.exports = MODEL;
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from MODEL. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), lens = $('lens'), lx = lens.getContext('2d'), chart = $('chart'), cx = chart.getContext('2d');
+  const GW = MODEL.W, GH = MODEL.H, TAU = Math.PI * 2;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (x, d = 2) => x === null || x === undefined || !isFinite(x) ? '—' : x.toFixed(d);
+  const OUTLAY = MODEL.BRIDGE_DEFAULTS.rhoOut;   // deposition rate used when "outbound ants also lay trail" is ticked (a setting)
+  const st = { scenario: 'open', seed: 1, running: !reduce, speed: 1, overlay: true, sel: 0, visible: true, onscreen: true,
+    params: { gamma: MODEL.DEFAULTS.gamma, lambda: MODEL.DEFAULTS.lambda, cPhi: MODEL.DEFAULTS.cPhi, rhoOut: 0 } };
+  let sim, hist, ang, dpr = 1, cs = 13, ground = null, nestCv = null, fieldCv, fieldCx, fieldImg, drop = null, lastField = -1, lastUi = -1, lastSay = -1e9, sayKey = '', slow = 0, plan = null;
+
+  /* ---------- colony ---------- */
+  function newSim(warm) {
+    sim = MODEL.create({ scenario: st.scenario, seed: st.seed, params: st.params });
+    sim.watch = st.sel = 0; hist = { t: [], rate: [], H: [], share: [] }; ang = new Float32Array(sim.ants.length);
+    for (const a of sim.ants) ang[a.id] = Math.atan2(MODEL.DY[a.d], MODEL.DX[a.d]);
+    lastField = lastUi = -1; plan = null; evSeen = 0; flags = {};
+    if (warm) { stepSim(warm); flags.first = sim.delivered > 0 ? 1 : 0; evSeen = sim.events.length; }
+    $('move').hidden = st.scenario !== 'single';
+    $('r-hmax').textContent = fmt(MODEL.entropy(sim).Hmax, 2);
+    buildGround(); syncControls(); say(intro(), true); pickAnt(false);
+  }
+  function stepSim(seconds) { let left = seconds; while (left > 1e-9) { const d = Math.min(1, left); sim.advance(d); left -= d; record(); } }
+  function record() { const k = Math.floor(sim.t); if (hist.t.length && hist.t[hist.t.length - 1] >= k) return;
+    hist.t.push(k); hist.rate.push(MODEL.perMinute(sim)); hist.H.push(MODEL.entropy(sim).H); hist.share.push(MODEL.share(sim, 30).shareShort);
+    if (hist.t.length > 900) for (const key in hist) hist[key].shift(); }
+  function pickAnt(carrying) { const c = []; for (let i = 0; i < sim.released; i++) if (!carrying || sim.ants[i].carrying) c.push(i);
+    if (c.length) { st.sel = c[(c.indexOf(st.sel) + 1 + Math.floor(c.length / 3)) % c.length]; sim.watch = st.sel; sim.watchInfo = null; } }
+
+  /* ---------- the ground, painted once per arena and size ---------- */
+  function resize() { const w = cv.clientWidth || 640; dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2);
+    const W = Math.round(w * dpr), H = Math.round(W * 0.625); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    cs = cv.width / GW; ground = null; makeDrop();
+    for (const c of [lens, chart]) { const cw = c.clientWidth || 320, r = c === lens ? 0.5 : (innerWidth < 700 ? 0.62 : 300 / 900); c.width = Math.round(cw * dpr); c.height = Math.round(cw * dpr * r); }
+    if (sim) { buildGround(); draw(0); drawLens(); drawChart(); } }
+  function buildGround() { if (!sim || !cv.width) return;
+    const W = cv.width, H = cv.height, r = AIF.rng(st.scenario === 'bridge' ? 5 : 11);
+    const sand = document.createElement('canvas'); sand.width = W; sand.height = H; const g = sand.getContext('2d');
+    const img = g.createImageData(W, H), d = img.data, nw = 48, nh = 30, n1 = new Float32Array((nw + 1) * (nh + 1)), n2 = new Float32Array((nw * 4 + 1) * (nh * 4 + 1));
+    for (let i = 0; i < n1.length; i++) n1[i] = r(); for (let i = 0; i < n2.length; i++) n2[i] = r();
+    const bil = (N, w, u, v) => { const x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0, i = y0 * (w + 1) + x0;
+      return (N[i] * (1 - fx) + N[i + 1] * fx) * (1 - fy) + (N[i + w + 1] * (1 - fx) + N[i + w + 2] * fx) * fy; };
+    let seedv = 12345; const fast = () => { seedv = (seedv * 1664525 + 1013904223) | 0; return (seedv >>> 8) / 16777216; };
+    for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+      const u = x / W * nw * 0.999, v = y / H * nh * 0.999; const f = fast();
+      let s = (bil(n1, nw, u, v) - 0.5) * 30 + (bil(n2, nw * 4, u * 4, v * 4) - 0.5) * 16 + (f - 0.5) * 20;
+      if (f > 0.992) s += 38; else if (f < 0.012) s -= 46;             // quartz grains and dark grains
+      d[p] = 219 + s; d[p + 1] = 203 + s * 0.96; d[p + 2] = 172 + s * 0.86; d[p + 3] = 255; }
+    g.putImageData(img, 0, 0);
+    ground = document.createElement('canvas'); ground.width = W; ground.height = H; const q = ground.getContext('2d');
+    if (st.scenario === 'bridge') {
+      const B = MODEL.BRIDGE, half = (sim.p.half || B.half), lw = (2 * half + 1.2) * cs, P = pt => [(pt[0] + 0.5) * cs, (pt[1] + 0.5) * cs];
+      const mask = document.createElement('canvas'); mask.width = W; mask.height = H; const m = mask.getContext('2d');
+      m.fillStyle = m.strokeStyle = '#fff'; m.lineWidth = lw; m.lineJoin = m.lineCap = 'round';
+      for (const c of [B.nest, B.food]) { m.beginPath(); m.arc(...P(c), (B.pad + 0.6) * cs, 0, TAU); m.fill(); }
+      for (const poly of [B.short, B.long, [B.nest, B.short[0]], [B.food, B.short[B.short.length - 1]]]) { m.beginPath(); poly.forEach((pt, i) => i ? m.lineTo(...P(pt)) : m.moveTo(...P(pt))); m.stroke(); }
+      // dark bench under the bridge
+      const bi = q.createImageData(W, H), bd = bi.data; for (let p = 0; p < bd.length; p += 4) { const s = (fast() - 0.5) * 9; bd[p] = 37 + s; bd[p + 1] = 40 + s; bd[p + 2] = 44 + s; bd[p + 3] = 255; } q.putImageData(bi, 0, 0);
+      q.save(); q.shadowColor = 'rgba(0,0,0,.6)'; q.shadowBlur = 16 * dpr; q.shadowOffsetX = 7 * dpr; q.shadowOffsetY = 10 * dpr; q.drawImage(mask, 0, 0); q.restore();
+      g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-over';
+      q.drawImage(sand, 0, 0);
+    } else { q.drawImage(sand, 0, 0);
+      // a few pebbles, lit from the upper left
+      for (let i = 0; i < 26; i++) { const x = r() * W, y = r() * H, a = (1.6 + r() * 3.2) * dpr * (r() < 0.15 ? 1.8 : 1), b = a * (0.55 + r() * 0.3), rot = r() * 3, tone = 128 + r() * 60, warm = r() * 18;
+        if (Math.hypot(x / cs - sim.nest[0], y / cs - sim.nest[1]) < 7) continue;
+        q.fillStyle = 'rgba(70,48,26,.28)'; q.beginPath(); q.ellipse(x + a * 0.4, y + a * 0.55, a * 1.05, b * 1.05, rot, 0, TAU); q.fill();
+        const gr = q.createRadialGradient(x - a * 0.3, y - b * 0.35, a * 0.1, x, y, a * 1.15); gr.addColorStop(0, `rgb(${tone + 52 + warm},${tone + 42 + warm * 0.6},${tone + 22})`); gr.addColorStop(0.6, `rgb(${tone + 12 + warm},${tone + 2 + warm * 0.5},${tone - 18})`); gr.addColorStop(1, `rgb(${tone - 30},${tone - 38},${tone - 52})`);
+        q.fillStyle = gr; q.beginPath(); q.ellipse(x, y, a, b, rot, 0, TAU); q.fill();
+        for (let j = 0; j < 5; j++) { q.fillStyle = 'rgba(60,44,30,.25)'; q.fillRect(x + (r() - 0.5) * a * 1.2, y + (r() - 0.5) * b * 1.2, dpr, dpr); } } }
+    // the nest: a crater of excavated grains round a dark entrance (its own sprite, drawn above the stain)
+    const NS = Math.ceil(cs * 9); nestCv = document.createElement('canvas'); nestCv.width = nestCv.height = NS; const nq = nestCv.getContext('2d'), nx = NS / 2, ny = NS / 2, R = cs * 3.9;
+    let gr = nq.createRadialGradient(nx, ny, cs * 1.0, nx, ny, R); gr.addColorStop(0, 'rgba(206,188,154,.95)'); gr.addColorStop(0.3, 'rgba(238,226,198,.95)'); gr.addColorStop(0.62, 'rgba(230,216,186,.55)'); gr.addColorStop(1, 'rgba(226,210,180,0)');
+    nq.fillStyle = gr; nq.beginPath(); nq.arc(nx, ny, R, 0, TAU); nq.fill();
+    gr = nq.createRadialGradient(nx + cs * 1.2, ny + cs * 1.5, cs * 0.5, nx + cs * 1.2, ny + cs * 1.5, cs * 3); gr.addColorStop(0, 'rgba(90,64,36,.20)'); gr.addColorStop(1, 'rgba(90,64,36,0)'); nq.fillStyle = gr; nq.fillRect(0, 0, NS, NS);
+    for (let i = 0; i < 900; i++) { const a = r() * TAU, rr = cs * (1.35 + Math.pow(r(), 1.5) * 2.5), x = nx + Math.cos(a) * rr, y = ny + Math.sin(a) * rr * 0.94, z = (0.6 + r() * 1.1) * dpr;
+      nq.fillStyle = 'rgba(80,58,34,.30)'; nq.fillRect(x + z * 0.7, y + z * 0.9, z, z); nq.fillStyle = r() < 0.5 ? 'rgba(238,226,198,.95)' : r() < 0.6 ? 'rgba(186,162,124,.95)' : 'rgba(132,106,74,.9)'; nq.fillRect(x, y, z, z); }
+    gr = nq.createRadialGradient(nx + cs * 0.35, ny + cs * 0.4, cs * 0.2, nx, ny, cs * 1.5); gr.addColorStop(0, '#2a1c10'); gr.addColorStop(0.45, '#120b06'); gr.addColorStop(1, '#040302');
+    nq.fillStyle = gr; nq.beginPath(); nq.ellipse(nx, ny, cs * 1.5, cs * 1.3, 0, 0, TAU); nq.fill();
+    nq.strokeStyle = 'rgba(252,244,222,.7)'; nq.lineWidth = 1.2 * dpr; nq.beginPath(); nq.ellipse(nx, ny, cs * 1.54, cs * 1.34, 0, 0.2, 1.7); nq.stroke();
+    nq.strokeStyle = 'rgba(60,40,20,.5)'; nq.beginPath(); nq.ellipse(nx, ny, cs * 1.54, cs * 1.34, 0, 3.3, 4.9); nq.stroke();
+    fieldCv = document.createElement('canvas'); fieldCv.width = GW; fieldCv.height = GH; fieldCx = fieldCv.getContext('2d'); fieldImg = fieldCx.createImageData(GW, GH); lastField = -1;
+  }
+  function makeDrop() { const s = Math.max(16, Math.ceil(cs * 2)); drop = document.createElement('canvas'); drop.width = drop.height = s; const g = drop.getContext('2d'), c = s / 2, R = s * 0.46;
+    let gr = g.createRadialGradient(c - R * 0.3, c - R * 0.35, R * 0.05, c, c, R); gr.addColorStop(0, 'rgba(255,226,150,.95)'); gr.addColorStop(0.45, 'rgba(236,160,48,.9)'); gr.addColorStop(1, 'rgba(150,78,10,.92)');
+    g.fillStyle = gr; g.beginPath(); g.arc(c, c, R, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(c - R * 0.36, c - R * 0.4, R * 0.2, R * 0.12, -0.7, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,236,180,.35)'; g.beginPath(); g.ellipse(c + R * 0.3, c + R * 0.38, R * 0.3, R * 0.14, -0.7, 0, TAU); g.fill(); }
+
+  /* ---------- the stage ---------- */
+  const C0 = () => 40 * sim.p.theta;   // concentration at which the stain reaches 63 % of full strength
+  function paintField() { const F = sim.field, d = fieldImg.data, c0 = C0();
+    for (let i = 0, p = 0; i < F.length; i++, p += 4) { const a = 1 - Math.exp(-F[i] / c0); d[p] = 96; d[p + 1] = 108; d[p + 2] = 172; d[p + 3] = 235 * a; }
+    fieldCx.putImageData(fieldImg, 0, 0); lastField = sim.t; }
+  const DROPS = 44;
+  function drawFood() { for (const f of sim.foods) { if (f.amount <= 0) continue; const n = isFinite(f.amount) ? Math.max(1, Math.ceil(DROPS * f.amount / f.initial)) : DROPS;
+      const x0 = (f.x + 0.5) * cs, y0 = (f.y + 0.5) * cs;
+      ctx.fillStyle = 'rgba(80,50,20,.22)'; ctx.beginPath();
+      for (let i = 0; i < n; i++) { const rr = 0.34 * Math.sqrt(i) * cs, a = i * 2.39996, s = cs * (0.55 + 0.35 * ((i * 7) % 5) / 4), x = x0 + Math.cos(a) * rr, y = y0 + Math.sin(a) * rr; ctx.moveTo(x + s * 0.75, y + s * 0.3); ctx.ellipse(x + s * 0.22, y + s * 0.3, s * 0.52, s * 0.4, 0, 0, TAU); }
+      ctx.fill();
+      for (let i = n - 1; i >= 0; i--) { const rr = 0.34 * Math.sqrt(i) * cs, a = i * 2.39996, s = cs * (0.55 + 0.35 * ((i * 7) % 5) / 4); ctx.drawImage(drop, x0 + Math.cos(a) * rr - s / 2, y0 + Math.sin(a) * rr - s / 2, s, s); } } }
+
+  /* Ant anatomy in units of body length, x forward. Legs step in an alternating tripod: (L1, R2, L3) and (R1, L2, R3).
+     The gait phase advances with distance walked, at one cycle per 4·STRIDE body lengths, so a planted foot does not slide. */
+  const LEN = 1.75, STRIDE = 0.07;
+  const LEGS = [[0.13, 0.30, 0.25, 0], [0.06, 0.04, 0.31, 0.5], [0.0, -0.25, 0.27, 0]];   // attach x, foot x, foot y, phase (left side); right side is half a cycle later
+  const px = new Float32Array(400), py = new Float32Array(400), pc = new Float32Array(400), ps = new Float32Array(400), pw = new Float32Array(400), pid = new Int16Array(400);
+  function drawAnts(dt, time) { const A = sim.ants, n = sim.released, L = LEN * cs; let m = 0;
+    for (let i = 0; i < n; i++) { const a = A[i]; const tgt = Math.atan2(MODEL.DY[a.d], MODEL.DX[a.d]); let df = tgt - ang[i]; df -= TAU * Math.round(df / TAU); ang[i] += df * Math.min(1, dt * 14 + (dt === 0 ? 1 : 0));
+      const c = Math.cos(ang[i]), s = Math.sin(ang[i]), off = (((i * 0.61803) % 1) - 0.5) * 0.9 * cs, p = Math.min(1, a.prog);
+      px[m] = (a.x + (a.tx - a.x) * p + 0.5) * cs - s * off; py[m] = (a.y + (a.ty - a.y) * p + 0.5) * cs + c * off; pc[m] = c; ps[m] = s; pw[m] = a.walked / (4 * STRIDE * LEN); pid[m] = i; m++; }
+    const T = (i, x, y) => [px[i] + (pc[i] * x - ps[i] * y) * L, py[i] + (ps[i] * x + pc[i] * y) * L];
+    const ell = (i, x, y, rx, ry) => { const X = px[i] + (pc[i] * x - ps[i] * y) * L, Y = py[i] + (ps[i] * x + pc[i] * y) * L, r = Math.atan2(ps[i], pc[i]);
+      ctx.moveTo(X + pc[i] * rx * L, Y + ps[i] * rx * L); ctx.ellipse(X, Y, rx * L, ry * L, r, 0, TAU); };
+    // soft shadows (sun from the upper left)
+    const sx = 0.05 * L, sy = 0.075 * L; ctx.fillStyle = 'rgba(70,46,22,.26)'; ctx.beginPath();
+    for (let i = 0; i < m; i++) { px[i] += sx; py[i] += sy; ell(i, -0.30, 0, 0.21, 0.125); ell(i, 0.06, 0, 0.14, 0.07); ell(i, 0.27, 0, 0.09, 0.085); px[i] -= sx; py[i] -= sy; }
+    ctx.fill();
+    // legs
+    const fine = L > 9; ctx.strokeStyle = '#3d2413'; ctx.lineWidth = Math.max(0.7, L * 0.028); ctx.lineJoin = ctx.lineCap = 'round'; ctx.beginPath();
+    for (let i = 0; i < m; i++) for (let k = 0; k < 3; k++) for (let side = -1; side <= 1; side += 2) { const lg = LEGS[k];
+      let ph = (pw[i] + lg[3] + (side > 0 ? 0.5 : 0)) % 1; const sw = ph < 0.5 ? 1 - 4 * ph : -1 + 4 * (ph - 0.5);   // stance: foot slides back at body speed; swing: returns
+      const lift = ph < 0.5 ? 1 : 0.88, fx = lg[1] + STRIDE * sw, fy = lg[2] * side * lift;
+      const a0 = T(i, lg[0], 0.045 * side), f = T(i, fx, fy);
+      ctx.moveTo(a0[0], a0[1]); if (fine) { const kn = T(i, (lg[0] + fx) / 2 + (k === 0 ? 0.03 : k === 2 ? -0.05 : 0), fy * 0.62 + 0.045 * side * 0.4); ctx.lineTo(kn[0], kn[1]); } ctx.lineTo(f[0], f[1]); }
+    ctx.stroke();
+    // antennae, sweeping
+    ctx.lineWidth = Math.max(0.6, L * 0.02); ctx.beginPath();
+    for (let i = 0; i < m; i++) for (let side = -1; side <= 1; side += 2) { const w = Math.sin(time * 7 + pid[i] * 1.7 + side) * 0.05 + Math.sin(time * 2.3 + pid[i]) * 0.03;
+      const b = T(i, 0.33, 0.04 * side), e = T(i, 0.42, (0.115 + w * 0.5) * side), t = T(i, 0.56, (0.10 + w * 1.6) * side); ctx.moveTo(b[0], b[1]); ctx.lineTo(e[0], e[1]); ctx.lineTo(t[0], t[1]); }
+    ctx.stroke();
+    // body: gaster, petiole, mesosoma, head
+    ctx.fillStyle = '#2f1a0d'; ctx.beginPath(); for (let i = 0; i < m; i++) { ell(i, -0.30, 0, 0.20, 0.115); ell(i, -0.085, 0, 0.04, 0.035); } ctx.fill();
+    ctx.fillStyle = '#4a2912'; ctx.beginPath(); for (let i = 0; i < m; i++) { ell(i, 0.06, 0, 0.13, 0.062); ell(i, 0.27, 0, 0.085, 0.078); } ctx.fill();
+    if (fine) { ctx.fillStyle = 'rgba(255,222,170,.30)'; ctx.beginPath(); for (let i = 0; i < m; i++) { px[i] -= sx * 0.5; py[i] -= sy * 0.5; ell(i, -0.31, 0, 0.11, 0.045); ell(i, 0.27, 0, 0.04, 0.03); px[i] += sx * 0.5; py[i] += sy * 0.5; } ctx.fill(); }
+    // what the carriers hold
+    ctx.fillStyle = '#e09a2c'; ctx.beginPath(); for (let i = 0; i < m; i++) if (A[pid[i]].carrying) ell(i, 0.40, 0, 0.075, 0.075); ctx.fill();
+    ctx.fillStyle = 'rgba(255,246,214,.9)'; ctx.beginPath(); for (let i = 0; i < m; i++) if (A[pid[i]].carrying) ell(i, 0.385, -0.03, 0.025, 0.02); ctx.fill();
+    return m;
+  }
+  function label(text, x, y, align) { ctx.font = `600 ${Math.round(11.5 * dpr)}px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif`; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3 * dpr; ctx.strokeStyle = st.scenario === 'bridge' ? 'rgba(20,22,26,.85)' : 'rgba(238,226,200,.85)'; ctx.fillStyle = st.scenario === 'bridge' ? '#efe6d2' : '#3a2a18'; ctx.strokeText(text, x, y); ctx.fillText(text, x, y); }
+  function draw(dt) { if (!ground) buildGround(); if (!ground) return; const time = sim.t;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(ground, 0, 0);
+    if (st.overlay) { if (sim.t - lastField > 0.1 || lastField < 0 || sim.t < lastField) paintField(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(fieldCv, 0, 0, cv.width, cv.height); ctx.globalCompositeOperation = 'source-over'; }
+    if (nestCv) ctx.drawImage(nestCv, (sim.nest[0] + 0.5) * cs - nestCv.width / 2, (sim.nest[1] + 0.5) * cs - nestCv.height / 2);
+    drawFood();
+    // the selected ant: its three sensed directions
+    const a = sim.ants[st.sel];
+    if (a && a.active) { const p = Math.min(1, a.prog), X = (a.x + (a.tx - a.x) * p + 0.5) * cs, Y = (a.y + (a.ty - a.y) * p + 0.5) * cs;
+      ctx.strokeStyle = 'rgba(197,74,42,.95)'; ctx.lineWidth = 1.6 * dpr; ctx.beginPath(); ctx.arc(X, Y, cs * 1.9, 0, TAU); ctx.stroke(); }
+    drawAnts(dt, time);
+    const up = 12 * dpr;
+    label('NEST', (sim.nest[0] + 0.5) * cs, (sim.nest[1] + 0.5) * cs + cs * 4.4);
+    for (const f of sim.foods) if (f.amount > 0) { const dn = f.y >= sim.nest[1] ? 1 : -1, yy = Math.min(GH - 2.5, Math.max(2.5, f.y + 0.5 + dn * 4.6)); label(isFinite(f.amount) ? `FOOD · ${f.amount} left` : 'FOOD', Math.min(cv.width - 60 * dpr, Math.max(60 * dpr, (f.x + 0.5) * cs)), (Math.abs(yy - f.y - 0.5) < 3 ? f.y + 0.5 - dn * 4.6 : yy) * cs); }
+    if (st.scenario === 'bridge') { const s = MODEL.share(sim, 30), B = MODEL.BRIDGE;
+      label(`SHORT · ${fmt(sim.lengths[0], 0)} cells` + (s.shareShort === null ? '' : ` · ${fmt(100 * s.shareShort, 0)} % of crossings`), 48.5 * cs, (B.short[1][1] - 3.3) * cs);
+      label(`LONG · ${fmt(sim.lengths[1], 0)} cells` + (s.shareShort === null ? '' : ` · ${fmt(100 * (1 - s.shareShort), 0)} % of crossings`), 48.5 * cs, (B.long[1][1] + 4.6) * cs); }
+  }
+
+  /* ---------- the selected ant, enlarged ---------- */
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function drawLens() { const W = lens.width, H = lens.height, k = W / 400, info = sim.watchInfo, a = sim.ants[st.sel];
+    lx.setTransform(1, 0, 0, 1, 0, 0); lx.fillStyle = '#dccbac'; lx.fillRect(0, 0, W, H); if (!info || !a) return;
+    const cell = 46 * k, ax = 112 * k, ay = 150 * k, top = sim.p.nl - 1, sans = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+    lx.textAlign = 'center'; lx.textBaseline = 'middle';
+    const pos = [[ax - cell * 1.2, ay - cell * 1.75], [ax, ay - cell * 2.25], [ax + cell * 1.2, ay - cell * 1.75]], names = ['LEFT', 'AHEAD', 'RIGHT'];
+    for (let m = 0; m < 3; m++) { const [x, y] = pos[m], al = info.levels[m] / top;
+      lx.fillStyle = `rgba(60,74,150,${0.06 + 0.8 * al})`; lx.fillRect(x - cell / 2, y - cell / 2, cell, cell);
+      lx.strokeStyle = info.chosen === m ? '#c54a2a' : info.moves[m].blocked ? 'rgba(60,40,20,.25)' : 'rgba(60,40,20,.65)'; lx.lineWidth = (info.chosen === m ? 3 : 1) * k; lx.strokeRect(x - cell / 2, y - cell / 2, cell, cell);
+      lx.fillStyle = al > 0.45 ? '#f4eee0' : '#3a2a18'; lx.font = `600 ${(info.moves[m].blocked ? 12 : 19) * k}px ui-monospace,Menlo,Consolas,monospace`; lx.fillText(info.moves[m].blocked ? 'wall' : String(info.levels[m]), x, y + k);
+      lx.font = `600 ${9.5 * k}px ${sans}`; lx.fillStyle = '#5a4630'; lx.fillText(names[m], x, y - cell / 2 - 8 * k); }
+    // the ant, facing up the page
+    const L = 92 * k, P = (x, y) => [ax + y * L, ay - x * L + L * 0.02], E = (x, y, rx, ry) => { const p = P(x, y); lx.beginPath(); lx.ellipse(p[0], p[1], ry * L, rx * L, 0, 0, TAU); lx.fill(); };
+    lx.fillStyle = 'rgba(70,46,22,.22)'; lx.beginPath(); lx.ellipse(ax + 6 * k, ay + L * 0.05 + 8 * k, L * 0.15, L * 0.5, 0, 0, TAU); lx.fill();
+    lx.strokeStyle = '#3d2413'; lx.lineWidth = 2.4 * k; lx.lineJoin = lx.lineCap = 'round'; lx.beginPath(); const ph0 = a.walked / (4 * STRIDE * LEN);
+    for (let q = 0; q < 3; q++) for (let side = -1; side <= 1; side += 2) { const lg = LEGS[q]; const ph = (ph0 + lg[3] + (side > 0 ? 0.5 : 0)) % 1, sw = ph < 0.5 ? 1 - 4 * ph : -1 + 4 * (ph - 0.5), fx = lg[1] + STRIDE * sw, fy = lg[2] * side;
+      const p0 = P(lg[0], 0.045 * side), kn = P((lg[0] + fx) / 2 + (q === 0 ? 0.03 : q === 2 ? -0.05 : 0), fy * 0.62), f = P(fx, fy); lx.moveTo(...p0); lx.lineTo(...kn); lx.lineTo(...f); }
+    lx.stroke(); lx.lineWidth = 1.7 * k; lx.beginPath();
+    for (let side = -1; side <= 1; side += 2) { const w = Math.sin(sim.t * 7 + side) * 0.05; lx.moveTo(...P(0.33, 0.04 * side)); lx.lineTo(...P(0.42, (0.115 + w * 0.5) * side)); lx.lineTo(...P(0.56, (0.10 + w * 1.6) * side)); }
+    lx.stroke();
+    lx.fillStyle = '#2f1a0d'; E(-0.30, 0, 0.20, 0.115); E(-0.085, 0, 0.04, 0.035); lx.fillStyle = '#4a2912'; E(0.06, 0, 0.13, 0.062); E(0.27, 0, 0.085, 0.078);
+    lx.fillStyle = 'rgba(255,222,170,.3)'; E(-0.31, -0.025, 0.11, 0.045);
+    if (info.carrying) { lx.fillStyle = '#e09a2c'; E(0.40, 0, 0.075, 0.075); lx.fillStyle = 'rgba(255,246,214,.9)'; E(0.385, -0.03, 0.025, 0.02); }
+    // compass: the nest bearing it sensed, relative to its heading (up)
+    const rx = 304 * k, ry = 100 * k, R = 56 * k; lx.strokeStyle = 'rgba(60,40,20,.5)'; lx.lineWidth = k; lx.beginPath(); lx.arc(rx, ry, R, 0, TAU); lx.stroke();
+    for (let q = 0; q < 8; q++) { const an = q * Math.PI / 4 - Math.PI / 2; lx.beginPath(); lx.moveTo(rx + Math.cos(an) * R * 0.88, ry + Math.sin(an) * R * 0.88); lx.lineTo(rx + Math.cos(an) * R, ry + Math.sin(an) * R); lx.stroke(); }
+    const an = info.homeOutcome * Math.PI / 4 - Math.PI / 2; lx.strokeStyle = '#8a6a08'; lx.fillStyle = '#8a6a08'; lx.lineWidth = 2.6 * k; lx.beginPath(); lx.moveTo(rx, ry); lx.lineTo(rx + Math.cos(an) * R * 0.8, ry + Math.sin(an) * R * 0.8); lx.stroke();
+    lx.beginPath(); lx.arc(rx + Math.cos(an) * R * 0.8, ry + Math.sin(an) * R * 0.8, 4.5 * k, 0, TAU); lx.fill();
+    lx.font = `600 ${9.5 * k}px ${sans}`; lx.fillStyle = '#5a4630'; lx.fillText('NEST BEARING SENSED', rx, ry + R + 15 * k); lx.fillText('HEADING', rx, ry - R - 11 * k);
+    if (info.foodOutcome < 3) { const fa = (info.foodOutcome - 1) * Math.PI / 4 - Math.PI / 2; lx.drawImage(drop, rx + Math.cos(fa) * R * 0.45 - 8 * k, ry + Math.sin(fa) * R * 0.45 - 8 * k, 16 * k, 16 * k); }
+  }
+
+  /* ---------- chart ---------- */
+  function drawChart() { const W = chart.width, H = chart.height, k = W / (chart.clientWidth || 600); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H);
+    const ink = css('--ink'), soft = css('--soft'), line = css('--line'), green = css('--green'), blue = css('--blue'), gold = css('--gold');
+    const bridge = st.scenario === 'bridge', rows = bridge ? [['share', 'Share of crossings on the short branch', gold, 0, 1], ['rate', 'Food delivered per minute', green, 0, null], ['H', 'Trail entropy H (nats)', blue, null, null]] : [['rate', 'Food delivered per minute', green, 0, null], ['H', 'Trail entropy H (nats)', blue, null, null]];
+    const padL = 44 * k, padR = 54 * k, padT = 20 * k, padB = 20 * k, gap = 26 * k, rh = (H - padT - padB - gap * (rows.length - 1)) / rows.length, n = hist.t.length;
+    const t0 = n ? hist.t[0] : 0, t1 = Math.max(t0 + 60, n ? hist.t[n - 1] : 60), X = t => padL + (t - t0) / (t1 - t0) * (W - padL - padR);
+    cx.font = `500 ${11 * k}px ui-sans-serif,system-ui,sans-serif`; cx.textBaseline = 'middle';
+    rows.forEach((r, j) => { const y0 = padT + j * (rh + gap), d = hist[r[0]]; let lo = r[3], hi = r[4];
+      if (lo === null || hi === null) { let mn = Infinity, mx = -Infinity; for (const v of d) if (v !== null) { mn = Math.min(mn, v); mx = Math.max(mx, v); } if (!isFinite(mn)) { mn = 0; mx = 1; } if (lo === null) lo = Math.floor(mn); if (hi === null) hi = Math.max(lo + 1, r[0] === 'rate' ? Math.ceil(mx / 50) * 50 : Math.ceil(mx)); }
+      const Y = v => y0 + rh - (v - lo) / (hi - lo) * rh;
+      cx.strokeStyle = line; cx.lineWidth = k; cx.beginPath(); cx.moveTo(padL, y0); cx.lineTo(padL, y0 + rh); cx.lineTo(W - padR, y0 + rh); cx.stroke();
+      if (r[0] === 'share') { cx.setLineDash([3 * k, 3 * k]); cx.beginPath(); cx.moveTo(padL, Y(0.5)); cx.lineTo(W - padR, Y(0.5)); cx.stroke(); cx.setLineDash([]); }
+      cx.fillStyle = soft; cx.textAlign = 'right'; cx.fillText(String(hi), padL - 6 * k, y0 + 5 * k); cx.fillText(String(lo), padL - 6 * k, y0 + rh - 4 * k);
+      cx.textAlign = 'left'; cx.fillStyle = r[2]; cx.fillText(r[1], padL, y0 - 10 * k);
+      cx.strokeStyle = r[2]; cx.lineWidth = 1.8 * k; cx.beginPath(); let pen = false, last = null;
+      for (let i = 0; i < n; i++) { const v = d[i]; if (v === null) { pen = false; continue; } const x = X(hist.t[i]), y = Y(v); if (pen) cx.lineTo(x, y); else cx.moveTo(x, y); pen = true; last = [x, y, v]; }
+      cx.stroke(); if (last) { cx.fillStyle = r[2]; cx.beginPath(); cx.arc(last[0], last[1], 3 * k, 0, TAU); cx.fill(); cx.fillStyle = ink; cx.font = `500 ${11.5 * k}px ui-monospace,Menlo,Consolas,monospace`; cx.fillText(fmt(last[2], r[0] === 'rate' ? 0 : 2), last[0] + 7 * k, last[1]); cx.font = `500 ${11 * k}px ui-sans-serif,system-ui,sans-serif`; } });
+    cx.fillStyle = soft; cx.textAlign = 'left'; cx.fillText(t0 + ' s', padL, H - 8 * k); cx.textAlign = 'right'; cx.fillText(t1 + ' s', W - padR, H - 8 * k);
+    if (sim.move) { const x = X(sim.move.t); if (x >= padL) { cx.strokeStyle = css('--accent'); cx.lineWidth = k; cx.beginPath(); cx.moveTo(x, padT); cx.lineTo(x, H - padB); cx.stroke(); cx.fillStyle = css('--accent'); cx.textAlign = 'left'; cx.fillText('food moved', x + 5 * k, H - 8 * k); } }
+  }
+
+  /* ---------- read-outs ---------- */
+  const HOME = ['straight ahead', '45° right', '90° right', '135° right', 'behind', '135° left', '90° left', '45° left'], FOOD = ['left', 'ahead', 'right', 'none'];
+  function ui() { const e = MODEL.entropy(sim), s = MODEL.share(sim, 30), c = MODEL.counts(sim), g = MODEL.meanG(sim);
+    $('r-t').textContent = fmt(sim.t, 0) + ' s'; $('r-ants').textContent = c.out + ' · ' + c.carrying; $('r-rate').textContent = fmt(MODEL.perMinute(sim), 0);
+    $('r-share').textContent = st.scenario !== 'bridge' ? 'no bridge' : s.shareShort === null ? '—' : fmt(100 * s.shareShort, 0) + ' % · ' + fmt(100 * (1 - s.shareShort), 0) + ' %';
+    $('r-h').textContent = fmt(e.H, 2); $('r-g').textContent = fmt(g, 2);
+    const info = sim.watchInfo, a = sim.ants[st.sel];
+    $('a-id').textContent = 'no. ' + (st.sel + 1) + (a && a.carrying ? ', carrying food' : ', not carrying');
+    if (info) { $('a-lv').textContent = info.levels.join(' · '); $('a-food').textContent = FOOD[info.foodOutcome]; $('a-home').textContent = HOME[info.homeOutcome];
+      $('a-post').innerHTML = MODEL.BEAR.map((b, i) => `<span>${b}</span><i><b style="width:${(100 * info.trailPosterior[i]).toFixed(1)}%"></b></i><span class="n">${fmt(info.trailPosterior[i], 3)}</span>`).join('');
+      $('a-moves').innerHTML = info.moves.map((m, u) => `<tr class="${info.chosen === u ? 'chosen' : m.blocked ? 'blocked' : ''}"><td>${m.name}${info.chosen === u ? ' (taken)' : m.blocked ? ' (wall)' : ''}</td><td>${fmt(m.risk, 2)}</td><td>${fmt(m.ambiguity, 2)}</td><td>${fmt(m.G, 2)}</td><td>${fmt(info.q[u], 3)}</td></tr>`).join('');
+      $('a-note').textContent = info.carrying ? 'Carrying: C prefers the nest straight ahead, and is flat over food.' : 'Not carrying: C prefers food ahead' + (sim.p.cOut > 0 ? ' and the nest behind.' : '.');
+      const mxp = Math.max(...info.trailPosterior), ties = info.trailPosterior.filter(x => mxp - x < 1e-9).length, best = info.trailPosterior.indexOf(mxp);
+      $('l-post').textContent = `o = (${info.levels.join(', ')})  →  Q(left, ahead, right, none) = (${info.trailPosterior.map(x => fmt(x, 3)).join(', ')});  most probable: ${ties > 1 ? 'a tie' : MODEL.BEAR[best]}`;
+      $('l-g').innerHTML = info.moves.map(m => `${m.name}: risk ${fmt(m.risk, 2)} + ambiguity ${fmt(m.ambiguity, 2)} = G ${fmt(m.G, 2)}  <span style="white-space:nowrap">[trail ${fmt(m.parts[0], 2)} + food ${fmt(m.parts[1], 2)} + home ${fmt(m.parts[2], 2)}]</span>${m.blocked ? ' (wall)' : ''}`).join('<br>');
+      $('l-q').innerHTML = `γ = ${fmt(info.gamma, 2)};  ln E = (${info.lnE.map(x => fmt(x, 1)).join(', ')})<br>` + info.moves.map((m, u) => `${m.name}: ${m.blocked ? 'wall' : `ln E − γG = ${fmt(info.lnE[u] - info.gamma * m.G, 2)}`} → Q = ${fmt(info.q[u], 3)}`).join('<br>') + `<br>taken: ${info.chosen >= 0 ? MODEL.MOVES[info.chosen] : 'none free, turned on the spot'}`; }
+    const hl = Math.LN2 / sim.p.lambda; $('l-c').textContent = `λ = ${fmt(sim.p.lambda, 3)} /s (half-life ${fmt(hl, 1)} s);  D = ${sim.p.diff} cells²/s;  ρ = ${sim.p.rho} /s carrying, ${sim.p.rhoOut} /s not carrying;  h = 1/30 s;  exp(−λh) = ${fmt(Math.exp(-sim.p.lambda * MODEL.HSTEP), 5)};  total pheromone now ${fmt(e.mass, 1)}`;
+    $('l-h').textContent = e.H === null ? 'no pheromone yet' : `H = ${fmt(e.H, 3)} nats (${fmt(e.H / Math.LN2, 2)} bits);  N = ${sim.nWalk} cells, ln N = ${fmt(e.Hmax, 3)};  exp(H) = ${fmt(Math.exp(e.H), 0)} cells' worth`;
+    $('m-top').textContent = sim.p.nl - 1;
+    const half = `Half-life of pheromone ${fmt(hl, 1)} s.`;
+    $('cap').textContent = (st.overlay ? `Blue stain: pheromone, opacity 1 − exp(−c/${fmt(C0(), 1)}). ` : 'Pheromone stain hidden. ') + half + ' Ring: the ant shown in the panel. Tap an ant to select it.';
+    drawLens(); drawChart(); events();
+  }
+  let evSeen = 0, flags = {};
+  function intro() { return st.scenario === 'bridge' ? `Two branches lead to the food: ${fmt(sim.lengths[0], 0)} and ${fmt(sim.lengths[1], 0)} cells. The ants do not know which is shorter.` : st.scenario === 'single' ? 'One food source that never runs out. Let a trail settle, then move the food.' : 'Ants leave the nest and wander. The first to find food will mark the way home.'; }
+  function say(text, force) { if (!force && sim.t - lastSay < 6) return false; if (text === sayKey) return false; sayKey = text; lastSay = sim.t; $('say').textContent = text;
+    cv.setAttribute('aria-label', `Ants on sandy ground seen from above, ${st.scenario === 'bridge' ? 'crossing a double bridge' : 'foraging on open ground'}. ${text}`); return true; }
+  function events() { const rate = MODEL.perMinute(sim), e = MODEL.entropy(sim), s = MODEL.share(sim, 30);
+    while (evSeen < sim.events.length) { const ev = sim.events[evSeen++];
+      if (ev.type === 'empty') say(`A food source is used up after ${fmt(sim.t, 0)} s. Its trail is no longer renewed and will fade with a half-life of ${fmt(Math.LN2 / sim.p.lambda, 0)} s.`, true);
+      if (ev.type === 'placed') say('New food has been put down somewhere else. No ant knows where yet.', true);
+      if (ev.type === 'moved') say(`The food has moved. The old trail still leads ${fmt(MODEL.counts(sim).out, 0)} ants to an empty place. Before the move the colony delivered ${fmt(sim.move.preRate * 60, 0)} items per minute.`, true); }
+    if (sim.move) { const m = sim.move; if (m.abandonTime !== null && !flags.ab) { flags.ab = 1; say(`The old trail has faded to a tenth of its strength ${fmt(m.abandonTime, 0)} s after the move. Pure evaporation would take ln 10 / λ = ${fmt(Math.log(10) / sim.p.lambda, 0)} s.`, true); }
+      if (m.switchTime !== null && !flags.sw) { flags.sw = 1; say(`Switched: ${fmt(m.switchTime, 0)} s after the move, deliveries from the new place reached half the old rate.`, true); } }
+    if (!flags.first && sim.delivered > 0) { flags.first = 1; say(`First food reached the nest at about ${fmt(sim.deliveries[0], 0)} s. The carrier marked its way home.`, true); return; }
+    if (sim.p.cPhi === 0) { say(`C is flat over pheromone. Homing ants still lay it, but only ${fmt(100 * (MODEL.onTrail(sim) || 0), 0)} % of the ants without food are on marked ground, and ${fmt(rate, 0)} items per minute reach the nest.`); return; }
+    if (st.scenario === 'bridge' && s.shareShort !== null && s.short + s.long >= 20) { const sh = s.shareShort;
+      if (sh > 0.8) say(`The colony has committed to the short branch: ${fmt(100 * sh, 0)} % of crossings in the last 30 s, ${fmt(rate, 0)} items per minute.`);
+      else if (sh < 0.2) say(`The colony has committed to the long branch: ${fmt(100 * (1 - sh), 0)} % of crossings in the last 30 s. It found that branch first and has not let go.`);
+      else say(`Traffic is split: ${fmt(100 * sh, 0)} % short, ${fmt(100 * (1 - sh), 0)} % long. Trail entropy ${fmt(e.H, 2)} nats.`); return; }
+    if (sim.delivered > 0) say(`${fmt(rate, 0)} items per minute are reaching the nest. Trail entropy ${fmt(e.H, 2)} of a possible ${fmt(e.Hmax, 2)} nats; mean G of chosen moves ${fmt(MODEL.meanG(sim), 2)} nats.`);
+  }
+
+  /* ---------- loop ---------- */
+  let lastFrame = 0, acc = 0;
+  function frame(now) { requestAnimationFrame(frame); if (!st.visible || !st.onscreen) { lastFrame = now; return; }
+    let dt = Math.min(0.05, (now - lastFrame) / 1000 || 0); lastFrame = now;
+    if (dt > 0.034) slow++; else slow = Math.max(0, slow - 1);
+    if (st.running) { const want = dt * st.speed * (slow > 40 && st.speed > 3 ? 0.5 : 1); const t0 = performance.now(); let left = want;
+      while (left > 1e-9 && performance.now() - t0 < 12) { const d = Math.min(0.1, left); sim.advance(d); left -= d; } record();
+      if (plan && sim.t >= plan.at) { const f = plan.run; plan = null; f(); } }
+    draw(st.running ? dt * st.speed : 0);
+    if (Math.abs(sim.t - lastUi) > 0.25 || (!st.running && lastUi !== sim.t)) { lastUi = sim.t; ui(); } else if (st.running) drawLens();
+  }
+
+  /* ---------- controls ---------- */
+  function syncControls() { const p = st.params;
+    $('gamma').value = Math.log2(p.gamma); $('o-gamma').textContent = fmt(p.gamma, p.gamma < 1 ? 2 : 1);
+    $('lambda').value = Math.log10(p.lambda); $('o-lambda').textContent = fmt(p.lambda, 3) + ' /s';
+    $('cphi').value = p.cPhi; $('o-cphi').textContent = fmt(p.cPhi, 1); $('outlay').checked = p.rhoOut > 0; $('overlay').checked = st.overlay;
+    for (const k of ['open', 'bridge', 'single']) $('sc-' + k).setAttribute('aria-pressed', String(st.scenario === k));
+    for (const k of [1, 3, 8]) $('sp' + k).setAttribute('aria-pressed', String(st.speed === k));
+    $('play').textContent = st.running ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(st.running)); }
+  function setScenario(k, opts = {}) { st.scenario = k; st.params.rhoOut = opts.rhoOut ?? (k === 'bridge' ? OUTLAY : 0); if (opts.params) Object.assign(st.params, opts.params); st.seed = opts.seed ?? st.seed; newSim(opts.warm || 0); }
+  function setParam(q) { Object.assign(st.params, q); sim.setParams(q); syncControls(); lastUi = -1; }
+  $('sc-open').onclick = () => setScenario('open'); $('sc-bridge').onclick = () => setScenario('bridge'); $('sc-single').onclick = () => setScenario('single');
+  $('play').onclick = () => { st.running = !st.running; syncControls(); };
+  $('reset').onclick = () => { st.seed = st.seed % 99 + 1; newSim(0); };
+  $('move').onclick = () => { if (st.scenario === 'single') { sim.moveFood(); flags.ab = flags.sw = 0; lastUi = -1; } };
+  for (const k of [1, 3, 8]) $('sp' + k).onclick = () => { st.speed = k; syncControls(); };
+  $('gamma').oninput = e => setParam({ gamma: Math.pow(2, +e.target.value) });
+  $('lambda').oninput = e => setParam({ lambda: Math.pow(10, +e.target.value) });
+  $('cphi').oninput = e => { $('o-cphi').textContent = fmt(+e.target.value, 1); }; $('cphi').onchange = e => setParam({ cPhi: +e.target.value });
+  $('overlay').onchange = e => { st.overlay = e.target.checked; lastUi = -1; if (!st.running) { draw(0); ui(); } };
+  $('outlay').onchange = e => setParam({ rhoOut: e.target.checked ? OUTLAY : 0 });
+  $('nextant').onclick = () => { pickAnt(false); lastUi = -1; };
+  function pickAt(ev) { const r = cv.getBoundingClientRect(), gx = (ev.clientX - r.left) / r.width * GW - 0.5, gy = (ev.clientY - r.top) / r.height * GH - 0.5; let best = -1, bd = 5;
+    for (let i = 0; i < sim.released; i++) { const a = sim.ants[i], d = Math.hypot(a.x + (a.tx - a.x) * a.prog - gx, a.y + (a.ty - a.y) * a.prog - gy); if (d < bd) { bd = d; best = i; } }
+    if (best >= 0) { st.sel = sim.watch = best; sim.watchInfo = null; lastUi = -1; } }
+  cv.addEventListener('pointerdown', pickAt);
+  cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickAnt(false); lastUi = -1; } });
+  const go = () => { $('stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (!st.running) { st.running = true; syncControls(); } };
+  const steps = {
+    form: () => { st.speed = 3; setScenario('open', { params: { gamma: MODEL.DEFAULTS.gamma, cPhi: MODEL.DEFAULTS.cPhi, lambda: MODEL.DEFAULTS.lambda }, seed: st.seed % 99 + 1 }); },
+    bridge: () => { st.speed = 3; setScenario('bridge', { params: { gamma: MODEL.DEFAULTS.gamma, cPhi: MODEL.DEFAULTS.cPhi, lambda: MODEL.DEFAULTS.lambda }, seed: st.seed % 99 + 1 }); },
+    move: () => { st.speed = 3; setScenario('single', { params: { gamma: MODEL.DEFAULTS.gamma, cPhi: MODEL.DEFAULTS.cPhi, lambda: MODEL.DEFAULTS.lambda }, warm: 60 }); say('A trail is settling. The food will be moved at 110 s.', true); plan = { at: 110, run: () => $('move').onclick() }; },
+    lowg: () => { st.speed = 3; setScenario('bridge', { params: { gamma: 0.5, cPhi: MODEL.DEFAULTS.cPhi, lambda: MODEL.DEFAULTS.lambda } }); },
+    highg: () => { st.speed = 3; setScenario('bridge', { params: { gamma: 32, cPhi: MODEL.DEFAULTS.cPhi, lambda: MODEL.DEFAULTS.lambda } }); },
+    flat: () => { if (st.scenario !== 'single' || st.params.gamma !== MODEL.DEFAULTS.gamma) setScenario('single', { warm: 90, params: { gamma: MODEL.DEFAULTS.gamma, lambda: MODEL.DEFAULTS.lambda } }); setParam({ cPhi: 0 }); say('C is now flat over pheromone. Watch the ants that are not carrying food.', true); },
+    restore: () => { setParam({ cPhi: MODEL.DEFAULTS.cPhi }); say('The preference for pheromone is back.', true); },
+    inspect: () => { st.speed = 1; pickAnt(true); lastUi = -1; }
+  };
+  document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { steps[b.dataset.step](); syncControls(); go(); });
+
+  /* ---------- experiments, run in small slices so the page stays responsive ---------- */
+  let batch = null;
+  const median = a => { const b = a.filter(x => x !== null).sort((x, y) => x - y); return b.length ? (b.length % 2 ? b[(b.length - 1) / 2] : 0.5 * (b[b.length / 2 - 1] + b[b.length / 2])) : null; };
+  const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const base = () => ({ gamma: st.params.gamma, lambda: st.params.lambda, cPhi: st.params.cPhi });
+  const EXPS = {
+    bridge: { jobs: () => [1, 2, 3, 4, 5, 6, 7, 8].map(s => ({ tag: s, job: MODEL.bridgeJob(s, Object.assign(base(), { rhoOut: st.scenario === 'bridge' ? st.params.rhoOut : OUTLAY }), 300) })),
+      show: (rs, p) => { const wins = rs.filter(r => r.res.shareShort > 0.5).length; return `<p>γ = ${fmt(p.gamma, 2)}, λ = ${fmt(p.lambda, 3)} /s, c<sub>φ</sub> = ${fmt(p.cPhi, 1)}, outbound laying ${p.rhoOut > 0 ? 'on' : 'off'}.</p>` +
+        rs.map(r => `<div class="seedrow"><span>seed ${r.tag}</span><i><b style="width:${(100 * (r.res.shareShort ?? 0)).toFixed(0)}%"></b></i><span>${fmt(100 * r.res.shareShort, 0)} %</span></div>`).join('') +
+        `<p style="margin-top:8px">The short branch carried most of the traffic in <b>${wins} of ${rs.length}</b> colonies. Mean commitment |2 × share − 1| = ${fmt(mean(rs.map(r => Math.abs(2 * r.res.shareShort - 1))), 2)}.</p>`; } },
+    switch: { jobs: () => [0.025, 0.05, 0.1, 0.2].flatMap(l => [1, 2, 3].map(s => ({ tag: l, job: MODEL.switchJob(s, Object.assign(base(), { lambda: l }), 150, 400) }))),
+      show: rs => { const ls = [...new Set(rs.map(r => r.tag))]; return '<table><thead><tr><th>λ per s</th><th>ln 10 / λ</th><th>Faded</th><th>Switched</th><th>Rate before</th></tr></thead><tbody>' + ls.map(l => { const g = rs.filter(r => r.tag === l).map(r => r.res), sw = g.map(x => x.switchTime), ns = sw.filter(x => x === null).length;
+        return `<tr><td>${l}</td><td>${fmt(Math.log(10) / l, 0)} s</td><td>${fmt(median(g.map(x => x.abandonTime)), 0)} s</td><td>${ns === g.length ? 'never' : fmt(median(sw), 0) + ' s' + (ns ? ` (${ns} never)` : '')}</td><td>${fmt(mean(g.map(x => x.preRate)), 0)}/min</td></tr>`; }).join('') + '</tbody></table><p style="margin-top:8px">Medians of 3 colonies; times are counted from the move; "never" means not within 400 s. "Faded" is set by evaporation. "Switched" also needs an ant to find the new place.</p>'; } },
+    gamma: { jobs: () => [0.5, 4, 32].flatMap(g => [1, 2, 3, 4, 5, 6].map(s => ({ tag: g, job: MODEL.bridgeJob(s, Object.assign(base(), { gamma: g, rhoOut: OUTLAY }), 300) }))),
+      show: rs => { const gs = [...new Set(rs.map(r => r.tag))]; return '<table><thead><tr><th>γ</th><th>Commitment</th><th>Short won</th><th>Long won</th><th>Per min</th></tr></thead><tbody>' + gs.map(g => { const q = rs.filter(r => r.tag === g).map(r => r.res);
+        return `<tr><td>${g}</td><td>${fmt(mean(q.map(x => Math.abs(2 * x.shareShort - 1))), 2)}</td><td>${q.filter(x => x.shareShort > 0.8).length}</td><td>${q.filter(x => x.shareShort < 0.2).length}</td><td>${fmt(mean(q.map(x => x.perMinute)), 0)}</td></tr>`; }).join('') + '</tbody></table><p style="margin-top:8px">Of 6 colonies each. "Won" means more than 80 % of crossings in the last 60 s.</p>'; } },
+    flat: { jobs: () => [MODEL.DEFAULTS.cPhi, 0].flatMap(c => [1, 2, 3, 4].map(s => ({ tag: c, job: MODEL.openJob(s, Object.assign(base(), { cPhi: c }), 240) }))),
+      show: rs => '<table><thead><tr><th>c<sub>φ</sub></th><th>Per min</th><th>On trail</th><th>Entropy H</th><th>Mean G</th></tr></thead><tbody>' + [...new Set(rs.map(r => r.tag))].map(c => { const q = rs.filter(r => r.tag === c).map(r => r.res);
+        return `<tr><td>${c}</td><td>${fmt(mean(q.map(x => x.perMinute)), 0)}</td><td>${fmt(100 * mean(q.map(x => x.onTrail)), 0)} %</td><td>${fmt(mean(q.map(x => x.entropy)), 2)}</td><td>${fmt(mean(q.map(x => x.meanG)), 2)}</td></tr>`; }).join('') + '</tbody></table><p style="margin-top:8px">Means of 4 colonies at 240 s. Entropy in nats; the maximum on this ground is ' + fmt(rs[0].res.Hmax, 2) + '.</p>' }
+  };
+  function runExp(key, btn) { if (batch) { batch.cancel = true; return; }
+    const ex = EXPS[key], jobs = ex.jobs(), out = $('x-' + key), bar = btn.parentNode.querySelector('.prog>i'), label0 = btn.textContent, p = Object.assign({}, st.params, { rhoOut: key === 'bridge' ? (st.scenario === 'bridge' ? st.params.rhoOut : OUTLAY) : st.params.rhoOut });
+    const total = jobs.reduce((s, j) => s + j.job.T, 0); let done = 0, i = 0; const rs = []; batch = { cancel: false }; btn.textContent = 'Stop'; out.textContent = 'Running…';
+    const tick = () => { if (batch.cancel) { batch = null; btn.textContent = label0; out.textContent = 'Stopped.'; bar.style.width = '0'; return; }
+      const t0 = performance.now(); while (i < jobs.length && performance.now() - t0 < 20) { const j = jobs[i], before = j.job.sim.t; const fin = j.job.advance(5); done += j.job.sim.t - before; if (fin) { done += Math.max(0, j.job.T - j.job.sim.t); rs.push({ tag: j.tag, res: j.job.result() }); jobs[i].job = { T: j.job.T }; i++; } }
+      bar.style.width = Math.min(100, 100 * done / total).toFixed(1) + '%';
+      if (i < jobs.length) { out.textContent = `Running colony ${i + 1} of ${jobs.length}…`; setTimeout(tick, 4); } else { batch = null; btn.textContent = label0; out.innerHTML = ex.show(rs, p); window.EXPRESULT = Object.assign(window.EXPRESULT || {}, { [key]: rs }); } };
+    setTimeout(tick, 0); }
+  document.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => runExp(b.dataset.exp, b));
+
+  /* ---------- start ---------- */
+  document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { st.onscreen = es[0].isIntersecting; }, { threshold: 0.02 }).observe($('stage'));
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lastUi = -1; drawChart(); });
+  window.VIEW = { st, get sim() { return sim; }, get hist() { return hist; }, steps, setScenario, ui };
+  resize(); newSim(45); resize(); ui(); draw(0);
+  requestAnimationFrame(t => { lastFrame = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

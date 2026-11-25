@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Why you can't tickle yourself — Active Inference Institute</title>
+<meta name="description" content="Walk through the force-matching task and a tickle experiment on one fingertip, and see why an active inference agent must turn down the precision of self-made sensations in order to move.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.tut{align-items:start}
+.left{min-width:0}
+.stepnav{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.stepnav ol{display:flex;list-style:none;flex:1 1 auto;border:1px solid var(--ink);min-width:0}
+.stepnav li{flex:1 1 0;display:flex}
+.mk{flex:1;min-width:0;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--card);font:600 13.5px/1 var(--sans);color:var(--soft);cursor:pointer;padding:0}
+.stepnav li:last-child .mk{border-right:0}
+.mk.seen{color:var(--ink)}
+.mk:hover{background:var(--wash)}
+.mk[aria-current="step"]{background:var(--accent);color:#fff}
+.stepnav .btn{padding:0 14px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+.btn.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.btn.hold.down{background:var(--ink);color:var(--paper)}
+.panel h2.steptitle{font:400 clamp(23px,2.4vw,28px)/1.15 var(--serif);color:var(--ink);margin:0 0 10px;letter-spacing:0;text-transform:none}
+.steptext p{margin:0 0 .7em;font-size:16px;line-height:1.55}
+.steptext b{color:var(--ink);font-weight:600}
+.steptext [data-step]{display:none}
+.steptext [data-step].on{display:block}
+.pre{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-right:6px}
+#fig{display:block;width:100%;margin:10px 0 6px;touch-action:pan-y}
+.figlive{font:500 12.5px/1.6 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;overflow-wrap:anywhere}
+.figlive b{color:var(--ink);font-weight:600}
+.panel .controls{margin-top:12px}
+[hidden]{display:none!important}
+.panel .seg .btn{padding:0 12px;font-size:11.5px;letter-spacing:.05em}
+.tut aside{min-width:0}
+.panel .seg{max-width:100%}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1 1 100%}
+.picker .btn{padding:0 12px;font-size:11.5px;letter-spacing:.05em}
+select{font:500 13.5px/1.2 var(--sans);min-height:44px;padding:0 10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;max-width:100%}
+.selwrap{display:grid;gap:4px;flex:1 1 100%;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+input[type=range]{height:44px}
+#say{font-size:16px;line-height:1.55;margin-bottom:12px}
+h3.label{margin-top:4px}
+.transport{align-items:center}
+.tones{display:inline-flex;gap:0;border:1px solid var(--ink);margin-left:auto}
+.tones button{width:44px;height:44px;border:0;border-right:1px solid var(--ink);background:var(--card);cursor:pointer;padding:0;display:grid;place-items:center}
+.tones button:last-child{border-right:0}
+.tones button i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.tones button[aria-pressed="true"]{background:var(--ink)}
+.tones button[aria-pressed="true"] i{border-color:rgba(255,255,255,.7)}
+.toneslabel{font:500 12.5px/1.2 var(--sans);color:var(--soft);margin-left:auto}
+.toneslabel+.tones{margin-left:0}
+.eq code,.prose code{font:500 .86em var(--mono);color:var(--soft)}
+.eq p{font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:8px}
+table.pub{border-collapse:collapse;font:400 14.5px/1.45 var(--sans);margin:14px 0;width:100%;max-width:66ch}
+table.pub th,table.pub td{border-top:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.pub th{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+@media (min-width:901px){ .left{position:sticky;top:10px} .stage .cap{right:auto;max-width:54%;font-size:11.5px} }
+@media (max-width:900px){
+  .left{display:contents}
+  .stepnav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+  .stepnav.away{display:none}
+  .stepnav ol{order:-1;flex:1 1 100%}
+  .stepnav .btn{flex:1 1 0}
+  .transport{margin-top:0;gap:6px}
+  .stage .cap{position:static;padding:7px 12px 8px;background:#0d0f12}
+  .foot{padding-bottom:120px}
+}
+@media (max-width:900px) and (min-height:700px){ .stage{position:sticky;top:0;z-index:10} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 4, 5 and 8</span><span>Intermediate</span><span>New</span></p>
+    <h1>Why you can't <em>tickle</em> yourself</h1>
+    <p class="lede">To move at all, an active inference agent has to turn down its confidence in the sensations its own movement will cause. Otherwise the evidence that it is not yet moving would overrule its prediction that it is. One consequence is that your own touch feels weaker than the same touch from someone else. Seven steps on one fingertip show why.</p>
+  </section>
+
+  <section class="bench tut" id="bench" aria-label="Simulation">
+    <div class="left">
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A fingertip resting in a support under the lever of a torque motor, with traces of force, prediction error and felt intensity beside it."></canvas><p class="cap" id="cap"></p></div>
+      <nav class="stepnav" id="stepnav" aria-label="Walk-through steps">
+        <button class="btn" id="back" type="button">Back</button>
+        <ol id="markers"></ol>
+        <button class="btn" id="free" type="button" aria-pressed="false">Free play</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+      </nav>
+      <div class="controls transport">
+        <button class="btn" id="play" type="button">Pause</button>
+        <span class="toneslabel" id="toneslabel">Skin tone</span>
+        <div class="tones" id="tones" role="group" aria-labelledby="toneslabel"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel" id="steppanel">
+        <p class="label" id="stepno">Step 1 of 7</p>
+        <h2 class="steptitle" id="steptitle" tabindex="-1">The force-matching task</h2>
+        <div class="steptext" id="steptext">
+          <div data-step="1" class="on">
+            <p>A machine presses on a resting fingertip for three seconds. Then you make <b>the same force</b> yourself, in one of two ways. <b>Direct</b>: press on that finger with your other index finger. <b>Slider</b>: a remote control drives the machine (Shergill et al. 2003).</p>
+            <p>A screen cannot press on your finger. Here the glow in the skin is the <b>felt intensity</b> that the model computes, and you match the glow to the remembered one, marked on the bar below. This step lets you work through the logic of the task. The illusion itself needs a real finger.</p>
+            <p><span class="pre">At home</span>Sit opposite a friend. Take turns pressing one finger on the other's fingertip, each returning exactly the force just received. In the laboratory version the force grew by 38% per turn on average, from 0.25 N to about fourteen times that after eight turns, although each person was only asked to match.</p>
+            <p><span class="pre">Do</span>Feel the target. Then hold “Press harder” until it feels the same, and say so. Try both ways.</p>
+          </div>
+          <div data-step="2">
+            <p>Shergill and colleagues gave this task to twelve people, with targets from 0.5 to 2.75 newtons. Pressing <b>directly</b>, they consistently used more force than the target. With the <b>joystick</b> they matched it much more accurately.</p>
+            <p>Compared with the joystick, the line through the direct matches was raised by 0.53 N and was 49% steeper. The authors concluded that the perception of force is reduced by about a half when the force is self-generated.</p>
+            <p><span class="pre">See</span>The figure is <b>model output</b>, not their data: the force the model agent needs before a press feels like the remembered target. Your own trials from step 1 are the open circles. The rest of the walk-through builds the model that draws this line.</p>
+          </div>
+          <div data-step="3">
+            <p>The agent explains what the fingertip senses with two <b>hidden causes</b>: a force it intends itself, <i>v</i><sub>i</sub>, and a force from outside, <i>v</i><sub>e</sub>. It has two <b>sensations</b>. Proprioception <i>y</i><sub>p</sub> reports the force it is exerting. Touch <i>y</i><sub>s</sub> reports the total force on the skin, whoever made it.</p>
+            <p>Each prediction error is weighted by a <b>precision</b>, the confidence placed in it. <b>Free energy</b> <i>F</i> is the sum of the weighted squared errors. Beliefs <i>μ</i> move downhill on <i>F</i>. <b>Action</b> also moves downhill on <i>F</i>, but it can only change what is sensed: a reflex presses until proprioception matches the prediction.</p>
+            <p><span class="pre">Do</span>Let the agent press, then let the machine press. Watch which belief rises, and which errors appear. The equations with every term are under <a href="#maths">The mathematics</a>.</p>
+          </div>
+          <div data-step="4">
+            <p>To press, the agent predicts “I am pressing”. At that moment proprioception says “nothing is happening”. Two things can settle the conflict: the reflex can make the prediction true, or the evidence can correct the belief.</p>
+            <p><b>Sensory attenuation</b> is one number, <i>γ</i>: how far the precision of proprioception and touch is turned down while the agent intends to move. With high sensory precision the belief is pulled back to the evidence at once, the reflex has little error to act on, and a brief press is feeble.</p>
+            <p><span class="pre">Predict</span>How much of a half-second press survives when <i>γ</i> = 0?</p>
+            <p><span class="pre">Do</span>Move <i>γ</i> and press. The curve is the force achieved against the ratio of sensory to prior precision; your presses land on it.</p>
+          </div>
+          <div data-step="5">
+            <p>Attenuation has a price. With sensory precision turned down, the agent is less sure how hard its own press is. Following Brown et al. (2013), the <b>felt intensity</b> reported here is the lowest force the agent is still confident of: the lower end of the 90% interval of its belief about the force on the skin.</p>
+            <p>So the same force feels weaker when self-generated. To make its own press <i>feel</i> like the remembered one, the agent must press harder. With the slider, the finger is at rest, nothing is attenuated, and the match is accurate.</p>
+            <p><span class="pre">Do</span>Compare the same force from outside and from the agent. Then look at “Turn by turn”: two such agents returning “the same force” escalate.</p>
+          </div>
+          <div data-step="6">
+            <p>A soft foam tip strokes the palm. When your other hand drives it, the movement gives a <b>forward prediction</b> of the stroke's time course, and the predicted part is attenuated. When a robot drives it, nothing is predicted.</p>
+            <p>Blakemore, Frith and Wolpert (1999) put a robot between the two hands so that the stroke could be delayed or turned. People rated their own strokes as less tickly than the robot's, and the rating rose significantly with delay and with rotation.</p>
+            <p><span class="pre">Predict</span>At what delay does your own stroke feel like someone else's?</p>
+            <p><span class="pre">Do</span>Add a delay, then a rotation. The part of the stroke that the prediction does not explain is what is felt.</p>
+          </div>
+          <div data-step="7">
+            <p>Now remove attenuation: set <i>γ</i> to 0. Movement weakens, as in step 4. The overshoot in force matching disappears, so matching becomes <b>more</b> accurate.</p>
+            <p><b>Published finding.</b> Shergill et al. (2005) found that a group of patients with a diagnosis of schizophrenia showed significantly less sensory attenuation in this task than a group of healthy volunteers. This is a difference between group averages in one study. It says nothing certain about any one person and it is not a test.</p>
+            <p><b>The model's account.</b> Brown et al. (2013) and Adams et al. (2013) propose that if attenuation is lost, movement needs a compensating rise in the precision of prior beliefs. In the model, precise predictions meeting precise sensations leave an error that only an outside force can explain.</p>
+            <p><b>Not known.</b> Whether this is what happens in any brain. Press under each setting and watch the belief about an outside cause.</p>
+          </div>
+          <div data-step="8">
+            <p>All the controls are here, and each shows the value the model is using. Nothing was reset on the way; use the step markers to return to any part.</p>
+            <p>Choose a figure, press with any intended force, or let the machine press. The experiments under <a href="#try">Try this</a> set things up for you.</p>
+          </div>
+        </div>
+
+        <canvas id="fig" width="400" height="270" role="img" aria-label=""></canvas>
+        <p class="figlive" id="figlive" aria-live="off"></p>
+
+        <div class="controls" id="stepcontrols">
+          <label class="selwrap" data-steps="5 8" for="figsel">Figure
+            <select id="figsel">
+              <option value="felt">Felt intensity: self and other</option>
+              <option value="match">Force matching</option>
+              <option value="turns">Turn by turn</option>
+              <option value="move">Movement against precision</option>
+              <option value="post">Who caused it</option>
+              <option value="graph">The model, live</option>
+              <option value="tickle">Tickle ratings</option>
+            </select></label>
+          <div class="seg" id="condseg" data-steps="1" role="group" aria-label="How you reproduce the force">
+            <button class="btn" type="button" id="condDirect" aria-pressed="true">Direct</button><button class="btn" type="button" id="condSlider" aria-pressed="false">Slider</button>
+          </div>
+          <div class="picker" data-steps="1">
+            <button class="btn primary" type="button" id="feel">Feel the target</button>
+            <button class="btn" type="button" id="same" disabled>It feels the same</button>
+          </div>
+          <div class="picker" data-steps="1" id="directbtns">
+            <button class="btn hold" type="button" id="press" aria-describedby="holdhelp">Press harder (hold)</button>
+            <button class="btn hold" type="button" id="ease" aria-describedby="holdhelp">Ease off (hold)</button>
+            <span class="sr" id="holdhelp">Hold with the pointer, or hold Space or Enter while the button has focus.</span>
+          </div>
+          <div class="field" data-steps="1 8" id="motorfield"><label for="motor">Remote control: motor force</label><input id="motor" type="range" min="0" max="6" step="0.05" value="0" aria-valuetext="no force shown"><small id="motorhelp">No number is shown, as in the experiment. Arrow keys move it.</small></div>
+          <div class="picker" data-steps="2"><button class="btn primary" type="button" id="runTrials">Let the agent do a trial</button></div>
+          <div class="field" data-steps="3 4 5 7 8"><label for="etaF"><span>Intended force η<sub>i</sub></span> <output id="etaFOut"></output></label><input id="etaF" type="range" min="0.25" max="4" step="0.05" value="1"><small>The prior expectation of the agent's own force, in newtons. Also the force of the machine's press.</small></div>
+          <div class="field" data-steps="4 7 8"><label for="gamma">Sensory attenuation γ <output id="gammaOut"></output></label><input id="gamma" type="range" min="-4" max="8" step="0.25" value="6.5"><small>Log units by which sensory precision is turned down during movement. 0: none. Below 0: attending to the movement.</small></div>
+          <div class="field" data-steps="4 8"><label for="Tpress">Length of the press <output id="TpressOut"></output></label><input id="Tpress" type="range" min="0.2" max="3" step="0.1" value="0.5"><small>How long the intention is held, in seconds.</small></div>
+          <div class="picker" data-steps="3 4 7 8">
+            <button class="btn primary" type="button" id="selfPress">Agent presses</button>
+            <button class="btn" type="button" id="otherPress" data-steps="3 8">Machine presses</button>
+          </div>
+          <div class="picker" data-steps="5 8">
+            <button class="btn primary" type="button" id="cmp">Other, then self</button>
+            <button class="btn" type="button" id="agentMatch">Agent matches a target</button>
+          </div>
+          <div class="seg" id="whoseg" data-steps="6" role="group" aria-label="Who moves the foam tip">
+            <button class="btn" type="button" id="whoSelf" aria-pressed="true">Your hand strokes</button><button class="btn" type="button" id="whoRobot" aria-pressed="false">Robot strokes</button>
+          </div>
+          <div class="field" data-steps="6"><label for="delay">Delay <output id="delayOut"></output></label><input id="delay" type="range" min="0" max="300" step="10" value="0"><small>Time between the hand's movement and the stroke, in milliseconds.</small></div>
+          <div class="field" data-steps="6"><label for="rot">Rotation <output id="rotOut"></output></label><input id="rot" type="range" min="0" max="90" step="5" value="0"><small>Angle between the hand's direction and the stroke's direction, in degrees.</small></div>
+          <div class="picker" data-steps="7 8">
+            <button class="btn" type="button" id="lose">Lose attenuation and compensate</button>
+            <button class="btn" type="button" id="restore">Restore</button>
+          </div>
+          <div class="field" data-steps="8"><label for="lam0"><span>Resting sensory log-precision λ<sub>0</sub></span> <output id="lam0Out"></output></label><input id="lam0" type="range" min="3" max="8" step="0.25" value="6"><small>ln Π of proprioception and touch when no movement is intended.</small></div>
+          <div class="field" data-steps="8"><label for="lamI"><span>Prior log-precision λ<sub>i</sub></span> <output id="lamIOut"></output></label><input id="lamI" type="range" min="1" max="8" step="0.25" value="4"><small>ln Π of the belief about the intended force. “Compensate” adds 4.</small></div>
+          <div class="field" data-steps="8"><label for="lamE"><span>Outside-force log-precision λ<sub>e</sub></span> <output id="lamEOut"></output></label><input id="lamE" type="range" min="-4" max="2" step="0.25" value="-2"><small>ln Π of the prior that no outside force is acting.</small></div>
+          <div class="field" data-steps="8"><label for="reflex">Reflex rate κ<sub>a</sub>Π<sub>r</sub> <output id="reflexOut"></output></label><input id="reflex" type="range" min="2" max="20" step="0.5" value="8"><small>Per second: how fast the reflex arc removes proprioceptive error.</small></div>
+          <div class="picker" data-steps="8">
+            <button class="btn" type="button" id="noise" aria-pressed="true">Sensory noise</button>
+            <button class="btn" type="button" id="scene" aria-pressed="false">Show the palm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Now</h2>
+        <p id="say" aria-live="polite"></p>
+        <dl class="read" id="readFinger">
+          <dt>Intended force η<sub>i</sub> (N)</dt><dd id="rEta"></dd>
+          <dt>Force exerted x (N)</dt><dd id="rX"></dd>
+          <dt>Outside force (N)</dt><dd id="rExt"></dd>
+          <dt>Beliefs μ<sub>i</sub>, μ<sub>e</sub> (N)</dt><dd id="rMu"></dd>
+          <dt>ln(Π<sub>y</sub> / Π<sub>i</sub>)</dt><dd id="rRatio"></dd>
+          <dt>Free energy F (nats)</dt><dd id="rF"></dd>
+        </dl>
+        <dl class="read" id="readPalm" hidden>
+          <dt>Stroke strength S (setting)</dt><dd id="rS"></dd>
+          <dt>Share predicted c</dt><dd id="rC"></dd>
+          <dt>Share unpredicted √(1 − c²)</dt><dd id="rU"></dd>
+          <dt>Externally produced rating</dt><dd id="rExtRate"></dd>
+        </dl>
+        <dl class="read" style="margin-top:6px">
+          <dt id="lFelt">Felt intensity p (N)</dt><dd id="rFelt"></dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <p class="prose">The seven steps above are the main exercise. These five experiments each set the stage up for you; the settings they change are named on the button.</p>
+    <ol class="steps">
+      <li><div><b>Do one trial of each kind.</b> Predict: will your direct match be too strong, too weak, or right? You are matching a glow to a remembered glow, so your error is the model's. Then do the same with the slider.<br><button class="btn" type="button" data-try="task">Go to step 1 and feel a target</button></div></li>
+      <li><div><b>Attend to the movement.</b> Predict: if the agent attends closely to what its finger feels while it tries to press, will it press better or worse? Negative γ raises sensory precision above its resting value. The belief “I am pressing” is corrected almost at once and the press nearly vanishes.<br><button class="btn" type="button" data-try="attend">Set γ = −2 and press</button></div></li>
+      <li><div><b>Let the agent match.</b> Predict: how much more force will it need? The machine presses 1.5 N; the agent then presses until its felt intensity equals what it remembers. Read the two forces on the trace.<br><button class="btn" type="button" data-try="match">Default settings: agent matches 1.5 N</button></div></li>
+      <li><div><b>Make your own stroke feel foreign.</b> Predict: which matters more, 200 ms or 60°? A delayed or turned stroke is only partly explained by the hand's movement. The unexplained share is sensed at full precision.<br><button class="btn" type="button" data-try="delay">Go to the palm with a 200 ms delay</button></div></li>
+      <li><div><b>Break it, then recover.</b> Predict: with γ = 0 and very precise priors, the agent can move again. What does it now believe about outside forces while it presses? Then restore attenuation and press once more.<br><button class="btn" type="button" data-try="lose">Set γ = 0, raise prior precision by 4, press</button> <button class="btn" type="button" data-try="restore">Restore the defaults and press</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Forces are in newtons and precisions in N<sup>−2</sup>. Logarithms are natural. <i>μ</i><sub>i</sub> and <i>μ</i><sub>e</sub> are the agent's current expectations of the two hidden causes: its own intended force and an outside force. <i>η</i><sub>i</sub> is the prior expectation of the first, which is the intention; the prior expectation of the second, <i>η</i><sub>e</sub>, is zero. The values under each equation are those on the stage now.</p>
+
+      <div class="eq"><span class="name">Prediction errors</span>
+        <math display="block"><mrow><msub><mi>ε</mi><mi>p</mi></msub><mo>=</mo><msub><mi>y</mi><mi>p</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.9em"/><msub><mi>ε</mi><mi>s</mi></msub><mo>=</mo><msub><mi>y</mi><mi>s</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>e</mi></msub><mo>,</mo><mspace width="0.9em"/><msub><mi>ε</mi><mi>i</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>η</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.9em"/><msub><mi>ε</mi><mi>e</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>e</mi></msub><mo>−</mo><msub><mi>η</mi><mi>e</mi></msub></mrow></math>
+        <span class="live" id="eqErr"></span>
+        <p>Proprioception <i>y</i><sub>p</sub> is predicted by the agent's own force alone. Touch <i>y</i><sub>s</sub> is predicted by the sum of both causes, so by itself it cannot say who is pressing. Code: <code>errors</code>.</p></div>
+
+      <div class="eq"><span class="name">Variational free energy under the Laplace approximation</span>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><mn>½</mn><msub><mi>Π</mi><mi>p</mi></msub><msubsup><mi>ε</mi><mi>p</mi><mn>2</mn></msubsup><mo>+</mo><mn>½</mn><msub><mi>Π</mi><mi>s</mi></msub><msubsup><mi>ε</mi><mi>s</mi><mn>2</mn></msubsup><mo>+</mo><mn>½</mn><msub><mi>Π</mi><mi>i</mi></msub><msubsup><mi>ε</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mn>½</mn><msub><mi>Π</mi><mi>e</mi></msub><msubsup><mi>ε</mi><mi>e</mi><mn>2</mn></msubsup><mo>−</mo><mn>½</mn><mi>ln</mi><mo>(</mo><msub><mi>Π</mi><mi>p</mi></msub><msub><mi>Π</mi><mi>s</mi></msub><msub><mi>Π</mi><mi>i</mi></msub><msub><mi>Π</mi><mi>e</mi></msub><mo>)</mo><mo>+</mo><mn>2</mn><mi>ln</mi><mn>2</mn><mi>π</mi></mrow></math>
+        <span class="live" id="eqF"></span>
+        <p>Each Π is a precision, an inverse variance. Code: <code>freeEnergy</code>. The test checks that F is minus the log of the joint density of the four Gaussian factors.</p></div>
+
+      <div class="eq"><span class="name">Perception: beliefs descend the gradient of F</span>
+        <math display="block"><mrow><msub><mover><mi>μ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><mi>κ</mi><mfrac><mrow><mi>∂</mi><mi>F</mi></mrow><mrow><mi>∂</mi><msub><mi>μ</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mi>κ</mi><mo>(</mo><msub><mi>Π</mi><mi>p</mi></msub><msub><mi>ε</mi><mi>p</mi></msub><mo>+</mo><msub><mi>Π</mi><mi>s</mi></msub><msub><mi>ε</mi><mi>s</mi></msub><mo>−</mo><msub><mi>Π</mi><mi>i</mi></msub><msub><mi>ε</mi><mi>i</mi></msub><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mover><mi>μ</mi><mo>˙</mo></mover><mi>e</mi></msub><mo>=</mo><mo>−</mo><mi>κ</mi><mfrac><mrow><mi>∂</mi><mi>F</mi></mrow><mrow><mi>∂</mi><msub><mi>μ</mi><mi>e</mi></msub></mrow></mfrac><mo>=</mo><mi>κ</mi><mo>(</mo><msub><mi>Π</mi><mi>s</mi></msub><msub><mi>ε</mi><mi>s</mi></msub><mo>−</mo><msub><mi>Π</mi><mi>e</mi></msub><msub><mi>ε</mi><mi>e</mi></msub><mo>)</mo></mrow></math>
+        <span class="live" id="eqMu"></span>
+        <p>κ is a rate constant (a setting, 4). Because F is quadratic these equations are linear, and the page advances them with their exact solution over each step of 1/240 s. Their fixed point is the exact posterior mean. Code: <code>grad</code>, <code>stepBelief</code>, <code>posterior</code>.</p></div>
+
+      <div class="eq"><span class="name">Action: a reflex on the proprioceptive error</span>
+        <math display="block"><mrow><mover><mi>a</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mi>∂</mi><mi>F</mi></mrow><mrow><mi>∂</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mi>∂</mi><msub><mi>y</mi><mi>p</mi></msub></mrow><mrow><mi>∂</mi><mi>a</mi></mrow></mfrac><msub><mi>Π</mi><mi>r</mi></msub><msub><mi>ε</mi><mi>p</mi></msub></mrow></math>
+        <span class="live" id="eqA"></span>
+        <p>Action <i>a</i> is the force command, and in this page's world the force follows it at once, so ∂<i>y</i><sub>p</sub>/∂<i>a</i> = 1. Action changes F only through what is sensed. The reflex has its own fixed precision Π<sub>r</sub>, equal to the resting sensory precision. Code: <code>create().tick</code>.</p></div>
+
+      <div class="eq"><span class="name">Sensory attenuation</span>
+        <math display="block"><mrow><mi>ln</mi><msub><mi>Π</mi><mi>p</mi></msub><mo>=</mo><mi>ln</mi><msub><mi>Π</mi><mi>s</mi></msub><mo>=</mo><msub><mi>λ</mi><mn>0</mn></msub><mo>−</mo><mi>γ</mi><mi>m</mi><mo>,</mo><mspace width="0.9em"/><mi>m</mi><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><mo>)</mo><mi>tanh</mi><mo>(</mo><mi>g</mi><mo>/</mo><msub><mi>f</mi><mi>s</mi></msub><mo>)</mo><mo>,</mo><mspace width="0.9em"/><mi>g</mi><mo>=</mo><mi>max</mi><mo>(</mo><msub><mi>η</mi><mi>i</mi></msub><mo>,</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>)</mo></mrow></math>
+        <span class="live" id="eqAtt"></span>
+        <p>λ<sub>0</sub> is the resting log-precision. The gate <i>m</i> is zero at rest, jumps to <i>m</i><sub>0</sub> as soon as the agent intends a force, and deepens with that force. It stays on while the agent still believes it is pressing (μ<sub>i</sub> above 0.05 N), so that letting go is attenuated too. γ is the attenuation. The gate is set from the moment before and is treated as a context: F is not differentiated through it. Code: <code>gate</code>, <code>gateForce</code>, <code>precisions</code>.</p></div>
+
+      <div class="eq"><span class="name">Why attenuation is needed to move</span>
+        <math display="block"><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>w</mi><msub><mi>η</mi><mi>i</mi></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mi>x</mi><mo>,</mo><mspace width="0.9em"/><mi>w</mi><mo>=</mo><mfrac><mrow><msub><mi>Π</mi><mi>i</mi></msub></mrow><mrow><msub><mi>Π</mi><mi>i</mi></msub><mo>+</mo><msub><mi>Π</mi><mi>p</mi></msub><mo>+</mo><msub><mi>Π</mi><mi>s</mi></msub><msub><mi>Π</mi><mi>e</mi></msub><mo>/</mo><mo>(</mo><msub><mi>Π</mi><mi>s</mi></msub><mo>+</mo><msub><mi>Π</mi><mi>e</mi></msub><mo>)</mo></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mover><mi>x</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>κ</mi><mi>a</mi></msub><msub><mi>Π</mi><mi>r</mi></msub><mi>w</mi><mo>(</mo><msub><mi>η</mi><mi>i</mi></msub><mo>−</mo><mi>x</mi><mo>)</mo><mo>,</mo><mspace width="0.9em"/><mi>x</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><msub><mi>η</mi><mi>i</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><msub><mi>Π</mi><mi>r</mi></msub><mi>w</mi><mi>T</mi></mrow></msup><mo>)</mo></mrow></math>
+        <span class="live" id="eqW"></span>
+        <p>When beliefs settle much faster than the reflex acts, the belief about the agent's own force is a weighted average of the intention and the evidence, with weight <i>w</i> on the intention. The reflex chases that belief, so the force approaches the intention at a rate proportional to <i>w</i>. With unlimited time the press is completed at any precision; a brief intention is fulfilled only if <i>w</i> is large. Code: <code>priorWeight</code>, <code>pressAnalytic</code>, tested against the simulation.</p></div>
+
+      <div class="eq"><span class="name">Felt intensity</span>
+        <math display="block"><mrow><mi>p</mi><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>e</mi></msub><mo>−</mo><mi>z</mi><msub><mi>σ</mi><mi>s</mi></msub><mo>)</mo><mo>,</mo><mspace width="0.9em"/><msubsup><mi>σ</mi><mi>s</mi><mn>2</mn></msubsup><mo>=</mo><mo>[</mo><mn>1</mn><mspace width="1.2em"/><mn>1</mn><mo>]</mo><msup><mrow><mi mathvariant="bold">P</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>[</mo><mn>1</mn><mspace width="1.2em"/><mn>1</mn><msup><mrow><mo>]</mo></mrow><mrow><mtext>T</mtext></mrow></msup></mrow></math>
+        <span class="live" id="eqP"></span>
+        <p><b>P</b> is the matrix of second derivatives of F with respect to the two beliefs; its inverse is the posterior covariance. <i>z</i> = 1.645 marks the lower end of a 90% interval. This reporting rule is the assumption Brown et al. (2013) make, not a measured law. Code: <code>touchSd</code>, <code>perceived</code>.</p></div>
+
+      <div class="eq"><span class="name">Tickle: the unpredicted part is what is felt</span>
+        <math display="block"><mrow><mi>c</mi><mo>=</mo><mi>cos</mi><mi>θ</mi><mo>·</mo><mi>cos</mi><mi>ω</mi><mi>d</mi><mo>,</mo><mspace width="0.9em"/><mtext>rating</mtext><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>S</mi><mo>−</mo><mi>z</mi><msqrt><mrow><msup><mi>c</mi><mn>2</mn></msup><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo>)</mo><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup></mrow></msqrt><mo>)</mo></mrow></math>
+        <span class="live" id="eqT"></span>
+        <p><i>c</i> is the correlation between the stroke predicted from the hand's movement and the stroke that arrives, delayed by <i>d</i> and turned by θ; ω is 2π times the stroke frequency (a setting, 0.8 Hz). σ<sub>a</sub> and σ<sub>0</sub> are the standard deviations of felt force with and without attenuation. Code: <code>tickleCorr</code>, <code>tickleRating</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>To do this, we need to be able to predict that we are moving. However, until we are moving, the proprioceptive data to hand contradicts this hypothesis and could prompt its revision.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 5, p. 92</cite></blockquote>
+    <table class="pub">
+      <caption class="sr">Published results beside what this page's model gives</caption>
+      <thead><tr><th>Measure</th><th>Published</th><th>This model, now</th></tr></thead>
+      <tbody>
+        <tr><td>Direct matching against the joystick: slope, intercept</td><td>+49%, +0.53 N (Shergill et al. 2003)</td><td id="tSlope"></td></tr>
+        <tr><td>Escalation over eight turns from 0.25 N</td><td>+3.2 N, 38% per turn (Shergill et al. 2003)</td><td id="tEsc"></td></tr>
+        <tr><td>Tickle rating with delay and with rotation</td><td>rises significantly with each (Blakemore et al. 1999)</td><td id="tTick"></td></tr>
+        <tr><td>Force achieved in a 0.5 s press of 1 N, γ = 6.5, 0, −4</td><td>movement fails as sensory precision comes to dominate (Brown et al. 2013, their model)</td><td id="tMove"></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The middle column holds measurements on people, except the last row, which is a result of a published simulation. The right column is computed by this page's model at its current settings. The default settings were chosen by hand so that the matching line resembles the published one; nothing was fitted to data.</p>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>People asked to reproduce a force on their own finger by pressing directly use too much force, and are much more accurate with a joystick; pairs who trade presses escalate (Shergill et al. 2003). Self-produced touch is rated as less tickly than the same touch produced externally, and is accompanied by less activity in somatosensory cortex (Blakemore et al. 1998). Delaying or turning the stroke relative to the hand's movement raises the rating (Blakemore et al. 1999). In one study, a group of patients with a diagnosis of schizophrenia showed less attenuation on average than a group of healthy volunteers (Shergill et al. 2005).</p>
+        <p>The explanation given here is a model, not a finding. Brown et al. (2013) showed that an active inference agent must attenuate sensory precision in order to move, and that this reproduces the force-matching illusion. Adams, Shipp and Friston (2013) set out the view of motor commands as proprioceptive predictions fulfilled by reflex arcs. Adams et al. (2013) relate failures of precision to psychosis as a hypothesis. The free energy principle is a modelling framework; this page illustrates it and is not evidence for it.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>This is a reduced version of Brown et al. (2013). Theirs is a hierarchical model in generalised coordinates of motion, with hidden states that have their own dynamics between causes and sensations, a force that decays, and a saturating effect of action. Here the two causes map straight onto the two sensations, there are no hidden-state dynamics, and the force equals the action.</p>
+        <p>Their sensory precision depends on the inferred force and its cause, and their scheme differentiates free energy through that dependence. Here precision is set by the gate <i>m</i> from the intention, or from the believed force while letting go, with an added step <i>m</i><sub>0</sub> at the onset of movement, and it is held fixed while beliefs update. That keeps each moment linear, so that every fixed point can be checked exactly. Their intention is a brief pulse; here it is switched on and off. In this page the reflex keeps a fixed gain while attenuation acts only on the errors that update beliefs. If the reflex gain were attenuated as well, attenuation would slow the press instead of permitting it.</p>
+        <p>In this model a held intention is always fulfilled in the end; what attenuation changes is how fast. The inferred opposing force in step 7 is a transient during the press. The model's escalation is steeper than the published 38% per turn, and it has no upper limit on force. The slider match is exact here, where people are only much more accurate. The tickle step attenuates the predicted share of the stroke; it does not model the cerebellum or the skin. The hands are drawings, the glow is a display of a model quantity, and nothing here measures you.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Brown, H., Adams, R. A., Parees, I., Edwards, M. &amp; Friston, K. (2013). Active inference, sensory attenuation and illusions. <i>Cognitive Processing</i> 14, 411–427. <a href="https://doi.org/10.1007/s10339-013-0571-3">doi:10.1007/s10339-013-0571-3</a></li>
+      <li>Shergill, S. S., Bays, P. M., Frith, C. D. &amp; Wolpert, D. M. (2003). Two eyes for an eye: the neuroscience of force escalation. <i>Science</i> 301, 187. <a href="https://doi.org/10.1126/science.1085327">doi:10.1126/science.1085327</a></li>
+      <li>Blakemore, S.-J., Wolpert, D. M. &amp; Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. <i>Nature Neuroscience</i> 1, 635–640. <a href="https://doi.org/10.1038/2870">doi:10.1038/2870</a></li>
+      <li>Blakemore, S.-J., Frith, C. D. &amp; Wolpert, D. M. (1999). Spatio-temporal prediction modulates the perception of self-produced stimuli. <i>Journal of Cognitive Neuroscience</i> 11, 551–559. <a href="https://doi.org/10.1162/089892999563607">doi:10.1162/089892999563607</a></li>
+      <li>Shergill, S. S., Samson, G., Bays, P. M., Frith, C. D. &amp; Wolpert, D. M. (2005). Evidence for sensory prediction deficits in schizophrenia. <i>American Journal of Psychiatry</i> 162, 2384–2386. <a href="https://doi.org/10.1176/appi.ajp.162.12.2384">doi:10.1176/appi.ajp.162.12.2384</a></li>
+      <li>Adams, R. A., Shipp, S. &amp; Friston, K. J. (2013). Predictions not commands: active inference in the motor system. <i>Brain Structure and Function</i> 218, 611–643. <a href="https://doi.org/10.1007/s00429-012-0475-5">doi:10.1007/s00429-012-0475-5</a></li>
+      <li>Adams, R. A., Stephan, K. E., Brown, H. R., Frith, C. D. &amp; Friston, K. J. (2013). The computational anatomy of psychosis. <i>Frontiers in Psychiatry</i> 4, 47. <a href="https://doi.org/10.3389/fpsyt.2013.00047">doi:10.3389/fpsyt.2013.00047</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4, 5 and 8. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i> 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+      <li>Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning. <i>Journal of Mathematical Psychology</i> 76, 198–211. <a href="https://doi.org/10.1016/j.jmp.2015.11.003">doi:10.1016/j.jmp.2015.11.003</a></li>
+      <li>Buckley, C. L., Kim, C. S., McGregor, S. &amp; Seth, A. K. (2017). The free energy principle for action and perception: a mathematical review. <i>Journal of Mathematical Psychology</i> 81, 55–79. <a href="https://doi.org/10.1016/j.jmp.2017.09.004">doi:10.1016/j.jmp.2017.09.004</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework, and it is not a clinical tool.</span>
+  <span><a href="../pages/simulations.html">All simulations</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL: sensory attenuation in a continuous-time active inference agent. No drawing, no DOM.
+   A reduced version of Brown, Adams, Parees, Edwards & Friston (2013) Cogn. Process. 14:411-427.
+
+   GENERATIVE MODEL (the agent's account of one fingertip). Two hidden causes:
+     v_i  the force the agent itself intends to exert      prior N(eta_i, 1/Pi_i)
+     v_e  a force applied from outside                      prior N(eta_e = 0, 1/Pi_e)
+   Two sensations:
+     y_p = v_i        + noise, precision Pi_p   proprioception: the force the agent is exerting
+     y_s = v_i + v_e  + noise, precision Pi_s   touch: the total force on the fingertip
+   Errors: e_p = y_p - mu_i,  e_s = y_s - mu_i - mu_e,  e_i = mu_i - eta_i,  e_e = mu_e - eta_e.
+
+   FREE ENERGY (Laplace approximation, brief's notation; freeEnergy()):
+     F = 1/2 (Pi_p e_p^2 + Pi_s e_s^2 + Pi_i e_i^2 + Pi_e e_e^2) - 1/2 ln(Pi_p Pi_s Pi_i Pi_e) + 2 ln(2 pi)
+   PERCEPTION (grad(), stepBelief()):
+     d mu_i/dt = -kappa dF/dmu_i = kappa (Pi_p e_p + Pi_s e_s - Pi_i e_i)
+     d mu_e/dt = -kappa dF/dmu_e = kappa (Pi_s e_s - Pi_e e_e)
+   ACTION (step()): the agent's action a is the force command; the world realises it at once, x = a, so
+     dy_p/da = 1.  da/dt = -kappa_a (dy_p/da) Pi_r e_p.  Only the proprioceptive error drives action
+     (a spinal reflex arc, Adams, Shipp & Friston 2013), and the reflex uses its own fixed precision Pi_r
+     (the resting proprioceptive precision): attenuation acts on the ascending errors that update beliefs.
+   ATTENUATION (gate(), precisions(), gateForce()): while the agent intends a force or believes it is exerting one,
+     ln Pi_p = ln Pi_s = lam0 - gamma m(g),  m = m0 + (1 - m0) tanh(g / f_s),  g = max(eta_i, mu_i);  m = 0 at rest.
+     (mu_i counts only above g0 = 0.05 N, so that sensory noise does not switch attenuation on.) g is taken from the
+     previous moment and treated as a context, a descending prediction of precision; F is not differentiated through it.
+     During a press mu_i lies between x and eta_i, so g = eta_i; g = mu_i matters only while the agent lets go.
+     gamma is the one attenuation parameter (Brown et al.: ln Pi = 8 - gamma tanh(x_i + v_i)).
+
+   DERIVATIONS tested in simulations/tests/tickle.test.js
+   (1) F is quadratic in mu with Hessian P = [[Pi_p + Pi_s + Pi_i, Pi_s], [Pi_s, Pi_s + Pi_e]], so the fixed point of
+       the belief dynamics is mu* = P^-1 b, b = [Pi_p y_p + Pi_s y_s + Pi_i eta_i, Pi_s y_s + Pi_e eta_e]: the exact
+       posterior mean, with posterior covariance P^-1 (posterior()).
+   (2) Because the flow is linear, mu(t + dt) = mu* + expm(-kappa P dt)(mu(t) - mu*) is the exact solution of the
+       gradient flow for constant sensations (stepBelief()); it is used instead of Euler steps because kappa Pi is stiff.
+   (3) Fast-perception limit with no outside force (y_p = y_s = x): eliminating mu_e gives
+       mu_i = w eta_i + (1 - w) x,   w = Pi_i / (Pi_i + Pi_p + Pi_s Pi_e/(Pi_s + Pi_e))   (priorWeight()),
+       so dx/dt = kappa_a Pi_r w (eta_i - x) and x(T) = eta_i (1 - exp(-kappa_a Pi_r w T))   (pressAnalytic()).
+       With unlimited time x -> eta_i at any precision: attenuation sets how fast the prediction is fulfilled.
+   (4) Reported intensity follows Brown et al.: the lower end of the 90% posterior interval of the felt force
+       s = v_i + v_e:  p = max(0, mu_i + mu_e - z sigma_s), z = 1.6449, sigma_s^2 = [1 1] P^-1 [1 1]^T (touchSd()).
+   (5) Tickle. The hand's movement gives a forward prediction q(t) of the stroke; the stroke that arrives is
+       R(theta) q(t - d). c = <pred, actual>/(|pred||actual|) is the share of the stroke's amplitude the prediction
+       explains; for a sinusoid c = cos(theta) cos(omega d) (tickleCorr(), checked numerically). Writing the stroke
+       strength S as predicted part c S (sensed with attenuated precision, sd sigma_a) and unpredicted part
+       S sqrt(1 - c^2) (resting precision, sd sigma_0), the delta method gives var(S) = c^2 sigma_a^2 + (1 - c^2) sigma_0^2
+       and the rating is the same lower bound, max(0, S - z sqrt(var)) (tickleRating()). c < 0 is set to 0. */
+const TICKLE = (function () {
+  'use strict';
+  const Z90 = 1.6448536269514722;
+  const DEFAULTS = {
+    lam0: 6,        // ln resting sensory precision (N^-2): sd 0.05 N
+    lamI: 4,        // ln precision of the prior on the intended force
+    lamE: -2,       // ln precision of the prior on an outside force (prior mean 0)
+    gamma: 6.5,     // sensory attenuation (log units of precision at full gate)
+    m0: 0.45, fs: 2.5, g0: 0.05, // gate m = m0 + (1 - m0) tanh(g / fs) when a force is intended or believed
+    comp: 0,        // extra ln precision on the prior (Brown et al. use 4 to compensate lost attenuation)
+    kappa: 4,       // belief rate constant
+    reflex: 8,      // kappa_a * Pi_r, per second: the rate of the reflex arc
+    noise: 0.012,   // sd of real sensory noise in the stage simulation (N)
+    etaE: 0,
+    tickleFreq: 0.8, tickleS: 1   // stroke frequency (Hz) and strength (force-equivalent units)
+  };
+  const DT = 1 / 240;
+
+  function rng(seed) { let s = (seed >>> 0) || 1; return function () { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+
+  /* attenuation gate m(eta) */
+  function gate(eta, p) { return eta > 0 ? p.m0 + (1 - p.m0) * Math.tanh(eta / p.fs) : 0; }
+  function gateForce(eta, muI, p) { return Math.max(eta, muI > p.g0 ? muI : 0); }
+  /* precisions for a gate force eta (the intention during a press; 0 at rest) */
+  function precisions(p, eta) {
+    const m = gate(eta, p), ly = p.lam0 - p.gamma * m;
+    return { Pp: Math.exp(ly), Ps: Math.exp(ly), Pi: Math.exp(p.lamI + p.comp), Pe: Math.exp(p.lamE), Pr: Math.exp(p.lam0), m: m, lnRatio: ly - (p.lamI + p.comp) };
+  }
+  function errors(y, mu, eta, etaE) { return { p: y[0] - mu[0], s: y[1] - mu[0] - mu[1], i: mu[0] - eta, e: mu[1] - etaE }; }
+  function freeEnergy(y, mu, eta, P, etaE) {
+    const e = errors(y, mu, eta, etaE || 0);
+    const t = { p: 0.5 * P.Pp * e.p * e.p, s: 0.5 * P.Ps * e.s * e.s, i: 0.5 * P.Pi * e.i * e.i, e: 0.5 * P.Pe * e.e * e.e };
+    const ln = -0.5 * Math.log(P.Pp * P.Ps * P.Pi * P.Pe), c = 2 * Math.log(2 * Math.PI);
+    return { F: t.p + t.s + t.i + t.e + ln + c, terms: t, lnTerm: ln, constant: c, err: e };
+  }
+  /* gradients of F: with respect to mu_i, mu_e, and the two sensations */
+  function grad(y, mu, eta, P, etaE) {
+    const e = errors(y, mu, eta, etaE || 0);
+    return { mui: -P.Pp * e.p - P.Ps * e.s + P.Pi * e.i, mue: -P.Ps * e.s + P.Pe * e.e, yp: P.Pp * e.p, ys: P.Ps * e.s };
+  }
+  function hessian(P) { return [[P.Pp + P.Ps + P.Pi, P.Ps], [P.Ps, P.Ps + P.Pe]]; }
+  function posterior(y, eta, P, etaE) {
+    const H = hessian(P), det = H[0][0] * H[1][1] - H[0][1] * H[1][0];
+    const b0 = P.Pp * y[0] + P.Ps * y[1] + P.Pi * eta, b1 = P.Ps * y[1] + P.Pe * (etaE || 0);
+    const cov = [[H[1][1] / det, -H[0][1] / det], [-H[1][0] / det, H[0][0] / det]];
+    return { mean: [cov[0][0] * b0 + cov[0][1] * b1, cov[1][0] * b0 + cov[1][1] * b1], cov: cov };
+  }
+  function touchSd(P) { const c = posterior([0, 0], 0, P).cov; return Math.sqrt(c[0][0] + c[1][1] + 2 * c[0][1]); }
+  function perceived(muS, sd) { return Math.max(0, muS - Z90 * sd); }
+  /* exact solution of the belief gradient flow over dt, for constant y (derivation 2) */
+  function stepBelief(mu, y, eta, P, kappa, dt, etaE) {
+    const post = posterior(y, eta, P, etaE), H = hessian(P);
+    const a = H[0][0], b = H[0][1], d = H[1][1], tr = a + d, disc = Math.sqrt((a - d) * (a - d) + 4 * b * b);
+    const l1 = (tr + disc) / 2, l2 = (tr - disc) / 2, e1 = Math.exp(-kappa * l1 * dt), e2 = Math.exp(-kappa * l2 * dt);
+    // expm(-kappa H dt) = e2 I + (e1 - e2)/(l1 - l2) (H - l2 I)
+    const k = disc > 1e-12 ? (e1 - e2) / (l1 - l2) : -kappa * dt * e1;
+    const E = [[e2 + k * (a - l2), k * b], [k * b, e2 + k * (d - l2)]];
+    const d0 = mu[0] - post.mean[0], d1 = mu[1] - post.mean[1];
+    return [post.mean[0] + E[0][0] * d0 + E[0][1] * d1, post.mean[1] + E[1][0] * d0 + E[1][1] * d1];
+  }
+  function priorWeight(P) { return P.Pi / (P.Pi + P.Pp + P.Ps * P.Pe / (P.Ps + P.Pe)); }
+  function pressAnalytic(eta, T, p) { const P = precisions(p, eta), w = priorWeight(P); return { w: w, rate: p.reflex * w, x: eta * (1 - Math.exp(-p.reflex * w * T)) }; }
+
+  /* steady-state perceived intensity of a force f: applied from outside to a resting finger, or self-generated */
+  function perceivedExternal(f, p) { const P = precisions(p, 0), post = posterior([0, f], 0, P, p.etaE); return perceived(post.mean[0] + post.mean[1], touchSd(P)); }
+  function perceivedSelf(f, p) { const P = precisions(p, f), post = posterior([f, f], f, P, p.etaE); return perceived(post.mean[0] + post.mean[1], touchSd(P)); }
+  /* smallest force whose perceived intensity reaches pStar, by scan then bisection */
+  function solveFor(fn, pStar, p) {
+    let lo = 0, hi = 0; const stepF = 0.02;
+    while (hi < 60 && fn(hi, p) < pStar) { lo = hi; hi += stepF; }
+    if (hi >= 60) return NaN;
+    for (let k = 0; k < 60; k++) { const mid = 0.5 * (lo + hi); if (fn(mid, p) < pStar) lo = mid; else hi = mid; }
+    return 0.5 * (lo + hi);
+  }
+  function matchDirect(target, p) { return solveFor(perceivedSelf, perceivedExternal(target, p), p); }
+  function matchSlider(target, p) { return solveFor(perceivedExternal, perceivedExternal(target, p), p); }
+  function matchCurve(p, targets) {
+    const rows = targets.map(function (t) { return { target: t, direct: matchDirect(t, p), slider: matchSlider(t, p) }; });
+    const fit = function (key) { const n = rows.length; let sx = 0, sy = 0, sxx = 0, sxy = 0; rows.forEach(function (r) { sx += r.target; sy += r[key]; sxx += r.target * r.target; sxy += r.target * r[key]; }); const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx); return { slope: slope, intercept: (sy - slope * sx) / n }; };
+    return { rows: rows, direct: fit('direct'), slider: fit('slider') };
+  }
+  /* two agents take turns returning "the same force" (Shergill et al. 2003: 0.25 N start, eight turns) */
+  function escalate(p, f0, turns) {
+    const f = [f0]; for (let k = 0; k < turns; k++) f.push(matchDirect(f[k], p));
+    return { forces: f, growth: Math.pow(f[turns] / f[0], 1 / turns), increase: f[turns] - f[0] };
+  }
+
+  /* tickle */
+  function tickleCorr(delay, rotDeg, p, n) {
+    n = n || 720; const w = 2 * Math.PI * p.tickleFreq, th = rotDeg * Math.PI / 180, T = 1 / p.tickleFreq; let pa = 0, pp = 0, aa = 0;
+    for (let k = 0; k < n; k++) { const t = k * T / n, q = Math.sin(w * t), qd = Math.sin(w * (t - delay)), ax = Math.cos(th) * qd, ay = Math.sin(th) * qd; pa += q * ax; pp += q * q; aa += ax * ax + ay * ay; }
+    return pa / Math.sqrt(pp * aa);
+  }
+  function tickleCorrAnalytic(delay, rotDeg, p) { return Math.cos(rotDeg * Math.PI / 180) * Math.cos(2 * Math.PI * p.tickleFreq * delay); }
+  function tickleRating(delay, rotDeg, p, external) {
+    const S = p.tickleS, s0 = touchSd(precisions(p, 0)), sa = touchSd(precisions(p, S));
+    const c = external ? 0 : Math.max(0, tickleCorr(delay, rotDeg, p));
+    const sd = Math.sqrt(c * c * sa * sa + (1 - c * c) * s0 * s0);
+    return { c: c, sd: sd, sd0: s0, sdA: sa, rating: perceived(S, sd), unpredicted: Math.sqrt(1 - c * c) };
+  }
+
+  /* the stage simulation: one fingertip, fixed internal step DT */
+  function create(params, seed) {
+    const sim = {
+      p: Object.assign({}, DEFAULTS, params || {}), t: 0, acc: 0,
+      eta: 0, etaTarget: 0, etaTau: 0.07,           // intention and its ramp
+      ext: 0, extTarget: 0, extTau: 0.09,           // outside force (the torque motor) and its lag
+      a: 0, x: 0, mu: [0, 0], y: [0, 0], n: [0, 0], actionOn: true, noiseOn: true,
+      g: 0, P: null, F: null, post: null, sdS: 0, felt: 0, da: 0, dmu: [0, 0]
+    };
+    let r = rng(seed || 1);
+    sim.reseed = function (s) { r = rng(s || 1); };
+    sim.refresh = function () {
+      const p = sim.p; sim.g = gateForce(sim.eta, sim.mu[0], p); sim.P = precisions(p, sim.g);
+      sim.F = freeEnergy(sim.y, sim.mu, sim.eta, sim.P, p.etaE); sim.post = posterior(sim.y, sim.eta, sim.P, p.etaE);
+      sim.sdS = Math.sqrt(sim.post.cov[0][0] + sim.post.cov[1][1] + 2 * sim.post.cov[0][1]);
+      sim.felt = perceived(sim.mu[0] + sim.mu[1], sim.sdS);
+      const g = grad(sim.y, sim.mu, sim.eta, sim.P, p.etaE); sim.dmu = [-p.kappa * g.mui, -p.kappa * g.mue];
+      sim.da = sim.actionOn ? -(p.reflex / sim.P.Pr) * sim.P.Pr * sim.F.err.p : 0;
+    };
+    sim.tick = function () {
+      const p = sim.p, dt = DT;
+      sim.eta += (sim.etaTarget - sim.eta) * (1 - Math.exp(-dt / sim.etaTau)); if (sim.etaTarget === 0 && sim.eta < 1e-4) sim.eta = 0;
+      sim.ext += (sim.extTarget - sim.ext) * (1 - Math.exp(-dt / sim.extTau)); if (sim.extTarget === 0 && sim.ext < 1e-4) sim.ext = 0;
+      if (sim.noiseOn && p.noise > 0) { const k = Math.exp(-dt / 0.03), q = p.noise * Math.sqrt(1 - k * k); sim.n[0] = sim.n[0] * k + q * gauss(r); sim.n[1] = sim.n[1] * k + q * gauss(r); } else { sim.n[0] = 0; sim.n[1] = 0; }
+      sim.x = sim.a; sim.y = [sim.x + sim.n[0], sim.x + sim.ext + sim.n[1]];
+      const P = precisions(p, gateForce(sim.eta, sim.mu[0], p));
+      sim.mu = stepBelief(sim.mu, sim.y, sim.eta, P, p.kappa, dt, p.etaE);           // perception
+      if (sim.actionOn) { const ep = sim.y[0] - sim.mu[0]; sim.a = Math.max(0, sim.a - dt * (p.reflex / P.Pr) * P.Pr * ep); }  // action: da/dt = -kappa_a Pi_r e_p
+      sim.t += dt;
+    };
+    sim.advance = function (seconds) { sim.acc += seconds; let n = 0; while (sim.acc >= DT - 1e-12) { sim.tick(); sim.acc -= DT; n++; } if (n) sim.refresh(); return n; };
+    sim.reset = function () { sim.t = 0; sim.acc = 0; sim.eta = sim.etaTarget = 0; sim.ext = sim.extTarget = 0; sim.a = sim.x = 0; sim.mu = [0, 0]; sim.y = [0, 0]; sim.n = [0, 0]; sim.refresh(); };
+    sim.refresh();
+    return sim;
+  }
+  /* a prescribed press: intend eta for T seconds (no noise); returns the force achieved and the strongest inferred outside force */
+  function pressTrial(params, eta, T) {
+    const sim = create(params, 1); sim.noiseOn = false; sim.etaTau = 1e-6; sim.etaTarget = eta;
+    let minMuE = 0, zE = 0; const n = Math.round(T / DT);
+    for (let k = 0; k < n; k++) { sim.tick(); if (sim.mu[1] < minMuE) { minMuE = sim.mu[1]; const c = posterior(sim.y, sim.eta, precisions(sim.p, gateForce(sim.eta, sim.mu[0], sim.p))).cov; zE = Math.abs(minMuE) / Math.sqrt(c[1][1]); } }
+    sim.refresh();
+    return { x: sim.x, frac: sim.x / eta, minMuE: minMuE, zE: zE, lnRatio: sim.P.lnRatio, w: priorWeight(sim.P), muI: sim.mu[0] };
+  }
+
+  return { Z90: Z90, DEFAULTS: DEFAULTS, DT: DT, rng: rng, gate: gate, gateForce: gateForce, precisions: precisions, errors: errors, freeEnergy: freeEnergy, grad: grad, hessian: hessian,
+    posterior: posterior, touchSd: touchSd, perceived: perceived, stepBelief: stepBelief, priorWeight: priorWeight, pressAnalytic: pressAnalytic,
+    perceivedExternal: perceivedExternal, perceivedSelf: perceivedSelf, matchDirect: matchDirect, matchSlider: matchSlider, matchCurve: matchCurve, escalate: escalate,
+    tickleCorr: tickleCorr, tickleCorrAnalytic: tickleCorrAnalytic, tickleRating: tickleRating, create: create, pressTrial: pressTrial };
+})();
+if (typeof window !== 'undefined') window.TICKLE = TICKLE;
+if (typeof module !== 'undefined') module.exports = TICKLE;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. Every number shown comes from window.TICKLE. */
+(() => {
+'use strict';
+const M = window.TICKLE, $ = id => document.getElementById(id), TAU = Math.PI * 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sim = M.create({}, 20031);
+const TARGETS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75];
+const pick = M.rng(1998);                 // order of targets offered to the visitor and the agent
+const ui = { step: 1, seen: new Set([1]), demo: true, paused: false, scene: 'finger', palmFree: false, cond: 'direct',
+  task: { phase: 'idle', target: 0, mem: 0, cond: 'direct' }, trials: [], agentTrials: [], achieved: null, cmp: null, moves: [],
+  etaF: 1, Tpress: 0.5, mem: null, who: 'self', delay: 0, rot: 0, fig: 'task', tone: 0, hold: 0, blind: false, tT: 0, contact: 0, lastSelf: 0 };
+const drawn = {};                          // strings last written on a figure, kept so tests can check them against the model
+const TITLES = ['', 'The force-matching task', 'What people do', 'The model', 'Why attenuation is needed to move', 'Why self-touch feels weak', 'Tickle', 'When attenuation fails', 'Free play'];
+const fx = (x, d) => (Number.isFinite(x) ? (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace('-', '−') : '—');
+const f2 = x => fx(x, 2), f3 = x => fx(x, 3), f1 = x => fx(x, 1);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const TONES = [
+  { name: 'Neutral', base: '#b9aa9c', light: '#ddd2c6', shade: '#8a7b6f', deep: '#5d5148', nail: '#e6ddd3', blush: '#b58d80' },
+  { name: 'Tone 1', base: '#f0cdb4', light: '#fde9da', shade: '#c9987c', deep: '#94664f', nail: '#f8e2d8', blush: '#e59a8a' },
+  { name: 'Tone 2', base: '#dcab85', light: '#f2d3b6', shade: '#ad7a55', deep: '#7a5238', nail: '#f0d4c2', blush: '#cf8468' },
+  { name: 'Tone 3', base: '#b47c52', light: '#d6a880', shade: '#855636', deep: '#5a3823', nail: '#dfbaa0', blush: '#a8603f' },
+  { name: 'Tone 4', base: '#8a5a3a', light: '#b08462', shade: '#613c25', deep: '#3f2616', nail: '#caa48b', blush: '#7c4428' },
+  { name: 'Tone 5', base: '#5c3a27', light: '#845c43', shade: '#3e2619', deep: '#27170e', nail: '#ab8a75', blush: '#55301f' }];
+const COL = { blue: '#8fbbe6', gold: '#dcb95a', acc: '#ef7d5c', acc2: '#f3ab94', violet: '#b4a5e6', green: '#86cba9', felt: '#f6e7c8', ink: 'rgba(241,238,233,.86)', soft: 'rgba(241,238,233,.56)', line: 'rgba(255,255,255,.13)', grey: '#c9c4bb' };
+
+/* ════════ traces: one sample per 1/60 s of simulated time ════════ */
+const NB = 600, buf = { n: 0, i: 0 }; ['eta', 'x', 'ext', 'mui', 'mue', 'ep', 'es', 'felt'].forEach(k => buf[k] = new Float32Array(NB));
+function sample() { const j = buf.i; buf.eta[j] = sim.eta; buf.x[j] = sim.x; buf.ext[j] = sim.ext; buf.mui[j] = sim.mu[0]; buf.mue[j] = sim.mu[1]; buf.ep[j] = sim.F.err.p; buf.es[j] = sim.F.err.s; buf.felt[j] = sim.felt; buf.i = (j + 1) % NB; buf.n = Math.min(NB, buf.n + 1); }
+
+/* ════════ scripted presses ════════ */
+let script = null, track = null;
+function runScript(phases, done) { script = { phases, i: -1, left: 0, done }; nextPhase(); }
+function nextPhase() {
+  script.i++;
+  if (script.i >= script.phases.length) { const d = script.done; script = null; sim.etaTarget = 0; sim.extTarget = 0; if (d) d(); return; }
+  const ph = script.phases[script.i]; sim.etaTarget = ph.eta || 0; sim.extTarget = ph.ext || 0; script.left = ph.T; ph.sum = 0; ph.cnt = 0;
+  track = ph.track ? { minMuE: 0, z: 0, snap: null } : null;
+  if (ph.on) ph.on();
+}
+function stepScript(h) {
+  if (!script) return; const ph = script.phases[script.i]; script.left -= h;
+  if (script.left <= 1) { ph.sum += sim.felt; ph.cnt++; }
+  if (track && sim.mu[1] < track.minMuE) { track.minMuE = sim.mu[1]; const sd = Math.sqrt(sim.post.cov[1][1]); track.z = Math.abs(sim.mu[1]) / sd; track.snap = { mean: sim.mu.slice(), cov: sim.post.cov.map(r => r.slice()), truth: [sim.x, sim.ext], eta: sim.eta }; }
+  if (script.left <= 1e-9) { if (ph.end) ph.end(ph.cnt ? ph.sum / ph.cnt : sim.felt, track); nextPhase(); }
+}
+function advance(dt) {
+  let left = dt;
+  while (left > 1e-9) {
+    const h = Math.min(left, 1 / 60); left -= h;
+    if (ui.hold > 0) sim.etaTarget += (8 - sim.etaTarget) / 4 * h; else if (ui.hold < 0) sim.etaTarget = Math.max(0, sim.etaTarget - 1.5 * h);
+    sim.advance(h); stepScript(h); ui.tT += h; sample();
+    const touching = sim.eta > 0 || sim.x > 0.02; ui.contact += ((touching ? 1 : 0) - ui.contact) * (1 - Math.exp(-h / 0.12)); if (touching) ui.lastSelf = ui.tT;
+  }
+}
+function stopAll() { ui.demo = false; script = null; track = null; ui.hold = 0; sim.etaTarget = 0; sim.extTarget = 0; if (ui.task.phase !== 'done') ui.task.phase = 'idle'; ui.blind = false; $('motor').value = 0; }
+function setSay(s) { $('say').textContent = s; }
+function setAria(s) { view.setAttribute('aria-label', s); }
+const nextTarget = () => TARGETS[2 + Math.floor(pick() * 7)];
+
+function agentMatch(target, loop) {
+  const p = sim.p, force = M.matchDirect(target, p); ui.mem = null;
+  setSay(`The machine presses ${f2(target)} N on the resting finger. Then the agent will press until it feels the same.`);
+  runScript([
+    { T: 3, ext: target, end: m => { ui.mem = m; } }, { T: 1.1 },
+    { T: 3, eta: force, on: () => setSay(`Remembered felt intensity ${f2(ui.mem)} N. The agent now intends ${f2(force)} N, the force at which its own press feels like that.`),
+      end: m => { const rec = { target, force: sim.x, felt: m }; ui.agentTrials.push(rec); if (ui.agentTrials.length > 40) ui.agentTrials.shift();
+        setSay(`Target ${f2(target)} N. The agent pressed ${f2(rec.force)} N and felt ${f2(m)} N, the same as it remembered (${f2(ui.mem)} N). Overshoot ${f2(rec.force - target)} N.`);
+        setAria(`The agent has matched a ${f2(target)} newton target by pressing ${f2(rec.force)} newtons.`); } },
+    { T: 1.6 }], () => { if (loop && ui.demo) agentMatch(nextTarget(), true); });
+}
+function pressSelf() {
+  const eta = ui.etaF, T = ui.step === 3 || ui.step === 5 ? 2.5 : ui.Tpress; ui.achieved = null;
+  setSay(`The agent intends ${f2(eta)} N for ${f1(T)} s.`);
+  runScript([{ T, eta, track: true, end: (m, tr) => {
+    const an = M.pressAnalytic(eta, T, sim.p); ui.achieved = { x: sim.x, eta, T, z: tr.z, minMuE: tr.minMuE, snap: tr.snap, lnRatio: sim.P.lnRatio, felt: m };
+    ui.moves.push({ ln: sim.P.lnRatio, frac: sim.x / eta }); if (ui.moves.length > 30) ui.moves.shift();
+    const pc = Math.round(100 * sim.x / eta);
+    setSay(`After ${f1(T)} s the agent has reached ${f2(sim.x)} N of the ${f2(eta)} N it intended (${pc}%). The analytic value is ${f2(an.x)} N. ` + (pc < 50 ? 'The evidence corrected the belief before the reflex could fulfil it.' : 'The prediction held and the reflex fulfilled it.') +
+      (tr.z > M.Z90 ? ` During the press the agent inferred an opposing outside force of ${f2(tr.minMuE)} N, ${f1(tr.z)} standard deviations from zero.` : ''));
+    setAria(`The agent pressed ${f2(sim.x)} newtons of an intended ${f2(eta)}.`); } }, { T: 1.4 }]);
+}
+function pressOther() {
+  const f = ui.etaF; setSay(`The machine presses ${f2(f)} N on the resting finger.`);
+  runScript([{ T: 2.5, ext: f, end: m => { setSay(`The machine pressed ${f2(f)} N. The agent attributes ${f2(sim.mu[1])} N to an outside cause and ${f2(sim.mu[0])} N to itself, and feels ${f2(m)} N.`); setAria(`The machine pressed ${f2(f)} newtons; felt intensity ${f2(m)}.`); } }, { T: 1.2 }]);
+}
+function compare() {
+  const f = ui.etaF, c = { force: f, other: null, self: null }; ui.cmp = null;
+  setSay(`First the machine presses ${f2(f)} N, then the agent presses ${f2(f)} N itself.`);
+  runScript([{ T: 2.5, ext: f, end: m => { c.other = m; } }, { T: 1.1 }, { T: 3, eta: f, end: m => { c.self = m; c.x = sim.x; ui.cmp = c;
+    setSay(`The same ${f2(f)} N: from the machine it felt ${f2(c.other)} N; self-generated (${f2(c.x)} N reached) it felt ${f2(c.self)} N.`); setAria(`Same force: felt ${f2(c.other)} from outside and ${f2(c.self)} when self-generated.`); } }, { T: 1.3 }]);
+}
+/* the visitor's own trial */
+function feel() {
+  stopAll(); const target = nextTarget(); ui.task = { phase: 'target', target, mem: 0, cond: ui.cond }; ui.blind = true; ui.mem = null;
+  setSay('The machine is pressing on the resting finger. Remember how strong the glow is.');
+  runScript([{ T: 3, ext: target, end: m => { ui.task.mem = m; ui.mem = m; } }, { T: 1 }], () => {
+    ui.task.phase = 'match'; syncControls();
+    setSay(ui.cond === 'direct' ? 'Now press with your other finger: hold “Press harder” until the glow is as strong as the tick on the bar, then choose “It feels the same”.' : 'Now move the remote-control slider until the glow is as strong as the tick on the bar, then choose “It feels the same”.');
+  });
+  syncControls();
+}
+function same() {
+  if (ui.task.phase !== 'match') return;
+  const t = ui.task, force = t.cond === 'direct' ? sim.x : sim.ext; t.phase = 'done'; ui.blind = false; ui.hold = 0;
+  ui.trials.push({ cond: t.cond, target: t.target, force, felt: sim.felt, mem: t.mem }); t.force = force;
+  sim.etaTarget = 0; sim.extTarget = 0; $('motor').value = 0; syncControls();
+  const d = force - t.target;
+  setSay(`The target was ${f2(t.target)} N. ${t.cond === 'direct' ? 'You pressed' : 'You set the motor to'} ${f2(force)} N: ${Math.abs(d) < 0.08 ? 'a close match' : (d > 0 ? f2(d) + ' N too much' : f2(-d) + ' N too little')}. ` +
+    (t.cond === 'direct' ? 'Your own press was sensed with attenuated precision, so it needed more force to feel the same.' : 'The finger was at rest, so the motor’s force felt as strong as the target did.'));
+  setAria(`Trial finished: target ${f2(t.target)} newtons, reproduced ${f2(force)} newtons by ${t.cond}.`);
+}
+
+/* ════════ the stage ════════ */
+const view = $('view'), c = view.getContext('2d');
+let cssW = 0, cssH = 0, dpr = 1, quality = 1, stacked = false;
+function resizeStage() {
+  const w = view.clientWidth; if (!w) return; stacked = w < 560; const h = Math.round(stacked ? w * 1.1 : w * 0.625);
+  dpr = Math.min(window.innerWidth < 700 ? 1.5 : 2, window.devicePixelRatio || 1) * quality; cssW = w; cssH = h;
+  const bw = Math.round(w * dpr), bh = Math.round(h * dpr); if (view.width !== bw || view.height !== bh) { view.width = bw; view.height = bh; }
+}
+function skinGrad(g, t, x0, y0, x1, y1) { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, t.light); q.addColorStop(0.38, t.base); q.addColorStop(0.86, t.shade); q.addColorStop(1, t.deep); return q; }
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+const DENT = 3.5;                          // px of indentation per newton in the drawing's own units
+function glow(g, x, y, r, a) { if (a <= 0.004) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,226,170,${a})`); q.addColorStop(0.45, `rgba(255,190,120,${a * 0.42})`); q.addColorStop(1, 'rgba(255,170,100,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function ripples(g, x, y, felt, t) { if (reduce || ui.paused || felt < 0.03) return; const a = clamp(felt / 4, 0, 1); for (let k = 0; k < 3; k++) { const ph = (t * 0.55 + k / 3) % 1; g.strokeStyle = `rgba(255,224,170,${0.34 * a * (1 - ph)})`; g.lineWidth = 1.4; g.beginPath(); g.ellipse(x, y + 8, 16 + ph * (40 + 50 * a), 7 + ph * (18 + 20 * a), 0, 0, TAU); g.stroke(); } }
+
+function drawFingerScene(g, t) {
+  const T = TONES[ui.tone], force = sim.x + sim.ext, depth = Math.min(24, DENT * force), xc = 150, felt = sim.felt;
+  const G = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
+  const topY = x => 263 - 0.03 * (x - 150) - 6 * G(x, 132, 44) + 2.6 * G(x, 238, 13) - 2.2 * G(x, 292, 38) + 2.8 * G(x, 348, 13) - 3 * G(x, 412, 48) + depth * G(x, xc, 34) - 0.2 * depth * (G(x, xc + 58, 26) + G(x, xc - 52, 22));
+  const botY = x => 328 + 0.022 * (x - 122) + 3 * G(x, 242, 20) + 4.2 * G(x, 352, 24);
+  /* bench and moulded support */
+  g.fillStyle = '#15181c'; g.fillRect(-200, 372, 900, 200); g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-200, 372.5); g.lineTo(700, 372.5); g.stroke();
+  g.fillStyle = '#1b1f24'; g.fillRect(366, 140, 40, 232); g.strokeStyle = 'rgba(255,255,255,.08)'; g.strokeRect(366.5, 140.5, 39, 231);
+  const sg = g.createLinearGradient(0, 318, 0, 372); sg.addColorStop(0, '#2a2f36'); sg.addColorStop(1, '#1a1d22');
+  g.fillStyle = sg; g.beginPath(); g.moveTo(44, 372); g.lineTo(44, 312); g.quadraticCurveTo(46, 302, 60, 304); g.quadraticCurveTo(86, 336, 124, 336); g.lineTo(540, 345); g.lineTo(540, 372); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.moveTo(44, 312); g.quadraticCurveTo(46, 302, 60, 304); g.quadraticCurveTo(86, 336, 124, 336); g.lineTo(540, 345); g.stroke();
+  /* torque motor and its post */
+  const mg = g.createRadialGradient(372, 96, 6, 386, 112, 52); mg.addColorStop(0, '#4a525c'); mg.addColorStop(0.6, '#2a3038'); mg.addColorStop(1, '#171a1f');
+  g.fillStyle = mg; g.beginPath(); g.arc(386, 112, 46, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1; g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2; g.beginPath(); g.arc(386, 112, 31, 0, TAU); g.stroke();
+  for (let k = 0; k < 6; k++) { const a = k * TAU / 6 + 0.3; g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.arc(386 + 39 * Math.cos(a), 112 + 39 * Math.sin(a), 1.8, 0, TAU); g.fill(); }
+  /* resting finger */
+  const path = new Path2D(); path.moveTo(530, topY(530)); for (let x = 527; x >= 104; x -= 3) path.lineTo(x, topY(x));
+  path.bezierCurveTo(88, topY(104) + 1, 64, 272, 66, 294); path.bezierCurveTo(68, 316, 92, 328, 122, botY(122)); for (let x = 125; x <= 530; x += 3) path.lineTo(x, botY(x)); path.closePath();
+  g.fillStyle = skinGrad(g, T, 0, 244, 0, 344); g.fill(path);
+  g.save(); g.clip(path);
+  let q = g.createRadialGradient(92, 294, 4, 92, 294, 62); q.addColorStop(0, rgba(T.blush, 0.42)); q.addColorStop(1, rgba(T.blush, 0)); g.fillStyle = q; g.fillRect(40, 230, 140, 120);          // warm fingertip
+  q = g.createLinearGradient(0, 250, 0, 290); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.35, 'rgba(255,255,255,.2)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(170, 240, 380, 60);          // light from above
+  g.save(); g.translate(128, 271); g.scale(1, 0.26); q = g.createRadialGradient(0, 0, 0, 0, 0, 40); q.addColorStop(0, 'rgba(255,255,255,.26)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(-40, -40, 80, 80); g.restore();
+  q = g.createLinearGradient(0, 300, 0, 322); q.addColorStop(0, rgba(T.blush, 0)); q.addColorStop(1, rgba(T.blush, 0.22)); g.fillStyle = q; g.fillRect(40, 300, 500, 24);                       // warmth where light passes through
+  q = g.createLinearGradient(0, 318, 0, 340); q.addColorStop(0, rgba(T.deep, 0)); q.addColorStop(1, rgba(T.deep, 0.55)); g.fillStyle = q; g.fillRect(40, 314, 500, 34);                        // contact shadow
+  const cy = topY(xc);
+  q = g.createRadialGradient(xc, cy + 4, 2, xc, cy + 4, 46); const bl = Math.min(0.55, 0.15 * force); q.addColorStop(0, rgba(T.light, bl)); q.addColorStop(1, rgba(T.light, 0)); g.fillStyle = q; g.fillRect(xc - 50, cy - 20, 100, 70); // blanching under pressure
+  g.strokeStyle = rgba(T.deep, Math.min(0.5, 0.11 * force)); g.lineWidth = 5; g.beginPath(); for (let x = xc - 44; x <= xc + 44; x += 4) { const y = topY(x) + 1.5; x === xc - 44 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();  // shade in the dent
+  g.strokeStyle = rgba(T.deep, 0.5); g.lineWidth = 1.2; g.lineCap = 'round';
+  for (const [x0, len, bend] of [[238, 27, 5], [245, 15, 4], [348, 31, 6], [356, 17, 4], [456, 30, 5]]) { const y0 = topY(x0) + 1; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + bend, y0 + len * 0.5, x0 - 1, y0 + len); g.stroke(); }
+  g.strokeStyle = rgba(T.deep, 0.13); g.lineWidth = 0.8; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(118, 290, 14 + k * 8, 9 + k * 5.5, -0.15, -2.2, 0.9); g.stroke(); }      // ridges of the pad
+  g.globalCompositeOperation = 'lighter'; glow(g, xc, cy + 10, 46 + 22 * clamp(felt / 4, 0, 1), 0.85 * clamp(felt / 4, 0, 1)); g.globalCompositeOperation = 'source-over';
+  ripples(g, xc, cy, felt, t);
+  g.restore();
+  g.fillStyle = rgba(T.nail, 0.92); g.beginPath(); g.moveTo(67, 297); g.quadraticCurveTo(70, 323, 124, 329); g.lineTo(126, 325.5); g.quadraticCurveTo(82, 318, 72.5, 296); g.closePath(); g.fill();   // nail, seen edge-on underneath
+  g.strokeStyle = rgba(T.deep, 0.7); g.lineWidth = 1; g.stroke(path);
+  /* lever, force sensor */
+  const padY = cy - 5.5, lx = 180, ly = padY - 1;
+  g.strokeStyle = '#0c0e11'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(386, 112); g.lineTo(lx, ly); g.stroke();
+  const lg = g.createLinearGradient(0, ly - 5, 0, ly + 5); lg.addColorStop(0, '#d7dde3'); lg.addColorStop(1, '#7c858f'); g.strokeStyle = '#aab3bd'; g.lineWidth = 5.5; g.beginPath(); g.moveTo(386, 112); g.lineTo(lx, ly); g.stroke();
+  g.fillStyle = '#d9dee4'; g.beginPath(); g.arc(386, 112, 8, 0, TAU); g.fill(); g.fillStyle = '#3a4048'; g.beginPath(); g.arc(386, 112, 3, 0, TAU); g.fill();
+  const pg = g.createLinearGradient(0, padY - 6, 0, padY + 6); pg.addColorStop(0, '#eef1f4'); pg.addColorStop(1, '#8f98a2');
+  g.fillStyle = pg; g.beginPath(); g.roundRect(xc - 29, padY - 5.5, 62, 11, 5); g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1; g.stroke();
+  g.strokeStyle = 'rgba(134,203,169,.55)'; g.lineWidth = 1.1; g.beginPath(); g.moveTo(xc + 33, padY); g.bezierCurveTo(230, padY - 46, 300, 210, 366, 196); g.stroke();      // sensor cable
+  /* the other index finger of the same person */
+  const slider = ui.cond === 'slider' && (ui.step === 1) && ui.task.phase !== 'idle';
+  if (!slider) {
+    const k = ui.contact, lift = 40 * (1 - k), squash = Math.min(5, 1.6 * sim.x);
+    g.save(); g.translate(xc - 2, padY - 5.5); g.rotate(-0.36); g.translate(0, -lift); g.globalAlpha = 0.42 + 0.58 * k;
+    const fp = new Path2D(); fp.moveTo(-25, -330); fp.lineTo(-24, -30); fp.bezierCurveTo(-24 - squash * 0.5, -9, -15, 0, -7, 0); fp.lineTo(7, 0); fp.bezierCurveTo(15, 0, 24 + squash * 0.5, -9, 24, -30); fp.lineTo(28, -330); fp.closePath();
+    const fg = g.createLinearGradient(-26, 0, 28, 0); fg.addColorStop(0, T.shade); fg.addColorStop(0.3, T.base); fg.addColorStop(0.7, T.light); fg.addColorStop(1, T.base); g.fillStyle = fg; g.fill(fp);
+    g.save(); g.clip(fp);
+    let r = g.createRadialGradient(4, -22, 2, 4, -22, 44); r.addColorStop(0, rgba(T.blush, 0.4)); r.addColorStop(1, rgba(T.blush, 0)); g.fillStyle = r; g.fillRect(-30, -70, 62, 72);
+    r = g.createLinearGradient(0, -14, 0, 0); r.addColorStop(0, rgba(T.deep, 0)); r.addColorStop(1, rgba(T.deep, 0.4 * k)); g.fillStyle = r; g.fillRect(-30, -14, 62, 14);
+    g.strokeStyle = rgba(T.deep, 0.45); g.lineWidth = 1.1; for (const [y, w] of [[-104, 20], [-111, 12], [-212, 22], [-220, 13]]) { g.beginPath(); g.moveTo(27, y); g.quadraticCurveTo(27 - w * 0.5, y + 3, 27 - w, y - 1); g.stroke(); }
+    g.restore();
+    g.fillStyle = rgba(T.nail, 0.95); g.beginPath(); g.moveTo(-25.5, -86); g.quadraticCurveTo(-27, -34, -17, -7); g.lineTo(-14.5, -10); g.quadraticCurveTo(-21.5, -36, -21, -86); g.closePath(); g.fill();
+    g.strokeStyle = rgba(T.deep, 0.7); g.lineWidth = 1; g.stroke(fp); g.restore();
+  } else {
+    /* remote control */
+    g.fillStyle = '#1e2228'; g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.beginPath(); g.roundRect(26, 60, 170, 56, 4); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 3; g.beginPath(); g.moveTo(46, 88); g.lineTo(176, 88); g.stroke();
+    const kx = 46 + 130 * clamp(sim.extTarget / 6, 0, 1); g.fillStyle = '#d9dee4'; g.beginPath(); g.roundRect(kx - 7, 74, 14, 28, 3); g.fill();
+    g.strokeStyle = 'rgba(134,203,169,.55)'; g.lineWidth = 1.1; g.beginPath(); g.moveTo(196, 88); g.bezierCurveTo(260, 88, 300, 60, 342, 96); g.stroke();
+  }
+  return [[386, 52, 'torque motor', 'center'], [296, 150, 'lever', 'left'], [108, padY + 2, 'force sensor', 'right'], [468, 242, 'resting finger', 'right'], [250, 362, 'moulded support', 'center'],
+    slider ? [111, 50, 'remote control', 'center'] : [120, 40, 'the other index finger', 'left']];
+}
+
+/* palm, seen from above */
+let handPath = null, handParts = null;
+function buildHand() {
+  const P = new Path2D(), parts = [];
+  const finger = (bx, by, a, w, L) => { const f = new Path2D(), tr = w * 0.42; f.moveTo(-w / 2, 16); f.bezierCurveTo(-w / 2 - 1, -L * 0.3, -w / 2 + 1, -L * 0.6, -tr, -L + tr); f.arc(0, -L + tr, tr, Math.PI, 0); f.bezierCurveTo(w / 2 - 1, -L * 0.6, w / 2 + 1, -L * 0.3, w / 2, 16); f.closePath(); const m = new DOMMatrix().translate(bx, by).rotate(a * 180 / Math.PI); P.addPath(f, m); parts.push({ bx, by, a, w, L }); };
+  finger(197, 196, -0.11, 37, 116); finger(238, 188, -0.03, 38, 131); finger(278, 192, 0.06, 36, 118); finger(314, 206, 0.19, 31, 90); finger(340, 312, 0.92, 50, 116);
+  const palm = new Path2D(); palm.moveTo(200, 430); palm.bezierCurveTo(186, 380, 172, 330, 176, 250); palm.bezierCurveTo(176, 222, 176, 204, 180, 190); palm.lineTo(330, 196); palm.bezierCurveTo(338, 226, 372, 262, 364, 304); palm.bezierCurveTo(356, 350, 318, 372, 308, 430); palm.closePath();
+  P.addPath(palm); handPath = P; handParts = parts;
+}
+function drawPalmScene(g, t) {
+  if (!handPath) buildHand();
+  const T = TONES[ui.tone], w = TAU * sim.p.tickleFreq, self = ui.who === 'self', d = self ? ui.delay / 1000 : 0, th = self ? ui.rot * Math.PI / 180 : 0;
+  const A = 44, cx = 258, cy = 300, tt = ui.tT, q = Math.sin(w * tt), qa = Math.sin(w * (tt - d));
+  const rate = M.tickleRating(ui.delay / 1000, ui.rot, sim.p, !self), felt = rate.rating;
+  g.fillStyle = '#15181c'; g.fillRect(-200, 404, 900, 200);
+  g.strokeStyle = rgba(T.deep, 0.85); g.lineWidth = 2; g.lineJoin = 'round'; g.stroke(handPath);
+  let r = g.createRadialGradient(236, 262, 20, 256, 290, 250); r.addColorStop(0, T.light); r.addColorStop(0.45, T.base); r.addColorStop(1, T.shade); g.fillStyle = r; g.fill(handPath);
+  g.save(); g.clip(handPath);
+  for (const [x, y, rx, ry, col, a] of [[318, 316, 46, 62, T.light, 0.34], [204, 330, 30, 62, T.light, 0.22], [252, 214, 70, 16, T.light, 0.2], [262, 300, 46, 40, T.shade, 0.3]]) { g.save(); g.translate(x, y); g.scale(1, ry / rx); const s = g.createRadialGradient(0, 0, 0, 0, 0, rx); s.addColorStop(0, rgba(col, a)); s.addColorStop(1, rgba(col, 0)); g.fillStyle = s; g.fillRect(-rx, -rx, 2 * rx, 2 * rx); g.restore(); }
+  for (const f of handParts) { g.save(); g.translate(f.bx, f.by); g.rotate(f.a); const s = g.createRadialGradient(0, -f.L + f.w * 0.55, 1, 0, -f.L + f.w * 0.55, f.w * 0.8); s.addColorStop(0, rgba(T.blush, 0.42)); s.addColorStop(1, rgba(T.blush, 0)); g.fillStyle = s; g.fillRect(-f.w, -f.L - 4, 2 * f.w, f.w * 1.5);
+    g.strokeStyle = rgba(T.deep, 0.42); g.lineWidth = 1.1; g.lineCap = 'round'; for (const k of [0.02, 0.36, 0.4, 0.68]) { if (f.L < 108 && k === 0.4) continue; const y = -f.L * k; g.beginPath(); g.moveTo(-f.w / 2 + 4, y); g.quadraticCurveTo(0, y + 3.5, f.w / 2 - 4, y); g.stroke(); } g.restore(); }
+  g.strokeStyle = rgba(T.deep, 0.5); g.lineWidth = 1.4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(184, 252); g.bezierCurveTo(220, 232, 270, 240, 310, 222); g.stroke();
+  g.beginPath(); g.moveTo(188, 284); g.bezierCurveTo(230, 262, 280, 262, 330, 240); g.stroke();
+  g.beginPath(); g.moveTo(306, 226); g.bezierCurveTo(262, 270, 256, 340, 268, 420); g.stroke();
+  g.lineWidth = 0.9; g.strokeStyle = rgba(T.deep, 0.3); g.beginPath(); g.moveTo(206, 398); g.quadraticCurveTo(250, 390, 300, 400); g.stroke();
+  /* the stroke: predicted path (gold) and actual path (green) */
+  const ax = Math.cos(th), ay = -Math.sin(th), bx = cx + A * qa * ax, by = cy + A * qa * ay;
+  for (const [col, lw] of [['rgba(20,16,12,.55)', 4.2], ['#2f9d6f', 2.2]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - (A + 8) * ax, cy - (A + 8) * ay); g.lineTo(cx + (A + 8) * ax, cy + (A + 8) * ay); g.stroke(); }
+  if (self) { for (const [col, lw] of [['rgba(20,16,12,.55)', 4], ['#f0c44c', 2]]) { g.setLineDash([6, 5]); g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - A - 8, cy); g.lineTo(cx + A + 8, cy); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(cx + A * q, cy, 10, 0, TAU); g.stroke(); } }
+  g.save(); g.translate(bx, by + 5); g.scale(1, 0.62); const sh = g.createRadialGradient(0, 0, 3, 0, 0, 30); sh.addColorStop(0, rgba(T.deep, 0.62)); sh.addColorStop(0.6, rgba(T.deep, 0.22)); sh.addColorStop(1, rgba(T.deep, 0)); g.fillStyle = sh; g.fillRect(-30, -30, 60, 60); g.restore();
+  g.strokeStyle = rgba(T.light, 0.55); g.lineWidth = 1.2; g.beginPath(); g.ellipse(bx, by + 4, 20, 12.5, 0, 0.15, Math.PI - 0.15); g.stroke();
+  g.globalCompositeOperation = 'lighter'; glow(g, bx, by, 52 + 24 * clamp(felt / 1.2, 0, 1), 0.8 * clamp(felt / 1.2, 0, 1)); g.globalCompositeOperation = 'source-over';
+  ripples(g, bx, by - 6, felt * 3, t);
+  g.restore();
+  /* foam tip on its rod */
+  g.strokeStyle = '#0c0e11'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx + 5, by - 9); g.lineTo(bx + 132, by - 196); g.stroke();
+  g.strokeStyle = '#aab3bd'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(bx + 5, by - 9); g.lineTo(bx + 132, by - 196); g.stroke();
+  const fm = g.createRadialGradient(bx - 4, by - 9, 2, bx, by - 4, 17); fm.addColorStop(0, '#fbf5e6'); fm.addColorStop(0.7, '#e2d6bb'); fm.addColorStop(1, '#b3a583');
+  g.fillStyle = fm; g.beginPath(); g.ellipse(bx, by - 4, 15, 13, -0.2, 0, TAU); g.fill(); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; g.stroke();
+  g.fillStyle = 'rgba(120,105,70,.35)'; for (let k = 0; k < 9; k++) { const a = k * 2.4, rr = 4 + (k * 37 % 9); g.beginPath(); g.arc(bx + rr * Math.cos(a), by - 4 + rr * 0.8 * Math.sin(a), 0.9, 0, TAU); g.fill(); }
+  /* the hand that moves: a handle on a rail */
+  g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 3; g.beginPath(); g.moveTo(36, 362); g.lineTo(150, 362); g.stroke();
+  const hx = 93 + (self ? A * q : 0); const hg = g.createLinearGradient(0, 342, 0, 382); hg.addColorStop(0, '#eef1f4'); hg.addColorStop(1, '#8f98a2'); g.fillStyle = hg; g.beginPath(); g.roundRect(hx - 9, 342, 18, 40, 4); g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1; g.stroke();
+  return [[30, 398, self ? 'moved by the other hand' : 'at rest: the robot moves', 'left'], [474, 84, 'foam tip on a robot arm', 'right']];
+}
+
+/* journal-style traces */
+function tracePanel(g, box, title, legend, yMin, yMax, series, opts) {
+  const { x, y, w, h } = box; g.font = '500 10.5px ui-sans-serif,system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  let lx = x + 4, row = 0; const place = legend.map(([name]) => { const wd = 15 + g.measureText(name).width + 9; if (lx + wd - 9 > x + w && lx > x + 4) { lx = x + 4; row++; } const at = [lx, row]; lx += wd; return at; });
+  const px = x + 30, pw = w - 40, py = y + 30 + row * 13, ph = h - 40 - row * 13;
+  legend.forEach(([name, col, dash], i) => { const ax = place[i][0], ay = y + 22 + place[i][1] * 13; g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + 12, ay); g.stroke(); g.setLineDash([]); g.fillStyle = COL.soft; g.fillText(name, ax + 15, ay + 3.5); });
+  g.font = '600 10.5px ui-sans-serif,system-ui,sans-serif'; g.fillStyle = COL.ink; g.fillText(title.toUpperCase(), x + 4, y + 12);
+  g.strokeStyle = COL.line; g.lineWidth = 1; g.strokeRect(px + 0.5, py + 0.5, pw, ph);
+  const Y = v => py + ph - (v - yMin) / (yMax - yMin) * ph;
+  if (yMin < 0) { g.beginPath(); g.moveTo(px, Math.round(Y(0)) + 0.5); g.lineTo(px + pw, Math.round(Y(0)) + 0.5); g.stroke(); }
+  g.fillStyle = COL.soft; g.font = '500 9.5px ui-monospace,Menlo,monospace'; g.textAlign = 'right'; g.fillText(f1(yMax), px - 4, py + 8); g.fillText(f1(yMin), px - 4, py + ph);
+  if (opts && opts.hidden) { g.textAlign = 'center'; g.font = '500 11.5px ui-sans-serif,system-ui,sans-serif'; g.fillText(opts.hidden, px + pw / 2, py + ph / 2 + 4); return; }
+  g.save(); g.beginPath(); g.rect(px, py - 2, pw, ph + 4); g.clip();
+  if (opts && opts.level != null) { g.setLineDash([2, 4]); g.strokeStyle = opts.levelCol || COL.gold; g.lineWidth = 1.3; g.beginPath(); g.moveTo(px, Y(opts.level)); g.lineTo(px + pw, Y(opts.level)); g.stroke(); g.setLineDash([]); }
+  for (const s of series) { g.strokeStyle = s.col; g.lineWidth = s.lw || 1.7; g.setLineDash(s.dash || []); g.beginPath(); const n = s.n; for (let k = 0; k < n; k++) { const X = px + pw * (1 - (n - 1 - k) / (NB - 1)), v = clamp(s.at(k), yMin - 0.2 * (yMax - yMin), yMax + 0.2 * (yMax - yMin)); k ? g.lineTo(X, Y(v)) : g.moveTo(X, Y(v)); } g.stroke(); }
+  g.setLineDash([]); g.restore();
+}
+let yA = 3, yB = 0.6, yC = 2;
+function drawTraces(g, box) {
+  const np = stacked ? 2 : 3, gap = 6, h = (box.h - (np - 1) * gap) / np, b = k => ({ x: box.x, y: box.y + (stacked && k === 2 ? 1 : k) * (h + gap), w: box.w, h });
+  if (ui.scene === 'palm') {
+    const w = TAU * sim.p.tickleFreq, self = ui.who === 'self', d = self ? ui.delay / 1000 : 0, th = self ? ui.rot * Math.PI / 180 : 0, rate = M.tickleRating(ui.delay / 1000, ui.rot, sim.p, !self), cc = rate.c;
+    const tAt = k => ui.tT - (NB - 1 - k) / 60, pred = k => self ? Math.sin(w * tAt(k)) : 0, act = k => Math.sin(w * (tAt(k) - d));
+    tracePanel(g, b(0), 'Stroke across the palm', [['predicted', COL.gold], ['actual, along', COL.green], ['actual, across', COL.green, [3, 3]]], -1.2, 1.2,
+      [{ col: COL.gold, n: NB, at: pred }, { col: COL.green, n: NB, at: k => Math.cos(th) * act(k) }, { col: COL.green, n: NB, dash: [3, 3], at: k => Math.sin(th) * act(k) }]);
+    if (!stacked) tracePanel(g, b(1), 'Part the prediction does not explain', [['actual − c × predicted', COL.acc]], 0, 1.2, [{ col: COL.acc, n: NB, at: k => Math.hypot(Math.cos(th) * act(k) - cc * pred(k), Math.sin(th) * act(k)) }]);
+    const ext = M.tickleRating(0, 0, sim.p, true).rating;
+    tracePanel(g, b(2), 'Tickle rating', [['rating', COL.felt], ['externally produced', COL.grey, [2, 4]]], 0, Math.max(1.2, ext * 1.25), [{ col: COL.felt, n: NB, lw: 2.2, at: () => rate.rating }], { level: ext, levelCol: COL.grey });
+    return;
+  }
+  const n = buf.n, at = key => k => buf[key][(buf.i - n + k + NB) % NB]; let mA = 1, mB = 0.2, mC = 0.6;
+  for (let k = 0; k < n; k++) { const j = (buf.i - n + k + NB) % NB; mA = Math.max(mA, buf.x[j] + buf.ext[j], buf.eta[j], buf.mui[j]); mB = Math.max(mB, Math.abs(buf.ep[j]), Math.abs(buf.es[j])); mC = Math.max(mC, buf.felt[j]); }
+  if (ui.mem) mC = Math.max(mC, ui.mem);
+  yA += (Math.ceil(mA * 1.15 * 2) / 2 - yA) * 0.2; yB += (Math.ceil(mB * 1.2 * 5) / 5 - yB) * 0.2; yC += (Math.ceil(mC * 1.2 * 2) / 2 - yC) * 0.2;
+  tracePanel(g, b(0), 'Force on the fingertip (N)', [['intended η', COL.gold], ['belief μᵢ', COL.blue], ['exerted x', COL.green], ['outside', COL.grey, [4, 3]], ['μₑ', COL.blue, [2, 3]]], Math.min(-0.3, -0.12 * yA), yA,
+    [{ col: COL.grey, n, dash: [4, 3], at: at('ext') }, { col: COL.gold, n, at: at('eta') }, { col: COL.blue, n, dash: [2, 3], lw: 1.4, at: at('mue') }, { col: COL.blue, n, at: at('mui') }, { col: COL.green, n, lw: 2, at: at('x') }], ui.blind ? { hidden: 'Forces are hidden until you answer' } : null);
+  if (!stacked) tracePanel(g, b(1), 'Prediction errors (N)', [['proprioceptive εₚ', COL.acc], ['touch εₛ', COL.acc2, [3, 3]]], -yB, yB, [{ col: COL.acc2, n, dash: [3, 3], at: at('es') }, { col: COL.acc, n, at: at('ep') }], ui.blind ? { hidden: 'Hidden until you answer' } : null);
+  tracePanel(g, b(2), 'Felt intensity p (N)', ui.mem ? [['felt', COL.felt], ['remembered', COL.gold, [2, 4]]] : [['felt', COL.felt]], 0, yC, [{ col: COL.felt, n, lw: 2.2, at: at('felt') }], ui.mem ? { level: ui.mem } : null);
+}
+function drawStage(t) {
+  const g = c; g.setTransform(dpr, 0, 0, dpr, 0, 0); const W = cssW, H = cssH;
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#11141a'); bg.addColorStop(1, '#0a0c0f'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const ill = stacked ? { x: 0, y: 0, w: W, h: W * 0.62 } : { x: 0, y: 0, w: W * 0.57, h: H - 34 };
+  const tr = stacked ? { x: 6, y: ill.h + 6, w: W - 12, h: H - ill.h - 12 } : { x: ill.w + 4, y: 12, w: W - ill.w - 16, h: H - 22 };
+  const barH = stacked ? 0 : 76, s = Math.min(ill.w / 470, (ill.h - barH) / 396), ox = ill.x + (ill.w - 470 * s) / 2 - 6 * s, oy = ill.y + Math.max(0, (ill.h - barH - 396 * s) * 0.5) - 4 * s;
+  g.save(); g.beginPath(); g.rect(ill.x, ill.y, ill.w, stacked ? ill.h : H); g.clip();
+  const pool = g.createRadialGradient(ox + 200 * s, oy + 250 * s, 10, ox + 200 * s, oy + 250 * s, 330 * s); pool.addColorStop(0, 'rgba(255,236,210,.075)'); pool.addColorStop(1, 'rgba(255,236,210,0)'); g.fillStyle = pool; g.fillRect(ill.x, ill.y, ill.w, H);
+  g.translate(ox, oy); g.scale(s, s);
+  const labels = ui.scene === 'palm' ? drawPalmScene(g, t) : drawFingerScene(g, t);
+  g.restore();
+  g.font = `500 ${stacked ? 10 : 11}px ui-sans-serif,system-ui,sans-serif`; g.textBaseline = 'alphabetic';
+  for (const [lx, ly, text, align, col] of labels) { g.textAlign = align; g.fillStyle = col || COL.soft; g.fillText(text, clamp(ox + lx * s, 4, ill.w - 4), oy + ly * s); }
+  /* gentle bars under the bench: no numbers (on a narrow screen the traces below do this job) */
+  if (!stacked) { const palm = ui.scene === 'palm', bx = ill.x + 18, bw = Math.min(ill.w - 36, 380), by = ill.y + ill.h - barH + 16;
+    const rows = palm ? [['tickle rating', M.tickleRating(ui.delay / 1000, ui.rot, sim.p, ui.who !== 'self').rating / 1.2, COL.felt, M.tickleRating(0, 0, sim.p, true).rating / 1.2, 'robot']]
+      : [['force on the fingertip', ui.blind ? null : (sim.x + sim.ext) / 6, COL.green, null], ['felt intensity', sim.felt / 6, COL.felt, ui.mem ? ui.mem / 6 : null, 'remembered']];
+    g.font = '500 10.5px ui-sans-serif,system-ui,sans-serif'; g.textBaseline = 'alphabetic';
+    rows.forEach(([name, v, col, tick, tickName], i) => { const y = by + i * 24; g.textAlign = 'left'; g.fillStyle = COL.soft; g.fillText(v == null ? name + ': hidden until you answer' : name, bx, y - 4); g.fillStyle = 'rgba(255,255,255,.09)'; g.fillRect(bx, y, bw, 5);
+      if (v != null) { g.fillStyle = col; g.globalAlpha = 0.9; g.fillRect(bx, y, bw * clamp(v, 0, 1), 5); g.globalAlpha = 1; }
+      if (tick != null) { const tx = bx + bw * clamp(tick, 0, 1); g.fillStyle = COL.gold; g.fillRect(tx - 1, y - 4, 2, 13); g.textAlign = tx > bx + bw - 70 ? 'right' : 'left'; g.fillText(tickName, tx + (tx > bx + bw - 70 ? -5 : 5), y + 16); } }); }
+  if (!stacked) { g.strokeStyle = COL.line; g.lineWidth = 1; g.beginPath(); g.moveTo(Math.round(ill.w) + 0.5, 12); g.lineTo(Math.round(ill.w) + 0.5, H - 12); g.stroke(); }
+  drawTraces(g, tr);
+}
+
+/* ════════ the figure in the panel ════════ */
+const fig = $('fig'), fc = fig.getContext('2d'); let FW = 360; const FH = 270; let K = {};
+function readColours() { const cs = getComputedStyle(document.documentElement); for (const k of ['ink', 'text', 'soft', 'faint', 'line', 'accent', 'accent-deep', 'gold', 'blue', 'green', 'violet', 'card', 'wash']) K[k] = cs.getPropertyValue('--' + k).trim(); }
+function resizeFig() { const w = fig.clientWidth || 360, d = Math.min(2, window.devicePixelRatio || 1); FW = w; fig.width = Math.round(w * d); fig.height = Math.round(FH * d); fig.style.height = FH + 'px'; fc.setTransform(d, 0, 0, d, 0, 0); }
+const SANS = 'ui-sans-serif,system-ui,sans-serif', MONO = 'ui-monospace,Menlo,monospace';
+function axes(box, o) {
+  const g = fc, X = v => box.x + (v - o.x0) / (o.x1 - o.x0) * box.w, Y = v => box.y + box.h - (v - o.y0) / (o.y1 - o.y0) * box.h;
+  g.strokeStyle = K.line; g.lineWidth = 1; g.fillStyle = K.soft; g.font = '500 10px ' + MONO;
+  g.textAlign = 'center'; g.textBaseline = 'top'; for (const v of o.xt) { g.beginPath(); g.moveTo(Math.round(X(v)) + 0.5, box.y); g.lineTo(Math.round(X(v)) + 0.5, box.y + box.h + 3); g.stroke(); g.fillText(String(v).replace('-', '−'), X(v), box.y + box.h + 5); }
+  g.textAlign = 'right'; g.textBaseline = 'middle'; for (const v of o.yt) { g.beginPath(); g.moveTo(box.x - 3, Math.round(Y(v)) + 0.5); g.lineTo(box.x + box.w, Math.round(Y(v)) + 0.5); g.stroke(); g.fillText(String(v).replace('-', '−'), box.x - 6, Y(v)); }
+  g.strokeStyle = K.soft; g.strokeRect(box.x + 0.5, box.y + 0.5, box.w, box.h);
+  g.font = '500 11px ' + SANS; g.fillStyle = K.soft; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; if (o.xl) g.fillText(o.xl, box.x + box.w / 2, box.y + box.h + 30);
+  if (o.yl) { g.textAlign = 'left'; g.fillText(o.yl, box.x - 26, box.y - 9); }
+  return { X, Y };
+}
+function line(pts, col, lw, dash) { const g = fc; g.strokeStyle = col; g.lineWidth = lw || 2; g.setLineDash(dash || []); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]); }
+function dot(x, y, col, r, hollow) { const g = fc; g.beginPath(); g.arc(x, y, r || 3.5, 0, TAU); if (hollow) { g.fillStyle = K.card; g.fill(); g.strokeStyle = col; g.lineWidth = 1.8; g.stroke(); } else { g.fillStyle = col; g.fill(); } }
+function label(t, x, y, col, align) { const g = fc; g.font = '600 11px ' + SANS; g.fillStyle = col; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(t, x, y); }
+const cache = {}; function memo(name, fn) { const key = name + JSON.stringify(sim.p) + ui.etaF + '|' + ui.Tpress; if (!cache[name] || cache[name].key !== key) cache[name] = { key, v: fn() }; return cache[name].v; }
+
+const FIG = {
+  task() {
+    const g = fc, t = ui.task, x0 = 16, w = FW - 32, max = 4;
+    label('FELT INTENSITY (THE GLOW)', x0, 22, K.soft);
+    g.fillStyle = K.wash; g.fillRect(x0, 34, w, 16); g.fillStyle = K.gold; g.globalAlpha = 0.85; g.fillRect(x0, 34, w * clamp(sim.felt / max, 0, 1), 16); g.globalAlpha = 1;
+    const mem = t.phase === 'idle' ? ui.mem : t.mem; if (mem) { const mx = x0 + w * clamp(mem / max, 0, 1); g.fillStyle = K.ink; g.fillRect(mx - 1, 28, 2, 28); label('remembered', mx, 68, K.ink, mx > x0 + w - 60 ? 'right' : 'center'); }
+    label('YOUR TRIALS', x0, 98, K.soft);
+    const rows = ui.trials.slice(-4); g.font = '500 11.5px ' + MONO;
+    if (!rows.length) { g.font = '400 13px ' + SANS; g.fillStyle = K.soft; g.textAlign = 'left'; g.fillText(t.phase === 'match' ? 'The true force is hidden until you answer.' : 'None yet. Choose “Feel the target”.', x0, 122); }
+    rows.forEach((r, i) => { const y = 112 + i * 38, sc = w / 7; g.fillStyle = K.wash; g.fillRect(x0, y, w, 9); g.fillRect(x0, y + 12, w, 9);
+      g.fillStyle = K.green; g.fillRect(x0, y, sc * r.target, 9); g.fillStyle = r.cond === 'direct' ? K.accent : K.blue; g.fillRect(x0, y + 12, sc * Math.min(7, r.force), 9);
+      g.font = '500 10.5px ' + MONO; g.fillStyle = K.text; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillText(`target ${f2(r.target)} N`, x0 + w, y + 8.5); g.fillText(`${r.cond} ${f2(r.force)} N`, x0 + w, y + 20.5); });
+    const last = ui.trials[ui.trials.length - 1];
+    return (t.phase === 'match' ? `Match the bar to the tick. Remembered felt intensity <b>${f2(t.mem)}</b> N; felt now <b>${f2(sim.felt)}</b> N.` : last ? `Last trial (${last.cond}): target <b>${f2(last.target)}</b> N, reproduced <b>${f2(last.force)}</b> N, error <b>${f2(last.force - last.target)}</b> N.` : `Felt now <b>${f2(sim.felt)}</b> N.`) + ' Bar: felt intensity from the model, full scale 4 N.';
+  },
+  match() {
+    const cv = memo('match', () => M.matchCurve(sim.p, TARGETS)), box = { x: 40, y: 26, w: FW - 62, h: FH - 66 }, a = axes(box, { x0: 0, x1: 3.2, y0: 0, y1: 6, xt: [0, 1, 2, 3], yt: [0, 2, 4, 6], xl: 'target force (N)', yl: 'reproduced force (N): model output' });
+    line([[a.X(0), a.Y(0)], [a.X(3.2), a.Y(3.2)]], K.faint, 1, [3, 3]);
+    line(cv.rows.map(r => [a.X(r.target), a.Y(r.slider)]), K.green, 2); line(cv.rows.map(r => [a.X(r.target), a.Y(r.direct)]), K.accent, 2);
+    cv.rows.forEach(r => { dot(a.X(r.target), a.Y(r.direct), K.accent, 2.6); dot(a.X(r.target), a.Y(r.slider), K.green, 2.6); });
+    const e = cv.rows[cv.rows.length - 1]; label('direct', a.X(e.target) + 6, a.Y(e.direct) + 4, K['accent-deep']); label('slider', a.X(e.target) + 6, a.Y(e.slider) + 10, K.green);
+    ui.agentTrials.forEach(r => dot(a.X(r.target), a.Y(Math.min(6, r.force)), K.ink, 3));
+    ui.trials.forEach(r => dot(a.X(r.target), a.Y(Math.min(6, r.force)), r.cond === 'direct' ? K.accent : K.green, 4.5, true));
+    drawn.slope = cv.direct.slope.toFixed(2); drawn.intercept = cv.direct.intercept.toFixed(2);
+    return `Model, direct: <b>${f2(cv.direct.slope)}</b> × target + <b>${f2(cv.direct.intercept)}</b> N. Slider: <b>${f2(cv.slider.slope)}</b> × target + <b>${f2(cv.slider.intercept)}</b> N. Published difference, direct against joystick: slope +49%, intercept +0.53 N. Black dots: agent trials on the stage (${ui.agentTrials.length}). Open circles: yours (${ui.trials.length}).`;
+  },
+  graph() {
+    const g = fc, e = sim.F.err, P = sim.P, cx1 = FW * 0.3, cx2 = FW * 0.72, y1 = 58, y2 = 176;
+    const node = (x, y, name, val, col) => { g.fillStyle = K.card; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 25, 0, TAU); g.fill(); g.stroke(); g.fillStyle = K.ink; g.font = 'italic 400 15px Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(name, x, y - 1); g.font = '500 10.5px ' + MONO; g.fillStyle = K.text; g.fillText(val, x, y + 13); };
+    const edge = (xa, ya, xb, yb, err, prec, lab, side) => { const wgt = clamp(Math.abs(prec * err) / 40, 0, 1); g.strokeStyle = K.soft; g.lineWidth = 1; g.beginPath(); g.moveTo(xa, ya + 25); g.lineTo(xb, yb - 25); g.stroke(); g.strokeStyle = K.accent; g.lineWidth = 1 + 6 * wgt; g.globalAlpha = 0.25 + 0.75 * wgt; g.beginPath(); g.moveTo(xa, ya + 25); g.lineTo(xb, yb - 25); g.stroke(); g.globalAlpha = 1;
+      g.font = '500 10.5px ' + MONO; g.fillStyle = K['accent-deep']; g.textAlign = side; if (lab) g.fillText(lab + ' ' + f2(err), (xa + xb) / 2 + (side === 'left' ? 8 : -8), (ya + yb) / 2 + 3); };
+    edge(cx1, y1, cx1, y2, e.p, P.Pp, 'εₚ', 'right'); edge(cx1, y1, cx2, y2, e.s, P.Ps, 'εₛ', 'left'); edge(cx2, y1, cx2, y2, e.s, P.Ps, null, 'left');
+    node(cx1, y1, 'μᵢ', f2(sim.mu[0]), K.blue); node(cx2, y1, 'μₑ', f2(sim.mu[1]), K.blue); node(cx1, y2, 'yₚ', f2(sim.y[0]), K.green); node(cx2, y2, 'yₛ', f2(sim.y[1]), K.green);
+    label('own force, prior η = ' + f2(sim.eta), cx1, 20, K.gold, 'center'); label('outside force, prior 0', cx2, 20, K.gold, 'center');
+    label('proprioception', cx1, y2 + 42, K.green, 'center'); label('touch', cx2, y2 + 42, K.green, 'center');
+    g.strokeStyle = K.violet; g.lineWidth = 1.6; g.beginPath(); g.moveTo(cx1 - 25, y2); g.bezierCurveTo(cx1 - 70, y2, cx1 - 70, y2 + 62, cx1 - 6, y2 + 62); g.stroke(); g.fillStyle = K.violet; g.beginPath(); g.moveTo(cx1 - 2, y2 + 62); g.lineTo(cx1 - 10, y2 + 57); g.lineTo(cx1 - 10, y2 + 67); g.fill();
+    label('reflex: da/dt = ' + f2(sim.da) + ' N/s', cx1 + 4, y2 + 66, K.violet);
+    return `Sensory precision Π<sub>p</sub> = Π<sub>s</sub> = <b>${fx(P.Pp, P.Pp < 10 ? 2 : 0)}</b>; prior Π<sub>i</sub> = <b>${fx(P.Pi, 0)}</b>, Π<sub>e</sub> = <b>${f2(P.Pe)}</b> N⁻². Red lines thicken with precision × error. F = <b>${f2(sim.F.F)}</b> nats.`;
+  },
+  move() {
+    const eta = ui.etaF, T = ui.Tpress, sweep = memo('move', () => { const r = []; for (let gm = -4; gm <= 8.001; gm += 0.5) { const p = Object.assign({}, sim.p, { gamma: gm }), tr = M.pressTrial(p, eta, T); r.push({ ln: tr.lnRatio, frac: tr.frac, an: M.pressAnalytic(eta, T, p).x / eta }); } return r; });
+    const lo = Math.floor(Math.min(...sweep.map(r => r.ln))), hi = Math.ceil(Math.max(...sweep.map(r => r.ln))), box = { x: 40, y: 26, w: FW - 58, h: FH - 66 }, xt = []; for (let v = lo; v <= hi; v += 2) xt.push(v);
+    const a = axes(box, { x0: lo, x1: hi, y0: 0, y1: 1.05, xt, yt: [0, 0.5, 1], xl: '← attenuated    ln(sensory ÷ prior precision)    attended →', yl: `force achieved ÷ intended, after ${f1(T)} s` });
+    if (lo < 0 && hi > 0) { line([[a.X(0), box.y], [a.X(0), box.y + box.h]], K.violet, 1.2, [4, 3]); label('balance', a.X(0) + 4, box.y + 12, K.violet); }
+    line(sweep.map(r => [a.X(r.ln), a.Y(r.an)]), K.gold, 2); sweep.forEach(r => dot(a.X(r.ln), a.Y(r.frac), K.green, 2.6));
+    const now = M.precisions(sim.p, eta), an = M.pressAnalytic(eta, T, sim.p), sm = M.pressTrial(sim.p, eta, T);
+    line([[a.X(clamp(now.lnRatio, lo, hi)), box.y], [a.X(clamp(now.lnRatio, lo, hi)), box.y + box.h]], K.ink, 1);
+    ui.moves.forEach(mv => dot(a.X(clamp(mv.ln, lo, hi)), a.Y(clamp(mv.frac, 0, 1.05)), K.accent, 4.5, true));
+    return `γ = <b>${f2(sim.p.gamma)}</b>: ln ratio <b>${f2(now.lnRatio)}</b>, weight on the intention w = <b>${f3(an.w)}</b>. Achieved ÷ intended: analytic <b>${f2(an.x / eta)}</b> (gold line), simulated <b>${f2(sm.frac)}</b> (green dots)` + (ui.achieved ? `, your last press on the stage <b>${f2(ui.achieved.x / ui.achieved.eta)}</b> (open circle).` : '. Press to add a point.');
+  },
+  felt() {
+    const pts = memo('felt', () => { const r = []; for (let f = 0; f <= 4.001; f += 0.1) r.push([f, M.perceivedExternal(f, sim.p), M.perceivedSelf(f, sim.p)]); return r; });
+    const box = { x: 40, y: 26, w: FW - 62, h: FH - 66 }, a = axes(box, { x0: 0, x1: 4, y0: 0, y1: 4, xt: [0, 1, 2, 3, 4], yt: [0, 1, 2, 3, 4], xl: 'force on the fingertip (N)', yl: 'felt intensity p (N): model output' });
+    line([[a.X(0), a.Y(0)], [a.X(4), a.Y(4)]], K.faint, 1, [3, 3]); line(pts.map(r => [a.X(r[0]), a.Y(r[1])]), K.green, 2); line(pts.map(r => [a.X(r[0]), a.Y(r[2])]), K.blue, 2);
+    label('from outside', a.X(2.2), a.Y(2.2) - 18, K.green, 'right'); label('self-generated', a.X(4) - 4, a.Y(pts[pts.length - 1][2]) + 16, K.blue, 'right');
+    const f = ui.etaF, po = M.perceivedExternal(f, sim.p), ps = M.perceivedSelf(f, sim.p); dot(a.X(f), a.Y(po), K.green, 4); dot(a.X(f), a.Y(ps), K.blue, 4);
+    if (ui.cmp) { dot(a.X(ui.cmp.force), a.Y(ui.cmp.other), K.green, 5, true); dot(a.X(ui.cmp.x), a.Y(ui.cmp.self), K.blue, 5, true); }
+    return `At <b>${f2(f)}</b> N: felt <b>${f2(po)}</b> N from outside, <b>${f2(ps)}</b> N when self-generated; ratio <b>${po > 0 ? f2(ps / po) : '—'}</b>. ` + (ui.cmp ? `Measured on the stage (open circles): <b>${f2(ui.cmp.other)}</b> and <b>${f2(ui.cmp.self)}</b> N.` : 'Published: reduced by about a half (Shergill et al. 2003).');
+  },
+  turns() {
+    const e = memo('turns', () => M.escalate(sim.p, 0.25, 8)), top = Math.max(4, Math.ceil(e.forces[8] / 2) * 2), box = { x: 40, y: 26, w: FW - 58, h: FH - 66 };
+    const a = axes(box, { x0: -0.5, x1: 8.5, y0: 0, y1: top, xt: [0, 2, 4, 6, 8], yt: [0, top / 2, top], xl: 'turn', yl: 'force returned (N): two model agents' });
+    line(e.forces.map((f, i) => [a.X(i), a.Y(f)]), K.soft, 1.2); e.forces.forEach((f, i) => i === 0 ? (fc.fillStyle = K.card, fc.strokeStyle = K.ink, fc.lineWidth = 1.5, fc.fillRect(a.X(0) - 4, a.Y(f) - 4, 8, 8), fc.strokeRect(a.X(0) - 4, a.Y(f) - 4, 8, 8)) : dot(a.X(i), a.Y(f), K.accent, 4.5, i % 2 === 0));
+    label('machine starts: 0.25 N', a.X(0) + 9, a.Y(e.forces[0]) - 8, K.soft); label('agent A filled, agent B open', box.x + 6, box.y + 14, K['accent-deep']);
+    drawn.growth = e.growth.toFixed(2);
+    return `Each agent returns the force that feels the same as the one received. After eight turns: <b>${f2(e.forces[8])}</b> N, up <b>${f2(e.increase)}</b> N; growth factor per exchange <b>${f2(e.growth)}</b> (geometric mean). Published: up 3.2 N, 38% per turn (Shergill et al. 2003).`;
+  },
+  tickle() {
+    const p = sim.p, ext = M.tickleRating(0, 0, p, true).rating, top = Math.max(1.2, Math.ceil(ext * 1.2 * 5) / 5), half = (FW - 70) / 2;
+    const b1 = { x: 36, y: 26, w: half, h: FH - 66 }, b2 = { x: 36 + half + 22, y: 26, w: half, h: FH - 66 };
+    const a1 = axes(b1, { x0: 0, x1: 300, y0: 0, y1: top, xt: [0, 100, 200, 300], yt: [0, top / 2, top], xl: 'delay (ms)', yl: 'tickle rating: model output' }), a2 = axes(b2, { x0: 0, x1: 90, y0: 0, y1: top, xt: [0, 30, 60, 90], yt: [], xl: 'rotation (°)' });
+    const dl = memo('tkd' + ui.rot, () => { const r = []; for (let d = 0; d <= 300; d += 10) r.push([d, M.tickleRating(d / 1000, ui.rot, p).rating]); return r; }), rl = memo('tkr' + ui.delay, () => { const r = []; for (let t = 0; t <= 90; t += 3) r.push([t, M.tickleRating(ui.delay / 1000, t, p).rating]); return r; });
+    for (const [a, b] of [[a1, b1], [a2, b2]]) line([[b.x, a.Y(ext)], [b.x + b.w, a.Y(ext)]], K.green, 1.3, [3, 3]);
+    label('robot', b2.x + b2.w - 3, a2.Y(ext) - 5, K.green, 'right');
+    line(dl.map(r => [a1.X(r[0]), a1.Y(r[1])]), K.blue, 2); line(rl.map(r => [a2.X(r[0]), a2.Y(r[1])]), K.blue, 2);
+    const self = ui.who === 'self', now = M.tickleRating(ui.delay / 1000, ui.rot, p, !self);
+    if (self) { dot(a1.X(ui.delay), a1.Y(now.rating), K.blue, 4.5); dot(a2.X(ui.rot), a2.Y(now.rating), K.blue, 4.5); }
+    return `${self ? `Your stroke, delay <b>${ui.delay}</b> ms, rotation <b>${ui.rot}</b>°: the prediction explains c = <b>${f2(now.c)}</b> of it` : 'Robot stroke: nothing is predicted, c = <b>0.00</b>'}; rating <b>${f2(now.rating)}</b>; externally produced <b>${f2(ext)}</b>. Published: the rating rose significantly with delay and with rotation (Blakemore et al. 1999).`;
+  },
+  post() {
+    const top = Math.max(2, Math.ceil(ui.etaF * 1.4)), box = { x: 44, y: 26, w: FW - 62, h: FH - 66 }, a = axes(box, { x0: -0.5, x1: top, y0: -1.5, y1: 1.5, xt: [0, top / 2, top], yt: [-1, 0, 1], xl: 'own force vᵢ (N)', yl: 'outside force vₑ (N)' });
+    const g = fc; g.save(); g.beginPath(); g.rect(box.x, box.y, box.w, box.h); g.clip();
+    const ell = (mean, cov, fill, stroke) => { const tr = cov[0][0] + cov[1][1], dd = Math.sqrt((cov[0][0] - cov[1][1]) ** 2 + 4 * cov[0][1] ** 2), l1 = (tr + dd) / 2, l2 = (tr - dd) / 2, ang = 0.5 * Math.atan2(2 * cov[0][1], cov[0][0] - cov[1][1]), k = Math.sqrt(4.605);
+      g.beginPath(); for (let i = 0; i <= 72; i++) { const t = i / 72 * TAU, u = k * Math.sqrt(l1) * Math.cos(t), v = k * Math.sqrt(Math.max(l2, 0)) * Math.sin(t), x = mean[0] + u * Math.cos(ang) - v * Math.sin(ang), y = mean[1] + u * Math.sin(ang) + v * Math.cos(ang); i ? g.lineTo(a.X(x), a.Y(y)) : g.moveTo(a.X(x), a.Y(y)); }
+      g.closePath(); if (fill) { g.globalAlpha = 0.22; g.fillStyle = fill; g.fill(); g.globalAlpha = 1; } g.strokeStyle = stroke; g.lineWidth = 1.6; g.stroke(); };
+    line([[box.x, a.Y(0)], [box.x + box.w, a.Y(0)]], K.faint, 1, [3, 3]);
+    const sn = ui.achieved && ui.achieved.snap;
+    if (sn) { g.setLineDash([4, 3]); ell(sn.mean, sn.cov, null, K.accent); g.setLineDash([]); dot(a.X(sn.mean[0]), a.Y(sn.mean[1]), K.accent, 3); g.strokeStyle = K.green; g.lineWidth = 1.5; const tx = a.X(sn.truth[0]), ty = a.Y(sn.truth[1]); g.save(); g.strokeStyle = K.accent; g.lineWidth = 1; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(tx, ty); g.lineTo(a.X(sn.mean[0]), a.Y(sn.mean[1])); g.stroke(); g.restore(); g.beginPath(); g.moveTo(tx - 4, ty - 4); g.lineTo(tx + 4, ty + 4); g.moveTo(tx - 4, ty + 4); g.lineTo(tx + 4, ty - 4); g.stroke(); }
+    ell(sim.mu, sim.post.cov, K.blue, K.blue); dot(a.X(sim.mu[0]), a.Y(sim.mu[1]), K.blue, 3.5);
+    g.strokeStyle = K.green; g.lineWidth = 2; const tx = a.X(sim.x), ty = a.Y(sim.ext); g.beginPath(); g.moveTo(tx - 5, ty - 5); g.lineTo(tx + 5, ty + 5); g.moveTo(tx - 5, ty + 5); g.lineTo(tx + 5, ty - 5); g.stroke();
+    g.restore(); label('belief now, 90% region', box.x + 6, box.y + 14, K.blue); label('× true forces', box.x + 6, box.y + 28, K.green); if (sn) label('- - last press, largest inferred outside force', box.x + 6, box.y + box.h - 7, K['accent-deep']);
+    const sd = Math.sqrt(sim.post.cov[1][1]);
+    return `Now: μ<sub>e</sub> = <b>${f2(sim.mu[1])}</b> N, posterior sd <b>${f2(sd)}</b> N. ` + (ui.achieved ? `Last press: the agent reached <b>${Math.round(100 * ui.achieved.x / ui.achieved.eta)}</b>% of its intention; at most it inferred an outside force of <b>${f2(ui.achieved.minMuE)}</b> N, <b>${f1(ui.achieved.z)}</b> sd from zero, ${ui.achieved.z > M.Z90 ? 'outside' : 'inside'} its 90% interval. No outside force was acting.` : 'Press to see what the agent infers while it moves.') + ` Overshoot at a 1.5 N target: <b>${f2(M.matchDirect(1.5, sim.p) - 1.5)}</b> N.`;
+  }
+};
+function drawFig() {
+  fc.clearRect(0, 0, FW, FH); const html = FIG[ui.fig](); if ($('figlive').innerHTML !== html) $('figlive').innerHTML = html;
+  fig.setAttribute('aria-label', 'Figure. ' + $('figlive').textContent);
+}
+
+/* ════════ controls and read-outs ════════ */
+const STEPFIG = ['', 'task', 'match', 'graph', 'move', 'felt', 'tickle', 'post', 'felt'];
+function syncControls() {
+  const s = ui.step, t = ui.task;
+  document.querySelectorAll('#stepcontrols [data-steps]').forEach(el => { el.hidden = !el.dataset.steps.split(' ').includes(String(s)); });
+  $('directbtns').hidden = s !== 1 || ui.cond !== 'direct'; $('motorfield').hidden = !(s === 8 || (s === 1 && ui.cond === 'slider'));
+  $('condDirect').setAttribute('aria-pressed', ui.cond === 'direct'); $('condSlider').setAttribute('aria-pressed', ui.cond === 'slider');
+  const matching = t.phase === 'match'; $('same').disabled = !matching; $('press').disabled = s === 1 && !matching; $('ease').disabled = s === 1 && !matching; $('motor').disabled = s === 1 && !matching;
+  $('condDirect').disabled = $('condSlider').disabled = t.phase === 'target' || matching;
+  $('whoSelf').setAttribute('aria-pressed', ui.who === 'self'); $('whoRobot').setAttribute('aria-pressed', ui.who === 'robot'); $('delay').disabled = $('rot').disabled = ui.who !== 'self';
+  $('noise').setAttribute('aria-pressed', sim.noiseOn); $('scene').setAttribute('aria-pressed', ui.scene === 'palm'); $('scene').textContent = ui.scene === 'palm' ? 'Show the finger' : 'Show the palm';
+  $('play').textContent = ui.paused ? 'Play' : 'Pause'; $('free').setAttribute('aria-pressed', s === 8);
+  $('back').disabled = s === 1; $('next').disabled = s === 8; $('figsel').value = ui.fig;
+  const out = (id, v) => { $(id + 'Out').textContent = v; };
+  out('etaF', f2(ui.etaF) + ' N'); out('gamma', f2(sim.p.gamma)); out('Tpress', f1(ui.Tpress) + ' s'); out('delay', ui.delay + ' ms'); out('rot', ui.rot + '°');
+  out('lam0', f2(sim.p.lam0)); out('lamI', f2(sim.p.lamI) + (sim.p.comp ? ' + ' + sim.p.comp : '')); out('lamE', f2(sim.p.lamE)); out('reflex', f1(sim.p.reflex) + ' /s');
+  for (const id of ['gamma', 'lam0', 'lamI', 'lamE', 'reflex']) if (document.activeElement !== $(id)) $(id).value = sim.p[id];
+  $('cap').textContent = ui.scene === 'palm' ? 'Glow: the tickle rating from the model, brightest at 1.2. Gold: the predicted stroke. Green: the stroke that arrives.' : 'Glow: felt intensity p from the model, brightest at 4 N. Dent: total force on the fingertip, in proportion.' + (stacked ? '' : ' Bars: full at 6 N.');
+}
+function sync() {
+  const hide = ui.blind && ui.task.phase !== 'idle', P = sim.P, e = sim.F.err, t = sim.F.terms, p = sim.p, palm = ui.scene === 'palm';
+  $('readFinger').hidden = palm; $('readPalm').hidden = !palm;
+  $('rEta').textContent = hide ? 'hidden' : f2(sim.eta); $('rX').textContent = hide ? 'hidden' : f2(sim.x); $('rExt').textContent = hide ? 'hidden' : f2(sim.ext);
+  $('rMu').textContent = hide ? 'hidden' : f2(sim.mu[0]) + ', ' + f2(sim.mu[1]); $('rRatio').textContent = f2(P.lnRatio); $('rF').textContent = hide ? 'hidden' : f2(sim.F.F);
+  if (palm) { const self = ui.who === 'self', r = M.tickleRating(ui.delay / 1000, ui.rot, p, !self), ext = M.tickleRating(0, 0, p, true);
+    $('rS').textContent = f2(p.tickleS); $('rC').textContent = f2(r.c); $('rU').textContent = f2(r.unpredicted); $('rExtRate').textContent = f2(ext.rating); $('lFelt').textContent = 'Tickle rating'; $('rFelt').textContent = f2(r.rating); }
+  else { $('lFelt').textContent = 'Felt intensity p (N)'; $('rFelt').textContent = f2(sim.felt); }
+  /* the mathematics, with the values on the stage now */
+  const pr = v => fx(v, v < 10 ? 2 : (v < 100 ? 1 : 0));
+  const SUBS = { 'ε_p': 'εₚ', 'ε_s': 'εₛ', 'ε_i': 'εᵢ', 'ε_e': 'εₑ', 'μ_i': 'μᵢ', 'μ_e': 'μₑ', 'η_i': 'ηᵢ', 'κ_a': 'κₐ', 'Π_r': 'Πᵣ', 'Π_p': 'Πₚ', 'Π_s': 'Πₛ', 'Π_i': 'Πᵢ', 'σ_s': 'σₛ', 'σ_a': 'σₐ', 'σ_0': 'σ₀', 'Π_y/Πᵢ': 'sensory ÷ prior precision' };
+  const live = (id, str) => { $(id).textContent = str.replace(/[εμηκΠσ]_[a-z0-9]/g, m => SUBS[m] || m).replace('Π_y/Πᵢ', 'sensory ÷ prior precision'); };
+  live('eqErr', `ε_p = ${f3(sim.y[0])} − ${f3(sim.mu[0])} = ${f3(e.p)};  ε_s = ${f3(sim.y[1])} − ${f3(sim.mu[0])} − ${f3(sim.mu[1])} = ${f3(e.s)};  ε_i = ${f3(sim.mu[0])} − ${f3(sim.eta)} = ${f3(e.i)};  ε_e = ${f3(sim.mu[1])} − 0 = ${f3(e.e)}`);
+  live('eqF', `F = ½·${pr(P.Pp)}·(${f3(e.p)})² + ½·${pr(P.Ps)}·(${f3(e.s)})² + ½·${pr(P.Pi)}·(${f3(e.i)})² + ½·${pr(P.Pe)}·(${f3(e.e)})² − ½ ln(${(P.Pp * P.Ps * P.Pi * P.Pe).toPrecision(3)}) + 2 ln 2π = ${f3(t.p)} + ${f3(t.s)} + ${f3(t.i)} + ${f3(t.e)} ${sim.F.lnTerm < 0 ? '− ' + f3(-sim.F.lnTerm) : '+ ' + f3(sim.F.lnTerm)} + ${f3(sim.F.constant)} = ${f2(sim.F.F)} nats`);
+  live('eqMu', `dμ_i/dt = ${f2(p.kappa)}·(${f2(P.Pp * e.p)} + ${f2(P.Ps * e.s)} − ${f2(P.Pi * e.i)}) = ${f2(sim.dmu[0])} N/s;  dμ_e/dt = ${f2(p.kappa)}·(${f2(P.Ps * e.s)} − ${f2(P.Pe * e.e)}) = ${f2(sim.dmu[1])} N/s`);
+  live('eqA', `κ_a = ${(p.reflex / P.Pr).toPrecision(3)}, Π_r = ${pr(P.Pr)}, so κ_a Π_r = ${f1(p.reflex)} per second;  da/dt = −${f1(p.reflex)}·1·(${f3(e.p)}) = ${f2(sim.da)} N/s;  a = x = ${f3(sim.x)} N`);
+  live('eqAtt', `g = max(${f2(sim.eta)}, ${f2(sim.mu[0])}) = ${f2(sim.g)} N: m = ${sim.g > 0 ? `${f2(p.m0)} + ${f2(1 - p.m0)}·tanh(${f2(sim.g)}/${f1(p.fs)})` : '0 (at rest)'} = ${f3(P.m)};  ln Π_p = ln Π_s = ${f2(p.lam0)} − ${f2(p.gamma)}·${f3(P.m)} = ${f2(Math.log(P.Pp))}, Π = ${pr(P.Pp)};  ln Π_i = ${f2(p.lamI + p.comp)};  ln(Π_y/Π_i) = ${f2(P.lnRatio)}`);
+  { const eta = ui.etaF, T = ui.Tpress, Q = M.precisions(p, eta), an = M.pressAnalytic(eta, T, p);
+    live('eqW', `for η_i = ${f2(eta)} N held ${f1(T)} s: w = ${pr(Q.Pi)} / (${pr(Q.Pi)} + ${pr(Q.Pp)} + ${f3(Q.Ps * Q.Pe / (Q.Ps + Q.Pe))}) = ${f3(an.w)};  rate κ_a Π_r w = ${f2(an.rate)} per second;  x(T) = ${f2(eta)}·(1 − e^(−${f2(an.rate * T)})) = ${f3(an.x)} N` + (ui.achieved ? `;  measured on the stage: ${f3(ui.achieved.x)} N of ${f2(ui.achieved.eta)} N in ${f1(ui.achieved.T)} s` : '')); }
+  live('eqP', `σ_s² = ${(sim.sdS * sim.sdS).toPrecision(3)}, σ_s = ${f3(sim.sdS)} N;  p = max(0, ${f3(sim.mu[0])} + ${f3(sim.mu[1])} − 1.645·${f3(sim.sdS)}) = ${f3(sim.felt)} N`);
+  { const self = ui.who === 'self', r = M.tickleRating(ui.delay / 1000, ui.rot, p, !self), w = TAU * p.tickleFreq;
+    live('eqT', (self ? `c = cos(${ui.rot}°)·cos(${f2(w)}·${f2(ui.delay / 1000)}) = ${f3(M.tickleCorrAnalytic(ui.delay / 1000, ui.rot, p))} (numerically ${f3(r.c)})` : 'robot stroke: c = 0') + `;  σ_a = ${f3(r.sdA)}, σ_0 = ${f3(r.sd0)};  rating = max(0, ${f2(p.tickleS)} − 1.645·${f3(r.sd)}) = ${f3(r.rating)}`); }
+  drawFig();
+}
+let tableKey = '';
+function syncTable() {
+  const key = JSON.stringify(sim.p); if (key === tableKey) return; tableKey = key; const p = sim.p, cv = M.matchCurve(p, TARGETS), es = M.escalate(p, 0.25, 8);
+  $('tSlope').textContent = `slope ${f2(cv.direct.slope)} against ${f2(cv.slider.slope)} (${fx(100 * (cv.direct.slope / cv.slider.slope - 1), 0)}%), intercept +${f2(cv.direct.intercept - cv.slider.intercept)} N`;
+  $('tEsc').textContent = `+${f2(es.increase)} N, ${fx(100 * (es.growth - 1), 0)}% per turn`;
+  $('tTick').textContent = `0, 100, 200, 300 ms: ${[0, 0.1, 0.2, 0.3].map(d => f2(M.tickleRating(d, 0, p).rating)).join(', ')}; 0, 30, 60, 90°: ${[0, 30, 60, 90].map(a => f2(M.tickleRating(0, a, p).rating)).join(', ')}; robot ${f2(M.tickleRating(0, 0, p, true).rating)}`;
+  $('tMove').textContent = [6.5, 0, -4].map(g => fx(100 * M.pressTrial(Object.assign({}, p, { gamma: g }), 1, 0.5).frac, 0) + '%').join(', ');
+}
+
+function goStep(n, quiet) {
+  n = clamp(n, 1, 8); if (n !== ui.step) { if (ui.step === 1 && ui.task.phase !== 'done') { if (ui.task.phase !== 'idle') stopAll(); } ui.hold = 0; }
+  ui.step = n; ui.seen.add(n); ui.fig = n === 8 ? ui.fig === 'task' ? 'felt' : ui.fig : STEPFIG[n]; ui.scene = n === 6 ? 'palm' : (n === 8 && ui.palmFree ? 'palm' : 'finger');
+  if (n !== 1) ui.blind = false;
+  $('stepno').textContent = n === 8 ? 'Free play' : `Step ${n} of 7`; $('steptitle').textContent = TITLES[n];
+  document.querySelectorAll('.steptext [data-step]').forEach(d => d.classList.toggle('on', +d.dataset.step === n));
+  document.querySelectorAll('.mk').forEach((b, i) => { b.classList.toggle('seen', ui.seen.has(i + 1)); if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  if (n === 6) { setSay(ui.who === 'self' ? 'Your other hand drives the foam tip across the palm. The stroke is predicted, so most of it is attenuated.' : 'A robot drives the foam tip. Nothing predicts the stroke.'); setAria('A palm seen from above, stroked by a soft foam tip on a robot arm.'); }
+  else if (!quiet) setAria('A fingertip resting in a support under the lever of a torque motor; another finger of the same person hovers above the force sensor.');
+  syncControls(); sync(); if (!quiet) { $('steptitle').focus({ preventScroll: true }); }
+}
+const user = fn => (...a) => { if (ui.demo) stopAll(); fn(...a); if (ui.paused && script) setSay($('say').textContent + ' Paused: choose Play to run it.'); syncControls(); sync(); if (ui.paused) drawStage(0); };
+const ol = $('markers'); for (let i = 1; i <= 7; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'mk'; b.textContent = i; b.setAttribute('aria-label', `Step ${i}: ${TITLES[i]}`); b.addEventListener('click', () => goStep(i)); li.appendChild(b); ol.appendChild(li); }
+$('next').addEventListener('click', () => goStep(ui.step + 1)); $('back').addEventListener('click', () => goStep(ui.step - 1)); $('free').addEventListener('click', () => goStep(ui.step === 8 ? 7 : 8));
+TONES.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t.name); b.setAttribute('aria-pressed', i === 0); b.innerHTML = `<i style="background:${t.base}"></i>`; b.addEventListener('click', () => { ui.tone = i; document.querySelectorAll('.tones button').forEach((x, j) => x.setAttribute('aria-pressed', j === i)); if (ui.paused || reduce) drawStage(0); }); $('tones').appendChild(b); });
+$('play').addEventListener('click', () => { ui.paused = !ui.paused; syncControls(); setLoop(); });
+$('feel').addEventListener('click', user(feel)); $('same').addEventListener('click', user(same));
+$('condDirect').addEventListener('click', user(() => { ui.cond = 'direct'; })); $('condSlider').addEventListener('click', user(() => { ui.cond = 'slider'; }));
+function holdBtn(id, dir) {
+  const b = $(id), down = ev => { if (b.disabled) return; if (ui.demo) stopAll(); ui.hold = dir; b.classList.add('down'); if (ev.pointerId != null) { try { b.setPointerCapture(ev.pointerId); } catch (e) { /* not capturable */ } } if (ui.step !== 1) { script = null; sim.extTarget = 0; } }, up = () => { if (ui.hold === dir) ui.hold = 0; b.classList.remove('down'); };
+  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); b.addEventListener('blur', up);
+  b.addEventListener('keydown', ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); if (!ev.repeat) down(ev); } }); b.addEventListener('keyup', ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); up(); } });
+  b.addEventListener('contextmenu', ev => ev.preventDefault());
+}
+holdBtn('press', 1); holdBtn('ease', -1);
+$('motor').addEventListener('input', () => { if (ui.demo) stopAll(); if (ui.step !== 1) { script = null; sim.etaTarget = 0; } sim.extTarget = +$('motor').value; });
+$('runTrials').addEventListener('click', user(() => agentMatch(nextTarget(), false)));
+$('selfPress').addEventListener('click', user(pressSelf)); $('otherPress').addEventListener('click', user(pressOther)); $('cmp').addEventListener('click', user(compare)); $('agentMatch').addEventListener('click', user(() => agentMatch(1.5, false)));
+const bind = (id, fn) => $(id).addEventListener('input', user(() => fn(+$(id).value)));
+bind('etaF', v => { ui.etaF = v; }); bind('Tpress', v => { ui.Tpress = v; }); bind('gamma', v => { sim.p.gamma = v; }); bind('lam0', v => { sim.p.lam0 = v; }); bind('lamI', v => { sim.p.lamI = v; }); bind('lamE', v => { sim.p.lamE = v; }); bind('reflex', v => { sim.p.reflex = v; });
+$('delay').addEventListener('input', () => { ui.delay = +$('delay').value; saySelfStroke(); syncControls(); sync(); }); $('rot').addEventListener('input', () => { ui.rot = +$('rot').value; saySelfStroke(); syncControls(); sync(); });
+function saySelfStroke() { const r = M.tickleRating(ui.delay / 1000, ui.rot, sim.p, ui.who !== 'self'), ext = M.tickleRating(0, 0, sim.p, true).rating; setSay(ui.who === 'self' ? `Delay ${ui.delay} ms, rotation ${ui.rot}°: the hand's movement explains ${f2(r.c)} of the stroke. Rating ${f2(r.rating)}, against ${f2(ext)} when the robot does it.` : `The robot strokes: nothing is predicted, and the rating is ${f2(r.rating)}.`); setAria(`Palm stroked by a foam tip; tickle rating ${f2(r.rating)} of ${f2(ext)} for an external stroke.`); }
+$('whoSelf').addEventListener('click', () => { ui.who = 'self'; saySelfStroke(); syncControls(); sync(); }); $('whoRobot').addEventListener('click', () => { ui.who = 'robot'; saySelfStroke(); syncControls(); sync(); });
+$('lose').addEventListener('click', user(() => { sim.p.gamma = 0; sim.p.comp = 4; setSay('Attenuation is off (γ = 0) and the precision of the prior on the intended force is raised by 4 log units, as in Brown et al. (2013). Press to see what the agent infers.'); }));
+$('restore').addEventListener('click', user(() => { Object.assign(sim.p, M.DEFAULTS); setSay('Default settings restored: attenuation γ = 6.5, no compensation.'); }));
+$('noise').addEventListener('click', user(() => { sim.noiseOn = !sim.noiseOn; })); $('scene').addEventListener('click', user(() => { ui.palmFree = !ui.palmFree; ui.scene = ui.palmFree ? 'palm' : 'finger'; if (ui.palmFree) ui.fig = 'tickle'; }));
+$('figsel').addEventListener('change', () => { ui.fig = $('figsel').value; sync(); });
+const TRY = {
+  task() { goStep(1); ui.cond = 'direct'; feel(); },
+  attend() { Object.assign(sim.p, M.DEFAULTS, { gamma: -2 }); goStep(4); ui.etaF = 1; ui.Tpress = 0.5; $('etaF').value = 1; $('Tpress').value = 0.5; pressSelf(); },
+  match() { Object.assign(sim.p, M.DEFAULTS); goStep(5); ui.fig = 'match'; agentMatch(1.5, false); },
+  delay() { goStep(6); ui.who = 'self'; ui.delay = 200; ui.rot = 0; $('delay').value = 200; $('rot').value = 0; saySelfStroke(); },
+  lose() { Object.assign(sim.p, M.DEFAULTS, { gamma: 0, comp: 4 }); goStep(7); pressSelf(); },
+  restore() { Object.assign(sim.p, M.DEFAULTS); goStep(7); pressSelf(); }
+};
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => { stopAll(); TRY[b.dataset.try](); syncControls(); sync(); $('bench').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (reduce || ui.paused) drawStage(0); }));
+
+/* ════════ the frame loop: runs only while the stage is on screen and the tab is visible ════════ */
+let looping = false, raf = 0, last = 0, onScreen = true, slow = 0, frames = 0, nextSync = 0;
+function frame(ms) {
+  raf = requestAnimationFrame(frame); const t = ms / 1000, dt = Math.min(0.05, last ? t - last : 0); last = t;
+  advance(dt); const t0 = performance.now(); drawStage(t); const cost = performance.now() - t0;
+  if (t > nextSync) { nextSync = t + 0.16; sync(); syncTable(); }
+  if (quality === 1 && ++frames > 30) { slow = slow * 0.9 + (cost > 22 ? 1 : 0); if (slow > 6) { quality = 0.66; resizeStage(); } }
+}
+function setLoop() { const want = !ui.paused && onScreen && !document.hidden; if (want && !looping) { looping = true; last = 0; raf = requestAnimationFrame(frame); } else if (!want && looping) { looping = false; cancelAnimationFrame(raf); drawStage(0); sync(); } }
+document.addEventListener('visibilitychange', setLoop);
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; setLoop(); }, { threshold: 0.02 }).observe($('stage'));
+new IntersectionObserver(es => { $('stepnav').classList.toggle('away', !es[0].isIntersecting); }, { threshold: 0 }).observe($('bench'));
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeStage(); resizeFig(); drawStage(0); sync(); }, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); sync(); });
+/* test hook and keyboard-free way to move simulated time on: advances the model without animation */
+function skip(seconds) { advance(seconds); drawStage(0); syncControls(); sync(); }
+
+readColours(); resizeStage(); resizeFig();
+goStep(1, true);
+agentMatch(1.5, true);                    /* opening state: the machine presses, then the model agent matches, and repeats */
+if (reduce) { ui.paused = true; advance(2.2); }   /* reduced motion: one short advance to a meaningful frame, then wait for Play */
+syncControls(); sync(); syncTable(); drawStage(0); setLoop();
+window.VIEW = { sim, ui, drawn, goStep, sync, skip, TARGETS, f2, f3 };
+})();
+</script>
+</body>
+</html>

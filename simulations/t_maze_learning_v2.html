@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>T-Maze: Learning, Habit and Reversal — Active Inference Institute</title>
+<meta name="description" content="Watch an active inference agent run a T-maze for hundreds of trials: it explores, exploits, forms habits, and relearns when the world reverses, with every trial open to inspection.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific: the stage runs the full width; panels sit beneath it ── */
+.bench{grid-template-columns:1fr}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.side .panel+.panel{margin-top:0}
+.read dt sub,.field sub{font-size:.75em}
+#say{min-height:4.9em}
+.stage .cap{font-size:11.5px;bottom:8px}
+.seg{flex-wrap:wrap}
+.xp{margin-top:28px}
+.xp .note{margin-top:10px;max-width:80ch}
+.eq .live{white-space:pre-wrap}
+.steps .btn{margin-right:8px}
+@media (max-width:700px){ .btn{padding:0 13px;letter-spacing:.05em} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="t_maze_crr.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 5 and 7</span><span>Advanced</span><span>New edition</span></p>
+    <h1>T-Maze: learning, habit and <em>reversal</em></h1>
+    <p class="lede">An agent runs the same maze hundreds of times. At first it consults the cue, because it does not know where the reward is. As evidence accumulates in the counts of its model it stops checking and goes straight to the reward. Then the world reverses, surprise accumulates until its beliefs give way, and it explores and learns again.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1160" height="725" role="img" tabindex="0" aria-label="A T-maze seen from above, with a timeline of every trial beneath it."></canvas><p class="cap" id="cap">Hover or tap the timeline to inspect a trial. With the picture focused, the arrow keys move along it.</p></div>
+      <div class="controls" role="group" aria-label="Run">
+        <button class="btn primary" id="bPlay" aria-pressed="true">Pause</button>
+        <button class="btn" id="bStep">One trial</button>
+        <span class="seg" role="group" aria-label="Speed"><button class="btn" id="sp1" aria-pressed="false">Slow</button><button class="btn" id="sp8" aria-pressed="true">Brisk</button><button class="btn" id="sp60" aria-pressed="false">Fast</button></span>
+        <button class="btn" id="bRev">Reverse now</button>
+        <button class="btn" id="bDev" aria-pressed="false">Devalue reward</button>
+        <button class="btn" id="bReset">Start again</button>
+        <button class="btn" id="bSeed">New seed</button>
+      </div>
+      <div class="controls" role="group" aria-label="Inspect a trial">
+        <button class="btn" id="cPrev" aria-label="Inspect the earlier trial">◂ Earlier</button>
+        <button class="btn" id="cNext" aria-label="Inspect the later trial">Later ▸</button>
+        <button class="btn" id="cLatest">Follow latest</button>
+        <span class="seg" role="group" aria-label="What the agent learns"><button class="btn" id="tHabit" aria-pressed="false">Habit learning</button><button class="btn" id="tLearnA" aria-pressed="false">Learn arm likelihood</button><button class="btn" id="tSample" aria-pressed="false">Sample policies</button></span>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="fForget"><span>Forgetting rate f</span> <output id="oForget"></output></label><input type="range" id="fForget" min="0" max="0.2" step="0.01"><small>How fast old counts decay. Zero is plain counting.</small></div>
+        <div class="field"><label for="fP"><span>Context reliability p</span> <output id="oP"></output></label><input type="range" id="fP" min="0.5" max="1" step="0.01"><small>Chance that the reward is on the block's side on a given trial.</small></div>
+        <div class="field"><label for="fBlock"><span>Trials between reversals</span> <output id="oBlock"></output></label><input type="range" id="fBlock" min="0" max="200" step="10"><small>Zero: the world reverses only when you say so.</small></div>
+        <div class="field"><label for="fCr"><span>Preference for reward c<sub>r</sub></span> <output id="oCr"></output></label><input type="range" id="fCr" min="0" max="4" step="0.25"><small>Log-preference, in nats, relative to a neutral outcome.</small></div>
+        <div class="field"><label for="fCs"><span>Aversion to shock c<sub>s</sub></span> <output id="oCs"></output></label><input type="range" id="fCs" min="0" max="12" step="0.5"><small>Log-preference for shock is −c<sub>s</sub>.</small></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h2 id="pTitle">The inspected trial</h2><dl class="read">
+        <dt>Reward side in this block</dt><dd id="rWorld"></dd>
+        <dt>Belief before the trial, P(reward left) = d<sub>L</sub>/Σd</dt><dd id="rBelief"></dd>
+        <dt>Cue is preferred while the belief is between</dt><dd id="rBand"></dd>
+        <dt>Moves</dt><dd id="rMove"></dd>
+        <dt>Outcome</dt><dd id="rOut"></dd>
+        <dt>Surprise −ln P(o) over the trial (equals F here)</dt><dd id="rF"></dd>
+        <dt>Expected precision γ after the outcome</dt><dd id="rGamma"></dd>
+      </dl></div>
+      <div class="panel"><h2>What the agent has learned</h2><dl class="read">
+        <dt>Context counts d (left, right), before</dt><dd id="rD"></dd>
+        <dt>Change in d on this trial</dt><dd id="rDd"></dd>
+        <dt>Habit counts e, largest</dt><dd id="rE"></dd>
+        <dt>Expected P(reward) in the rewarded arm (left, right)</dt><dd id="rA"></dd>
+        <dt>Most probable policy, Q(π)</dt><dd id="rQ"></dd>
+      </dl></div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Find the trial where it stops checking.</b> The agent begins knowing nothing about where the reward is. Each visit to the cue adds a count to d. Before you start, guess how many times it will check before it trusts its belief; the shaded band on the belief plot marks where the cue is still worth the extra step.<br><button class="btn" data-setup="1">Start from the first trial, slowly</button></div></li>
+      <li><div><b>Predict a reversal, then cause one.</b> After sixty trials the agent goes straight to the left arm. Say what will happen to surprise, to γ and to the first move when the reward changes sides. Then press <i>Reverse now</i> and watch the timeline.<br><button class="btn" data-setup="2">Run sixty trials and wait</button></div></li>
+      <li><div><b>Compare little experience with a lot.</b> With no forgetting, counts only grow. Guess how many more shocks an agent with 200 trials behind it will take than one with 20 before it looks at the cue again.<br><button class="btn" data-setup="3a">Reverse after 20 trials</button> <button class="btn" data-setup="3b">Reverse after 200 trials</button></div></li>
+      <li><div><b>Let it forget quickly.</b> A high forgetting rate keeps the counts small. Predict the price: will it recover faster from a reversal, and will it ever stop checking the cue?<br><button class="btn" data-setup="4">Set f to 0.2 and run</button></div></li>
+      <li><div><b>Add a habit, then reverse.</b> Here the agent first learns to go left, then starts counting the policies it pursues, e. The prior ln E now favours "left" whatever it believes. Predict whether it will take more shocks than in step 2, then press <i>Reverse now</i>.<br><button class="btn" data-setup="5">Build a habit of going left and wait</button></div></li>
+      <li><div><b>Devalue the reward.</b> Set the preference for reward to zero, so that an arm offers only the risk of a shock. An agent guided by expected free energy alone should change at once; a habitual one should not. Set one up, press <i>Devalue reward</i>, then try the other.<br><button class="btn" data-setup="6a">Agent without habit</button> <button class="btn" data-setup="6b">Habitual agent</button></div></li>
+    </ol>
+    <div class="xp">
+      <h3 class="label">Measured over many seeds: experience against recovery</h3>
+      <div class="stage"><canvas id="xp" width="1160" height="380" role="img" aria-label="Chart of recovery after reversal against trials of experience. Not yet computed."></canvas></div>
+      <div class="controls"><button class="btn" id="bXp">Run this experiment with the current settings</button><button class="btn" id="bXp0">Run it with no forgetting and no habit</button><p class="note" id="xpSay" aria-live="polite"></p></div>
+      <p class="note">Each point: the agent learns for n trials, the world reverses, and the model counts shocks until the agent first consults the cue or tries the other arm, and trials until its context belief passes ½. Medians over ten seeds; bars show the middle half of runs. If habit learning has been on since the first trial the agent never stops consulting the cue, so it takes no shocks at all.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The agent has a generative model of one trial: a hidden <i>context</i> (reward left or reward right), its own location, and the outcomes each would produce. Within a trial it infers the context by exact Bayesian updating. Between trials it <i>learns</i>: it keeps Dirichlet counts, which are simply tallies of how often something has been inferred. The numbers below are those of the inspected trial.</p>
+
+      <div class="eq"><span class="name">Learning the context: counts d, with forgetting</span>
+        <math display="block"><mrow><mi mathvariant="bold">d</mi><mo>←</mo><msub><mi mathvariant="bold">d</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo>)</mo><mo>(</mo><mi mathvariant="bold">d</mi><mo>−</mo><msub><mi mathvariant="bold">d</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mn>1</mn></msub><mo>∣</mo><mi>o</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi mathvariant="bold">D</mi><mo>=</mo><mfrac><mi mathvariant="bold">d</mi><mrow><mo>∑</mo><mi mathvariant="bold">d</mi></mrow></mfrac></mrow></math>
+        <span class="live" id="lvLearn"></span></div>
+      <p><b>d</b> holds one count for each context; <b>d</b><sub>0</sub> is its starting value; Q(s<sub>1</sub> | o) is the posterior belief about the context after the trial's outcomes; f is the forgetting rate. <b>D</b>, the normalised counts, is the belief the agent brings to the next trial. Large counts move slowly: one more observation changes <b>D</b> very little.</p>
+
+      <div class="eq"><span class="name">Expected free energy of a policy</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>τ</mi></munder><mo>(</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>π</mi><mo>)</mo></mrow></msub><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>o</mi><mo>,</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>π</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>epistemic value</mtext></munder><mo>+</mo><munder><munder><msub><mi>W</mi><mi>τ</mi></msub><mo>⏟</mo></munder><mtext>novelty</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>π</mi><mo>)</mo></mrow></msub><mi>ln</mi><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>pragmatic value</mtext></munder><mo>)</mo></mrow></math>
+        <span class="live" id="lvG"></span></div>
+      <p>A policy π is a sequence of two moves. For each future step τ, epistemic value is the information the outcome is expected to give about the hidden state; novelty is the information it is expected to give about the likelihood counts <b>a</b> (zero unless the arm likelihood is being learned); pragmatic value is the expected log-preference ln P(o). G is a cost: lower is better.</p>
+
+      <div class="eq"><span class="name">Choosing: habit and expected free energy together</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi mathvariant="bold">E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em"/><mi mathvariant="bold">E</mi><mo>=</mo><mfrac><mi mathvariant="bold">e</mi><mrow><mo>∑</mo><mi mathvariant="bold">e</mi></mrow></mfrac></mrow></math>
+        <span class="live" id="lvPi"></span></div>
+      <p>σ is the softmax function. <b>E</b> is the prior over policies, the habit: its counts <b>e</b> go up by one for the policy actually pursued, by the same rule as <b>d</b>. γ is the precision of beliefs about policies; at the moment of choice it is 1/β<sub>0</sub> = 1. By default the agent takes the most probable policy; <i>Sample policies</i> draws from Q(π) instead.</p>
+
+      <div class="eq"><span class="name">When the cue stops being worth the step</span>
+        <math display="block"><mrow><mi>H</mi><mo>[</mo><mi>δ</mi><mo>]</mo><mo>−</mo><mi>H</mi><mo>[</mo><mi>q</mi><mo>]</mo><mo>+</mo><mi>H</mi><mo>[</mo><mi>a</mi><mo>]</mo><mo>=</mo><msub><mi>c</mi><mi>r</mi></msub><mi>q</mi><mo>−</mo><msub><mi>c</mi><mi>s</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>q</mi><mo>=</mo><mi>δ</mi><mi>a</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lvThr"></span></div>
+      <p>δ is the belief that the reward is on the favoured side, H[·] is the entropy of a two-way choice, a = 0.98 is the chance that the correct arm pays, and q is the chance of reward on going straight there. The left side is what the cue adds in information over an arm; the right side is the expected utility of the arm. The cue is preferred while the left side is larger. The belief δ* at which the two are equal is derived in the model code by comparing G for "cue, then arm" with G for "arm, arm". It holds when the likelihood is known and the habit prior is flat; otherwise the band on the plot is found numerically from the same scores.</p>
+
+      <div class="eq"><span class="name">Expected precision after the outcome</span>
+        <math display="block"><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mi mathvariant="bold">π</mi><mo>−</mo><msub><mi mathvariant="bold">π</mi><mn>0</mn></msub><mo>)</mo><mo>·</mo><mi mathvariant="bold">G</mi><mo>,</mo><mspace width="1em"/><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><mi>β</mi></mfrac></mrow></math>
+        <span class="live" id="lvPrec"></span></div>
+      <p><b>π</b><sub>0</sub> = σ(ln <b>E</b> − γ<b>G</b>) is what the agent would choose; <b>π</b> = σ(ln <b>E</b> − γ<b>G</b> − <b>F</b>) is what the evidence says it did. Here <b>G</b> is recomputed once the outcome is known. When the path taken turns out to have a higher G than the alternatives, β rises and γ falls. In the process theory changes in γ are proposed as the model's account of phasic dopamine.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>“large Dirichlet parameters preclude large belief updates”<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 7, p. 145</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The T-maze with an informative cue is the standard worked example of discrete-state active inference (Friston et al. 2015; textbook chapter 7). Friston et al. (2016) ran it over many trials, with Dirichlet learning of the context and of a prior over policies, and studied the emergence of habits, reversal and devaluation. Schwartenbeck et al. (2019) separated two kinds of exploration: resolving uncertainty about hidden states, and resolving uncertainty about parameters (novelty). Smith, Friston &amp; Whyte (2022) give a tutorial treatment of an explore–exploit task with Dirichlet learning, a forgetting rate and a reversal. The precision update and its proposed link to dopamine are from Friston et al. (2017) and Schwartenbeck et al. (2015).</p>
+        <p>These are properties of a model. The page illustrates how the equations behave; it is not evidence about any brain.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The parameters are this page's, not those of the published simulations: preferences of +2 and −8 nats, six policies, forgetting that decays counts towards their starting values. The arm pays with probability 0.98 and the cue never errs.</p>
+        <p>Each step of a policy is scored from the belief held before the trial, as in the standard scheme. A second look at the cue therefore counts as informative again, and an arm is scored as informative on both steps. Sophisticated inference (Friston et al. 2021) removes this; it is not used here.</p>
+        <p>Precision is evaluated once per trial, after the last outcome, with G recomputed under the posterior belief about context. The process theory updates it at every time step. It does not carry over: every trial begins at γ = 1.</p>
+        <p>With habit learning on from the first trial, the habit that forms is the one practised first, which is consulting the cue. Step 5 therefore switches habit learning on only after the agent has begun to exploit. Devaluation here means setting the preference for reward to zero. The result comes from these equations and settings and is not a reproduction of the published figure: in this page's tests the agent without habit went to an arm on none of the next ten trials, and the habitual agent on 87% of them. Bayesian model reduction (Friston, Lin et al. 2017), which would let the agent prune its counts, is left out. Inference within a trial is exact, so free energy equals surprise.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., O'Doherty, J. &amp; Pezzulo, G. (2016). Active inference and learning. <i>Neuroscience &amp; Biobehavioral Reviews</i> 68, 862–879. <a href="https://doi.org/10.1016/j.neubiorev.2016.06.022">doi:10.1016/j.neubiorev.2016.06.022</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i> 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Schwartenbeck, P., Passecker, J., Hauser, T. U., FitzGerald, T. H. B., Kronbichler, M. &amp; Friston, K. J. (2019). Computational mechanisms of curiosity and goal-directed exploration. <i>eLife</i> 8, e41703. <a href="https://doi.org/10.7554/eLife.41703">doi:10.7554/eLife.41703</a></li>
+      <li>Smith, R., Friston, K. J. &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i> 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
+      <li>Friston, K. J., Lin, M., Frith, C. D., Pezzulo, G., Hobson, J. A. &amp; Ondobaka, S. (2017). Active inference, curiosity and insight. <i>Neural Computation</i> 29, 2633–2683. <a href="https://doi.org/10.1162/neco_a_00999">doi:10.1162/neco_a_00999</a></li>
+      <li>Sajid, N., Ball, P. J., Parr, T. &amp; Friston, K. J. (2021). Active inference: demystified and compared. <i>Neural Computation</i> 33, 674–712. <a href="https://doi.org/10.1162/neco_a_01357">doi:10.1162/neco_a_01357</a></li>
+      <li>Friston, K., Da Costa, L., Hafner, D., Hesp, C. &amp; Parr, T. (2021). Sophisticated inference. <i>Neural Computation</i> 33(3), 713–763. <a href="https://doi.org/10.1162/neco_a_01351">doi:10.1162/neco_a_01351</a></li>
+      <li>Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T. &amp; Pezzulo, G. (2015). Active inference and epistemic value. <i>Cognitive Neuroscience</i> 6(4), 187–214. <a href="https://doi.org/10.1080/17588928.2015.1020053">doi:10.1080/17588928.2015.1020053</a></li>
+      <li>Schwartenbeck, P., FitzGerald, T. H. B., Mathys, C., Dolan, R. &amp; Friston, K. (2015). The dopaminergic midbrain encodes the expected certainty about desired outcomes. <i>Cerebral Cortex</i> 25(10), 3434–3445. <a href="https://doi.org/10.1093/cercor/bhu159">doi:10.1093/cercor/bhu159</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 7, section 7.5. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="t_maze_crr.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────── MODEL: T-maze over many trials, with learning ─────────────────────────
+   Sources: Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty & Pezzulo (2016) Neurosci. Biobehav. Rev. 68:862
+   (the T-maze over trials: learning the context, habits, reversal, devaluation); Friston et al. (2017) Neural Comput. 29:1
+   (policy posterior and expected precision); Schwartenbeck et al. (2019) eLife 8:e41703 (novelty);
+   Smith, Friston & Whyte (2022) J. Math. Psychol. 107:102632 (Dirichlet learning with forgetting, reversal).
+
+   One trial has three time steps and two moves. Hidden state s = location × context,
+   location ∈ {centre, left arm, right arm, cue}, context ∈ {reward left, reward right}; s = 2·location + context.
+   Outcomes o: 0 centre · 1 left+reward · 2 left+shock · 3 right+reward · 4 right+shock · 5 cue says left · 6 cue says right.
+   Arms are absorbing. The cue is perfectly reliable; an arm gives reward with probability ARM = 0.98 when it is the
+   rewarded arm of the context, otherwise shock with probability 0.98.
+
+   The arm likelihood, when it is learned, starts from ten pseudo-observations per arm and context at the true proportions
+   (a₀ = 9.8 and 0.2): the agent has the right idea of the maze but little confidence in it.
+
+   What is learned, as Dirichlet counts (textbook eq. 7.10; all three use the same rule):
+     d  over the context at the start of a trial            D = d / Σd
+     a  over the arm outcomes given (arm, context)           A = a / column sums      (optional)
+     e  over policies                                        E = e / Σe               (optional; the habit prior)
+   Update at the end of each trial, with forgetting rate f (Smith et al. 2022 use the same device; f = 0 is plain counting):
+     d ← d₀ + (1 − f)(d − d₀) + Q(context | all outcomes of the trial)
+     a ← a₀ + (1 − f)(a − a₀) + Σ_τ o_τ ⊗ Q(s_τ)            (arm outcomes only)
+     e ← e₀ + (1 − f)(e − e₀) + π                            (π is one-hot on the path taken, because moves are observed)
+   Counts decay towards their prior values d₀, a₀, e₀, never below them.
+
+   Policy selection (the brief's notation): Q(π) = σ(ln E − γ·G), γ = 1/β₀ at the moment of choice.
+   G(π) = Σ_τ [ −epistemic − novelty − pragmatic ], from AIF.evaluatePolicies.
+
+   THRESHOLD (derived here; tested against AIF.evaluatePolicies and against behaviour).
+   Compare "cue, then left" with "left, left" from a context belief D = (δ, 1 − δ). Both end with one step in the left arm
+   evaluated under the same belief, so they differ only in the first step:
+     cue step:  epistemic = H[δ] (the cue removes all uncertainty about context), pragmatic = ln C(neutral)
+     arm step:  epistemic = H[q] − H[ARM],  pragmatic = q ln C(reward) + (1 − q) ln C(shock),  q = δ·ARM + (1 − δ)(1 − ARM)
+   With log-preferences +c_r for reward and −c_s for shock, relative to a neutral outcome,
+     ln C(reward) − ln C(neutral) = c_r and ln C(shock) − ln C(neutral) = −c_s, so
+     G(cue, left) − G(left, left) = −H[δ] + H[q] − H[ARM] + c_r·q − c_s·(1 − q).
+   "Cue, stay at cue" against "left, left" gives exactly twice this difference, so the same root serves both.
+   The agent prefers the cue while  H[δ] − H[q] + H[ARM] > c_r·q − c_s·(1 − q): the cue is worth its extra step while the
+   information it adds over an arm exceeds the expected utility of going straight to the arm. The threshold belief δ* is
+   the root (thresholdClosed). With learned a or a habit prior there is no closed form; band() finds the crossing
+   numerically from the same scores that drive choice.
+
+   EXPECTED PRECISION. Within a trial the published scheme updates γ at every time step. Here γ is evaluated once, after
+   the last outcome: G is recomputed under the posterior over context, F rules out the paths not taken, and
+   AIF.precision returns the fixed point β = β₀ + (π − π₀)·G. γ is high when the path taken still looks best in the light
+   of the outcome and low when it does not. Choice at the start of every trial uses γ = 1/β₀. */
+const MODEL = (() => {
+  const S = 8, O = 7, ARM = 0.98, BETA0 = 1, FBIG = 32;
+  const POLICIES = [[0, 0], [1, 1], [2, 2], [3, 1], [3, 2], [3, 3]];
+  const POLICY_NAMES = ['stay', 'left', 'right', 'cue, then left', 'cue, then right', 'cue, stay at cue'];
+  const MOVE_NAMES = ['stay', 'left', 'right', 'cue'];
+  const H2 = p => AIF.entropy([p, 1 - p]);
+
+  function likelihood(rel) { // rel[arm][ctx] = P(reward | arm, context)
+    const A = Array.from({ length: O }, () => Array(S).fill(0));
+    for (let ctx = 0; ctx < 2; ctx++) { A[0][ctx] = 1; A[5 + ctx][6 + ctx] = 1;
+      A[1][2 + ctx] = rel[0][ctx]; A[2][2 + ctx] = 1 - rel[0][ctx];
+      A[3][4 + ctx] = rel[1][ctx]; A[4][4 + ctx] = 1 - rel[1][ctx]; }
+    return A;
+  }
+  const A_TRUE = likelihood([[ARM, 1 - ARM], [1 - ARM, ARM]]);
+  const B = [0, 1, 2, 3].map(target => { const M = Array.from({ length: S }, () => Array(S).fill(0));
+    for (let loc = 0; loc < 4; loc++) for (let ctx = 0; ctx < 2; ctx++) { const to = (loc === 1 || loc === 2) ? loc : target; M[to * 2 + ctx][loc * 2 + ctx] = 1; }
+    return M; });
+  const logPrefs = (cr, cs, devalued) => { const r = devalued ? 0 : cr; return [0, r, -cs, r, -cs, 0, 0]; };
+  const prefs = (cr, cs, devalued) => AIF.softmax(logPrefs(cr, cs, devalued));
+
+  const DEFAULTS = { seed: 11, cr: 2, cs: 8, forget: 0.05, pContext: 0.95, block: 70, learnA: false, habit: false, sample: false, devalued: false, d0: 1, aScale: 10, e0: 1, noBand: false };
+
+  function priorA(k) { const a = Array.from({ length: O }, () => Array(S).fill(0));
+    for (let ctx = 0; ctx < 2; ctx++) { a[0][ctx] = 1; a[5 + ctx][6 + ctx] = 1; for (let o = 1; o <= 4; o++) for (let j = 2; j < 6; j++) a[o][j] = k * A_TRUE[o][j]; }
+    return a; }
+
+  function create(opts = {}) {
+    const o = { ...DEFAULTS, ...opts };
+    return { opts: o, rnd: AIF.rng(o.seed), t: 0, side: 0, sinceReversal: 0, reversals: [],
+      d: [o.d0, o.d0], a: priorA(o.aScale), a0: priorA(o.aScale), bandCache: null, e: POLICIES.map(() => o.e0), log: [] };
+  }
+  const contextBelief = st => AIF.normalise(st.d);
+  const expectedA = st => (st.opts.learnA ? AIF.normaliseCols(st.a) : A_TRUE);
+  const lnE = st => AIF.normalise(st.e).map(Math.log);
+  const startState = D => [D[0], D[1], 0, 0, 0, 0, 0, 0];
+
+  /* Scores of all six policies from a context belief D, under the agent's current counts. */
+  function plan(st, D) {
+    const A = expectedA(st), C = prefs(st.opts.cr, st.opts.cs, st.opts.devalued), gamma = 1 / BETA0;
+    const ev = AIF.evaluatePolicies(startState(D), A, B, C, POLICIES, st.opts.learnA ? { a: st.a } : {});
+    const le = lnE(st), G = ev.map(x => x.G), score = G.map((g, i) => le[i] - gamma * g);
+    const neutral = 2 * Math.log(C[0]);               // pragmatic value of two neutral outcomes
+    return { ev, G, lnE: le, gamma, score, q: AIF.softmax(score), neutral, C, A };
+  }
+  /* cue-first advantage: best score among cue-first policies minus best among arm-first policies. */
+  function cueAdvantage(st, delta) { const s = plan(st, [delta, 1 - delta]).score; return Math.max(s[3], s[4], s[5]) - Math.max(s[1], s[2]); }
+  /* The interval of beliefs P(reward left) in which a cue-first policy scores highest against going straight to an arm. */
+  function band(st) {
+    const o = st.opts, fixed = !o.learnA && !o.habit, key = o.cr + '|' + o.cs + '|' + o.devalued;
+    if (fixed && st.bandCache && st.bandCache.key === key) return st.bandCache.band;
+    const b = bandRaw(st); if (fixed) st.bandCache = { key, band: b }; return b;
+  }
+  function bandRaw(st) {
+    const f = x => cueAdvantage(st, x);
+    if (!(f(0.5) > 0)) return { lo: NaN, hi: NaN };
+    const root = (x0, x1) => { if (f(x1) > 0) return x1; let a = x0, b = x1; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (f(m) > 0) a = m; else b = m; } return (a + b) / 2; };
+    return { lo: root(0.5, 0), hi: root(0.5, 1) };
+  }
+  /* Closed-form condition (see derivation above): root of H[δ] − H[q] + H[ARM] − c(2q − 1) on δ ∈ (½, 1). */
+  function thresholdClosed(cr, cs, arm = ARM) {
+    const f = x => { const q = x * arm + (1 - x) * (1 - arm); return H2(x) - H2(q) + H2(arm) - (cr * q - cs * (1 - q)); };
+    if (!(f(0.5) > 0)) return NaN; let a = 0.5, b = 1;
+    for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(m) > 0) a = m; else b = m; }
+    return (a + b) / 2;
+  }
+
+  function reverse(st) { st.side = 1 - st.side; st.sinceReversal = 0; st.reversals.push(st.t); }
+
+  /* One whole trial. Order within the trial: believe → choose → move → observe → update. Nothing is recorded as an
+     arrival before the outcome at that place has been sampled and assimilated. */
+  function step(st) {
+    const o = st.opts;
+    if (o.block > 0 && st.sinceReversal >= o.block) reverse(st);
+    const reversedNow = st.reversals.length > 0 && st.reversals[st.reversals.length - 1] === st.t;
+    const ctx = st.rnd() < o.pContext ? st.side : 1 - st.side;       // the world: where the reward is on this trial
+    const D = contextBelief(st), bnd = o.noBand ? { lo: NaN, hi: NaN } : band(st), P = plan(st, D), A = P.A;
+    const dBefore = st.d.slice(), eBefore = st.e.slice();
+    // first move
+    const pick = q => (o.sample ? AIF.sample(q, st.rnd) : q.indexOf(Math.max(...q)));
+    const pi1 = pick(P.q), u1 = POLICIES[pi1][0];
+    const winner = P.score.indexOf(Math.max(...P.score));
+    let loc = [0, 1, 2, 3][u1], s = loc * 2 + ctx;
+    const o2 = AIF.sample(AIF.col(A_TRUE, s), st.rnd);
+    const prior2 = AIF.matVec(B[u1], startState(D)), b2 = AIF.bayes(prior2, A, o2);
+    // second move: policies consistent with the first move, re-scored from the updated belief (one step left)
+    let u2 = u1, pursued = pi1, q2 = null;
+    const consistent = POLICIES.map((p, i) => i).filter(i => POLICIES[i][0] === u1);
+    if (consistent.length > 1) {
+      const ev2 = AIF.evaluatePolicies(b2.posterior, A, B, P.C, consistent.map(i => [POLICIES[i][1]]), o.learnA ? { a: st.a } : {});
+      q2 = AIF.softmax(ev2.map((x, k) => P.lnE[consistent[k]] - P.gamma * x.G));
+      pursued = consistent[pick(q2)]; u2 = POLICIES[pursued][1];
+    } else pursued = consistent[0];
+    const prior3 = AIF.matVec(B[u2], b2.posterior);
+    loc = (loc === 1 || loc === 2) ? loc : u2; s = loc * 2 + ctx;
+    const o3 = AIF.sample(AIF.col(A_TRUE, s), st.rnd), b3 = AIF.bayes(prior3, A, o3);
+    const post = [b3.posterior[loc * 2], b3.posterior[loc * 2 + 1]];  // Q(context | o₂, o₃); context does not change within a trial
+    // free energy at the exact posterior equals surprise; over the trial F = −ln P(o₂) − ln P(o₃ | o₂)
+    const F = b2.surprise + b3.surprise;
+    // expected precision after the outcome: G re-evaluated under the posterior over context, paths not taken ruled out by F
+    const hind = plan(st, post), Fpi = POLICIES.map((p, i) => (i === pursued ? 0 : FBIG));
+    const prec = AIF.precision(hind.G, { beta0: BETA0, lnE: P.lnE, F: Fpi });
+    // learning
+    const f = o.forget, d0 = o.d0;
+    st.d = st.d.map((x, i) => d0 + (1 - f) * (x - d0) + post[i]);
+    if (o.learnA) {
+      for (const oo of [1, 2, 3, 4]) for (let j = 2; j < 6; j++) if (st.a0[oo][j] > 0) st.a[oo][j] = st.a0[oo][j] + (1 - f) * (st.a[oo][j] - st.a0[oo][j]);
+      const loc2 = [0, 1, 2, 3][u1];
+      if (o2 >= 1 && o2 <= 4) for (let k = 0; k < 2; k++) st.a[o2][loc2 * 2 + k] += post[k];
+      if (o3 >= 1 && o3 <= 4) for (let k = 0; k < 2; k++) st.a[o3][loc * 2 + k] += post[k]; }
+    if (o.habit) st.e = st.e.map((x, i) => o.e0 + (1 - f) * (x - o.e0) + (i === pursued ? 1 : 0));
+    const w = P.ev[winner];
+    const rec = { t: st.t, side: st.side, ctx, reversedNow, devalued: o.devalued, belief: D[0], band: bnd, dBefore, dAfter: st.d.slice(),
+      dChange: st.d.map((x, i) => x - dBefore[i]), post: post[0], post2: b2.posterior[u1 * 2],
+      first: u1, second: u2, pursued, winner, o2, o3, finalLoc: loc,
+      result: (o3 === 1 || o3 === 3) ? 1 : (o3 === 2 || o3 === 4) ? -1 : 0,
+      correctArm: loc === 1 + st.side,
+      parts: { epistemic: w.epistemic, novelty: w.novelty, pragmatic: w.pragmatic, pragmaticRel: w.pragmatic - P.neutral, lnE: P.lnE[winner], habitRel: P.lnE[winner] + Math.log(POLICIES.length), G: w.G },
+      policies: P.ev.map((x, i) => ({ epistemic: x.epistemic, novelty: x.novelty, pragmatic: x.pragmatic, G: x.G, lnE: P.lnE[i], negGammaG: -P.gamma * x.G, score: P.score[i], q: P.q[i] })),
+      pCueFirst: P.q[3] + P.q[4] + P.q[5], gammaChoice: P.gamma,
+      surprise: b3.surprise, surprise2: b2.surprise, F, gamma: prec.gamma, beta: prec.beta,
+      relLeft: A[1][2], relRight: A[3][5], eBefore, eAfter: st.e.slice(), hindG: hind.G, lnEall: P.lnE, Fpi, pi: prec.pi, pi0: prec.pi0,
+      opts: { cr: o.cr, cs: o.cs, forget: f, pContext: o.pContext, habit: o.habit, learnA: o.learnA, sample: o.sample, d0 } };
+    st.log.push(rec); st.t++; st.sinceReversal++;
+    return rec;
+  }
+  function run(st, n) { for (let i = 0; i < n; i++) step(st); return st; }
+
+  /* Experiment: learn for n trials on one side, then reverse. Counted from the reversal:
+     shocksBeforeCue — shocks received before the cue is consulted again (or before the first visit to the newly rewarded arm);
+     reExplore — the trial on which that happens;  cross — the trial on which the context belief passes ½. */
+  function recovery(opts, n, maxAfter = 800) {
+    const st = create({ ...opts, block: 0, noBand: true }); run(st, n); reverse(st);
+    let shocks = 0, cross = NaN, reExplore = NaN, shocksBeforeCue = NaN;
+    for (let k = 1; k <= maxAfter; k++) { const r = step(st);
+      if (isNaN(reExplore) && (r.first === 3 || r.correctArm)) { reExplore = k; shocksBeforeCue = shocks; }
+      if (r.result < 0) shocks++;
+      if (isNaN(cross) && AIF.normalise(st.d)[0] < 0.5) cross = k;
+      if (!isNaN(cross) && !isNaN(reExplore)) break; }
+    return { cross, reExplore, shocksBeforeCue, shocks };
+  }
+  const quantile = (xs, p) => { const v = xs.filter(x => !isNaN(x)).sort((a, b) => a - b); return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * p))] : NaN; };
+  function recoveryCurve(opts, ns, seeds) {
+    return ns.map(n => { const rs = []; for (let s = 0; s < seeds; s++) rs.push(recovery({ ...opts, seed: 1000 + 37 * s + n }, n));
+      const pick = k => rs.map(r => r[k]);
+      return { n, cross: quantile(pick('cross'), 0.5), crossLo: quantile(pick('cross'), 0.25), crossHi: quantile(pick('cross'), 0.75),
+        shocks: quantile(pick('shocksBeforeCue'), 0.5), shocksLo: quantile(pick('shocksBeforeCue'), 0.25), shocksHi: quantile(pick('shocksBeforeCue'), 0.75),
+        failed: rs.filter(r => isNaN(r.cross)).length }; });
+  }
+  return { S, O, ARM, BETA0, POLICIES, POLICY_NAMES, MOVE_NAMES, DEFAULTS, A_TRUE, B, H2, likelihood, logPrefs, prefs, create, contextBelief, expectedA, lnE, plan, cueAdvantage, band, thresholdClosed, reverse, step, run, recovery, recoveryCurve, quantile, AIF };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from MODEL records. */
+(() => {
+  const M = window.MODEL, AIF = M.AIF, $ = id => document.getElementById(id);
+  const cv = $('view'), g = cv.getContext('2d'), xp = $('xp'), gx = xp.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+  const COL = { ink: '#f1eee9', dim: 'rgba(241,238,233,.62)', faint: 'rgba(241,238,233,.34)', line: 'rgba(255,255,255,.13)', blue: '#7fb0dc', pale: '#c3def3', gold: '#d6b24a', accent: '#e8714f', violet: '#a999d8', green: '#7cc0a2',
+    habit: '#b9b2a6', left: '#d8d0c2', right: '#8d877c', stay: '#3b3f46', floor: '#1b1f26', wall: '#343a44' };
+  const RATES = { 1: 0.7, 8: 5, 60: 60 };
+  const f2 = x => (Object.is(x, -0) || Math.abs(x) < 0.005 ? 0 : x).toFixed(2), f3 = x => x.toFixed(3);
+  const LOCNAME = ['centre', 'left arm', 'right arm', 'cue'];
+
+  let opts = { ...M.DEFAULTS }, st, playing = !reduce, speed = 8, phase = 1, cursor = null, hover = null, W = 1160, H = 725, dpr = 1, narrow = false;
+  let lay = null, visible = true, onscreen = true, lastSay = 0, pendingNote = '', xpData = null, xpJob = 0, slowFrames = 0, budget = 10;
+
+  function fresh(n = 0) { st = M.create(opts); if (n) M.run(st, n); phase = 1; cursor = null; hover = null; }
+  function syncOpts() { for (const k of ['cr', 'cs', 'forget', 'pContext', 'block', 'learnA', 'habit', 'sample', 'devalued']) st.opts[k] = opts[k]; }
+  function trial() { syncOpts(); const r = M.step(st); if (st.log.length > 6000) playing = false; return r; }
+  const lastShown = () => st.log.length - 1 - (phase < 0.92 && st.log.length > 1 ? 1 : 0);
+  const inspected = () => { const n = lastShown(); if (hover != null) return Math.min(hover, n); if (cursor != null) return Math.min(cursor, n); return n; };
+
+  /* ── layout ── */
+  function resize() {
+    const cssW = Math.max(300, Math.round(cv.parentElement.clientWidth)); narrow = cssW < 700;
+    dpr = Math.min(narrow ? 1.5 : 2, window.devicePixelRatio || 1);
+    W = cssW; H = narrow ? Math.round(cssW * 0.62 + 214 + 470) : Math.round(cssW * 0.625);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.aspectRatio = W + ' / ' + H;
+    const pad = narrow ? 12 : 22, capH = narrow ? 46 : 30;
+    if (narrow) { const mh = Math.round(cssW * 0.62);
+      lay = { maze: { x: pad, y: 8, w: W - 2 * pad, h: mh - 8 }, insp: { x: pad, y: mh + 8, w: W - 2 * pad, h: 196 }, tl: { x: pad, y: mh + 214, w: W - 2 * pad, h: H - mh - 214 - capH }, cw: 5 };
+    } else { const top = Math.round(H * 0.37);
+      lay = { maze: { x: pad, y: 14, w: Math.round(W * 0.31), h: top - 14 }, insp: { x: pad + Math.round(W * 0.31) + 26, y: 18, w: W - 2 * pad - Math.round(W * 0.31) - 26, h: top - 22 }, tl: { x: pad, y: top + 12, w: W - 2 * pad, h: H - top - 12 - capH }, cw: Math.max(6, Math.round(W / 150)) };
+    }
+    lay.nVis = Math.floor((lay.tl.w - 34) / lay.cw);
+    const xw = Math.max(300, Math.round(xp.parentElement.clientWidth)), xh = narrow ? Math.round(xw * 0.8) : Math.round(xw * 0.33);
+    xp.width = Math.round(xw * dpr); xp.height = Math.round(xh * dpr); xp.style.aspectRatio = xw + ' / ' + xh; xp._w = xw; xp._h = xh;
+    draw(); drawXp();
+  }
+  function windowRange() { const n = lastShown() + 1; let w1 = n, c = cursor != null ? Math.min(cursor, n - 1) : null;
+    if (c != null && c < n - lay.nVis) w1 = Math.min(n, c + Math.floor(lay.nVis / 2));
+    const w0 = Math.max(0, w1 - lay.nVis); return [w0, Math.max(w1, Math.min(n, w0 + lay.nVis))]; }
+
+  /* ── drawing helpers ── */
+  const text = (s, x, y, o = {}) => { g.font = (o.w || 500) + ' ' + (o.size || 11) + 'px ' + (o.mono ? MONO : SANS); g.fillStyle = o.col || COL.dim; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic'; g.fillText(s, x, y); };
+  const caps = (s, x, y, col) => { g.font = '600 10px ' + SANS; g.fillStyle = col || COL.dim; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; try { g.letterSpacing = '1.2px'; } catch (e) {} g.fillText(s.replace(/[a-z]/g, c => c.toUpperCase()), x, y); try { g.letterSpacing = '0px'; } catch (e) {} };
+  const hline = (x0, x1, y, col = COL.line, dash) => { g.strokeStyle = col; g.lineWidth = 1; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x0, Math.round(y) + 0.5); g.lineTo(x1, Math.round(y) + 0.5); g.stroke(); g.setLineDash([]); };
+
+  /* ── the maze ── */
+  function mazeGeom(b) { const cx = b.x + b.w / 2, yBar = b.y + b.h * 0.36, th = Math.min(b.h * 0.2, b.w * 0.13);
+    return { cx, yBar, th, P: [[cx, yBar], [b.x + b.w * 0.17, yBar], [b.x + b.w * 0.83, yBar], [cx, b.y + b.h * 0.8]], x0: b.x + b.w * 0.06, x1: b.x + b.w * 0.94, yEnd: b.y + b.h * 0.9 }; }
+  function drawRat(x, y, ang, r) {
+    g.save(); g.translate(x, y); g.rotate(ang);
+    g.strokeStyle = '#c9a59a'; g.lineWidth = Math.max(1.2, r * 0.16); g.lineCap = 'round'; g.beginPath(); g.moveTo(-r * 1.3, 0); g.bezierCurveTo(-r * 2.1, r * 0.1, -r * 2.3, -r * 0.7, -r * 3.0, -r * 0.45); g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0, r * 0.16, r * 1.5, r * 0.86, 0, 0, 7); g.fill();
+    g.fillStyle = '#d9d2c6'; g.beginPath(); g.ellipse(-r * 0.1, 0, r * 1.4, r * 0.8, 0, 0, 7); g.fill();
+    g.fillStyle = '#e3ddd2'; g.beginPath(); g.moveTo(r * 0.7, -r * 0.6); g.quadraticCurveTo(r * 2.0, -r * 0.3, r * 2.15, 0); g.quadraticCurveTo(r * 2.0, r * 0.3, r * 0.7, r * 0.6); g.closePath(); g.fill();
+    g.fillStyle = '#d7b0a6'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(r * 1.0, s * r * 0.56, r * 0.3, r * 0.26, 0, 0, 7); g.fill(); }
+    g.fillStyle = '#17181b'; for (const s of [-1, 1]) { g.beginPath(); g.arc(r * 1.55, s * r * 0.24, r * 0.09, 0, 7); g.fill(); }
+    g.fillStyle = '#c98f86'; g.beginPath(); g.arc(r * 2.13, 0, r * 0.1, 0, 7); g.fill();
+    g.restore();
+  }
+  function drawMaze(rec, ph) {
+    const b = lay.maze, m = mazeGeom(b), th = m.th;
+    // floor: a T of two rounded bars
+    g.fillStyle = COL.floor; g.strokeStyle = COL.wall; g.lineWidth = 1.5;
+    const bar = new Path2D(); bar.roundRect(m.x0, m.yBar - th / 2, m.x1 - m.x0, th, 4); bar.roundRect(m.cx - th / 2, m.yBar - th / 2, th, m.yEnd - m.yBar + th / 2, 4);
+    g.stroke(bar); g.fill(bar);
+    g.fillStyle = 'rgba(255,255,255,.025)'; g.fillRect(m.x0 + 3, m.yBar - th / 2 + 3, m.x1 - m.x0 - 6, 2); // a little light on the far wall
+    if (!rec) return;
+    // what is shown depends on how far the trial has got: moves first, outcomes only on arrival
+    const A1 = 0.08, A2 = 0.42, B1 = 0.52, B2 = 0.86, arrived1 = ph >= A2, arrived2 = ph >= B2;
+    const belief = arrived2 ? rec.post : arrived1 ? rec.post2 : rec.belief;
+    const p0 = m.P[0], p1 = m.P[rec.first], p2 = m.P[rec.finalLoc];
+    let pos = p0, ang = -Math.PI / 2; const ease = t => t * t * (3 - 2 * t), lerp = (a, c, t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t], angOf = (a, c) => Math.atan2(c[1] - a[1], c[0] - a[0]);
+    if (ph < A1 || rec.first === 0 && rec.finalLoc === 0) pos = p0;
+    else if (ph < A2) { pos = lerp(p0, p1, ease((ph - A1) / (A2 - A1))); ang = angOf(p0, p1); }
+    else if (ph < B1 || rec.finalLoc === rec.first) { pos = p1; ang = rec.first === 0 ? ang : angOf(p0, p1); }
+    else if (ph < B2) { const t = ease((ph - B1) / (B2 - B1)); // from the cue, back through the junction, into an arm
+      if (rec.first === 3 && rec.finalLoc !== 3) { if (t < 0.45) { pos = lerp(p1, p0, t / 0.45); ang = angOf(p1, p0); } else { pos = lerp(p0, p2, (t - 0.45) / 0.55); ang = angOf(p0, p2); } }
+      else { pos = lerp(p1, p2, t); ang = angOf(p1, p2); } }
+    else { pos = p2; ang = rec.finalLoc === 0 ? -Math.PI / 2 : angOf(rec.first === 3 ? p0 : p1 === p2 ? p0 : p1, p2); }
+    // arm ends: a food well, the outcome on arrival, and the agent's belief as a blue meter
+    for (const arm of [1, 2]) { const [ax, ay] = m.P[arm], sgn = arm === 1 ? -1 : 1, ex = ax + sgn * th * 0.62;
+      g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.beginPath(); g.arc(ex, ay, th * 0.2, 0, 7); g.stroke();
+      let out = 0; if (arrived2 && rec.finalLoc === arm) out = rec.result; else if (arrived1 && rec.first === arm) out = rec.o2 % 2 === 1 ? 1 : -1;
+      if (out > 0) { g.fillStyle = 'rgba(124,192,162,.22)'; g.beginPath(); g.arc(ex, ay, th * 0.42, 0, 7); g.fill(); g.fillStyle = COL.green; g.beginPath(); g.arc(ex, ay, th * 0.15, 0, 7); g.fill(); }
+      if (out < 0) { g.strokeStyle = COL.accent; g.lineWidth = 1.6; g.lineJoin = 'miter'; for (const dy of [-0.2, 0.05, 0.3]) { g.beginPath(); let x = ax - th * 0.75; g.moveTo(x, ay + dy * th); for (let k = 0; k < 8; k++) { x += th * 0.19; g.lineTo(x, ay + dy * th + (k % 2 ? 1 : -1) * th * 0.09); } g.stroke(); } }
+      const pr = arm === 1 ? belief : 1 - belief, mh = Math.min(54, b.h * 0.22), mx = arm === 1 ? m.x0 + 2 : m.x1 - 8, my = m.yBar + th / 2 + 12;
+      g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(mx, my, 6, mh); g.fillStyle = COL.blue; g.fillRect(mx, my + mh * (1 - pr), 6, mh * pr);
+      text(f2(pr), arm === 1 ? mx + 12 : mx - 6, my + mh, { mono: true, size: 12, col: COL.blue, align: arm === 1 ? 'left' : 'right' });
+      text(arm === 1 ? 'P(reward left)' : 'P(reward right)', arm === 1 ? mx + 12 : mx - 6, my + 10, { size: 10.5, col: COL.dim, align: arm === 1 ? 'left' : 'right' });
+      caps(arm === 1 ? 'left arm' : 'right arm', arm === 1 ? m.x0 + 2 : m.x1 - (narrow ? 62 : 64), m.yBar - th / 2 - 8);
+    }
+    // the cue: a sign at the foot of the stem that shows its arrow only while it is being read
+    const [qx, qy] = m.P[3], sy = qy + th * 0.46, lit = arrived1 && rec.first === 3;
+    g.fillStyle = lit ? 'rgba(127,176,220,.2)' : 'rgba(255,255,255,.05)'; g.strokeStyle = lit ? COL.blue : 'rgba(255,255,255,.22)'; g.lineWidth = 1;
+    g.beginPath(); g.rect(qx - th * 0.36, sy - 5, th * 0.72, 10); g.fill(); g.stroke();
+    if (lit) { const dir = rec.o2 === 5 ? -1 : 1; g.strokeStyle = COL.pale; g.lineWidth = 1.6; g.beginPath(); g.moveTo(qx - dir * th * 0.2, sy); g.lineTo(qx + dir * th * 0.2, sy); g.moveTo(qx + dir * th * 0.08, sy - 3.5); g.lineTo(qx + dir * th * 0.2, sy); g.lineTo(qx + dir * th * 0.08, sy + 3.5); g.stroke(); }
+    caps('cue', qx + th * 0.5 + 6, sy + 4, lit ? COL.blue : COL.dim);
+    // path already walked, then the animal
+    g.strokeStyle = 'rgba(241,238,233,.2)'; g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(p0[0], p0[1]);
+    if (ph >= A2) g.lineTo(p1[0], p1[1]); if (ph >= B2 && rec.finalLoc !== rec.first) { g.lineTo(p0[0], p0[1]); g.lineTo(p2[0], p2[1]); } g.lineTo(pos[0], pos[1]); g.stroke(); g.setLineDash([]);
+    drawRat(pos[0], pos[1], ang, th * 0.23);
+    caps('trial ' + (rec.t + 1), b.x, b.y + 12, COL.ink);
+    text('reward side this block: ' + (rec.side === 0 ? 'left' : 'right'), b.x, b.y + b.h - 2, { size: 11, col: COL.green });
+  }
+
+  /* ── the inspected trial: every policy's score, split into its parts ── */
+  function drawInspector(rec) {
+    const b = lay.insp; if (!rec) return;
+    caps('trial ' + (rec.t + 1) + ' · score of each policy, ln E − γG, in nats', b.x, b.y + 10, COL.ink);
+    const parts = [['epistemic', COL.blue], ['novelty', COL.pale], ['pragmatic', COL.gold], ['habit ln E', COL.habit]];
+    let lx = b.x; const ly = b.y + 28; for (const [nm, c] of parts) { g.fillStyle = c; g.fillRect(lx, ly - 8, 9, 9); text(nm, lx + 13, ly, { size: 11, col: COL.dim }); lx += 13 + g.measureText(nm).width + 14; }
+    const nameW = narrow ? 92 : 128, qW = narrow ? 44 : 60, bx0 = b.x + nameW, bx1 = b.x + b.w - qW - 8, rowsY = b.y + 40, rh = (b.h - (narrow ? 72 : 58)) / 6;
+    const neutral = 2 * Math.log(M.prefs(rec.opts.cr, rec.opts.cs, rec.devalued)[0]), vals = rec.policies.map(p => [p.epistemic, p.novelty, p.pragmatic - neutral, p.lnE + Math.log(6)]);
+    let pos = 0.5, neg = 0.5; for (const v of vals) { let a = 0, c = 0; for (const x of v) { if (x > 0) a += x; else c -= x; } pos = Math.max(pos, a); neg = Math.max(neg, c); }
+    neg = Math.min(neg, pos * 1.2); const sc = (bx1 - bx0) / (pos + neg), zx = bx0 + neg * sc;
+    vals.forEach((v, i) => { const y = rowsY + i * rh, bh = Math.max(6, Math.min(15, rh - 7)), yy = y + (rh - bh) / 2;
+      const isW = i === rec.winner, isP = i === rec.pursued;
+      if (isP) { g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(b.x - 4, y, b.w + 8, rh); }
+      text(M.POLICY_NAMES[i], b.x + 10, y + rh / 2, { size: narrow ? 11 : 12, col: isP ? COL.ink : COL.dim, base: 'middle', w: isP ? 600 : 500 });
+      if (isP) { g.fillStyle = COL.ink; g.beginPath(); g.moveTo(b.x, y + rh / 2 - 4); g.lineTo(b.x + 6, y + rh / 2); g.lineTo(b.x, y + rh / 2 + 4); g.fill(); }
+      let xr = zx, xl = zx; v.forEach((x, k) => { if (!x) return; g.fillStyle = parts[k][1]; const w = Math.abs(x) * sc;
+        if (x > 0) { g.fillRect(xr, yy, Math.max(0.5, w - 0.5), bh); xr += w; } else { const x0 = Math.max(bx0 - 2, xl - w), cut = xl - w < bx0 - 2; g.globalAlpha = 0.55; g.fillRect(x0, yy, xl - x0 - 0.5, bh); g.globalAlpha = 1; if (cut) { g.fillStyle = '#0d0f12'; for (const dx of [5, 9]) g.fillRect(x0 + dx, yy - 1, 1.5, bh + 2); } xl = x0; } });
+      text(f2(rec.policies[i].q), b.x + b.w, y + rh / 2, { mono: true, size: 12, col: isW ? COL.ink : COL.dim, align: 'right', base: 'middle' }); });
+    g.strokeStyle = COL.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(Math.round(zx) + 0.5, rowsY); g.lineTo(Math.round(zx) + 0.5, rowsY + 6 * rh); g.stroke();
+    text('Q(π)', b.x + b.w, ly, { size: 11, col: COL.dim, align: 'right' });
+    if (narrow) { text('▸ path taken · bars left of the line are costs', b.x, b.y + b.h - 8, { size: 10.5, col: COL.faint }); text('pragmatic relative to neutral outcomes, habit to a flat prior', b.x, b.y + b.h + 5, { size: 10.5, col: COL.faint }); }
+    else text('▸ path taken · bars left of the line are costs (notched where cut short) · pragmatic is relative to neutral outcomes, habit to a flat prior', b.x, b.y + b.h + 2, { size: 10.5, col: COL.faint });
+  }
+
+  /* ── the timeline ── */
+  let rowsGeom = null;
+  function drawTimeline(ins) {
+    const b = lay.tl, L = st.log, [w0, w1] = windowRange(), cw = lay.cw, x0 = b.x, xr = b.x + b.w - 34, X = i => x0 + (i - w0) * cw;
+    const gap = narrow ? 17 : 18, avail = b.h - 16 - 5 * gap - 30, hs = [30, avail * 0.36, avail * 0.3, avail * 0.17, avail * 0.17];
+    let y = b.y; const rows = hs.map(h => { const r = { y: y + gap, h }; y += gap + h; return r; }); rowsGeom = { x0, cw, w0, w1, yTop: b.y, yBot: y };
+    const n = w1 - w0, vis = L.slice(w0, w1);
+    // reversals, drawn through every panel
+    for (const tr of st.reversals) if (tr >= w0 && tr < w1) { const x = Math.round(X(tr)) + 0.5; g.strokeStyle = 'rgba(232,113,79,.55)'; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, b.y + 4); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
+      text('reversal', Math.min(x + 4, xr - 44), rows[1].y + 11, { size: 10, col: COL.accent }); }
+    // 1 moves and outcomes
+    let r = rows[0]; caps('first move', x0, r.y - 5);
+    { let lx = x0 + 92; for (const [nm, c] of [['cue', COL.blue], ['left', COL.left], ['right', COL.right], ['stay', COL.stay]]) { g.fillStyle = c; g.fillRect(lx, r.y - 12, 8, 8); text(nm, lx + 11, r.y - 5, { size: 10.5 }); lx += 11 + g.measureText(nm).width + 10; }
+      if (!narrow) { lx += 14; caps('outcome', lx, r.y - 5); lx += 70; for (const [nm, c] of [['reward', COL.green], ['shock', COL.accent]]) { g.fillStyle = c; g.fillRect(lx, r.y - 12, 8, 8); text(nm, lx + 11, r.y - 5, { size: 10.5 }); lx += 11 + g.measureText(nm).width + 10; } } }
+    const mc = [COL.stay, COL.left, COL.right, COL.blue];
+    vis.forEach((q, k) => { const x = X(w0 + k); g.fillStyle = mc[q.first]; g.fillRect(x, r.y, cw - 1, 13); g.fillStyle = q.result > 0 ? COL.green : q.result < 0 ? COL.accent : COL.stay; g.fillRect(x, r.y + 16, cw - 1, 13); });
+    // 2 belief, with the band in which the cue is preferred
+    r = rows[1]; caps('belief that the reward is on the left, D', x0, r.y - 5, COL.blue); if (!narrow) text('shaded: beliefs for which the cue is preferred · green: the world', x0 + 300, r.y - 5, { size: 10.5, col: COL.faint });
+    const rB = r, yB = v => rB.y + rB.h * (1 - v);
+    g.fillStyle = 'rgba(127,176,220,.13)'; vis.forEach((q, k) => { if (!isNaN(q.band.lo)) g.fillRect(X(w0 + k), yB(q.band.hi), cw, yB(q.band.lo) - yB(q.band.hi)); });
+    for (const v of [0, 0.5, 1]) { hline(x0, xr, yB(v), v === 0.5 ? 'rgba(255,255,255,.2)' : COL.line, v === 0.5 ? [2, 3] : null); text(v === 0.5 ? '½' : String(v), xr + 6, yB(v) + 4, { mono: true, size: 10.5 }); }
+    g.strokeStyle = 'rgba(124,192,162,.7)'; g.lineWidth = 1; g.beginPath(); vis.forEach((q, k) => { const v = q.side === 0 ? q.opts.pContext : 1 - q.opts.pContext, x = X(w0 + k); if (k === 0) g.moveTo(x, yB(v)); else g.lineTo(x, yB(v)); g.lineTo(x + cw, yB(v)); }); g.stroke();
+    g.strokeStyle = COL.blue; g.lineWidth = 1.8; g.lineJoin = 'round'; g.beginPath(); vis.forEach((q, k) => { const x = X(w0 + k) + cw / 2; if (k === 0) g.moveTo(x, yB(q.belief)); else g.lineTo(x, yB(q.belief)); }); g.stroke();
+    // 3 composition of the winning policy's score
+    r = rows[2]; caps('what the most probable policy is chosen for', x0, r.y - 5);
+    { let lx = x0 + (narrow ? 0 : 330); const yy = narrow ? r.y + 9 : r.y - 5; for (const [nm, c] of [['epistemic', COL.blue], ['novelty', COL.pale], ['pragmatic', COL.gold], ['habit', COL.habit]]) { g.fillStyle = c; g.fillRect(lx, yy - 7, 8, 8); text(nm, lx + 11, yy, { size: 10.5 }); lx += 11 + g.measureText(nm).width + 10; } }
+    let pmax = 1, nmax = 0; const comp = vis.map(q => [q.parts.epistemic, q.parts.novelty, q.parts.pragmaticRel, q.parts.habitRel]);
+    comp.forEach(v => { let a = 0, c = 0; v.forEach(x => { if (x > 0) a += x; else c -= x; }); pmax = Math.max(pmax, a); nmax = Math.max(nmax, c); }); nmax = Math.min(nmax, pmax * 0.6);
+    const top3 = narrow ? r.y + 14 : r.y, sc3 = (r.y + r.h - top3) / (pmax + nmax), z3 = top3 + pmax * sc3, cols = [COL.blue, COL.pale, COL.gold, COL.habit];
+    comp.forEach((v, k) => { let up = z3, dn = z3; const x = X(w0 + k); v.forEach((val, j) => { if (!val) return; g.fillStyle = cols[j]; const h = Math.abs(val) * sc3; if (val > 0) { g.fillRect(x, up - h, cw - 1, h); up -= h; } else { const hh = Math.min(h, r.y + r.h - dn); g.globalAlpha = 0.5; g.fillRect(x, dn, cw - 1, hh); g.globalAlpha = 1; dn += hh; } }); });
+    hline(x0, xr, z3, 'rgba(255,255,255,.25)'); text('0', xr + 6, z3 + 4, { mono: true, size: 10.5 }); text(pmax.toFixed(1), xr + 6, top3 + 8, { mono: true, size: 10.5 });
+    // 4 surprise
+    r = rows[3]; caps('surprise −ln P(o) over the trial, nats', x0, r.y - 5, COL.accent);
+    const fmax = Math.max(3, ...vis.map(q => q.F)); g.fillStyle = COL.accent; vis.forEach((q, k) => { const h = (r.h - 2) * q.F / fmax; g.fillRect(X(w0 + k), r.y + r.h - h, cw - 1, h); });
+    hline(x0, xr, r.y + r.h, COL.line); text(fmax.toFixed(1), xr + 6, r.y + 8, { mono: true, size: 10.5 }); text('0', xr + 6, r.y + r.h + 3, { mono: true, size: 10.5 });
+    // 5 precision
+    r = rows[4]; caps('expected precision γ after the outcome', x0, r.y - 5, COL.violet);
+    const gmax = Math.max(1.5, ...vis.map(q => q.gamma)), yG = v => r.y + r.h * (1 - v / gmax);
+    hline(x0, xr, yG(1), 'rgba(169,153,216,.4)', [2, 3]); text('1', xr + 6, yG(1) + 4, { mono: true, size: 10.5 }); hline(x0, xr, r.y + r.h, COL.line); text('0', xr + 6, r.y + r.h + 3, { mono: true, size: 10.5 });
+    g.strokeStyle = COL.violet; g.lineWidth = 1.6; g.beginPath(); vis.forEach((q, k) => { const x = X(w0 + k); if (k === 0) g.moveTo(x, yG(q.gamma)); else g.lineTo(x, yG(q.gamma)); g.lineTo(x + cw - 1, yG(q.gamma)); }); g.stroke();
+    // axis: trial numbers
+    const stepT = narrow ? 20 : 10; for (let i = Math.ceil((w0 + 1) / stepT) * stepT; i <= w1; i += stepT) { const x = X(i - 1) + cw / 2; g.strokeStyle = COL.faint; g.beginPath(); g.moveTo(Math.round(x) + 0.5, y + 2); g.lineTo(Math.round(x) + 0.5, y + 6); g.stroke(); text(String(i), x, y + 18, { mono: true, size: 10.5, align: 'center' }); }
+    text('trial', xr + 6, y + 18, { size: 10.5 });
+    // the inspected trial
+    if (ins >= w0 && ins < w1) { const x = X(ins); g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(x - 1, b.y + 12, cw + 1, y - b.y - 12); g.strokeStyle = 'rgba(241,238,233,.75)'; g.lineWidth = 1; g.strokeRect(Math.round(x) - 0.5, rows[0].y - 1.5, cw, 32);
+      const q = L[ins], lab = f2(q.belief), lx = Math.min(xr - 30, Math.max(x0 + 2, x + cw + 4)); g.fillStyle = COL.blue; g.beginPath(); g.arc(x + cw / 2, yB(q.belief), 3, 0, 7); g.fill(); text(lab, lx, Math.max(rows[1].y + 11, yB(q.belief) - 6), { mono: true, size: 11, col: COL.ink }); }
+  }
+
+  function draw() {
+    if (!lay || !st) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d0f12'; g.fillRect(0, 0, W, H);
+    const ins = inspected(), pinned = hover != null || cursor != null, rec = st.log[pinned ? ins : st.log.length - 1];
+    drawMaze(rec, pinned ? 1 : phase); drawInspector(st.log[ins]); if (st.log.length) drawTimeline(ins);
+  }
+
+  /* ── panels, equations, sentence ── */
+  const arrow = r => (r.first === r.finalLoc || r.first === 1 || r.first === 2 ? LOCNAME[r.first] : LOCNAME[r.first] + ' → ' + LOCNAME[r.finalLoc]);
+  const outName = r => (r.result > 0 ? 'reward' : r.result < 0 ? 'shock' : 'none');
+  let panelFor = -1, panelLen = -1;
+  function panels(force) {
+    const i = inspected(); if (i < 0 || (!force && i === panelFor && panelLen === st.log.length)) return; panelFor = i; panelLen = st.log.length; const r = st.log[i];
+    $('pTitle').textContent = 'Trial ' + (r.t + 1) + (i === st.log.length - 1 ? ' (latest)' : ' (inspected)');
+    $('rWorld').textContent = (r.side === 0 ? 'left' : 'right') + (r.ctx !== r.side ? '; this trial: ' + (r.ctx === 0 ? 'left' : 'right') : '');
+    $('rBelief').textContent = f3(r.belief);
+    $('rBand').textContent = isNaN(r.band.lo) ? 'never' : f3(r.band.lo) + ' – ' + f3(r.band.hi);
+    $('rMove').textContent = arrow(r); $('rOut').textContent = outName(r) + (r.devalued ? ' (devalued)' : '');
+    $('rF').textContent = f3(r.F) + ' nats'; $('rGamma').textContent = f3(r.gamma);
+    $('rD').textContent = f2(r.dBefore[0]) + ', ' + f2(r.dBefore[1]); $('rDd').textContent = (r.dChange[0] >= 0 ? '+' : '−') + f2(Math.abs(r.dChange[0])) + ', ' + (r.dChange[1] >= 0 ? '+' : '−') + f2(Math.abs(r.dChange[1]));
+    const em = r.eAfter.indexOf(Math.max(...r.eAfter)); $('rE').textContent = r.opts.habit || Math.max(...r.eAfter) > 1 ? M.POLICY_NAMES[em] + ': ' + f2(r.eAfter[em]) : 'flat (habit learning off)';
+    $('rA').textContent = f3(r.relLeft) + ', ' + f3(r.relRight) + (r.opts.learnA ? '' : ' (known)');
+    $('rQ').textContent = M.POLICY_NAMES[r.winner] + ': ' + f3(r.policies[r.winner].q);
+    const fz = r.opts.forget, d0 = r.opts.d0, p = r.policies[r.winner], run = r.policies.map((x, k) => k).filter(k => k !== r.winner).sort((a, c) => r.policies[c].score - r.policies[a].score)[0], p2 = r.policies[run];
+    $('lvLearn').textContent = `d_left: ${d0} + (1 − ${f2(fz)})(${f3(r.dBefore[0])} − ${d0}) + ${f3(r.post)} = ${f3(r.dAfter[0])}   ·   d_right: ${d0} + (1 − ${f2(fz)})(${f3(r.dBefore[1])} − ${d0}) + ${f3(1 - r.post)} = ${f3(r.dAfter[1])}   ·   D_left before ${f3(r.belief)}, after ${f3(r.dAfter[0] / (r.dAfter[0] + r.dAfter[1]))}`;
+    $('lvG').textContent = `"${M.POLICY_NAMES[r.winner]}":  G = −( ${f3(p.epistemic)} + ${f3(p.novelty)} + (${f3(p.pragmatic)}) ) = ${f3(p.G)} nats   ·   two neutral outcomes alone would give pragmatic value ${f3(p.pragmatic - r.parts.pragmaticRel)}`;
+    $('lvPi').textContent = `"${M.POLICY_NAMES[r.winner]}":  ln E ${f3(p.lnE)}, −γG ${f3(p.negGammaG)}, sum ${f3(p.score)}, Q(π) = ${f3(p.q)}   ·   next, "${M.POLICY_NAMES[run]}":  ln E ${f3(p2.lnE)}, −γG ${f3(p2.negGammaG)}, sum ${f3(p2.score)}, Q(π) = ${f3(p2.q)}`;
+    const dl = Math.max(r.belief, 1 - r.belief), a = M.ARM, q = dl * a + (1 - dl) * (1 - a), cr = r.devalued ? 0 : r.opts.cr, lhs = M.H2(dl) - M.H2(q) + M.H2(a), rhs = cr * q - r.opts.cs * (1 - q), ds = M.thresholdClosed(cr, r.opts.cs);
+    $('lvThr').textContent = `δ = ${f3(dl)}, q = ${f3(q)}:  ${f3(M.H2(dl))} − ${f3(M.H2(q))} + ${f3(M.H2(a))} = ${f3(lhs)}  against  ${f2(cr)}·${f3(q)} − ${f2(r.opts.cs)}·${f3(1 - q)} = ${f3(rhs)}  →  ${lhs > rhs ? 'the cue is preferred' : 'the arm is preferred'}   ·   δ* = ${isNaN(ds) ? 'none: the cue is never preferred' : f3(ds)}${r.opts.learnA || r.opts.habit ? '  (learned likelihood or habit in play: see the band instead)' : ''}`;
+    const dot = AIF.dot(r.pi.map((x, k) => x - r.pi0[k]), r.hindG);
+    $('lvPrec').textContent = `path taken "${M.POLICY_NAMES[r.pursued]}": G after the outcome ${f3(r.hindG[r.pursued])}; best alternative ${f3(Math.min(...r.hindG))}   ·   β = ${M.BETA0} + (${f3(dot)}) = ${f3(r.beta)},  γ = ${f3(r.gamma)}`;
+  }
+  function sentence(force) {
+    const now = performance.now(); if (!force && now - lastSay < 1400) return; const i = lastShown(); if (i < 0) return; lastSay = now;
+    const r = st.log[i], pv = st.log[i - 1], t = 'Trial ' + (r.t + 1) + ': ', side = r.belief >= 0.5 ? 'left' : 'right', inBand = r.belief > r.band.lo && r.belief < r.band.hi; let s;
+    if (pendingNote) { s = pendingNote; pendingNote = ''; }
+    else if (r.reversedNow) s = t + `the world has reversed. The reward is now usually on the ${r.side === 0 ? 'left' : 'right'}; the agent still believes "left" with probability ${f2(r.belief)}.`;
+    else if (pv && (pv.belief - 0.5) * (r.belief - 0.5) < 0) s = t + `the belief has passed ½. The agent now thinks the reward is more likely on the ${side} (P(reward left) = ${f2(r.belief)}).`;
+    else if (pv && pv.first === 3 && (r.first === 1 || r.first === 2)) s = t + `the belief (${f2(r.belief)}) has left the band, so the cue is no longer worth the extra step. The agent goes straight to the ${LOCNAME[r.first]}: ${outName(r)}.`;
+    else if (pv && pv.first !== 3 && r.first === 3) s = t + `the belief (${f2(r.belief)}) is back inside the band ${isNaN(r.band.lo) ? '' : f2(r.band.lo) + '–' + f2(r.band.hi)}, so the agent consults the cue again, then goes to the ${LOCNAME[r.finalLoc]}: ${outName(r)}.`;
+    else if (r.result < 0 && r.first !== 3) s = t + `straight to the ${LOCNAME[r.first]} and shocked. Surprise ${f2(r.F)} nats; γ fell to ${f2(r.gamma)}; the count for "${r.first === 1 ? 'right' : 'left'}" rose by ${f2(r.dChange[r.first === 1 ? 1 : 0])}.`;
+    else if (r.first === 3) s = t + `consulted the cue, then went to the ${LOCNAME[r.finalLoc]}: ${outName(r)}. Belief ${f2(r.belief)} is inside the band, so information is still worth a step.`;
+    else if (r.first === 0) s = t + `stayed at the centre. No policy offers enough to move for.`;
+    else s = t + `straight to the ${LOCNAME[r.first]}: ${outName(r)}. Belief ${f2(r.belief)}${inBand ? '' : ' is outside the band, so the cue is skipped'}; γ ${f2(r.gamma)}.`;
+    $('say').textContent = s;
+    const [w0, w1] = windowRange();
+    cv.setAttribute('aria-label', `T-maze, trial ${r.t + 1}. Reward side: ${r.side === 0 ? 'left' : 'right'}. The agent believed reward left with probability ${f2(r.belief)}, moved ${arrow(r)}, outcome ${outName(r)}. Surprise ${f2(r.F)} nats, precision ${f2(r.gamma)}. Timeline shows trials ${w0 + 1} to ${w1}, with ${st.reversals.filter(x => x >= w0 && x < w1).length} reversals.`);
+  }
+
+  /* ── the experiment chart ── */
+  function drawXp() {
+    const w = xp._w, h = xp._h; if (!w) return; gx.setTransform(dpr, 0, 0, dpr, 0, 0); gx.fillStyle = '#0d0f12'; gx.fillRect(0, 0, w, h);
+    const G0 = g; const px = 54, pr = narrow ? 16 : 250, py = 34, pb = 44, T = (s, x, y, o = {}) => { gx.font = (o.w || 500) + ' ' + (o.size || 11) + 'px ' + (o.mono ? MONO : SANS); gx.fillStyle = o.col || COL.dim; gx.textAlign = o.align || 'left'; gx.fillText(s, x, y); };
+    if (!xpData || !xpData.rows.length) { T('Press the button below to run the experiment.', px, h / 2, { size: 13 }); return; }
+    const rows = xpData.rows, ns = xpData.ns, ymax = Math.max(10, ...rows.map(r => Math.max(r.crossHi || 0, r.shocksHi || 0))) * 1.08;
+    const X = n => px + (w - px - pr) * (Math.log(n) - Math.log(ns[0])) / (Math.log(ns[ns.length - 1]) - Math.log(ns[0])), Y = v => h - pb - (h - py - pb) * v / ymax;
+    T(`f = ${f2(xpData.opts.forget)} · habit ${xpData.opts.habit ? 'on' : 'off'} · p = ${f2(xpData.opts.pContext)} · ${xpData.done} of ${xpData.total} runs`, px, 18, { size: 11 });
+    const tick = ymax > 120 ? 50 : ymax > 50 ? 20 : ymax > 20 ? 10 : 5; for (let v = 0; v <= ymax; v += tick) { gx.strokeStyle = COL.line; gx.lineWidth = 1; gx.beginPath(); gx.moveTo(px, Math.round(Y(v)) + 0.5); gx.lineTo(w - pr, Math.round(Y(v)) + 0.5); gx.stroke(); T(String(v), px - 8, Y(v) + 4, { mono: true, align: 'right' }); }
+    for (const n of ns) T(String(n), X(n), h - pb + 18, { mono: true, align: 'center' }); T('trials of experience before the reversal, n (log scale)', px, h - 8); 
+    for (const [key, col, label] of [['cross', COL.blue, 'trials until the belief passes ½'], ['shocks', COL.accent, 'shocks before it explores again']]) {
+      gx.strokeStyle = col; gx.fillStyle = col; gx.lineWidth = 1.6; gx.beginPath(); rows.forEach((r, k) => { if (k === 0) gx.moveTo(X(r.n), Y(r[key])); else gx.lineTo(X(r.n), Y(r[key])); }); gx.stroke();
+      rows.forEach(r => { gx.lineWidth = 1; gx.beginPath(); gx.moveTo(X(r.n), Y(r[key + 'Lo'])); gx.lineTo(X(r.n), Y(r[key + 'Hi'])); gx.stroke(); gx.beginPath(); gx.arc(X(r.n), Y(r[key]), 3.5, 0, 7); gx.fill(); T(String(r[key]), X(r.n) + 7, Y(r[key]) - 7, { mono: true, col }); });
+      const last = rows[rows.length - 1]; if (narrow) T(label, px + 6, key === 'cross' ? py + 4 : py + 20, { col }); else T(label, X(last.n) + 34, Y(last[key]) + 4, { col }); }
+  }
+  function runXp() {
+    const job = ++xpJob, ns = [10, 20, 40, 80, 160], seeds = 10, o = { ...opts, devalued: false }; xpData = { ns, rows: [], opts: o, done: 0, total: ns.length * seeds };
+    let ni = 0, si = 0, acc = []; $('xpSay').textContent = 'Running…';
+    const tick = () => { if (job !== xpJob) return; const t0 = performance.now();
+      while (ni < ns.length && performance.now() - t0 < 40) { acc.push(M.recovery({ ...o, seed: 1000 + 37 * si + ns[ni] }, ns[ni])); si++; xpData.done++;
+        if (si === seeds) { const pick = k => acc.map(r => r[k]); xpData.rows.push({ n: ns[ni], cross: M.quantile(pick('cross'), 0.5), crossLo: M.quantile(pick('cross'), 0.25), crossHi: M.quantile(pick('cross'), 0.75), shocks: M.quantile(pick('shocksBeforeCue'), 0.5), shocksLo: M.quantile(pick('shocksBeforeCue'), 0.25), shocksHi: M.quantile(pick('shocksBeforeCue'), 0.75) }); acc = []; si = 0; ni++; } }
+      drawXp();
+      if (ni < ns.length) setTimeout(tick, 0); else { const a = xpData.rows[0], z = xpData.rows[xpData.rows.length - 1];
+        const msg = `After ${a.n} trials of experience the belief passed ½ in a median of ${a.cross} trials, after ${a.shocks} shocks; after ${z.n} trials it took ${z.cross} trials and ${z.shocks} shocks.`;
+        $('xpSay').textContent = msg; xp.setAttribute('aria-label', 'Chart of recovery after reversal against trials of experience. ' + msg); } };
+    setTimeout(tick, 0);
+  }
+
+  /* ── controls ── */
+  const fields = [['fForget', 'oForget', 'forget', v => v.toFixed(2)], ['fP', 'oP', 'pContext', v => v.toFixed(2)], ['fBlock', 'oBlock', 'block', v => (v ? String(v) : 'off')], ['fCr', 'oCr', 'cr', v => v.toFixed(2)], ['fCs', 'oCs', 'cs', v => v.toFixed(1)]];
+  function syncUI() {
+    for (const [id, out, key, fmt] of fields) { $(id).value = opts[key]; $(out).textContent = fmt(opts[key]); }
+    $('bPlay').textContent = playing ? 'Pause' : 'Play'; $('bPlay').setAttribute('aria-pressed', String(playing));
+    for (const s of [1, 8, 60]) $('sp' + s).setAttribute('aria-pressed', String(speed === s));
+    $('tHabit').setAttribute('aria-pressed', String(opts.habit)); $('tLearnA').setAttribute('aria-pressed', String(opts.learnA)); $('tSample').setAttribute('aria-pressed', String(opts.sample)); $('bDev').setAttribute('aria-pressed', String(opts.devalued));
+    $('bDev').textContent = opts.devalued ? 'Restore reward' : 'Devalue reward';
+  }
+  const refresh = force => { panels(force); sentence(force); draw(); };
+  for (const [id, out, key, fmt] of fields) $(id).addEventListener('input', e => { opts[key] = +e.target.value; $(out).textContent = fmt(opts[key]); });
+  $('bPlay').onclick = () => { playing = !playing; if (playing) { cursor = null; } syncUI(); kick(); };
+  $('bStep').onclick = () => { playing = false; cursor = null; if (phase < 1) phase = 1; trial(); phase = reduce ? 1 : 0; syncUI(); refresh(true); kick(); };
+  for (const s of [1, 8, 60]) $('sp' + s).onclick = () => { speed = s; syncUI(); };
+  $('bRev').onclick = () => { M.reverse(st); pendingNote = `The world has reversed after trial ${st.t}. The reward is now usually on the ${st.side === 0 ? 'left' : 'right'}; the agent has not been told.`; cursor = null; if (!playing) { playing = true; } syncUI(); sentence(true); kick(); };
+  $('bDev').onclick = () => { opts.devalued = !opts.devalued; pendingNote = opts.devalued ? `From trial ${st.t + 1} the preference for reward is zero. An arm now offers only the risk of a shock.` : `From trial ${st.t + 1} the preference for reward is restored.`; cursor = null; playing = true; syncUI(); sentence(true); kick(); };
+  $('bReset').onclick = () => { fresh(0); playing = !reduce; if (reduce) { trial(); } syncUI(); refresh(true); kick(); };
+  $('bSeed').onclick = () => { opts.seed = (opts.seed * 7 + 13) % 9973; $('bReset').onclick(); };
+  $('tHabit').onclick = () => { opts.habit = !opts.habit; syncUI(); }; $('tLearnA').onclick = () => { opts.learnA = !opts.learnA; syncUI(); }; $('tSample').onclick = () => { opts.sample = !opts.sample; syncUI(); };
+  const moveCursor = d => { playing = false; const from = inspected(); if (phase < 1) phase = 1; const n = st.log.length - 1; cursor = Math.max(0, Math.min(n, from + d)); hover = null; syncUI(); refresh(true); };
+  $('cPrev').onclick = () => moveCursor(-1); $('cNext').onclick = () => moveCursor(1); $('cLatest').onclick = () => { cursor = null; hover = null; refresh(true); };
+  cv.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft') moveCursor(e.shiftKey ? -10 : -1); else if (k === 'ArrowRight') moveCursor(e.shiftKey ? 10 : 1); else if (k === 'Home') moveCursor(-1e9); else if (k === 'End') moveCursor(1e9); else if (k === 'Escape') { cursor = null; refresh(true); } else if (k === ' ') $('bPlay').onclick(); else return; e.preventDefault(); });
+  const trialAt = e => { if (!rowsGeom) return null; const rc = cv.getBoundingClientRect(), x = (e.clientX - rc.left) * W / rc.width, y = (e.clientY - rc.top) * H / rc.height;
+    if (y < rowsGeom.yTop || y > rowsGeom.yBot + 24) return null; const i = rowsGeom.w0 + Math.floor((x - rowsGeom.x0) / rowsGeom.cw); return i >= rowsGeom.w0 && i < rowsGeom.w1 ? i : null; };
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const i = trialAt(e); if (i !== hover) { hover = i; panels(); if (!running) draw(); } });
+  cv.addEventListener('pointerleave', () => { if (hover != null) { hover = null; panels(); if (!running) draw(); } });
+  cv.addEventListener('pointerdown', e => { const i = trialAt(e); if (i != null) { cursor = i; hover = null; refresh(true); } });
+  cv.style.touchAction = 'pan-y';
+  document.querySelectorAll('[data-setup]').forEach(b => b.addEventListener('click', () => setup(b.dataset.setup)));
+  $('bXp').onclick = runXp; $('bXp0').onclick = () => { opts.forget = 0; opts.habit = false; syncUI(); runXp(); };
+
+  function setup(k) {
+    const base = { ...M.DEFAULTS, seed: opts.seed, block: 0 }; pendingNote = '';
+    if (k === '1') { opts = { ...base }; fresh(0); speed = 1; playing = true; pendingNote = `A new agent. Its counts are d = (1, 1): it has no idea where the reward is. The cue is preferred until its belief passes ${f2(M.thresholdClosed(opts.cr, opts.cs))}.`; }
+    if (k === '2') { opts = { ...base }; fresh(60); speed = 8; playing = false; pendingNote = 'Sixty trials done and the agent goes straight to the left arm. Make your prediction, then press "Reverse now".'; }
+    if (k === '3a' || k === '3b') { const n = k === '3a' ? 20 : 200; opts = { ...base, forget: 0 }; fresh(n); M.reverse(st); speed = k === '3a' ? 8 : 60; playing = true; pendingNote = `No forgetting. The agent has ${n} trials of experience, d = (${f2(st.d[0])}, ${f2(st.d[1])}), and the world has just reversed. Count the shocks before it looks at the cue again.`; }
+    if (k === '4') { opts = { ...base, forget: 0.2, block: 70 }; fresh(0); speed = 8; playing = true; pendingNote = 'Forgetting rate 0.2: the counts can never exceed about five trials of evidence. Watch how often the belief falls back inside the band.'; }
+    if (k === '5' || k === '6a' || k === '6b') { opts = { ...base }; fresh(30); if (k !== '6a') opts.habit = true; syncOpts(); M.run(st, 70); speed = 8; playing = false;
+      pendingNote = k === '5' ? `The agent learned to go left, then spent 70 trials acquiring a habit: e for "left" is ${f2(st.e[1])}. Make your prediction, then press "Reverse now".` : k === '6a' ? 'One hundred trials, no habit: this agent goes left only because of expected free energy. Now press "Devalue reward".' : `One hundred trials, with a habit of going left (e = ${f2(st.e[1])}). Now press "Devalue reward".`; }
+    syncUI(); refresh(true); kick(); $('stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* ── the loop: trials advance by elapsed time, not by frame ── */
+  let running = false, tPrev = 0;
+  function frame(t) {
+    if (!visible || !onscreen) { running = false; return; }
+    const dt = Math.min(0.1, (t - tPrev) / 1000 || 0); tPrev = t; const t0 = performance.now(); let stepped = false;
+    const rate = RATES[speed];
+    if (phase < 1) phase = Math.min(1, phase + dt * Math.max(rate, 1.4));
+    else if (playing) {
+      if (speed === 60) { frame.acc = (frame.acc || 0) + dt * rate; while (frame.acc >= 1 && performance.now() - t0 < budget) { trial(); frame.acc -= 1; stepped = true; } if (frame.acc > 3) frame.acc = 0; }
+      else { trial(); phase = reduce ? 1 : 0; stepped = true; }
+    }
+    panels(); sentence(false); draw();
+    const cost = performance.now() - t0; if (cost > 24) { if (++slowFrames > 20) budget = 5; } else slowFrames = Math.max(0, slowFrames - 1);
+    if (playing || phase < 1) requestAnimationFrame(frame); else { running = false; panels(true); sentence(true); draw(); }
+  }
+  function kick() { if (!running && visible && onscreen) { running = true; tPrev = performance.now(); requestAnimationFrame(frame); } }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  if ('IntersectionObserver' in window && !reduce) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !xpData) { runXp(); io.disconnect(); } }); io.observe(xp); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onscreen = es[0].isIntersecting; kick(); }).observe($('stage'));
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 80); });
+
+  /* opening state: the first exploration and the settling into exploitation are already on the timeline */
+  fresh(reduce ? 96 : 46); syncUI(); resize(); refresh(true); kick();
+  window.VIEW = { get state() { return st; }, get opts() { return opts; }, inspected, lastShown, setup, get playing() { return playing; } };
+})();
+</script>
+</body>
+</html>

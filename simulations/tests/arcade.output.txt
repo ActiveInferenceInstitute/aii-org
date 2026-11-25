@@ -1,0 +1,27 @@
+PASS miniature maze: belief sums to 1 over 3000 steps (bet: < 1e-12)  9.99e-16
+PASS miniature maze: no belief on a visible cell when the hunter is not seen (bet: 0)
+PASS miniature maze: a seen hunter gives a delta belief (bet: every time)  246 sightings
+PASS miniature maze: the true cell never has probability 0 (bet: 0 violations)  0
+PASS miniature maze: the live "expected gain" equals the epistemic value from aif-core with an explicit A (bet: < 1e-10)  4.44e-16
+PASS miniature maze is connected (bet: every cell reachable)
+PASS rally: predicted meeting point and time = brute-force simulation of the ball, 400 states (bet: error < 0.005)  2.42e-4
+PASS rally: the ball stays in the court (bet: 0 excursions)
+PASS rally: the bat, moving to the predicted point, returns most balls (bet: hits > 5 × misses)  99 hits, 0 misses
+PASS hill: with the engine always pushing towards the flag the car never arrives (bet: furthest point < goal)  furthest 0.789, goal 1.75
+PASS hill: the driver that first backs away reaches the flag (bet: within 60 s of model time)  t = 6.1
+PASS hill: on the way it goes away from the goal first (bet: lowest x < −0.3)  -0.789
+PASS page: title is "The Active Inference Arcade" (bet)
+PASS page: the three Play links go to arcade_maze.html, arcade_rally.html, arcade_hill.html (bet: exactly these, in order)  arcade_maze.html, arcade_rally.html, arcade_hill.html
+INFO local links whose target does not exist yet (the two other games are being built separately): none
+PASS page: every local link resolves, apart from the two sibling games (bet: nothing else missing)
+PASS page: all three miniatures are running (bet: each clock advances)  2.3 2.3 2.3
+PASS page: each canvas has bright drawing on it (bet: > 200 bright samples each)  772 447 262
+PASS page: the pause button stops all three (bet: clocks unchanged)
+PASS page: the live line under the equation is filled from the model (bet: contains "nats")  Forage miniature, this step: the look was expected to gain 0.205 nats 
+PASS page: no horizontal scroll at 390 px (bet: scrollWidth ≤ 390)  390
+PASS page: no horizontal scroll at 320 px (bet: scrollWidth ≤ 320)  320
+PASS page: with reduced motion the screens start paused, already drawn (bet: paused)
+PASS page: no external requests (bet: only DOI/arXiv links)
+PASS page: zero page errors and console errors (bet: 0)
+
+ALL PASSED

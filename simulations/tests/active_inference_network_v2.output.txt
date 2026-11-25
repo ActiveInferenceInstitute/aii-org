@@ -1,0 +1,48 @@
+PASS θ̇_i = ω_i − ∂F_i/∂θ_i by central differences (bet: < 1e-7)  3.00e-11
+PASS symmetric κ: θ̇_i = ω_i − ½ ∂(ΣF)/∂θ_i (bet: < 1e-7)  2.14e-10
+PASS (K/N) Σ_j sin(θ_j − θ_i) = K r sin(ψ − θ_i) (bet: < 1e-12)  1.78e-15
+PASS Cauchy quantiles: half the agents lie within ±Δ of ω0 (bet: exactly 500 of 1000)  500
+PASS Cauchy quantiles are symmetric about ω0 (bet: < 1e-9)  1.80e-12
+PASS N = 2 quantiles differ by 2Δ (bet: < 1e-12)  1.000000000000
+PASS r(K = 1.2 K_c), N = 1000, vs sqrt(1 − K_c/K) = 0.4082 (bet: within 0.06)  measured 0.4086
+PASS r(K = 1.5 K_c), N = 1000, vs sqrt(1 − K_c/K) = 0.5774 (bet: within 0.03)  measured 0.5775
+PASS r(K = 2 K_c), N = 1000, vs sqrt(1 − K_c/K) = 0.7071 (bet: within 0.03)  measured 0.7072
+PASS r(K = 3 K_c), N = 1000, vs sqrt(1 − K_c/K) = 0.8165 (bet: within 0.03)  measured 0.8166
+PASS r(K = 4 K_c), N = 1000, vs sqrt(1 − K_c/K) = 0.8660 (bet: within 0.03)  measured 0.8660
+PASS K_c = 2Δ and r_theory = 0 at and below it
+PASS fraction of agents at the common frequency, K = 2 K_c, vs (2/π) atan(K r/Δ) = 0.7837 (bet: within 0.03)  measured 0.784
+PASS N = 40, K = 1.5…4 K_c: r within 0.10 of the N → ∞ curve (bet: 0.10)  worst 0.0068
+PASS K = 0.5 K_c: r√N stays between 0.5 and 2.5 for N = 100, 400, 1600 (bet)  0.987, 1.103, 1.253
+PASS K = 0.5 K_c: log–log slope of r against N between −0.7 and −0.3 (bet)  -0.414
+PASS K = 0: mean r√N = √(π/4) = 0.886 (bet: within 0.15)  0.897
+PASS two agents, K > |Δω|: lag θ1 − θ2 → asin(Δω/K) (bet: < 1e-6)  2.22e-13
+PASS two agents, K < |Δω|: no lock; mean drift rate = sqrt(Δω² − K²) (bet: within 2%)  worst relative error 4.44e-3
+PASS deaf leader: both run at the leader's frequency ω1 (bet: < 1e-8)  3.250000000, 3.250000000
+PASS deaf leader: follower lags by asin(2Δω/K) (bet: < 1e-6)  0.52359878
+PASS deaf leader with K/2 < |Δω| ≤ K: the pair no longer locks (bet: phase difference > 2π after 800 s)
+PASS mutual listening: common frequency is the mean (bet: < 1e-8)  3.050000000
+PASS equal ω, all: ΣF non-increasing over 4000 steps (bet: largest rise < 1e-10)  F 34.409 → 0.000000, largest rise 0.0e+0
+PASS equal ω, ring: ΣF non-increasing over 4000 steps (bet: largest rise < 1e-10)  F 27.100 → 0.001478, largest rise 0.0e+0
+PASS equal ω, small: ΣF non-increasing over 4000 steps (bet: largest rise < 1e-10)  F 24.360 → 0.000112, largest rise 0.0e+0
+PASS equal ω, two: ΣF non-increasing over 4000 steps (bet: largest rise < 1e-10)  F 35.990 → 0.000000, largest rise 0.0e+0
+PASS equal ω, all-to-all: r → 1 and ΣF → 0 (bet: 1 − r < 1e-6, F < 1e-6)  r 1.00000000
+PASS same seed, same run (noise included); different seed, different run
+PASS bridges at zero precision: each community coherent (bet: r_A, r_B > 0.9)  0.997, 0.997
+PASS …while the pair is not: time-averaged global r near 2/π = 0.637 (bet: within 0.08)  0.629
+PASS …phase-locking: within > 0.9, between < 0.3 (bet)  1.000, 0.124
+PASS bridge precision 2: the two merge (bet: global r > 0.9, between-PLV > 0.9)  0.929, 1.000
+PASS merging point within ±40% of the rigid estimate nδ/(2m) = 0.8 (bet: drifting at 0.48, locked at 1.12)  relative phase travelled in 300 s: 95.53 rad at 0.48, 0.000 rad at 1.12
+PASS with every bridge cut the graph has two components
+PASS Gaussian CMI estimator: x ⟂ y | z gives ≈ 0 (bet: < 0.005 nats)  0.00000
+PASS Gaussian CMI estimator: partial correlation 0.6 gives −½ln(1 − 0.36) = 0.2231 (bet: within 0.03)  0.2266
+PASS phase MI estimator: wrapped normal σ = 0.3 gives ln2π − ½ln(2πeσ²) = 1.623 (bet: within 0.1)  1.5975
+PASS phase MI estimator: uniform difference gives ≈ 0 (bet: < 0.01)  0.00132
+PASS merged, noisy: I(interior A; interior B) is large (bet: > 0.5 nats)  2.236
+PASS merged, noisy: I(interior A; interior B | linking nodes) ≈ 0 (bet: < 0.02 nats)  0.0001
+PASS interior and linking sets are as designed (9 + 9 interior, 3 + 3 linking)
+PASS bridges at zero precision: I(interior A; interior B) ≈ 0 (bet: < 0.02 nats)  0.0000
+PASS PLV of a locked pair → 1 (bet: > 0.999)  0.999999
+PASS PLV of an uncoupled pair, window 20 s, Δω = 1: ≈ 1/sqrt(1 + 20²) = 0.050 (bet: < 0.1)  0.0500
+PASS phase colours: all inside sRGB, cyclic, luminance spread small (bet: max/min < 1.25)  luminance 0.379–0.432
+
+all passed

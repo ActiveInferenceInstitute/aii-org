@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The self-evidencing tree: predict, then test — Active Inference Institute</title>
+<meta name="description" content="Twelve questions about a body that infers its own form. Commit to an answer, then the page runs the experiment and the measured result decides.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+<style>
+/* piece-specific rules */
+[hidden]{display:none!important}
+.stage canvas#view{cursor:grab}
+.stage canvas#view.cut{cursor:crosshair}
+.ctl{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl .label{margin-bottom:0}
+.ctl .controls{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:hover{background:transparent;color:var(--ink)}
+.seg{flex-wrap:wrap}
+.read dt i{display:inline-block;width:8px;height:8px;margin-right:8px;vertical-align:1px;background:var(--faint)}
+.read dt i.b{background:var(--blue)} .read dt i.g{background:var(--green)} .read dt i.a{background:var(--accent)} .read dt i.y{background:var(--gold)} .read dt i.v{background:var(--violet)}
+.read dt small{font:400 12.5px/1.3 var(--sans);color:var(--faint);display:block;margin-left:16px}
+.read .rule{grid-column:1/-1;height:1px;background:var(--line);margin:4px 0}
+.fig{display:block;width:100%;height:auto;margin:10px 0 4px;background:var(--stage)}
+.figcap{font:400 12.5px/1.45 var(--sans);color:var(--soft);margin-bottom:6px}
+#say{font:400 16.5px/1.5 var(--serif);color:var(--ink);min-height:6em}
+.steps li>div{min-width:0}
+.steps strong{font-weight:600;color:var(--ink)}
+.steps .pred{display:block;font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.eq math{display:block;padding:3px 0;text-align:left}
+.eq .live b{font-weight:500;color:var(--ink)}
+.eq .code{display:block;margin-top:6px;font:400 12.5px/1.4 var(--sans);color:var(--faint)}
+.prose h3.label{margin-top:4px}
+.prose ul{margin:0 0 .9em 1.1em} .prose li{margin-bottom:.4em}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px/1.4 var(--sans);color:var(--soft);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+/* quiz */
+.quiz .qhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.quiz .qhead b{color:var(--accent-deep);font-weight:600}
+.quiz .q{font:400 17.5px/1.45 var(--serif);color:var(--ink);margin-bottom:12px}
+.quiz fieldset{border:0;display:grid;gap:8px}
+.quiz legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:11px 12px;min-height:44px;border:1px solid var(--line);background:var(--paper);font:400 15.5px/1.4 var(--serif);color:var(--text);cursor:pointer}
+.opt input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt.right{border-color:var(--green);box-shadow:inset 3px 0 0 var(--green)}
+.opt.wrong{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.opt .mark{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.opt.right .mark{color:var(--green)} .opt.wrong .mark{color:var(--accent-deep)}
+.quiz .prog{height:4px;background:var(--wash);margin:12px 0 0;position:relative}
+.quiz .prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue)}
+.quiz .verdict{font:600 16px/1.4 var(--serif);color:var(--ink);margin:14px 0 6px}
+.quiz .explain{font:400 15.5px/1.55 var(--serif);color:var(--text)}
+.quiz .explain .eqline{display:block;margin:8px 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--paper);overflow-x:auto}
+.quiz .explain .nums{font:500 13.5px/1.5 var(--mono);color:var(--soft);display:block;margin-top:6px}
+.score{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:10px}
+.score i{height:8px;background:var(--wash);border:1px solid var(--line)}
+.score i.r{background:var(--green);border-color:var(--green)} .score i.w{background:var(--accent);border-color:var(--accent)} .score i.cur{border-color:var(--ink)}
+@media (max-width:520px){ .seg .btn{padding:0 12px} .btn{padding:0 14px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="tree_with_quiz.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 3, 4 and 8</span><span>Advanced</span><span>New edition</span></p>
+    <h1>Predict, then <em>test</em>: the tree quiz</h1>
+    <p class="lede">Twenty-four cells share one model of a plant and act until their sensations match it. Each question describes an experiment on them. Commit to a prediction; the page then runs that experiment, and the measured result decides which answer was right.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation and quiz">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="Microscope view of 24 cells forming a small plant."></canvas></div>
+      <p class="note" id="cap" style="margin-top:8px">Dashed gold rings: the target form, the cells’ shared prior. Cell colour: the cell’s belief about its tissue; pale lilac means undecided. Red glow: the cell’s own free energy. Haze: the summed signal of each tissue.</p>
+      <div class="ctl" role="group" aria-label="Run and display">
+        <div class="controls">
+          <button class="btn primary" id="bPlay">Pause</button>
+          <button class="btn" id="bRestart">Free run from one point</button>
+          <button class="btn" id="bOutline" aria-pressed="true">Target outline</button>
+          <button class="btn" id="bHaze" aria-pressed="true">Signal haze</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+      <div class="panel"><h2>Measured on the stage</h2>
+        <dl class="read">
+          <dt><i class="a"></i>Total free energy F, in nats</dt><dd id="rF">–</dd>
+          <dt><i class="a"></i>of which sensory error</dt><dd id="rFs">–</dd>
+          <dt><i class="y"></i>of which prior on ψ</dt><dd id="rFp">–</dd>
+          <dt><i class="g"></i>Places filled<small>a cell within 0.35 of the target</small></dt><dd id="rIn">–</dd>
+          <dt><i class="b"></i>Mean certainty<small>each cell’s largest s, averaged</small></dt><dd id="rCert">–</dd>
+          <dt>Cells</dt><dd id="rN">–</dd>
+          <dt>Model time t</dt><dd id="rT">–</dd>
+        </dl>
+      </div>
+    </div>
+    <aside>
+      <div class="panel quiz" id="quiz">
+        <div class="seg" role="group" aria-label="Level" style="margin-bottom:14px">
+          <button class="btn" id="lv1" aria-pressed="true">Level 1</button><button class="btn" id="lv2" aria-pressed="false">Level 2</button><button class="btn" id="lv3" aria-pressed="false">Level 3</button>
+        </div>
+        <p class="qhead"><span id="qLevel"></span><b id="qNum"></b></p>
+        <p class="label" id="qTopic" style="margin-bottom:6px"></p>
+        <p class="q" id="qText"></p>
+        <fieldset id="qOpts"></fieldset>
+        <div class="controls">
+          <button class="btn primary" id="bCommit" disabled>Commit and run the experiment</button>
+          <button class="btn" id="bSkip" hidden>Skip to the result</button>
+        </div>
+        <div class="prog" id="qProg" hidden aria-hidden="true"><i id="qBar"></i></div>
+        <p class="verdict" id="qVerdict" tabindex="-1" aria-live="polite" hidden></p>
+        <div class="explain" id="qExplain" hidden></div>
+        <div class="controls">
+          <button class="btn primary" id="bNext" hidden>Next question</button>
+          <button class="btn" id="bAgain" hidden>Try this question again</button>
+        </div>
+        <div class="score" id="qStrip" role="img" aria-label="Score so far"></div>
+        <p class="figcap" id="qScore" tabindex="-1" style="margin-top:8px"></p>
+        <button class="btn" id="bResetQuiz">Start the quiz again</button>
+      </div>
+      <div class="panel"><h2>What the cells believe</h2>
+        <canvas class="fig" id="mat" width="560" height="430" role="img" aria-label="Chart of every cell’s belief about its place. One row for each cell, one column for each place."></canvas>
+        <p class="figcap">One row for each cell, one column for each place. Blue ink is the probability <i>s</i> the cell gives to that place.</p>
+        <canvas class="fig" id="trace" width="560" height="230" role="img" aria-label="Total free energy against time on a logarithmic scale. Gold lines mark the timed events of the experiment."></canvas>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <div class="prose"><p>There is no time limit, and every question can be tried again. A wrong prediction is useful: it shows where your picture of the model and the model itself differ.</p></div>
+    <ol class="steps">
+      <li><div><b>Watch a body build itself.</b> The stage opens on 24 undecided cells sorting themselves into a sapling. Then answer the four questions of level 1, which are about the main idea: the form is a set of prior beliefs, and the cells act to make them true.<span class="pred">Predict before you press: say your answer aloud, then commit.</span><button class="btn" data-level="1">Go to level 1</button></div></li>
+      <li><div><b>Break the signalling.</b> Level 2 changes how much the cells trust what they sense, removes signals, and removes cells. <strong>Precision</strong> is the weight given to a prediction error. Read the measured numbers under each result; they are taken from the run you have just watched.<span class="pred">Predict: when does a small free energy go with a bad form?</span><button class="btn" data-level="2">Go to level 2</button></div></li>
+      <li><div><b>Weigh complexity against accuracy.</b> Level 3 asks what certainty costs, what happens when cells do not share a model, and what changes when every precision is scaled together. After each run the stage holds the final state: press Play to let it run on.<span class="pred">Predict: which term of free energy is left when a body is at rest?</span><button class="btn" data-level="3">Go to level 3</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Each cell runs the same small calculation. The numbers under each equation are the current values for one cell, the one ringed in blue on the stage. It is the cell with the largest free energy when an experiment ends.</p>
+
+      <div class="eq"><span class="name">1 · The model every cell shares</span>
+        <math display="block"><mrow><mi>s</mi><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mi>ψ</mi><mi>i</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>ψ</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></msup><mrow><munder><mo>∑</mo><mi>l</mi></munder><msup><mi>e</mi><msub><mi>ψ</mi><mrow><mi>i</mi><mi>l</mi></mrow></msub></msup></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>s</mi><mi>k</mi></msub><msubsup><mi>X</mi><mi>k</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="1em"></mspace><mover><mi>c</mi><mo>^</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>s</mi><mi>k</mi></msub><msubsup><mi>C</mi><mi>k</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="1em"></mspace><mover><mi>λ</mi><mo>^</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>s</mi><mi>k</mi></msub><msubsup><mi>Λ</mi><mi>k</mi><mo>*</mo></msubsup></mrow></math>
+        <span class="live" id="e1"></span><span class="code">Code: <code>cellEval</code> (predictions <code>xh, yh, ch, lh</code>), <code>belief</code>.</span></div>
+      <p>The body plan has 24 <b>places</b>. Place <i>k</i> has a target position <i>X</i>*<sub><i>k</i></sub>, a target secretion <i>C</i>*<sub><i>k</i></sub> and an expected signal Λ*<sub><i>k</i></sub>. These three tables are the <b>generative model</b>: the cell’s account of what it should sense. They are the same in every cell. What differs between cells is the internal state ψ<sub><i>i</i></sub>, a list of 24 numbers. The softmax function σ turns it into <i>s</i>, the cell’s <b>belief</b>: a probability for each place. The cell’s predictions are the table entries averaged under that belief.</p>
+
+      <div class="eq"><span class="name">2 · What a cell senses from the others</span>
+        <math display="block"><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>c</mi><mi>j</mi></msub><mspace width="0.2em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>/</mo><mi>ℓ</mi></mrow></msup><mo>,</mo><mspace width="1em"></mspace><msubsup><mi>Λ</mi><mi>k</mi><mo>*</mo></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>k</mi></mrow></munder><msubsup><mi>C</mi><mi>j</mi><mo>*</mo></msubsup><mspace width="0.2em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>d</mi><mrow><mi>k</mi><mi>j</mi></mrow><mo>*</mo></msubsup><mo>/</mo><mi>ℓ</mi></mrow></msup></mrow></math>
+        <span class="live" id="e2"></span><span class="code">Code: <code>lambda</code> (sensed), <code>form</code> (the table Λ*).</span></div>
+      <p>Each cell secretes signals, <i>c<sub>j</sub></i>, which fade with distance <i>d<sub>ij</sub></i> over a range ℓ. A cell senses the sum from all the others, λ<sub><i>i</i></sub>. The model’s table Λ* is the same sum worked out for the finished body. So Λ*<sub><i>k</i></sub> is what a cell in place <i>k</i> would sense if every other place were filled. In this edition each place has its own signal; the haze on the stage adds them up by tissue.</p>
+
+      <div class="eq"><span class="name">3 · Free energy of one cell</span>
+        <math display="block"><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>π</mi><mi>x</mi></msub><msup><mrow><mo>|</mo><msub><mi>ε</mi><mi>x</mi></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>π</mi><mi>c</mi></msub><msup><mrow><mo>|</mo><msub><mi>ε</mi><mi>c</mi></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>π</mi><mi>λ</mi></msub><msup><mrow><mo>|</mo><msub><mi>ε</mi><mi>λ</mi></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>π</mi><mi>ψ</mi></msub><msup><mrow><mo>|</mo><msub><mi>ψ</mi><mi>i</mi></msub><mo>|</mo></mrow><mn>2</mn></msup></mrow></math>
+        <math display="block"><mrow><msub><mi>ε</mi><mi>x</mi></msub><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>^</mo></mover><mo>,</mo><mspace width="1em"></mspace><msub><mi>ε</mi><mi>c</mi></msub><mo>=</mo><msub><mi>c</mi><mi>i</mi></msub><mo>−</mo><mover><mi>c</mi><mo>^</mo></mover><mo>,</mo><mspace width="1em"></mspace><msub><mi>ε</mi><mi>λ</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>−</mo><mover><mi>λ</mi><mo>^</mo></mover></mrow></math>
+        <span class="live" id="e3"></span><span class="code">Code: <code>cellEval</code> (<code>Fx, Fc, Fl, Fp, F</code>), <code>freeEnergy</code> (the sum over cells).</span></div>
+      <p>A <b>prediction error</b> ε is a sensation minus its prediction. A <b>precision</b> π is the weight an error is given; it is the inverse of the variance the model expects in that sensation. <b>Free energy</b> <i>F</i> is the weighted sum of squared errors, in nats. The first three terms measure inaccuracy. The last term is the prior on ψ: it says that, before any evidence, a cell is in no particular place. It plays the part of the complexity term, the cost of holding a belief that departs from the prior. This is the Laplace form of free energy used for continuous states, with the constant terms left out because the precisions here are fixed settings.</p>
+
+      <div class="eq"><span class="name">4 · Perception and action descend the same quantity</span>
+        <math display="block"><mrow><msub><mover><mi>ψ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>ψ</mi></msub><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>ψ</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mover><mi>x</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mover><mi>c</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>c</mi><mi>i</mi></msub></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>ψ</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi>s</mi><mi>k</mi></msub><mo>(</mo><msub><mi>q</mi><mi>k</mi></msub><mo>−</mo><mover><mi>q</mi><mo>¯</mo></mover><mo>)</mo><mo>+</mo><msub><mi>π</mi><mi>ψ</mi></msub><msub><mi>ψ</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>q</mi><mi>k</mi></msub><mo>=</mo><msub><mi>π</mi><mi>x</mi></msub><msubsup><mi>X</mi><mi>k</mi><mo>*</mo></msubsup><mo>·</mo><msub><mi>ε</mi><mi>x</mi></msub><mo>+</mo><msub><mi>π</mi><mi>c</mi></msub><msubsup><mi>C</mi><mi>k</mi><mo>*</mo></msubsup><mo>·</mo><msub><mi>ε</mi><mi>c</mi></msub><mo>+</mo><msub><mi>π</mi><mi>λ</mi></msub><msubsup><mi>Λ</mi><mi>k</mi><mo>*</mo></msubsup><mo>·</mo><msub><mi>ε</mi><mi>λ</mi></msub></mrow></math>
+        <span class="live" id="e4"></span><span class="code">Code: <code>flow</code> (the rates), <code>step</code> (Heun’s method at a fixed step). Here κ<sub>ψ</sub> = κ<sub>a</sub> = 1 and q̄ = Σ<sub>k</sub> s<sub>k</sub> q<sub>k</sub>.</span></div>
+      <p><b>Perception</b> changes the belief so that predictions fit sensations better: the belief in place <i>k</i> grows when that place explains the errors better than the cell’s current average, q̄. <b>Action</b> changes the sensations so that they fit the predictions: the cell moves and secretes. A cell’s action reaches only its own position and its own secretion. It cannot make another cell’s signal. Each cell descends its own <i>F<sub>i</sub></i>; because the other cells are moving too, the total Σ<i>F<sub>i</sub></i> usually falls but can rise for a moment when cells change their minds.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>Self-evidencing here means acting to garner sensory data consistent with (i.e., that affords evidence to) an internal model, hence maximizing model evidence.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, p. 47</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Friston, Levin, Sengupta and Pezzulo (2015) wrote down this kind of model and simulated it. In their words, they “offer a proof of principle that self-assembly is an emergent property of cells that share a common (genetic and epigenetic) model of organismal form.” Their eight simulated cells sorted themselves into a simple head-to-tail body, and re-formed after the body was cut.</p>
+        <p>Kuchling, Friston, Georgiev and Levin (2020) extended the simulations to altered body axes and to a single cell with false beliefs. Pezzulo and Levin (2016) set out the wider case for describing pattern regulation by its target state. The idea that cells act on information about their position goes back to Wolpert (1969).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page is an illustration of it. It is not evidence that plant or animal cells compute these quantities.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>Real plant cells do not migrate. Plants take their form by oriented division and growth of walled cells. The plant shapes here are a picture of pattern regulation, in the spirit of the 2015 model, which was itself abstract.</li>
+          <li>The 2015 model has 8 cells and 4 signals used in combinations. This edition has 24 cells and gives each place its own signal with a long range. With only four signals shared by tissue, our reconstruction usually stalled in blended states, so that version is not shown.</li>
+          <li>Several details were reconstructed and not checked against the paper’s own code: the form of the signal kernel, the precisions, the integration scheme, and how far action takes account of the signal a cell senses. They are listed in the comments of the model code.</li>
+          <li>The model has no cell division during development, no mechanics, no cell contact, and no molecular pathway. Re-seeding after a cut adds naive cells at the wound by rule.</li>
+          <li>The form does not always come out right. In our tests of this model, without jostle, the form was completed from a single point in 59 of 60 runs, and after the upper half was cut away and re-seeded in 10 of 10 runs. With a shorter signal range (ℓ = 6) the second figure was 5 of 10. A run that fails ends in a wrong but stable form; the literature treats such outcomes as failures of pattern regulation.</li>
+          <li>On the stage the Brownian jostle adds a small, fluctuating amount to the position error. The tests are run without it.</li>
+        </ul></div>
+    </div>
+    <ul class="sources">
+      <li>Friston, K., Levin, M., Sengupta, B. &amp; Pezzulo, G. (2015). Knowing one’s place: a free-energy approach to pattern regulation. <i>Journal of the Royal Society Interface</i>, 12, 20141383. <a href="https://doi.org/10.1098/rsif.2014.1383">doi:10.1098/rsif.2014.1383</a></li>
+      <li>Kuchling, F., Friston, K., Georgiev, G. &amp; Levin, M. (2020). Morphogenesis as Bayesian inference: a variational approach to pattern formation and control in complex biological systems. <i>Physics of Life Reviews</i>, 33, 88–108. <a href="https://doi.org/10.1016/j.plrev.2019.06.001">doi:10.1016/j.plrev.2019.06.001</a></li>
+      <li>Pezzulo, G. &amp; Levin, M. (2016). Top-down models in biology: explanation and control of complex living systems above the molecular level. <i>Journal of the Royal Society Interface</i>, 13, 20160555. <a href="https://doi.org/10.1098/rsif.2016.0555">doi:10.1098/rsif.2016.0555</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 3, 4 and 8. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Hohwy, J. (2016). The self-evidencing brain. <i>Noûs</i>, 50, 259–285. <a href="https://doi.org/10.1111/nous.12062">doi:10.1111/nous.12062</a></li>
+      <li>Buckley, C. L., Kim, C. S., McGregor, S. &amp; Seth, A. K. (2017). The free energy principle for action and perception: a mathematical review. <i>Journal of Mathematical Psychology</i>, 81, 55–79. <a href="https://doi.org/10.1016/j.jmp.2017.09.004">doi:10.1016/j.jmp.2017.09.004</a></li>
+      <li>Wolpert, L. (1969). Positional information and the spatial pattern of cellular differentiation. <i>Journal of Theoretical Biology</i>, 25, 1–47. <a href="https://doi.org/10.1016/S0022-5193(69)80016-0">doi:10.1016/S0022-5193(69)80016-0</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="tree_with_quiz.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* ════════════════════════════════════════════════════════════════════════════
+   MODEL — "Knowing one's place": pattern regulation as free-energy minimisation.
+   After Friston, Levin, Sengupta & Pezzulo (2015) J. R. Soc. Interface 12:20141383.
+   No DOM access. Runs under Node. Shared verbatim by self_evidencing_tree_v2.html
+   and tree_quiz_v2.html (a test checks that the two copies are identical).
+
+   THE ENSEMBLE
+   N cells. Cell i has a position x_i ∈ R² and a secretion vector c_i ∈ R^S.
+   Both are set by the cell's own action. Cell i senses
+     s_x = x_i                               its own position
+     s_c = c_i                               its own secretion
+     s_λ = λ_i = Σ_{j≠i} m ⊙ c_j · k(d_ij)   the summed signal from the others
+   with kernel k(d) = exp(−d/ℓ), d_ij = sqrt(|x_i − x_j|² + δ²) (δ = 0.05 removes
+   the kink of |·| at zero so that gradients exist when cells coincide), and
+   m a 0/1 mask used only for signal knock-outs.
+
+   THE SHARED GENERATIVE MODEL
+   Every cell holds the same model. It has K possible places. Place k has a target
+   position X*_k, a target secretion C*_k, and the signal it would sense if every
+   other place were filled as the model says:
+     Λ*_k = Σ_{j≠k} C*_j · k(d*_kj).
+   A cell's internal state ψ_i ∈ R^K gives its belief about which place it is:
+     s = σ(ψ_i)   (softmax),
+   and the model predicts   x̂ = Σ_k s_k X*_k,  ĉ = Σ_k s_k C*_k,  λ̂ = Σ_k s_k Λ*_k.
+   Here S = K and C*_k is the k-th unit vector: each place is marked by its own signal
+   (see RECONSTRUCTED below for why). Places belong to four tissues (root, stem,
+   branch, leaf), used for drawing and for tissue-wide knock-outs.
+
+   FREE ENERGY (Laplace form, textbook ch. 4 and 8; the constants −½ln|Π| are dropped
+   because the precisions are fixed settings here)
+     F_i = ½ π_x |ε_x|² + ½ π_c |ε_c|² + ½ π_λ g_i |ε_λ|² + ½ π_ψ |ψ_i|²
+     ε_x = x_i − x̂,  ε_c = c_i − ĉ,  ε_λ = λ_i − λ̂.
+   The first three terms are precision-weighted sensory prediction error (inaccuracy);
+   the last is the prior on ψ (a Gaussian about 0, "no particular place"), which is
+   the complexity term in this form. g_i is a per-cell multiplier on the precision of
+   extracellular sensing (1 unless an experiment changes it).
+
+   GRADIENTS (checked against central finite differences in the test file)
+   Let q_k = π_x X*_k·ε_x + π_c C*_k·ε_c + π_λ g_i Λ*_k·ε_λ   and  q̄ = Σ_k s_k q_k.
+     ∂F_i/∂ψ_ik = −s_k (q_k − q̄) + π_ψ ψ_ik          [since ∂s_k/∂ψ_l = s_k(δ_kl − s_l)]
+     ∂F_i/∂c_i  =  π_c ε_c                             [λ_i does not contain c_i]
+     ∂F_i/∂x_i  =  π_x ε_x + π_λ g_i Σ_m ε_λ,m ∂λ_i,m/∂x_i
+     ∂λ_i,m/∂x_i = −Σ_{j≠i} m_m c_j,m k(d_ij) (x_i − x_j)/(ℓ d_ij)
+   DYNAMICS
+     perception  ψ̇_i = −κ_ψ ∂F_i/∂ψ_i
+     action      ẋ_i = −κ_a ∂F_i/∂x_i ,   ċ_i = −κ_a ∂F_i/∂c_i
+   plus, optionally, Brownian jostle of positions, dx = … + noise·√dt·ξ.
+   The deterministic part is integrated with Heun's method (explicit trapezoid,
+   second order) at a fixed step; the jostle is added Euler–Maruyama.
+   Each cell descends ITS OWN F_i. The other cells move too, so the sum Σ_i F_i is
+   not guaranteed to fall at every instant; the test file measures how it behaves.
+
+   RECONSTRUCTED FROM MEMORY OR CHOSEN HERE (not checked against the paper's text or code):
+   · the kernel, its range ℓ, and whether a cell's own secretion enters λ_i (here exp(−d/ℓ), self excluded);
+   · the paper scales λ by a slowly rising sensitivity factor; this model has none;
+   · the paper's precisions and integration scheme (generalised coordinates of motion and a
+     local-linearisation integrator there; plain coordinates and Heun here);
+   · whether action in the paper uses the dependence of λ_i on the cell's own position
+     (here it does: the full ∂F_i/∂x_i above);
+   · the paper has 8 cells and 4 signals in combinations. With 16–24 places and four shared
+     tissue signals (or 4–5 signals in on/off combinations) this reconstruction usually stalled
+     in mixed states: a 4-number signal cannot single out one of 24 places, and blended beliefs
+     fit it equally well. Giving each place its own signal (S = K) and a long range
+     (ℓ = 8, a little more than the height of the body) made each place identifiable. That is this page's choice;
+   · the plant forms, 24 cells, 2-D layout, daughter-cell re-seeding rule and all numbers.
+   ════════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  /* seeded generator (mulberry32) with a Box–Muller normal */
+  function rng(seed) {
+    var a = (seed >>> 0) || 1, spare = null;
+    function u() { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function n() { if (spare !== null) { var z = spare; spare = null; return z; }
+      var r = Math.sqrt(-2 * Math.log(1 - u())), th = 2 * Math.PI * u(); spare = r * Math.sin(th); return r * Math.cos(th); }
+    return { uniform: u, normal: n };
+  }
+
+  var TISSUES = ['root', 'stem', 'branch', 'leaf'];
+  var DELTA = 0.05;                           /* softening of |x_i − x_j| at zero */
+  var ELL = 8;                                /* range of the signals, in the units of the forms */
+  function kern(dx, dy) { return Math.exp(-Math.sqrt(dx * dx + dy * dy + DELTA * DELTA) / ELL); }
+
+  /* ── target forms: K = 24 places each, [x, y, tissue]. Tissue: 0 root, 1 stem, 2 branch, 3 leaf.
+     edges (pairs of places) are only for drawing the engraved outline. ── */
+  function form(name, blurb, pts, edges) {
+    var K = pts.length, S = K, W = 2 + 2 * S, X = [], C = [], T = [], L = [], k, j, m;
+    for (k = 0; k < K; k++) { X.push([pts[k][0], pts[k][1]]); T.push(pts[k][2]);
+      var c = []; for (m = 0; m < S; m++) c.push(m === k ? 1 : 0); C.push(c); }
+    for (k = 0; k < K; k++) { var l = []; for (m = 0; m < S; m++) l.push(0);
+      for (j = 0; j < K; j++) if (j !== k) { var w = kern(X[k][0] - X[j][0], X[k][1] - X[j][1]);
+        for (m = 0; m < S; m++) l[m] += C[j][m] * w; }
+      L.push(l); }
+    /* flat copy: row k of G is (X*_k, C*_k, Λ*_k), for the inner loop */
+    var G = new Float64Array(K * W);
+    for (k = 0; k < K; k++) { G[k * W] = X[k][0]; G[k * W + 1] = X[k][1];
+      for (m = 0; m < S; m++) { G[k * W + 2 + m] = C[k][m]; G[k * W + 2 + S + m] = L[k][m]; } }
+    return { name: name, blurb: blurb, K: K, X: X, C: C, T: T, L: L, G: G, edges: edges };
+  }
+  var FORMS = [
+    form('Sapling', 'a young tree with alternate branches', [
+      [-1.9,-0.9,0],[-1.0,-0.5,0],[0.0,-1.0,0],[0.9,-0.6,0],[1.8,-1.1,0],
+      [0,0,1],[0.05,1,1],[0,2,1],[-0.05,3,1],[0,4,1],[0,5,1],
+      [-0.9,2.5,2],[-1.8,3.0,2],[0.9,3.6,2],[1.8,4.1,2],[-0.8,4.7,2],
+      [-2.7,3.5,3],[-2.2,2.2,3],[2.7,4.6,3],[2.3,3.3,3],[-1.6,5.3,3],[0,6,3],[0.8,5.7,3],[-0.9,6.1,3]],
+      [[0,1],[1,5],[2,5],[3,5],[4,3],[5,6],[6,7],[7,8],[8,9],[9,10],[10,21],[7,11],[11,12],[12,16],[12,17],
+       [8,13],[13,14],[14,18],[14,19],[9,15],[15,20],[10,22],[10,23]]),
+    form('Palm', 'a tall bare stem with a crown', [
+      [-1.4,-0.7,0],[-0.5,-0.9,0],[0.5,-0.9,0],[1.4,-0.7,0],
+      [0,0,1],[0,1,1],[0.1,2,1],[0.1,3,1],[0,4,1],[0,5,1],
+      [-0.9,5.5,2],[0.9,5.5,2],[-1.8,5.9,2],[1.8,5.9,2],[0,6,2],
+      [-2.7,5.5,3],[2.7,5.5,3],[-2.4,6.6,3],[2.4,6.6,3],[-1.1,6.6,3],[1.1,6.6,3],[0,7,3],[-3.3,4.8,3],[3.3,4.8,3]],
+      [[0,1],[1,4],[2,4],[3,2],[4,5],[5,6],[6,7],[7,8],[8,9],[9,14],[9,10],[9,11],[10,12],[11,13],[12,15],[13,16],
+       [12,17],[13,18],[10,19],[11,20],[14,21],[15,22],[16,23]]),
+    form('Shrub', 'a low plant, wide at the base', [
+      [-2.4,-0.8,0],[-1.5,-1.2,0],[-0.6,-0.8,0],[0.4,-1.2,0],[1.3,-0.8,0],[2.2,-1.2,0],
+      [0,0,1],[0,1,1],[0.1,2,1],
+      [-0.9,0.6,2],[-1.8,1.1,2],[0.9,0.6,2],[1.8,1.1,2],[-0.8,2.6,2],[0.9,2.6,2],[-2.6,1.7,2],[2.6,1.7,2],
+      [-3.4,2.3,3],[3.4,2.3,3],[-1.5,3.2,3],[1.6,3.2,3],[0.1,3,3],[-2.1,2.4,3],[2.2,2.5,3]],
+      [[0,1],[1,2],[2,6],[3,6],[4,3],[5,4],[6,7],[7,8],[8,21],[6,9],[9,10],[10,15],[15,17],[6,11],[11,12],[12,16],
+       [16,18],[8,13],[13,19],[8,14],[14,20],[10,22],[12,23]])
+  ];
+  var K = FORMS[0].K, S = K, W = 2 + 2 * S;
+
+  var DEFAULTS = { pix: 16, pic: 16, pil: 16, pipsi: 1e-4, ka: 1, kpsi: 1, noise: 0, dt: 0.02,
+                   psi0: 0.1, jitter: 0.05, seedPoint: null };
+
+  /* the largest step used: the fastest rate in the flow is about the largest precision times the gain */
+  function stableDt(p) { return Math.min(0.02, 0.32 / (Math.max(p.pix, p.pic, p.pil) * Math.max(p.ka, p.kpsi, 1e-9))); }
+
+  function softmax(v) { var m = -Infinity, i, z = 0, o = new Array(v.length);
+    for (i = 0; i < v.length; i++) if (v[i] > m) m = v[i];
+    for (i = 0; i < v.length; i++) { o[i] = Math.exp(v[i] - m); z += o[i]; }
+    for (i = 0; i < v.length; i++) o[i] /= z; return o; }
+
+  function naiveCell(st, x, y) {
+    var psi = new Float64Array(K), k; for (k = 0; k < K; k++) psi[k] = st.p.psi0 * st.rand.normal();
+    return { id: st.nextId++, x: x, y: y, c: new Float64Array(S), psi: psi, form: st.form, g: 1, born: st.t,
+             /* scratch for the integrator */ bx: 0, by: 0, bc: new Float64Array(S), bpsi: new Float64Array(K),
+             dx: 0, dy: 0, dc: new Float64Array(S), dpsi: new Float64Array(K),
+             ex: 0, ey: 0, ec: new Float64Array(S), epsi: new Float64Array(K) };
+  }
+  /* the mean of the target positions: where a cell with no idea of its place expects to be */
+  function centroid(fi) { var f = FORMS[fi], x = 0, y = 0; for (var k = 0; k < K; k++) { x += f.X[k][0] / K; y += f.X[k][1] / K; } return [x, y]; }
+  function create(opts) {
+    opts = opts || {}; var p = {}, k;
+    for (k in DEFAULTS) p[k] = DEFAULTS[k]; for (k in opts) if (k in DEFAULTS) p[k] = opts[k];
+    p.mask = new Float64Array(S).fill(1);
+    var st = { p: p, t: 0, steps: 0, form: opts.form || 0, seed: opts.seed || 1, rand: rng(opts.seed || 1), nextId: 0,
+               cells: [], tFull: null, speed: 0 };
+    var n = opts.n == null ? K : opts.n, sp = p.seedPoint || centroid(st.form);
+    for (var i = 0; i < n; i++)
+      st.cells.push(naiveCell(st, sp[0] + p.jitter * st.rand.normal(), sp[1] + p.jitter * st.rand.normal()));
+    return st;
+  }
+  /* a body already in its form: cell i at place i, sure of it (ψ_ii = 9), then left to relax */
+  function createFormed(opts) { var st = create(opts), f = FORMS[st.form];
+    st.cells.forEach(function (a, i) { a.x = f.X[i][0]; a.y = f.X[i][1]; a.c.fill(0); a.c[i] = 1; a.psi.fill(0); a.psi[i] = 9; });
+    advance(st, 4); st.t = 0; st.steps = 0; st.tFull = null; return st; }
+
+  /* summed extracellular signal at cell i, and (optionally) its gradient in x_i */
+  function lambda(st, i, grad) {
+    var cs = st.cells, a = cs[i], l = new Float64Array(S), m, j, mask = st.p.mask;
+    if (grad) { grad.x = new Float64Array(S); grad.y = new Float64Array(S); }
+    for (j = 0; j < cs.length; j++) if (j !== i) {
+      var b = cs[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy + DELTA * DELTA), w = Math.exp(-d / ELL);
+      for (m = 0; m < S; m++) { var cw = mask[m] * b.c[m] * w; l[m] += cw;
+        if (grad) { grad.x[m] -= cw * dx / (d * ELL); grad.y[m] -= cw * dy / (d * ELL); } }
+    }
+    return l;
+  }
+
+  /* everything one cell computes: belief, predictions, errors, F and its gradients.
+     This is the readable reference; flow() below is the same arithmetic without allocation
+     (the test file checks that the two agree). */
+  function cellEval(st, i, wantGrad) {
+    var a = st.cells[i], p = st.p, f = FORMS[a.form], s = softmax(a.psi), k, m;
+    var xh = 0, yh = 0, ch = new Float64Array(S), lh = new Float64Array(S);
+    for (k = 0; k < K; k++) { var sk = s[k]; xh += sk * f.X[k][0]; yh += sk * f.X[k][1];
+      for (m = 0; m < S; m++) { ch[m] += sk * f.C[k][m]; lh[m] += sk * f.L[k][m]; } }
+    var g = wantGrad ? {} : null, lam = lambda(st, i, g);
+    var ex = a.x - xh, ey = a.y - yh, ec = new Float64Array(S), el = new Float64Array(S), Fx, Fc = 0, Fl = 0, Fp = 0;
+    for (m = 0; m < S; m++) { ec[m] = a.c[m] - ch[m]; el[m] = lam[m] - lh[m]; Fc += ec[m] * ec[m]; Fl += el[m] * el[m]; }
+    for (k = 0; k < K; k++) Fp += a.psi[k] * a.psi[k];
+    var pl = p.pil * a.g;
+    Fx = 0.5 * p.pix * (ex * ex + ey * ey); Fc *= 0.5 * p.pic; Fl *= 0.5 * pl; Fp *= 0.5 * p.pipsi;
+    var out = { s: s, xh: xh, yh: yh, ch: ch, lh: lh, lam: lam, ex: ex, ey: ey, ec: ec, el: el,
+                Fx: Fx, Fc: Fc, Fl: Fl, Fp: Fp, F: Fx + Fc + Fl + Fp };
+    if (wantGrad) {
+      var q = new Array(K), qb = 0, dpsi = new Array(K);
+      for (k = 0; k < K; k++) { var v = p.pix * (f.X[k][0] * ex + f.X[k][1] * ey);
+        for (m = 0; m < S; m++) v += p.pic * f.C[k][m] * ec[m] + pl * f.L[k][m] * el[m];
+        q[k] = v; qb += s[k] * v; }
+      for (k = 0; k < K; k++) dpsi[k] = -s[k] * (q[k] - qb) + p.pipsi * a.psi[k];
+      var gx = p.pix * ex, gy = p.pix * ey, dc = new Array(S);
+      for (m = 0; m < S; m++) { gx += pl * el[m] * g.x[m]; gy += pl * el[m] * g.y[m]; dc[m] = p.pic * ec[m]; }
+      out.dFdpsi = dpsi; out.dFdx = gx; out.dFdy = gy; out.dFdc = dc;
+    }
+    return out;
+  }
+
+  /* time derivative of the whole ensemble (deterministic part), written into each cell's
+     (dx, dy, dc, dpsi). Same arithmetic as cellEval, without allocation. */
+  var sB = new Float64Array(K), qB = new Float64Array(K), prB = new Float64Array(W), erB = new Float64Array(W),
+      lamB = new Float64Array(S), gxB = new Float64Array(S), gyB = new Float64Array(S);
+  function flow(st) {
+    var cs = st.cells, n = cs.length, p = st.p, i, j, k, m, o, w, mk = p.mask, ka = p.ka, kp = p.kpsi, pp = p.pipsi;
+    for (i = 0; i < n; i++) {
+      var a = cs[i], G = FORMS[a.form].G, psi = a.psi, mx = psi[0], z = 0;
+      for (k = 1; k < K; k++) if (psi[k] > mx) mx = psi[k];
+      for (k = 0; k < K; k++) { var e = Math.exp(psi[k] - mx); sB[k] = e; z += e; }
+      for (w = 0; w < W; w++) prB[w] = 0;
+      for (k = 0, o = 0; k < K; k++, o += W) { var sk = sB[k] / z; sB[k] = sk; if (sk < 1e-12) continue;
+        for (w = 0; w < W; w++) prB[w] += sk * G[o + w]; }
+      for (m = 0; m < S; m++) { lamB[m] = 0; gxB[m] = 0; gyB[m] = 0; }
+      var ax = a.x, ay = a.y;
+      for (j = 0; j < n; j++) if (j !== i) { var b = cs[j], ddx = ax - b.x, ddy = ay - b.y,
+        d = Math.sqrt(ddx * ddx + ddy * ddy + DELTA * DELTA), kw = Math.exp(-d / ELL), ux = ddx / (d * ELL), uy = ddy / (d * ELL), bc = b.c;
+        for (m = 0; m < S; m++) { var cw = bc[m]; if (cw === 0) continue; cw *= mk[m] * kw; lamB[m] += cw; gxB[m] -= cw * ux; gyB[m] -= cw * uy; } }
+      var pl = p.pil * a.g, ac = a.c, dc = a.dc;
+      erB[0] = p.pix * (ax - prB[0]); erB[1] = p.pix * (ay - prB[1]);
+      var vx = erB[0], vy = erB[1];
+      for (m = 0; m < S; m++) { var ec = p.pic * (ac[m] - prB[2 + m]), el = pl * (lamB[m] - prB[2 + S + m]);
+        erB[2 + m] = ec; erB[2 + S + m] = el; vx += el * gxB[m]; vy += el * gyB[m]; dc[m] = mk[m] ? -ka * ec : 0; }
+      var qb = 0;
+      for (k = 0, o = 0; k < K; k++, o += W) { var q = 0; for (w = 0; w < W; w++) q += erB[w] * G[o + w]; qB[k] = q; qb += sB[k] * q; }
+      var dp = a.dpsi; for (k = 0; k < K; k++) dp[k] = kp * (sB[k] * (qB[k] - qb) - pp * psi[k]);
+      a.dx = -ka * vx; a.dy = -ka * vy;
+    }
+  }
+  /* one Heun step (explicit trapezoid) of size p.dt, then the optional jostle */
+  function step(st) {
+    var h = st.p.dt, cs = st.cells, n = cs.length, i, k, m, a, sp = 0, mk = st.p.mask, hh = 0.5 * h;
+    flow(st);
+    for (i = 0; i < n; i++) { a = cs[i]; a.bx = a.x; a.by = a.y; a.ex = a.dx; a.ey = a.dy;
+      for (m = 0; m < S; m++) { a.bc[m] = a.c[m]; a.ec[m] = a.dc[m]; a.c[m] += h * a.dc[m]; }
+      for (k = 0; k < K; k++) { a.bpsi[k] = a.psi[k]; a.epsi[k] = a.dpsi[k]; a.psi[k] += h * a.dpsi[k]; }
+      a.x += h * a.dx; a.y += h * a.dy; }
+    flow(st);
+    for (i = 0; i < n; i++) { a = cs[i]; var vx = 0.5 * (a.ex + a.dx), vy = 0.5 * (a.ey + a.dy); sp += vx * vx + vy * vy;
+      a.x = a.bx + h * vx; a.y = a.by + h * vy;
+      for (m = 0; m < S; m++) a.c[m] = mk[m] ? a.bc[m] + hh * (a.ec[m] + a.dc[m]) : 0;
+      for (k = 0; k < K; k++) a.psi[k] = a.bpsi[k] + hh * (a.epsi[k] + a.dpsi[k]); }
+    if (st.p.noise > 0) { var sd = st.p.noise * Math.sqrt(h);
+      for (i = 0; i < n; i++) { cs[i].x += sd * st.rand.normal(); cs[i].y += sd * st.rand.normal(); } }
+    st.t += h; st.steps++; st.speed = n ? Math.sqrt(sp / n) : 0;
+    if (st.tFull === null && n && st.steps % 10 === 0 && inPlace(st).count === K) st.tFull = st.t;
+    return st;
+  }
+  function advance(st, T) { var n = Math.round(T / st.p.dt); for (var i = 0; i < n; i++) step(st); return st; }
+
+  function freeEnergy(st) {
+    var o = { total: 0, Fx: 0, Fc: 0, Fl: 0, Fp: 0, perCell: [] };
+    for (var i = 0; i < st.cells.length; i++) { var e = cellEval(st, i, false);
+      o.total += e.F; o.Fx += e.Fx; o.Fc += e.Fc; o.Fl += e.Fl; o.Fp += e.Fp; o.perCell.push(e.F); }
+    return o;
+  }
+
+  /* How many places of the form hold a cell: match cells to places one-to-one,
+     nearest pairs first, and count pairs closer than tol. (A greedy matching.) */
+  function inPlace(st, tol, fi) {
+    tol = tol == null ? 0.35 : tol; var f = FORMS[fi == null ? st.form : fi], pairs = [], i, k, cs = st.cells;
+    for (i = 0; i < cs.length; i++) for (k = 0; k < K; k++) {
+      var dx = cs[i].x - f.X[k][0], dy = cs[i].y - f.X[k][1], d = Math.sqrt(dx * dx + dy * dy);
+      if (d < tol) pairs.push([d, i, k]); }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    var usedC = {}, usedK = {}, count = 0, placeOf = {};
+    for (i = 0; i < pairs.length; i++) { var pr = pairs[i];
+      if (usedC[pr[1]] || usedK[pr[2]]) continue; usedC[pr[1]] = usedK[pr[2]] = true; placeOf[pr[1]] = pr[2]; count++; }
+    var empty = []; for (k = 0; k < K; k++) if (!usedK[k]) empty.push(k);
+    return { count: count, of: K, placeOf: placeOf, empty: empty };
+  }
+  /* belief summaries for one cell: s, the most probable place, its probability, the entropy
+     of s in nats, and the belief summed over the places of each tissue */
+  function belief(st, i) { var a = st.cells[i], s = softmax(a.psi), k, best = 0, H = 0, tis = [0, 0, 0, 0], f = FORMS[a.form];
+    for (k = 0; k < K; k++) { if (s[k] > s[best]) best = k; if (s[k] > 0) H -= s[k] * Math.log(s[k]); tis[f.T[k]] += s[k]; }
+    return { s: s, best: best, pmax: s[best], entropy: H, tissue: tis }; }
+  function meanCertainty(st) { var z = 0; for (var i = 0; i < st.cells.length; i++) z += belief(st, i).pmax; return st.cells.length ? z / st.cells.length : 0; }
+  /* number of different places that are some cell's most probable place */
+  function distinctBeliefs(st) { var seen = {}, n = 0; for (var i = 0; i < st.cells.length; i++) { var b = belief(st, i).best; if (!seen[b]) { seen[b] = 1; n++; } } return n; }
+
+  /* ── interventions ── */
+  /* cut: remove every cell on the positive side of the line through (x0,y0) with normal (nx,ny).
+     The line is remembered as the wound. */
+  function cut(st, x0, y0, nx, ny) { var before = st.cells.length, nn = Math.sqrt(nx * nx + ny * ny) || 1; nx /= nn; ny /= nn;
+    st.cells = st.cells.filter(function (a) { return (a.x - x0) * nx + (a.y - y0) * ny <= 0; });
+    st.wound = { x0: x0, y0: y0, nx: nx, ny: ny }; st.tFull = null; return before - st.cells.length; }
+  /* re-seed: surviving cells divide until there are K cells again. Each daughter is naive
+     (ψ ≈ 0, no secretion). After a cut the parents are the survivors nearest the wound and the
+     daughters appear just beyond it (a blastema); with no wound, parents are chosen at random. */
+  function reseed(st) { var added = 0, n0 = st.cells.length, w = st.wound, pool = st.cells.slice(), ox = 0, oy = 0; if (!n0) return 0;
+    if (w) { pool.sort(function (a, b) { return ((b.x - w.x0) * w.nx + (b.y - w.y0) * w.ny) - ((a.x - w.x0) * w.nx + (a.y - w.y0) * w.ny); });
+      pool = pool.slice(0, Math.max(1, Math.min(4, Math.ceil(n0 / 3)))); ox = 0.4 * w.nx; oy = 0.4 * w.ny; }
+    while (st.cells.length < K) { var par = pool[Math.floor(st.rand.uniform() * pool.length)];
+      st.cells.push(naiveCell(st, par.x + ox + 0.3 * st.rand.normal(), par.y + oy + 0.3 * st.rand.normal())); added++; }
+    st.wound = null; st.tFull = null; return added; }
+  function graft(st, i, x, y) { st.cells[i].x = x; st.cells[i].y = y; }
+  /* change the shared prior (all cells, or only those picked by pred) */
+  function setForm(st, fi, pred) { if (!pred) st.form = fi; st.tFull = null;
+    st.cells.forEach(function (a, i) { if (!pred || pred(a, i)) a.form = fi; }); }
+  function setGain(st, g, pred) { st.cells.forEach(function (a, i) { if (!pred || pred(a, i)) a.g = g; }); }
+  /* knock out (or restore) the signals of every place of one tissue: they can no longer be secreted */
+  function knockTissue(st, tissue, on) { var f = FORMS[st.form];
+    for (var m = 0; m < S; m++) if (f.T[m] === tissue) { st.p.mask[m] = on ? 0 : 1; if (on) st.cells.forEach(function (a) { a.c[m] = 0; }); } }
+  /* the summed signal at an arbitrary point, added up within each tissue (for drawing the haze) */
+  function fieldAt(st, x, y, out) { var l = out || [0, 0, 0, 0], cs = st.cells, j, m, T = FORMS[st.form].T; l[0] = l[1] = l[2] = l[3] = 0;
+    for (j = 0; j < cs.length; j++) { var w = kern(x - cs[j].x, y - cs[j].y), c = cs[j].c;
+      for (m = 0; m < S; m++) if (c[m] !== 0) l[T[m]] += st.p.mask[m] * c[m] * w; } return l; }
+
+  var MODEL = { rng: rng, S: S, K: K, TISSUES: TISSUES, FORMS: FORMS, DEFAULTS: DEFAULTS, DELTA: DELTA, ELL: ELL, softmax: softmax, stableDt: stableDt,
+    centroid: centroid, create: create, createFormed: createFormed, lambda: lambda, cellEval: cellEval, flow: flow, step: step, advance: advance,
+    freeEnergy: freeEnergy, inPlace: inPlace, belief: belief, meanCertainty: meanCertainty, distinctBeliefs: distinctBeliefs,
+    cut: cut, reseed: reseed, graft: graft, setForm: setForm, setGain: setGain, knockTissue: knockTissue, fieldAt: fieldAt };
+  root.MODEL = MODEL;
+  if (typeof module !== 'undefined' && module.exports) module.exports = MODEL;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script id="quiz">
+/* QUIZ: twelve experiments on MODEL. No DOM access; runs under Node.
+   Each question has: a set-up, timed events, a duration T, a measurement, and a rule (decide) that
+   turns the measurement into the index of the option that is true. `key` is the option the authors
+   expect; the test file runs every experiment and asserts decide(measure) === key. On the page the
+   measured result, not the key, decides which option is marked right. All runs are without jostle. */
+(function (root) {
+  'use strict';
+  var M = root.MODEL, K = M.K;
+  var f2 = function (v) { return v.toFixed(2); }, f3 = function (v) { return v.toFixed(3); };
+  var fF = function (v) { return v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toFixed(3); };
+  function upperLine(st) { var ys = M.FORMS[st.form].X.map(function (p) { return p[1]; }).sort(function (a, b) { return a - b; }); return (ys[11] + ys[12]) / 2; }
+  var EQ = {
+    F: 'F<sub>i</sub> = ½π<sub>x</sub>|ε<sub>x</sub>|² + ½π<sub>c</sub>|ε<sub>c</sub>|² + ½π<sub>λ</sub>|ε<sub>λ</sub>|² + ½π<sub>ψ</sub>|ψ<sub>i</sub>|²',
+    act: 'ẋ<sub>i</sub> = −κ<sub>a</sub> ∂F<sub>i</sub>/∂x<sub>i</sub>,  ċ<sub>i</sub> = −κ<sub>a</sub> ∂F<sub>i</sub>/∂c<sub>i</sub>',
+    perc: 'ψ̇<sub>i</sub> = −κ<sub>ψ</sub> ∂F<sub>i</sub>/∂ψ<sub>i</sub> = κ<sub>ψ</sub>[s<sub>k</sub>(q<sub>k</sub> − q̄) − π<sub>ψ</sub>ψ<sub>ik</sub>]',
+    pred: 'x̂ = Σ<sub>k</sub> s<sub>k</sub>X*<sub>k</sub>,  ĉ = Σ<sub>k</sub> s<sub>k</sub>C*<sub>k</sub>,  λ̂ = Σ<sub>k</sub> s<sub>k</sub>Λ*<sub>k</sub>',
+    lam: 'λ<sub>i</sub> = Σ<sub>j≠i</sub> c<sub>j</sub> e<sup>−d<sub>ij</sub>/ℓ</sup>',
+    q: 'q<sub>k</sub> = π<sub>x</sub>X*<sub>k</sub>·ε<sub>x</sub> + π<sub>c</sub>C*<sub>k</sub>·ε<sub>c</sub> + π<sub>λ</sub>Λ*<sub>k</sub>·ε<sub>λ</sub>'
+  };
+  var Q = [
+    /* ───────── Level 1: the idea ───────── */
+    { id: 'build', level: 1, topic: 'Prior preferences: the target form', T: 100,
+      text: 'Twenty-four undecided cells start at one point. Each holds the same model of a sapling. No cell is told which place is its own. After 100 time units, how many of the 24 places hold a cell?',
+      options: ['All 24.', 'Between 12 and 23: some cells settle on the same place and leave others empty.', 'Fewer than 12: without instructions the cells stay in a heap.'],
+      setup: function () { return M.create({ seed: 1, form: 0 }); }, events: function () { return []; },
+      measure: function (st) { var F = M.freeEnergy(st); return { filled: M.inPlace(st).count, tFull: st.tFull, F: F.total, cert: M.meanCertainty(st), F0: st.ctx0 }; },
+      decide: function (m) { return m.filled === 24 ? 0 : m.filled >= 12 ? 1 : 2; }, key: 0, eq: EQ.pred,
+      explain: function (m) { return 'Measured: <b>' + m.filled + ' of 24</b> places filled' + (m.tFull != null ? ', the last at t = ' + m.tFull.toFixed(1) : '') + '. Mean certainty ' + f2(m.cert) + '; total free energy ' + fF(m.F) + ' nats. The form is written into the model as predictions for each place. A cell that shares a place with another senses that place’s signal, which its model says a cell in that place should not sense, so one of the two changes its mind.'; } },
+    { id: 'swap', level: 1, topic: 'Prior preferences: the target form', T: 12,
+      text: 'A sapling has formed. At t = 3 every cell’s model is exchanged for the model of a palm. No cell is moved by hand and no belief is reset. What do the cells do?',
+      options: ['Nothing. They have already settled, so the sapling stays.', 'They rebuild themselves as a palm: all 24 palm places are filled.', 'The body falls apart: neither form is complete.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 3, label: 'new model', fn: function (st) { st.ctx = { Fb: M.freeEnergy(st).total }; M.setForm(st, 1); st.ctx.Fa = M.freeEnergy(st).total; } }]; },
+      measure: function (st) { return { palm: M.inPlace(st, 0.35, 1).count, sapling: M.inPlace(st, 0.35, 0).count, Fb: st.ctx.Fb, Fa: st.ctx.Fa, F: M.freeEnergy(st).total }; },
+      decide: function (m) { return m.palm === 24 ? 1 : m.sapling === 24 ? 0 : 2; }, key: 1, eq: EQ.pred,
+      explain: function (m) { return 'Measured: <b>' + m.palm + ' of 24</b> palm places filled, ' + m.sapling + ' sapling places. When the model changed, free energy jumped from ' + fF(m.Fb) + ' to ' + fF(m.Fa) + ' nats, and action brought it back to ' + fF(m.F) + '. The cells and their beliefs s were the same throughout. Only the tables X*, C* and Λ* changed, and with them every prediction.'; } },
+    { id: 'graft', level: 1, topic: 'What action can change', T: 8,
+      text: 'A sapling has formed. At t = 2 the cell at the very top is lifted out and put down among the roots. Its belief is not touched. What does it do?',
+      options: ['It stays, and comes to believe it is a root cell.', 'It moves back to the top.', 'It stops somewhere in between, neither root nor tip.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 2, label: 'graft', fn: function (st) { var f = M.FORMS[0]; st.ctx = { i: 21, gx: f.X[2][0] + 0.3, gy: f.X[2][1] - 0.1 }; M.graft(st, 21, st.ctx.gx, st.ctx.gy); st.ctx.Fi = M.cellEval(st, 21, false).F; } }]; },
+      measure: function (st) { var a = st.cells[21], f = M.FORMS[0], b = M.belief(st, 21);
+        return { dTip: Math.hypot(a.x - f.X[21][0], a.y - f.X[21][1]), dGraft: Math.hypot(a.x - st.ctx.gx, a.y - st.ctx.gy), best: b.best, p: b.pmax, Fi: st.ctx.Fi, FiEnd: M.cellEval(st, 21, false).F, sel: 21 }; },
+      decide: function (m) { return m.dTip < 0.35 ? 1 : m.dGraft < 0.35 ? 0 : 2; }, key: 1, eq: EQ.act,
+      explain: function (m) { return 'Measured: the cell ended <b>' + f3(m.dTip) + '</b> from its old place and ' + f2(m.dGraft) + ' from where it was put. It is ' + (100 * m.p).toFixed(0) + '% sure it is place ' + (m.best + 1) + '. Just after the graft its own free energy was ' + fF(m.Fi) + ' nats, almost all position error; at the end it was ' + fF(m.FiEnd) + '. Action removed the error by changing the sensation, before perception had changed the belief.'; } },
+    { id: 'regen', level: 1, topic: 'What action can change', T: 100,
+      text: 'A sapling has formed. At t = 2 the upper half (12 cells) is cut away. At t = 4 the survivors at the wound divide, giving 12 new, undecided cells. By t = 100, how many of the 24 places hold a cell?',
+      options: ['All 24: the new cells take the empty places.', 'Between 13 and 23: some new cells copy their parents.', '12 or fewer: the body cannot recover.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 2, label: 'cut', fn: function (st) { st.ctx = { Fb: M.freeEnergy(st).total }; st.ctx.removed = M.cut(st, 0, upperLine(st), 0, 1); st.ctx.Fa = M.freeEnergy(st).total; } },
+                                    { t: 4, label: 're-seed', fn: function (st) { st.ctx.added = M.reseed(st); } }]; },
+      measure: function (st) { return { filled: M.inPlace(st).count, removed: st.ctx.removed, added: st.ctx.added, Fb: st.ctx.Fb, Fa: st.ctx.Fa, F: M.freeEnergy(st).total, tFull: st.tFull }; },
+      decide: function (m) { return m.filled === 24 ? 0 : m.filled >= 13 ? 1 : 2; }, key: 0, eq: EQ.lam,
+      explain: function (m) { return 'Measured: ' + m.removed + ' cells removed, ' + m.added + ' added, <b>' + m.filled + ' of 24</b> places filled at the end' + (m.tFull != null ? ' (complete at t = ' + m.tFull.toFixed(1) + ')' : '') + '. Free energy went from ' + fF(m.Fb) + ' to ' + fF(m.Fa) + ' nats at the cut and ended at ' + fF(m.F) + '. The empty places are exactly those whose signals are missing from λ, and a cell that believes it is in an occupied place senses a signal its model says it should not. In our tests this recovery succeeded in 10 of 10 runs at this signal range, and in 5 of 10 at a shorter one.'; } },
+
+    /* ───────── Level 2: precision and signals ───────── */
+    { id: 'lowpi', level: 2, topic: 'Precision', T: 150,
+      text: 'Start again from one point, but with the precision of sensed signals, π<sub>λ</sub>, cut from 16 to 0.25. The cells can still sense, move and secrete. At t = 150, what has happened?',
+      options: ['The same sapling: all 24 places are filled.', 'No form: places are left empty and most cells are still undecided (mean certainty below 0.5).', 'A wrong form held with confidence: places are left empty but mean certainty is 0.5 or more.'],
+      setup: function () { var st = M.create({ seed: 1, form: 0, pil: 0.25 }); st.p.dt = M.stableDt(st.p); return st; }, events: function () { return []; },
+      measure: function (st) { var F = M.freeEnergy(st); return { filled: M.inPlace(st).count, cert: M.meanCertainty(st), F: F.total, Fl: F.Fl }; },
+      decide: function (m) { return m.filled === 24 ? 0 : m.cert < 0.5 ? 1 : 2; }, key: 1, eq: EQ.q,
+      explain: function (m) { return 'Measured: <b>' + m.filled + ' of 24</b> places filled, mean certainty <b>' + f2(m.cert) + '</b>. Total free energy is only ' + fF(m.F) + ' nats, of which ' + fF(m.Fl) + ' is signal error. The errors in λ are still there, but with π<sub>λ</sub> = 0.25 they are weighted 64 times less, so they hardly move ψ. A small free energy is not the same as a good form: here it is small because the cells do not trust the evidence.'; } },
+    { id: 'deaf', level: 2, topic: 'Precision', T: 150,
+      text: 'Start again from one point. This time 12 of the 24 cells have π<sub>λ</sub> set to zero: they ignore the signals of others. The other 12 are normal. At t = 150, how many of the 24 places hold a cell?',
+      options: ['All 24: the normal cells work around the others.', 'Between 13 and 23.', '12 or fewer: the cells that ignore the signals disturb the rest as well.'],
+      setup: function () { var st = M.create({ seed: 1, form: 0 }); M.setGain(st, 0, function (a, i) { return i < 12; }); return st; }, events: function () { return []; },
+      measure: function (st) { var ip = M.inPlace(st), normal = 0, i; for (i = 12; i < 24; i++) if (ip.placeOf[i] != null) normal++;
+        return { filled: ip.count, normalPlaced: normal, cert: M.meanCertainty(st), F: M.freeEnergy(st).total }; },
+      decide: function (m) { return m.filled === 24 ? 0 : m.filled >= 13 ? 1 : 2; }, key: 2, eq: EQ.F,
+      explain: function (m) { return 'Measured: <b>' + m.filled + ' of 24</b> places filled; of the 12 normal cells, ' + m.normalPlaced + ' are in a place. Total free energy ' + fF(m.F) + ' nats. A cell with π<sub>λ</sub> = 0 has nothing to tell it that a place is taken, so it settles wherever its belief first drifts. The normal cells then sense a body that does not match the model, and their own inference suffers. Pattern regulation here depends on every cell weighting the shared signal.'; } },
+    { id: 'knock', level: 2, topic: 'Shared generative models', T: 60,
+      text: 'A sapling has formed. At t = 2 the eight leaf signals are knocked out: leaf cells can no longer secrete them. Root, stem and branch cells are untouched. At t = 60, what has happened to those 16 other cells?',
+      options: ['Nothing: all 16 root, stem and branch places are still filled.', 'They are disturbed too: at least one root, stem or branch place is empty.', 'Nothing at all changes: all 24 places stay filled.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 2, label: 'knock-out', fn: function (st) { st.ctx = { Fb: M.freeEnergy(st).total }; M.knockTissue(st, 3, true); } }]; },
+      measure: function (st) { var ip = M.inPlace(st), f = M.FORMS[0], other = ip.empty.filter(function (k) { return f.T[k] !== 3; }).length;
+        return { filled: ip.count, otherEmpty: other, Fb: st.ctx.Fb, F: M.freeEnergy(st).total }; },
+      decide: function (m) { return m.filled === 24 ? 2 : m.otherEmpty === 0 ? 0 : 1; }, key: 1, eq: EQ.lam,
+      explain: function (m) { return 'Measured: <b>' + m.otherEmpty + ' of the 16</b> root, stem and branch places are empty; ' + m.filled + ' of 24 places are filled in all. Free energy rose from ' + fF(m.Fb) + ' to ' + fF(m.F) + ' nats. Every cell’s model predicts leaf signals in λ. When they vanish, cells elsewhere sense a body with no leaves, and some conclude that they should be the leaves. The fault was in eight cells; the mis-patterning is in the whole body.'; } },
+    { id: 'cut', level: 2, topic: 'What action cannot change', T: 60,
+      text: 'A sapling has formed. At t = 2 the upper half is cut away and nothing is added. The 12 survivors can still move and secrete freely. By t = 60, can they bring total free energy back to within ten times its value before the cut?',
+      options: ['Yes. They rearrange until their predictions come true again.', 'No. It stays more than ten times higher.', 'It never rose: a cell’s free energy depends only on itself.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 2, label: 'cut', fn: function (st) { st.ctx = { Fb: M.freeEnergy(st).total }; st.ctx.removed = M.cut(st, 0, upperLine(st), 0, 1); st.wound = null; st.ctx.Fa = M.freeEnergy(st).total; } }]; },
+      measure: function (st) { var F = M.freeEnergy(st); return { Fb: st.ctx.Fb, Fa: st.ctx.Fa, F: F.total, Fl: F.Fl, ratio: F.total / st.ctx.Fb, filled: M.inPlace(st).count, n: st.cells.length }; },
+      decide: function (m) { return m.ratio < 1.5 ? 2 : m.ratio < 10 ? 0 : 1; }, key: 1, eq: EQ.act,
+      explain: function (m) { return 'Measured: free energy was ' + fF(m.Fb) + ' nats before the cut, ' + fF(m.Fa) + ' just after, and <b>' + fF(m.F) + '</b> at the end, which is ' + m.ratio.toFixed(0) + ' times its old value. Of that, ' + fF(m.Fl) + ' is signal error. A cell’s action reaches only its own position x<sub>i</sub> and its own secretion c<sub>i</sub>. The missing part of λ<sub>i</sub> was made by cells that are gone. The survivors do move and change their beliefs (' + m.filled + ' places are filled at the end), but 12 cells cannot produce the sensations of a body of 24.'; } },
+
+    /* ───────── Level 3: complexity, accuracy and shared models ───────── */
+    { id: 'prior', level: 3, topic: 'Complexity and accuracy', T: 150,
+      text: 'Start again from one point, with the prior precision π<sub>ψ</sub> raised from 0.0001 to 1. The prior says a cell is in no particular place; it is now held ten thousand times more firmly. At t = 150, what is the mean certainty (each cell’s largest s, averaged)?',
+      options: ['Above 0.9, as in a normal run.', 'Below 0.5.', 'Between 0.5 and 0.9.'],
+      setup: function () { return M.create({ seed: 1, form: 0, pipsi: 1 }); }, events: function () { return []; },
+      measure: function (st) { var F = M.freeEnergy(st); return { cert: M.meanCertainty(st), filled: M.inPlace(st).count, F: F.total, Fp: F.Fp, Fs: F.Fx + F.Fc + F.Fl }; },
+      decide: function (m) { return m.cert > 0.9 ? 0 : m.cert < 0.5 ? 1 : 2; }, key: 1, eq: EQ.perc,
+      explain: function (m) { return 'Measured: mean certainty <b>' + f2(m.cert) + '</b>; ' + m.filled + ' of 24 places filled. Free energy ' + fF(m.F) + ' nats: ' + fF(m.Fs) + ' sensory error and ' + fF(m.Fp) + ' from the prior. To be 99% sure of one place out of 24, a cell needs one entry of ψ about 8 above the rest, which costs about ½π<sub>ψ</sub>·8² = 32 nats when π<sub>ψ</sub> = 1. That complexity cost is more than the accuracy it would buy, so the cells stay vague and the form never appears.'; } },
+    { id: 'mixed', level: 3, topic: 'Shared generative models', T: 150,
+      text: 'Start again from one point. Every second cell holds the model of a shrub; the others hold the model of a sapling. All 24 sense one another’s signals as usual. At t = 150, which form is complete?',
+      options: ['The sapling: all 24 sapling places hold a cell.', 'The shrub: all 24 shrub places hold a cell.', 'Neither.'],
+      setup: function () { var st = M.create({ seed: 1, form: 0 }); M.setForm(st, 2, function (a, i) { return i % 2 === 1; }); return st; }, events: function () { return []; },
+      measure: function (st) { return { sapling: M.inPlace(st, 0.35, 0).count, shrub: M.inPlace(st, 0.35, 2).count, F: M.freeEnergy(st).total, cert: M.meanCertainty(st) }; },
+      decide: function (m) { return m.sapling === 24 ? 0 : m.shrub === 24 ? 1 : 2; }, key: 2, eq: EQ.lam,
+      explain: function (m) { return 'Measured: <b>' + m.sapling + '</b> sapling places and <b>' + m.shrub + '</b> shrub places filled; total free energy ' + fF(m.F) + ' nats, mean certainty ' + f2(m.cert) + '. Each cell’s table Λ* assumes that every other cell is building the same body. With two models in one tissue, the signal a cell senses fits neither table, and no arrangement makes every cell’s predictions come true. A form needs the model to be shared.'; } },
+    { id: 'rest', level: 3, topic: 'Complexity and accuracy', T: 20,
+      text: 'A sapling has formed and is left alone for 20 time units. Every cell is in its place and more than 99% sure of it. Free energy is small but not zero. Which part of it is largest?',
+      options: ['Position and secretion error: the two things a cell controls.', 'Signal error: what it senses from the others.', 'The prior term ½π<sub>ψ</sub>|ψ|²: the cost of being sure.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); }, events: function () { return []; },
+      measure: function (st) { var F = M.freeEnergy(st); return { own: F.Fx + F.Fc, sig: F.Fl, prior: F.Fp, F: F.total, cert: M.meanCertainty(st) }; },
+      decide: function (m) { return m.own >= m.sig && m.own >= m.prior ? 0 : m.sig >= m.prior ? 1 : 2; }, key: 2, eq: EQ.F,
+      explain: function (m) { return 'Measured, summed over the 24 cells: position and secretion error ' + m.own.toExponential(1) + ' nats, signal error ' + f3(m.sig) + ', prior term <b>' + f3(m.prior) + '</b>; total ' + f3(m.F) + '. Action has driven the first to almost nothing. What is left is the price of certainty: a belief of ' + f3(m.cert) + ' in one place needs a large ψ, and the prior charges for it. The cells stop sharpening their beliefs where a little more accuracy would cost more complexity than it saves.'; } },
+    { id: 'scale', level: 3, topic: 'Precision', T: 30,
+      text: 'A sapling has formed. At t = 2 all four precisions (π<sub>x</sub>, π<sub>c</sub>, π<sub>λ</sub>, π<sub>ψ</sub>) are doubled together. What happens by t = 30?',
+      options: ['The cells move: at least one shifts by 0.05 or more.', 'No cell moves that far, and total free energy rises by more than half.', 'No cell moves that far, and total free energy stays about the same.'],
+      setup: function () { return M.createFormed({ seed: 1, form: 0 }); },
+      events: function () { return [{ t: 2, label: 'precisions ×2', fn: function (st) { st.ctx = { Fb: M.freeEnergy(st).total, xy: st.cells.map(function (a) { return [a.x, a.y]; }) };
+        st.p.pix *= 2; st.p.pic *= 2; st.p.pil *= 2; st.p.pipsi *= 2; st.p.dt = M.stableDt(st.p); } }]; },
+      measure: function (st) { var d = 0; st.cells.forEach(function (a, i) { d = Math.max(d, Math.hypot(a.x - st.ctx.xy[i][0], a.y - st.ctx.xy[i][1])); });
+        var F = M.freeEnergy(st).total; return { moved: d, Fb: st.ctx.Fb, F: F, ratio: F / st.ctx.Fb }; },
+      decide: function (m) { return m.moved >= 0.05 ? 0 : m.ratio > 1.5 ? 1 : 2; }, key: 1, eq: EQ.F,
+      explain: function (m) { return 'Measured: the largest movement of any cell was <b>' + m.moved.toExponential(1) + '</b>; free energy went from ' + f3(m.Fb) + ' to ' + f3(m.F) + ' nats, a factor of <b>' + f2(m.ratio) + '</b>. Doubling every precision doubles F for every state, so the place where its gradient is zero does not move. What matters for the outcome is the balance between precisions: compare the questions where only π<sub>λ</sub> or only π<sub>ψ</sub> was changed.'; } }
+  ];
+  /* run one experiment without drawing; the page does the same steps with a picture between them */
+  function runHeadless(q) { var st = q.setup(), ev = q.events(), guard = 0; st.p.noise = 0;
+    while (st.t < q.T - 1e-9 && guard++ < 1e6) { while (ev.length && st.t >= ev[0].t - 1e-9) ev.shift().fn(st); M.step(st); }
+    return q.measure(st); }
+  var QUIZ = { questions: Q, runHeadless: runHeadless, EQ: EQ };
+  root.QUIZ = QUIZ;
+  if (typeof module !== 'undefined' && module.exports) module.exports = QUIZ;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown are read from MODEL. */
+(function () {
+  'use strict';
+  var M = window.MODEL, K = M.K;
+  var $ = function (id) { return document.getElementById(id); };
+  var on = function (id, ev, fn) { var e = $(id); if (e) e.addEventListener(ev, fn); return e; };
+  var cv = $('view'), ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TIS = [[222, 204, 168], [196, 146, 96], [158, 172, 92], [86, 196, 122]];   /* root, stem, branch, leaf */
+  var NAIVE = [196, 192, 214];
+  var fmt = function (v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 2 : d); };
+  var fmtF = function (v) { var a = Math.abs(v); return a >= 1000 ? v.toFixed(0) : a >= 100 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); };
+
+  var V = { st: null, playing: !reduce, speed: 8, showOutline: true, showHaze: true, tool: 'graft', sel: 0, seed: 1,
+            slowUntil: 0, trace: [], marks: [], script: [], until: null, onDone: null, fast: false,
+            set: { pil: 16, pipsi: 1e-4, noise: $('sNoise') ? 0.1 : 0 }, knocked: false, lastEventT: 0, stalledSaid: false, fullSaid: false,
+            F0: null, free: true };
+  window.VIEW = V;
+
+  /* ── set-up ── */
+  function applySettings(st) { st.p.pil = V.set.pil; st.p.pipsi = V.set.pipsi; st.p.noise = V.set.noise; st.p.dt = M.stableDt(st.p); }
+  function load(st, opts) {
+    opts = opts || {}; V.st = st; V.trace = []; V.marks = []; V.script = opts.script || []; V.until = opts.until == null ? null : opts.until;
+    V.onDone = opts.onDone || null; V.lastEventT = st.t; V.stalledSaid = false; V.fullSaid = false; V.sel = 0; V.fast = !!opts.fast;
+    V.F0 = M.freeEnergy(st).total; acc = 0; hazeAge = 99; orient = {}; pushTrace(); syncButtons(); readouts(true);
+  }
+  V.load = load;
+  function restart(formed) {
+    var o = { seed: V.seed, form: V.st ? V.st.form : 0 };
+    var st = formed ? M.createFormed(o) : M.create(o);
+    applySettings(st); if (V.knocked) M.knockTissue(st, 3, true);
+    load(st);
+    say(formed ? 'A formed ' + fname() + ': 24 cells, each in a place of its own. Press Play, then try a cut or a graft.'
+               : 'Twenty-four undifferentiated cells start at one point. Each holds the same model of a ' + fname() + '. None knows its place yet.');
+  }
+  function fname() { return M.FORMS[V.st.form].name.toLowerCase(); }
+
+  /* ── the "Now" sentence and the canvas description (events only) ── */
+  function say(t) { var e = $('say'); if (e) e.textContent = t; describe(); }
+  V.say = say;
+  function describe() { if (!V.st) return; var ip = M.inPlace(V.st), F = M.freeEnergy(V.st).total;
+    cv.setAttribute('aria-label', 'Microscope view of ' + V.st.cells.length + ' cells forming a ' + fname() + '. ' + ip.count +
+      ' of 24 places in the target form are filled. Total free energy ' + fmtF(F) + ' nats at time ' + V.st.t.toFixed(0) + '.'); }
+  function mark(label) { V.marks.push({ t: V.st.t, label: label }); V.lastEventT = V.st.t; V.stalledSaid = false; V.fullSaid = false; }
+
+  /* ── interventions (each one changes the model state, then says what was measured) ── */
+  var API = V.api = {};
+  API.setForm = function (fi) { var st = V.st; if (st.form === fi && st.cells.every(function (a) { return a.form === fi; })) return;
+    var Fb = M.freeEnergy(st).total; M.setForm(st, fi); if (V.knocked) { st.p.mask.fill(1); M.knockTissue(st, 3, true); }
+    var Fa = M.freeEnergy(st).total; mark('new prior'); V.slowUntil = performance.now() + 1600; orient = {}; syncButtons();
+    say('Every cell now holds the model of a ' + fname() + '. Nothing else was changed. Free energy jumped from ' + fmtF(Fb) + ' to ' + fmtF(Fa) +
+        ' nats, because each cell is now in the wrong place for the body it expects.'); };
+  API.cut = function (x0, y0, nx, ny, label) { var st = V.st, Fb = M.freeEnergy(st).total, n = M.cut(st, x0, y0, nx, ny);
+    if (!n) { st.wound = null; return 0; } V.sel = 0; var Fa = M.freeEnergy(st).total; mark('cut');
+    say(n + ' cells ' + (label || 'on one side of the cut') + ' were removed. The ' + st.cells.length + ' survivors now sense less signal than their model predicts: free energy went from ' +
+        fmtF(Fb) + ' to ' + fmtF(Fa) + ' nats. Moving cannot bring the missing signals back. Press “Let survivors divide”.'); syncButtons(); return n; };
+  API.reseed = function () { var st = V.st; if (st.cells.length >= K || !st.cells.length) return 0; var n = M.reseed(st); mark('re-seed');
+    say(n + ' new cells have budded at the wound. They are undifferentiated: each must infer, from the signals it senses, which places are empty.'); syncButtons(); return n; };
+  API.graftTip = function () { var st = V.st, f = M.FORMS[st.form], best = -1, by = -1e9, i;
+    for (i = 0; i < st.cells.length; i++) if (st.cells[i].y > by) { by = st.cells[i].y; best = i; }
+    if (best < 0) return; var b = M.belief(st, best); M.graft(st, best, f.X[2][0] + 0.3, f.X[2][1] - 0.1); V.sel = best; mark('graft'); V.slowUntil = performance.now() + 2200;
+    say('The topmost cell was lifted out and put down among the roots. It is still ' + (100 * b.pmax).toFixed(0) + '% sure it is ' + placeName(st, best, b.best) +
+        ', so its position error is large. Watch which gives way: the belief or the position.'); };
+  API.knock = function (onoff) { V.knocked = onoff; M.knockTissue(V.st, 3, onoff); mark(onoff ? 'knock-out' : 'restored'); syncButtons();
+    say(onoff ? 'Leaf signals are knocked out: no cell can secrete them. Every cell now senses a body with no leaves, and the leaf cells cannot make their own secretion match their model.'
+              : 'Leaf signals are restored. Cells can secrete them again.'); };
+  API.setPil = function (v) { V.set.pil = v; applySettings(V.st); mark('π_λ ' + v);
+    say('Sensory precision for signals from other cells is now π_λ = ' + v + '. ' + (v < 2 ? 'Errors in the sensed signal now count for little, so they barely move a cell’s belief about its place.'
+        : 'Errors in the sensed signal count ' + (v / 16 >= 1 ? (v / 16) + ' times' : (v / 16).toFixed(2) + ' times') + ' as much as at the default of 16.')); };
+  API.setPipsi = function (v) { V.set.pipsi = v; applySettings(V.st); mark('π_ψ');
+    say('Prior precision is now π_ψ = ' + v.toPrecision(1) + '. ' + (v >= 0.05 ? 'The prior that a cell is in no particular place is now held firmly, so a confident belief is costly.'
+        : 'The prior is weak, so a cell can afford a confident belief about its place.')); };
+  function placeName(st, i, k) { var f = M.FORMS[st.cells[i].form]; return 'place ' + (k + 1) + ' (' + M.TISSUES[f.T[k]] + ')'; }
+
+  /* ── geometry ── */
+  var W = 1280, H = 800, dpr = 1, sc = 80, ox = 640, oy = 640, narrow = false;
+  function resize() {
+    var cssW = cv.clientWidth || 640; narrow = cssW < 560;
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
+    var cssH = Math.round(cssW * (narrow ? 1.18 : 0.625));
+    W = Math.round(cssW * dpr); H = Math.round(cssH * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    sc = Math.min(W / 8.3, H / 10.1); ox = W / 2; oy = H * 0.5 + 2.75 * sc;   /* world y = 2.75 at mid-height */
+    hazeAge = 99;
+  }
+  function wx(x) { return ox + x * sc; } function wy(y) { return oy - y * sc; }
+  function toWorld(ev) { var r = cv.getBoundingClientRect(); return [((ev.clientX - r.left) / r.width * W - ox) / sc, (oy - (ev.clientY - r.top) / r.height * H) / sc]; }
+
+  /* ── haze: the summed signal of each tissue on a coarse grid, linear scale ── */
+  var hz = document.createElement('canvas'), hctx = hz.getContext('2d'), himg = null, hazeAge = 99, fbuf = [0, 0, 0, 0];
+  function haze() {
+    var gw = narrow ? 30 : 52, gh = narrow ? 36 : 33; if (hz.width !== gw || hz.height !== gh) { hz.width = gw; hz.height = gh; himg = hctx.createImageData(gw, gh); }
+    var d = himg.data, st = V.st, i, j, o = 0, gain = 0.022;
+    for (j = 0; j < gh; j++) for (i = 0; i < gw; i++, o += 4) {
+      var x = ((i + 0.5) / gw * W - ox) / sc, y = (oy - (j + 0.5) / gh * H) / sc; M.fieldAt(st, x, y, fbuf);
+      var r = 0, g = 0, b = 0; for (var t = 0; t < 4; t++) { var a = fbuf[t] * gain; r += TIS[t][0] * a; g += TIS[t][1] * a; b += TIS[t][2] * a; }
+      d[o] = r > 255 ? 255 : r; d[o + 1] = g > 255 ? 255 : g; d[o + 2] = b > 255 ? 255 : b; d[o + 3] = 255; }
+    hctx.putImageData(himg, 0, 0);
+  }
+
+  /* ── drawing ── */
+  var orient = {};
+  function placeAngle(fi, k) { var key = fi + ':' + k; if (orient[key] != null) return orient[key];
+    var f = M.FORMS[fi], e = f.edges, a = 0, i; for (i = 0; i < e.length; i++) if (e[i][1] === k) { a = Math.atan2(f.X[k][1] - f.X[e[i][0]][1], f.X[k][0] - f.X[e[i][0]][0]); break; }
+    if (i === e.length) for (i = 0; i < e.length; i++) if (e[i][0] === k) { a = Math.atan2(f.X[e[i][1]][1] - f.X[k][1], f.X[e[i][1]][0] - f.X[k][0]); break; }
+    return (orient[key] = a); }
+  function blob(cx, cy, a, b, n, th) { var c = Math.cos(th), s = Math.sin(th), e = 2 / n; ctx.beginPath();
+    for (var i = 0; i <= 28; i++) { var t = i / 28 * 2 * Math.PI, ct = Math.cos(t), stt = Math.sin(t);
+      var px = a * (ct < 0 ? -1 : 1) * Math.pow(Math.abs(ct), e), py = b * (stt < 0 ? -1 : 1) * Math.pow(Math.abs(stt), e);
+      var X = cx + px * c + py * s, Y = cy + px * s - py * c; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+    ctx.closePath(); }
+  function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  function draw() {
+    var st = V.st, f = M.FORMS[st.form], i, k, px = dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    /* the field of view */
+    var bg = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.1, W / 2, H * 0.5, Math.max(W, H) * 0.72);
+    bg.addColorStop(0, '#161b20'); bg.addColorStop(0.7, '#0e1216'); bg.addColorStop(1, '#07090b');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    if (V.showHaze && st.cells.length) { if (++hazeAge > 5) { haze(); hazeAge = 0; }
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.6; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(hz, 0, 0, W, H); ctx.restore(); }
+
+    /* the target form, engraved: the prior, in gold */
+    if (V.showOutline) {
+      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(214,178,74,.34)'; ctx.lineWidth = 1.1 * px;
+      ctx.beginPath(); for (i = 0; i < f.edges.length; i++) { var e = f.edges[i]; ctx.moveTo(wx(f.X[e[0]][0]), wy(f.X[e[0]][1])); ctx.lineTo(wx(f.X[e[1]][0]), wy(f.X[e[1]][1])); } ctx.stroke();
+      ctx.setLineDash([2.5 * px, 3.5 * px]); ctx.strokeStyle = 'rgba(214,178,74,.5)'; ctx.lineWidth = 1 * px;
+      for (k = 0; k < K; k++) { ctx.beginPath(); ctx.arc(wx(f.X[k][0]), wy(f.X[k][1]), 0.43 * sc, 0, 6.2832); ctx.stroke(); }
+      ctx.setLineDash([]);
+      /* direct labels: one per tissue, beside its outermost place */
+      ctx.font = '600 ' + (10.5 * px) + 'px ui-sans-serif,system-ui,sans-serif'; ctx.textBaseline = 'middle';
+      for (var t = 0; t < 4; t++) { var bk = -1, bx = -1; for (k = 0; k < K; k++) if (f.T[k] === t && f.X[k][0] + (t === 1 ? 5 : 0) > bx) { bx = f.X[k][0] + (t === 1 ? 5 : 0); bk = k; }
+        var lx = wx(f.X[bk][0]) + 0.62 * sc, ly = wy(f.X[bk][1]) + (t === 3 ? -0.2 * sc : 0);
+        var lab = M.TISSUES[t].toUpperCase(); ctx.textAlign = 'left'; if (lx + ctx.measureText(lab).width + 6 * px > W) { ctx.textAlign = 'right'; lx = wx(f.X[bk][0]) - 0.62 * sc; }
+        ctx.fillStyle = 'rgba(' + TIS[t].join(',') + ',.85)'; ctx.fillText(lab, lx, ly); }
+      ctx.restore();
+    }
+
+    /* cells, far ones first */
+    var order = []; for (i = 0; i < st.cells.length; i++) order.push(i); order.sort(function (a, b) { return st.cells[b].y - st.cells[a].y; });
+    var R = 0.4 * sc, lnK = Math.log(K);
+    for (var oi = 0; oi < order.length; oi++) { i = order[oi]; var a = st.cells[i], b = M.belief(st, i), ev = M.cellEval(st, i, false);
+      var cert = Math.max(0, 1 - b.entropy / lnK), cr = 0, cg = 0, cb = 0, tb = 0, tw = 0;
+      for (t = 0; t < 4; t++) { cr += b.tissue[t] * TIS[t][0]; cg += b.tissue[t] * TIS[t][1]; cb += b.tissue[t] * TIS[t][2]; if (b.tissue[t] > tw) { tw = b.tissue[t]; tb = t; } }
+      cr = NAIVE[0] + (cr - NAIVE[0]) * cert; cg = NAIVE[1] + (cg - NAIVE[1]) * cert; cb = NAIVE[2] + (cb - NAIVE[2]) * cert;
+      var col = Math.round(cr) + ',' + Math.round(cg) + ',' + Math.round(cb);
+      var sh = cert * cert, ar = [1.24, 1.14, 1.2, 1.04][tb], br = [0.74, 0.86, 0.76, 1.04][tb], nn = [2.4, 4, 3, 2][tb];
+      var A = R * (1 + (ar - 1) * sh), B = R * (1 + (br - 1) * sh), N = 2 + (nn - 2) * sh, th = placeAngle(a.form, b.best) * (sh > 0.02 ? 1 : 0);
+      var cx = wx(a.x), cy = wy(a.y);
+      /* prediction error as a red halo: per-cell F on a log scale */
+      var halo = Math.min(1, Math.log(1 + ev.F) / Math.log(1 + 40));
+      if (halo > 0.03) { var hg = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * (1.5 + 1.2 * halo));
+        hg.addColorStop(0, 'rgba(232,96,62,' + (0.6 * halo).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(232,96,62,0)');
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, R * (1.5 + 1.2 * halo), 0, 6.2832); ctx.fill(); }
+      /* body */
+      blob(cx, cy, A, B, N, th);
+      var g = ctx.createRadialGradient(cx - 0.25 * R, cy - 0.3 * R, R * 0.1, cx, cy, Math.max(A, B) * 1.05);
+      g.addColorStop(0, 'rgba(' + col + ',.50)'); g.addColorStop(0.75, 'rgba(' + col + ',.30)'); g.addColorStop(1, 'rgba(' + col + ',.46)');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.lineWidth = (1.1 + 0.9 * sh * (tb === 1 || tb === 2 ? 1 : 0.3)) * px; ctx.strokeStyle = 'rgba(' + col + ',.86)'; ctx.stroke();
+      /* leaf cells: chloroplasts appear as the belief settles on leaf */
+      var lf = b.tissue[3] * cert; if (lf > 0.15) { ctx.fillStyle = 'rgba(72,170,96,' + (0.6 * lf).toFixed(3) + ')';
+        for (k = 0; k < 7; k++) { var an = 6.2832 * (k / 7) + 6.2832 * hash(a.id + 3), rr = R * (0.52 + 0.16 * hash(a.id * 7 + k));
+          ctx.beginPath(); ctx.ellipse(cx + rr * Math.cos(an), cy + rr * Math.sin(an), R * 0.13, R * 0.085, an, 0, 6.2832); ctx.fill(); } }
+      /* nucleus and nucleolus */
+      var na = 6.2832 * hash(a.id + 11), nx = cx + 0.16 * R * Math.cos(na), ny = cy + 0.16 * R * Math.sin(na);
+      ctx.fillStyle = 'rgba(14,18,24,.5)'; ctx.beginPath(); ctx.ellipse(nx, ny, R * 0.3, R * 0.26, na, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = 'rgba(' + col + ',.5)'; ctx.lineWidth = 0.8 * px; ctx.stroke();
+      ctx.fillStyle = 'rgba(' + col + ',.55)'; ctx.beginPath(); ctx.arc(nx + R * 0.07, ny - R * 0.05, R * 0.07, 0, 6.2832); ctx.fill();
+      /* a thin highlight on the upper membrane */
+      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1 * px; ctx.beginPath(); ctx.arc(cx, cy, Math.min(A, B) * 0.8, -2.5, -1.35); ctx.stroke();
+      if (i === V.sel) { ctx.strokeStyle = 'rgba(127,176,220,.95)'; ctx.lineWidth = 1.4 * px; ctx.beginPath(); ctx.arc(cx, cy, Math.max(A, B) + 4 * px, 0, 6.2832); ctx.stroke(); }
+    }
+
+    /* cut line being drawn */
+    if (drag && drag.kind === 'cut') { ctx.strokeStyle = 'rgba(241,238,233,.9)'; ctx.lineWidth = 1.4 * px; ctx.setLineDash([6 * px, 5 * px]);
+      ctx.beginPath(); ctx.moveTo(wx(drag.x0), wy(drag.y0)); ctx.lineTo(wx(drag.x1), wy(drag.y1)); ctx.stroke(); ctx.setLineDash([]); }
+    /* scale: the range of the signals, a setting */
+    var bl = M.ELL * sc, bx0 = narrow ? 12 * px : W - bl - 18 * px, by0 = narrow ? 16 * px : H - 18 * px;
+    if (bl < W - 24 * px) { ctx.strokeStyle = 'rgba(241,238,233,.55)'; ctx.lineWidth = 1 * px; ctx.beginPath(); ctx.moveTo(bx0, by0); ctx.lineTo(bx0 + bl, by0);
+      ctx.moveTo(bx0, by0 - 4 * px); ctx.lineTo(bx0, by0 + 4 * px); ctx.moveTo(bx0 + bl, by0 - 4 * px); ctx.lineTo(bx0 + bl, by0 + 4 * px); ctx.stroke();
+      ctx.fillStyle = 'rgba(241,238,233,.7)'; ctx.font = '500 ' + (10.5 * px) + 'px ui-sans-serif,system-ui,sans-serif'; ctx.textAlign = narrow ? 'left' : 'right'; ctx.textBaseline = 'bottom';
+      ctx.fillText('signal range ℓ = ' + M.ELL + ' (a setting)', narrow ? bx0 : bx0 + bl, by0 - 6 * px); }
+    if (V.until != null) { ctx.fillStyle = 'rgba(241,238,233,.75)'; ctx.font = '500 ' + (11 * px) + 'px ui-monospace,Menlo,Consolas,monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText('t = ' + st.t.toFixed(0) + ' / ' + V.until, 12 * px, (narrow ? 30 : 12) * px); }
+  }
+
+  /* the belief matrix: row = cell, column = place, ink = s_ik */
+  function drawMatrix() { var c = $('mat'); if (!c) return; var g = c.getContext('2d'), w = c.width, h = c.height, st = V.st, f = M.FORMS[st.form], n = st.cells.length, i, k;
+    var L = 30, T = 8, Bm = 34, cw = (w - L - 8) / K, ch = (h - T - Bm) / K;
+    g.fillStyle = '#0d0f12'; g.fillRect(0, 0, w, h);
+    for (i = 0; i < n; i++) { var s = M.belief(st, i).s; for (k = 0; k < K; k++) { var v = s[k]; if (v < 0.01) continue;
+      g.fillStyle = 'rgba(127,176,220,' + Math.min(1, 0.12 + 0.88 * v).toFixed(3) + ')'; g.fillRect(L + k * cw + 0.5, T + i * ch + 0.5, cw - 1, ch - 1); } }
+    g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.strokeRect(L + 0.5, T + 0.5, K * cw - 1, K * ch - 1);
+    if (V.sel < n) { g.strokeStyle = 'rgba(127,176,220,.9)'; g.strokeRect(L - 2.5, T + V.sel * ch + 0.5, K * cw + 4, ch - 1); }
+    /* tissue bands under the columns */
+    g.font = '600 15px ui-sans-serif,system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+    var k0 = 0; for (var t = 0; t < 4; t++) { var k1 = k0; while (k1 < K && f.T[k1] === t) k1++;
+      g.fillStyle = 'rgb(' + TIS[t].join(',') + ')'; g.fillRect(L + k0 * cw + 1, h - Bm + 4, (k1 - k0) * cw - 2, 3);
+      g.fillText(M.TISSUES[t], L + (k0 + k1) / 2 * cw, h - Bm + 11); k0 = k1; }
+    g.save(); g.translate(13, T + K * ch / 2); g.rotate(-Math.PI / 2); g.fillStyle = 'rgba(241,238,233,.75)'; g.fillText('cells', 0, -8); g.restore();
+  }
+  /* total free energy against time, log scale */
+  function pushTrace() { var st = V.st; V.trace.push([st.t, M.freeEnergy(st).total]); if (V.trace.length > 900) V.trace.splice(0, 2); }
+  function drawTrace() { var c = $('trace'); if (!c) return; var g = c.getContext('2d'), w = c.width, h = c.height, tr = V.trace, i;
+    var L = 46, Rm = 10, T = 10, Bm = 26, lo = -2, hi = 4;
+    g.fillStyle = '#0d0f12'; g.fillRect(0, 0, w, h); if (!tr.length) return;
+    var t0 = tr[0][0], t1 = Math.max(tr[tr.length - 1][0], t0 + 60), X = function (t) { return L + (t - t0) / (t1 - t0) * (w - L - Rm); },
+        Y = function (F) { var l = Math.log(Math.max(F, 1e-2)) / Math.LN10; return T + (hi - Math.min(hi, l)) / (hi - lo) * (h - T - Bm); };
+    g.font = '500 14px ui-monospace,Menlo,Consolas,monospace'; g.textBaseline = 'middle'; g.textAlign = 'right';
+    for (i = lo; i <= hi; i += 2) { g.strokeStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.moveTo(L, Y(Math.pow(10, i)) + 0.5); g.lineTo(w - Rm, Y(Math.pow(10, i)) + 0.5); g.stroke();
+      g.fillStyle = 'rgba(241,238,233,.7)'; g.fillText(i === 0 ? '1' : i === 2 ? '100' : i === 4 ? '10⁴' : '0.01', L - 6, Y(Math.pow(10, i))); }
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for (i = 0; i < V.marks.length; i++) { var m = V.marks[i]; if (m.t < t0) continue; g.strokeStyle = 'rgba(214,178,74,.7)'; g.beginPath(); g.moveTo(X(m.t) + 0.5, T); g.lineTo(X(m.t) + 0.5, h - Bm); g.stroke(); }
+    g.strokeStyle = '#e8603e'; g.lineWidth = 2; g.beginPath(); for (i = 0; i < tr.length; i++) { if (i) g.lineTo(X(tr[i][0]), Y(tr[i][1])); else g.moveTo(X(tr[i][0]), Y(tr[i][1])); } g.stroke(); g.lineWidth = 1;
+    g.fillStyle = 'rgba(241,238,233,.7)'; g.textAlign = 'left'; g.fillText('t = ' + t0.toFixed(0), L, h - Bm + 6); g.textAlign = 'right'; g.fillText(t1.toFixed(0), w - Rm, h - Bm + 6);
+    g.textAlign = 'center'; g.font = '500 14px ui-sans-serif,system-ui,sans-serif'; g.fillText('F (nats, log scale) against time', (L + w - Rm) / 2, h - Bm + 6);
+  }
+
+  /* ── read-outs (a few times a second) ── */
+  function set(id, v) { var e = $(id); if (e && e.textContent !== v) e.textContent = v; }
+  var lastRead = 0;
+  function readouts(force) { var now = performance.now(); if (!force && now - lastRead < 220) return; lastRead = now;
+    var st = V.st, F = M.freeEnergy(st), ip = M.inPlace(st), n = st.cells.length;
+    set('rF', fmtF(F.total)); set('rFs', fmtF(F.Fx + F.Fc + F.Fl)); set('rFp', fmtF(F.Fp));
+    set('rIn', ip.count + ' / ' + K); set('rCert', n ? M.meanCertainty(st).toFixed(2) : '–'); set('rT', st.t.toFixed(1)); set('rN', String(n));
+    set('rFull', st.tFull == null ? '–' : st.tFull.toFixed(1));
+    drawMatrix(); drawTrace(); liveMaths(F);
+    if (V.free) {
+      if (st.tFull != null && !V.fullSaid && ip.count === K) { V.fullSaid = true;
+        say('All 24 places are filled, ' + st.tFull.toFixed(0) + ' time units after the start. Total free energy is ' + fmtF(F.total) + ' nats; it was ' + fmtF(V.F0) + ' at the start. Of what remains, ' + fmtF(F.Fx + F.Fc + F.Fl) + ' is sensory error and ' + fmtF(F.Fp) + ' is the prior term, the price of each cell being sure of its place.'); }
+      else if (st.tFull == null && !V.stalledSaid && n && st.speed < 1.5e-3 && st.t - V.lastEventT > 25 && V.playing) { V.stalledSaid = true;
+        say('The cells have almost stopped with ' + ip.count + ' of 24 places filled and F = ' + fmtF(F.total) + ' nats. ' + (n < K ? 'There are only ' + n + ' cells, so the form cannot be completed.' : 'This is a wrong but stable form: each cell has reduced its own free energy as far as it can from here.')); }
+    }
+  }
+  function liveMaths(F) { if (!$('e1')) return; var st = V.st, n = st.cells.length; if (!n) return; var i = V.sel < n ? V.sel : 0, a = st.cells[i], e = M.cellEval(st, i, true), b = M.belief(st, i), p = st.p, f = M.FORMS[a.form], m, mm = 0;
+    for (m = 1; m < M.S; m++) if (Math.abs(e.el[m]) > Math.abs(e.el[mm])) mm = m;
+    var ex2 = e.ex * e.ex + e.ey * e.ey, ec2 = 0, el2 = 0, ps2 = 0, dp = 0; for (m = 0; m < M.S; m++) { ec2 += e.ec[m] * e.ec[m]; el2 += e.el[m] * e.el[m]; } for (m = 0; m < K; m++) { ps2 += a.psi[m] * a.psi[m]; dp += e.dFdpsi[m] * e.dFdpsi[m]; }
+    $('e1').innerHTML = 'Selected cell (ringed in blue): most probable place <b>' + (b.best + 1) + ' (' + M.TISSUES[f.T[b.best]] + ')</b>, s = <b>' + b.pmax.toFixed(3) + '</b>; entropy of s = <b>' + b.entropy.toFixed(3) + '</b> nats (ln 24 = 3.178 when it has no idea). Predicted position x̂ = (' + fmt(e.xh) + ', ' + fmt(e.yh) + '); actual x = (' + fmt(a.x) + ', ' + fmt(a.y) + ').';
+    $('e2').innerHTML = 'Largest signal error for this cell is in the signal of place ' + (mm + 1) + ' (' + M.TISSUES[f.T[mm]] + '): sensed λ = <b>' + e.lam[mm].toFixed(3) + '</b>, predicted λ̂ = <b>' + e.lh[mm].toFixed(3) + '</b>, error ε<sub>λ</sub> = <b>' + fmt(e.el[mm], 3) + '</b>. Range ℓ = ' + M.ELL + '.';
+    $('e3').innerHTML = '½·' + p.pix + '·' + ex2.toFixed(4) + ' + ½·' + p.pic + '·' + ec2.toFixed(4) + ' + ½·' + fmtP(p.pil * a.g) + '·' + el2.toFixed(4) + ' + ½·' + fmtP(p.pipsi) + '·' + ps2.toFixed(1) +
+      '<br>= ' + fmtF(e.Fx) + ' + ' + fmtF(e.Fc) + ' + ' + fmtF(e.Fl) + ' + ' + fmtF(e.Fp) + ' = <b>' + fmtF(e.F) + '</b> nats for this cell. Whole body: Σ F<sub>i</sub> = <b>' + fmtF(F.total) + '</b> nats.';
+    $('e4').innerHTML = 'Perception: |ψ̇| = <b>' + (p.kpsi * Math.sqrt(dp)).toExponential(2) + '</b>. Action: ẋ = (' + fmt(-p.ka * e.dFdx, 3) + ', ' + fmt(-p.ka * e.dFdy, 3) + ') per time unit. Step dt = ' + p.dt + '.'; }
+  function fmtP(v) { return v >= 1 ? String(+v.toFixed(2)) : v >= 0.01 ? String(+v.toFixed(3)) : v.toExponential(0).replace('e-', '·10⁻').replace(/⁻(\d)/, function (_, d) { return '⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]; }); }
+
+  /* ── the loop: model time advances with wall-clock time, at a fixed internal step ── */
+  var raf = null, last = 0, acc = 0, msStep = 0.5, visible = true, onScreen = true, traceAcc = 0;
+  function tick(now) { raf = null; if (!visible || !onScreen) return; var dtw = Math.min(0.1, (now - last) / 1000); last = now; var st = V.st;
+    if (V.playing && st.cells.length) { var h = st.p.dt, rate = V.fast ? 1e9 : V.speed * (now < V.slowUntil ? 0.08 : 1); acc += dtw * rate;
+      var n = Math.floor(acc / h), maxN = Math.max(1, Math.floor(11 / msStep)); if (n > maxN) { n = maxN; acc = 0; } else acc -= n * h;
+      var t0 = performance.now(), done = 0;
+      for (var s = 0; s < n; s++) { while (V.script.length && st.t >= V.script[0].t - 1e-9) { V.script.shift().fn(st); st = V.st; }
+        M.step(st); done++; if (drag && drag.kind === 'graft' && drag.i < st.cells.length) M.graft(st, drag.i, drag.x1, drag.y1);
+        traceAcc += h; if (traceAcc >= 0.25) { traceAcc = 0; pushTrace(); }
+        if (V.until != null && st.t >= V.until - 1e-9) { V.playing = false; break; } }
+      if (done) msStep = 0.9 * msStep + 0.1 * Math.max(0.02, (performance.now() - t0) / done);
+      if (V.until != null && !V.playing) { var cb = V.onDone; V.onDone = null; V.fast = false; syncButtons(); if (cb) cb(st); }
+    }
+    draw(); readouts(!V.playing); schedule();
+  }
+  function schedule() { if (raf == null && visible && onScreen && (V.playing || drag || needs)) { needs = false; raf = requestAnimationFrame(tick); } }
+  var needs = true;
+  function kick() { needs = true; last = performance.now(); schedule(); }
+  V.kick = kick;
+  V.play = function (p) { V.playing = p; syncButtons(); kick(); };
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible) kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) kick(); }, { threshold: 0.02 }).observe(cv);
+  window.addEventListener('resize', function () { resize(); kick(); });
+
+  /* ── pointer: drag a cell (graft) or drag a line (cut) ── */
+  var drag = null;
+  function nearest(x, y) { var st = V.st, bi = -1, bd = 0.7; for (var i = 0; i < st.cells.length; i++) { var d = Math.hypot(st.cells[i].x - x, st.cells[i].y - y); if (d < bd) { bd = d; bi = i; } } return bi; }
+  cv.addEventListener('pointerdown', function (ev) { if (!V.free) return; var w = toWorld(ev);
+    if (V.tool === 'cut') drag = { kind: 'cut', x0: w[0], y0: w[1], x1: w[0], y1: w[1] };
+    else { var i = nearest(w[0], w[1]); if (i < 0) return; V.sel = i; drag = { kind: 'graft', i: i, x1: w[0], y1: w[1], sx: V.st.cells[i].x, sy: V.st.cells[i].y, moved: false }; }
+    try { cv.setPointerCapture(ev.pointerId); } catch (e) {} ev.preventDefault(); kick(); });
+  cv.addEventListener('pointermove', function (ev) { if (!drag) return; var w = toWorld(ev); drag.x1 = w[0]; drag.y1 = w[1];
+    if (drag.kind === 'graft') { if (Math.hypot(w[0] - drag.sx, w[1] - drag.sy) > 0.25) drag.moved = true; if (drag.moved && drag.i < V.st.cells.length) M.graft(V.st, drag.i, w[0], w[1]); } kick(); });
+  function endDrag() { if (!drag) return; var d = drag, st = V.st; drag = null;
+    if (d.kind === 'cut') { var dx = d.x1 - d.x0, dy = d.y1 - d.y0; if (Math.hypot(dx, dy) > 0.5) { var nx = -dy, ny = dx, pos = 0;
+        st.cells.forEach(function (a) { if ((a.x - d.x0) * nx + (a.y - d.y0) * ny > 0) pos++; }); if (pos > st.cells.length - pos) { nx = -nx; ny = -ny; }
+        if (!API.cut(d.x0, d.y0, nx, ny, 'on the smaller side of your cut')) say('That line had no cells on one side, so nothing was removed. Drag it across the body.'); } }
+    else if (d.moved && d.i < st.cells.length) { var b = M.belief(st, d.i); mark('graft'); V.slowUntil = performance.now() + 2000;
+      say('You moved a cell that is ' + (100 * b.pmax).toFixed(0) + '% sure it is ' + placeName(st, d.i, b.best) + '. Its position no longer matches its prediction. Watch which gives way: the belief or the position.'); }
+    else if (d.i < st.cells.length) { var bb = M.belief(st, d.i); say('Selected cell: ' + (100 * bb.pmax).toFixed(0) + '% sure it is ' + placeName(st, d.i, bb.best) + '. Its own free energy is ' + fmtF(M.cellEval(st, d.i, false).F) + ' nats. Its row is outlined in the belief chart.'); }
+    readouts(true); kick(); }
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+  /* ── controls ── */
+  function press(id, v) { var e = $(id); if (e) e.setAttribute('aria-pressed', v ? 'true' : 'false'); }
+  function syncButtons() { var st = V.st; if (!st) return; var e = $('bPlay'); if (e) e.textContent = V.playing ? 'Pause' : 'Play';
+    for (var i = 0; i < 3; i++) press('f' + i, st.form === i); press('tGraft', V.tool === 'graft'); press('tCut', V.tool === 'cut');
+    press('bOutline', V.showOutline); press('bHaze', V.showHaze); press('bKnock', V.knocked);
+    e = $('bReseed'); if (e) e.disabled = !(st.cells.length < K && st.cells.length > 0); cv.classList.toggle('cut', V.tool === 'cut'); }
+  V.sync = syncButtons;
+  on('bPlay', 'click', function () { V.play(!V.playing); });
+  on('bRestart', 'click', function () { V.seed++; restart(false); V.play(true); });
+  [0, 1, 2].forEach(function (i) { on('f' + i, 'click', function () { API.setForm(i); kick(); }); });
+  on('tGraft', 'click', function () { V.tool = 'graft'; syncButtons(); });
+  on('tCut', 'click', function () { V.tool = 'cut'; syncButtons(); });
+  on('bOutline', 'click', function () { V.showOutline = !V.showOutline; syncButtons(); kick(); });
+  on('bHaze', 'click', function () { V.showHaze = !V.showHaze; syncButtons(); kick(); });
+  function crownLine() { var f = M.FORMS[V.st.form], ys = f.X.map(function (p) { return p[1]; }).sort(function (a, b) { return a - b; }); return (ys[11] + ys[12]) / 2; }
+  on('bCrown', 'click', function () { API.cut(0, crownLine(), 0, 1, 'in the upper half'); kick(); });
+  on('bReseed', 'click', function () { API.reseed(); kick(); });
+  on('bGraft', 'click', function () { API.graftTip(); kick(); });
+  on('bKnock', 'click', function () { API.knock(!V.knocked); kick(); });
+  function slider(id, out, fn) { var e = $(id); if (!e) return; var f = function () { fn(+e.value, $(out)); }; e.addEventListener('input', f); e._sync = f; }
+  slider('sPil', 'oPil', function (v, o) { var p = Math.pow(2, v); o.textContent = String(p); API.setPil(p); kick(); });
+  slider('sPsi', 'oPsi', function (v, o) { var p = Math.pow(10, v); o.textContent = p >= 0.01 ? String(+p.toPrecision(1)) : p.toExponential(0); API.setPipsi(+p.toPrecision(1)); kick(); });
+  slider('sNoise', 'oNoise', function (v, o) { o.textContent = v.toFixed(2); V.set.noise = v; applySettings(V.st); kick(); });
+  slider('sSpeed', 'oSpeed', function (v, o) { o.textContent = v + ' per second'; V.speed = v; });
+
+  /* ── "Try this" ── */
+  var timers = [];
+  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function resetSettings() { V.knocked = false; var e = $('sPil'); if (e) { e.value = 4; $('oPil').textContent = '16'; } e = $('sPsi'); if (e) { e.value = -4; $('oPsi').textContent = '1e-4'; } V.set.pil = 16; V.set.pipsi = 1e-4; }
+  var STEPS = {
+    1: function () { resetSettings(); V.seed++; restart(false); },
+    2: function () { resetSettings(); restart(true); later(700, function () { API.setForm((V.st.form + 1) % 3); kick(); }); },
+    3: function () { resetSettings(); restart(true); later(700, function () { API.graftTip(); kick(); }); },
+    4: function () { resetSettings(); restart(true); later(700, function () { API.cut(0, crownLine(), 0, 1, 'in the upper half'); kick(); }); },
+    5: function () { if (V.st.cells.length >= K) { STEPS[4](); later(2600, function () { API.reseed(); kick(); }); } else API.reseed(); },
+    6: function () { resetSettings(); V.seed++; restart(false); var e = $('sPil'); e.value = -2; $('oPil').textContent = '0.25'; API.setPil(0.25); },
+    7: function () { resetSettings(); restart(true); later(700, function () { API.knock(true); kick(); }); }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'), function (b) { b.addEventListener('click', function () {
+    clearTimers(); STEPS[+b.getAttribute('data-step')](); V.play(true); var s = $('stage'); if (s && s.scrollIntoView) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }); });
+
+  /* ── start ── */
+  resize();
+  V.st = M.create({ seed: 1 });          /* placeholder so restart() can read the form */
+  restart(reduce);
+  if (reduce) say('Motion is reduced on this device, so the picture starts paused on a formed sapling. Press Play to run the cells, or “Start again from one point” to watch the form develop.');
+  draw(); readouts(true); kick();
+})();
+</script>
+<script>
+/* QUIZ VIEW: predict, run, explain. The stage and the loop belong to the view script above. */
+(function () {
+  'use strict';
+  var M = window.MODEL, QUIZ = window.QUIZ, V = window.VIEW, Q = QUIZ.questions;
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { idx: 0, ans: Q.map(function () { return null; }), running: false, choice: null };
+  var LEVEL = ['', 'Level 1 · The idea', 'Level 2 · Precision and signals', 'Level 3 · Complexity and shared models'];
+
+  function scoreText() { var r = 0, n = 0; S.ans.forEach(function (a) { if (a) { n++; if (a.right) r++; } }); return { r: r, n: n }; }
+  function render() { var q = Q[S.idx], a = S.ans[S.idx], i;
+    $('qLevel').textContent = LEVEL[q.level]; $('qNum').textContent = 'Question ' + (S.idx + 1) + ' of ' + Q.length;
+    $('qTopic').textContent = q.topic; $('qText').innerHTML = q.text;
+    var box = $('qOpts'); box.innerHTML = '<legend>Choose one answer</legend>';
+    q.options.forEach(function (o, k) { var lab = document.createElement('label'); lab.className = 'opt';
+      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'qopt'; inp.value = k; inp.id = 'opt' + k;
+      if (a || S.running) inp.disabled = true; if ((a && a.chosen === k) || (!a && S.choice === k)) inp.checked = true;
+      inp.addEventListener('change', function () { S.choice = k; $('bCommit').disabled = false; });
+      var sp = document.createElement('span'); sp.innerHTML = '<b>' + 'ABC'[k] + '.</b> ' + o;
+      if (a) { if (k === a.truth) { lab.className += ' right'; sp.innerHTML += '<span class="mark">What the model did</span>'; }
+               else if (k === a.chosen) { lab.className += ' wrong'; sp.innerHTML += '<span class="mark">Your prediction</span>'; } }
+      lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab); });
+    $('bCommit').hidden = !!a || S.running; $('bCommit').disabled = S.choice == null; $('bSkip').hidden = !S.running; $('qProg').hidden = !S.running;
+    $('bAgain').hidden = !a; $('bNext').hidden = !a; $('bNext').textContent = S.idx === Q.length - 1 ? 'See the score' : 'Next question';
+    var v = $('qVerdict'), e = $('qExplain');
+    if (a) { v.hidden = false; e.hidden = false; v.textContent = a.right ? 'Your prediction matched the experiment.' : 'The experiment came out differently: ' + 'ABC'[a.truth] + '.';
+      e.innerHTML = q.explain(a.m) + '<span class="eqline">' + q.eq + '</span>'; }
+    else { v.hidden = true; e.hidden = true; e.innerHTML = ''; }
+    var sc = scoreText(); $('qScore').textContent = sc.n ? sc.r + ' of ' + sc.n + ' predictions matched' + (sc.n < Q.length ? '; ' + (Q.length - sc.n) + ' to go' : '') : 'No predictions made yet';
+    var strip = $('qStrip'); strip.innerHTML = ''; for (i = 0; i < Q.length; i++) { var c = document.createElement('i'); c.className = (S.ans[i] ? (S.ans[i].right ? 'r' : 'w') : '') + (i === S.idx ? ' cur' : ''); strip.appendChild(c); }
+    strip.setAttribute('aria-label', 'Score so far: ' + $('qScore').textContent);
+    for (i = 1; i <= 3; i++) { var b = $('lv' + i); if (b) b.setAttribute('aria-pressed', q.level === i ? 'true' : 'false'); }
+  }
+  function go(i) { if (S.running) return; S.idx = Math.max(0, Math.min(Q.length - 1, i)); S.choice = null; render(); }
+
+  function commit() { if (S.running || S.choice == null) return; var q = Q[S.idx], chosen = S.choice;
+    S.running = true; V.free = false; var st = q.setup(); st.p.noise = 0; st.ctx0 = M.freeEnergy(st).total;
+    var ev = q.events().map(function (e) { return { t: e.t, fn: function (s) { e.fn(s); V.marks.push({ t: s.t, label: e.label }); } }; });
+    V.speed = Math.max(6, q.T / 7);
+    V.load(st, { script: ev, until: q.T, onDone: function (s) { var m = q.measure(s), truth = q.decide(m);
+      S.ans[S.idx] = { chosen: chosen, truth: truth, right: chosen === truth, m: m }; S.running = false; V.free = true; V.until = null;
+      var worst = 0, wf = -1; for (var i = 0; i < s.cells.length; i++) { var f = M.cellEval(s, i, false).F; if (f > wf) { wf = f; worst = i; } } V.sel = m.sel != null ? m.sel : worst;
+      render(); V.say('Experiment finished at t = ' + q.T + '. The measured result selects answer ' + 'ABC'[truth] + '. ' + (chosen === truth ? 'That was your prediction.' : 'You predicted ' + 'ABC'[chosen] + '.') + ' The stage shows the final state; press Play to let it run on.');
+      V.kick(); $('qVerdict').focus(); } });
+    V.say('Running the experiment for question ' + (S.idx + 1) + ': ' + q.T + ' time units of the model, with no jostle. Your prediction, ' + 'ABC'[chosen] + ', is locked in.');
+    render(); V.play(true);
+    var s = $('stage'); if (s && s.scrollIntoView && window.innerWidth < 900) s.scrollIntoView({ block: 'nearest' });
+  }
+  /* progress bar follows model time */
+  setInterval(function () { if (S.running && V.st) $('qBar').style.width = Math.min(100, 100 * V.st.t / Q[S.idx].T).toFixed(1) + '%'; }, 120);
+
+  $('bCommit').addEventListener('click', commit);
+  $('bSkip').addEventListener('click', function () { V.fast = true; V.kick(); });
+  $('bNext').addEventListener('click', function () { if (S.idx === Q.length - 1) { var sc = scoreText(); V.say('Score: ' + sc.r + ' of ' + sc.n + ' predictions matched what the model did. Use “Start the quiz again” to retry, or pick any question from a level.'); $('qScore').focus(); } else go(S.idx + 1); });
+  $('bAgain').addEventListener('click', function () { S.ans[S.idx] = null; S.choice = null; render(); });
+  $('bResetQuiz').addEventListener('click', function () { if (S.running) return; S.ans = Q.map(function () { return null; }); go(0); });
+  [1, 2, 3].forEach(function (l) { var f = function () { for (var i = 0; i < Q.length; i++) if (Q[i].level === l) { go(i); break; } var c = $('quiz'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' }); };
+    var b = $('lv' + l); if (b) b.addEventListener('click', f);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-level="' + l + '"]'), function (x) { x.addEventListener('click', f); }); });
+  render();
+})();
+</script>
+</body>
+</html>

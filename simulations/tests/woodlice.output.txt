@@ -1,0 +1,77 @@
+PASS 1a Tetens: e_s(20 °C) = 2.34 kPa (bet: within 0.01)  2.3383
+PASS 1b Tetens: e_s(30 °C) = 4.24 kPa (bet: within 0.02)  4.2431
+PASS 2a two halves, v = 2 and 0.5 cm/s: occupancy matches 1/v on 8×5 bins (bet: total variation < 0.03)  TV 0.0094
+PASS 2b … share in the slow half is 0.8 (bet: within 0.02)  0.8014
+PASS 2c smooth sinusoidal speed landscape: occupancy matches 1/v (bet: TV < 0.03)  TV 0.0127
+PASS 2d … and is far from uniform (bet: TV to uniform > 0.1)  TV 0.1958
+PASS 2e a slow well (Gaussian dip in speed): occupancy matches 1/v (bet: TV < 0.03)  TV 0.0048
+PASS 2f with heading wobble added (D_r = 0.5 rad²/s) the law still holds (bet: TV < 0.03)  TV 0.0094
+PASS 3a uniform speed, tumbling 15 times more often on the right: density stays uniform (bet: TV < 0.03)  TV 0.0083
+PASS 3b … share on the right is 0.5, not the 0.94 that "λ/v" would give (bet: within 0.02 of 0.5)  0.4980
+PASS 4a speed varies top to bottom AND tumbling varies left to right: occupancy matches 1/v (bet: TV < 0.03)  TV 0.0076
+PASS 4b … and does not match λ/v (bet: TV to the λ/v prediction > 0.2)  TV 0.3302
+PASS 5a constant speed: occupancy is uniform (bet: TV < 0.03)  TV 0.0106
+PASS 5b constant speed: entropy of p* is ln(1000) = 6.908 nats, the maximum (bet: within 1e-6)  6.907755
+PASS 5c every non-uniform landscape has lower entropy than that (bet: max H < ln 1000)  6.8187
+PASS 6a garden: measured share of walkers in shade equals the formula's (bet: within 0.03)  measured 0.6532 formula 0.6633
+PASS 6b garden: the formula puts more than half the walkers in the shade (bet: > 0.5), on under a tenth of the ground  share 0.663 area 91.7 cm²
+PASS 6c garden: speed under the damp bark ≤ 0.1 cm/s and in the open ≥ 2.8 cm/s  0.060 and 2.884
+PASS 6d entropy of p* falls when the shade is made available (bet: by more than 0.5 nats)  bare 6.908 → with bark 5.656
+PASS 6e bare paving: p* is uniform to within 2 % and H is within 0.001 of ln 1000  6.90776
+PASS 7b garden: one walker followed for 200 000 s: time-averaged surprisal equals H (bet: within 0.15 nats)  time average 5.7434 H 5.6563
+PASS 7c H is the p*-weighted mean of surprisal (bet: identity to 1e-9)
+PASS 7a smooth landscape: one walker followed for 40 000 s: time-averaged surprisal equals H (bet: within 0.06 nats)  time average 6.7243 H 6.7517
+PASS 7d … and the running average is closer at the end than after the first fiftieth of the run  0.1186 → 0.0274
+PASS 8a shadow length = h / tan(elevation) (bet: 1e-9)  1.96943 cm
+PASS 8b shaded area on the grid equals the stadium πr² + 2r·len (bet: within 2 %)  62.89 vs 63.15 cm²
+PASS 8c a point just inside the far tip of the shadow is shaded; just beyond it is not; just beside it is not
+PASS 8d a point on the sunward side of the disc is not shaded
+PASS 8e rotated rectangle: corners inside, just outside each edge not
+PASS 8f rectangle shadow: a point 0.5·len behind the middle of the down-sun edge is shaded, 1.01·len is not
+PASS 8g at night the object casts no shadow: only its footprint counts (bet: area within 2 % of πr²)  47.27
+PASS 9a water poured = water on the ground + water evaporated, after 60 s of diffusion and evaporation (bet: relative error < 1e-3)  poured 105.000 left 28.725 evaporated 76.275 error 5.54e-9
+PASS 9b the pour itself puts exactly the stated amount on the ground (bet: relative error < 1e-5)  105.00000
+PASS 9c no cell ever holds negative water
+PASS 9d after 60 s under the midday sun the puddle in the open has gone and most of the water under the bark is still there (bet: open < 5 % left, under bark > 60 % left)  open centre 0.0001 mm; under bark 81 %
+PASS 10a ∂F/∂μ equals its finite difference (bet: relative error < 1e-6)  1.22e-10
+PASS 10b perception μ̇ = −κ ∂F/∂μ settles on the exact posterior mean (Π_y y + Π_μ η)/(Π_y + Π_μ) (bet: < 1e-9)  2.22e-16
+PASS 10c at the fixed point Π_y ε_y = Π_μ ε_μ (bet: < 1e-9)  3.55e-15
+PASS 11a ∂F̄/∂v_i = −(p_i/v_i)(F_i − F̄) equals its finite difference (bet: relative error < 1e-6)  1.94e-10
+PASS 11b the gradient is negative exactly where F is above its average (go faster there) and positive where it is below  F̄ 0.6250 grad 6.74e-1, -1.14e-1, -3.85e-2
+PASS 11c simulation: doubling speed where F = 1 lowers the measured time-average of F from 1/2 to 1/3 (bet: each within 0.02)  0.4882 → 0.3276
+PASS 12a damp shade reachable, the kinesis rule: most survive 150 s of midday heat (bet: ≥ 60 %)  75.5 %
+PASS 12b no shade at all: none survive (bet: ≤ 2 %)  0.0 %
+PASS 12c the same damp shade but no rule (constant speed): few survive (bet: ≤ 30 %)  14.0 %
+PASS 12d the open-sun lifetime 1/(k_loss·D) is between 60 and 120 s at the default settings  98.7 s
+PASS 13a antennae shorten the mean time to first reach shade (bet: by at least 5 %)  kinesis 26.00 s, with antennae 22.27 s, ratio 0.856
+PASS 13b after 60 s the share in shade is higher with antennae (bet: by at least 0.15)  0.434 → 0.836
+PASS 14a an animal touching one other loses water at 1/(1 + s) of the solitary rate, s = 0.5 (bet: ratio 2/3 to 1e-6)  0.666667
+PASS 14b … and moves at 1/(1 + γ) of the solitary speed, γ = 3 (bet: ratio 1/(1 + γ) to 1e-6)  0.250000
+PASS 14c sixty animals on bare paving: mean water loss per animal is lower with contact slowing than without (bet: at least 10 % lower)  together 0.00826 /s, apart 0.01013 /s; median lifetime 121 s vs 99 s
+PASS 14d … and they last longer (bet: median lifetime at least 10 % longer)  120.7 vs 98.7 s
+PASS 15a low sensory precision raises deaths: survival at Π_y = 1 is at least 0.2 below survival at Π_y = 1024  73.5 % → 31.5 %
+PASS 15b the same with antennae (bet: at least 0.4 lower)  99.5 % → 27.5 %
+PASS 15c with precise senses, antennae save more than kinesis alone (bet: ≥ 0.1 more)  73.5 % → 99.5 %
+PASS 16.1 day 1 "A hot day": scripted placement saves ≥ 60 % on average; doing nothing saves ≤ 25 %  scripted 21, 21, 22, 23 of 24 (91 %); nothing 0 %
+PASS 16.2 day 2 "Heatwave": scripted placement saves ≥ 60 % on average; doing nothing saves ≤ 25 %  scripted 17, 18, 19, 12 of 24 (69 %); nothing 0 %
+PASS 16.3 day 3 "Hosepipe ban": scripted placement saves ≥ 60 % on average; doing nothing saves ≤ 25 %  scripted 19, 14, 14, 19 of 24 (69 %); nothing 0 %
+PASS 16.4 day 4 "Across the paving": scripted placement saves ≥ 60 % on average; doing nothing saves ≤ 25 %  scripted 17, 16, 16, 14 of 24 (66 %); nothing 0 %
+PASS 16.5 day 5 "Night and morning": scripted placement saves ≥ 60 % on average; doing nothing saves ≤ 25 %  scripted 24, 23, 22, 22 of 24 (95 %); nothing 0 %
+PASS 16.6 day 4: things can only be placed in the bed on the right
+PASS 16.7 day 3: one can of water, and a second pour is refused
+PASS 17a same seed, same run, to the last digit
+PASS 17b a different seed gives a different run
+PASS 18a frames of 1/30, 1/60, 1/144 and 1/10 s all take 1200 model steps for 20 s  1200, 1200, 1200, 1200
+PASS 18b … and end in the same state (bet: positions agree to 1e-9 cm)  0.00e+0
+PASS 19a both quotations are under 60 words  21, 30 words
+PASS 19b both quotations appear in the page exactly as in the model block  2, 2 occurrences (model block + page)
+PASS 19c both quotations match the interview text character for character (line breaks joined; nothing else changed)  true, true
+PASS 20a "they see the shade": all in shade within 40 s and almost none ever leave (bet: share ≥ 0.95, exits < 0.3 per animal)  share 1.00 exits 0.23
+PASS 20b "they follow each other": they do not end up in the shade (bet: share < 0.35)  share 0.03
+PASS 20c "faster in the sun": some in shade, and animals walk out of it again (bet: share between 0.2 and 0.9; ≥ 0.5 exits per animal in 40 s)  share 0.33 exits 1.20
+PASS 21 a pill woodlouse that is touched rolls up and stays put for about 3 s; a rough woodlouse elsewhere keeps walking  roll 1.20 s left
+PASS 21b … and then walks on
+PASS 22 no animal leaves the patch, and no state is ever NaN
+PASS 23 a dead animal has w = 0, a time of death, and does not move  38 of 100 died in 150 s with one bark at midday
+PASS 24 the sun: highest at tau = 0.5 (60°), shadows longer when it is low, dark outside 0..1
+ALL PASSED

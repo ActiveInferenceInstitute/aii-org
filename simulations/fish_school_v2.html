@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A school with no leader — Active Inference Institute</title>
+<meta name="description" content="Several hundred fish, each reducing only its own prediction error about the distance to its neighbours. Change what they expect and watch a school form, dissolve, part round a predator and re-form.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific ── */
+.read dt small.ref{display:block;font:400 12px/1.3 var(--sans);color:var(--faint)}
+#plane{display:block;width:100%;height:auto;margin:14px 0 8px;border-top:1px solid var(--line);padding-top:12px}
+.tblwrap{overflow-x:auto}
+table.insp{width:100%;border-collapse:collapse;font:500 12.5px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+table.insp th{font:600 10.5px/1.3 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--soft);text-align:right;padding:4px 4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.insp th:first-child,table.insp td:first-child{text-align:left;font-family:var(--sans)}
+table.insp td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+table.insp tr.empty td{color:var(--faint)}
+.c-green{color:var(--green)!important}.c-blue{color:var(--blue)!important}.c-accent{color:var(--accent-deep)!important}.c-gold{color:var(--gold)!important}
+.stage canvas{cursor:crosshair}
+.stage canvas:focus-visible{outline:2px solid #e06a48;outline-offset:-3px}
+.stage .cap{text-shadow:0 1px 2px rgba(0,20,40,.55)}
+#say{font:400 16.5px/1.5 var(--serif);color:var(--ink);min-height:4.5em}
+.prose h3.label{margin-bottom:10px}
+.eq .live b{font-weight:600;color:var(--ink)}
+@media (max-width:900px){ .stage canvas{aspect-ratio:auto} }
+.arena{margin-bottom:22px}
+.arena .stage{background:#020a16}
+.controls .lbl{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.seg{flex-wrap:wrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{background:transparent;color:var(--ink)}
+.read dd small{display:block;font:400 12px/1.3 var(--sans);color:var(--faint);letter-spacing:0}
+.read dd.yes{color:var(--accent-deep)}
+kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;background:var(--card);color:var(--ink)}
+@media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1 1 auto;padding:0 10px} #pPred .read{grid-template-columns:1fr;gap:2px} #pPred .read dd{text-align:left;margin-bottom:9px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="school6.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 3 &amp; 7</span><span>Beginner</span><span>New edition</span></p>
+    <h1>A school with no <em>leader</em></h1>
+    <p class="lede">No fish here is told to school, and none is told how to flee. Each one only predicts how far away its neighbours and a predator should be, and moves to make those predictions come true. Watch the school meet a hunter, then take the hunter's place.</p>
+  </section>
+
+  <section class="arena" aria-label="Simulation">
+    <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" tabindex="0" aria-label="A school of silver fish in deep, dark water lit from above, with a large predatory fish nearby."></canvas><p class="cap" id="cap"></p></div>
+    <div class="controls">
+      <button class="btn primary" id="bPlay" aria-pressed="true">Pause</button>
+      <span class="lbl" id="lPred">Predator</span>
+      <span class="seg" role="group" aria-labelledby="lPred">
+        <button class="btn" id="bPredOff" aria-pressed="false">Off</button>
+        <button class="btn" id="bPredAuto" aria-pressed="true">Autonomous</button>
+        <button class="btn" id="bPredHunt" aria-pressed="false">Hunt: you steer</button>
+      </span>
+      <button class="btn" id="bStrike">Strike</button>
+      <button class="btn" id="bRestock">Restock</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="bSlow" aria-pressed="true">Slow motion on strike</button>
+      <button class="btn" id="bShake" aria-pressed="false">Screen shake</button>
+      <button class="btn" id="bSound" aria-pressed="false">Sound</button>
+      <button class="btn" id="bScatter">Scatter the fish</button>
+      <button class="btn" id="bAct" aria-pressed="true">Action on</button>
+      <button class="btn" id="bInsp" aria-pressed="false">Inspect one fish</button>
+      <button class="btn" id="bNext" hidden>Another fish</button>
+    </div>
+    <p class="note" id="hint" style="margin-top:10px">To hunt, press on the water: the predator swims after your pointer or finger, and each press (or tap) is a strike. With the keyboard, focus the water: <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> <kbd>↓</kbd> faster and slower, <kbd>Space</kbd> strikes.</p>
+  </section>
+
+  <section class="bench" aria-label="Settings and measurements">
+    <div>
+      <div class="controls" style="align-items:start;margin-top:0">
+        <div class="field"><label for="rEta">Preferred distance η <output id="oEta"></output></label><input type="range" id="rEta" min="2" max="6" step="0.1"><small>How far away a fish expects the neighbours in each sector to be, in body lengths.</small></div>
+        <div class="field"><label for="rPi"><span>Sensory precision Π<sub>y</sub></span> <output id="oPi"></output></label><input type="range" id="rPi" min="0" max="2" step="0.05"><small>How much a fish trusts what it sees of its neighbours. At zero it ignores them. The predator channel keeps its own precision.</small></div>
+        <div class="field"><label for="rAl">Expected relaxation α <output id="oAl"></output></label><input type="range" id="rAl" min="0.2" max="3" step="0.1"><small>How quickly a fish expects a wrong distance to return to η, per second.</small></div>
+        <div class="field"><label for="rN">Number of fish <output id="oN"></output></label><input type="range" id="rN" min="50" max="600" step="10"><small>All fish run the same model. Changing the number keeps the fish already there.</small></div>
+      </div>
+      <div class="panel" id="pPred" style="margin-top:16px"><h2>The encounter</h2>
+        <dl class="read">
+          <dt>School <small class="ref" id="refCatch"></small></dt><dd id="vSchool"></dd>
+          <dt>Strikes, and fish caught</dt><dd id="vCatch"></dd>
+          <dt>Fish that sense the predator now</dt><dd id="vSense"></dd>
+          <dt>Vacuole <small class="ref">no fish within 2.5 body lengths of its body, fish on at least 9 of 12 sides</small></dt><dd id="vVac"></dd>
+        </dl>
+        <h2 style="margin-top:16px" id="hLast">Last strike</h2>
+        <dl class="read">
+          <dt>Free energy per fish <small class="ref">the second before → peak within 2 s</small></dt><dd id="vSpike"></dd>
+          <dt>Fastest fish within 1 s</dt><dd id="vTop"></dd>
+          <dt>Flash expansion <small class="ref">fish within 8 body lengths: their spread reaches 1.5 × within 1 s</small></dt><dd id="vFlash"></dd>
+          <dt>Fountain <small class="ref">fish ahead part, pass both sides, and join behind the tail within 8 s</small></dt><dd id="vFount"></dd>
+          <dt>Split <small class="ref">two or more groups, the largest under 80%, within 5 s</small></dt><dd id="vSplit"></dd>
+          <dt>Time to re-form <small class="ref">one group again, holding over 95%</small></dt><dd id="vReform"></dd>
+          <dt>Area occupied <small class="ref">before → peak within 3 s</small></dt><dd id="vAreaE"></dd>
+        </dl>
+        <p class="note" id="encNote" style="margin-top:10px"></p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>The school, measured</h2>
+        <dl class="read">
+          <dt>Polarisation P <small class="ref" id="refP"></small></dt><dd id="vP"></dd>
+          <dt>Rotation M</dt><dd id="vM"></dd>
+          <dt>Nearest neighbour <small class="ref" id="refNN"></small></dt><dd id="vNN"></dd>
+          <dt>Free energy per fish</dt><dd id="vF"></dd>
+          <dt>Area occupied <small class="ref">2 × 2 body-length cells holding a fish</small></dt><dd id="vArea"></dd>
+          <dt>Groups of 5 or more</dt><dd id="vG"></dd>
+          <dt>Collective state</dt><dd id="vState"></dd>
+        </dl>
+        <canvas id="plane" width="600" height="440" role="img" aria-label="The school's state plotted as polarisation against rotation."></canvas>
+        <p class="note">The last minute of the school's path in the plane of polarisation and rotation. The three boxes are the conventional regions for swarm, mill and polarised school (Tunstrøm et al. 2013).</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+      <div class="panel" id="pInsp" hidden><h2>One fish <span id="inspId"></span></h2>
+        <div class="tblwrap"><table class="insp" id="tInsp">
+          <thead><tr><th scope="col">sector</th><th scope="col" title="neighbours attended to">n</th><th scope="col" class="c-green">sensed y</th><th scope="col" class="c-blue">believed μ</th><th scope="col" class="c-accent">ε<sub>y′</sub></th><th scope="col" class="c-accent">ε<sub>ω</sub></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="note" id="inspNote"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Watch a school form.</b> The fish start scattered, each heading its own way, with no predator. Nothing in the model mentions a school. Predict whether they will stay scattered. Then watch the groups merge, the spacing tighten and polarisation rise. Sometimes the group circles as a mill on the way, and now and then it stays one.<br><button class="btn" data-step="1">Scatter and watch</button></div></li>
+      <li><div><b>Inspect one fish.</b> A fish divides the water around it into four sectors. In each it senses the mean distance to its nearest neighbours, holds a belief about that distance, and compares both with the distance η it expects. Predict which fish carry the largest errors: those in the middle or those at the edge. Pick several and compare. Then move the preferred distance η and watch the measured spacing follow.<br><button class="btn" data-step="2">Show me one fish</button></div></li>
+      <li><div><b>Take away its trust in its senses.</b> Sensory precision is the weight a fish gives to what it sees of its neighbours. Predict what the school does when that weight is zero. The fish still swim, but those prediction errors no longer move them, and polarisation and spacing drift to the values for fish that ignore each other.<br><button class="btn" data-step="3">Set precision to zero</button></div></li>
+      <li><div><b>Switch action off.</b> Now the fish still sense and still update their beliefs, but cannot turn or change speed in response. Predict whether believing alone can hold a school together. Watch the free energy per fish: it has only one of its two ways down.<br><button class="btn" data-step="4">Action off</button></div></li>
+      <li><div><b>Watch a strike.</b> A predator is one more thing a fish expects to be far away, and a thing that looms is one more prediction error. The predator circles, turns in and lunges at about eight times the fish's cruising speed. Predict what the nearest fish will do, what the far ones will do, and what the trace of free energy will do. A manoeuvre is named on the water only when its measurement is met. In our seeded tests of 20 strikes by the autopilot, flash expansion was named in 19, a split in 18, a fountain in 6 and a vacuole in 3. Free energy per fish peaked at a median of 4.9 times its value in the second before, and the fastest fish reached a median of 8.6 body lengths a second. Of 14 splits that could be followed, 7 were one group again, after a median of 11 seconds.<br><button class="btn" data-step="5">Watch a strike</button></div></li>
+      <li><div><b>Hunt, and bet first.</b> Now you are the predator. Before you start, make two bets. How many of ten strikes will catch a fish? And will it be easier once the fish stop attending to each other? Strike ten times and note the count. Then turn sensory precision down, restock, and strike ten more. We bet that a strike on fish that hardly attend to each other (precision 0.05) would catch at least one and a half times as often. We lost. The autopilot caught a fish in 7 of 33 strikes on the coordinated school and in 7 of 32 with precision turned down. In this model each fish still senses the predator for itself, so its escape owes little to its neighbours.<br><button class="btn" data-step="6">Hunt the school</button> <button class="btn" data-step="7">Turn precision down and hunt</button></div></li>
+    </ol>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Every fish runs the same small model, a reduced form of the one in Heins et al. (2024). The numbers under each equation are those of one fish at this moment: <span id="mWho"></span>. Choose another with “Inspect one fish”.</p>
+
+      <div class="eq"><span class="name">1 · What a fish expects, and its prediction errors</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>ε</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mi>μ</mi><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>=</mo><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mi>ω</mi></msub><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><mi>α</mi><mo>(</mo><mi>μ</mi><mo>−</mo><mi>η</mi><mo>)</mo></mtd></mtr></mtable></math>
+        <span class="live" id="live1"></span>
+      </div>
+      <p>In each sector, <i>y</i> is the sensed mean distance to the nearest neighbours and <i>y′</i> its sensed rate of change. <i>μ</i> and <i>μ′</i> are the fish's beliefs about that distance and its rate of change. The fish expects any distance to relax towards its preferred value <i>η</i> at rate <i>α</i>. A prediction error is the gap between what is sensed and what is believed (the first two), or between a belief and what the fish's own model expects of it (the third).</p>
+
+      <div class="eq"><span class="name">2 · Free energy of one fish</span>
+        <math display="block"><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mi>l</mi></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>ω</mi></msub><msubsup><mi>ε</mi><mi>ω</mi><mn>2</mn></msubsup><mo>]</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Π</mi><mi>s</mi></msub><msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo></mrow><mn>2</mn></msup></math>
+        <span class="live" id="live2"></span>
+      </div>
+      <p>Variational free energy <i>F</i> is, under Gaussian assumptions, the sum of squared prediction errors, each weighted by its precision <i>Π</i> (an inverse variance: how much that error is trusted). The sum runs over the sectors that contain a neighbour, and over the predator when it is sensed (with the looming term of equation 5). The last term is the fish's expectation of its own cruising speed <i>s</i><sub>0</sub>. Terms that depend on neither belief nor action are left out, so only differences in <i>F</i> are meaningful.</p>
+
+      <div class="eq"><span class="name">3 · Perception: beliefs descend F</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><mover><mi>μ</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><msub><mi>κ</mi><mi>μ</mi></msub><mo>(</mo><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mi>y</mi></msub><mo>−</mo><msub><mi>Π</mi><mi>ω</mi></msub><mi>α</mi><msub><mi>ε</mi><mi>ω</mi></msub><mo>)</mo></mtd></mtr><mtr><mtd><msup><mover><mi>μ</mi><mo>˙</mo></mover><mo>′</mo></msup><mo>=</mo><msub><mi>κ</mi><mi>μ</mi></msub><mo>(</mo><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>−</mo><msub><mi>Π</mi><mi>ω</mi></msub><msub><mi>ε</mi><mi>ω</mi></msub><mo>)</mo></mtd></mtr></mtable></math>
+        <span class="live" id="live3"></span>
+      </div>
+      <p>This is generalised filtering: each belief moves down the gradient of <i>F</i>, and the belief about distance is also carried along by the belief about its rate of change.</p>
+
+      <div class="eq"><span class="name">4 · Action: heading and speed descend the same F</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><mover><mi>θ</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>θ</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>θ</mi></mrow></mfrac><mo>=</mo><msub><mi>κ</mi><mi>θ</mi></msub><mi>s</mi><munder><mo>∑</mo><mi>l</mi></munder><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>(</mo><msub><mover><mi>r</mi><mo>^</mo></mover><mi>l</mi></msub><mo>·</mo><mover><mi>n</mi><mo>^</mo></mover><mo>)</mo></mtd></mtr><mtr><mtd><mover><mi>s</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>s</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>s</mi></mrow></mfrac><mo>=</mo><msub><mi>κ</mi><mi>s</mi></msub><mo>[</mo><munder><mo>∑</mo><mi>l</mi></munder><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>(</mo><msub><mover><mi>r</mi><mo>^</mo></mover><mi>l</mi></msub><mo>·</mo><mover><mi>t</mi><mo>^</mo></mover><mo>)</mo><mo>−</mo><msub><mi>Π</mi><mi>s</mi></msub><mo>(</mo><mi>s</mi><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo><mo>]</mo></mtd></mtr></mtable></math>
+        <span class="live" id="live4"></span>
+      </div>
+      <p>A fish cannot change its beliefs' targets, but it can change what it senses. Turning (heading <i>θ</i>) or changing speed <i>s</i> alters how fast each sector's distance is changing: moving towards a sector's neighbours makes that distance shrink faster. The unit vector <span style="white-space:nowrap"><i>r̂</i><sub><i>l</i></sub></span> points from the fish towards the neighbours in sector <i>l</i>; <i>t̂</i> points along the fish's heading and <i>n̂</i> to its left. Action enters only through this effect on sensation, weighted by the same precision and the same error as in equation 2. There is no rule here for attraction, repulsion or alignment. A neighbour that is too far, or receding, produces an error that turns the fish towards it; one that is too close, or approaching, turns it away.</p>
+
+      <div class="eq"><span class="name">5 · Looming: one more prediction error when the predator closes</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mo>−</mo><msubsup><mi>y</mi><mi>p</mi><mo>′</mo></msubsup><mo>)</mo></mrow><mrow><mi>max</mi><mo>(</mo><msub><mi>y</mi><mi>p</mi></msub><mo>,</mo><msub><mi>y</mi><mi>min</mi></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>τ</mi></mfrac><mo>,</mo><mspace width="1.4em"/><mi>F</mi><mo>←</mo><mi>F</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Π</mi><mi>λ</mi></msub><msup><mi>λ</mi><mn>2</mn></msup></mtd></mtr></mtable></math>
+        <span class="live" id="live6"></span>
+      </div>
+      <p>The predator is a fifth channel, treated like a sector: a sensed distance <span style="white-space:nowrap"><i>y</i><sub><i>p</i></sub></span> to the nearest part of its body, with its own large preferred distance. On top of that the fish senses how fast the predator is closing relative to how far away it is. This ratio <i>λ</i> is the rate at which the predator's image grows, and it equals one over the time to collision <i>τ</i> at the present closing speed (Lee 1976). The fish's model of calm water predicts <i>λ</i> = 0, with precision <span style="white-space:nowrap"><i>Π</i><sub><i>λ</i></sub></span>, so <i>λ</i> itself is the prediction error. It is small for a predator cruising at a distance and grows steeply in the last moments of a lunge. It moves the fish by the same rule as equation 4: turning or speeding up changes <span style="white-space:nowrap"><i>y</i><sub><i>p</i></sub>′</span>, and so changes <i>λ</i>. A fish answering it may swim far above cruising speed for a moment, a fast start, until a reserve that takes three seconds to refill is spent. That reserve is a limit on the body, not a rule of behaviour. This term and that limit are ours; they are not in Heins et al. (2024).</p>
+
+      <div class="eq"><span class="name">6 · What is measured of the group</span>
+        <math display="block"><mi>P</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo><mo>,</mo><mspace width="1.4em"/><mi>M</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>r</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>×</mo><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo></math>
+        <span class="live" id="live5"></span>
+      </div>
+      <p>Polarisation <i>P</i> is the length of the average heading: 1 when all fish point the same way. Rotation <i>M</i> is the average turning of headings about the group's centre: 1 for a perfect mill. Here <span style="white-space:nowrap"><i>v̂</i><sub><i>i</i></sub></span> is the unit heading of fish <i>i</i> and <span style="white-space:nowrap"><i>r̂</i><sub><i>ic</i></sub></span> the unit vector from the centre of the group to that fish (Couzin et al. 2002). The fish do not compute these; they are an observer's summary.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Fish schools, bird flocks and insect swarms move between a few collective states: a disordered swarm, a rotating mill and a polarised group. Couzin et al. (2002) showed these states in a model of local attraction, repulsion and alignment, and gave the order parameters used here. Tunstrøm et al. (2013) found the same three states in real golden shiners.</p>
+        <p>Heins et al. (2024) showed that such rules need not be written in. Agents that each minimise surprise about the distance to their neighbours, by updating beliefs and by moving, produce cohesion and coordinated motion; the familiar social forces appear in the gradient of the free energy. This page follows that model in reduced form.</p>
+        <p>Schools of real fish answer an attack with a small repertoire of collective manoeuvres. Magurran &amp; Pitcher (1987) and Pitcher &amp; Parrish (1993) describe, among others, flash expansion, in which fish burst outward from the point of attack; the fountain effect, in which the school parts in front of the predator, passes it on both sides and joins again behind it; and the vacuole, a clear space that opens round a predator inside the school. A single fish answers a sudden threat with a fast start, a brief burst far above cruising speed (Domenici &amp; Blake 1997). The image of an approaching object grows at a relative rate equal to one over the time to collision (Lee 1976).</p>
+        <p>Under the free energy principle, groups of this kind have also been modelled as agents in their own right, with the individuals in the role of the group's states (Friston &amp; Frith 2015; Palacios et al. 2020; Heins et al. 2024). That is a modelling proposal. The outline drawn round each group on this page is only the convex hull of its fish. No statistical boundary (Markov blanket) is computed here, and whether such boundaries exist in loosely coupled systems is debated (Aguilera et al. 2022; Biehl et al. 2021).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates it; it is not evidence for it, and it does not show what real fish compute.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p id="leftout1">Compared with Heins et al. (2024): each fish attends to at most its eight nearest neighbours in each of four quarter-circle sectors within a sensing range of 8 body lengths, where the published observation is an average over the neighbours in a sector. Beliefs are kept to two generalised orders (distance and its rate), with one sensory precision for both; the paper's separate smoothness parameters are not modelled. The fish here do not learn or adjust their model's parameters while swimming.</p>
+        <p>Added here, and not taken from that paper: the prior on a fish's own speed; limits on turning rate and on speed, and the fast-start reserve that lifts them for a moment; random noise on heading; the predator, treated as one more sensed distance with a large preferred value; and the looming term. These choices are ours.</p>
+        <p>The predator is not an active inference agent. It is a body with limits on turning, speed and acceleration, steered by you or by a short autopilot that circles the densest part of the school and lunges into it. The fish sense the nearest point of a line from its snout to its tail, not its outline. A fish within 0.8 body lengths of the snout as a lunge ends counts as caught. The predator is never confused by numbers, and no fish hides behind another, so two of the benefits claimed for real schools are absent. In our test a school whose fish hardly attended to each other was no easier to catch from (7 of 32 strikes against 7 of 33), although we had bet that it would be.</p>
+        <p>The names of the manoeuvres come from descriptions of real fish, which are in words. The criteria used here to decide when to show a name are ours: the distances, fractions and time limits beside each measurement. One threshold of the fountain test was set after looking at trial runs. A predator that the fish cannot sense was run as a control and earned none of the names.</p>
+        <p>Real schools can pass a turn from fish to fish as a wave that outruns the fish themselves (Herbert-Read et al. 2015). This model does not reliably do so. In a test with a predator held still in front of the school, the fish that sensed it turned sharply, but among fish that never sensed it the time of turning was only weakly tied to distance from the predator: a clear front appeared in one run of four. So nothing on this page is called a wave. In a strike most of the nearby fish sense the predator directly.</p>
+        <p>The water is flat and wraps round at its edges; fish have no bodies to collide and cannot hide one another from view. The picture is drawn as if seen from the side, and the view stays with the predator when there is one. Fish and predator are drawn larger than life so that they can be seen. The differences in depth and size, the roll of a turning fish and the flash of its flank, the bubbles and the pale wake of a lunge, the screen shake and the sound are for appearance only. Slow motion changes the speed of the model's clock and nothing else. The settings for speed, noise and rates were chosen to give a clear picture, not fitted to data.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Heins, C., Millidge, B., Da Costa, L., Mann, R. P., Friston, K. J. &amp; Couzin, I. D. (2024). Collective behavior from surprise minimization. <i>Proceedings of the National Academy of Sciences</i> 121(17), e2320239121. <a href="https://doi.org/10.1073/pnas.2320239121">doi:10.1073/pnas.2320239121</a></li>
+      <li>Couzin, I. D., Krause, J., James, R., Ruxton, G. D. &amp; Franks, N. R. (2002). Collective memory and spatial sorting in animal groups. <i>Journal of Theoretical Biology</i> 218, 1–11. <a href="https://doi.org/10.1006/jtbi.2002.3065">doi:10.1006/jtbi.2002.3065</a></li>
+      <li>Tunstrøm, K., Katz, Y., Ioannou, C. C., Huepe, C., Lutz, M. J. &amp; Couzin, I. D. (2013). Collective states, multistability and transitional behavior in schooling fish. <i>PLoS Computational Biology</i> 9(2), e1002915. <a href="https://doi.org/10.1371/journal.pcbi.1002915">doi:10.1371/journal.pcbi.1002915</a></li>
+      <li>Herbert-Read, J. E., Buhl, J., Hu, F., Ward, A. J. W. &amp; Sumpter, D. J. T. (2015). Initiation and spread of escape waves within animal groups. <i>Royal Society Open Science</i> 2, 140355. <a href="https://doi.org/10.1098/rsos.140355">doi:10.1098/rsos.140355</a></li>
+      <li>Magurran, A. E. &amp; Pitcher, T. J. (1987). Provenance, shoal size and the sociobiology of predator-evasion behaviour in minnow shoals. <i>Proceedings of the Royal Society of London B</i> 229, 439–465. <a href="https://doi.org/10.1098/rspb.1987.0004">doi:10.1098/rspb.1987.0004</a></li>
+      <li>Pitcher, T. J. &amp; Parrish, J. K. (1993). Functions of shoaling behaviour in teleosts. In T. J. Pitcher (ed.), <i>Behaviour of Teleost Fishes</i>, 2nd edn, pp. 363–439. Chapman &amp; Hall, London.</li>
+      <li>Domenici, P. &amp; Blake, R. W. (1997). The kinematics and performance of fish fast-start swimming. <i>Journal of Experimental Biology</i> 200, 1165–1178. <a href="https://doi.org/10.1242/jeb.200.8.1165">doi:10.1242/jeb.200.8.1165</a></li>
+      <li>Lee, D. N. (1976). A theory of visual control of braking based on information about time-to-collision. <i>Perception</i> 5, 437–459. <a href="https://doi.org/10.1068/p050437">doi:10.1068/p050437</a></li>
+      <li>Friston, K., Stephan, K., Li, B. &amp; Daunizeau, J. (2010). Generalised filtering. <i>Mathematical Problems in Engineering</i> 2010, 621670. <a href="https://doi.org/10.1155/2010/621670">doi:10.1155/2010/621670</a></li>
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i> 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+      <li>Buckley, C. L., Kim, C. S., McGregor, S. &amp; Seth, A. K. (2017). The free energy principle for action and perception: a mathematical review. <i>Journal of Mathematical Psychology</i> 81, 55–79. <a href="https://doi.org/10.1016/j.jmp.2017.09.004">doi:10.1016/j.jmp.2017.09.004</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 3, 4 and 8. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K. &amp; Frith, C. (2015). A Duet for one. <i>Consciousness and Cognition</i> 36, 390–405. <a href="https://doi.org/10.1016/j.concog.2014.12.003">doi:10.1016/j.concog.2014.12.003</a></li>
+      <li>Palacios, E. R., Razi, A., Parr, T., Kirchhoff, M. &amp; Friston, K. (2020). On Markov blankets and hierarchical self-organisation. <i>Journal of Theoretical Biology</i> 486, 110089. <a href="https://doi.org/10.1016/j.jtbi.2019.110089">doi:10.1016/j.jtbi.2019.110089</a></li>
+      <li>Aguilera, M., Millidge, B., Tschantz, A. &amp; Buckley, C. L. (2022). How particular is the physics of the free energy principle? <i>Physics of Life Reviews</i> 40, 24–50. <a href="https://doi.org/10.1016/j.plrev.2021.11.001">doi:10.1016/j.plrev.2021.11.001</a></li>
+      <li>Biehl, M., Pollock, F. A. &amp; Kanai, R. (2021). A technical critique of some parts of the free energy principle. <i>Entropy</i> 23(3), 293. <a href="https://doi.org/10.3390/e23030293">doi:10.3390/e23030293</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="school6.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL — a school of fish, each minimising its own variational free energy about the
+   distance to its neighbours. No DOM. Runs under Node for the tests.
+
+   Follows, in reduced form, Heins, Millidge, Da Costa, Mann, Friston & Couzin (2024),
+   "Collective behavior from surprise minimization", PNAS 121(17) e2320239121.
+
+   ONE FISH (index i), ONE CHANNEL (a visual sector l, or the predator)
+   -------------------------------------------------------------------
+   Hidden state: the distance x_l to what is in that sector, in generalised coordinates
+   (x_l, x_l') = (distance, its rate of change).
+   Generative model (linear, Gaussian):
+       y_l  = x_l  + z        z  ~ N(0, 1/Π_y)        sensed distance
+       y_l' = x_l' + z'       z' ~ N(0, 1/Π_y)        sensed rate of change
+       x_l' = f(x_l) + ω,  f(x) = −α (x − η),  ω ~ N(0, 1/Π_ω)   prior: distance relaxes to η
+   Beliefs are the means (μ_l, μ_l') (Laplace approximation). Prediction errors:
+       ε_y  = y_l  − μ_l
+       ε_y' = y_l' − μ_l'
+       ε_ω  = μ_l' − f(μ_l) = μ_l' + α (μ_l − η)
+   Free energy of the fish (constants that depend on neither belief nor action dropped):
+       F = Σ_l ½ [ Π_y ε_y² + Π_y ε_y'² + Π_ω ε_ω² ]  +  ½ Π_s (s − s₀)²
+   (sum over occupied channels; the last term is a proprioceptive prior on own speed).
+
+   PERCEPTION (generalised filtering, Friston et al. 2010):  μ̃˙ = Dμ̃ − κ_μ ∂F/∂μ̃
+       μ˙  = μ' + κ_μ ( Π_y ε_y  − Π_ω α ε_ω )
+       μ'˙ =      κ_μ ( Π_y ε_y' − Π_ω ε_ω )
+
+   ACTION. The fish controls its heading θ and speed s; its velocity is v = s (cos θ, sin θ).
+   Action changes F only through what is sensed. Derivation of ∂y/∂a:
+     With neighbours j ∈ S_l at positions p_j, y_l = (1/n) Σ_j |p_j − p_i|.
+       ∂|p_j − p_i| / ∂p_i = −(p_j − p_i)/|p_j − p_i| = −r̂_ij
+     so ∂y_l/∂p_i = −r̂_l,  with r̂_l = (1/n) Σ_j r̂_ij  (the mean unit vector towards the
+     sector's neighbours; for a compact cluster it points at their centroid).
+     Differentiating y_l in time with the membership S_l held fixed:
+       y_l' = (1/n) Σ_j r̂_ij · (v_j − v_i)     ⇒   ∂y_l'/∂v_i = −r̂_l.
+     Position is not directly controlled, so the instantaneous effect of action is on y_l':
+       ∂y_l'/∂θ = ∂y_l'/∂v_i · ∂v_i/∂θ = −s (r̂_l · n̂),   n̂ = (−sin θ, cos θ)
+       ∂y_l'/∂s = ∂y_l'/∂v_i · ∂v_i/∂s = −(r̂_l · t̂),    t̂ = ( cos θ, sin θ)
+     Hence
+       ∂F/∂θ = Σ_l Π_y ε_y' ∂y_l'/∂θ = −s Σ_l Π_y ε_y' (r̂_l · n̂)
+       ∂F/∂s = −Σ_l Π_y ε_y' (r̂_l · t̂) + Π_s (s − s₀)
+       θ˙ = −κ_θ ∂F/∂θ,    s˙ = −κ_s ∂F/∂s.
+   No attraction, repulsion or alignment rule is written anywhere below.
+
+   THE PREDATOR is one more channel of the same kind: sensed distance to a looming object,
+   with its own preferred distance η_p (large) and precisions.
+
+   LOOMING (ours; switched on by Π_λ > 0, which the page does and the DEFAULTS do not).
+     An object of width S at distance y subtends a visual angle φ ≈ S / y. If it closes at speed −y',
+       φ' / φ = −y' / y = 1 / τ,
+     the relative rate of expansion of its image, which is the inverse of the time to collision τ at the
+     present closing speed (Lee 1976). It needs neither S nor y separately, and is the standard looming
+     cue for escape. The fish senses it in the predator channel,
+       λ = max(0, −y_p') / max(y_p, y_min)        (1/s; zero when the predator is not closing)
+     and its model of calm water predicts λ = 0 with precision Π_λ. The prediction error is ε_λ = λ, and
+       F  ←  F + ½ Π_λ λ².
+     λ grows as closing speed over distance, so the error rises steeply in the last moments of a strike.
+     Action changes λ only through y_p' (position is not directly controlled, as above):
+       ∂λ/∂y_p' = −1 / max(y_p, y_min)   when λ > 0,   else 0,
+     so the predator channel's ∂F/∂y_p' becomes  Π_y,p ε_y' − Π_λ λ / max(y_p, y_min),
+     and the same chain rule as above gives its share of ∂F/∂θ and ∂F/∂s. Checked by finite differences in the tests.
+
+   FAST START (ours; switched on by sBurst > 2 s₀). Fish answer a strike with a brief burst far above cruising
+     speed that cannot be sustained (Domenici & Blake 1997). Here this is a body limit, not a rule of behaviour:
+     each fish has a reserve r ∈ [0,1]; its top speed is 2 s₀ + (s_burst − 2 s₀) r and its turning limit
+     w_max + (w_burst − w_max) r; r empties in burstT seconds of swimming above 2 s₀ and refills in burstRec
+     seconds below it. Within those limits heading and speed still only descend F.
+
+   THE PREDATOR'S BODY (p.hunt). A heavy fish with a turn-rate limit, an acceleration limit, a cruising and a
+     fast speed, and a short straight lunge. It is steered towards a goal (the visitor's pointer), by a helm
+     (keys), or by a small autopilot that circles the densest part of the school and lunges into it. It is not an
+     active inference agent; only the fish are. Its position (pred.x, pred.y) is the tip of its snout.
+     A fish within mouthR of the snout when a lunge ends is caught and removed (one per lunge).
+
+   MANOEUVRES, each named only when its measured criterion is met (encounterUpdate; all thresholds are in
+   DEFAULTS and are tested). An encounter starts when a lunge starts, at time t₀, snout x₀, axis û.
+     flash expansion  the fish within flashR of x₀ at t₀ (at least manMin of them): the root-mean-square
+                      distance of those fish from their own centroid reaches flashRatio × its value at t₀
+                      within flashT seconds. (Fish that all flee the same way do not raise it.)
+     fountain         the fish ahead of the snout at t₀ (0 < forward < fountAhead, |sideways| < fountSide; at
+                      least manMin). Three things must hold within fountT seconds. Parted: of those the snout has
+                      passed, at most fountNear were within fountClear of the strike axis through the snout as it
+                      passed them. Round both sides: at least fountPassed of them are behind its tail along û, at
+                      least fountEach of those on each side. Joined: at least fountJoin of the overtaken fish from
+                      each side are then in one connected group. (A predator the fish cannot sense swims straight
+                      through them: about 2 in 5 pass within fountClear, and it fails the first test. In tuning runs
+                      the sensed predator gave about 1 in 7. fountNear was set between the two after seeing both.)
+     vacuole          (any time the predator is in the water) no fish within vacR of the snout while at least
+                      vacSectors of 12 equal sectors around it hold a fish within vacOut, for vacHold seconds.
+     split, re-form   within splitT seconds of t₀ there are two or more groups and the largest holds under
+                      splitFrac of the fish; the time to re-form is the time from t₀ until there is again one
+                      group holding more than reformFrac of them.
+   These manoeuvres are described for real schools by Magurran & Pitcher (1987) and Pitcher & Parrish (1993).
+
+   ORDER PARAMETERS (Couzin et al. 2002; Tunstrøm et al. 2013):
+       P = | (1/N) Σ_i v̂_i |            polarisation
+       M = | (1/N) Σ_i r̂_ic × v̂_i |    rotation, r̂_ic the unit vector from the centroid to fish i
+*/
+const SCHOOL = (function () {
+  'use strict';
+  const TAU = 2 * Math.PI;
+  /* seeded generator: identical to AIF.rng in kit/aif-core.js */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const wrapAngle = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+
+  const DEFAULTS = {
+    N: 300, seed: 7,
+    Lx: 100, Ly: 62.5,        // periodic water, body lengths (BL)
+    spreadX: 30, spreadY: 18.5, // half-axes of the starting ellipse at N = 300, BL
+    K: 8,                     // nearest neighbours attended to per sector
+    R: 8,                     // sensing range, BL
+    cell: 2,                  // grid cell for the neighbour search, BL
+    eta: 3.6, alpha: 1.0,     // preferred sector distance (BL); rate of expected relaxation (1/s)
+    piY: 1.0, piW: 1.0,       // sensory precision; precision of the dynamics prior
+    s0: 2.0, piS: 1.0,        // preferred speed (BL/s) and its precision
+    kMu: 4.0, kTh: 1.0, kS: 1.0,   // rates of belief updating and of action
+    wMax: 5.0,                // body limit on turning rate, rad/s
+    sigY: 0.05, sigYd: 0.10,  // actual sensory noise (BL, BL/s), per step
+    sigTh: 0.35,              // motor noise on heading, rad per sqrt(s)
+    dt: 1 / 30,
+    action: true,
+    predator: false, Rp: 9, etaP: 14, alphaP: 2.0, piYp: 2.0, piWp: 2.0,
+    link: 3.0,                // two fish closer than this belong to one group, BL
+    minGroup: 5,
+    waveAngle: Math.PI / 4, waveWindow: 3.0, waveStill: 3.0,
+    /* looming and fast start: off by default, on in the page's preset HUNT (below) */
+    piL: 0, yMin: 0.5,        // precision of the "nothing is looming" prior (s²); floor on distance in λ (BL)
+    sBurst: 0, wBurst: 12, burstT: 0.8, burstRec: 3.0,   // burst top speed (BL/s; 0 = none), burst turning limit (rad/s), reserve empties / refills (s)
+    /* the predator's body */
+    hunt: false,              // true: the model moves the predator (steer / helm / autopilot); false: setPredator()
+    pCruise: 4.5, pFast: 11, pLunge: 17,     // BL/s; the fish cruise at s0 = 2
+    pTurn: 2.4, pTurnLunge: 0.5,            // turning limits, rad/s
+    pAcc: 12, pDec: 9, pAccLunge: 90,       // BL/s²
+    lungeT: 0.4, lungeCool: 1.1,            // length of a lunge; pause before the next, s
+    mouthR: 0.8,                            // a fish this near the snout when a lunge ends is caught, BL
+    pLen: 7,                                // body length of the predator, BL (the fish are 1)
+    catching: true,
+    orbitR: 13, orbitFar: 21, orbitWait: 16, orbitMin: 3, orbitMax: 6, strikeRange: 6, strikeLane: 2.5, strikeFish: 6, throughT: 3.5, densCell: 2.5,   // autopilot
+    /* manoeuvre criteria */
+    manMin: 12,
+    flashR: 8, flashRatio: 1.5, flashT: 1.0,
+    fountAhead: 14, fountSide: 5, fountT: 8, fountClear: 2, fountNear: 0.25, fountPassed: 0.6, fountEach: 0.25, fountJoin: 0.6,
+    vacR: 2.5, vacOut: 10, vacSectors: 9, vacHold: 0.3,
+    splitT: 5, splitFrac: 0.8, reformFrac: 0.95, encMax: 60
+  };
+  /* The settings the page runs with: looming and fast starts on, the predator a body in the model. */
+  const HUNT = { hunt: true, predator: true, piL: 20, sBurst: 14, Rp: 10 };
+  const NS = 4, C = 5, PRED = 4;           // four sectors + the predator channel
+  const SECTOR_NAMES = ['ahead', 'left', 'behind', 'right', 'predator'];
+
+  /* Exact minimiser of one channel's F over (μ, μ') for fixed (y, y'):
+     ∂F/∂μ  = −Π_y(y−μ)   + Π_ω α (μ' + α(μ−η)) = 0
+     ∂F/∂μ' = −Π_y(y'−μ') + Π_ω   (μ' + α(μ−η)) = 0      (a 2×2 linear system) */
+  function posteriorMode(y, yd, eta, alpha, piY, piW) {
+    const a11 = piY + piW * alpha * alpha, a12 = piW * alpha, a22 = piY + piW;
+    const b1 = piY * y + piW * alpha * alpha * eta, b2 = piY * yd + piW * alpha * eta;
+    const det = a11 * a22 - a12 * a12;
+    return { mu: (b1 * a22 - a12 * b2) / det, mud: (a11 * b2 - a12 * b1) / det };
+  }
+  function channelF(y, yd, mu, mud, eta, alpha, piY, piW) {
+    const ey = y - mu, eyd = yd - mud, ew = mud + alpha * (mu - eta);
+    return 0.5 * (piY * ey * ey + piY * eyd * eyd + piW * ew * ew);
+  }
+  /* right-hand side of the belief dynamics for one channel: μ̃˙ = Dμ̃ − κ_μ ∂F/∂μ̃.
+     withD=false drops the Dμ̃ term and leaves pure gradient descent on F. */
+  function beliefRates(mu, mud, y, yd, occupied, eta, alpha, piY, piW, kMu, withD) {
+    const ew = mud + alpha * (mu - eta);
+    const ey = occupied ? y - mu : 0, eyd = occupied ? yd - mud : 0;
+    return { dmu: (withD === false ? 0 : mud) + kMu * (piY * ey - piW * alpha * ew),
+             dmud: kMu * (piY * eyd - piW * ew) };
+  }
+  /* One time step of the belief dynamics for one channel. The dynamics are linear in (μ, μ'),
+     μ̃˙ = A μ̃ + b, so the step is taken implicitly (backward Euler: (I − dt·A) μ̃_new = μ̃ + dt·b),
+     which is stable for any precision. A and b are read off beliefRates. */
+  function beliefStep(b, y, yd, occupied, eta, alpha, piY, piW, kMu, dt, withD) {
+    const o = occupied ? 1 : 0, D = withD === false ? 0 : 1;
+    const a11 = -kMu * (piY * o + piW * alpha * alpha), a12 = D - kMu * piW * alpha;
+    const a21 = -kMu * piW * alpha, a22 = -kMu * (piY * o + piW);
+    const b1 = kMu * (piY * o * y + piW * alpha * alpha * eta), b2 = kMu * (piY * o * yd + piW * alpha * eta);
+    const m11 = 1 - dt * a11, m12 = -dt * a12, m21 = -dt * a21, m22 = 1 - dt * a22, det = m11 * m22 - m12 * m21;
+    const r1 = b.mu + dt * b1, r2 = b.mud + dt * b2;
+    b.mu = (r1 * m22 - m12 * r2) / det; b.mud = (m11 * r2 - m21 * r1) / det; return b;
+  }
+
+  function create(opts) {
+    const p = Object.assign({}, DEFAULTS, opts || {});
+    const NMAX = Math.max(p.N, (opts && opts.NMAX) || 600);
+    const S = {
+      p, t: 0, steps: 0,
+      x: new Float64Array(NMAX), y: new Float64Array(NMAX), th: new Float64Array(NMAX), sp: new Float64Array(NMAX),
+      vx: new Float64Array(NMAX), vy: new Float64Array(NMAX),   // velocities, refreshed before sensing
+      px: new Float64Array(NMAX), py: new Float64Array(NMAX), pth: new Float64Array(NMAX),   // state one step ago (for smooth drawing)
+      turn: new Float64Array(NMAX),                     // last turning rate, rad/s
+      mu: new Float64Array(NMAX * C), mud: new Float64Array(NMAX * C),
+      oy: new Float64Array(NMAX * C), oyd: new Float64Array(NMAX * C),   // sensed distance and rate
+      cnt: new Uint8Array(NMAX * C), rx: new Float64Array(NMAX * C), ry: new Float64Array(NMAX * C),
+      mem: new Int32Array(NMAX * NS * 8),               // sensed neighbours per sector (for the inspector)
+      F: new Float64Array(NMAX), nn: new Float64Array(NMAX), grp: new Int32Array(NMAX),
+      gTh: new Float64Array(NMAX), gS: new Float64Array(NMAX),
+      res: new Float64Array(NMAX),                      // fast-start reserve, 0..1
+      pred: { x: 0, y: 0, vx: 0, vy: 0, placed: false,
+              th: 0, sp: 0, lunge: 0, cool: 0, mouth: 0, auto: true, mode: 'circle', timer: 0, dir: 1,
+              gx: 0, gy: 0, helm: false, hTurn: 0, hThrust: 0, wantStrike: false, dcx: 0, dcy: 0, turn: 0 },
+      m: { P: 0, M: 0, nn: 0, F: 0, groups: 0, largest: 0, cx: 0, cy: 0, cohX: 0, cohY: 0, sensing: 0, speed: 0, spread: 0, sx: 0, sy: 0, area: 0, Fbase: 0, areaBase: 0, top: 0 },
+      man: { vacuole: false, vacR: 0, vacSectors: 0, vacFor: 0 },
+      enc: null, encLog: [], strikes: 0, catches: 0, caught: [], vacuoles: 0,
+      wave: { active: false, done: false, t0: 0, n: 0, c: NaN, r: NaN, ratio: NaN, nDirect: 0, moved: 0 }
+    };
+    let rand = rng(p.seed), spare = null;
+    const gauss = () => { if (spare !== null) { const g = spare; spare = null; return g; }
+      let u = 0; while (u < 1e-12) u = rand(); const v = rand(), m = Math.sqrt(-2 * Math.log(u));
+      spare = m * Math.sin(TAU * v); return m * Math.cos(TAU * v); };
+    const K = Math.min(8, p.K);
+    const dx = (a, b) => { let d = b - a; const L = p.Lx; if (d > L / 2) d -= L; else if (d < -L / 2) d += L; return d; };
+    const dy = (a, b) => { let d = b - a; const L = p.Ly; if (d > L / 2) d -= L; else if (d < -L / 2) d += L; return d; };
+
+    function scatter(seed) {
+      if (seed !== undefined) p.seed = seed;
+      rand = rng(p.seed); spare = null;
+      for (let i = 0; i < NMAX; i++) initFish(i);
+      S.t = 0; S.steps = 0; S.wave.active = false; S.wave.done = false; quietSince = 0; lastSensing = 0;
+      S.pred.placed = false; S.pred.vx = S.pred.vy = 0; resetHunt();
+      S.px.set(S.x); S.py.set(S.y); S.pth.set(S.th);
+      observeAll(false); measure();
+    }
+    function initFish(i) {
+      /* scattered evenly over an ellipse in the middle of the water, headings at random */
+      const k = Math.min(1.2, Math.sqrt(p.N / 300)), rr = Math.sqrt(rand()), a = rand() * TAU;
+      S.x[i] = p.Lx / 2 + p.spreadX * k * rr * Math.cos(a); S.y[i] = p.Ly / 2 + p.spreadY * k * rr * Math.sin(a);
+      S.th[i] = rand() * TAU - Math.PI; S.sp[i] = p.s0; S.turn[i] = 0; S.res[i] = 1;
+      for (let l = 0; l < C; l++) { S.mu[i * C + l] = l === PRED ? p.etaP : p.eta; S.mud[i * C + l] = 0; }
+    }
+    function setN(n) { n = Math.max(2, Math.min(NMAX, n | 0)); p.N = n; observeAll(false); measure(); }
+    /* A second starting state: the fish already together and swimming one way (a filled ellipse, about
+       0.3 fish per square body length, common heading with a little scatter). The model then settles it. */
+    function gather(seed) {
+      if (seed !== undefined) p.seed = seed;
+      rand = rng(p.seed); spare = null;
+      const N = p.N, area = N / 0.3, b = Math.sqrt(area / (Math.PI * 2.2)), a = 2.2 * b, h = rand() * TAU - Math.PI, ch = Math.cos(h), sh = Math.sin(h);
+      for (let i = 0; i < NMAX; i++) { initFish(i);
+        const rr = Math.sqrt(rand()), an = rand() * TAU, u = a * rr * Math.cos(an), v = b * rr * Math.sin(an);
+        S.x[i] = ((p.Lx / 2 + u * ch - v * sh) % p.Lx + p.Lx) % p.Lx; S.y[i] = ((p.Ly / 2 + u * sh + v * ch) % p.Ly + p.Ly) % p.Ly;
+        S.th[i] = wrapAngle(h + 0.25 * gauss()); }
+      S.t = 0; S.steps = 0; S.wave.active = false; S.wave.done = false; quietSince = 0; lastSensing = 0;
+      S.pred.placed = false; S.pred.vx = S.pred.vy = 0; resetHunt();
+      S.px.set(S.x); S.py.set(S.y); S.pth.set(S.th);
+      observeAll(false); measure();
+    }
+    /* a caught fish leaves the model: the last fish takes its index */
+    function removeFish(i) {
+      const L = p.N - 1; if (L < 2) return false;
+      S.caught.push({ t: S.t, x: S.x[i], y: S.y[i], th: S.th[i], i, from: L });
+      for (const a of [S.x, S.y, S.th, S.sp, S.vx, S.vy, S.px, S.py, S.pth, S.turn, S.F, S.nn, S.grp, S.gTh, S.gS, S.res, eTag, eSide]) a[i] = a[L];
+      for (const a of [S.mu, S.mud, S.oy, S.oyd, S.cnt, S.rx, S.ry]) for (let l = 0; l < C; l++) a[i * C + l] = a[L * C + l];
+      for (let k = 0; k < NS * 8; k++) S.mem[i * NS * 8 + k] = S.mem[L * NS * 8 + k];
+      p.N = L; S.catches++; S.wave.active = false; return true;
+    }
+    /* put fish back, beside fish that are there (uses its own random stream) */
+    function restock(n) {
+      n = Math.max(2, Math.min(NMAX, n | 0));
+      while (p.N < n) { const i = p.N, j = Math.floor(prand() * p.N), a = prand() * TAU, r = 0.6 + prand();
+        initFish(i); S.x[i] = ((S.x[j] + r * Math.cos(a)) % p.Lx + p.Lx) % p.Lx; S.y[i] = ((S.y[j] + r * Math.sin(a)) % p.Ly + p.Ly) % p.Ly;
+        S.th[i] = S.th[j]; S.px[i] = S.x[i]; S.py[i] = S.y[i]; S.pth[i] = S.th[i]; eTag[i] = 0; eSide[i] = 0; p.N = i + 1; }
+      observeAll(false); measure();
+    }
+
+    /* spatial grid on the torus */
+    let gnx = 0, gny = 0, gcw = 0, gch = 0, gring = 1, head = null; const next = new Int32Array(NMAX);
+    function buildGrid() {
+      for (let i = 0; i < p.N; i++) { S.vx[i] = S.sp[i] * Math.cos(S.th[i]); S.vy[i] = S.sp[i] * Math.sin(S.th[i]); }
+      gnx = Math.max(3, Math.floor(p.Lx / p.cell)); gny = Math.max(3, Math.floor(p.Ly / p.cell));
+      gcw = p.Lx / gnx; gch = p.Ly / gny; gring = Math.ceil(p.R / Math.min(gcw, gch));
+      if (2 * gring + 1 > Math.min(gnx, gny)) gring = Math.floor((Math.min(gnx, gny) - 1) / 2);
+      if (!head || head.length !== gnx * gny) head = new Int32Array(gnx * gny);
+      head.fill(-1);
+      for (let i = 0; i < p.N; i++) {
+        let cx = Math.floor(S.x[i] / gcw), cy = Math.floor(S.y[i] / gch);
+        if (cx >= gnx) cx = gnx - 1; if (cy >= gny) cy = gny - 1; if (cx < 0) cx = 0; if (cy < 0) cy = 0;
+        const c = cx + cy * gnx; next[i] = head[c]; head[c] = i;
+      }
+    }
+    const parent = new Int32Array(NMAX);
+    const find = i => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+
+    const done = new Uint8Array(NS), kd = new Float64Array(NS * 8), ki = new Int32Array(NS * 8), kn = new Uint8Array(NS);
+    /* What fish i senses now. Writes oy, oyd, cnt, rx, ry for its channels. */
+    function sense(i, noisy, link) {
+      const xi = S.x[i], yi = S.y[i], c = Math.cos(S.th[i]), s = Math.sin(S.th[i]);
+      const vix = S.sp[i] * c, viy = S.sp[i] * s, R2 = p.R * p.R, link2 = p.link * p.link;
+      const X = S.x, Y = S.y, Lx = p.Lx, Ly = p.Ly, hLx = Lx / 2, hLy = Ly / 2;
+      kn[0] = kn[1] = kn[2] = kn[3] = 0;
+      let nnd2 = Infinity;
+      let cx = Math.floor(xi / gcw), cy = Math.floor(yi / gch); if (cx >= gnx) cx = gnx - 1; if (cy >= gny) cy = gny - 1;
+      /* search outwards ring by ring; after ring r every fish nearer than r·cell has been seen,
+         so stop once each sector's K-th neighbour is nearer than that (or the range is covered) */
+      const cmin = Math.min(gcw, gch), cmax = Math.max(gcw, gch); let prune = false;
+      for (let r = 0; r <= gring; r++) {
+        for (let oy = -r; oy <= r; oy++) { const edge = oy === -r || oy === r;
+          for (let ox = -r; ox <= r; ox += (edge ? 1 : 2 * r || 1)) {
+            if (prune) { /* a cell lying wholly inside a sector that is already settled cannot matter */
+              const ccx = (cx + ox + 0.5) * gcw - xi, ccy = (cy + oy + 0.5) * gch - yi;
+              const fw = ccx * c + ccy * s, lt = -ccx * s + ccy * c, af = Math.abs(fw), al = Math.abs(lt);
+              if (Math.abs(af - al) > cmax && done[af >= al ? (fw > 0 ? 0 : 2) : (lt > 0 ? 1 : 3)]) continue;
+            }
+            let gx = (cx + ox) % gnx, gy = (cy + oy) % gny; if (gx < 0) gx += gnx; if (gy < 0) gy += gny;
+            for (let j = head[gx + gy * gnx]; j >= 0; j = next[j]) {
+              if (j === i) continue;
+              let ddx = X[j] - xi, ddy = Y[j] - yi;
+              if (ddx > hLx) ddx -= Lx; else if (ddx < -hLx) ddx += Lx;
+              if (ddy > hLy) ddy -= Ly; else if (ddy < -hLy) ddy += Ly;
+              const d2 = ddx * ddx + ddy * ddy;
+              if (d2 > R2) continue;
+              if (d2 < nnd2) nnd2 = d2;
+              if (link && j > i && d2 < link2) { const a = find(i), b = find(j); if (a !== b) parent[b] = a; }
+              const fwd = ddx * c + ddy * s, lat = -ddx * s + ddy * c;
+              const l = Math.abs(fwd) >= Math.abs(lat) ? (fwd > 0 ? 0 : 2) : (lat > 0 ? 1 : 3);
+              const o = l * 8; let n = kn[l];
+              if (n < K || d2 < kd[o + n - 1]) {
+                let q = n < K ? n : K - 1;
+                while (q > 0 && kd[o + q - 1] > d2) { kd[o + q] = kd[o + q - 1]; ki[o + q] = ki[o + q - 1]; q--; }
+                kd[o + q] = d2; ki[o + q] = j; if (n < K) kn[l] = n + 1;
+              }
+            }
+          }
+        }
+        const safe = r * cmin, safe2 = safe * safe;
+        if (safe >= p.link) { let all = true;
+          for (let l = 0; l < NS; l++) { done[l] = kn[l] === K && kd[l * 8 + K - 1] <= safe2 ? 1 : 0; if (!done[l]) all = false; }
+          if (all) break; prune = true; }
+      }
+      S.nn[i] = nnd2 < Infinity ? Math.sqrt(nnd2) : -1;
+      for (let l = 0; l < NS; l++) {
+        const n = kn[l], q = i * C + l, o = l * 8; S.cnt[q] = n;
+        for (let k = 0; k < 8; k++) S.mem[(i * NS + l) * 8 + k] = k < n ? ki[o + k] : -1;
+        if (!n) { S.oy[q] = 0; S.oyd[q] = 0; S.rx[q] = 0; S.ry[q] = 0; continue; }
+        let sd = 0, sr = 0, ux = 0, uy = 0;
+        for (let k = 0; k < n; k++) {
+          const j = ki[o + k], ddx = dx(xi, S.x[j]), ddy = dy(yi, S.y[j]), d = Math.sqrt(kd[o + k]) || 1e-9;
+          const ex = ddx / d, ey = ddy / d;
+          sd += d; ux += ex; uy += ey;
+          sr += ex * (S.vx[j] - vix) + ey * (S.vy[j] - viy);
+        }
+        S.oy[q] = sd / n + (noisy ? p.sigY * gauss() : 0);
+        S.oyd[q] = sr / n + (noisy ? p.sigYd * gauss() : 0);
+        S.rx[q] = ux / n; S.ry[q] = uy / n;
+      }
+      /* the predator: one more sensed distance */
+      const q = i * C + PRED; S.cnt[q] = 0; S.oy[q] = 0; S.oyd[q] = 0; S.rx[q] = 0; S.ry[q] = 0;
+      if (p.predator && S.pred.placed) {
+        let ddx = dx(xi, S.pred.x), ddy = dy(yi, S.pred.y);
+        if (p.hunt) { /* the predator has a body: the fish senses the nearest point of it, from the snout back to pLen behind */
+          const hx = Math.cos(S.pred.th), hy = Math.sin(S.pred.th); let u = ddx * hx + ddy * hy; u = u < 0 ? 0 : u > p.pLen ? p.pLen : u; ddx -= u * hx; ddy -= u * hy; }
+        const d = Math.hypot(ddx, ddy) || 1e-9;
+        if (d < p.Rp) {
+          const ex = ddx / d, ey = ddy / d;
+          S.cnt[q] = 1; S.rx[q] = ex; S.ry[q] = ey;
+          S.oy[q] = d + (noisy ? p.sigY * gauss() : 0);
+          S.oyd[q] = ex * (S.pred.vx - vix) + ey * (S.pred.vy - viy) + (noisy ? p.sigYd * gauss() : 0);
+        }
+      }
+    }
+    const chan = l => l === PRED ? { eta: p.etaP, alpha: p.alphaP, piY: p.piYp, piW: p.piWp } : { eta: p.eta, alpha: p.alpha, piY: p.piY, piW: p.piW };
+
+    /* F of fish i from the stored observations and beliefs */
+    function freeEnergy(i) {
+      let F = 0.5 * p.piS * (S.sp[i] - p.s0) * (S.sp[i] - p.s0);
+      for (let l = 0; l < C; l++) { const q = i * C + l; if (!S.cnt[q]) continue; const k = chan(l);
+        F += channelF(S.oy[q], S.oyd[q], S.mu[q], S.mud[q], k.eta, k.alpha, k.piY, k.piW); }
+      if (p.piL > 0) { const lam = looming(i); F += 0.5 * p.piL * lam * lam; }
+      return F;
+    }
+    /* λ = max(0, −y_p') / max(y_p, y_min): the looming cue of fish i, from its stored predator observation */
+    function looming(i) {
+      const q = i * C + PRED; if (!S.cnt[q] || S.oyd[q] >= 0) return 0;
+      return -S.oyd[q] / (S.oy[q] > p.yMin ? S.oy[q] : p.yMin);
+    }
+    /* analytic ∂F/∂θ and ∂F/∂s of fish i from the stored observations and beliefs */
+    function gradAction(i) {
+      const c = Math.cos(S.th[i]), s = Math.sin(S.th[i]); let gt = 0, gs = p.piS * (S.sp[i] - p.s0);
+      for (let l = 0; l < C; l++) { const q = i * C + l; if (!S.cnt[q]) continue;
+        const piY = l === PRED ? p.piYp : p.piY; let e = piY * (S.oyd[q] - S.mud[q]);
+        if (l === PRED && p.piL > 0) e -= p.piL * looming(i) / (S.oy[q] > p.yMin ? S.oy[q] : p.yMin);   // ∂F/∂y_p' with the looming term
+        gt += -S.sp[i] * e * (-S.rx[q] * s + S.ry[q] * c);
+        gs += -e * (S.rx[q] * c + S.ry[q] * s); }
+      return { dFdtheta: gt, dFds: gs };
+    }
+    /* F of fish i if its heading and speed were (theta, s), everything else as it is: noise-free
+       re-sensing with the full sensing function. Used to check gradAction by finite differences. */
+    function freeEnergyAt(i, theta, s) {
+      const th0 = S.th[i], s0 = S.sp[i]; S.th[i] = theta; S.sp[i] = s;
+      buildGrid(); sense(i, false, false); const F = freeEnergy(i);
+      S.th[i] = th0; S.sp[i] = s0; sense(i, false, false); return F;
+    }
+    function observeAll(noisy) {
+      buildGrid();
+      for (let i = 0; i < p.N; i++) parent[i] = i;
+      for (let i = 0; i < p.N; i++) sense(i, noisy, true);
+      /* exact nearest neighbour for the rare fish with nobody in range */
+      for (let i = 0; i < p.N; i++) if (S.nn[i] < 0) { let b = Infinity;
+        for (let j = 0; j < p.N; j++) if (j !== i) { const a = dx(S.x[i], S.x[j]), e = dy(S.y[i], S.y[j]), d2 = a * a + e * e; if (d2 < b) b = d2; }
+        S.nn[i] = Math.sqrt(b); }
+      for (let i = 0; i < p.N; i++) S.grp[i] = find(i);
+    }
+    const gsize = new Int32Array(NMAX);
+    function measure() {
+      const N = p.N, m = S.m; let vx = 0, vy = 0, nn = 0, F = 0, a1 = 0, b1 = 0, a2 = 0, b2 = 0, sens = 0, spd = 0;
+      for (let i = 0; i < N; i++) {
+        vx += Math.cos(S.th[i]); vy += Math.sin(S.th[i]); nn += S.nn[i]; S.F[i] = freeEnergy(i); F += S.F[i]; spd += S.sp[i];
+        const ax = TAU * S.x[i] / p.Lx, ay = TAU * S.y[i] / p.Ly;
+        a1 += Math.cos(ax); b1 += Math.sin(ax); a2 += Math.cos(ay); b2 += Math.sin(ay);
+        if (S.cnt[i * C + PRED]) sens++;
+      }
+      m.P = Math.hypot(vx, vy) / N; m.nn = nn / N; m.F = F / N; m.sensing = sens; m.speed = spd / N;
+      /* centroid on the torus (circular mean of each coordinate) */
+      let cx = Math.atan2(b1, a1) / TAU * p.Lx; if (cx < 0) cx += p.Lx;
+      let cy = Math.atan2(b2, a2) / TAU * p.Ly; if (cy < 0) cy += p.Ly;
+      m.cx = cx; m.cy = cy; m.cohX = Math.hypot(a1, b1) / N; m.cohY = Math.hypot(a2, b2) / N;
+      let rot = 0, sp2 = 0, sx2 = 0, sy2 = 0;
+      for (let i = 0; i < N; i++) { const rx = dx(cx, S.x[i]), ry = dy(cy, S.y[i]), r = Math.hypot(rx, ry) || 1e-9; sp2 += r * r; sx2 += rx * rx; sy2 += ry * ry;
+        rot += (rx * Math.sin(S.th[i]) - ry * Math.cos(S.th[i])) / r; }
+      m.M = Math.abs(rot) / N;
+      m.spread = Math.sqrt(sp2 / N);            // root-mean-square distance from the centroid, BL
+      m.sx = Math.sqrt(sx2 / N); m.sy = Math.sqrt(sy2 / N);
+      gsize.fill(0, 0, N); for (let i = 0; i < N; i++) gsize[S.grp[i]]++;
+      let g = 0, big = 0; for (let i = 0; i < N; i++) { if (gsize[i] >= p.minGroup) g++; if (gsize[i] > big) big = gsize[i]; }
+      m.groups = g; m.largest = big / N;
+      /* area of water the fish occupy: cells of side `cell` that hold at least one fish */
+      { const nx = Math.max(3, Math.floor(p.Lx / p.cell)), ny = Math.max(3, Math.floor(p.Ly / p.cell)), cw = p.Lx / nx, ch = p.Ly / ny;
+        if (!occ || occ.length !== nx * ny) occ = new Int32Array(nx * ny);
+        occStamp++; let cells = 0;
+        for (let i = 0; i < N; i++) { let ax = Math.floor(S.x[i] / cw), ay = Math.floor(S.y[i] / ch); if (ax >= nx) ax = nx - 1; if (ay >= ny) ay = ny - 1; if (ax < 0) ax = 0; if (ay < 0) ay = 0;
+          const k = ax + ay * nx; if (occ[k] !== occStamp) { occ[k] = occStamp; cells++; } }
+        m.area = cells * cw * ch; }
+      let top = 0; for (let i = 0; i < N; i++) if (S.sp[i] > top) top = S.sp[i]; m.top = top;
+    }
+    let occ = null, occStamp = 0;
+
+    /* the turning front: when a predator is first sensed by a polarised school, note each fish's
+       heading and distance from the predator; record when each fish has turned by more than
+       waveAngle; regress that time on distance over the fish that turned before sensing the
+       predator themselves. Front speed = 1 / slope. */
+    const wTh0 = new Float64Array(NMAX), wD0 = new Float64Array(NMAX), wOn = new Float64Array(NMAX), wDirect = new Uint8Array(NMAX);
+    let quietSince = 0, lastSensing = 0, wOffX = 0, wOffY = 0;
+    function waveStart() {
+      const w = S.wave; w.active = true; w.done = false; w.t0 = S.t; w.n = 0; w.c = NaN; w.r = NaN; w.ratio = NaN; w.nDirect = 0;
+      wOffX = dx(S.m.cx, S.pred.x); wOffY = dy(S.m.cy, S.pred.y); w.moved = 0;
+      for (let i = 0; i < p.N; i++) { wTh0[i] = S.th[i]; wOn[i] = -1; wDirect[i] = 0;
+        wD0[i] = Math.hypot(dx(S.x[i], S.pred.x), dy(S.y[i], S.pred.y)); }
+    }
+    function waveUpdate() {
+      const w = S.wave;
+      if (!w.active) {
+        if (S.m.sensing === 0) { if (lastSensing > 0) quietSince = S.t; }
+        else if (lastSensing === 0 && S.t - quietSince >= 1.0 && S.m.P > 0.6) waveStart();
+        lastSensing = S.m.sensing; if (!w.active) return;
+      }
+      lastSensing = S.m.sensing;
+      const tt = S.t - w.t0;
+      /* how far the predator has moved relative to the school since the start: a moving predator
+         would itself look like a front, so the fit is only reported while this stays small */
+      const mv = Math.hypot(dx(S.m.cx, S.pred.x) - wOffX, dy(S.m.cy, S.pred.y) - wOffY); if (p.predator && mv > w.moved) w.moved = mv;
+      for (let i = 0; i < p.N; i++) { if (wOn[i] >= 0) continue;
+        if (S.cnt[i * C + PRED]) wDirect[i] = 1;
+        if (Math.abs(wrapAngle(S.th[i] - wTh0[i])) > p.waveAngle) wOn[i] = tt; }
+      waveFit();
+      if (tt >= p.waveWindow) { w.active = false; w.done = true; quietSince = S.t; }
+    }
+    function waveFit() {
+      const w = S.wave; let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, nd = 0;
+      for (let i = 0; i < p.N; i++) { if (wOn[i] < 0) continue; if (wDirect[i]) { nd++; continue; }
+        const d = wD0[i], t = wOn[i]; n++; sx += d; sy += t; sxx += d * d; syy += t * t; sxy += d * t; }
+      w.n = n; w.nDirect = nd;
+      if (n < 8) { w.c = NaN; w.r = NaN; w.ratio = NaN; return; }
+      const vxx = sxx - sx * sx / n, vyy = syy - sy * sy / n, vxy = sxy - sx * sy / n;
+      const slope = vxy / vxx; w.r = vxy / Math.sqrt(vxx * vyy);
+      w.c = slope > 0 ? 1 / slope : NaN; w.ratio = w.c / p.s0;
+    }
+    function waveData() { const out = []; for (let i = 0; i < p.N; i++) if (wOn[i] >= 0) out.push({ i, d: wD0[i], t: wOn[i], direct: !!wDirect[i] }); return out; }
+
+    let predNewX = 0, predNewY = 0, predMoved = false;
+    function setPredator(x, y) {
+      x = ((x % p.Lx) + p.Lx) % p.Lx; y = ((y % p.Ly) + p.Ly) % p.Ly;
+      if (!S.pred.placed) { S.pred.x = x; S.pred.y = y; S.pred.vx = S.pred.vy = 0; S.pred.placed = true; predMoved = false; return; }
+      predNewX = x; predNewY = y; predMoved = true;
+    }
+    function step() {
+      const N = p.N, dt = p.dt;
+      /* predator motion since the last step gives its velocity (capped) */
+      if (predMoved) { let vx = dx(S.pred.x, predNewX) / dt, vy = dy(S.pred.y, predNewY) / dt; const sp = Math.hypot(vx, vy), cap = 14;
+        if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+        S.pred.vx = vx; S.pred.vy = vy; S.pred.x = predNewX; S.pred.y = predNewY; predMoved = false; }
+      else if (!(p.hunt && p.predator)) { S.pred.vx = 0; S.pred.vy = 0; }
+      if (p.hunt && p.predator) hunterStep();
+      S.px.set(S.x); S.py.set(S.y); S.pth.set(S.th);
+      /* 1. sensation */
+      observeAll(true);
+      /* 2. perception: generalised filtering on each channel */
+      const b = { mu: 0, mud: 0 };
+      for (let i = 0; i < N; i++) for (let l = 0; l < C; l++) {
+        const q = i * C + l, k = chan(l); b.mu = S.mu[q]; b.mud = S.mud[q];
+        beliefStep(b, S.oy[q], S.oyd[q], S.cnt[q] > 0, k.eta, k.alpha, k.piY, k.piW, p.kMu, dt, true);
+        S.mu[q] = b.mu; S.mud[q] = b.mud;
+      }
+      /* 3. action: descend the same F through its effect on sensation */
+      for (let i = 0; i < N; i++) {
+        let w = 0, a = 0;
+        /* body limits; with fast starts on they rise with the reserve r */
+        let wl = p.wMax, hi = 2 * p.s0; const burst = p.sBurst > hi;
+        if (burst) { const r = S.res[i]; wl += (p.wBurst - p.wMax) * r; hi += (p.sBurst - hi) * r; }
+        if (p.action) { const g = gradAction(i); S.gTh[i] = g.dFdtheta; S.gS[i] = g.dFds;
+          w = -p.kTh * g.dFdtheta; a = -p.kS * g.dFds;
+          if (w > wl) w = wl; else if (w < -wl) w = -wl; }
+        else { S.gTh[i] = 0; S.gS[i] = 0; }
+        S.turn[i] = w;
+        S.th[i] = wrapAngle(S.th[i] + w * dt + p.sigTh * Math.sqrt(dt) * gauss());
+        let s = S.sp[i] + a * dt; const lo = 0.5 * p.s0; if (s < lo) s = lo; else if (s > hi) s = hi; S.sp[i] = s;
+        if (burst) { let r = S.res[i] + (s > 2 * p.s0 * 1.001 ? -dt / p.burstT : dt / p.burstRec); S.res[i] = r < 0 ? 0 : r > 1 ? 1 : r; }
+      }
+      /* 4. the water: everybody moves */
+      for (let i = 0; i < N; i++) {
+        let x = S.x[i] + S.sp[i] * Math.cos(S.th[i]) * dt, y = S.y[i] + S.sp[i] * Math.sin(S.th[i]) * dt;
+        if (x < 0) x += p.Lx; else if (x >= p.Lx) x -= p.Lx; if (y < 0) y += p.Ly; else if (y >= p.Ly) y -= p.Ly;
+        S.x[i] = x; S.y[i] = y;
+      }
+      S.t += dt; S.steps++;
+      measure(); waveUpdate(); encounterUpdate();
+    }
+    /* ---------- the predator's body, its autopilot, catches, and the encounter measures ---------- */
+    let prand = rng((p.seed ^ 0x5bd1e995) >>> 0);
+    const eTag = new Uint8Array(NMAX), eSide = new Int8Array(NMAX);   // tag bit 1: in the flash set; bit 2: in the fountain set. side ∓1 once overtaken
+    const ringF = new Float64Array(30), ringA = new Float64Array(30); let ringN = 0, ringK = 0;
+    const cL = new Int32Array(NMAX), cR = new Int32Array(NMAX);
+    let dens = null;
+    const wrapX = x => ((x % p.Lx) + p.Lx) % p.Lx, wrapY = y => ((y % p.Ly) + p.Ly) % p.Ly;
+    function resetHunt() {
+      const P = S.pred; prand = rng((p.seed ^ 0x5bd1e995) >>> 0);
+      P.th = 0; P.sp = 0; P.lunge = 0; P.cool = 0; P.mouth = 0; P.mode = 'circle'; P.timer = 0; P.dir = 1; P.helm = false; P.hTurn = 0; P.hThrust = 0; P.wantStrike = false; P.turn = 0; P.aim = 0;
+      S.enc = null; S.encLog.length = 0; S.strikes = 0; S.catches = 0; S.caught.length = 0; S.vacuoles = 0;
+      S.man.vacuole = false; S.man.vacFor = 0; S.man.vacR = 0; S.man.vacSectors = 0; eTag.fill(0); eSide.fill(0); ringN = 0; ringK = 0;
+    }
+    /* the densest part of the school: the cell whose 3 × 3 block holds most fish, then the mean position of the fish in that block */
+    function denseCentre() {
+      const N = p.N, nx = Math.max(3, Math.round(p.Lx / p.densCell)), ny = Math.max(3, Math.round(p.Ly / p.densCell)), cw = p.Lx / nx, ch = p.Ly / ny;
+      if (!dens || dens.length !== nx * ny) dens = new Int32Array(nx * ny);
+      dens.fill(0);
+      for (let i = 0; i < N; i++) { let ax = Math.floor(S.x[i] / cw), ay = Math.floor(S.y[i] / ch); if (ax >= nx) ax = nx - 1; if (ay >= ny) ay = ny - 1; if (ax < 0) ax = 0; if (ay < 0) ay = 0; dens[ax + ay * nx]++; }
+      let best = -1, bx = 0, by = 0;
+      for (let ay = 0; ay < ny; ay++) { const up = (ay + ny - 1) % ny, dn = (ay + 1) % ny;
+        for (let ax = 0; ax < nx; ax++) { if (!dens[ax + ay * nx]) continue; const lf = (ax + nx - 1) % nx, rt = (ax + 1) % nx;
+          const n = dens[lf + up * nx] + dens[ax + up * nx] + dens[rt + up * nx] + dens[lf + ay * nx] + dens[ax + ay * nx] + dens[rt + ay * nx] + dens[lf + dn * nx] + dens[ax + dn * nx] + dens[rt + dn * nx];
+          if (n > best) { best = n; bx = ax; by = ay; } } }
+      const x0 = (bx + 0.5) * cw, y0 = (by + 0.5) * ch; let sx = 0, sy = 0, n = 0;
+      for (let i = 0; i < N; i++) { const a = dx(x0, S.x[i]), b = dy(y0, S.y[i]); if (Math.abs(a) <= 1.5 * cw && Math.abs(b) <= 1.5 * ch) { sx += a; sy += b; n++; } }
+      return n ? { x: wrapX(x0 + sx / n), y: wrapY(y0 + sy / n), n } : { x: S.m.cx, y: S.m.cy, n: 0 };
+    }
+    function placeHunter(x, y, th, sp) { const P = S.pred; P.x = wrapX(x); P.y = wrapY(y); P.th = th || 0; P.sp = sp === undefined ? p.pCruise : sp;
+      P.vx = P.sp * Math.cos(P.th); P.vy = P.sp * Math.sin(P.th); P.gx = P.x; P.gy = P.y; P.placed = true; P.lunge = 0; P.cool = 0; P.mouth = 0;
+      P.dcx = S.m.cx; P.dcy = S.m.cy; P.mode = 'circle'; P.timer = p.orbitMin + (p.orbitMax - p.orbitMin) * prand(); }
+    function steer(gx, gy) { const P = S.pred; P.gx = wrapX(gx); P.gy = wrapY(gy); P.helm = false; }
+    function helm(turn, thrust) { const P = S.pred; P.helm = true; P.hTurn = turn; P.hThrust = thrust; }
+    function strike() { const P = S.pred; if (!(p.hunt && p.predator) || P.lunge > 0 || P.cool > 0) return false; P.wantStrike = true; return true; }
+    function hunterStep() {
+      const P = S.pred, dt = p.dt;
+      if (!P.placed) { const dc = denseCentre(); placeHunter(dc.x - p.orbitR, dc.y - 0.5 * p.orbitR, 0); }
+      let want = P.th, wantSp = p.pCruise, turnMax = p.pTurn, acc = p.pAcc;
+      if (P.lunge > 0) { want = P.aim; wantSp = p.pLunge; turnMax = p.pTurnLunge; acc = p.pAccLunge; }
+      else {
+        if (P.cool > 0) P.cool = Math.max(0, P.cool - dt);
+        if (P.auto) {
+          /* autopilot: circle the densest part, then turn in and lunge, swim on through, circle again */
+          const dc = denseCentre(); P.dcx = wrapX(P.dcx + dx(P.dcx, dc.x) * 0.2); P.dcy = wrapY(P.dcy + dy(P.dcy, dc.y) * 0.2);
+          const rx = dx(P.dcx, P.x), ry = dy(P.dcy, P.y), d = Math.hypot(rx, ry), ang = Math.atan2(ry, rx);
+          if (P.mode === 'through') { P.timer -= dt; wantSp = p.pCruise;
+            if (P.timer <= 0) { P.mode = 'circle'; P.dir = prand() < 0.5 ? -1 : 1; P.timer = p.orbitMin + (p.orbitMax - p.orbitMin) * prand(); } }
+          else if (P.mode === 'attack') { P.timer -= dt; want = Math.atan2(-ry, -rx); wantSp = p.pFast;
+            /* charge; lunge when strikeFish fish are in the lane just ahead of the snout */
+            const hx = Math.cos(P.th), hy = Math.sin(P.th); let ahead = 0;
+            for (let i = 0; i < p.N; i++) { const a = dx(P.x, S.x[i]), b = dy(P.y, S.y[i]), f = a * hx + b * hy; if (f > 0 && f < p.strikeRange && Math.abs(-a * hy + b * hx) < p.strikeLane) ahead++; }
+            if ((ahead >= p.strikeFish || d < 2) && Math.abs(wrapAngle(want - P.th)) < 0.6 && P.cool <= 0) { P.wantStrike = true; P.mode = 'through'; P.timer = p.throughT; }
+            else if (P.timer <= 0) { P.mode = 'circle'; P.timer = p.orbitMin; } }
+          else { /* stand off while the school is in pieces (for at most orbitWait seconds), then close in */
+            const whole = S.m.groups === 1 && S.m.largest > p.reformFrac; P.wait = (P.wait || 0) + dt;
+            const far = !whole && P.wait < p.orbitWait, r = far ? p.orbitFar : p.orbitR; if (!far) P.timer -= dt;
+            const a2 = ang + P.dir * 0.7, tx = P.dcx + r * Math.cos(a2), ty = P.dcy + r * Math.sin(a2);
+            want = Math.atan2(dy(P.y, ty), dx(P.x, tx)); wantSp = d > 1.5 * r ? p.pFast : p.pCruise;
+            if (P.timer <= 0 && P.cool <= 0) { P.mode = 'attack'; P.timer = 7; P.wait = 0; } }
+        } else if (P.helm) { want = P.th + 1.2 * P.hTurn; wantSp = P.hThrust > 0 ? p.pFast : P.hThrust < 0 ? 1 : p.pCruise; }
+        else { const gx = dx(P.x, P.gx), gy = dy(P.y, P.gy), d = Math.hypot(gx, gy);
+          if (d > 1.2) { want = Math.atan2(gy, gx); wantSp = Math.min(p.pFast, 1 + 2.4 * (d - 1.2)); } else wantSp = 0.8; }
+        /* a heavy fish slows to turn hard */
+        const off = Math.abs(wrapAngle(want - P.th)); if (off > 0.5) wantSp *= 0.45 + 0.55 * Math.max(0, Math.cos(off - 0.5));
+        if (P.wantStrike && P.cool <= 0) { /* the lunge: straight, aimed at most half a radian off the present heading */
+          const a = wrapAngle(want - P.th); P.aim = wrapAngle(P.th + Math.max(-0.5, Math.min(0.5, a)));
+          P.lunge = p.lungeT; want = P.aim; wantSp = p.pLunge; turnMax = p.pTurnLunge; acc = p.pAccLunge; S.strikes++; encounterStart(); }
+      }
+      P.wantStrike = false;
+      let dth = wrapAngle(want - P.th); const lim = turnMax * dt; if (dth > lim) dth = lim; else if (dth < -lim) dth = -lim;
+      P.th = wrapAngle(P.th + dth); P.turn = dth / dt;
+      P.sp = P.sp < wantSp ? Math.min(wantSp, P.sp + acc * dt) : Math.max(wantSp, P.sp - p.pDec * dt);
+      P.vx = P.sp * Math.cos(P.th); P.vy = P.sp * Math.sin(P.th); P.x = wrapX(P.x + P.vx * dt); P.y = wrapY(P.y + P.vy * dt);
+      if (P.lunge > 0) { P.lunge -= dt; P.mouth = Math.min(1, P.mouth + dt / 0.1);
+        if (P.lunge <= 1e-9) { P.lunge = 0; P.cool = p.lungeCool;
+          /* the catch: the fish nearest the snout, if within mouthR, as the lunge ends */
+          if (p.catching) { let b = -1, bd = p.mouthR * p.mouthR; for (let i = 0; i < p.N; i++) { const a = dx(P.x, S.x[i]), c = dy(P.y, S.y[i]), d2 = a * a + c * c; if (d2 < bd) { bd = d2; b = i; } }
+            if (b >= 0 && removeFish(b) && S.enc) S.enc.caught++; } } }
+      else P.mouth = Math.max(0, P.mouth - dt / 0.3);
+    }
+    /* the empty space round the predator: distance from its body (snout to pLen behind) to the nearest fish, and how
+       many of 12 sectors about the middle of its body hold a fish within vacOut */
+    function vacuoleAt(x, y, th) {
+      const hx = Math.cos(th), hy = Math.sin(th), L = p.hunt ? p.pLen : 0, mx = x - 0.5 * L * hx, my = y - 0.5 * L * hy, out2 = p.vacOut * p.vacOut;
+      let dmin = Infinity, mask = 0;
+      for (let i = 0; i < p.N; i++) { const a = dx(S.x[i], x), b = dy(S.y[i], y); let u = a * hx + b * hy; u = u < 0 ? 0 : u > L ? L : u;
+        const d = Math.hypot(a - u * hx, b - u * hy); if (d < dmin) dmin = d;
+        const c = dx(mx, S.x[i]), e = dy(my, S.y[i]); if (c * c + e * e < out2) mask |= 1 << (Math.floor((Math.atan2(e, c) + Math.PI) / TAU * 12) % 12); }
+      let n = 0; for (let k = 0; k < 12; k++) if (mask >> k & 1) n++;
+      return { dmin, sectors: n };
+    }
+    function tagSpread(e) { let sx = 0, sy = 0, n = 0;
+      for (let i = 0; i < p.N; i++) if (eTag[i] & 1) { sx += dx(e.x0, S.x[i]); sy += dy(e.y0, S.y[i]); n++; }
+      if (!n) return 0; sx /= n; sy /= n; let v = 0;
+      for (let i = 0; i < p.N; i++) if (eTag[i] & 1) { const a = dx(e.x0, S.x[i]) - sx, b = dy(e.y0, S.y[i]) - sy; v += a * a + b * b; }
+      return Math.sqrt(v / n); }
+    function closeEnc() { const e = S.enc; if (!e || e.closed) return; e.closed = true; S.encLog.push(e); if (S.encLog.length > 400) S.encLog.shift(); }
+    function encounterStart() {
+      closeEnc();
+      const P = S.pred, N = p.N, ux = Math.cos(P.aim), uy = Math.sin(P.aim), R2 = p.flashR * p.flashR;
+      const e = S.enc = { t0: S.t, x0: P.x, y0: P.y, ux, uy, n0: N, closed: false,
+        nFlash: 0, spread0: 0, flashRatio: NaN, flash: false, tFlash: NaN,
+        nFount: 0, snoutPassed: 0, near: 0, passedL: 0, passedR: 0, joined: 0, fountain: false, tFountain: NaN, fountOff: false,
+        vacuole: S.man.vacuole, split: false, tSplit: NaN, reform: NaN, groupsMax: S.m.groups, largestMin: S.m.largest,
+        F0: S.m.Fbase, Fpeak: S.m.F, tFpeak: 0, area0: S.m.areaBase, areaPeak: S.m.area, top: S.m.top, caught: 0 };
+      for (let i = 0; i < N; i++) { const a = dx(P.x, S.x[i]), b = dy(P.y, S.y[i]), f = a * ux + b * uy, l = -a * uy + b * ux; let t = 0;
+        if (a * a + b * b < R2) { t |= 1; e.nFlash++; }
+        if (f > 0 && f < p.fountAhead && Math.abs(l) < p.fountSide) { t |= 2; e.nFount++; }
+        eTag[i] = t; eSide[i] = 0; }
+      if (e.nFlash >= p.manMin) { e.spread0 = tagSpread(e); e.flashRatio = 1; }
+    }
+    function encounterUpdate() {
+      const P = S.pred, m = S.m;
+      /* running one-second means, used as the "before" values of an encounter */
+      ringF[ringK] = m.F; ringA[ringK] = m.area; ringK = (ringK + 1) % 30; if (ringN < 30) ringN++;
+      { let a = 0, b = 0; for (let k = 0; k < ringN; k++) { a += ringF[k]; b += ringA[k]; } m.Fbase = a / ringN; m.areaBase = b / ringN; }
+      if (p.predator && P.placed) { const v = vacuoleAt(P.x, P.y, P.th); S.man.vacR = v.dmin; S.man.vacSectors = v.sectors;
+        const was = S.man.vacuole;
+        if (v.dmin >= p.vacR && v.sectors >= p.vacSectors) S.man.vacFor += p.dt; else S.man.vacFor = 0;
+        S.man.vacuole = S.man.vacFor >= p.vacHold - 1e-9; if (S.man.vacuole && !was) S.vacuoles++; }
+      else { S.man.vacuole = false; S.man.vacFor = 0; }
+      const e = S.enc; if (!e || e.closed) return;
+      const tt = S.t - e.t0, N = p.N;
+      if (S.man.vacuole) e.vacuole = true;
+      if (tt <= 2 && m.F > e.Fpeak) { e.Fpeak = m.F; e.tFpeak = tt; }
+      if (tt <= 3 && m.area > e.areaPeak) e.areaPeak = m.area;
+      if (tt <= 1 && m.top > e.top) e.top = m.top;
+      if (e.spread0 > 0 && tt <= p.flashT + 1e-9) { const r = tagSpread(e) / e.spread0; if (r > e.flashRatio) e.flashRatio = r;
+        if (!e.flash && r >= p.flashRatio) { e.flash = true; e.tFlash = tt; } }
+      if (e.nFount >= p.manMin && !e.fountain && !e.fountOff && tt <= p.fountT + 1e-9) {
+        /* overtaking is only counted while the predator still travels roughly along the strike axis */
+        if (Math.cos(P.th) * e.ux + Math.sin(P.th) * e.uy < 0) e.fountOff = true;
+        else { for (let i = 0; i < N; i++) if ((eTag[i] & 2) && !eSide[i]) { const a = dx(P.x, S.x[i]), b = dy(P.y, S.y[i]);
+            if (!(eTag[i] & 4) && a * e.ux + b * e.uy < 0) { eTag[i] |= 4; e.snoutPassed++; if (Math.abs(-a * e.uy + b * e.ux) < p.fountClear) e.near++; }
+            if (a * e.ux + b * e.uy < -p.pLen) { if (-a * e.uy + b * e.ux > 0) { eSide[i] = 1; e.passedL++; } else { eSide[i] = -1; e.passedR++; } } }
+          const passed = e.passedL + e.passedR;
+          if (passed >= p.fountPassed * e.nFount && Math.min(e.passedL, e.passedR) >= p.fountEach * passed && e.near <= p.fountNear * e.snoutPassed) {
+            cL.fill(0, 0, N); cR.fill(0, 0, N); let nl = 0, nr = 0;
+            for (let i = 0; i < N; i++) if (eSide[i] && (eTag[i] & 2)) { if (eSide[i] > 0) { cL[S.grp[i]]++; nl++; } else { cR[S.grp[i]]++; nr++; } }
+            let best = 0; for (let k = 0; k < N; k++) if (cL[k] + cR[k] > cL[best] + cR[best]) best = k;
+            e.joined = Math.min(cL[best] / nl, cR[best] / nr);
+            if (e.joined >= p.fountJoin) { e.fountain = true; e.tFountain = tt; } } } }
+      if (m.groups > e.groupsMax && tt <= p.splitT) e.groupsMax = m.groups;
+      if (m.largest < e.largestMin && tt <= p.splitT) e.largestMin = m.largest;
+      if (!e.split && tt <= p.splitT && m.groups >= 2 && m.largest < p.splitFrac) { e.split = true; e.tSplit = tt; }
+      if (e.split && isNaN(e.reform) && m.groups === 1 && m.largest > p.reformFrac) e.reform = tt;
+      if ((tt > p.fountT && (!e.split || !isNaN(e.reform))) || tt > p.encMax) closeEnc();
+    }
+
+    function run(n) { for (let k = 0; k < n; k++) step(); }
+    /* everything the inspector shows for fish i, from stored values */
+    function inspect(i) {
+      const out = [];
+      for (let l = 0; l < C; l++) { const q = i * C + l, k = chan(l), on = S.cnt[q] > 0;
+        out.push({ name: SECTOR_NAMES[l], n: S.cnt[q], y: S.oy[q], yd: S.oyd[q], mu: S.mu[q], mud: S.mud[q], eta: k.eta,
+          ey: on ? S.oy[q] - S.mu[q] : 0, eyd: on ? S.oyd[q] - S.mud[q] : 0, ew: S.mud[q] + k.alpha * (S.mu[q] - k.eta),
+          rx: S.rx[q], ry: S.ry[q], piY: k.piY, piW: k.piW, alpha: k.alpha,
+          lam: l === PRED ? looming(i) : 0,
+          F: on ? channelF(S.oy[q], S.oyd[q], S.mu[q], S.mud[q], k.eta, k.alpha, k.piY, k.piW) + (l === PRED && p.piL > 0 ? 0.5 * p.piL * looming(i) * looming(i) : 0) : 0 }); }
+      return out;
+    }
+    /* reference values for fish that do not interact */
+    const reference = () => ({ P: Math.sqrt(Math.PI / (4 * p.N)), nn: 0.5 / Math.sqrt(p.N / (p.Lx * p.Ly)) });
+    Object.assign(S, { step, run, scatter, gather, setN, setPredator, freeEnergy, freeEnergyAt, gradAction, inspect, reference, waveData, measure, observeAll, dx, dy, NMAX,
+      looming, steer, helm, strike, removeFish, restock, denseCentre, placeHunter, vacuoleAt, resetHunt });
+    scatter();
+    return S;
+  }
+  return { create, DEFAULTS, HUNT, posteriorMode, channelF, beliefRates, beliefStep, rng, wrapAngle, NS, C, PRED, SECTOR_NAMES };
+})();
+if (typeof module !== 'undefined') module.exports = SCHOOL;
+if (typeof window !== 'undefined') window.SCHOOL = SCHOOL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from SIM (the model object). */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = () => window.innerWidth < 700;
+  const D = SCHOOL.DEFAULTS, C = SCHOOL.C, PRED = SCHOOL.PRED;
+  const SIM = SCHOOL.create(Object.assign({ N: narrow() ? 200 : 300, seed: 7 }, SCHOOL.HUNT));
+  window.SIM = SIM;
+  const p = SIM.p;
+  const cv = $('view'), g = cv.getContext('2d');
+  const stage = $('stage');
+
+  /* ---------- state of the view ---------- */
+  let playing = !reduced, acc = 0, last = 0, visible = true, onScreen = true;
+  let W = 1280, H = 800, dpr = 1, Vw = 48, Vh = 30, sc = 20;      // view size in body lengths; px per body length
+  const cam = { x: p.Lx / 2, y: p.Ly / 2 };
+  const bank = new Float32Array(SIM.NMAX), phase = new Float32Array(SIM.NMAX), zdepth = new Float32Array(SIM.NMAX);
+  { const r = SCHOOL.rng(99); for (let i = 0; i < SIM.NMAX; i++) { phase[i] = r() * 6.283; zdepth[i] = r(); } }
+  let inspecting = false, sel = 0;
+  let mode = 'auto';                        // the predator: 'off' | 'auto' (the model's autopilot) | 'hunt' (the visitor steers)
+  const ptr = { on: false, sx: 0.5, sy: 0.5, down: false, t0: 0, x0: 0, y0: 0, touch: false };   // pointer over the water, as fractions of the stage
+  const keys = { left: false, right: false, up: false, down: false, on: false };
+  const pp = { x: 0, y: 0, th: 0 };         // the predator one step ago, for smooth drawing
+  let slowOn = true, shakeOn = false, soundOn = false, slowT = 0, shakeT = 0, timeScale = 1;
+  let slow = 0, quality = 1;
+  const trail = [];                         // (P, M) history
+  let trailT = 0, sayT = 0, uiT = 0, hullT = 0, hulls = [];
+  let lastEvent = '';
+  /* drawn effects (bubbles, the fading picture of a caught fish) are for the eye only; labels and the trace of F show model values */
+  const bubbles = [], ghosts = [], labels = [], fHist = [];
+  let seenStrikes = 0, seenCaught = 0, seenVac = false, startN = p.N, fHistK = 0, sumAt = -1;
+  const seen = { e: null, flash: false, fountain: false, split: false, reform: false };
+  const fxr = SCHOOL.rng(4242);             // random numbers for the drawn effects only
+
+  /* ---------- sizing ---------- */
+  /* the view is Vh body lengths tall; it zooms smoothly, and stays close: between about 22 and 38 body lengths */
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  function setZoom(vh) { const maxH = Math.min(p.Ly, p.Lx * H / W, 38); Vh = clamp(vh, Math.min(narrow() ? 20 : 22, maxH), maxH); sc = H / Vh; Vw = W / sc; }
+  /* With a predator the view stays close to it (and pulls back a little for a few seconds after a strike);
+     without one it frames the fish (±2 s.d. is taken as their extent). */
+  function zoomTarget() { const m = SIM.m;
+    if (p.predator && SIM.pred.placed) { const e = SIM.enc, tt = e ? SIM.t - e.t0 : 99, base = narrow() ? 22 : 25; return base + (tt < 3.5 ? 5 : tt < 6 ? 5 * (6 - tt) / 2.5 : 0); }
+    return Math.max((4 * m.sy + 3) / 0.82, (4 * m.sx + 3) / 0.82 * H / W); }
+  function resize() {
+    const cssW = stage.clientWidth || 640, nar = narrow();
+    const cssH = Math.round(nar ? cssW * 1.08 : Math.min(cssW * 0.625, Math.max(440, window.innerHeight - 36)));
+    dpr = Math.min(window.devicePixelRatio || 1, nar ? 1.5 : 2) * (quality < 1 ? 0.75 : 1);
+    W = Math.round(cssW * dpr); H = Math.round(cssH * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    cv.style.height = cssH + 'px';
+    setZoom(Vh);
+    buildBackdrop();
+  }
+  /* ---------- water: open sea seen from the side; daylight falls from the surface, just above the frame ---------- */
+  let backdrop = null, shaft = null, caus = null, causMix = null;
+  const motes = [];
+  const camU = { x: 0, y: 0 };              // camera travel without the wrap, for parallax only
+  function buildBackdrop() {
+    backdrop = document.createElement('canvas'); backdrop.width = Math.max(2, W >> 1); backdrop.height = Math.max(2, H >> 1);
+    const b = backdrop.getContext('2d'), w = backdrop.width, h = backdrop.height;
+    const lg = b.createLinearGradient(0, 0, 0, h);
+    lg.addColorStop(0, '#3d9db6'); lg.addColorStop(0.06, '#1f7a9f'); lg.addColorStop(0.22, '#0d5182'); lg.addColorStop(0.5, '#062f5a'); lg.addColorStop(0.8, '#031a38'); lg.addColorStop(1, '#020f24');
+    b.fillStyle = lg; b.fillRect(0, 0, w, h);
+    /* the bright window of the surface overhead, a little off centre */
+    b.save(); b.translate(w * 0.54, -h * 0.1); b.scale(1.7, 1);
+    const rg = b.createRadialGradient(0, 0, 0, 0, 0, h * 0.95);
+    rg.addColorStop(0, 'rgba(226,250,244,.9)'); rg.addColorStop(0.16, 'rgba(150,226,230,.44)'); rg.addColorStop(0.42, 'rgba(60,150,195,.16)'); rg.addColorStop(1, 'rgba(10,60,110,0)');
+    b.fillStyle = rg; b.fillRect(-w, -h, 2 * w, 3 * h); b.restore();
+    /* vignette */
+    const vg = b.createRadialGradient(w / 2, h * 0.42, h * 0.38, w / 2, h * 0.42, Math.hypot(w, h) * 0.64);
+    vg.addColorStop(0, 'rgba(1,8,22,0)'); vg.addColorStop(1, 'rgba(1,8,22,.8)');
+    b.fillStyle = vg; b.fillRect(0, 0, w, h);
+    if (shaft) return;
+    /* one soft shaft of light, reused for every ray */
+    shaft = document.createElement('canvas'); shaft.width = 64; shaft.height = 256;
+    const s = shaft.getContext('2d');
+    const a = s.createLinearGradient(0, 0, 0, 256);
+    a.addColorStop(0, 'rgba(214,248,244,1)'); a.addColorStop(0.35, 'rgba(170,230,236,0.5)'); a.addColorStop(0.75, 'rgba(140,210,232,0.12)'); a.addColorStop(1, 'rgba(140,210,232,0)');
+    s.fillStyle = a; s.fillRect(0, 0, 64, 256);
+    s.globalCompositeOperation = 'destination-in';
+    const c2 = s.createLinearGradient(0, 0, 64, 0);
+    c2.addColorStop(0, 'rgba(0,0,0,0)'); c2.addColorStop(0.3, 'rgba(0,0,0,.55)'); c2.addColorStop(0.5, 'rgba(0,0,0,1)'); c2.addColorStop(0.7, 'rgba(0,0,0,.55)'); c2.addColorStop(1, 'rgba(0,0,0,0)');
+    s.fillStyle = c2; s.fillRect(0, 0, 64, 256);
+    /* a tile of caustic light: bright, wandering lines where three wave trains focus; it repeats sideways */
+    caus = document.createElement('canvas'); caus.width = 256; caus.height = 64;
+    { const cc = caus.getContext('2d'), im = cc.createImageData(256, 64), d = im.data;
+      for (let y = 0; y < 64; y++) for (let x = 0; x < 256; x++) {
+        const u = x / 256 * 6.2832, v = y / 64 * 6.2832;
+        const l1 = 1 - Math.abs(Math.sin(3 * u + 1.6 * Math.sin(v) + 0.7 * Math.sin(2 * u)));
+        const l2 = 1 - Math.abs(Math.sin(5 * u - 1.9 * Math.sin(v + 1.1) + 1.2 * Math.sin(2 * u + 2)));
+        const l3 = 1 - Math.abs(Math.sin(v + 1.4 * Math.sin(4 * u + 0.5)));
+        let val = Math.pow(l1, 5) + 0.8 * Math.pow(l2, 5) + 0.7 * Math.pow(l3, 6); if (val > 1) val = 1;
+        const k = (y * 256 + x) * 4; d[k] = 222; d[k + 1] = 250; d[k + 2] = 246; d[k + 3] = Math.round(255 * val); }
+      cc.putImageData(im, 0, 0); }
+    causMix = document.createElement('canvas'); causMix.width = 384; causMix.height = 96;
+    { const r = SCHOOL.rng(5); for (let i = 0; i < 360; i++) motes.push({ x: r(), y: r(), z: 0.3 + r() * 1.2, s: 0.5 + r() * 1.2, ph: r() * 6.28 }); }
+  }
+  /* shafts: position across the frame (0..1 of a repeating band), width, strength, length */
+  const RAYS = [[0.03, 0.05, 0.7, 0.8], [0.13, 0.16, 1.0, 1.25], [0.24, 0.035, 0.8, 0.7], [0.33, 0.09, 0.75, 1.0], [0.45, 0.2, 1.0, 1.35], [0.55, 0.04, 0.9, 0.85], [0.64, 0.11, 0.8, 1.1], [0.76, 0.06, 0.7, 0.75], [0.86, 0.17, 0.9, 1.2], [0.95, 0.04, 0.6, 0.9]];
+  function drawWater(t) {
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    g.drawImage(backdrop, 0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    /* shimmer of the surface, just under the top edge: two layers of the caustic tile sliding past each other */
+    { const m = causMix.getContext('2d'), mw = causMix.width, mh = causMix.height;
+      m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, mw, mh);
+      const drift = -camU.x * 1.4;
+      for (let L = 0; L < 2; L++) { const tw = L ? 300 : 230, th = L ? mh * 0.8 : mh, sp = L ? -7 : 5;
+        let x0 = (t * sp + drift * (L ? 1.25 : 1) + L * 97) % tw; if (x0 > 0) x0 -= tw;
+        m.globalAlpha = L ? 0.75 : 1; m.globalCompositeOperation = L ? 'lighter' : 'source-over';
+        const yy = (L ? -4 : 0) + 3 * Math.sin(t * 0.23 + L * 2);
+        for (let x = x0; x < mw; x += tw) m.drawImage(caus, x, yy - 4, tw, th + 8); }
+      m.globalAlpha = 1; m.globalCompositeOperation = 'destination-in';
+      const fade = m.createLinearGradient(0, 0, 0, mh); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.35, 'rgba(0,0,0,.5)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+      m.fillStyle = fade; m.fillRect(0, 0, mw, mh);
+      const part = Math.min(1, W / H / 1.6);                           // on a tall stage use less of the strip, so the ripples keep their shape
+      g.globalAlpha = 0.2; g.drawImage(causMix, 0, 0, mw * part, mh, 0, 0, W, H * 0.15); }
+    /* shafts of light slanting down from the surface; they sway, and slide past slowly as the view follows the school */
+    const band = 1.5 * W, slide = t * 3.5 * dpr - camU.x * sc * 0.22;
+    for (let k = 0; k < RAYS.length; k++) {
+      const r = RAYS[k];
+      let f = (r[0] + slide / band) % 1; if (f < 0) f += 1;
+      const edge = Math.min(1, 6 * Math.min(f, 1 - f));                 // fade out where the band repeats
+      const a = 0.4 * r[2] * edge * (0.6 + 0.4 * Math.sin(t * 0.31 + k * 2.3));
+      if (a <= 0.004) continue;
+      const ang = -0.2 + 0.05 * (f - 0.5) + 0.022 * Math.sin(t * 0.17 + k * 1.7);
+      g.save(); g.translate(f * band - 0.2 * W, -0.06 * H); g.rotate(ang); g.globalAlpha = a;
+      const wpx = r[1] * W; g.drawImage(shaft, -wpx / 2, 0, wpx, H * r[3]); g.restore();
+    }
+    g.globalCompositeOperation = 'source-over';
+    /* marine snow: specks that stay put in the water while the view follows the school; nearer ones pass faster */
+    const mw = 112, mh = 70;
+    for (let pass = 0; pass < 3; pass++) {
+      g.globalAlpha = pass === 0 ? 0.16 : pass === 1 ? 0.3 : 0.5; g.fillStyle = '#d4eff2'; g.beginPath();
+      for (let i = pass; i < motes.length; i += 3) { const m = motes[i], z = m.z * (0.55 + 0.3 * pass);
+        let x = (m.x * mw - camU.x * z + 0.3 * Math.sin(t * 0.3 + m.ph)) % mw; if (x < 0) x += mw;
+        let y = (m.y * mh - camU.y * z + t * 0.1 * m.s + 0.15 * Math.sin(t * 0.21 + m.ph * 2)) % mh; if (y < 0) y += mh;
+        const px = (x - mw / 2) * sc + W / 2, py = (y - mh / 2) * sc + H / 2; if (px < -4 || px > W + 4 || py < -4 || py > H + 4) continue;
+        const r = m.s * z * 0.028 * sc + 0.35 * dpr;
+        g.moveTo(px + r, py); g.arc(px, py, r, 0, 6.283); }
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  /* ---------- world → screen ---------- */
+  const tx = x => { let d = x - cam.x; if (d > p.Lx / 2) d -= p.Lx; else if (d < -p.Lx / 2) d += p.Lx; return (d + Vw / 2) * sc; };
+  const ty = y => { let d = y - cam.y; if (d > p.Ly / 2) d -= p.Ly; else if (d < -p.Ly / 2) d += p.Ly; return (d + Vh / 2) * sc; };
+  const lerpT = (a, b, f, L) => { let d = b - a; if (d > L / 2) d -= L; else if (d < -L / 2) d += L; return a + d * f; };
+  const fx = new Float32Array(SIM.NMAX), fy = new Float32Array(SIM.NMAX), fth = new Float32Array(SIM.NMAX);  // interpolated, screen px
+
+  /* ---------- fish ----------
+     Each fish is one drawImage from a sheet of small pictures made once at start-up: a herring-like fish in
+     side view (blue-green back, silver flank, forked tail, eye), for NP stages of the swimming wave, NBR levels of
+     silver flash and ND levels of haze. Nothing is shaded per fish per frame.
+     The depth layer of a fish (zdepth) is fixed and PURELY VISUAL: the model is flat and knows nothing of it.
+     It sets size, haze and drawing order so that the school has volume. The roll that makes a flank flash is
+     also drawn only: it is read off the turn rate that the model computed. Fish are drawn larger than life
+     (1.1 to 1.85 body lengths, by depth layer) so that they can be seen when the whole school is in frame. */
+  const NP = 10, NBR = 5, ND = 4, SPR = [128, 64, 32], CWF = 1.25, CHF = 0.5, OXF = 0.61, OYF = 0.25;
+  const atlas = [];
+  const order = new Uint16Array(SIM.NMAX), flipS = new Float32Array(SIM.NMAX);
+  const mix3 = (a, b, f, al) => 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * f) + ',' + Math.round(a[1] + (b[1] - a[1]) * f) + ',' + Math.round(a[2] + (b[2] - a[2]) * f) + ',' + (al === undefined ? 1 : al) + ')';
+  /* outlines in body lengths: nose at +0.5, tail tips at -0.52; y is down, the back is up */
+  const F_TOP = [[0.5, 0.006], [0.462, -0.034], [0.36, -0.076], [0.2, -0.105], [0.0, -0.102], [-0.18, -0.072], [-0.31, -0.034], [-0.39, -0.02]];
+  const F_BOT = [[0.5, 0.006], [0.465, 0.04], [0.36, 0.09], [0.2, 0.12], [0.0, 0.113], [-0.18, 0.076], [-0.31, 0.033], [-0.39, 0.02]];
+  function outline(c, S, ox, oy, T, B) {
+    const n = T.length, X = q => ox + q[0] * S, Y = q => oy + q[1] * S;
+    c.beginPath(); c.moveTo(X(T[0]), Y(T[0]));
+    for (let k = 1; k < n - 1; k++) c.quadraticCurveTo(X(T[k]), Y(T[k]), (X(T[k]) + X(T[k + 1])) / 2, (Y(T[k]) + Y(T[k + 1])) / 2);
+    c.lineTo(X(T[n - 1]), Y(T[n - 1])); c.lineTo(X(B[n - 1]), Y(B[n - 1]));
+    for (let k = n - 2; k >= 1; k--) c.quadraticCurveTo(X(B[k]), Y(B[k]), (X(B[k]) + X(B[k - 1])) / 2, (Y(B[k]) + Y(B[k - 1])) / 2);
+    c.closePath();
+  }
+  function tri(c, S, ox, oy, pts) { c.beginPath(); c.moveTo(ox + pts[0] * S, oy + pts[1] * S); for (let k = 2; k < pts.length; k += 4) c.quadraticCurveTo(ox + pts[k] * S, oy + pts[k + 1] * S, ox + pts[k + 2] * S, oy + pts[k + 3] * S); c.closePath(); c.fill(); }
+  /* one straight fish at flash level b (0 = in ambient light, 1 = flank mirrors the sky) */
+  function fishStraight(S, b) {
+    const cvs = document.createElement('canvas'); cvs.width = Math.round(CWF * S); cvs.height = Math.round(CHF * S);
+    const c = cvs.getContext('2d'), ox = OXF * S, oy = OYF * S;
+    const back = mix3([17, 52, 70], [70, 128, 142], b), band = mix3([40, 112, 122], [176, 236, 224], b), flank = mix3([98, 146, 172], [255, 255, 255], b),
+      low = mix3([122, 168, 190], [250, 254, 254], b), belly = mix3([92, 138, 166], [226, 242, 246], b);
+    /* fins first, so the body overlaps their roots */
+    c.fillStyle = mix3([40, 86, 108], [200, 232, 240], b, 0.82);
+    tri(c, S, ox, oy, [-0.375, -0.02, -0.44, -0.04, -0.535, -0.112, -0.47, -0.03, -0.435, 0.0, -0.47, 0.03, -0.535, 0.112, -0.44, 0.04, -0.375, 0.02]);   // forked tail
+    tri(c, S, ox, oy, [0.06, -0.098, 0.03, -0.145, -0.015, -0.162, -0.04, -0.12, -0.085, -0.088]);       // dorsal
+    c.fillStyle = mix3([70, 120, 142], [215, 240, 245], b, 0.7);
+    tri(c, S, ox, oy, [-0.02, 0.11, -0.05, 0.137, -0.08, 0.152, -0.08, 0.122, -0.09, 0.098]);            // pelvic
+    tri(c, S, ox, oy, [-0.2, 0.066, -0.25, 0.088, -0.3, 0.092, -0.31, 0.06, -0.33, 0.028]);             // anal
+    /* body: dark back, a blue-green band, silver flank, pale belly in its own shade */
+    const gr = c.createLinearGradient(0, oy - 0.105 * S, 0, oy + 0.12 * S);
+    gr.addColorStop(0, back); gr.addColorStop(0.24, back); gr.addColorStop(0.36, band); gr.addColorStop(0.47, flank); gr.addColorStop(0.72, low); gr.addColorStop(1, belly);
+    c.save();
+    if (b > 0.45) { c.shadowColor = 'rgba(214,244,255,' + ((b - 0.4) * 1.1).toFixed(2) + ')'; c.shadowBlur = 0.07 * S; }   // glare round a flashing fish
+    outline(c, S, ox, oy, F_TOP, F_BOT); c.fillStyle = gr; c.fill(); c.restore();
+    c.save(); outline(c, S, ox, oy, F_TOP, F_BOT); c.clip();
+    /* a sheen along the flank, and the darker top of the head */
+    const sh = c.createLinearGradient(0, oy - 0.03 * S, 0, oy + 0.06 * S);
+    sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.45, 'rgba(255,255,255,' + (0.1 + 0.66 * b).toFixed(2) + ')'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = sh; c.fillRect(ox - 0.36 * S, oy - 0.04 * S, 0.7 * S, 0.11 * S);
+    const hd = c.createLinearGradient(ox + 0.3 * S, 0, ox + 0.5 * S, 0); hd.addColorStop(0, mix3([17, 52, 70], [70, 128, 142], b, 0)); hd.addColorStop(1, mix3([17, 52, 70], [70, 128, 142], b, 0.5));
+    c.fillStyle = hd; c.fillRect(ox + 0.3 * S, oy - 0.11 * S, 0.2 * S, 0.115 * S);
+    /* gill cover */
+    c.strokeStyle = mix3([14, 44, 62], [90, 140, 156], b, 0.5); c.lineWidth = 0.008 * S; c.beginPath(); c.arc(ox + 0.26 * S, oy + 0.012 * S, 0.075 * S, -0.95, 1.0); c.stroke();
+    c.restore();
+    /* pectoral fin over the flank */
+    c.fillStyle = mix3([60, 108, 130], [225, 244, 248], b, 0.6);
+    tri(c, S, ox, oy, [0.3, 0.055, 0.24, 0.07, 0.17, 0.1, 0.2, 0.065, 0.27, 0.045]);
+    /* eye: pale iris, dark pupil */
+    c.fillStyle = mix3([196, 216, 222], [255, 255, 255], b); c.beginPath(); c.arc(ox + 0.415 * S, oy - 0.006 * S, 0.021 * S, 0, 6.2832); c.fill();
+    c.fillStyle = '#071a26'; c.beginPath(); c.arc(ox + 0.417 * S, oy - 0.006 * S, 0.0125 * S, 0, 6.2832); c.fill();
+    return cvs;
+  }
+  function buildAtlas() {
+    const S = SPR[0], cw = Math.round(CWF * S), ch = Math.round(CHF * S);
+    const A = document.createElement('canvas'); A.width = cw * NP; A.height = ch * NBR * ND;
+    const a = A.getContext('2d'), tmp = document.createElement('canvas'); tmp.width = 2 * cw; tmp.height = 2 * ch; const tc = tmp.getContext('2d');
+    const HAZE = [0.58, 0.4, 0.2, 0];                       // far fish take on the colour of the water between
+    for (let bi = 0; bi < NBR; bi++) {
+      const st = fishStraight(2 * S, bi / (NBR - 1));
+      for (let d = 0; d < ND; d++) {
+        tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, 2 * cw, 2 * ch); tc.drawImage(st, 0, 0);
+        if (HAZE[d]) { tc.globalCompositeOperation = 'source-atop'; tc.fillStyle = 'rgba(12,62,104,' + HAZE[d] + ')'; tc.fillRect(0, 0, 2 * cw, 2 * ch); }
+        const cy = (bi * ND + d) * ch;
+        for (let ph = 0; ph < NP; ph++) { const cx = ph * cw;
+          /* the swimming wave runs from head to tail and grows towards the tail: shift each column of the picture */
+          for (let x = 0; x < cw; x++) { let q = 0.5 - (x / S - OXF); if (q < 0) q = 0;
+            const off = (0.004 + 0.07 * q * q) * Math.sin(6.2832 * ph / NP - 5.4 * q) * S;
+            a.drawImage(tmp, 2 * x, 0, 2, 2 * ch, cx + x, cy + off, 1, ch); } }
+      }
+    }
+    atlas.length = 0; atlas.push(A);
+    for (let k = 1; k < SPR.length; k++) { const B = document.createElement('canvas'); B.width = A.width >> k; B.height = A.height >> k; const bc = B.getContext('2d'); bc.imageSmoothingQuality = 'high'; bc.drawImage(atlas[k - 1], 0, 0, B.width, B.height); atlas.push(B); }
+  }
+  const DALPHA = [0.74, 0.86, 0.95, 1];
+  function drawFish(alpha, dtFrame) {
+    const N = p.N, still = dtFrame === 0, kb = still ? 1 : 1 - Math.exp(-dtFrame / 0.07), kb2 = still ? 1 : 1 - Math.exp(-dtFrame / 0.3), kf = still ? 1 : 1 - Math.exp(-dtFrame / 0.1);
+    for (let i = 0; i < N; i++) {
+      const x = tx(lerpT(SIM.px[i], SIM.x[i], alpha, p.Lx)), y = ty(lerpT(SIM.py[i], SIM.y[i], alpha, p.Ly));
+      let dth = SIM.th[i] - SIM.pth[i]; if (dth > Math.PI) dth -= 6.2832; else if (dth < -Math.PI) dth += 6.2832;
+      const th = SIM.pth[i] + dth * alpha;
+      fx[i] = x; fy[i] = y; fth[i] = th;
+      let target = SIM.turn[i] / 1.8; if (target > 1) target = 1; else if (target < -1) target = -1;
+      bank[i] += (target - bank[i]) * (Math.abs(target) > Math.abs(bank[i]) ? kb : kb2);                                 // roll into a turn, as a swimming fish does
+      phase[i] += dtFrame * (3.2 + 4.2 * SIM.sp[i]);                      // tail beats faster when the fish swims faster
+      if (phase[i] > 6283.2) phase[i] -= 6283.2;
+      /* which flank faces us: the back stays uppermost, so a fish that turns through the vertical rolls over */
+      const cth = Math.cos(th), want = flipS[i] === 0 ? (cth >= 0 ? 1 : -1) : cth > 0.2 ? 1 : cth < -0.2 ? -1 : (flipS[i] > 0 ? 1 : -1);
+      flipS[i] = flipS[i] === 0 ? want : flipS[i] + (want - flipS[i]) * kf;
+    }
+    /* pick the sheet nearest in size to the fish on screen, then draw far to near */
+    const need = sc * 2.05; let ai = 0; while (ai < SPR.length - 1 && SPR[ai + 1] >= need * 0.85) ai++;
+    const A = atlas[ai], S = SPR[ai], cw = Math.round(CWF * SPR[0]) >> ai, ch = Math.round(CHF * SPR[0]) >> ai;
+    const margin = 2.1 * sc, NM = SIM.NMAX; let curD = -1;
+    for (let k = 0; k < NM; k++) {
+      const i = order[k]; if (i >= N) continue;
+      const x = fx[i], y = fy[i]; if (x < -margin || x > W + margin || y < -margin || y > H + margin) continue;
+      const z = zdepth[i], d = Math.min(ND - 1, (z * ND) | 0); if (d !== curD) { curD = d; g.globalAlpha = DALPHA[d]; }
+      const f = flipS[i], af = f < 0 ? -f : f, ab = Math.abs(bank[i]);
+      /* silver flash: light comes from above, so a flank rolled towards the surface mirrors it. The roll is taken
+         from the turn rate; rolling the near flank upwards flashes fully, the other way shows more of the dark back. */
+      const up = bank[i] * f > 0 ? 1 : 0.5;
+      let br = 0.13 + 0.09 * Math.sin(phase[i] * 0.21 + i) + 0.26 * (1 - y / H) + 1.5 * up * ab * Math.sqrt(ab) + 0.85 * (1 - af);
+      br = br < 0 ? 0 : br > 0.999 ? 0.999 : br;
+      const len = sc * (1.1 + 0.75 * z) / S, th = fth[i], c = Math.cos(th) * len, s = Math.sin(th) * len;
+      const fs = (f < 0 ? -1 : 1) * (af < 0.34 ? 0.34 : af) * (1 - 0.2 * ab);
+      g.setTransform(c, s, -s * fs, c * fs, x, y);
+      g.drawImage(A, (((phase[i] * 0.159155 * NP) | 0) % NP) * cw, (((br * NBR) | 0) * ND + d) * ch, cw, ch, -OXF * S, -OYF * S, CWF * S, CHF * S);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  }
+
+  /* ---------- the group: convex hull of each connected group ---------- */
+  function computeHulls() {
+    const N = p.N, groups = new Map();
+    for (let i = 0; i < N; i++) { const k = SIM.grp[i]; let a = groups.get(k); if (!a) { a = []; groups.set(k, a); } a.push(i); }
+    hulls = [];
+    groups.forEach(a => { if (a.length < 12) return;
+      const x0 = SIM.x[a[0]], y0 = SIM.y[a[0]];
+      const pts = a.map(i => [SIM.dx(x0, SIM.x[i]), SIM.dy(y0, SIM.y[i])]).sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+      const cr = (o, a2, b) => (a2[0] - o[0]) * (b[1] - o[1]) - (a2[1] - o[1]) * (b[0] - o[0]);
+      const lo = [], up = [];
+      for (const q of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (let k = pts.length - 1; k >= 0; k--) { const q = pts[k]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+      lo.pop(); up.pop(); hulls.push({ x0, y0, pts: lo.concat(up), n: a.length, ref: a[0] }); });
+  }
+  function drawHulls() {
+    g.lineWidth = 0.75 * dpr; g.font = `500 ${10.5 * dpr}px ui-sans-serif,system-ui,sans-serif`; g.textBaseline = 'bottom';
+    for (const h of hulls) {
+      /* the hull moves with its group: anchor it to the current position of its reference fish */
+      const ox = SIM.dx(h.x0, SIM.x[h.ref]), oy = SIM.dy(h.y0, SIM.y[h.ref]);
+      const bx = tx(h.x0 + ox), by = ty(h.y0 + oy), q = h.pts, n = q.length; if (n < 3) continue;
+      let mx = 0, my = 0; for (const a of q) { mx += a[0]; my += a[1]; } mx /= n; my /= n;
+      const X = k => bx + (q[k][0] + (q[k][0] - mx) * 0.07) * sc, Y = k => by + (q[k][1] + (q[k][1] - my) * 0.07) * sc;
+      g.beginPath();
+      for (let k = 0; k < n; k++) { const k2 = (k + 1) % n, ax = (X(k) + X(k2)) / 2, ay = (Y(k) + Y(k2)) / 2;
+        if (k === 0) g.moveTo(ax, ay); const k3 = (k + 2) % n; g.quadraticCurveTo(X(k2), Y(k2), (X(k2) + X(k3)) / 2, (Y(k2) + Y(k3)) / 2); }
+      g.closePath(); g.strokeStyle = 'rgba(226,244,248,.26)'; g.setLineDash([1.5 * dpr, 4.5 * dpr]); g.stroke(); g.setLineDash([]);
+      let top = 0; for (let k = 1; k < n; k++) if (q[k][1] < q[top][1]) top = k;
+      g.save(); g.shadowColor = 'rgba(3,18,38,.65)'; g.shadowBlur = 4 * dpr;
+      g.fillStyle = 'rgba(236,248,250,.72)'; g.textAlign = 'center';
+      const lyy = Math.max(64 * dpr, Y(top) - 6 * dpr), lxx = Math.min(W - 60 * dpr, Math.max(60 * dpr, X(top)));
+      g.fillText('group of ' + h.n, lxx, lyy); g.restore();
+    }
+  }
+
+  /* ---------- predator: a tuna-like hunter in side view, drawn once (mouth shut, half open, open) and bent in strips as it swims ---------- */
+  const PS = 520, PCW = 1.25, PCH = 0.6, POX = 0.62, POY = 0.3;
+  const predSprites = []; let predBent = null, predFlip = 0, predPhase = 0;
+  const P_TOP = [[0.5, 0.0], [0.45, -0.045], [0.33, -0.092], [0.15, -0.12], [-0.03, -0.112], [-0.2, -0.074], [-0.33, -0.032], [-0.425, -0.013]];
+  const P_BOT = [[0.5, 0.0], [0.455, 0.04], [0.33, 0.088], [0.15, 0.12], [-0.03, 0.112], [-0.2, 0.07], [-0.33, 0.03], [-0.425, 0.013]];
+  function makePredator(open) {
+    const S = PS, cvs = document.createElement('canvas'); cvs.width = Math.round(PCW * S); cvs.height = Math.round(PCH * S);
+    const c = cvs.getContext('2d'), ox = POX * S, oy = POY * S;
+    /* fins: crescent tail, two dorsal fins, sickle anal fin, finlets */
+    { const fg = c.createLinearGradient(0, oy - 0.2 * S, 0, oy + 0.2 * S); fg.addColorStop(0, '#5f97b6'); fg.addColorStop(0.35, '#2b5a7c'); fg.addColorStop(0.6, '#24506f'); fg.addColorStop(1, '#3d7393'); c.fillStyle = fg; }
+    c.strokeStyle = 'rgba(170,220,236,.55)'; c.lineWidth = 0.004 * S; c.lineJoin = 'round';
+    const fin = pts => { tri(c, S, ox, oy, pts); c.stroke(); };
+    fin([-0.405, -0.016, -0.46, -0.05, -0.545, -0.185, -0.49, -0.07, -0.468, 0.0, -0.49, 0.07, -0.545, 0.185, -0.46, 0.05, -0.405, 0.016]);
+    fin([0.23, -0.106, 0.2, -0.165, 0.17, -0.18, 0.1, -0.135, -0.02, -0.112]);
+    fin([-0.05, -0.106, -0.1, -0.165, -0.18, -0.225, -0.135, -0.135, -0.13, -0.088]);
+    fin([-0.08, 0.102, -0.12, 0.165, -0.195, 0.215, -0.16, 0.13, -0.17, 0.078]);
+    c.fillStyle = 'rgba(214,184,84,.86)';
+    for (let k = 0; k < 6; k++) { const u = -0.185 - k * 0.036, ht = 0.082 - k * 0.0118;
+      tri(c, S, ox, oy, [u, -ht + 0.006, u - 0.012, -ht - 0.014, u - 0.03, -ht - 0.012, u - 0.027, -ht + 0.004, u - 0.024, -ht + 0.012]);
+      tri(c, S, ox, oy, [u, ht - 0.008, u - 0.012, ht + 0.012, u - 0.03, ht + 0.01, u - 0.027, ht - 0.004, u - 0.024, ht - 0.012]); }
+    /* body: blue-black back lit from the surface, steel flank, pale belly in shade */
+    const gr = c.createLinearGradient(0, oy - 0.12 * S, 0, oy + 0.12 * S);
+    gr.addColorStop(0, '#2c5f80'); gr.addColorStop(0.1, '#123452'); gr.addColorStop(0.34, '#1b4c70'); gr.addColorStop(0.5, '#7fa9bf'); gr.addColorStop(0.66, '#c9dde4'); gr.addColorStop(0.86, '#93b3c4'); gr.addColorStop(1, '#3f6883');
+    outline(c, S, ox, oy, P_TOP, P_BOT); c.fillStyle = gr; c.fill();
+    c.save(); outline(c, S, ox, oy, P_TOP, P_BOT); c.clip();
+    const sh = c.createLinearGradient(0, oy - 0.01 * S, 0, oy + 0.06 * S); sh.addColorStop(0, 'rgba(232,246,250,0)'); sh.addColorStop(0.5, 'rgba(232,246,250,.42)'); sh.addColorStop(1, 'rgba(232,246,250,0)');
+    c.fillStyle = sh; c.fillRect(0, oy - 0.02 * S, PCW * S, 0.09 * S);
+    const band = c.createLinearGradient(0, oy - 0.03 * S, 0, oy + 0.005 * S); band.addColorStop(0, 'rgba(222,196,92,0)'); band.addColorStop(0.5, 'rgba(222,196,92,.34)'); band.addColorStop(1, 'rgba(222,196,92,0)');
+    c.fillStyle = band; c.fillRect(0, oy - 0.03 * S, ox + 0.26 * S, 0.035 * S);
+    /* faint bars on the flank, as on many tunas and jacks */
+    c.fillStyle = 'rgba(10,34,56,.13)'; for (let k = 0; k < 9; k++) { const u = 0.2 - k * 0.055; c.beginPath(); c.ellipse(ox + u * S, oy - 0.02 * S, 0.008 * S, 0.06 * S, 0.25, 0, 6.2832); c.fill(); }
+    /* light from the surface along the back */
+    c.strokeStyle = 'rgba(176,226,240,.62)'; c.lineWidth = 0.013 * S; c.beginPath(); c.moveTo(ox + 0.47 * S, oy - 0.03 * S); for (let k = 2; k < P_TOP.length - 1; k++) c.quadraticCurveTo(ox + P_TOP[k][0] * S, oy + P_TOP[k][1] * S, ox + (P_TOP[k][0] + P_TOP[k + 1][0]) / 2 * S, oy + (P_TOP[k][1] + P_TOP[k + 1][1]) / 2 * S); c.stroke();
+    c.strokeStyle = 'rgba(6,22,38,.6)'; c.lineWidth = 0.006 * S; c.beginPath(); c.arc(ox + 0.245 * S, oy + 0.01 * S, 0.095 * S, -1.0, 1.05); c.stroke();     // gill cover
+    if (!open) { c.beginPath(); c.moveTo(ox + 0.497 * S, oy + 0.006 * S); c.quadraticCurveTo(ox + 0.45 * S, oy + 0.022 * S, ox + 0.4 * S, oy + 0.032 * S); c.stroke(); }  // mouth, shut
+    c.restore();
+    c.fillStyle = 'rgba(22,52,80,.96)'; tri(c, S, ox, oy, [0.25, 0.03, 0.15, 0.04, 0.0, 0.092, 0.1, 0.068, 0.22, 0.06]);                               // pectoral fin
+    if (open) {
+      /* the lower jaw swings down about its hinge; the gape is dark */
+      const hx = 0.385, hy = 0.032, a = open * 0.5, ca = Math.cos(a), sa = Math.sin(a);
+      const jaw = [[0.385, 0.032], [0.497, 0.007], [0.478, 0.03], [0.44, 0.052], [0.39, 0.074], [0.35, 0.082]];
+      const R = q => [hx + (q[0] - hx) * ca - (q[1] - hy) * sa, hy + (q[0] - hx) * sa + (q[1] - hy) * ca];
+      const path = pts => { c.beginPath(); c.moveTo(ox + pts[0][0] * S, oy + pts[0][1] * S); for (let k = 1; k < pts.length; k++) c.lineTo(ox + pts[k][0] * S, oy + pts[k][1] * S); c.closePath(); };
+      c.globalCompositeOperation = 'destination-out'; path(jaw.concat([[0.36, 0.1], [0.5, 0.06]])); c.fill(); c.globalCompositeOperation = 'source-over';
+      const tip = R(jaw[1]);
+      path([[0.36, 0.036], [0.5, 0.004], tip, R(jaw[5])]); c.fillStyle = '#1c0b10'; c.fill();
+      path([[0.37, 0.034], [0.47, 0.012], [(0.47 + tip[0]) / 2 - 0.02, (0.012 + tip[1]) / 2], R([0.4, 0.05])]); c.fillStyle = 'rgba(120,36,40,.55)'; c.fill();
+      path(jaw.map(R)); c.fillStyle = '#a9c4d0'; c.fill(); c.strokeStyle = 'rgba(6,22,38,.55)'; c.lineWidth = 0.004 * S; c.stroke();
+      c.strokeStyle = 'rgba(236,244,246,.8)'; c.lineWidth = 0.004 * S; c.setLineDash([0.004 * S, 0.006 * S]);      // small teeth along both jaws
+      c.beginPath(); c.moveTo(ox + 0.495 * S, oy + 0.008 * S); c.lineTo(ox + 0.4 * S, oy + 0.031 * S); c.stroke();
+      const j1 = R([0.49, 0.012]), j2 = R([0.4, 0.034]); c.beginPath(); c.moveTo(ox + j1[0] * S, oy + j1[1] * S); c.lineTo(ox + j2[0] * S, oy + j2[1] * S); c.stroke(); c.setLineDash([]);
+    }
+    c.fillStyle = '#d6e0e0'; c.beginPath(); c.arc(ox + 0.405 * S, oy - 0.014 * S, 0.021 * S, 0, 6.2832); c.fill();
+    c.fillStyle = '#04121d'; c.beginPath(); c.arc(ox + 0.408 * S, oy - 0.014 * S, 0.0135 * S, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(ox + 0.412 * S, oy - 0.019 * S, 0.004 * S, 0, 6.2832); c.fill();
+    return cvs;
+  }
+  function buildPredator() { predSprites.length = 0; for (const o of [0, 0.55, 1]) predSprites.push(makePredator(o));
+    predBent = document.createElement('canvas'); predBent.width = predSprites[0].width; predBent.height = predSprites[0].height; }
+  const PRED_DRAW = 1.25;                   // drawn 1.25 times its modelled length, as the fish are drawn larger than life; the snout is where the model has it
+  function predPose(alpha) { const P = SIM.pred; let dth = P.th - pp.th; if (dth > Math.PI) dth -= 6.2832; else if (dth < -Math.PI) dth += 6.2832;
+    return { x: tx(lerpT(pp.x, P.x, alpha, p.Lx)), y: ty(lerpT(pp.y, P.y, alpha, p.Ly)), th: pp.th + dth * alpha }; }
+  function drawPredator(alpha, dtAnim) {
+    if (!p.predator || !SIM.pred.placed) return;
+    const P = SIM.pred, q0 = predPose(alpha), x = q0.x, y = q0.y, th = q0.th, len = PRED_DRAW * p.pLen * sc;
+    if (x < -1.2 * len || x > W + 1.2 * len || y < -1.2 * len || y > H + 1.2 * len) return;
+    /* keep its back uppermost; roll over when it turns through the vertical */
+    const cth = Math.cos(th), want = predFlip === 0 ? (cth >= 0 ? 1 : -1) : cth > 0.25 ? 1 : cth < -0.25 ? -1 : (predFlip > 0 ? 1 : -1);
+    predFlip = predFlip === 0 || dtAnim === 0 ? (predFlip === 0 ? want : predFlip) : predFlip + (want - predFlip) * (1 - Math.exp(-dtAnim / 0.14));
+    const af = Math.abs(predFlip), sg = predFlip < 0 ? -1 : 1, fs = sg * Math.max(0.3, af), k = len / (1.045 * PS), c = Math.cos(th) * k, s = Math.sin(th) * k;
+    /* the tail beats faster and wider the faster the model says it swims; the body curves into the model's turn */
+    predPhase += dtAnim * (3 + 1.5 * P.sp); if (predPhase > 6283.2) predPhase -= 6283.2;
+    const amp = 0.028 + 0.04 * Math.min(1, P.sp / 14), bend = clamp(P.turn / p.pTurn, -1, 1) * 0.07 * sg;
+    const spr = predSprites[P.mouth < 0.25 ? 0 : P.mouth < 0.8 ? 1 : 2];
+    /* bend the picture in whole-pixel strips on a spare canvas (no seams), then place it with one drawImage */
+    const sw = 4, n = spr.width / sw, hh = spr.height, bc = predBent.getContext('2d');
+    bc.clearRect(0, 0, predBent.width, hh);
+    for (let j = 0; j < n; j++) { let q = 0.5 - ((j + 0.5) * sw / PS - POX); if (q < 0) q = 0;
+      const off = ((0.003 + amp * q * q) * Math.sin(predPhase - 4.5 * q) + bend * q * q) * PS;
+      bc.drawImage(spr, j * sw, 0, sw, hh, j * sw, off, sw, hh); }
+    g.setTransform(c, s, -s * fs, c * fs, x, y);
+    g.drawImage(predBent, -(POX + 0.5) * PS, -POY * PS);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  /* ---------- drawn effects: bubbles torn from the water by a lunge or a fast start, and a caught fish fading. Not modelled. ---------- */
+  function bubble(x, y, vx, vy, r, life, glint) { if (bubbles.length > 520) bubbles.shift(); bubbles.push({ x, y, vx, vy, r, life, age: 0, ph: fxr() * 6.28, glint: !!glint }); }
+  function burstBubbles(n, spread, speed) { const P = SIM.pred, hx = Math.cos(P.th), hy = Math.sin(P.th);
+    for (let k = 0; k < n; k++) { const u = (0.3 + 0.75 * fxr()) * p.pLen, a = fxr() * 6.283, v = speed * (0.2 + fxr());
+      bubble(P.x - u * hx + spread * (fxr() - 0.5) * hy, P.y - u * hy - spread * (fxr() - 0.5) * hx, 0.25 * P.vx + v * Math.cos(a), 0.25 * P.vy + v * Math.sin(a), 0.02 + 0.1 * fxr() * fxr() * fxr(), 0.6 + 1.4 * fxr()); } }
+  function updateFx(dt) {
+    for (let k = bubbles.length - 1; k >= 0; k--) { const b = bubbles[k]; b.age += dt; if (b.age >= b.life) { bubbles.splice(k, 1); continue; }
+      const kd = Math.exp(-3 * dt); b.vx *= kd; b.vy += ((b.glint ? 0.5 : -1.7 - 6 * b.r) - b.vy) * (1 - kd);       // bubbles rise; scales sink
+      b.x += (b.vx + 0.5 * Math.sin(b.ph + 7 * b.age)) * dt; b.y += b.vy * dt; }
+    for (let k = wake.length - 1; k >= 0; k--) { wake[k].age += dt; if (wake[k].age > 0.6) wake.splice(k, 1); }
+    for (let k = ghosts.length - 1; k >= 0; k--) { ghosts[k].age += dt; if (ghosts[k].age > 0.7) ghosts.splice(k, 1); }
+    for (let k = labels.length - 1; k >= 0; k--) { labels[k].age += dt; if (labels[k].age > labels[k].life) labels.splice(k, 1); }
+    /* fast-starting fish shed a few bubbles */
+    if (!reduced) for (let k = 0; k < 14; k++) { const i = (fxr() * p.N) | 0; if (SIM.sp[i] > 6.5) bubble(SIM.x[i] - 0.5 * Math.cos(SIM.th[i]), SIM.y[i] - 0.5 * Math.sin(SIM.th[i]), 0, 0, 0.02 + 0.04 * fxr(), 0.5 + 0.7 * fxr()); }
+  }
+  const wake = [];
+  function drawWake() { if (wake.length < 2) return; g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    for (let k = 1; k < wake.length; k++) { const a = wake[k - 1], b = wake[k], f = 1 - b.age / 0.6; if (f <= 0) continue; const x0 = tx(a.x), y0 = ty(a.y), x1 = tx(b.x), y1 = ty(b.y); if (Math.abs(x1 - x0) > W / 2 || Math.abs(y1 - y0) > H / 2) continue;
+      g.strokeStyle = 'rgba(190,232,246,' + (0.2 * f * f).toFixed(3) + ')'; g.lineWidth = (0.25 + 0.9 * (1 - f)) * sc; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+    g.restore(); }
+  function drawFx() {
+    if (bubbles.length) { g.lineWidth = 0.8 * dpr;
+      for (let pass = 0; pass < 3; pass++) { const a = pass === 0 ? 0.28 : pass === 1 ? 0.52 : 0.82; g.beginPath(); let any = false;
+        for (const b of bubbles) { const f = 1 - b.age / b.life, bucket = f < 0.3 ? 0 : f < 0.65 ? 1 : 2; if (bucket !== pass || b.glint) continue;
+          const x = tx(b.x), y = ty(b.y); if (x < -9 || x > W + 9 || y < -9 || y > H + 9) continue; const r = Math.max(0.7 * dpr, b.r * sc); g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.283); any = true; }
+        if (any) { g.fillStyle = 'rgba(206,238,250,' + (0.16 * a).toFixed(3) + ')'; g.fill(); g.strokeStyle = 'rgba(228,248,255,' + a.toFixed(2) + ')'; g.stroke(); } }
+      g.fillStyle = 'rgba(240,250,255,.9)'; g.beginPath();
+      for (const b of bubbles) if (b.glint) { const x = tx(b.x), y = ty(b.y), r = Math.max(0.8 * dpr, b.r * sc) * (1 - b.age / b.life); g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.283); }
+      g.fill(); }
+    if (ghosts.length) { const A = atlas[0], S0 = SPR[0], cw = Math.round(CWF * S0), ch = Math.round(CHF * S0);
+      for (const h of ghosts) { const f = h.age / 0.7, len = sc * 1.6 * (1 - 0.5 * f) / S0, c = Math.cos(h.th) * len, s = Math.sin(h.th) * len;
+        g.globalAlpha = (1 - f) * (1 - f); g.setTransform(c, s, -s, c, tx(h.x), ty(h.y)); g.drawImage(A, 0, ((NBR - 1) * ND + ND - 1) * ch, cw, ch, -OXF * S0, -OYF * S0, CWF * S0, CHF * S0); }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; }
+  }
+
+  /* ---------- words and numbers on the water: all from the model ---------- */
+  function addLabel(title, detail, tint) { labels.push({ title, detail, tint: tint || '#f4f8fa', age: 0, life: 4.4 }); if (labels.length > 3) labels.shift(); }
+  const spaced = (px) => { if ('letterSpacing' in g) g.letterSpacing = px + 'px'; };
+  function drawHud() {
+    const nar = narrow(), f = (nar ? 10.5 : 11.5) * dpr, x0 = 14 * dpr, y0 = 20 * dpr;
+    g.save(); g.shadowColor = 'rgba(1,8,20,.8)'; g.shadowBlur = 5 * dpr; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.font = `600 ${f}px ui-sans-serif,system-ui,sans-serif`; spaced(1.4 * dpr); g.fillStyle = mode === 'hunt' ? '#ffb59c' : 'rgba(241,246,248,.9)';
+    g.fillText(mode === 'hunt' ? 'YOU ARE THE PREDATOR' : mode === 'auto' ? 'AUTONOMOUS PREDATOR' : 'NO PREDATOR', x0, y0); spaced(0);
+    g.font = `500 ${f}px ui-monospace,Menlo,Consolas,monospace`; g.fillStyle = 'rgba(241,246,248,.82)';
+    g.fillText(`school ${p.N}` + (mode === 'off' && !SIM.strikes ? '' : nar ? `  ·  caught ${SIM.catches} of ${SIM.strikes}` : `  ·  strikes ${SIM.strikes}  ·  caught ${SIM.catches}`), x0, y0 + 17 * dpr);
+    if (timeScale < 0.99) { g.textAlign = 'right'; g.font = `600 ${f}px ui-sans-serif,system-ui,sans-serif`; spaced(1.4 * dpr); g.fillStyle = '#f0cf6a';
+      g.fillText('SLOW MOTION', W - 14 * dpr, 52 * dpr); spaced(0); g.font = `500 ${f}px ui-monospace,Menlo,Consolas,monospace`; g.fillStyle = 'rgba(241,246,248,.82)';
+      g.fillText('model clock × ' + timeScale.toFixed(2), W - 14 * dpr, 69 * dpr); }
+    /* manoeuvres, named when the model's criterion is met */
+    let ly = H * (nar ? 0.17 : 0.1);
+    for (const L of labels) { const a = Math.min(1, L.age / 0.18) * Math.min(1, (L.life - L.age) / 0.9); g.globalAlpha = a; g.textAlign = 'center';
+      g.font = `600 ${(nar ? 15 : 19) * dpr}px ui-sans-serif,system-ui,sans-serif`; spaced(3.2 * dpr); g.fillStyle = L.tint; g.fillText(L.title.toUpperCase(), W / 2, ly); spaced(0);
+      g.font = `500 ${(nar ? 10.5 : 12) * dpr}px ui-monospace,Menlo,Consolas,monospace`; g.fillStyle = 'rgba(241,246,248,.88)'; g.fillText(L.detail, W / 2, ly + (nar ? 19 : 23) * dpr);
+      ly += (nar ? 46 : 54) * dpr; }
+    g.globalAlpha = 1; g.restore();
+    /* trace of mean free energy per fish over the last 24 s of model time; ticks mark strikes */
+    const bw = (nar ? 132 : 210) * dpr, bh = (nar ? 34 : 46) * dpr, bx = W - bw - 14 * dpr, by = H - bh - (nar ? 44 : 16) * dpr, n = fHist.length;
+    let top = 4; for (let k = 0; k < n; k++) if (fHist[k][0] > top) top = fHist[k][0];
+    g.fillStyle = 'rgba(2,10,22,.42)'; g.fillRect(bx - 8 * dpr, by - 19 * dpr, bw + 16 * dpr, bh + 28 * dpr);
+    g.save(); g.shadowColor = 'rgba(1,8,20,.8)'; g.shadowBlur = 4 * dpr;
+    g.strokeStyle = 'rgba(241,246,248,.3)'; g.lineWidth = 0.75 * dpr; g.beginPath(); g.moveTo(bx, by + bh); g.lineTo(bx + bw, by + bh); g.stroke();
+    if (n > 1) { g.strokeStyle = 'rgba(241,246,248,.5)'; g.beginPath(); for (let k = 0; k < n; k++) if (fHist[k][1]) { const x = bx + bw * (1 - (n - 1 - k) / 240); g.moveTo(x, by + bh); g.lineTo(x, by + bh + 4 * dpr); } g.stroke();
+      g.strokeStyle = TINT.accent; g.lineWidth = 1.5 * dpr; g.lineJoin = 'round'; g.beginPath();
+      for (let k = 0; k < n; k++) { const x = bx + bw * (1 - (n - 1 - k) / 240), y = by + bh - bh * Math.sqrt(fHist[k][0] / top); if (k) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
+    g.font = `500 ${(nar ? 10 : 11) * dpr}px ui-sans-serif,system-ui,sans-serif`; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillStyle = 'rgba(241,246,248,.85)';
+    g.fillText((nar ? 'F per fish ' : 'free energy per fish ') + fmt(SIM.m.F, SIM.m.F < 10 ? 2 : 1), bx + bw, by - 3 * dpr); g.restore();
+    /* where the visitor is steering to, and whether a strike is ready */
+    if (mode === 'hunt' && ptr.on && !keys.on) { const x = ptr.sx * W, y = ptr.sy * H, P = SIM.pred, ready = P.lunge <= 0 && P.cool <= 0;
+      g.strokeStyle = ready ? 'rgba(255,181,156,.9)' : 'rgba(241,246,248,.4)'; g.lineWidth = 1 * dpr; g.beginPath(); g.arc(x, y, 9 * dpr, 0, 6.283); g.stroke();
+      if (!ready) { g.strokeStyle = 'rgba(255,181,156,.9)'; g.beginPath(); g.arc(x, y, 9 * dpr, -1.571, -1.571 + 6.283 * (1 - (P.cool + P.lunge) / (p.lungeCool + p.lungeT))); g.stroke(); } }
+  }
+
+  /* ---------- inspector overlay ---------- */
+  const TINT = { green: '#8fdcb8', blue: '#9cc9f0', gold: '#f0cf6a', accent: '#ff9d7c', line: 'rgba(245,250,252,.55)' };
+  function drawInspector() {
+    if (!inspecting || sel >= p.N) return;
+    const x = fx[sel], y = fy[sel], th = fth[sel], ins = SIM.inspect(sel);
+    g.lineWidth = 1 * dpr;
+    /* sector boundaries */
+    g.lineWidth = 0.75 * dpr; g.strokeStyle = 'rgba(245,250,252,.3)'; g.beginPath();
+    for (let k = 0; k < 4; k++) { const a = th + Math.PI / 4 + k * Math.PI / 2; g.moveTo(x + Math.cos(a) * 1.1 * sc, y + Math.sin(a) * 1.1 * sc); g.lineTo(x + Math.cos(a) * p.R * sc, y + Math.sin(a) * p.R * sc); }
+    g.stroke();
+    g.setLineDash([2 * dpr, 5 * dpr]); g.beginPath(); g.arc(x, y, p.R * sc, 0, 6.283); g.stroke(); g.setLineDash([]);
+    /* attended neighbours */
+    g.strokeStyle = 'rgba(245,250,252,.2)'; g.beginPath();
+    for (let l = 0; l < 4; l++) for (let k = 0; k < 8; k++) { const j = SIM.mem[(sel * 4 + l) * 8 + k]; if (j < 0 || j >= p.N) continue; g.moveTo(x, y); g.lineTo(fx[j], fy[j]); }
+    g.stroke();
+    g.fillStyle = 'rgba(250,253,254,.9)'; g.beginPath();
+    for (let l = 0; l < 4; l++) for (let k = 0; k < 8; k++) { const j = SIM.mem[(sel * 4 + l) * 8 + k]; if (j < 0 || j >= p.N) continue; g.moveTo(fx[j] + 1.3 * dpr, fy[j]); g.arc(fx[j], fy[j], 1.3 * dpr, 0, 6.283); }
+    g.fill();
+    /* per sector: preferred (gold), sensed (green) and believed (blue) distance as arcs */
+    const arc = (r, a0, a1, col, w, dash) => { g.strokeStyle = col; g.lineWidth = w * dpr; g.setLineDash(dash || []); g.beginPath(); g.arc(x, y, r * sc, a0, a1); g.stroke(); g.setLineDash([]); };
+    for (let l = 0; l < 4; l++) { const a0 = th + l * Math.PI / 2 - Math.PI / 4 + 0.06, a1 = a0 + Math.PI / 2 - 0.12;
+      arc(ins[l].eta, a0, a1, TINT.gold, 1.2, [4 * dpr, 4 * dpr]);
+      arc(Math.max(0.05, ins[l].mu), a0, a1, TINT.blue, 1.6);
+      if (ins[l].n) arc(ins[l].y, a0, a1, TINT.green, 1.6); }
+    /* the fish itself, and the turn its free energy gradient asks for */
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1 * dpr; g.beginPath(); g.arc(x, y, 1.1 * sc, 0, 6.283); g.stroke();
+    const w = SIM.turn[sel];
+    if (Math.abs(w) > 0.03) { const r = 1.6 * sc, da = Math.max(-1.3, Math.min(1.3, w * 0.45)), a1 = th + da;
+      g.strokeStyle = TINT.accent; g.lineWidth = 1.6 * dpr; g.beginPath(); g.arc(x, y, r, th, a1, da < 0); g.stroke();
+      const hx = x + Math.cos(a1) * r, hy = y + Math.sin(a1) * r, d = a1 + (da > 0 ? 1 : -1) * Math.PI / 2;
+      g.fillStyle = TINT.accent; g.beginPath(); g.moveTo(hx + Math.cos(d) * 5 * dpr, hy + Math.sin(d) * 5 * dpr); g.lineTo(hx + Math.cos(d + 2.5) * 4.5 * dpr, hy + Math.sin(d + 2.5) * 4.5 * dpr); g.lineTo(hx + Math.cos(d - 2.5) * 4.5 * dpr, hy + Math.sin(d - 2.5) * 4.5 * dpr); g.fill(); }
+    /* key, top left */
+    const f = 11.5 * dpr; g.font = `500 ${f}px ui-sans-serif,system-ui,sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const key = [[TINT.gold, 'preferred η'], [TINT.green, 'sensed y'], [TINT.blue, 'believed μ'], [TINT.accent, 'turn asked for']];
+    let kx = 14 * dpr; const ky = (narrow() ? 84 : 62) * dpr;
+    for (const [col, txt] of key) { g.fillStyle = col; g.fillRect(kx, ky - 1 * dpr, 16 * dpr, 2 * dpr); g.fillStyle = 'rgba(245,250,252,.92)'; g.fillText(txt, kx + 21 * dpr, ky); kx += 21 * dpr + g.measureText(txt).width + 16 * dpr; }
+  }
+  function drawScale() {
+    const n = 5, x1 = W - 14 * dpr, x0 = x1 - n * sc, y = 30 * dpr;
+    g.strokeStyle = 'rgba(241,238,233,.8)'; g.lineWidth = 0.75 * dpr; g.beginPath(); g.moveTo(x0, y - 4 * dpr); g.lineTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y - 4 * dpr); g.stroke();
+    g.save(); g.shadowColor = 'rgba(3,18,38,.7)'; g.shadowBlur = 4 * dpr;
+    g.fillStyle = 'rgba(241,238,233,.85)'; g.font = `500 ${10.5 * dpr}px ui-sans-serif,system-ui,sans-serif`; g.textAlign = 'right'; g.textBaseline = 'bottom';
+    g.fillText('5 body lengths', x1, y - 7 * dpr); g.restore();
+  }
+
+  /* ---------- camera ---------- */
+  /* With a predator: the view looks from the predator towards the densest part of the school, and never lets the
+     predator out of the picture. Without one it follows the centre of the fish. */
+  const dcs = { x: p.Lx / 2, y: p.Ly / 2 };
+  function moveCamera(dt, snap) {
+    const m = SIM.m; let gx = m.cx, gy = m.cy, k;
+    if (p.predator && SIM.pred.placed) { const P = SIM.pred;
+      if (snap) { const dc = SIM.denseCentre(); dcs.x = dc.x; dcs.y = dc.y; }
+      const ax = SIM.dx(P.x, dcs.x), ay = SIM.dy(P.y, dcs.y), d = Math.hypot(ax, ay) || 1, reach = Math.min(0.6 * d, (narrow() ? 0.22 : 0.34) * Math.min(Vw, Vh));
+      gx = P.x + ax / d * reach; gy = P.y + ay / d * reach; k = snap ? 1 : 1 - Math.exp(-dt / 0.8); }
+    else { const wgt = Math.max(0, Math.min(1, (Math.min(m.cohX, m.cohY) - 0.12) / 0.3)); k = snap ? 1 : (1 - Math.exp(-dt / 1.6)) * wgt; }
+    const nx = lerpT(cam.x, gx, k, p.Lx), ny = lerpT(cam.y, gy, k, p.Ly);
+    if (!snap) { camU.x += nx - cam.x; camU.y += ny - cam.y; }
+    cam.x = (nx + p.Lx) % p.Lx; cam.y = (ny + p.Ly) % p.Ly;
+    const zt = zoomTarget(); setZoom(snap ? zt : Vh + (zt - Vh) * (1 - Math.exp(-dt / (zt > Vh ? 0.7 : 2.4))));
+  }
+
+  /* ---------- the predator: who steers it ---------- */
+  const fmt = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace('-', '−');
+  function setMode(m, quiet) {
+    const was = mode; mode = m; p.predator = m !== 'off'; SIM.pred.auto = m === 'auto';
+    $('bPredOff').setAttribute('aria-pressed', String(m === 'off')); $('bPredAuto').setAttribute('aria-pressed', String(m === 'auto')); $('bPredHunt').setAttribute('aria-pressed', String(m === 'hunt'));
+    $('bStrike').disabled = m === 'off';
+    if (m !== 'off' && (was === 'off' || !SIM.pred.placed)) { /* it swims in from just outside the picture, on the side the school is heading away from */
+      let vx = 0, vy = 0; for (let i = 0; i < p.N; i++) { vx += Math.cos(SIM.th[i]); vy += Math.sin(SIM.th[i]); } const side = vx >= 0 ? -1 : 1;
+      SIM.placeHunter(cam.x + side * (Vw / 2 + 2), cam.y - 0.2 * Vh, side < 0 ? 0 : Math.PI); pp.x = SIM.pred.x; pp.y = SIM.pred.y; pp.th = SIM.pred.th; predFlip = 0; }
+    if (m === 'hunt') { SIM.helm(0, 0); keys.on = true; if (inspecting && was !== 'hunt') setInspect(false); }
+    if (m === 'auto' && was === 'hunt') { SIM.pred.mode = 'circle'; SIM.pred.timer = 2.5; }
+    cv.style.touchAction = m === 'hunt' ? 'none' : 'pan-y';
+    if (!quiet) event(m === 'off' ? 'The predator has gone.' : m === 'auto' ? 'The predator hunts on its own: it circles the densest part of the school, then turns in and lunges.' : 'You are steering the predator. Press on the water, or press Space, to strike.');
+    if (!playing) draw(0);
+  }
+  function strikeNow() { if (mode === 'off') return false; const ok = SIM.strike(); if (ok && !playing && !reduced) setPlaying(true); return ok; }
+  function feedInput() {                    // before each model step
+    if (mode !== 'hunt') return;
+    if (keys.on) SIM.helm((keys.right ? 1 : 0) - (keys.left ? 1 : 0), (keys.up ? 1 : 0) - (keys.down ? 1 : 0));
+    else if (ptr.on) SIM.steer(cam.x + (ptr.sx - 0.5) * Vw, cam.y + (ptr.sy - 0.5) * Vh);
+    if (ptr.down && !ptr.touch && !inspecting) SIM.strike();          // holding the button strikes again as soon as the predator can
+  }
+  function ptrAt(e) { const r = cv.getBoundingClientRect(); ptr.sx = clamp((e.clientX - r.left) / r.width, 0, 1); ptr.sy = clamp((e.clientY - r.top) / r.height, 0, 1); ptr.on = true; keys.on = false; }
+  function pickFish(e) { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+    let b = -1, bd = 1e18; for (let i = 0; i < p.N; i++) { const d = (fx[i] - x) ** 2 + (fy[i] - y) ** 2; if (d < bd) { bd = d; b = i; } }
+    if (b >= 0) { sel = b; refreshUI(true); if (!playing) draw(0); } }
+  cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return;
+    ptr.touch = e.pointerType !== 'mouse'; ptr.t0 = performance.now(); ptr.x0 = e.clientX; ptr.y0 = e.clientY; ptr.down = true;
+    if (inspecting) return;
+    if (!ptr.touch) { if (mode !== 'hunt') setMode('hunt'); ptrAt(e); strikeNow(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
+    else if (mode === 'hunt') { ptrAt(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {} } });
+  cv.addEventListener('pointermove', e => { if (mode !== 'hunt' || inspecting) return; if (e.pointerType === 'mouse' || ptr.down) ptrAt(e); });
+  cv.addEventListener('pointerup', e => { const tap = ptr.down && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) < 10 && performance.now() - ptr.t0 < 400; ptr.down = false;
+    if (inspecting) { if (tap) pickFish(e); return; }
+    if (ptr.touch && tap) { if (mode !== 'hunt') setMode('hunt'); ptrAt(e); strikeNow(); } });
+  cv.addEventListener('pointercancel', () => { ptr.down = false; });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !ptr.down) ptr.on = false; });
+  const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+  cv.addEventListener('keydown', e => { const k = KEYMAP[e.key];
+    if (k) { e.preventDefault(); if (mode !== 'hunt') setMode('hunt'); keys[k] = true; keys.on = true; if (!playing && !reduced) setPlaying(true); }
+    else if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (mode !== 'hunt') setMode('hunt'); if (!e.repeat) strikeNow(); } });
+  cv.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) keys[k] = false; });
+  cv.addEventListener('blur', () => { keys.left = keys.right = keys.up = keys.down = false; });
+
+  /* ---------- sound: off until asked for. Low water noise, and a muffled rush at each strike. ---------- */
+  let ac = null, amb = null, noiseBuf = null;
+  function setSound(on) { soundOn = on; $('bSound').setAttribute('aria-pressed', String(on));
+    try { if (on) { if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { soundOn = false; $('bSound').setAttribute('aria-pressed', 'false'); return; } ac = new AC();
+          noiseBuf = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate); const d = noiseBuf.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = 0.985 * b + 0.015 * (Math.random() * 2 - 1); d[i] = b * 9; } }
+        ac.resume(); const src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180; const gn = ac.createGain(); gn.gain.value = 0;
+        gn.gain.linearRampToValueAtTime(0.16, ac.currentTime + 1.5); src.connect(lp); lp.connect(gn); gn.connect(ac.destination); src.start(); amb = { src, gn }; }
+      else if (amb) { const a = amb; amb = null; a.gn.gain.linearRampToValueAtTime(0, ac.currentTime + 0.3); setTimeout(() => { try { a.src.stop(); } catch (_) {} }, 400); } } catch (_) { soundOn = false; } }
+  function whoosh() { if (!soundOn || !ac) return; try { const t = ac.currentTime, src = ac.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = 2.4;
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1100, t); lp.frequency.exponentialRampToValueAtTime(110, t + 0.7);
+      const gn = ac.createGain(); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.7, t + 0.05); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      src.connect(lp); lp.connect(gn); gn.connect(ac.destination); src.start(t, Math.random() * 2, 1); } catch (_) {} }
+
+  /* ---------- what the model reports after each step ---------- */
+  function resetTrack() { seenStrikes = SIM.strikes; seenCaught = SIM.caught.length; seenVac = false; seen.e = null; wake.length = 0; bubbles.length = 0; ghosts.length = 0; labels.length = 0; fHist.length = 0; sumAt = -1; }
+  function sortOrder() { const idx = Array.from({ length: SIM.NMAX }, (_, i) => i).sort((a, b) => zdepth[a] - zdepth[b]); for (let i = 0; i < SIM.NMAX; i++) order[i] = idx[i]; }
+  function afterStep() {
+    const P = SIM.pred, m = SIM.m;
+    if (++fHistK % 3 === 0) { fHist.push([m.F, 0]); if (fHist.length > 240) fHist.shift(); }
+    if (SIM.strikes > seenStrikes) { seenStrikes = SIM.strikes; if (fHist.length) fHist[fHist.length - 1][1] = 1;
+      if (slowOn) slowT = 1.7; if (shakeOn && !reduced) shakeT = 0.4; if (!reduced) burstBubbles(44, 1.4, 5); whoosh(); sumAt = SIM.t + 2.6; }
+    if (P.lunge > 0 && !reduced) burstBubbles(6, 1.1, 2.5);
+    if (p.predator && P.sp > 9.5 && !reduced) { const L = 0.75 * p.pLen; wake.unshift({ x: P.x - L * Math.cos(P.th), y: P.y - L * Math.sin(P.th), age: 0 }); if (wake.length > 40) wake.pop(); }
+    while (seenCaught < SIM.caught.length) { const c = SIM.caught[seenCaught++];
+      /* the model moved fish `from` into index `i`: the drawing follows */
+      for (const a of [bank, phase, flipS]) a[c.i] = a[c.from];
+      const z = zdepth[c.i]; zdepth[c.i] = zdepth[c.from]; zdepth[c.from] = z; sortOrder();
+      if (sel === c.from) sel = c.i; else if (sel === c.i) sel = 0;
+      ghosts.push({ x: c.x, y: c.y, th: c.th, age: 0 }); for (let k = 0; k < 12; k++) bubble(c.x, c.y, 3 * (fxr() - 0.5), 3 * (fxr() - 0.5), 0.03 + 0.03 * fxr(), 0.8 + fxr(), true);
+      addLabel('Caught', `one fish; ${p.N} left`, '#ffb59c'); }
+    const e = SIM.enc;
+    if (e !== seen.e) { seen.e = e; seen.flash = seen.fountain = seen.split = seen.reform = false; }
+    if (e) {
+      if (e.flash && !seen.flash) { seen.flash = true; addLabel('Flash expansion', `${e.nFlash} fish: spread up by half in ${fmt(e.tFlash, 2)} s`); }
+      if (e.fountain && !seen.fountain) { seen.fountain = true; addLabel('Fountain', `${e.passedL} passed left, ${e.passedR} right; joined behind at ${fmt(e.tFountain, 1)} s`); }
+      if (e.split && !seen.split) { seen.split = true; addLabel('Split', `${m.groups} groups; the largest holds ${Math.round(m.largest * 100)}%`); }
+      if (!isNaN(e.reform) && !seen.reform) { seen.reform = true; addLabel('Re-formed', `one group again ${fmt(e.reform, 1)} s after the strike`); }
+    }
+    if (SIM.man.vacuole && !seenVac) addLabel('Vacuole', `${fmt(SIM.man.vacR, 1)} body lengths clear round the predator`);
+    seenVac = SIM.man.vacuole;
+    if (sumAt >= 0 && SIM.t >= sumAt) { sumAt = -1; sayT = 0; }
+  }
+
+  /* ---------- controls ---------- */
+  function setPlaying(on) { playing = on; $('bPlay').textContent = on ? 'Pause' : 'Play'; $('bPlay').setAttribute('aria-pressed', String(on)); if (on) { last = 0; requestAnimationFrame(frame); } }
+  function setAction(on) { p.action = on; $('bAct').textContent = on ? 'Action on' : 'Action off'; $('bAct').setAttribute('aria-pressed', String(on));
+    event(on ? 'Action is on again: prediction errors can turn the fish.' : 'Action is off. The fish still sense and update beliefs, but cannot turn or change speed in response.'); }
+  function setInspect(on) { inspecting = on; $('bInsp').setAttribute('aria-pressed', String(on)); $('pInsp').hidden = !on; $('bNext').hidden = !on;
+    if (on) { sel = centralFish(); } refreshUI(true); if (!playing) draw(0); }
+  function centralFish() { let b = 0, bd = 1e18; for (let i = 0; i < p.N; i++) { const d = SIM.dx(SIM.m.cx, SIM.x[i]) ** 2 + SIM.dy(SIM.m.cy, SIM.y[i]) ** 2; if (d < bd) { bd = d; b = i; } } return b; }
+  function setSliders() { $('rEta').value = p.eta; $('rPi').value = p.piY; $('rAl').value = p.alpha; $('rN').value = p.N;
+    $('oEta').textContent = fmt(p.eta, 1) + ' BL'; $('oPi').textContent = fmt(p.piY, 2); $('oAl').textContent = fmt(p.alpha, 1) + ' /s'; $('oN').textContent = p.N;
+    $('rEta').setAttribute('aria-valuetext', fmt(p.eta, 1) + ' body lengths'); }
+  function toggle(id, on) { $(id).setAttribute('aria-pressed', String(on)); }
+  $('bPlay').onclick = () => setPlaying(!playing);
+  $('bScatter').onclick = () => { scatter(); event('The fish are scattered, each heading its own way.'); };
+  $('bPredOff').onclick = () => setMode('off'); $('bPredAuto').onclick = () => setMode('auto');
+  $('bPredHunt').onclick = () => { setMode('hunt'); cv.focus({ preventScroll: true }); };
+  $('bStrike').onclick = () => { if (!strikeNow()) event(SIM.pred.lunge > 0 ? 'The predator is already lunging.' : 'The predator cannot strike again yet: a lunge is followed by a pause of ' + fmt(p.lungeCool, 1) + ' s.'); };
+  $('bRestock').onclick = () => { const n = Math.max(startN, p.N); SIM.restock(n); setSliders(); hullT = 0; event(`The school is back to ${p.N} fish.`); if (!playing) { draw(0); refreshUI(true); } };
+  $('bSlow').onclick = () => { slowOn = !slowOn; toggle('bSlow', slowOn); if (!slowOn) slowT = 0; };
+  $('bShake').onclick = () => { shakeOn = !shakeOn && !reduced; toggle('bShake', shakeOn); };
+  $('bSound').onclick = () => setSound(!soundOn);
+  $('bAct').onclick = () => setAction(!p.action);
+  $('bInsp').onclick = () => setInspect(!inspecting);
+  $('bNext').onclick = () => { sel = (sel + 37) % p.N; refreshUI(true); if (!playing) draw(0); };
+  $('rEta').oninput = e => { p.eta = +e.target.value; setSliders(); event('Each fish now expects its neighbours ' + fmt(p.eta, 1) + ' body lengths away.'); };
+  $('rPi').oninput = e => { p.piY = +e.target.value; setSliders(); event(p.piY === 0 ? 'Sensory precision is zero: the fish give no weight to what they see of each other.' : 'Sensory precision is ' + fmt(p.piY, 2) + '.'); };
+  $('rAl').oninput = e => { p.alpha = +e.target.value; setSliders(); event('Each fish now expects a wrong distance to relax at rate ' + fmt(p.alpha, 1) + ' per second.'); };
+  $('rN').oninput = e => { const n = +e.target.value; if (n > p.N) SIM.restock(n); else SIM.setN(n); startN = p.N; if (sel >= p.N) sel = 0; setSliders(); hullT = 0; event('There are now ' + p.N + ' fish.'); if (!playing) draw(0); };
+  function afterReset() { cam.x = SIM.m.cx; cam.y = SIM.m.cy; trail.length = 0; acc = 0; hullT = 0; resetTrack(); if (mode !== 'off') setMode(mode, true); if (inspecting) sel = centralFish(); moveCamera(0, true); if (!playing) { computeHulls(); draw(0); refreshUI(true); } }
+  function scatter() { SIM.scatter(p.seed + 1); afterReset(); }
+  function gathered() { SIM.gather(p.seed + 1); const was = p.predator; p.predator = false; SIM.run(45); p.predator = was; afterReset(); }
+  function defaults() { p.eta = D.eta; p.piY = D.piY; p.alpha = D.alpha; if (!p.action) { p.action = true; $('bAct').textContent = 'Action on'; toggle('bAct', true); } }
+  const isSchool = () => SIM.m.groups === 1 && SIM.m.largest > 0.95 && SIM.m.P > 0.75;
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.step; defaults();
+    if (k === 1) { setMode('off', true); if (p.N < startN) SIM.restock(startN); scatter(); event('The fish are scattered, each heading its own way, and there is no predator. Watch nearest-neighbour distance and polarisation.'); }
+    if (k === 2) { setMode('off', true); setInspect(true); event('One fish is marked. The arcs show, sector by sector, the distance it prefers, senses and believes.'); }
+    if (k === 3) { setMode('off', true); p.piY = 0; event('Sensory precision is zero: the fish give no weight to what they see of each other.'); }
+    if (k === 4) { setMode('off', true); setAction(false); }
+    if (k === 5) { if (!isSchool()) gathered(); if (!slowOn) { slowOn = true; toggle('bSlow', true); } setMode('auto', true); SIM.pred.mode = 'circle'; SIM.pred.timer = 2;
+      event('The predator is circling. In a few seconds it will turn in and lunge. Watch the trace of free energy at the lower right of the water.'); }
+    if (k === 6 || k === 7) { if (k === 6 && !isSchool()) gathered(); if (k === 7) p.piY = 0.05; setMode('hunt', true); cv.focus({ preventScroll: true });
+      event(k === 6 ? 'You are the predator. Move the pointer into the school and press to strike. Count your strikes and your catches.' : 'Sensory precision is 0.05: the fish hardly attend to each other, though each still senses you. Strike as before and compare the counts.'); }
+    setSliders(); if (!playing && !reduced) setPlaying(true);
+    stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); if (!playing) draw(0);
+  }));
+
+  /* ---------- read-outs ---------- */
+  function stateName(P, M) { return P > 0.65 && M < 0.35 ? 'polarised' : P < 0.35 && M > 0.65 ? 'mill' : P < 0.35 && M < 0.35 ? 'swarm' : 'in between'; }
+  function event(msg) { lastEvent = msg; sayT = 0; say(); }
+  function lastEnc() { return SIM.enc || null; }
+  function encWords(e) { const names = [];
+    if (e.flash) names.push(`flash expansion (the ${e.nFlash} fish nearest spread to ${fmt(e.flashRatio, 2)} times their spacing within a second)`);
+    if (e.fountain) names.push(`a fountain (${e.passedL} passed on the left, ${e.passedR} on the right, and joined behind)`);
+    if (e.vacuole) names.push('a vacuole round the predator');
+    if (e.split) names.push(`a split into ${e.groupsMax} groups` + (isNaN(e.reform) ? '' : `, one group again after ${fmt(e.reform, 1)} s`));
+    return names; }
+  function say() {
+    const m = SIM.m, ref = SIM.reference(); let s;
+    const where = `P = ${fmt(m.P, 2)}, M = ${fmt(m.M, 2)}, nearest neighbour ${fmt(m.nn, 2)} body lengths, free energy ${fmt(m.F, 2)} per fish`;
+    const st = stateName(m.P, m.M), e = lastEnc(), tt = e ? SIM.t - e.t0 : 1e9;
+    if (p.predator && e && tt < 14) { const names = encWords(e);
+      s = `${mode === 'hunt' ? 'You' : 'The predator'} struck ${fmt(tt, 0)} s ago. Free energy per fish went from ${fmt(e.F0, 2)} to ${fmt(e.Fpeak, 1)}, and the fastest fish reached ${fmt(e.top, 1)} body lengths a second. `
+        + (names.length ? 'Measured: ' + names.join('; ') + '. ' : 'No named manoeuvre met its criterion. ') + (e.caught ? 'One fish was caught.' : 'No fish was caught.')
+        + (p.piY < 0.2 ? ` Sensory precision is ${fmt(p.piY, 2)}.` : ''); }
+    else if (!p.action) s = `With action off the fish cannot answer their errors. ${m.groups === 1 && m.largest > 0.9 ? 'The school is still together for now' : 'They drift as ' + m.groups + ' loose group' + (m.groups === 1 ? '' : 's')}: ${where}.`;
+    else if (p.piY === 0) s = `The fish ignore each other. Polarisation is ${fmt(m.P, 2)}; for ${p.N} fish heading at random it would be about ${fmt(ref.P, 2)}. Nearest neighbours are ${fmt(m.nn, 2)} body lengths apart.`;
+    else if (p.predator && m.sensing > 0) s = `${m.sensing} of ${p.N} fish sense the predator${SIM.man.vacuole ? ', and there is a vacuole round it' : ''}. The school is in ${m.groups} group${m.groups === 1 ? '' : 's'}, P = ${fmt(m.P, 2)}, free energy ${fmt(m.F, 2)} per fish.`;
+    else if (m.groups > 1 && m.largest < 0.9) s = `The fish are in ${m.groups} groups; the largest holds ${Math.round(m.largest * 100)}% of them. ${where}.`;
+    else if (st === 'polarised') s = `One school, swimming one way: ${where}. The preferred sector distance η is ${fmt(p.eta, 1)}.`;
+    else if (st === 'mill') s = `The fish are circling a common centre as a mill: ${where}.`;
+    else if (st === 'swarm') s = `The fish are close together but heading in many directions, a swarm: ${where}.`;
+    else s = `The group is between states: ${where}.`;
+    $('say').textContent = (lastEvent ? lastEvent + ' ' : '') + s; lastEvent = '';
+    cv.setAttribute('aria-label', `${p.N} silver fish in deep, dark water lit from above, seen from the side. `
+      + (mode === 'auto' ? 'A large predatory fish, about seven times their length, hunts on its own. ' : mode === 'hunt' ? 'You are steering a large predatory fish, about seven times their length; Space strikes. ' : 'There is no predator. ')
+      + s + (inspecting ? ' One fish is marked with its four sectors.' : ''));
+  }
+  function refreshUI(force) {
+    const m = SIM.m, ref = SIM.reference();
+    $('vP').textContent = fmt(m.P, 2); $('vM').textContent = fmt(m.M, 2); $('vNN').textContent = fmt(m.nn, 2) + ' BL'; $('vF').textContent = fmt(m.F, 3);
+    $('vG').textContent = m.groups; $('vState').textContent = stateName(m.P, m.M); $('vArea').textContent = fmt(m.area, 0) + ' BL²';
+    $('refP').textContent = 'no interaction: about ' + fmt(ref.P, 2); $('refNN').textContent = 'spread evenly: ' + fmt(ref.nn, 2) + ' BL';
+    /* the encounter */
+    const set = (id, txt, yes) => { const el = $(id); el.textContent = txt; el.className = yes ? 'yes' : ''; };
+    $('vSchool').textContent = p.N + ' fish'; $('refCatch').textContent = p.N === startN ? '' : `started with ${startN}`;
+    $('vCatch').textContent = `${SIM.strikes} · ${SIM.catches}` + (SIM.strikes ? ` (${Math.round(100 * SIM.catches / SIM.strikes)}%)` : '');
+    $('vSense').textContent = p.predator ? m.sensing : '—';
+    set('vVac', !p.predator ? '—' : SIM.man.vacuole ? `yes: ${fmt(SIM.man.vacR, 1)} BL clear` : `no: ${fmt(SIM.man.vacR, 1)} BL, ${SIM.man.vacSectors} sides`, p.predator && SIM.man.vacuole);
+    const e = lastEnc();
+    if (!e) { $('hLast').textContent = 'Last strike'; for (const id of ['vSpike', 'vTop', 'vFlash', 'vFount', 'vSplit', 'vReform', 'vAreaE']) set(id, '—'); }
+    else { const tt = SIM.t - e.t0;
+      $('hLast').textContent = `Last strike · ${fmt(tt, 0)} s ago` + (e.caught ? ' · one fish caught' : '');
+      set('vSpike', `${fmt(e.F0, 2)} → ${fmt(e.Fpeak, 1)} (× ${fmt(e.Fpeak / e.F0, e.Fpeak / e.F0 < 10 ? 1 : 0)})`);
+      set('vTop', `${fmt(e.top, 1)} BL/s (cruise ${fmt(p.s0, 1)})`);
+      set('vFlash', e.nFlash < p.manMin ? `not measured: ${e.nFlash} fish near` : e.flash ? `yes: × ${fmt(e.flashRatio, 2)}, × 1.5 at ${fmt(e.tFlash, 2)} s` : tt < p.flashT ? `× ${fmt(e.flashRatio, 2)} so far` : `no: × ${fmt(e.flashRatio, 2)}`, e.flash);
+      set('vFount', e.nFount < p.manMin ? `not measured: ${e.nFount} fish ahead` : e.fountain ? `yes at ${fmt(e.tFountain, 1)} s: ${e.passedL} left, ${e.passedR} right` : e.fountOff ? 'no: the predator turned back' : `${tt <= p.fountT ? 'not yet' : 'no'}: ${e.passedL} left, ${e.passedR} right of ${e.nFount}`, e.fountain);
+      set('vSplit', e.split ? `yes: ${e.groupsMax} groups, largest ${Math.round(e.largestMin * 100)}%` : `${tt <= p.splitT ? 'not yet' : 'no'}: largest ${Math.round(e.largestMin * 100)}%`, e.split);
+      set('vReform', !e.split ? '—' : isNaN(e.reform) ? `not yet (${fmt(tt, 0)} s)` : `${fmt(e.reform, 1)} s`, e.split && !isNaN(e.reform));
+      set('vAreaE', `${fmt(e.area0, 0)} → ${fmt(e.areaPeak, 0)} BL²`); }
+    { const all = SIM.encLog.concat(SIM.enc && !SIM.enc.closed ? [SIM.enc] : []); let fl = 0, fo = 0, sp = 0, re = 0; for (const q of all) { if (q.flash) fl++; if (q.fountain) fo++; if (q.split) { sp++; if (!isNaN(q.reform)) re++; } }
+      $('encNote').textContent = all.length ? `Since the last reset: ${all.length} strike${all.length === 1 ? '' : 's'}; flash expansion in ${fl}, a fountain in ${fo}, a split in ${sp} (re-formed after ${re}); a vacuole formed ${SIM.vacuoles} time${SIM.vacuoles === 1 ? '' : 's'}. A manoeuvre is named only when the measurement beside it meets its criterion.`
+        : 'No strike yet. A manoeuvre is named only when the measurement beside it meets its criterion.'; }
+    $('cap').textContent = narrow() ? `Seen from the side. Drawn larger than life.` : `Seen from the side, lit from the surface. ${p.N} fish${p.predator ? ' and the predator' : ''}, drawn larger than life; the view ${p.predator ? 'stays with the predator' : 'follows the fish'}.`;
+    if (sel >= p.N) sel = 0;
+    const ins = SIM.inspect(sel), gA = SIM.gradAction(sel);
+    if (inspecting || force) {
+      $('inspId').textContent = '· no. ' + (sel + 1);
+      const tb = $('tInsp').tBodies[0]; let h = '';
+      for (let l = 0; l < C; l++) { const c = ins[l]; if (l === PRED && !p.predator) continue; const on = c.n > 0;
+        h += `<tr class="${on ? '' : 'empty'}"><td>${c.name}</td><td>${c.n}</td><td>${on ? fmt(c.y, 2) : '—'}</td><td>${fmt(c.mu, 2)}</td><td>${on ? fmt(c.eyd, 2) : '—'}</td><td>${fmt(c.ew, 2)}</td></tr>`; }
+      tb.innerHTML = h;
+      $('inspNote').textContent = `Distances in body lengths, rates in body lengths per second. Preferred η = ${fmt(p.eta, 1)}. This fish: F = ${fmt(SIM.F[sel], 3)}, turning at ${fmt(SIM.turn[sel], 2)} rad/s, speed ${fmt(SIM.sp[sel], 2)} BL/s. Click or tap a fish to choose it.` + (mode === 'hunt' ? ' While a fish is inspected a click chooses a fish; strike with Space or the Strike button.' : '');
+    }
+    /* live values under the equations: fish `sel`, its first occupied sector */
+    let l0 = 0; for (let l = 0; l < 4; l++) if (ins[l].n) { l0 = l; break; }
+    const c = ins[l0], on = c.n > 0;
+    $('mWho').textContent = `fish no. ${sel + 1}, sector “${c.name}”` + (on ? '' : ' (empty: no sensory error)');
+    $('live1').innerHTML = `y = ${fmt(c.y, 3)}, μ = ${fmt(c.mu, 3)} → <b>ε<sub>y</sub> = ${fmt(c.ey, 3)}</b> · y′ = ${fmt(c.yd, 3)}, μ′ = ${fmt(c.mud, 3)} → <b>ε<sub>y′</sub> = ${fmt(c.eyd, 3)}</b> · α = ${fmt(c.alpha, 1)}, η = ${fmt(c.eta, 1)} → <b>ε<sub>ω</sub> = ${fmt(c.ew, 3)}</b>`;
+    let parts = '', sum = 0; for (let l = 0; l < C; l++) if (ins[l].n) { parts += `${ins[l].name} ${fmt(ins[l].F, 3)} + `; sum += ins[l].F; }
+    const fs = 0.5 * p.piS * (SIM.sp[sel] - p.s0) ** 2;
+    $('live2').innerHTML = `Π<sub>y</sub> = ${fmt(p.piY, 2)}, Π<sub>ω</sub> = ${fmt(p.piW, 2)}, Π<sub>s</sub> = ${fmt(p.piS, 2)} (settings) · ${parts}speed ${fmt(fs, 3)} = <b>F = ${fmt(SIM.F[sel], 3)}</b> · mean over all ${p.N} fish: <b>${fmt(m.F, 3)}</b>`;
+    const r = SCHOOL.beliefRates(c.mu, c.mud, c.y, c.yd, on, c.eta, c.alpha, c.piY, c.piW, p.kMu, true);
+    $('live3').innerHTML = `κ<sub>μ</sub> = ${fmt(p.kMu, 1)} (setting) → <b>μ̇ = ${fmt(r.dmu, 3)}</b> BL/s, <b>μ̇′ = ${fmt(r.dmud, 3)}</b> BL/s²`;
+    $('live4').innerHTML = `s = ${fmt(SIM.sp[sel], 3)}, s<sub>0</sub> = ${fmt(p.s0, 1)}, κ<sub>θ</sub> = ${fmt(p.kTh, 1)}, κ<sub>s</sub> = ${fmt(p.kS, 1)} · ∂F/∂θ = ${fmt(gA.dFdtheta, 3)} → <b>θ̇ = ${p.action ? fmt(Math.max(-p.wMax, Math.min(p.wMax, -p.kTh * gA.dFdtheta)), 3) : '0 (action off)'}</b> rad/s · ∂F/∂s = ${fmt(gA.dFds, 3)} → <b>ṡ = ${p.action ? fmt(-p.kS * gA.dFds, 3) : '0 (action off)'}</b> BL/s²`;
+    { let bi = -1, bl = 0; if (p.predator) for (let i = 0; i < p.N; i++) { const l = SIM.looming(i); if (l > bl) { bl = l; bi = i; } }
+      if (bi < 0) $('live6').innerHTML = `Π<sub>λ</sub> = ${fmt(p.piL, 0)} s², y<sub>min</sub> = ${fmt(p.yMin, 1)} (settings) · ${p.predator ? 'the predator is closing on no fish that senses it' : 'there is no predator'}: <b>λ = 0</b> for every fish`;
+      else { const c = SIM.inspect(bi)[PRED]; $('live6').innerHTML = `the fish on which the predator is closing fastest, no. ${bi + 1}: y<sub>p</sub> = ${fmt(c.y, 2)}, y<sub>p</sub>′ = ${fmt(c.yd, 2)} → <b>λ = ${fmt(bl, 3)}</b> per second, τ = ${fmt(1 / bl, 2)} s · Π<sub>λ</sub> = ${fmt(p.piL, 0)} s² (setting) → <b>½Π<sub>λ</sub>λ² = ${fmt(0.5 * p.piL * bl * bl, 2)}</b> · its speed ${fmt(SIM.sp[bi], 2)} BL/s, fast-start reserve ${fmt(SIM.res[bi], 2)}`; } }
+    $('live5').innerHTML = `N = ${p.N} → <b>P = ${fmt(m.P, 3)}</b>, <b>M = ${fmt(m.M, 3)}</b> · fish heading at random would give P ≈ √(π/4N) = ${fmt(ref.P, 3)}`;
+  }
+
+  /* ---------- the (P, M) plane ---------- */
+  const pc = $('plane'), pg = pc.getContext('2d');
+  function drawPlane() {
+    const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
+    const cw = pc.clientWidth || 300, k = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(cw * k), h = Math.round(cw * 0.74 * k);
+    if (pc.width !== w || pc.height !== h) { pc.width = w; pc.height = h; }
+    pg.clearRect(0, 0, w, h);
+    const L = 40 * k, B = 34 * k, T = 8 * k, R = 10 * k, pw = w - L - R, ph = h - T - B;
+    const X = v => L + v * pw, Y = v => T + (1 - v) * ph;
+    pg.font = `500 ${11 * k}px ui-sans-serif,system-ui,sans-serif`; pg.lineWidth = 1 * k;
+    /* conventional regions */
+    pg.strokeStyle = col('--line'); pg.fillStyle = col('--wash');
+    for (const [x0, y0, x1, y1] of [[0, 0, 0.35, 0.35], [0.65, 0, 1, 0.35], [0, 0.65, 0.35, 1]]) { pg.fillRect(X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); pg.strokeRect(X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); }
+    pg.fillStyle = col('--soft'); pg.textAlign = 'center'; pg.textBaseline = 'middle';
+    pg.fillText('swarm', X(0.175), Y(0.26)); pg.fillText('polarised', X(0.825), Y(0.26)); pg.fillText('mill', X(0.175), Y(0.9));
+    /* axes */
+    pg.strokeStyle = col('--soft'); pg.beginPath(); pg.moveTo(X(0), Y(1)); pg.lineTo(X(0), Y(0)); pg.lineTo(X(1), Y(0)); pg.stroke();
+    pg.fillStyle = col('--soft'); pg.textBaseline = 'top';
+    for (const v of [0, 0.5, 1]) { pg.textAlign = v === 0 ? 'left' : v === 1 ? 'right' : 'center'; pg.fillText(String(v), X(v), Y(0) + 5 * k); }
+    pg.textAlign = 'right'; pg.textBaseline = 'middle'; for (const v of [0.5, 1]) pg.fillText(String(v), X(0) - 6 * k, Y(v) + (v === 1 ? 5 * k : 0));
+    pg.textAlign = 'center'; pg.textBaseline = 'bottom'; pg.fillText('polarisation P', X(0.5), h - 2 * k);
+    pg.save(); pg.translate(11 * k, Y(0.5)); pg.rotate(-Math.PI / 2); pg.textBaseline = 'middle'; pg.fillText('rotation M', 0, 0); pg.restore();
+    /* reference: fish that ignore each other */
+    const rp = SIM.reference().P; pg.strokeStyle = col('--faint'); pg.beginPath(); pg.moveTo(X(rp), Y(0)); pg.lineTo(X(rp), Y(0) - 7 * k); pg.stroke();
+    /* trail */
+    const n = trail.length; pg.strokeStyle = col('--ink'); pg.lineJoin = 'round';
+    for (let i = 1; i < n; i++) { pg.globalAlpha = 0.08 + 0.6 * (i / n) * (i / n); pg.beginPath(); pg.moveTo(X(trail[i - 1][0]), Y(trail[i - 1][1])); pg.lineTo(X(trail[i][0]), Y(trail[i][1])); pg.stroke(); }
+    pg.globalAlpha = 1; pg.fillStyle = col('--accent'); pg.beginPath(); pg.arc(X(SIM.m.P), Y(SIM.m.M), 4.5 * k, 0, 6.283); pg.fill();
+    pc.setAttribute('aria-label', `The school's state in the plane of polarisation and rotation: now P ${fmt(SIM.m.P, 2)}, M ${fmt(SIM.m.M, 2)}, ${stateName(SIM.m.P, SIM.m.M)}.`);
+  }
+
+  /* ---------- frame loop ---------- */
+  let tView = 0;
+  function draw(dtAnim) {
+    const alpha = playing ? Math.min(1, acc / p.dt) : 1;
+    drawWater(tView);
+    /* screen shake (off unless asked for): the school and predator are jolted against the water for a moment */
+    const cx0 = cam.x, cy0 = cam.y; if (shakeT > 0) { const a = 0.22 * (shakeT / 0.4) * (shakeT / 0.4); cam.x += a * (fxr() - 0.5) * 2; cam.y += a * (fxr() - 0.5) * 2; }
+    if (hulls.length) drawHulls();
+    drawFish(alpha, dtAnim);
+    drawWake();
+    drawPredator(alpha, dtAnim);
+    drawFx();
+    drawInspector();
+    cam.x = cx0; cam.y = cy0;
+    drawScale(); drawHud();
+  }
+  function tick(dt) {
+    acc += dt; let n = 0;
+    while (acc >= p.dt && n < 3) { feedInput(); pp.x = SIM.pred.x; pp.y = SIM.pred.y; pp.th = SIM.pred.th; SIM.step(); afterStep(); acc -= p.dt; n++;
+      trailT += p.dt; if (trailT >= 0.5) { trailT = 0; trail.push([SIM.m.P, SIM.m.M]); if (trail.length > 120) trail.shift(); } }
+    if (acc >= p.dt) acc = 0;                       // never try to catch up
+  }
+  function frame(now) {
+    if (!playing || !visible || !onScreen) { last = 0; return; }
+    if (!last) last = now; let dt = (now - last) / 1000; last = now; if (dt > 0.1) dt = 0.1;
+    const t0 = performance.now();
+    /* slow motion: for a moment after a strike the model clock runs at 0.3 of real time, then eases back. Only the clock changes. */
+    if (slowT > 0) { slowT -= dt; timeScale = slowT > 0.5 ? 0.3 : slowT > 0 ? 1 - 0.7 * slowT / 0.5 : 1; } else timeScale = 1;
+    if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
+    const dm = dt * timeScale;
+    tick(dm); moveCamera(dt, false); tView += dt; updateFx(dm);
+    hullT -= dt; if (hullT <= 0) { hullT = 0.25; computeHulls(); if (p.predator) { const dc = SIM.denseCentre(); dcs.x = lerpT(dcs.x, dc.x, 0.35, p.Lx); dcs.y = lerpT(dcs.y, dc.y, 0.35, p.Ly); } }
+    draw(dm);
+    uiT -= dt; if (uiT <= 0) { uiT = 0.25; refreshUI(false); drawPlane(); }
+    sayT -= dt; if (sayT <= 0) { sayT = 4; say(); }
+    /* if frames are slow, draw at a lower resolution */
+    const cost = performance.now() - t0; slow = slow * 0.95 + (cost > 24 ? 1 : 0) * 0.05;
+    if (slow > 0.6 && quality === 1) { quality = 0.75; resize(); }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && playing) { last = 0; requestAnimationFrame(frame); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { const was = onScreen; onScreen = es[0].isIntersecting; if (onScreen && !was && playing) { last = 0; requestAnimationFrame(frame); } }, { threshold: 0.02 }).observe(stage);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resize(); if (!playing) draw(0); drawPlane(); }, 120); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawPlane);
+
+  /* ---------- start ---------- */
+  sortOrder(); buildAtlas(); buildPredator(); resize(); setSliders(); cv.style.touchAction = 'pan-y';
+  $('bPlay').textContent = playing ? 'Pause' : 'Play'; $('bPlay').setAttribute('aria-pressed', String(playing));
+  if (reduced) { $('bShake').disabled = true; $('bShake').title = 'Off while your system asks for reduced motion'; }
+  /* open on a school that is already together, with the predator circling it (a bounded warm-up, not a catch-up loop) */
+  SIM.gather(7); p.predator = false; SIM.run(60); p.predator = true;
+  moveCamera(0, true); setMode('auto', true);
+  { const dc = SIM.denseCentre(); SIM.placeHunter(dc.x - 0.8 * p.orbitR, dc.y - 0.75 * p.orbitR, 0.5); SIM.pred.timer = reduced ? 9 : 4.5; pp.x = SIM.pred.x; pp.y = SIM.pred.y; pp.th = SIM.pred.th; }
+  SIM.run(reduced ? 45 : 20); resetTrack(); startN = p.N;
+  moveCamera(0, true); moveCamera(0, true); computeHulls(); trail.push([SIM.m.P, SIM.m.M]);
+  draw(0); refreshUI(true); drawPlane(); say();
+  window.VIEW = { atlas, predSprites, draw: () => draw(0), refresh: () => { computeHulls(); draw(0); refreshUI(true); drawPlane(); say(); }, cam, setPlaying, setMode, strike: strikeNow, labels, bubbles,
+    get mode() { return mode; }, get sel() { return sel; }, set sel(v) { sel = v; }, get timeScale() { return timeScale; }, set slow(v) { slowT = v; }, fx, fy, view: () => ({ Vw, Vh, sc, W, H }) };
+  if (playing) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

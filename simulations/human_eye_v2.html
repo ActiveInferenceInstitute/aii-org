@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Human Eye: looking as asking — Active Inference Institute</title>
+<meta name="description" content="Watch an eye solve a scene by choosing each saccade for the information it is expected to bring, then try the same task yourself through a gaze-contingent window.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.stage canvas{touch-action:pan-y;cursor:default}
+.stage.you canvas{cursor:crosshair}
+.stage .cap{right:auto;max-width:44%}
+.bars{display:grid;gap:7px;margin:2px 0 12px}
+.bar-row{display:grid;grid-template-columns:minmax(72px,auto) 1fr 52px;gap:10px;align-items:center;font:500 13.5px/1.2 var(--sans);color:var(--text)}
+.bar-row .track{height:12px;background:var(--wash);position:relative}
+.bar-row .track i{position:absolute;inset:0 auto 0 0;background:var(--blue);width:0}
+.bar-row b{font:500 13.5px/1.2 var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+table.g{width:100%;border-collapse:collapse;font:400 13px/1.3 var(--sans);color:var(--text)}
+table.g th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:4px 0 6px 8px;border-bottom:1px solid var(--line)}
+table.g th:first-child,table.g td:first-child{text-align:left;padding-left:0}
+table.g td{padding:5px 0 5px 8px;text-align:right;font:500 13px/1.3 var(--mono);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);white-space:nowrap}
+table.g td:first-child{font:400 13.5px/1.3 var(--sans);white-space:normal}
+table.g tr.best td{color:var(--accent-deep);font-weight:700}
+table.g tr.best td:first-child::after{content:" ◂";}
+.q{font:italic 400 19px/1.3 var(--serif);color:var(--ink);margin-bottom:10px}
+.group{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.group>.label{margin:0 4px 0 0}
+.controls.tight{margin-top:10px}
+.seg{flex-wrap:wrap}
+.btn{padding:0 14px}
+.btn[disabled]{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+.prose h3{margin-top:4px}
+.eq .live b{color:var(--ink);font-weight:600}
+.small{font:400 13px/1.45 var(--sans);color:var(--soft);margin-top:8px}
+@media (max-width:520px){ .bar nav a{padding:12px 8px} .btn{padding:0 11px;letter-spacing:.05em} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="human_eye.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Beyond the textbook</span><span>Intermediate</span><span>New edition</span></p>
+    <h1>The eye asks <em>questions</em></h1>
+    <p class="lede">Only the centre of the retina sees detail, so every eye movement is a small experiment: the eye goes where the brain expects to learn most. Watch this eye work out a scene in two or three glimpses, then try it yourself.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A human eye, drawn in three-quarter view, looking at a scene of four quadrants. The scene is sharp only where the eye is looking."></canvas><p class="cap" id="cap"></p></div>
+      <div class="controls">
+        <button class="btn primary" id="play" aria-pressed="true">Pause</button>
+        <button class="btn" id="stepb">Step</button>
+        <button class="btn" id="newb">New scene</button>
+        <span class="seg" role="group" aria-label="Who looks">
+          <button class="btn" id="mAgent" aria-pressed="true">The agent looks</button>
+          <button class="btn" id="mYou" aria-pressed="false">You look</button>
+        </span>
+        <button class="btn" id="mapb" aria-pressed="true">Information map</button>
+      </div>
+      <div class="controls tight" id="youbox" hidden>
+        <div class="group" role="group" aria-label="Move your gaze"><span class="label">Look at</span>
+          <button class="btn" data-look="1">Upper left</button><button class="btn" data-look="2">Upper right</button>
+          <button class="btn" data-look="3">Lower left</button><button class="btn" data-look="4">Lower right</button><button class="btn" data-look="0">Centre</button></div>
+        <div class="group" role="group" aria-label="Report your answer" id="answers"><span class="label">Report</span></div>
+      </div>
+      <div class="controls tight">
+        <div class="group" role="group" aria-label="The question asked"><span class="label">Question</span>
+          <span class="seg" id="qseg">
+            <button class="btn" data-q="0" aria-pressed="true">Flee, feed or wait?</button>
+            <button class="btn" data-q="1" aria-pressed="false">Is there a cat?</button>
+            <button class="btn" data-q="2" aria-pressed="false">Where is the bird?</button>
+          </span></div>
+      </div>
+      <div class="controls tight">
+        <div class="group" role="group" aria-label="How the agent chooses"><span class="label">Agent</span>
+          <span class="seg" id="pseg">
+            <button class="btn" data-p="full" aria-pressed="true">Full expected free energy</button>
+            <button class="btn" data-p="pragmatic" aria-pressed="false">No epistemic value</button>
+            <button class="btn" data-p="random" aria-pressed="false">Random saccades</button>
+          </span></div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="fall">Acuity fall-off <output id="fallo"></output></label><input type="range" id="fall" min="0" max="1" step="0.05" value="1"><small>1 is a typical human retina (E₂ = 2°). 0 is a retina that sees equally well everywhere.</small></div>
+        <div class="field"><label for="a0">Reliability of a foveal glimpse <output id="a0o"></output></label><input type="range" id="a0" min="0.4" max="1" step="0.05" value="1"><small>The chance that the fovea names an object correctly, a₀. A setting.</small></div>
+        <div class="field"><label for="lum">Scene luminance <output id="lumo"></output></label><input type="range" id="lum" min="-1" max="4" step="0.1" value="2"><small>Sets the pupil. It does not enter the inference.</small></div>
+        <div class="field"><label for="mel">Iris melanin <output id="melo"></output></label><input type="range" id="mel" min="0" max="1" step="0.01" value="0.2"><small>Colour only: less pigment looks blue, more looks brown. Not part of the model.</small></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2 id="belh">What the agent believes</h2>
+        <p class="q" id="qtext"></p>
+        <div class="bars" id="bars"></div>
+        <dl class="read">
+          <dt>Uncertainty about the scene, H[Q(s)]</dt><dd id="rH"></dd>
+          <dt>Fixations before the report</dt><dd id="rN"></dd>
+          <dt>Surprise at the last glimpse, −ln P(o)</dt><dd id="rS"></dd>
+        </dl>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+      <div class="panel"><h2>Expected free energy of each next move</h2>
+        <table class="g" id="gtab" aria-label="Expected free energy of each action, in nats"><thead><tr><th scope="col">Move</th><th scope="col" title="Expected information gain">Epistemic</th><th scope="col" title="Expected log preference, with ln Z added">Pragmatic</th><th scope="col">G</th></tr></thead><tbody></tbody></table>
+        <p class="small" id="gnote"></p>
+      </div>
+      <div class="panel"><h2>The eye itself</h2>
+        <dl class="read">
+          <dt>Pupil diameter</dt><dd id="rP"></dd>
+          <dt>Last saccade, amplitude</dt><dd id="rA"></dd>
+          <dt>Duration</dt><dd id="rD"></dd>
+          <dt>Peak velocity</dt><dd id="rV"></dd>
+        </dl>
+        <p class="small" id="slow"></p>
+      </div>
+      <div class="panel"><h2>Over many scenes</h2>
+        <table class="g" id="btab" aria-label="Results over many seeded trials"><thead><tr><th scope="col">Agent</th><th scope="col">Right</th><th scope="col">Fixations</th><th scope="col">No report</th></tr></thead><tbody></tbody></table>
+        <div class="controls tight"><button class="btn" id="runb">Run 200 scenes each</button></div>
+        <p class="small" id="bnote" aria-live="polite">Not yet run for these settings.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Predict the next glimpse.</b> The scene holds a bird and either a cat or some seeds. The eye must decide: flee, feed or wait. Before each saccade, say which quadrant it will go to and why. Then watch. After an empty quadrant, notice where it does not bother to look.<br><button class="btn" data-try="1">Set it up for me</button></div></li>
+      <li><div><b>Turn on the information map.</b> Each blue disc is the expected information gain of fixating that quadrant, in nats. Predict what happens to the discs after the next glimpse. The eye always goes to the largest one, and the discs shrink to nothing once the scene is known.<br><button class="btn" data-try="2">Set it up for me</button></div></li>
+      <li><div><b>Look for yourself.</b> Now you see what one fixation delivers. Move the pointer, tap a quadrant, or use the Look buttons. Report as soon as you are sure. Guess how many glimpses you will need, then compare your count with the agent's on the same scene.<br><button class="btn" data-try="3">Set it up for me</button></div></li>
+      <li><div><b>Remove the epistemic term.</b> Predict what an agent does when information has no value to it. It does not guess early here, because being wrong is costly. Instead every saccade is worth the same to it, so it wanders, and sometimes runs out of moves. Run 200 scenes and compare the rows.<br><button class="btn" data-try="4">Set it up for me</button></div></li>
+      <li><div><b>Flatten the acuity.</b> Give the retina the same resolution everywhere. Predict how many saccades the agent will make. With nothing to gain from moving, the map empties and the eye reports at once. Then slide the fall-off back and watch the saccades return.<br><button class="btn" data-try="5">Set it up for me</button></div></li>
+      <li><div><b>Change the question.</b> Ask “Is there a cat?” of the same kind of scene. Predict whether the scan path gets shorter or longer. What counts as knowing enough has changed, so on some scenes the eye stops a little sooner. Run 200 scenes under each question to compare. Yarbus saw the same dependence on the question in people looking at a painting.<br><button class="btn" data-try="6">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The agent has a generative model: a description of how its sensations are caused. The hidden state <i>s</i> is which of twelve scenes is out there, together with where the eye is. An outcome <i>o</i> is what one fixation delivers: a view of each quadrant, reliable at the fovea and poor elsewhere. A move <i>u</i> is a saccade to a quadrant or to a report location. All logarithms are natural, so information is in nats.</p>
+
+      <div class="eq"><span class="name">1 · Perception: updating beliefs after a glimpse</span>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mi>Q</mi></msub><mo>[</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>≥</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv1"></span></div>
+      <p>The variational free energy <i>F</i> of a belief <i>Q</i>(<i>s</i>) is complexity (how far the belief has moved from the prior <i>P</i>(<i>s</i>)) minus accuracy (how well it explains the glimpse). It can never be less than the surprise, −ln <i>P</i>(<i>o</i>). This model is small enough to use the exact posterior, where the two are equal. Code: <code>observe</code>, using <code>AIF.bayes</code> and <code>AIF.vfe</code>.</p>
+
+      <div class="eq"><span class="name">2 · Choosing where to look: expected free energy of a move</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>risk</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>ambiguity</mtext></munder><mo>=</mo><mo>−</mo><mtext>epistemic value</mtext><mo>−</mo><mtext>pragmatic value</mtext></mrow></math>
+        <span class="live" id="lv2"></span></div>
+      <p><i>G</i> is a cost: the move with the lowest <i>G</i> is taken. <i>P</i>(<i>o</i>) holds the agent's preferences, <b>C</b>: ln <i>P</i>(<i>o</i>) is <i>c</i> for the feedback “right”, −2<i>c</i> for “wrong” and 0 for any view of the scene, less a constant ln <i>Z</i> that makes the probabilities sum to one. Here <i>c</i> = 2, as in the published model. Pragmatic value is the expected log preference. The table beside the stage adds ln <i>Z</i> back so that a look reads as 0. Code: <code>evaluate</code>, checked against <code>AIF.efe</code>.</p>
+
+      <div class="eq"><span class="name">3 · Epistemic value: the information a glimpse is expected to bring</span>
+        <math display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>]</mo><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow></math>
+        <span class="live" id="lv3"></span></div>
+      <p>This is the mutual information between what the eye would see and what is out there: how uncertain the agent is about the view, less the part of that uncertainty which no state of the world would explain. It is what the blue discs show. A quadrant whose contents are already known, or which could only be seen badly, is worth nothing. Code: the <code>epistemic</code> term of <code>evaluate</code>; <code>mutualInformation</code> recomputes it by brute force.</p>
+
+      <div class="eq"><span class="name">4 · Why looking helps: acuity falls with eccentricity</span>
+        <math display="block"><mrow><mi>MAR</mi><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><msub><mi>MAR</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>E</mi><msub><mi>E</mi><mn>2</mn></msub></mfrac><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>a</mi><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mo>(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>)</mo><mo>·</mo><mi>min</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mfrac><mi>δ</mi><mrow><mi>MAR</mi><mo>(</mo><mi>E</mi><mo>)</mo></mrow></mfrac><mo>)</mo></mrow><mi>β</mi></msup></mrow></math>
+        <span class="live" id="lv4"></span></div>
+      <p>The minimum angle of resolution, MAR, is the finest detail the eye can resolve at eccentricity <i>E</i>, the angle away from the point of fixation. It grows roughly in a straight line, doubling at <i>E</i>₂. The values MAR₀ = 1 minute of arc and <i>E</i>₂ = 2° are typical, not measured from anyone. The second formula is this page's own, illustrative link between the two models: an object whose telling detail is δ = 1 minute of arc is named correctly with probability <i>a</i>(<i>E</i>), which falls to chance (one in four) in the periphery; β = 2. In active inference terms the precision of the “what” likelihood <b>A</b> falls with eccentricity. The blur on the scene is drawn from the same MAR(<i>E</i>), starting at the edge of a sharp window: the objects are drawn larger than life so that they can be seen, and the window is enlarged with them. Code: <code>mar</code>, <code>reliability</code>, <code>blurLevel</code>.</p>
+
+      <div class="eq"><span class="name">5 · The drawing: saccade duration and pupil size</span>
+        <math display="block"><mrow><mi>D</mi><mo>=</mo><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><mi>k</mi><mi>A</mi><mo>,</mo><mspace width="1em"/><msub><mi>v</mi><mtext>peak</mtext></msub><mo>=</mo><mn>1.875</mn><mfrac><mi>A</mi><mi>D</mi></mfrac><mo>,</mo><mspace width="1em"/><mi>d</mi><mo>=</mo><mn>4.9</mn><mo>−</mo><mn>3</mn><mi>tanh</mi><mo>(</mo><mn>0.4</mn><msub><mi>log</mi><mn>10</mn></msub><mi>L</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv5"></span></div>
+      <p>A saccade of amplitude <i>A</i> degrees lasts about <i>D</i>₀ + <i>kA</i>, with typical values <i>D</i>₀ = 21 ms and <i>k</i> = 2.2 ms per degree: larger saccades take longer and are faster, the “main sequence”. The eye here follows a smooth minimum-jerk path, an illustrative choice whose peak velocity is 1.875 <i>A</i>/<i>D</i>. Pupil diameter <i>d</i> in millimetres follows Moon and Spencer's formula for luminance <i>L</i> in candelas per square metre. Neither formula enters the inference. Code: <code>saccade</code>, <code>saccadePos</code>, <code>pupil</code>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>We would gain nothing by performing an experiment if we already knew what the results would be with a high degree of confidence.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 7, p. 137, on choosing saccades</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Cone density, and with it acuity, falls steeply away from the centre of the fovea (Curcio et al. 1990). The minimum angle of resolution grows roughly linearly with eccentricity (Levi et al. 1985; Strasburger et al. 2011). People therefore move their eyes several times a second, and where they look depends on what they have been asked (Yarbus 1967). Saccade duration and peak velocity rise lawfully with amplitude (Bahill et al. 1975).</p>
+        <p>The idea that saccades are experiments, chosen to resolve uncertainty about the causes of sensation, was put by Friston et al. (2012). The task on this page is the scene-construction task of Mirza et al. (2016), in which an agent that minimises expected free energy looks at informative quadrants first and reports when it is sure. Parr and Friston (2017, 2018) and Parr et al. (2021) develop the same account for visual search, the anatomy of eye movement and richer scenes.</p>
+        <p>These are modelling results. The free energy principle is a framework for building such models. This page illustrates it and is not evidence for it.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>Mirza et al. use a factorised (mean-field) posterior, simulate the neuronal dynamics of belief updating, sample moves from a distribution with precision γ, and let the agent carry on after a wrong report. Here beliefs are exact, the move with the lowest <i>G</i> is always taken, and a trial ends at the first report or after eight moves. The base arrangement of the three scenes is reconstructed from the paper's text.</p>
+        <p>In the paper nothing is seen away from the fovea. This page adds weak peripheral views so that the acuity curve can be linked to the inference. That link, <i>a</i>(<i>E</i>), is illustrative. Real peripheral vision is limited by crowding and attention as well as by acuity, and none of that is modelled.</p>
+        <p>The agent plans one move ahead. The question changes when it stops, and so which parts are fixated, but not which glimpse is most informative about the whole scene. Deeper planning would be needed for the question to redirect the first saccade, as it does in people. The objects are drawn larger than life, with the sharp window and the blur scaled to match. Vergence, pursuit, microsaccades, blinks and the pupil's dynamics are not modelled, and the eye is slowed so that its movements can be seen.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Mirza, M. B., Adams, R. A., Mathys, C. D. &amp; Friston, K. J. (2016). Scene construction, visual foraging, and active inference. <i>Frontiers in Computational Neuroscience</i> 10:56. <a href="https://doi.org/10.3389/fncom.2016.00056">doi:10.3389/fncom.2016.00056</a></li>
+      <li>Friston, K., Adams, R. A., Perrinet, L. &amp; Breakspear, M. (2012). Perceptions as hypotheses: saccades as experiments. <i>Frontiers in Psychology</i> 3:151. <a href="https://doi.org/10.3389/fpsyg.2012.00151">doi:10.3389/fpsyg.2012.00151</a></li>
+      <li>Parr, T. &amp; Friston, K. J. (2017). The active construction of the visual world. <i>Neuropsychologia</i> 104:92–101. <a href="https://doi.org/10.1016/j.neuropsychologia.2017.08.003">doi:10.1016/j.neuropsychologia.2017.08.003</a></li>
+      <li>Parr, T. &amp; Friston, K. J. (2018). Active inference and the anatomy of oculomotion. <i>Neuropsychologia</i> 111:334–343. <a href="https://doi.org/10.1016/j.neuropsychologia.2018.01.041">doi:10.1016/j.neuropsychologia.2018.01.041</a></li>
+      <li>Parr, T., Sajid, N., Da Costa, L., Mirza, M. B. &amp; Friston, K. J. (2021). Generative models for active vision. <i>Frontiers in Neurorobotics</i> 15:651432. <a href="https://doi.org/10.3389/fnbot.2021.651432">doi:10.3389/fnbot.2021.651432</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Yarbus, A. L. (1967). <i>Eye Movements and Vision</i>. Plenum Press. <a href="https://doi.org/10.1007/978-1-4899-5379-7">doi:10.1007/978-1-4899-5379-7</a></li>
+      <li>Curcio, C. A., Sloan, K. R., Kalina, R. E. &amp; Hendrickson, A. E. (1990). Human photoreceptor topography. <i>Journal of Comparative Neurology</i> 292:497–523. <a href="https://doi.org/10.1002/cne.902920402">doi:10.1002/cne.902920402</a></li>
+      <li>Levi, D. M., Klein, S. A. &amp; Aitsebaomo, A. P. (1985). Vernier acuity, crowding and cortical magnification. <i>Vision Research</i> 25:963–977. <a href="https://doi.org/10.1016/0042-6989(85)90207-X">doi:10.1016/0042-6989(85)90207-X</a></li>
+      <li>Strasburger, H., Rentschler, I. &amp; Jüttner, M. (2011). Peripheral vision and pattern recognition: a review. <i>Journal of Vision</i> 11(5):13. <a href="https://doi.org/10.1167/11.5.13">doi:10.1167/11.5.13</a></li>
+      <li>Bahill, A. T., Clark, M. R. &amp; Stark, L. (1975). The main sequence, a tool for studying human eye movements. <i>Mathematical Biosciences</i> 24:191–204. <a href="https://doi.org/10.1016/0025-5564(75)90075-9">doi:10.1016/0025-5564(75)90075-9</a></li>
+      <li>Carpenter, R. H. S. (1988). <i>Movements of the Eyes</i>, 2nd edition. Pion, London. (Source of the typical duration constants.)</li>
+      <li>Moon, P. &amp; Spencer, D. E. (1944). On the Stiles–Crawford effect. <i>Journal of the Optical Society of America</i> 34:319–329. <a href="https://doi.org/10.1364/JOSA.34.000319">doi:10.1364/JOSA.34.000319</a></li>
+      <li>Watson, A. B. &amp; Yellott, J. I. (2012). A unified formula for light-adapted pupil size. <i>Journal of Vision</i> 12(10):12. <a href="https://doi.org/10.1167/12.10.12">doi:10.1167/12.10.12</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="human_eye.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MODEL 1. Scene construction by saccades (after Mirza, Adams, Mathys & Friston 2016).
+   A scene has four quadrants. Two hold objects. As in the paper, a scene always holds a bird and
+   seeds, or a bird and a cat:  flee = bird beside cat;  feed = bird beside seeds;  wait = seeds
+   diagonally opposite the bird.  Each base scene may be reflected left–right and up–down, giving
+   3 × 2 × 2 = 12 scenes. (The base scenes are reconstructed from the paper's text.)
+
+   Hidden states   s = (where the eye is, which of the 12 scenes)       index  loc·12 + scene
+                   loc: 0 centre, 1–4 quadrants, 5… one report location per possible answer
+   Outcomes        o = (where, what).  At a fixation location "what" is one view (nothing, seeds,
+                   bird, cat) of EACH quadrant; a view is correct with probability a(E), where E is
+                   the eccentricity of that quadrant from the fixation point (Model 2), and otherwise
+                   is one of the three other objects with equal probability. At a report location
+                   "what" is the feedback right / wrong.
+   Actions         u = move the eye to location u (a saccade, or a report).
+   Preferences     ln C(o) = 0 for any view, c for "right", −2c for "wrong" (c = 2 in the paper),
+                   normalised over all outcomes.
+   Policies        look one move ahead (as in the paper); the action with the lowest expected free
+                   energy G is taken (the high-precision limit of Q(π) = σ(−γG)); ties broken at random.
+   Differences from the paper: exact Bayes over the joint state (no mean-field factorisation, no
+   simulated neuronal dynamics); the trial ends at the first report; views of the periphery (absent in
+   the paper) are added so that Model 2 can be linked to it — switch them off with periphery:false to
+   recover the paper's task, in which nothing is seen away from the fovea.
+
+   Because "where" is observed without noise and the scene does not change, beliefs about the scene
+   are a vector q over 12 scenes, and the one-step G for action u needs only the slice of A at
+   location u. evaluate() uses those slices with AIF.efe; buildFull() builds the complete A, B, C, D
+   so that the test can confirm that the slices give exactly what AIF.evaluatePolicies gives.
+
+   MODEL 2. Foveation. Minimum angle of resolution  MAR(E) = MAR0·(1 + E/E2)  (linear cortical
+   magnification form; Levi, Klein & Aitsebaomo 1985; Strasburger, Rentschler & Jüttner 2011).
+   MAR0 = 1 arcmin and E2 = 2° are typical values, not measurements of anyone.
+   Link to Model 1 (ours, illustrative, not from a paper): an object whose telling detail subtends
+   δ arcmin is seen with reliability  a(E) = g + (a0 − g)·min(1, δ/MAR(E))^β,  g = 1/4 (chance among
+   four objects), β = 2. So a(0) = a0 when δ ≥ MAR0, and a → g far from the fovea.
+   ─────────────────────────────────────────────────────────────────────────── */
+const EYE = (() => {
+  const OBJ = ['nothing', 'seeds', 'a bird', 'a cat'];
+  const QUAD = [{ name: 'upper left', x: -5, y: 5 }, { name: 'upper right', x: 5, y: 5 }, { name: 'lower left', x: -5, y: -5 }, { name: 'lower right', x: 5, y: -5 }];
+  const CATEGORY = ['flee', 'feed', 'wait'];
+  const BASE = [[2, 3, 0, 0], [2, 1, 0, 0], [2, 0, 0, 1]];           // objects at UL, UR, LL, LR
+  const flipLR = o => [o[1], o[0], o[3], o[2]], flipUD = o => [o[2], o[3], o[0], o[1]];
+  const SCENES = [];
+  for (let c = 0; c < 3; c++) for (let lr = 0; lr < 2; lr++) for (let ud = 0; ud < 2; ud++) {
+    let o = BASE[c]; if (lr) o = flipLR(o); if (ud) o = flipUD(o);
+    SCENES.push({ category: c, lr, ud, objects: o });
+  }
+  const NS = SCENES.length, NV = 256, G0 = 0.25;
+  const QUESTIONS = [
+    { id: 'category', text: 'Flee, feed or wait?', answers: CATEGORY, of: s => s.category },
+    { id: 'cat', text: 'Is there a cat?', answers: ['cat', 'no cat'], of: s => (s.category === 0 ? 0 : 1) },
+    { id: 'bird', text: 'Where is the bird?', answers: QUAD.map(q => q.name), of: s => s.objects.indexOf(2) }
+  ];
+  const DEFAULTS = { a0: 1, falloff: 1, MAR0: 1, E2: 2, delta: 1, beta: 2, c: 2, question: 0, periphery: true, T: 8 };
+  const P = p => Object.assign({}, DEFAULTS, p || {});
+
+  /* ── Model 2 ── */
+  const mar = (E, p) => p.MAR0 * (1 + E * p.falloff / p.E2);                       // arcmin; falloff 1 = typical, 0 = uniform retina
+  const reliability = (E, p) => (!p.periphery && E > 1e-9) ? G0 : G0 + (p.a0 - G0) * Math.pow(Math.min(1, p.delta / mar(E, p)), p.beta);
+  const nAns = p => QUESTIONS[p.question].answers.length;
+  const nLoc = p => 5 + nAns(p);
+  function locPos(p) {                                                             // degrees of visual angle; +y is up
+    const R = nAns(p), out = [{ x: 0, y: 0, name: 'centre' }, ...QUAD];
+    for (let r = 0; r < R; r++) out.push({ x: (r - (R - 1) / 2) * (R > 3 ? 5.4 : 6.6), y: -12.6, name: 'report “' + QUESTIONS[p.question].answers[r] + '”' });
+    return out;
+  }
+  const ecc = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const eccTable = () => { const L = [{ x: 0, y: 0 }, ...QUAD]; return L.map(l => QUAD.map(q => ecc(l, q))); };
+  const ECC = eccTable();
+
+  /* ── Model 1: likelihood slices ── */
+  const cache = new Map();
+  const key = p => [p.a0, p.falloff, p.MAR0, p.E2, p.delta, p.beta, p.c, p.question, p.periphery].join('|');
+  function slices(pp) {
+    const p = P(pp), k = key(p); if (cache.has(k)) return cache.get(k);
+    const R = nAns(p), ans = SCENES.map(QUESTIONS[p.question].of);
+    const NO = 5 * NV + 2 * R, Z = 5 * NV + R * (Math.exp(p.c) + Math.exp(-2 * p.c)), lnZ = Math.log(Z);
+    const A = [], C = [], rel = [];
+    for (let loc = 0; loc < 5; loc++) {
+      const a = ECC[loc].map(E => reliability(E, p)); rel.push(a);
+      const M = Array.from({ length: NV }, () => new Array(NS));
+      for (let v = 0; v < NV; v++) for (let s = 0; s < NS; s++) {
+        let pr = 1; for (let q = 0; q < 4; q++) { const seen = (v >> (2 * q)) & 3; pr *= seen === SCENES[s].objects[q] ? a[q] : (1 - a[q]) / 3; }
+        M[v][s] = pr;
+      }
+      A.push(M); C.push(new Array(NV).fill(1 / Z));
+    }
+    for (let r = 0; r < R; r++) {
+      A.push([ans.map(x => (x === r ? 1 : 0)), ans.map(x => (x === r ? 0 : 1))]);     // row 0 "right", row 1 "wrong"
+      C.push([Math.exp(p.c) / Z, Math.exp(-2 * p.c) / Z]);
+    }
+    const out = { p, A, C, rel, ans, R, NO, lnZ, NU: 5 + R };
+    if (cache.size > 40) cache.clear(); cache.set(k, out); return out;
+  }
+  const viewsOf = v => [0, 1, 2, 3].map(q => (v >> (2 * q)) & 3);
+  const prior = () => new Array(NS).fill(1 / NS);
+  const answerPosterior = (q, pp) => { const S = slices(pp), out = new Array(S.R).fill(0); q.forEach((x, s) => { out[S.ans[s]] += x; }); return out; };
+  const actionName = (u, pp) => locPos(P(pp))[u].name;
+
+  /* Expected free energy of each action, one step ahead: G = risk + ambiguity = −epistemic − pragmatic.
+     evaluateRef calls AIF.efe directly. evaluate is the same sum built from the same AIF primitives, with the
+     entropy of each column of A (which does not depend on beliefs) computed once per slice; the test checks
+     that the two agree to rounding error. */
+  function evaluateRef(q, pp) {
+    const S = slices(pp);
+    return S.A.map((A, u) => { const e = AIF.efe(q, A, S.C[u]); e.u = u; e.report = u >= 5; return e; });
+  }
+  function evaluate(q, pp) {
+    const S = slices(pp);
+    if (!S.H) S.H = S.A.map(A => A[0].map((_, s) => AIF.entropy(AIF.col(A, s))));
+    return S.A.map((A, u) => {
+      const qo = AIF.matVec(A, q), risk = AIF.kl(qo, S.C[u]), ambiguity = AIF.dot(q, S.H[u]);
+      const epistemic = AIF.entropy(qo) - ambiguity, pragmatic = AIF.sum(qo.map((x, o) => AIF.xlogy(x, S.C[u][o])));
+      return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo, u, report: u >= 5 };
+    });
+  }
+  /* Brute-force mutual information between the outcome of action u and (i) the scene, (ii) the answer. For the test and the read-out. */
+  function mutualInformation(q, u, pp) {
+    const S = slices(pp), A = S.A[u]; let Is = 0, Ia = 0;
+    const pa = answerPosterior(q, pp);
+    for (let o = 0; o < A.length; o++) {
+      let po = 0; const poa = new Array(S.R).fill(0);
+      for (let s = 0; s < NS; s++) { const j = A[o][s] * q[s]; po += j; poa[S.ans[s]] += j; }
+      if (po === 0) continue;
+      for (let s = 0; s < NS; s++) { const j = A[o][s] * q[s]; if (j > 0) Is += j * Math.log(j / (po * q[s])); }
+      for (let a = 0; a < S.R; a++) if (poa[a] > 0) Ia += poa[a] * Math.log(poa[a] / (po * pa[a]));
+    }
+    return { scene: Is, answer: Ia };
+  }
+  const argmins = (v, idx) => { let m = Infinity; idx.forEach(i => { if (v[i] < m) m = v[i]; }); return idx.filter(i => v[i] <= m + 1e-9); };
+  /* mode 'full': lowest G.  'pragmatic': epistemic term removed, G = −pragmatic.  'random': a random saccade, but report when the full G says so. */
+  function choose(ev, mode, loc, rnd) {
+    const all = ev.map((_, i) => i), pick = a => a[Math.floor(rnd() * a.length)];
+    if (mode === 'pragmatic') return pick(argmins(ev.map(e => -e.pragmatic), all));
+    const best = argmins(ev.map(e => e.G), all);
+    if (mode === 'random') { if (best[0] >= 5) return pick(best); return pick([0, 1, 2, 3, 4].filter(i => i !== loc)); }
+    return pick(best);
+  }
+  function observe(tr, loc) {                                      // sample an outcome at location loc from the true scene; update beliefs exactly
+    const S = slices(tr.p), A = S.A[loc], o = AIF.sample(AIF.col(A, tr.scene), tr.rnd);
+    const b = AIF.bayes(tr.q, A, o), f = AIF.vfe(b.posterior, tr.q, A, o);
+    const before = tr.q; tr.q = b.posterior; tr.loc = loc;
+    return { o, F: f.F, complexity: f.complexity, accuracy: f.accuracy, surprise: b.surprise, before, after: tr.q };
+  }
+  function newTrial(seed, pp, opts = {}) {
+    const p = P(pp), rnd = AIF.rng(seed);
+    const scene = opts.scene != null ? opts.scene : Math.floor(rnd() * NS);
+    const tr = { p, seed, rnd, scene, mode: opts.mode || 'full', q: prior(), loc: 0, t: 0, looks: 0, done: false, reported: null, correct: null, timedOut: false, log: [] };
+    const ob = observe(tr, 0);
+    tr.log.push({ u: 0, loc: 0, views: viewsOf(ob.o), fovea: null, ob, ev: null });
+    tr.ev = evaluate(tr.q, p);
+    return tr;
+  }
+  function step(tr, forced) {                                       // one action; `forced` lets a caller (the visitor) choose it
+    if (tr.done) return null;
+    const S = slices(tr.p), ev = tr.ev, u = forced != null ? forced : choose(ev, tr.mode, tr.loc, tr.rnd);
+    const from = tr.loc, ob = observe(tr, u); tr.t++;
+    const e = { u, from, loc: u, ev, chosen: ev[u], ob };
+    if (u >= 5) { tr.done = true; tr.reported = u - 5; tr.correct = ob.o === 0; e.report = tr.reported; e.correct = tr.correct; }
+    else { tr.looks++; e.views = viewsOf(ob.o); e.fovea = u >= 1 ? e.views[u - 1] : null; }
+    tr.ev = evaluate(tr.q, tr.p);
+    if (!tr.done && tr.t >= tr.p.T) { tr.done = true; tr.timedOut = true; tr.correct = false; }
+    tr.log.push(e); return e;
+  }
+  function run(seed, pp, opts) { const tr = newTrial(seed, pp, opts); while (!tr.done) step(tr); return tr; }
+  function batch(n, seed0, pp, mode, scene) {
+    let right = 0, looks = 0, timeouts = 0, maxLooks = 0, reports = 0, looksRep = 0;
+    for (let i = 0; i < n; i++) { const tr = run(seed0 + i, pp, { mode, scene }); right += tr.correct ? 1 : 0; looks += tr.looks; maxLooks = Math.max(maxLooks, tr.looks);
+      if (tr.timedOut) timeouts++; else { reports++; looksRep += tr.looks; } }
+    return { n, accuracy: right / n, meanLooks: looks / n, meanLooksReported: reports ? looksRep / reports : NaN, timeouts: timeouts / n, maxLooks };
+  }
+
+  /* The complete model, written out: A[o][s], B[u][s'][s], C[o], D[s]. Used by the test to check the slices. */
+  function buildFull(pp) {
+    const p = P(pp), S = slices(p), NL = S.NU, Ns = NL * NS, No = S.NO;
+    const A = Array.from({ length: No }, () => new Array(Ns).fill(0)), C = new Array(No).fill(0);
+    for (let loc = 0; loc < NL; loc++) {
+      const off = loc < 5 ? loc * NV : 5 * NV + (loc - 5) * 2, M = S.A[loc];
+      for (let o = 0; o < M.length; o++) { C[off + o] = S.C[loc][o]; for (let s = 0; s < NS; s++) A[off + o][loc * NS + s] = M[o][s]; }
+    }
+    const B = []; for (let u = 0; u < NL; u++) { const M = Array.from({ length: Ns }, () => new Array(Ns).fill(0));
+      for (let loc = 0; loc < NL; loc++) for (let s = 0; s < NS; s++) M[(loc >= 5 ? loc : u) * NS + s][loc * NS + s] = 1;       // a report location is absorbing
+      B.push(M); }
+    const D = new Array(Ns).fill(0); for (let s = 0; s < NS; s++) D[s] = 1 / NS;                                                // starts at the centre, scene unknown
+    return { A, B, C, D, Ns, No, NL, state: (loc, s) => loc * NS + s, outcome: (loc, o) => (loc < 5 ? loc * NV : 5 * NV + (loc - 5) * 2) + o };
+  }
+
+  /* ── Saccade kinematics. Duration grows linearly with amplitude, D = D0 + k·A (typical values 21 ms and 2.2 ms/deg;
+     Carpenter 1988), one face of the "main sequence" (Bahill, Clark & Stark 1975). The position profile is a smooth
+     minimum-jerk curve, an illustrative choice; its peak velocity is 1.875·A/D. ── */
+  const SACC = { D0: 21, k: 2.2 };
+  const saccade = A => { const D = SACC.D0 + SACC.k * A; return { amplitude: A, duration: D, peak: A > 0 ? 1.875 * A / (D / 1000) : 0 }; };
+  const saccadePos = u => { const x = Math.min(1, Math.max(0, u)); return x * x * x * (10 - 15 * x + 6 * x * x); };
+  /* ── Pupil diameter in mm against luminance L in cd/m²: Moon & Spencer (1944), as given by Watson & Yellott (2012). ── */
+  const pupil = L => 4.9 - 3 * Math.tanh(0.4 * Math.log10(L));
+  /* ── Blur drawn on the scene. The objects are drawn larger than life so that a visitor can see them: their telling
+     detail (δ arcmin) is DETAIL_PX pixels wide. The sharp window is enlarged with them, to WINDOW degrees (the drawn
+     half-width of one object). Beyond the window the blur added relative to the fovea, in the same pixels, is
+     b(E) = DETAIL_PX·(MAR(E − WINDOW) − MAR0)/δ, and the image-pyramid level is log2(max(1, b)). ── */
+  const DETAIL_PX = 14, WINDOW = 2.5;
+  const blurPx = (E, pp) => { const p = P(pp); return DETAIL_PX * (mar(Math.max(0, E - WINDOW), p) - p.MAR0) / p.delta; };
+  const blurLevel = (E, pp) => Math.log2(Math.max(1, blurPx(E, pp)));
+  const eccForLevel = (l, pp) => { const p = P(pp); if (p.falloff <= 0) return Infinity; return WINDOW + (Math.pow(2, l) * p.delta / DETAIL_PX) * p.E2 / (p.MAR0 * p.falloff); };
+
+  return { OBJ, QUAD, CATEGORY, SCENES, QUESTIONS, DEFAULTS, NS, NV, params: P, mar, reliability, locPos, ecc, ECC, slices, viewsOf, prior, answerPosterior, actionName,
+    evaluate, evaluateRef, mutualInformation, choose, newTrial, step, run, batch, buildFull, SACC, saccade, saccadePos, pupil, DETAIL_PX, WINDOW, blurPx, blurLevel, eccForLevel };
+})();
+if (typeof window !== 'undefined') { window.AIF = AIF; window.EYE = EYE; }
+if (typeof module !== 'undefined') module.exports = { AIF, EYE };
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from EYE (the model block). */
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const cv = $('view'), ctx = cv.getContext('2d'), stage = $('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK = '#efe6cf', BLUE = '#8fc1ea', GREEN = '#8fd0b2', RED = '#f08462', GOLD = '#e2c165', STAGE = '#0d0f12';
+const SLOW = 12;                    // saccades are drawn this many times slower than life
+const DWELL = 1.05, FEEDBACK = 2.6; // seconds of display time per fixation and after a report (settings of the display)
+const IRIS_MM = 11.8;               // drawn iris diameter, a typical value
+const fmt = (x, d = 2) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d);
+const pct = x => Math.round(100 * x) + '%';
+
+const V = { mode: 'agent', policy: 'full', map: true, playing: !reduce, params: { a0: 1, falloff: 1, question: 0 }, seed: 11, tr: null,
+  phase: 'fix', tPhase: 0, gaze: { x: 0, y: 0 }, from: { x: 0, y: 0 }, to: { x: 0, y: 0 }, sacc: null, lastSacc: null, pending: null,
+  path: [], lum: 100, mel: 0.2, pupil: 0, reveal: false, dirty: true, youRegion: 0, youDone: false, batchKey: '', batchRun: 0 };
+const pr = () => Object.assign({}, V.params, V.mode === 'you' ? { T: 999 } : {});
+const pos = () => EYE.locPos(EYE.params(pr()));
+const Q = () => EYE.QUESTIONS[V.params.question];
+
+/* ───────────── layout ───────────── */
+let L = null, dpr = 1;
+function layout() {
+  const w = stage.clientWidth || 800, narrow = w < 700;
+  dpr = Math.min(narrow ? 1.5 : 2, window.devicePixelRatio || 1) * (V.lowQ ? 0.75 : 1);
+  const W = narrow ? 800 : 1280, H = narrow ? 1420 : 800;
+  const scale = Math.max(0.5, Math.min(2, (w * dpr) / W));
+  cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+  L = narrow ? { narrow, W, H, scale, eye: { cx: 370, cy: 262, R: 205, x: 0, y: 0, w: 800, h: 520 }, sc: { x: 60, y: 540, side: 680 }, f: Math.max(1.5, Math.min(1.9, 620 / w)) }
+             : { narrow, W, H, scale, eye: { cx: 275, cy: 385, R: 232, x: 0, y: 0, w: 620, h: 800 }, sc: { x: 664, y: 34, side: 580 }, f: Math.max(1, Math.min(1.5, 1000 / w)) };
+  L.ppd = L.sc.side / 20; L.scx = L.sc.x + L.sc.side / 2; L.scy = L.sc.y + L.sc.side / 2;
+  V.dirty = true;
+}
+const sx = d => L.scx + d * L.ppd, sy = d => L.scy - d * L.ppd;
+
+/* ───────────── the scene picture: fine line drawings, so that detail is what tells the objects apart ───────────── */
+const S = 640, sharp = document.createElement('canvas'); sharp.width = sharp.height = S;
+const seen = document.createElement('canvas'); seen.width = seen.height = S;
+const tmp = document.createElement('canvas'); tmp.width = tmp.height = S;
+let pyramid = [], seenKey = '';
+function tufts(c, r, y0) { c.lineWidth = 1.5; for (let i = 0; i < 22; i++) { const x = 26 + r() * 268, h = 7 + r() * 13, y = y0 + r() * 34; c.beginPath(); for (let k = -1; k <= 1; k++) { c.moveTo(x + k * 3, y); c.quadraticCurveTo(x + k * 4, y - h * 0.6, x + k * 7 + (r() - 0.5) * 4, y - h); } c.stroke(); } }
+function ground(c, r) { c.lineWidth = 2; c.beginPath(); c.moveTo(22, 246); for (let x = 22; x <= 298; x += 23) c.quadraticCurveTo(x + 11, 246 + (r() - 0.5) * 7, x + 23, 246 + (r() - 0.5) * 3); c.stroke(); tufts(c, r, 262);
+  c.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const x = 30 + r() * 260, y = 40 + r() * 190; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 3 + r() * 3, y + (r() - 0.5) * 2); c.stroke(); } }
+function hatch(c, r, cx, cy, rx, ry, n, ang) { c.lineWidth = 1.2; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()), x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d, l = 5 + r() * 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang) * l, y + Math.sin(ang) * l); c.stroke(); } }
+function drawNothing(c, r) { c.lineWidth = 2; c.beginPath(); c.ellipse(118, 232, 30, 15, -0.1, Math.PI, 0); c.stroke(); c.beginPath(); c.ellipse(205, 236, 20, 10, 0.1, Math.PI, 0); c.stroke(); hatch(c, r, 118, 226, 22, 7, 14, 0.5);
+  c.lineWidth = 1.6; for (let i = 0; i < 9; i++) { const x = 70 + r() * 180, y = 120 + r() * 80; c.beginPath(); c.moveTo(x, 246); c.quadraticCurveTo(x + (r() - 0.5) * 30, (y + 246) / 2, x + (r() - 0.5) * 36, y); c.stroke(); c.beginPath(); c.ellipse(x + (r() - 0.5) * 8, y + 12, 7, 3, r() * 3, 0, 6.3); c.stroke(); } }
+function drawSeeds(c, r) { for (let i = 0; i < 19; i++) { const a = r() * 6.283, d = Math.sqrt(r()), x = 160 + Math.cos(a) * 88 * d, y = 178 + Math.sin(a) * 56 * d, t = r() * 6.283, l = 15 + r() * 6;
+    c.save(); c.translate(x, y); c.rotate(t); c.lineWidth = 2; c.beginPath(); c.moveTo(-l, 0); c.quadraticCurveTo(-l * 0.2, -l * 0.62, l, 0); c.quadraticCurveTo(-l * 0.2, l * 0.62, -l, 0); c.globalAlpha = 0.16; c.fill(); c.globalAlpha = 1; c.stroke();
+    c.lineWidth = 1.1; c.beginPath(); c.moveTo(-l * 0.8, 0); c.quadraticCurveTo(0, -l * 0.2, l * 0.8, 0); c.moveTo(-l * 0.8, 0); c.quadraticCurveTo(0, l * 0.2, l * 0.8, 0); c.stroke(); c.restore(); } }
+function drawBird(c, r) {
+  c.lineWidth = 2.2; c.beginPath(); c.moveTo(34, 214); c.bezierCurveTo(100, 196, 190, 224, 292, 200); c.stroke(); c.lineWidth = 1.5; c.beginPath(); c.moveTo(236, 208); c.quadraticCurveTo(256, 186, 276, 180); c.moveTo(80, 206); c.quadraticCurveTo(66, 190, 50, 190); c.stroke();
+  c.lineWidth = 2.2; c.save(); c.translate(150, 150); c.rotate(-0.42); c.beginPath(); c.ellipse(0, 0, 64, 44, 0, 0, 6.3); c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1; c.stroke(); c.restore();
+  c.beginPath(); c.arc(203, 100, 27, 0, 6.3); c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1; c.stroke();
+  c.beginPath(); c.moveTo(228, 92); c.lineTo(254, 101); c.lineTo(229, 108); c.stroke();
+  c.beginPath(); c.arc(211, 94, 4, 0, 6.3); c.fill(); c.lineWidth = 1.1; c.beginPath(); c.arc(211, 94, 7.5, 0, 6.3); c.stroke();
+  c.lineWidth = 1.8; c.beginPath(); c.moveTo(168, 122); c.bezierCurveTo(132, 116, 96, 142, 84, 186); c.bezierCurveTo(118, 180, 150, 160, 168, 122); c.stroke();
+  c.lineWidth = 1.2; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(158 - i * 9, 128 + i * 4); c.quadraticCurveTo(128 - i * 8, 146 + i * 3, 96 + i * 3, 180 - i * 2); c.stroke(); }
+  c.lineWidth = 1.8; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(98, 176); c.lineTo(38 + i * 6, 196 + i * 9); c.stroke(); }
+  c.lineWidth = 1.6; c.beginPath(); c.moveTo(150, 190); c.lineTo(146, 208); c.moveTo(170, 184); c.lineTo(170, 205); c.moveTo(146, 208); c.lineTo(136, 213); c.moveTo(146, 208); c.lineTo(156, 213); c.moveTo(170, 205); c.lineTo(160, 211); c.moveTo(170, 205); c.lineTo(181, 210); c.stroke();
+  c.save(); c.translate(180, 150); hatch(c, r, 0, 0, 22, 26, 26, 1.2); c.restore();
+}
+function drawCat(c, r) {
+  c.lineWidth = 2.2; c.beginPath(); c.moveTo(108, 246); c.bezierCurveTo(100, 196, 118, 158, 136, 146); c.lineTo(186, 146); c.bezierCurveTo(206, 160, 222, 198, 212, 246); c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1; c.stroke();
+  c.beginPath(); c.moveTo(212, 238); c.bezierCurveTo(254, 240, 268, 206, 248, 190); c.bezierCurveTo(240, 184, 232, 192, 238, 200); c.stroke();
+  c.beginPath(); c.ellipse(160, 108, 45, 40, 0, 0, 6.3); c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1; c.stroke();
+  c.beginPath(); c.moveTo(122, 88); c.lineTo(116, 46); c.lineTo(148, 70); c.moveTo(198, 88); c.lineTo(204, 46); c.lineTo(172, 70); c.stroke();
+  c.lineWidth = 1.2; c.beginPath(); c.moveTo(124, 76); c.lineTo(122, 58); c.lineTo(136, 69); c.moveTo(196, 76); c.lineTo(198, 58); c.lineTo(184, 69); c.stroke();
+  c.lineWidth = 1.6; for (const ex of [143, 177]) { c.beginPath(); c.moveTo(ex - 11, 104); c.quadraticCurveTo(ex, 94, ex + 11, 104); c.quadraticCurveTo(ex, 113, ex - 11, 104); c.stroke(); c.beginPath(); c.ellipse(ex, 104, 2, 5.5, 0, 0, 6.3); c.fill(); }
+  c.beginPath(); c.moveTo(155, 119); c.lineTo(165, 119); c.lineTo(160, 125); c.closePath(); c.fill(); c.beginPath(); c.moveTo(160, 125); c.quadraticCurveTo(160, 133, 151, 133); c.moveTo(160, 125); c.quadraticCurveTo(160, 133, 169, 133); c.stroke();
+  c.lineWidth = 1.1; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(142, 124 + i * 3); c.lineTo(98, 120 + i * 10); c.moveTo(178, 124 + i * 3); c.lineTo(222, 120 + i * 10); c.stroke(); }
+  c.lineWidth = 1.4; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(160 + i * 9, 72); c.lineTo(160 + i * 7, 86); c.stroke(); }
+  for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(118 - i, 176 + i * 15); c.quadraticCurveTo(130, 172 + i * 15, 140, 180 + i * 15); c.moveTo(202 + i, 176 + i * 15); c.quadraticCurveTo(190, 172 + i * 15, 180, 180 + i * 15); c.stroke(); }
+  c.lineWidth = 1.8; c.beginPath(); c.moveTo(146, 246); c.lineTo(146, 196); c.moveTo(174, 246); c.lineTo(174, 196); c.moveTo(136, 246); c.quadraticCurveTo(146, 236, 156, 246); c.moveTo(164, 246); c.quadraticCurveTo(174, 236, 184, 246); c.stroke();
+}
+function buildScene(scene) {
+  const c = sharp.getContext('2d'), r = AIF.rng(4711 + scene * 97);
+  c.fillStyle = '#10161a'; c.fillRect(0, 0, S, S);
+  for (let q = 0; q < 4; q++) { const ox = (q % 2) * 320, oy = (q >> 1) * 320;
+    c.save(); c.translate(ox, oy); c.fillStyle = '#18222a'; c.fillRect(7, 7, 306, 306); c.strokeStyle = 'rgba(239,230,207,.20)'; c.lineWidth = 1; c.strokeRect(7.5, 7.5, 305, 305);
+    c.beginPath(); c.rect(10, 10, 300, 300); c.clip(); c.strokeStyle = INK; c.fillStyle = INK; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.translate(0, 6); ground(c, r); [drawNothing, drawSeeds, drawBird, drawCat][EYE.SCENES[scene].objects[q]](c, r); c.restore(); }
+  pyramid = [sharp]; let n = S;
+  while (n > 10) { n = n / 2; const m = document.createElement('canvas'); m.width = m.height = n; const k = m.getContext('2d'); k.imageSmoothingEnabled = true; k.imageSmoothingQuality = 'high'; k.drawImage(pyramid[pyramid.length - 1], 0, 0, n, n); pyramid.push(m); }
+  seenKey = '';
+}
+/* Foveated view from an image pyramid: level l (each level halves the resolution) is laid over the picture beyond the
+   eccentricity at which the model's blur reaches 2^l pixels, with a linear cross-fade between neighbouring levels. */
+function composeSeen() {
+  const p = EYE.params(pr()), k = [V.gaze.x.toFixed(2), V.gaze.y.toFixed(2), p.falloff, V.reveal, V.tr.scene].join('|');
+  if (k === seenKey) return; seenKey = k;
+  const c = seen.getContext('2d'); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(sharp, 0, 0);
+  if (V.reveal || p.falloff <= 0) return;
+  const px = S / 20, gx = S / 2 + V.gaze.x * px, gy = S / 2 - V.gaze.y * px, t = tmp.getContext('2d');
+  for (let l = 1; l < pyramid.length; l++) {
+    const r0 = EYE.eccForLevel(l - 1, p) * px, r1 = EYE.eccForLevel(l, p) * px; if (r0 > S * 1.5) break;
+    t.globalCompositeOperation = 'source-over'; t.imageSmoothingEnabled = true; t.imageSmoothingQuality = 'high'; t.clearRect(0, 0, S, S); t.drawImage(pyramid[l], 0, 0, S, S);
+    const g = t.createRadialGradient(gx, gy, Math.max(0.01, r0), gx, gy, r1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    t.globalCompositeOperation = 'destination-in'; t.fillStyle = g; t.fillRect(0, 0, S, S);
+    c.drawImage(tmp, 0, 0);
+  }
+}
+
+/* ───────────── the eye ───────────── */
+const irisTex = document.createElement('canvas'); irisTex.width = irisTex.height = 420; let irisKey = '';
+const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t), rgb = (c, a = 1) => `rgba(${c.map(x => Math.round(Math.max(0, Math.min(255, x)))).join(',')},${a})`;
+function irisColour(m) { const st = [[0, [122, 164, 198]], [0.22, [118, 152, 158]], [0.42, [130, 132, 84]], [0.62, [138, 96, 48]], [0.82, [96, 58, 30]], [1, [54, 32, 20]]];
+  for (let i = 1; i < st.length; i++) if (m <= st[i][0]) return mix(st[i - 1][1], st[i][1], (m - st[i - 1][0]) / (st[i][0] - st[i - 1][0])); return st[5][1]; }
+function buildIris(m, rp) {
+  const key = m.toFixed(3) + '|' + rp.toFixed(3); if (key === irisKey) return; irisKey = key;
+  const T = irisTex.width, c = irisTex.getContext('2d'), R = T / 2 - 4, r = AIF.rng(2024), base = irisColour(m), warm = mix(base, [196, 150, 78], 0.45 * (1 - 0.5 * m)), dark = mix(base, [14, 18, 24], 0.55);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, T, T); c.translate(T / 2, T / 2);
+  const rP = rp * R, rC = (rp + 0.30 * (1 - rp)) * R;
+  let g = c.createRadialGradient(0, 0, rP, 0, 0, R); g.addColorStop(0, rgb(warm)); g.addColorStop(Math.min(0.5, (rC - rP) / (R - rP) + 0.05), rgb(mix(warm, base, 0.8))); g.addColorStop(0.8, rgb(mix(base, dark, 0.25))); g.addColorStop(1, rgb(dark));
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 6.3); c.fill();
+  c.save(); c.beginPath(); c.arc(0, 0, R, 0, 6.3); c.clip(); c.lineCap = 'round';
+  const fa = 0.42 * (1 - 0.45 * m);
+  for (let i = 0; i < 620; i++) { const a = r() * 6.2832, w = (r() - 0.5) * 0.09, w2 = (r() - 0.5) * 0.07, li = r(), col = li > 0.45 ? mix(base, [236, 240, 236], 0.25 + 0.5 * r()) : mix(base, [10, 14, 20], 0.3 + 0.5 * r());
+    const r0 = rC * (0.94 + 0.2 * r()), r1 = R * (0.7 + 0.3 * r()), rm = (r0 + r1) / 2;
+    c.strokeStyle = rgb(col, fa * (0.5 + 0.5 * r())); c.lineWidth = 0.5 + r() * 1.5; c.beginPath(); c.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); c.quadraticCurveTo(Math.cos(a + w) * rm, Math.sin(a + w) * rm, Math.cos(a + w2) * r1, Math.sin(a + w2) * r1); c.stroke(); }
+  for (let i = 0; i < 300; i++) { const a = r() * 6.2832, col = r() > 0.4 ? mix(warm, [244, 236, 214], 0.2 + 0.4 * r()) : mix(warm, [20, 14, 10], 0.3 + 0.4 * r());
+    c.strokeStyle = rgb(col, fa * 0.9); c.lineWidth = 0.5 + r() * 0.9; c.beginPath(); c.moveTo(Math.cos(a) * rP, Math.sin(a) * rP); const e = rC * (0.9 + 0.14 * r()), w = (r() - 0.5) * 0.05; c.lineTo(Math.cos(a + w) * e, Math.sin(a + w) * e); c.stroke(); }
+  for (let i = 0; i < 18; i++) { const a = (i + r() * 0.7) / 18 * 6.2832, rr = rC * (1.08 + 0.3 * r()), len = (R - rC) * (0.12 + 0.2 * r()), wd = len * (0.22 + 0.2 * r());
+    c.save(); c.rotate(a); c.translate(rr + len, 0); c.fillStyle = rgb(mix(base, [8, 10, 14], 0.62), 0.5); c.beginPath(); c.moveTo(-len, 0); c.quadraticCurveTo(0, -wd, len, 0); c.quadraticCurveTo(0, wd, -len, 0); c.fill(); c.restore(); }
+  c.strokeStyle = rgb(mix(warm, [250, 240, 214], 0.5), 0.5 * (1 - 0.4 * m)); c.lineWidth = 1.6; c.beginPath();
+  for (let i = 0; i <= 90; i++) { const a = i / 90 * 6.2832, rr = rC * (1 + 0.07 * Math.sin(i * 1.9) + 0.05 * (r() - 0.5) * (i < 90 ? 1 : 0)); if (i === 0) c.moveTo(rr, 0); else c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.stroke();
+  c.strokeStyle = rgb([8, 10, 14], 0.16); c.lineWidth = 1.4; for (let i = 0; i < 5; i++) { const a = r() * 6.2832, rr = R * (0.72 + 0.05 * i); c.beginPath(); c.arc(0, 0, rr, a, a + 1.2 + r() * 1.6); c.stroke(); }
+  g = c.createRadialGradient(0, 0, R * 0.74, 0, 0, R); g.addColorStop(0, 'rgba(12,16,22,0)'); g.addColorStop(0.75, 'rgba(12,16,22,.55)'); g.addColorStop(1, 'rgba(12,16,22,.9)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 6.3); c.fill();
+  c.restore();
+  g = c.createRadialGradient(0, 0, R * 0.93, 0, 0, R + 3); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = g; c.beginPath(); c.arc(0, 0, R + 6, 0, 6.3); c.fill(); c.globalCompositeOperation = 'source-over';
+  c.strokeStyle = rgb([44, 24, 14], 0.9); c.lineWidth = 3; c.beginPath(); c.arc(0, 0, rP + 0.5, 0, 6.3); c.stroke();
+  g = c.createRadialGradient(0, 0, rP * 0.9, 0, 0, rP + 1.5); g.addColorStop(0, '#040405'); g.addColorStop(1, 'rgba(4,4,5,0)'); c.fillStyle = '#040405'; c.beginPath(); c.arc(0, 0, rP * 0.92, 0, 6.3); c.fill(); c.fillStyle = g; c.beginPath(); c.arc(0, 0, rP + 1.5, 0, 6.3); c.fill();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+const vessels = document.createElement('canvas'); vessels.width = vessels.height = 512;
+(function buildVessels() { const c = vessels.getContext('2d'), r = AIF.rng(99); c.lineCap = 'round';
+  const branch = (x, y, a, w, n) => { if (n <= 0 || w < 0.25) return; const len = 18 + r() * 26; let px = x, py = y; c.beginPath(); c.moveTo(x, y);
+    for (let i = 0; i < 4; i++) { a += (r() - 0.5) * 0.7; px += Math.cos(a) * len / 4; py += Math.sin(a) * len / 4; c.lineTo(px, py); }
+    c.strokeStyle = `rgba(${150 + r() * 40 | 0},${36 + r() * 24 | 0},${40 + r() * 20 | 0},${0.22 + 0.25 * Math.min(1, w)})`; c.lineWidth = w; c.stroke();
+    branch(px, py, a + (r() - 0.5) * 0.5, w * 0.82, n - 1); if (r() < 0.5) branch(px, py, a + (r() < 0.5 ? 0.7 : -0.7), w * 0.6, n - 2); };
+  for (let i = 0; i < 9; i++) branch(8 + r() * 30, 150 + r() * 220, (r() - 0.5) * 0.9, 0.7 + r() * 0.9, 6);
+  for (let i = 0; i < 11; i++) branch(504 - r() * 30, 140 + r() * 240, Math.PI + (r() - 0.5) * 0.9, 0.7 + r() * 1.0, 6);
+  for (let i = 0; i < 5; i++) branch(130 + r() * 250, 500, -Math.PI / 2 + (r() - 0.5), 0.5 + r() * 0.5, 4);
+})();
+const softC = document.createElement('canvas');
+const YAW0 = 30;                                         // the eye is seen from 30° to one side of the line to the scene's centre
+const LASH = (() => { const r = AIF.rng(5), up = [], lo = []; for (let i = 0; i < 64; i++) up.push({ t: 0.03 + 0.93 * (i + r() * 0.8) / 64, l: 0.8 + r() * 0.45, c: (r() - 0.5) * 0.5, w: 0.7 + r() * 0.6 }); for (let i = 0; i < 34; i++) lo.push({ t: 0.06 + 0.78 * (i + r() * 0.8) / 34, l: 0.7 + r() * 0.6, c: (r() - 0.5) * 0.6, w: 0.6 + r() * 0.5 }); return { up, lo }; })();
+const bez = (p, t) => { const u = 1 - t; return { x: u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], y: u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7] }; };
+const bezT = (p, t) => { const u = 1 - t; return { x: 3 * u * u * (p[2] - p[0]) + 6 * u * t * (p[4] - p[2]) + 3 * t * t * (p[6] - p[4]), y: 3 * u * u * (p[3] - p[1]) + 6 * u * t * (p[5] - p[3]) + 3 * t * t * (p[7] - p[5]) }; };
+function drawEye() {
+  const E = L.eye, R = E.R, cx = E.cx, cy = E.cy, c = ctx, D2R = Math.PI / 180;
+  const yaw = (YAW0 + V.gaze.x) * D2R, pit = V.gaze.y * D2R, vx = Math.sin(yaw) * Math.cos(pit), vy = Math.sin(pit), vz = Math.cos(yaw) * Math.cos(pit);
+  const vx0 = Math.sin(YAW0 * D2R), d = 0.84, ri = 0.47 * R, ix = cx + d * vx * R, iy = cy - d * vy * R;
+  const lum = Math.max(0, Math.min(1, (Math.log10(V.lum) + 1) / 5)), light = 0.62 + 0.38 * lum;
+  /* lid curves: lateral canthus on the left, medial canthus with the caruncle on the right; the lids follow vertical gaze */
+  const lift = -vy * d * R, P = (x, y) => [cx + x * R, cy + y * R];
+  const A0 = P(-1.0, 0.05), B0 = P(1.17, 0.21);
+  const up = [...A0, cx - 0.62 * R, cy - 0.6 * R + 0.55 * lift, cx + 0.56 * R, cy - 0.66 * R + 0.55 * lift, ...B0];
+  const lo = [...A0, cx - 0.46 * R, cy + 0.58 * R + 0.25 * lift, cx + 0.7 * R, cy + 0.56 * R + 0.25 * lift, ...B0];
+  const sk = a => rgb(a.map(x => x * light));
+  /* skin and the soft modelling of the lids, painted small and enlarged so that every edge is soft */
+  const q = 6, sw = Math.ceil(E.w / q), sh = Math.ceil(E.h / q); if (softC.width !== sw || softC.height !== sh) { softC.width = sw; softC.height = sh; }
+  const s2 = softC.getContext('2d'); s2.setTransform(1 / q, 0, 0, 1 / q, -E.x / q, -E.y / q); s2.lineCap = 'round';
+  let g = s2.createRadialGradient(cx - 0.3 * R, cy - 0.45 * R, 0.1 * R, cx + 0.05 * R, cy, 2.15 * R);
+  g.addColorStop(0, sk([232, 186, 158])); g.addColorStop(0.28, sk([204, 152, 126])); g.addColorStop(0.55, sk([138, 94, 76])); g.addColorStop(0.8, 'rgb(44,30,27)'); g.addColorStop(1, STAGE);
+  s2.fillStyle = g; s2.fillRect(E.x, E.y, E.w, E.h);
+  const scurve = (k, p, dy = 0) => { k.beginPath(); k.moveTo(p[0], p[1] + dy); k.bezierCurveTo(p[2], p[3] + dy, p[4], p[5] + dy, p[6], p[7] + dy); };
+  const softStroke = (k, p, w, a, col = '34,14,10', n = 7) => { for (let i = 0; i < n; i++) { k.strokeStyle = `rgba(${col},${a / n * 1.6})`; k.lineWidth = w * R * (1 - i / n); scurve(k, p); k.stroke(); } };
+  const crease = [up[0] - 0.06 * R, up[1] - 0.1 * R, up[2] - 0.02 * R, up[3] - 0.3 * R, up[4], up[5] - 0.3 * R, up[6] + 0.02 * R, up[7] - 0.2 * R];
+  const browSh = [up[0] - 0.2 * R, up[1] - 0.5 * R, up[2], up[3] - 0.72 * R, up[4], up[5] - 0.7 * R, up[6] + 0.1 * R, up[7] - 0.5 * R];
+  softStroke(s2, browSh, 0.5, 0.2); softStroke(s2, crease, 0.2, 0.42); softStroke(s2, crease, 0.06, 0.4);
+  softStroke(s2, [up[0], up[1] - 0.04 * R, up[2], up[3] - 0.12 * R, up[4], up[5] - 0.12 * R, up[6], up[7] - 0.08 * R], 0.13, 0.16 * light, '255,226,204');
+  softStroke(s2, [lo[0] + 0.1 * R, lo[1] + 0.22 * R, lo[2], lo[3] + 0.34 * R, lo[4], lo[5] + 0.34 * R, lo[6] - 0.06 * R, lo[7] + 0.2 * R], 0.3, 0.2);
+  softStroke(s2, [lo[0], lo[1] + 0.06 * R, lo[2], lo[3] + 0.1 * R, lo[4], lo[5] + 0.1 * R, lo[6], lo[7] + 0.06 * R], 0.1, 0.12 * light, '255,226,204');
+  softStroke(s2, [cx + 1.25 * R, cy - 0.5 * R, cx + 1.5 * R, cy - 0.1 * R, cx + 1.45 * R, cy + 0.4 * R, cx + 1.3 * R, cy + 0.9 * R], 0.5, 0.3);
+  softStroke(s2, up, 0.2, 0.3); softStroke(s2, lo, 0.14, 0.2);
+  c.save(); c.beginPath(); c.rect(E.x, E.y, E.w, E.h); c.clip();
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(softC, E.x, E.y, sw * q, sh * q);
+  const fissure = () => { c.beginPath(); c.moveTo(up[0], up[1]); c.bezierCurveTo(up[2], up[3], up[4], up[5], up[6], up[7]); c.bezierCurveTo(lo[4], lo[5], lo[2], lo[3], lo[0], lo[1]); c.closePath(); };
+  const curve = (p, dy = 0) => scurve(c, p, dy);
+  c.lineCap = 'round';
+  /* the globe, seen through the lids */
+  c.save(); fissure(); c.clip();
+  g = c.createRadialGradient(cx + 0.2 * R, cy - 0.1 * R, 0.1 * R, cx + 0.12 * R, cy, 1.2 * R);
+  g.addColorStop(0, sk([240, 236, 232])); g.addColorStop(0.42, sk([226, 219, 215])); g.addColorStop(0.72, sk([186, 170, 166])); g.addColorStop(0.9, sk([134, 108, 104])); g.addColorStop(1, sk([96, 70, 68]));
+  c.fillStyle = g; c.fillRect(cx - 1.4 * R, cy - R, 2.9 * R, 2 * R);
+  const vs = 2.5 * R; c.globalAlpha = 0.9; c.drawImage(vessels, cx + 0.06 * R - vs / 2 + d * (vx - vx0) * R * 0.9, cy - vs / 2 - d * vy * R * 0.9, vs, vs); c.globalAlpha = 1;
+  /* caruncle and plica at the medial canthus */
+  g = c.createRadialGradient(cx + 1.05 * R, cy + 0.17 * R, 0, cx + 1.05 * R, cy + 0.17 * R, 0.2 * R); g.addColorStop(0, sk([214, 134, 122])); g.addColorStop(0.6, sk([196, 120, 112])); g.addColorStop(1, 'rgba(190,120,110,0)'); c.fillStyle = g; c.fillRect(cx + 0.8 * R, cy - 0.1 * R, 0.5 * R, 0.5 * R);
+  /* iris and pupil: a disc on the globe, foreshortened by the angle between the line of sight and the viewer */
+  const phi = Math.atan2(-vy, vx);
+  c.save(); c.translate(ix, iy); c.rotate(phi); c.scale(vz, 1); c.rotate(-phi);
+  g = c.createRadialGradient(0, 0, ri * 0.9, 0, 0, ri * 1.16); g.addColorStop(0, 'rgba(60,62,70,.42)'); g.addColorStop(1, 'rgba(60,62,70,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, ri * 1.16, 0, 6.3); c.fill();
+  c.drawImage(irisTex, -ri * 1.02, -ri * 1.02, ri * 2.04, ri * 2.04);
+  if (light < 1) { c.fillStyle = `rgba(6,8,10,${0.5 * (1 - light)})`; c.beginPath(); c.arc(0, 0, ri, 0, 6.3); c.fill(); }
+  /* the cornea: a soft crescent of light opposite the source, as the iris is lit through the dome */
+  g = c.createRadialGradient(ri * 0.3, ri * 0.42, 0, ri * 0.3, ri * 0.42, ri * 0.75); g.addColorStop(0, `rgba(255,250,236,${0.20 * light})`); g.addColorStop(1, 'rgba(255,250,236,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, ri * 0.98, 0, 6.3); c.fill();
+  c.restore();
+  /* shadow of the upper lid and lashes on the globe */
+  softStroke(c, up, 0.42, 0.5, '18,10,12', 12); softStroke(c, lo, 0.16, 0.16, '18,10,12', 6);
+  /* specular reflections on the cornea: a window, and faintly the four-part scene it is looking at */
+  const hx = ix - 0.30 * ri * vz - 0.3 * d * (vx - vx0) * R, hy = iy - 0.34 * ri + 0.3 * d * vy * R, hw = 0.2 * ri, hh = 0.27 * ri;
+  c.save(); c.translate(hx, hy); c.transform(1, 0.1, -0.16, 1, 0, 0); c.fillStyle = `rgba(255,255,255,${0.55 + 0.4 * lum})`;
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { c.beginPath(); c.rect(-hw / 2 + i * (hw / 2 + 0.012 * ri), -hh / 2 + j * (hh / 2 + 0.012 * ri), hw / 2 - 0.012 * ri, hh / 2 - 0.012 * ri); c.fill(); }
+  g = c.createRadialGradient(0, 0, 0, 0, 0, hw * 1.7); g.addColorStop(0, `rgba(255,255,255,${0.28 * light})`); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, hw * 1.7, 0, 6.3); c.fill(); c.restore();
+  const qx = ix + 0.36 * ri * vz, qy = iy + 0.1 * ri, qs = 0.085 * ri; c.fillStyle = `rgba(214,226,232,${0.10 + 0.2 * lum})`;
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) c.fillRect(qx + i * (qs + 1.5) - qs, qy + j * (qs + 1.5) - qs, qs, qs);
+  c.restore();
+  /* lid margins: the wet lower margin, the dark upper lash line */
+  c.strokeStyle = sk([214, 150, 132]); c.lineWidth = 0.045 * R; curve(lo, 0.02 * R); c.stroke();
+  c.strokeStyle = `rgba(255,246,238,${0.5 * light})`; c.lineWidth = 0.008 * R; curve(lo, 0.004 * R); c.stroke();
+  c.strokeStyle = 'rgba(28,14,12,.92)'; c.lineWidth = 0.036 * R; curve(up, -0.004 * R); c.stroke();
+  /* lashes */
+  c.fillStyle = 'rgba(20,10,9,.94)';
+  const lash = (p, o, sign) => { const b = bez(p, o.t), t = bezT(p, o.t), n = Math.hypot(t.x, t.y), nx = t.y / n * sign, ny = -t.x / n * sign, tx = t.x / n, ty = t.y / n;
+    const fan = (0.42 - o.t) * 1.9 + o.c * 0.7, len = (sign > 0 ? 0.17 : 0.085) * R * o.l * (0.55 + 0.9 * Math.sin(Math.PI * Math.min(1, Math.max(0, o.t)))), w = 0.011 * R * o.w;
+    const dx = nx - tx * fan, dy = ny - ty * fan, dn = Math.hypot(dx, dy), ex = b.x + dx / dn * len, ey = b.y + dy / dn * len - sign * len * 0.42;
+    const mx = b.x + dx / dn * len * 0.55 + 0, my = b.y + dy / dn * len * 0.5 + sign * len * 0.2;
+    c.beginPath(); c.moveTo(b.x - tx * w, b.y - ty * w); c.quadraticCurveTo(mx - tx * w * 0.6, my - ty * w * 0.6, ex, ey); c.quadraticCurveTo(mx + tx * w * 0.6, my + ty * w * 0.6, b.x + tx * w, b.y + ty * w); c.closePath(); c.fill(); };
+  for (const o of LASH.up) lash(up, o, 1);
+  c.fillStyle = 'rgba(20,10,9,.7)'; const lo2 = lo.map((v, i) => (i % 2 ? v + 0.035 * R : v)); for (const o of LASH.lo) lash(lo2, o, -1);
+  c.restore();
+}
+
+/* ───────────── the scene panel ───────────── */
+function font(px, w = 500) { return `${w} ${Math.round(px * L.f)}px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif`; }
+function mono(px, w = 500) { return `${w} ${Math.round(px * L.f)}px ui-monospace,'SF Mono',Menlo,Consolas,monospace`; }
+function tagRects() { const P = pos(), n = P.length - 5, f = L.f, w = Math.min((n > 3 ? 5.1 : 6.2) * L.ppd, (n > 3 ? 104 : 120) * f), h = 42 * f; return P.slice(5).map((p, r) => ({ r, x: sx(p.x) - w / 2, y: sy(p.y) - h / 2 + 6 * f, w, h })); }
+function drawScene() {
+  const c = ctx, sc = L.sc, tr = V.tr, p = EYE.params(pr()), P = pos(), f = L.f;
+  composeSeen();
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(seen, sc.x, sc.y, sc.side, sc.side);
+  const dim = 0.42 * (1 - Math.max(0, Math.min(1, (Math.log10(V.lum) + 1) / 5))); if (dim > 0.004) { c.fillStyle = `rgba(6,8,10,${dim})`; c.fillRect(sc.x, sc.y, sc.side, sc.side); }
+  c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1; c.strokeRect(sc.x + 0.5, sc.y + 0.5, sc.side - 1, sc.side - 1);
+  /* epistemic map: expected information gain of fixating each location */
+  const ev = tr.ev, showMap = V.map && !tr.done && !(V.mode === 'you' && V.youDone);
+  if (showMap) { const maxR = sc.side * 0.2, ref = Math.log(12);
+    for (let u = 1; u <= 4; u++) { const ig = Math.max(0, ev[u].epistemic), rr = maxR * Math.sqrt(ig / ref), x = sx(P[u].x), y = sy(P[u].y);
+      if (rr > 0.5) { c.fillStyle = 'rgba(111,170,224,.20)'; c.strokeStyle = 'rgba(143,193,234,.9)'; c.lineWidth = 1.25; c.beginPath(); c.arc(x, y, rr, 0, 6.3); c.fill(); c.stroke(); }
+      const ty = sy(P[u].y) + (P[u].y > 0 ? -1 : 1) * sc.side * 0.215 + 5 * f; c.font = mono(13.5, 600); c.textAlign = 'center';
+      const s = fmt(ig) + ' nats', tw = c.measureText(s).width + 14; c.fillStyle = 'rgba(13,15,18,.78)'; c.fillRect(x - tw / 2, ty - 15 * f, tw, 21 * f); c.fillStyle = BLUE; c.fillText(s, x, ty); }
+    const s0 = 'stay ' + fmt(Math.max(0, ev[0].epistemic)); c.font = mono(12, 600); const tw = c.measureText(s0).width + 12; c.fillStyle = 'rgba(13,15,18,.78)'; c.fillRect(L.scx - tw / 2, L.scy + 16 * f, tw, 19 * f); c.fillStyle = BLUE; c.textAlign = 'center'; c.fillText(s0, L.scx, L.scy + 30 * f); }
+  /* scan path */
+  const pts = V.path.concat(V.phase === 'sacc' || V.mode === 'you' ? [{ x: V.gaze.x, y: V.gaze.y, live: true }] : []);
+  c.strokeStyle = 'rgba(239,230,207,.85)'; c.lineWidth = 1.25; c.lineJoin = 'round'; c.beginPath(); pts.forEach((q, i) => { if (i) c.lineTo(sx(q.x), sy(q.y)); else c.moveTo(sx(q.x), sy(q.y)); }); c.stroke();
+  c.strokeStyle = INK; c.lineWidth = 1.25; c.beginPath(); c.moveTo(L.scx - 7, L.scy); c.lineTo(L.scx + 7, L.scy); c.moveTo(L.scx, L.scy - 7); c.lineTo(L.scx, L.scy + 7); c.stroke();
+  let n = 0; V.path.forEach((q, i) => { if (i === 0 || q.report) return; n++; const x = sx(q.x) + q.ox * L.ppd / 29, y = sy(q.y) + q.oy * L.ppd / 29, r = 11 * f; c.fillStyle = 'rgba(13,15,18,.9)'; c.strokeStyle = INK; c.lineWidth = 1.25; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill(); c.stroke(); c.fillStyle = INK; c.font = mono(12.5, 700); c.textAlign = 'center'; c.fillText(String(n), x, y + 4.5 * f); });
+  /* the point of fixation, and the edge of the sharp window */
+  if (!V.reveal) { const rr = EYE.WINDOW * L.ppd; c.save(); c.beginPath(); c.rect(sc.x, sc.y, sc.side, sc.side); c.clip(); c.strokeStyle = 'rgba(240,132,98,.9)'; c.lineWidth = 1.25; c.setLineDash([3, 5]); c.beginPath(); c.arc(sx(V.gaze.x), sy(V.gaze.y), rr, 0, 6.3); c.stroke(); c.setLineDash([]); c.fillStyle = RED; c.beginPath(); c.arc(sx(V.gaze.x), sy(V.gaze.y), 2.5, 0, 6.3); c.fill(); c.restore(); }
+  /* report locations, each labelled with the current belief in that answer */
+  const pa = EYE.answerPosterior(tr.q, p), rects = tagRects();
+  rects.forEach(t => { const chosen = tr.done && tr.reported === t.r, truth = EYE.slices(p).ans[tr.scene] === t.r;
+    c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(t.x, t.y, t.w, t.h); c.strokeStyle = chosen ? (tr.correct ? GREEN : RED) : 'rgba(255,255,255,.28)'; c.lineWidth = chosen ? 2 : 1; c.strokeRect(t.x + 0.5, t.y + 0.5, t.w - 1, t.h - 1);
+    c.fillStyle = BLUE; c.fillRect(t.x + 1, t.y + t.h - 5, (t.w - 2) * pa[t.r], 4);
+    c.textAlign = 'left'; c.font = font(14, 600); c.fillStyle = chosen ? (tr.correct ? GREEN : RED) : INK; c.fillText(Q().answers[t.r], t.x + 8 * f, t.y + 17 * f);
+    c.font = mono(12.5, 500); c.fillStyle = chosen ? (tr.correct ? GREEN : RED) : BLUE; c.fillText(chosen ? (tr.correct ? 'right' : 'wrong') : (V.reveal && truth ? 'was true' : pct(pa[t.r])), t.x + 8 * f, t.y + 32 * f); });
+  c.textAlign = 'left'; c.font = font(11.5, 600); c.fillStyle = 'rgba(241,238,233,.6)';
+  c.fillText('REPORT · BELIEF', sc.x, rects[0].y - 8 * f);
+  c.textAlign = 'right'; c.fillText(V.reveal ? 'THE WHOLE SCENE' : 'ONE FIXATION DELIVERS THIS', sc.x + sc.side, rects[0].y - 8 * f);
+}
+function draw() {
+  if (!L) return; const c = ctx; c.setTransform(L.scale, 0, 0, L.scale, 0, 0); c.fillStyle = STAGE; c.fillRect(0, 0, L.W, L.H);
+  buildIris(V.mel, V.pupil / IRIS_MM); drawEye(); drawScene();
+  /* a hairline from the eye toward its point of fixation */
+  const E = L.eye; c.textAlign = 'left'; c.font = font(11.5, 600); c.fillStyle = 'rgba(241,238,233,.6)'; c.fillText(V.mode === 'you' ? 'YOUR GAZE MOVES THIS EYE' : 'THE EYE MAKES THE SACCADES THE MODEL CHOOSES', 20, 16 + 14 * L.f);
+}
+
+/* ───────────── read-outs ───────────── */
+function setCap() { $('cap').textContent = L && L.narrow ? '' : 'Dashed ring: the sharp window around the point of fixation. Objects are drawn larger than life, and the window with them. Saccades are shown ' + SLOW + '× slower than life.'; }
+function updateReadouts() {
+  const tr = V.tr, p = EYE.params(pr()), pa = EYE.answerPosterior(tr.q, p), q = Q(), ev = tr.ev, P = pos(), S = EYE.slices(p);
+  $('qtext').textContent = q.text; $('belh').textContent = V.mode === 'you' ? 'What an ideal observer of your glimpses believes' : 'What the agent believes';
+  const bars = $('bars'); if (bars.children.length !== pa.length) { bars.innerHTML = ''; pa.forEach(() => { const d = document.createElement('div'); d.className = 'bar-row'; d.innerHTML = '<span></span><span class="track"><i></i></span><b></b>'; bars.appendChild(d); }); }
+  pa.forEach((x, i) => { const d = bars.children[i]; d.children[0].textContent = q.answers[i]; d.querySelector('i').style.width = (100 * x).toFixed(1) + '%'; d.children[2].textContent = pct(x); });
+  $('rH').textContent = fmt(AIF.entropy(tr.q)) + ' nats'; $('rN').textContent = String(tr.looks) + (tr.done ? (tr.timedOut ? ' (no report)' : '') : ' so far');
+  const last = tr.log[tr.log.length - 1].ob; $('rS').textContent = fmt(last.surprise) + ' nats';
+  /* G table */
+  const tb = $('gtab').tBodies[0]; tb.innerHTML = ''; const Gs = ev.map(e => V.policy === 'pragmatic' && V.mode === 'agent' ? -e.pragmatic : e.G), gmin = Math.min(...Gs);
+  ev.forEach((e, u) => { const trEl = document.createElement('tr'); if (!tr.done && Gs[u] <= gmin + 1e-9) trEl.className = 'best';
+    const name = u === 0 ? 'Look at the centre' : u < 5 ? 'Look ' + P[u].name : 'Report “' + q.answers[u - 5] + '”';
+    trEl.innerHTML = `<td>${name}</td><td>${fmt(e.epistemic)}</td><td>${fmt(e.pragmatic + S.lnZ)}</td><td>${fmt(e.G - S.lnZ)}</td>`; tb.appendChild(trEl); });
+  $('gnote').textContent = 'In nats. G = −epistemic − pragmatic, shown here with the constant ln Z = ' + fmt(S.lnZ) + ' removed. Lowest G is marked' + (V.policy === 'pragmatic' && V.mode === 'agent' ? '; with the epistemic term removed the agent uses −pragmatic alone, which is marked instead.' : V.policy === 'random' && V.mode === 'agent' ? '; this agent ignores it when choosing a saccade and obeys it only when it says report.' : '.');
+  /* the eye */
+  $('rP').textContent = fmt(EYE.pupil(V.lum), 1) + ' mm';
+  const s = V.lastSacc; $('rA').textContent = s ? fmt(s.amplitude, 1) + '°' : '—'; $('rD').textContent = s ? fmt(s.duration, 0) + ' ms' : '—'; $('rV').textContent = s ? fmt(s.peak, 0) + '°/s' : '—';
+  $('slow').textContent = 'Typical values from the formulae below. On screen each saccade is slowed ' + SLOW + ' times.';
+  /* live values under the equations */
+  $('lv1').innerHTML = `last glimpse: complexity <b>${fmt(last.complexity, 3)}</b> − accuracy <b>${fmt(last.accuracy, 3)}</b> = F <b>${fmt(last.F, 3)}</b> nats; −ln P(o) = <b>${fmt(last.surprise, 3)}</b> nats`;
+  const b = ev.reduce((a, e) => (e.G < a.G ? e : a), ev[0]), bn = b.u === 0 ? 'look at the centre' : b.u < 5 ? 'look ' + P[b.u].name : 'report “' + q.answers[b.u - 5] + '”';
+  $('lv2').innerHTML = `lowest-G move now, ${bn}: risk <b>${fmt(b.risk, 3)}</b> + ambiguity <b>${fmt(b.ambiguity, 3)}</b> = G <b>${fmt(b.G, 3)}</b> = −(<b>${fmt(b.epistemic, 3)}</b>) − (<b>${fmt(b.pragmatic, 3)}</b>) nats; ln Z = ${fmt(S.lnZ, 3)}`;
+  const k = ev.slice(1, 5).reduce((a, e) => (e.epistemic > a.epistemic ? e : a), ev[1]), mi = EYE.mutualInformation(tr.q, k.u, p);
+  $('lv3').innerHTML = `most informative quadrant now, ${P[k.u].name}: H[Q(o)] <b>${fmt(k.epistemic + k.ambiguity, 3)}</b> − ambiguity <b>${fmt(k.ambiguity, 3)}</b> = <b>${fmt(k.epistemic, 3)}</b> nats (${fmt(k.epistemic / Math.LN2, 3)} bits); brute-force I(o; s) = <b>${fmt(mi.scene, 3)}</b>, of which about the answer <b>${fmt(mi.answer, 3)}</b>`;
+  const loc = Math.min(tr.loc, 4), from = loc >= 5 ? 0 : loc;
+  $('lv4').innerHTML = `E₂ = ${p.falloff > 0 ? fmt(p.E2 / p.falloff, 1) + '°' : '∞'}, a₀ = ${fmt(p.a0)}. From ${tr.loc >= 5 ? 'the centre' : tr.loc === 0 ? 'the centre' : 'the ' + P[tr.loc].name}: ` + EYE.QUAD.map((qd, i) => { const E = EYE.ECC[tr.loc >= 5 ? 0 : tr.loc][i]; return `${qd.name} E <b>${fmt(E, 1)}°</b>, MAR <b>${fmt(EYE.mar(E, p), 1)}′</b>, a <b>${fmt(EYE.reliability(E, p))}</b>`; }).join('; ');
+  $('lv5').innerHTML = (s ? `last saccade: A <b>${fmt(s.amplitude, 1)}°</b>, D = 21 + 2.2 × ${fmt(s.amplitude, 1)} = <b>${fmt(s.duration, 1)} ms</b>, v<sub>peak</sub> <b>${fmt(s.peak, 0)}°/s</b>; ` : 'no saccade yet; ') + `L <b>${fmt(V.lum, V.lum < 10 ? 1 : 0)} cd/m²</b>, d <b>${fmt(EYE.pupil(V.lum), 2)} mm</b>`;
+  /* canvas description */
+  const where = tr.loc === 0 ? 'the centre of the scene' : tr.loc < 5 ? 'the ' + P[tr.loc].name + ' quadrant' : 'a report location';
+  cv.setAttribute('aria-label', `A human eye in three-quarter view looking at ${where} of a four-quadrant scene that is sharp only at the point of fixation. ${tr.looks} fixation${tr.looks === 1 ? '' : 's'} so far. Beliefs: ${pa.map((x, i) => q.answers[i] + ' ' + pct(x)).join(', ')}.` + (tr.done && !tr.timedOut ? ` Reported ${q.answers[tr.reported]}: ${tr.correct ? 'right' : 'wrong'}.` : ''));
+}
+const say = t => { $('say').textContent = t; };
+function topAnswer() { const pa = EYE.answerPosterior(V.tr.q, pr()); let i = 0; pa.forEach((x, k) => { if (x > pa[i]) i = k; }); return { i, p: pa[i], name: Q().answers[i] }; }
+function describeArrival(e) {
+  const tr = V.tr, P = pos(), H0 = AIF.entropy(e.ob.before), H1 = AIF.entropy(e.ob.after), top = topAnswer();
+  if (e.u >= 5) return tr.correct ? `Reported “${Q().answers[e.report]}” after ${tr.looks} fixation${tr.looks === 1 ? '' : 's'}: right.` : `Reported “${Q().answers[e.report]}” after ${tr.looks} fixation${tr.looks === 1 ? '' : 's'}: wrong. The scene is shown in full.`;
+  const what = e.u === 0 ? 'Back at the centre, no object is on the fovea.' : `Fixation ${tr.looks}, ${P[e.u].name}: the fovea saw ${EYE.OBJ[e.fovea]}.`;
+  return `${what} Uncertainty about the scene went from ${fmt(H0)} to ${fmt(H1)} nats; “${top.name}” now stands at ${pct(top.p)}.`;
+}
+function describePlan(u) {
+  const tr = V.tr, ev = tr.ev, P = pos(), S = EYE.slices(pr());
+  if (V.policy === 'pragmatic') return u >= 5 ? ` With no value placed on information, it reports “${Q().answers[u - 5]}” because that is now preferred to looking.` : ` With no value placed on information every look is worth the same, so the next one is picked at random: ${u === 0 ? 'the centre' : P[u].name}.`;
+  if (V.policy === 'random') return u >= 5 ? ` A report now has the lowest G, so it reports “${Q().answers[u - 5]}”.` : ` Next, a saccade chosen at random: ${u === 0 ? 'the centre' : P[u].name}.`;
+  if (u >= 5) { const bl = Math.max(...ev.slice(0, 5).map(e => e.epistemic)); return ` Another look could bring at most ${fmt(bl)} nats, so reporting “${Q().answers[u - 5]}” has the lowest G (${fmt(ev[u].G - S.lnZ)}).`; }
+  return ` Next: ${u === 0 ? 'the centre' : 'the ' + P[u].name}, where a glimpse is expected to bring ${fmt(ev[u].epistemic)} nats, more than any report is worth yet.`;
+}
+
+/* ───────────── the trial, in display time ───────────── */
+function ringOffset(n) { return { ox: 20, oy: -20 }; }
+function startTrial(keepGaze) {
+  V.tr = EYE.newTrial(V.seed, pr(), { mode: V.mode === 'you' ? 'full' : V.policy });
+  buildScene(V.tr.scene); V.reveal = false; V.path = [{ x: 0, y: 0 }]; V.phase = 'fix'; V.tPhase = 0; V.pending = null; V.youRegion = 0; V.youDone = false; V.sacc = null;
+  if (!keepGaze) { V.gaze = { x: 0, y: 0 }; }
+  const p = EYE.params(pr()), a = EYE.reliability(EYE.ECC[0][0], p);
+  say(V.mode === 'you' ? `A new scene. ${Q().text} Move your gaze over the picture, then report. From the centre each object is ${fmt(EYE.ECC[0][0], 1)}° away and too blurred to name.`
+    : `A new scene, seen from the centre. Each object is ${fmt(EYE.ECC[0][0], 1)}° from the fovea, where a view is right with probability ${fmt(a)}` + (p.a0 > 0.25 && Math.abs(a - 0.25) < 0.1 ? ' — little better than the 0.25 of a guess.' : '.'));
+  updateReadouts(); V.dirty = true;
+}
+function beginSaccade(to, after) { V.from = { x: V.gaze.x, y: V.gaze.y }; V.to = to; const A = Math.hypot(to.x - V.from.x, to.y - V.from.y); V.sacc = EYE.saccade(A); if (A > 0.01) V.lastSacc = V.sacc; V.phase = 'sacc'; V.tPhase = 0; V.after = after; }
+function decide() {
+  const tr = V.tr; if (tr.done) { endTrial(); return; }
+  const u = EYE.choose(tr.ev, tr.mode, tr.loc, tr.rnd), P = pos(); V.pending = u;
+  say($('say').textContent.split(' Next')[0].split(' Another look')[0].split(' With no value')[0].split(' A report now')[0] + describePlan(u));
+  beginSaccade({ x: P[u].x, y: P[u].y }, arrive);
+}
+function arrive() {
+  const tr = V.tr, u = V.pending, P = pos(), e = EYE.step(tr, u); V.pending = null;
+  const same = V.path.filter(q => Math.abs(q.x - P[u].x) < 0.01 && Math.abs(q.y - P[u].y) < 0.01 && !q.report).length;
+  V.path.push({ x: P[u].x, y: P[u].y, report: u >= 5, ox: (P[u].x < 0 ? -1 : 1) * (62 + same * 26), oy: P[u].y < 0 ? 62 : -62 });
+  if (tr.done) V.reveal = true;
+  say(describeArrival(e) + (tr.timedOut && u < 5 ? ` Eight moves have passed without a report; the trial ends.` : ''));
+  V.phase = tr.done ? 'feedback' : 'fix'; V.tPhase = 0; updateReadouts(); V.dirty = true;
+}
+function endTrial() { V.seed++; startTrial(true); beginSaccade({ x: 0, y: 0 }, () => { V.phase = 'fix'; V.tPhase = 0; V.dirty = true; }); V.lastSacc = V.sacc.amplitude > 0.01 ? V.sacc : V.lastSacc; updateReadouts(); }
+const DT = 1 / 120;
+function advance(dt) {                               // fixed internal step; display time only (the model itself is event-based)
+  const target = EYE.pupil(V.lum); if (Math.abs(target - V.pupil) > 1e-3) { V.pupil += (target - V.pupil) * (1 - Math.exp(-dt / 0.35)); if (Math.abs(target - V.pupil) < 0.01) V.pupil = target; V.dirty = true; }
+  if (V.phase === 'sacc') { V.tPhase += dt; const D = Math.max(0.02, V.sacc.duration / 1000 * SLOW), u = Math.min(1, V.tPhase / D), k = EYE.saccadePos(u);
+    V.gaze.x = V.from.x + (V.to.x - V.from.x) * k; V.gaze.y = V.from.y + (V.to.y - V.from.y) * k; V.dirty = true; if (u >= 1) { const f = V.after; V.after = null; V.phase = 'fix'; V.tPhase = 0; if (f) f(); } return; }
+  if (V.mode !== 'agent' || !V.playing) return;
+  V.tPhase += dt;
+  if (V.phase === 'fix' && V.tPhase >= DWELL) decide(); else if (V.phase === 'feedback' && V.tPhase >= FEEDBACK) endTrial();
+}
+function stepOnce() {                                // the Step button: jump to the next event
+  if (V.mode !== 'agent') return;
+  if (V.phase === 'sacc') { V.gaze = { x: V.to.x, y: V.to.y }; const f = V.after; V.after = null; V.phase = 'fix'; V.tPhase = 0; if (f) f(); }
+  else if (V.phase === 'fix') { decide(); if (reduce) { V.gaze = { x: V.to.x, y: V.to.y }; const f = V.after; V.after = null; V.phase = 'fix'; if (f) f(); } }
+  else endTrial();
+  V.dirty = true;
+}
+
+/* ───────────── "You look" ───────────── */
+function regionOf(g) { if (Math.abs(g.x) > 10 || Math.abs(g.y) > 10) return -1; if (Math.abs(g.x) < 1.6 || Math.abs(g.y) < 1.6) return 0; return (g.y > 0 ? 1 : 3) + (g.x > 0 ? 1 : 0); }
+function youGaze(g, snap) {
+  if (V.mode !== 'you' || V.youDone) return;
+  V.gaze = { x: Math.max(-10, Math.min(10, g.x)), y: Math.max(-10, Math.min(10, g.y)) }; V.dirty = true;
+  const r = regionOf(V.gaze); if (r === V.youRegion) return; V.youRegion = r;
+  if (r >= 1) { const P = pos(), tr = V.tr, e = EYE.step(tr, r); const same = V.path.filter(q => q.loc === r).length; V.path.push({ x: snap ? P[r].x : V.gaze.x, y: snap ? P[r].y : V.gaze.y, loc: r, ox: (P[r].x < 0 ? -1 : 1) * (62 + same * 26), oy: P[r].y < 0 ? 62 : -62 });
+    say(`Glimpse ${tr.looks}: you are looking at the ${P[r].name}. An ideal observer given the same glimpses now puts “${topAnswer().name}” at ${pct(topAnswer().p)}. Report when you are sure.`); updateReadouts(); }
+}
+function youReport(r) {
+  if (V.mode !== 'you' || V.youDone) return; const tr = V.tr, q = Q(), truth = EYE.slices(pr()).ans[tr.scene], mine = tr.looks;
+  V.youDone = true; V.reveal = true; tr.done = true; tr.reported = r; tr.correct = r === truth;
+  const b = EYE.batch(60, 500, V.params, 'full', tr.scene);
+  say(`You reported “${q.answers[r]}” after ${mine} glimpse${mine === 1 ? '' : 's'}: ${r === truth ? 'right' : 'wrong, it was “' + q.answers[truth] + '”'}. On this same scene the agent needs ${fmt(b.meanLooks, 1)} fixations on average over 60 runs (at most ${b.maxLooks}) and is right ${pct(b.accuracy)} of the time. Press New scene to try again.`);
+  updateReadouts(); V.dirty = true;
+}
+function pointerToDeg(ev) { const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * L.W, y = (ev.clientY - r.top) / r.height * L.H; return { x: (x - L.scx) / L.ppd, y: -(y - L.scy) / L.ppd, px: x, py: y }; }
+cv.addEventListener('pointermove', ev => { if (V.mode !== 'you') return; const g = pointerToDeg(ev); if (ev.pointerType === 'mouse' && Math.abs(g.x) <= 10.5 && Math.abs(g.y) <= 10.5) { youGaze(g, false); kick(); } });
+cv.addEventListener('pointerdown', ev => { if (V.mode !== 'you') return; const g = pointerToDeg(ev); const hit = tagRects().find(t => g.px >= t.x && g.px <= t.x + t.w && g.py >= t.y && g.py <= t.y + t.h);
+  if (hit) { youReport(hit.r); kick(); return; } if (Math.abs(g.x) <= 10.5 && Math.abs(g.y) <= 10.5) { youGaze(g, false); kick(); } });
+
+/* ───────────── many trials ───────────── */
+const BN = 200, MODES = [['full', 'Full G'], ['pragmatic', 'No epistemic value'], ['random', 'Random saccades']];
+function batchTable(rows) { const tb = $('btab').tBodies[0]; tb.innerHTML = ''; MODES.forEach(([m, name]) => { const r = rows && rows[m], el = document.createElement('tr'); if (m === V.policy) el.className = 'best';
+  el.innerHTML = `<td>${name}</td><td>${r ? pct(r.right / r.n) : '—'}</td><td>${r ? fmt(r.looks / r.n) : '—'}</td><td>${r ? pct(r.none / r.n) : '—'}</td>`; tb.appendChild(el); }); }
+function invalidateBatch() { V.batchRun++; batchTable(null); $('bnote').textContent = 'Not yet run for these settings.'; $('runb').disabled = false; }
+function runBatch() {
+  const id = ++V.batchRun, p = Object.assign({}, V.params), rows = {}; MODES.forEach(([m]) => { rows[m] = { n: 0, right: 0, looks: 0, none: 0 }; }); $('runb').disabled = true; let mi = 0, i = 0;
+  const chunk = () => { if (id !== V.batchRun) return; const t0 = performance.now();
+    while (mi < 3 && performance.now() - t0 < 12) { const m = MODES[mi][0], tr = EYE.run(70000 + i, p, { mode: m }), r = rows[m]; r.n++; r.right += tr.correct ? 1 : 0; r.looks += tr.looks; r.none += tr.timedOut ? 1 : 0; if (++i >= BN) { i = 0; mi++; } }
+    batchTable(rows);
+    if (mi < 3) { $('bnote').textContent = 'Running: ' + (mi * BN + i) + ' of ' + 3 * BN + ' trials.'; setTimeout(chunk, 0); }
+    else { $('runb').disabled = false; $('bnote').textContent = `${BN} seeded scenes for each agent with the current question and settings; each trial may use up to 8 moves. “Fixations” is the mean number of looks per trial. Without epistemic value the agent reports only once it is more than two-thirds sure.`; } };
+  chunk();
+}
+
+/* ───────────── controls ───────────── */
+function press(group, sel, val) { group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset[sel] === String(val)))); }
+function syncControls() {
+  $('play').textContent = V.playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(V.playing));
+  $('mAgent').setAttribute('aria-pressed', String(V.mode === 'agent')); $('mYou').setAttribute('aria-pressed', String(V.mode === 'you')); $('mapb').setAttribute('aria-pressed', String(V.map));
+  press($('qseg'), 'q', V.params.question); press($('pseg'), 'p', V.policy);
+  $('youbox').hidden = V.mode !== 'you'; $('play').disabled = $('stepb').disabled = V.mode === 'you'; stage.classList.toggle('you', V.mode === 'you');
+  $('fall').value = V.params.falloff; $('a0').value = V.params.a0; $('lum').value = Math.log10(V.lum); $('mel').value = V.mel;
+  $('fallo').textContent = fmt(V.params.falloff) + (V.params.falloff > 0 ? ' · E₂ ' + fmt(2 / V.params.falloff, 1) + '°' : ' · uniform'); $('a0o').textContent = fmt(V.params.a0);
+  $('lumo').textContent = fmt(V.lum, V.lum < 10 ? 1 : 0) + ' cd/m²'; $('melo').textContent = fmt(V.mel);
+  const box = $('answers'); if (box.dataset.q !== String(V.params.question)) { box.dataset.q = String(V.params.question); box.querySelectorAll('button').forEach(b => b.remove());
+    Q().answers.forEach((a, r) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = a.charAt(0).toUpperCase() + a.slice(1); b.addEventListener('click', () => { youReport(r); kick(); }); box.appendChild(b); }); }
+}
+function restart() { invalidateBatch(); startTrial(false); syncControls(); }
+$('play').addEventListener('click', () => { V.playing = !V.playing; syncControls(); kick(); });
+$('stepb').addEventListener('click', () => { V.playing = false; stepOnce(); syncControls(); kick(); });
+$('newb').addEventListener('click', () => { V.seed++; startTrial(false); kick(); });
+$('mAgent').addEventListener('click', () => { V.mode = 'agent'; V.seed++; startTrial(false); syncControls(); kick(); });
+$('mYou').addEventListener('click', () => { V.mode = 'you'; V.map = false; V.seed++; startTrial(false); syncControls(); kick(); });
+$('mapb').addEventListener('click', () => { V.map = !V.map; V.dirty = true; syncControls(); kick(); });
+$('qseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; V.params.question = +b.dataset.q; restart(); kick(); });
+$('pseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; V.policy = b.dataset.p; batchTable(null); $('bnote').textContent = 'Not yet run for these settings.'; V.batchRun++; $('runb').disabled = false; startTrial(false); syncControls(); kick(); });
+$('fall').addEventListener('input', e => { V.params.falloff = +e.target.value; restart(); kick(); });
+$('a0').addEventListener('input', e => { V.params.a0 = +e.target.value; restart(); kick(); });
+$('lum').addEventListener('input', e => { V.lum = Math.pow(10, +e.target.value); syncControls(); updateReadouts(); V.dirty = true; kick(); });
+$('mel').addEventListener('input', e => { V.mel = +e.target.value; syncControls(); V.dirty = true; kick(); });
+$('runb').addEventListener('click', runBatch);
+$('youbox').addEventListener('click', e => { const b = e.target.closest('button[data-look]'); if (!b) return; const u = +b.dataset.look, P = pos(); V.youRegion = -2; youGaze({ x: P[u].x, y: P[u].y }, true); kick(); });
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+  const k = +b.dataset.try; V.mode = k === 3 ? 'you' : 'agent'; V.policy = k === 4 ? 'pragmatic' : 'full'; V.map = k !== 1 && k !== 3; V.playing = !reduce || true; V.params = { a0: 1, falloff: k === 5 ? 0 : 1, question: k === 6 ? 1 : 0 };
+  V.seed = 100 + k * 17; invalidateBatch(); startTrial(false); syncControls(); if (k === 4) runBatch(); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); kick();
+}));
+
+/* ───────────── frame loop: runs only while something is changing and the stage is visible ───────────── */
+let raf = 0, lastT = 0, acc = 0, visible = true, slowFrames = 0;
+function frame(t) {
+  raf = 0; if (document.hidden || !visible) return;
+  let dt = lastT ? (t - lastT) / 1000 : 0; lastT = t; if (dt > 0.25) dt = 0.25;        // never run a long catch-up
+  if (dt > 0.045) { if (++slowFrames > 40 && !V.lowQ) { V.lowQ = true; layout(); } } else if (slowFrames > 0) slowFrames--;
+  acc += dt; while (acc >= DT) { advance(DT); acc -= DT; }
+  if (V.dirty) { V.dirty = false; draw(); }
+  if (active()) raf = requestAnimationFrame(frame); else lastT = 0;
+}
+const active = () => V.phase === 'sacc' || (V.mode === 'agent' && V.playing) || Math.abs(EYE.pupil(V.lum) - V.pupil) > 1e-3 || V.dirty;
+function kick() { if (!raf && !document.hidden && visible) { raf = requestAnimationFrame(frame); } }
+document.addEventListener('visibilitychange', () => { lastT = 0; kick(); });
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; lastT = 0; kick(); }, { threshold: 0.02 }).observe(stage);
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); setCap(); draw(); }, 80); });
+
+/* ───────────── start ───────────── */
+V.pupil = EYE.pupil(V.lum); layout(); setCap(); batchTable(null); startTrial(false); syncControls();
+if (reduce) { stepOnce(); stepOnce(); V.playing = false; syncControls(); }      // a meaningful still frame: two glimpses in
+draw(); kick();
+window.VIEW = V;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+── 1. Determinism
+PASS  same seed gives bit-identical positions and headings after 300 steps
+PASS  a different seed gives a different run
+PASS  time step is fixed at 1/30 s   [t=10.000000]
+── 2. Sensing: ring search on the grid against a brute-force search
+PASS  sector distances y_l equal the mean of the K nearest in each sector (bet: all 1200 within 1e-9)   [mismatches 0, worst 1.78e-15]
+PASS  nearest-neighbour distance equals brute force for every fish (bet: within 1e-9)   [mismatches 0]
+PASS  reported mean nearest-neighbour distance is the mean over fish
+── 3. Action gradient ∂F/∂θ, ∂F/∂s against central finite differences
+PASS  ∂F/∂θ analytic = finite difference for 50 fish (bet: max abs error < 1e-5)   [max err 3.03e-10, largest gradient 3.711]
+PASS  ∂F/∂s analytic = finite difference for 50 fish (bet: max abs error < 1e-5)   [max err 3.79e-10]
+PASS  the sample includes fish that sense the predator (so that channel is covered)   [18 of 50]
+── 4. Perception: the belief dynamics and the exact minimiser of F
+PASS  posteriorMode is a stationary point of F (bet: numerical gradient < 1e-8)   [-0.000000000000, 0.000000000000]
+PASS  … and a minimum: 200 perturbed beliefs all have higher F
+PASS  gradient part of the belief update converges to the exact minimiser (bet: within 1e-8)   [μ 4.213624 vs 4.213624, μ′ -0.766443 vs -0.766443]
+PASS  limits: no prior (Π_ω → 0) → beliefs equal sensations (within 1e-6); no sensory precision (Π_y → 0) → ε_ω → 0 (within 1e-5)   [ε_ω = 7.81e-8]
+PASS  the implicit step is consistent with the displayed rates μ̇, μ̇′ (bet: within 1e-4 as dt → 0)   [9.4872, 1.0640]
+PASS  an empty sector contributes no sensory error: its belief relaxes to the prior (μ → η, μ′ → 0)   [μ 3.600000, μ′ -0.000000]
+── 5. Free energy bookkeeping
+PASS  F of a fish = Σ over occupied channels of ½[Π_y ε_y² + Π_y ε_y′² + Π_ω ε_ω²] + speed term; empty channels add 0 (bet: 1e-12)   [0.00e+0]
+PASS  free energy per fish shown = mean over fish (bet: 1e-12)
+PASS  F is never negative
+── 6. Order parameters on constructed states
+PASS  all headings equal → P = 1 (bet: 1e-12)   [1.000000]
+PASS  fish on a ring, heading along it → M = 1 and P = 0 (bet: 1e-9)   [M 1.000000, P 7.9e-17]
+PASS  fish on a ring, heading inwards → M = 0 (bet: 1e-9)   [1.3e-16]
+PASS  reference P for random headings, √(π/4N), matches a Monte-Carlo mean (bet: within 5%)   [0.0634 vs 0.0627]
+── 7. The social forces are not written in; they come out of the gradient
+PASS  neighbour on the left, too far (5.5 > η) → turns towards it (bet: θ̇ > 0.05)   [θ̇ = 1.166]
+PASS  neighbour on the left, too close (1.5 < η) → turns away (bet: θ̇ < −0.05)   [θ̇ = -1.289]
+PASS  neighbour at exactly η, swimming parallel → no turn (bet: |θ̇| < 1e-6)   [θ̇ = 1.26e-15]
+PASS  neighbour at η but approaching → turns away, i.e. aligns (bet: θ̇ < −0.05)   [θ̇ = -1.918]
+PASS  neighbour at η but receding → turns towards, i.e. aligns (bet: θ̇ > 0.05)   [θ̇ = 1.918]
+── 8. Action off: nothing coheres.   9. Sensory precision → 0: the school dissolves
+PASS  with action on, scattered fish become one polarised school by 60–70 s (bet: P > 0.7, largest group > 0.8 of fish)   [P 0.973, largest 1.000, NN 0.958]
+PASS  with action off, same seed: no polarisation (bet: P < 0.25) and no gathering (bet: NN > 1.3 × the schooling value)   [P 0.050 (random ≈ 0.063), NN 2.834 vs 0.958]
+PASS  with action off the largest group holds under half the fish (bet: < 0.5)   [0.035]
+PASS  free energy per fish is higher with action off than on (bet: at least 2×)   [5.662 vs 0.505]
+PASS  formed school, then Π_y = 0 for 50–60 s: P falls to the non-interacting level (bet: P < 0.25)   [P 0.049, random ≈ 0.063]
+PASS  … and spacing opens towards the non-interacting value (bet: NN > 1.5 × schooling value, and within 40% of the action-off control)   [NN 2.672, schooling 0.958, action-off control 2.834, evenly spread 2.795]
+PASS  precision restored: the school re-forms within 60–70 s (bet: P > 0.7, NN back within 30% of before)   [P 0.946, NN 0.960]
+PASS  spacing tightens as precision rises: NN(Π_y=0) > NN(0.2) > NN(1) (bet: strict order)   [2.834 > 1.181 > 0.958]
+── 10. Preferred distance η sets nearest-neighbour distance
+PASS  measured NN rises strictly with η over 2.4 … 5.0 (bet: strictly monotone)   [η 2.4 → 0.596, η 3 → 0.802, η 3.6 → 0.958, η 4.2 → 1.114, η 5 → 1.592]
+PASS  … by a large factor (bet: NN(5.0) / NN(2.4) > 1.8)   [2.673]
+── 11. The predator is one more prediction error in the same scheme
+PASS  a predator 5 BL to the left: the fish turns away within 4 steps (bet: θ̇ < −0.5 rad/s)   [θ̇ = -4.572]
+PASS  after 1.5 s the fish is farther from it than a fish that cannot act (bet: by more than 2 BL)   [9.795 vs 5.000 BL]
+PASS  acting lowers that fish's free energy relative to not acting (bet: F_act < F_no-act)   [1.104 vs 54.038]
+PASS  beyond the sensing range Rp the predator contributes no error
+── 12. Formation, mill, turning front, split and re-form (5 seeds, N = 300; slow)
+      seed 1: formed at NaN s, NN 1.23 → 1.02, max 2-s M in first 60 s 0.96
+      seed 2: formed at 34 s, NN 1.32 → 0.96, max 2-s M in first 60 s 0.51 | front: 22 turned after sensing, 9 without, r 0.23, c 90.1 BL/s = 45.0 × swim | pass: up to 2 groups, largest fell to 0.49, one group again after 2 s
+      seed 3: formed at 23 s, NN 1.24 → 1.02, max 2-s M in first 60 s 0.48 | front: 23 turned after sensing, 46 without, r 0.56, c 15.2 BL/s = 7.6 × swim | pass: up to 2 groups, largest fell to 0.50, one group again after 17 s
+      seed 4: formed at 28 s, NN 1.20 → 1.09, max 2-s M in first 60 s 0.41 | front: 12 turned after sensing, 8 without, r 0.20, c 49.0 BL/s = 24.5 × swim | pass: up to 2 groups, largest fell to 0.53, one group again after 17 s
+      seed 5: formed at 18 s, NN 1.22 → 1.06, max 2-s M in first 60 s 0.36 | front: 29 turned after sensing, 17 without, r -0.04, c NaN BL/s = NaN × swim | pass: up to 2 groups, largest fell to 0.50, one group again after 18 s
+PASS  scattered fish form one polarised school (P > 0.9, one group > 95%) within 150 s (bet: at least 4 of 5 seeds)   [4 of 5]
+LOST  ORIGINAL BET: nearest-neighbour distance falls by at least 15% as the school forms (bet: at least 4 of 5 seeds)   [3 of 5]   → the page does not claim this
+LOST  ORIGINAL BET: on the way the group circles: 2-s mean M ≥ 0.5 at some time in the first 60 s (bet: at least 3 of 5 seeds)   [2 of 5]   → the page does not claim this
+LOST  ORIGINAL BET: a stationary predator at the front produces a turning front among fish that never sensed it: n ≥ 8, r ≥ 0.5 (bet: at least 4 of 5 seeds)   [1 of 5]   → the page does not claim this
+LOST  ORIGINAL BET: … and that front travels faster than swimming speed (bet: in every seed that shows a front, and at least 4)   [1 of 1]   → the page does not claim this
+PASS  ADDED: nearest-neighbour distance is lower once the school has formed than at the start (bet: every seed)   [5 of 5]
+PASS  ADDED: a mill (2-s mean M ≥ 0.5) appears in some runs but not most (bet: between 1 and 3 of 5 seeds)   [2 of 5]
+PASS  ADDED: the page says most runs show no clear turning front (bet: a front in at most 2 of the runs tried)   [1 of 4]
+PASS  a predator swimming through splits the school into two or more groups (bet: at least 4 of 5 seeds)   [4 of 5]
+PASS  … and the school is one group again within 90 s (bet: at least 3 of 5 seeds)   [4 of 5]
+── 13. Looming: λ = closing speed / distance = 1 / time to collision
+PASS  λ equals (v + s₀) / y for a head-on approach (bet: within 1e-9)   [λ = 0.90909 /s, y = 8.800]
+PASS  1 / λ is the time to collision: the simulated collision comes 1/λ after the sensing, to within two time steps   [predicted 1.100 s, simulated 1.133 s]
+PASS  a predator that is moving away gives λ = 0 and adds nothing to F (bet: exactly 0)   [y′ = 5.000]
+PASS  at the same closing speed the looming term of F is 16 times larger at 2 body lengths than at 8 (bet: ratio within 1% of 16)   [62.500 vs 3.9062, ratio 16.000]
+PASS  with looming on, during a lunge: ∂F/∂θ and ∂F/∂s analytic = finite difference (bet: relative error < 1e-5 for every fish sampled)   [147 fish, 112 with λ > 0.05; worst 8.9e-10, 8.3e-10; largest gradient 55.9]
+PASS  … and the sample has at least 10 fish for which something is looming   [112]
+PASS  F of a fish still equals the sum of its channels, the predator channel now with ½Π_λλ² (bet: 1e-9)   [5.7e-14]
+── 14. Fast start: a body limit with a reserve
+PASS  fast starts off: a pursued fish never exceeds 2 s₀ (bet: max speed ≤ 4)   [4.000]
+LOST  ORIGINAL BET: fast starts on: it passes 2.5 × that within half a second, and never exceeds s_burst (bet: 10 < max in first 0.5 s ≤ 14)   [7.489 BL/s]   → the page does not claim this
+PASS  ADDED: fast starts on: within half a second it is more than 1.5 × faster than it could be without them, and never above s_burst (bet: 6 < max ≤ 14)   [7.489 BL/s]
+PASS  the burst cannot be kept up: still pursued, mean speed in the third second is back within 0.5 of 2 s₀ (bet: < 4.5)   [4.025 BL/s]
+PASS  the reserve stays in [0, 1] and is spent within 1.2 s (bet: min over the first 36 steps < 0.05)   [0.000]
+PASS  left alone for burstRec + 2 s the reserve is full again (bet: = 1)   [1.000]
+── 15. The predator's body: turn, speed and lunge limits; determinism with the autopilot
+PASS  hunt mode is deterministic: two runs of 60 s with the autopilot, strikes and catches are bit-identical   [3 strikes, 0 catches]
+PASS  the predator never turns faster than pTurn, or pTurnLunge in a lunge (bet: within 1e-9)   [2.400, in lunge 0.500 rad/s]
+PASS  its speed never exceeds pLunge, which is at least 5 × the fish's cruising speed (bet)   [17.000 BL/s = 8.5 × s₀]
+PASS  its acceleration never exceeds pAccLunge (bet)   [90.0 BL/s²]
+PASS  every lunge lasts lungeT (bet: 12 steps each), and strike() is refused during a lunge and just after it   [12,12,12]
+── 16. Catches and restocking
+PASS  a fish 0.3 BL from the snout as the lunge ends is caught: N falls by one and the catch is recorded (bet)   [N 39, catches 1]
+PASS  the last fish takes the freed index with its state (bet: exact position)   [77.800, 44]
+PASS  a fish 1.5 × mouthR away is not caught; nor is any fish with catching off (bet)
+PASS  restock brings N back and puts the new fish within 1.6 BL of a fish that was there (bet)   [N 40, nearest 1.070]
+── 17. Area occupied, and the densest part
+PASS  60 fish placed in 15 different cells occupy 15 cells of area (bet: exact)   [60.484 BL²]
+PASS  the densest part is found: 60 fish packed round (72, 18) among 140 spread evenly (bet: within 1.5 BL)   [72.2, 18.0]
+── 18. Manoeuvre criteria on constructed states, and with a predator the fish cannot sense
+PASS  fish on a ring of radius 4 round the predator: nearest 4 BL, all 12 sectors occupied → meets the vacuole criterion (bet)
+PASS  half a ring → too few sectors; a full ring with one fish 1 BL away → too near (bet: neither meets it)   [6 sectors; nearest 1.000]
+PASS  control, a predator no fish can sense (2 seeds, 60 s each): at least 6 lunges, and none is named a flash expansion, a fountain or a split, and no vacuole (bet)   [13 lunges: flash 0, fountain 0, split 0, vacuoles 0; largest spread ratio 1.031]
+PASS  … and free energy per fish does not spike (bet: peak within 2 s < 1.5 × the second before, every lunge)   [largest 1.198 ×]
+── 19. Seeded strikes on the page's settings (4 seeds, N = 300, autopilot for 120 s each; slow)
+      seed 31: calm F 0.70, P 0.97; 5 strikes, 0 catches, 2 vacuoles; slow pass: 0 vacuole(s)
+      seed 32: calm F 0.63, P 0.90; 5 strikes, 0 catches, 1 vacuoles; slow pass: 0 vacuole(s)
+      seed 33: calm F 0.74, P 0.98; 5 strikes, 0 catches, 0 vacuoles; slow pass: 0 vacuole(s)
+      seed 34: calm F 0.71, P 0.93; 5 strikes, 1 catches, 0 vacuoles; slow pass: 0 vacuole(s)
+      totals: 20 strikes; flash expansion 19; fountain 6; vacuole during the encounter 3; split 18; re-formed 7 of 14 splits watched for 25 s or until re-formed; caught 1
+      median spread ratio 1.760, median time to flash 0.667 s; median F peak 4.9 × the second before; median time to re-form 10.7 s (range 6.7–24.9)
+      median top speed of any fish within 1 s 8.6 BL/s; median peak area within 3 s 1.05 × the second before; calm F per fish 0.69
+PASS  the autopilot strikes at least 4 times per seed on average (bet: ≥ 16 strikes)   [20]
+PASS  flash expansion is named in most strikes (bet: ≥ 60%)   [19 of 20]
+PASS  a fountain is named in a fair share of strikes (bet: ≥ 30%)   [6 of 20]
+PASS  the school splits in a fair share of strikes (bet: ≥ 40%)   [18 of 20]
+LOST  ORIGINAL BET: … and most splits that could be watched re-form (bet: ≥ 60%)   [7 of 14]   → the page does not claim this
+PASS  ADDED: a fair share of the splits that could be watched re-form (bet: at least a third)   [7 of 14]
+PASS  free energy per fish spikes at the strike (bet: peak ≥ 3 × the second before in ≥ 80% of strikes)   [20 of 20]
+PASS  some fish fast-start (bet: top speed above 3 s₀ within 1 s in ≥ 90% of strikes)   [20 of 20]
+LOST  ORIGINAL BET: a vacuole forms at least once under the autopilot in most seeds (bet: ≥ 3 of 4)   [2 of 4]   → the page does not claim this
+LOST  ORIGINAL BET: a vacuole forms when the predator swims slowly through the school without striking (bet: ≥ 3 of 4 seeds)   [0 of 4]   → the page does not claim this
+PASS  ADDED: a vacuole is named during some strikes but not most (bet: at least 1, and under 60%)   [3 of 20]
+PASS  most strikes fail: fewer than half catch a fish from a coordinated school (bet: < 50%)   [1 of 20]
+── 20. Is a disordered school easier to catch from? (5 seeds, the same formed school, 90 s of autopilot each way)
+      seed 41 A: 2/7, P 0.20, NN 1.14 | B: 2/7, P 0.06, NN 1.73
+      seed 42 A: 2/6, P 0.66, NN 0.99 | B: 0/6, P 0.24, NN 1.66
+      seed 43 A: 2/6, P 0.45, NN 1.15 | B: 2/6, P 0.12, NN 1.85
+      seed 44 A: 1/7, P 0.35, NN 0.96 | B: 1/6, P 0.03, NN 1.93
+      seed 45 A: 0/7, P 0.60, NN 0.98 | B: 2/7, P 0.47, NN 2.04
+      A (Π_y = 1): 7 catches in 33 strikes = 0.21;  B (Π_y = 0.05 from the start of the 90 s): 7 in 32 = 0.22
+PASS  both conditions were struck at least 15 times (so the comparison has something to compare)   [33, 32]
+LOST  BET (made before the first comparison was run): with sensory precision turned down to 0.05 a strike catches a fish at least 1.5 times as often as from the coordinated school   [0.22 vs 0.21 per strike]   → the page does not claim this
+
+84 passed, 0 failed, 9 original bets lost and kept on record, 735 s

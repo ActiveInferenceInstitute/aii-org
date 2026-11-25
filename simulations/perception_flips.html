@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The cube that flips — Active Inference Institute</title>
+<meta name="description" content="Time your own flips of a Necker cube, then watch a small predictive-coding model flip for the same reason: the percept in force leaves evidence unexplained, and that evidence adds up.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.tut{align-items:start}
+.left{min-width:0}
+#view{touch-action:pan-y;cursor:default}
+.stage .cap{position:static;padding:8px 14px 10px;border-top:1px solid rgba(255,255,255,.1)}
+.report{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rep{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px 8px 8px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.rep:hover{background:var(--wash)}
+.rep[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.rep .ico{width:44px;height:44px;flex:0 0 44px;display:block}
+.rep b{display:block;font:600 15px/1.25 var(--sans)}
+.rep small{display:block;font:500 12px/1.3 var(--mono);opacity:.7;margin-top:2px}
+.privacy{margin-top:10px;max-width:62ch}
+.stepnav{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.stepnav ol{display:flex;list-style:none;flex:1 1 auto;border:1px solid var(--ink);min-width:0}
+.stepnav li{flex:1 1 0;display:flex}
+.mk{flex:1;min-width:0;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--card);font:600 13.5px/1 var(--sans);color:var(--soft);cursor:pointer;padding:0}
+.stepnav li:last-child .mk{border-right:0}
+.mk.seen{color:var(--ink)}
+.mk:hover{background:var(--wash)}
+.mk[aria-current="step"]{background:var(--accent);color:#fff}
+.stepnav .btn{padding:0 14px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+.panel h2.steptitle{font:400 clamp(23px,2.4vw,28px)/1.15 var(--serif);color:var(--ink);margin:0 0 10px;letter-spacing:0;text-transform:none}
+.steptext p{margin:0 0 .7em;font-size:16px;line-height:1.55}
+.steptext b{color:var(--ink);font-weight:600}
+.steptext [data-step]{display:none}
+.steptext [data-step].on{display:block}
+.pre{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-right:6px}
+#fig{display:block;width:100%;margin:10px 0 6px;touch-action:pan-y}
+.figlive{font:400 13px/1.55 var(--sans);color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;overflow-wrap:anywhere}
+.figlive b{color:var(--ink);font-weight:600}
+.panel .controls{margin-top:12px}
+#stepcontrols{margin-bottom:4px}
+[hidden]{display:none!important}
+.panel .seg .btn{padding:0 12px;font-size:11.5px;letter-spacing:.04em}
+.tut aside{min-width:0}
+.panel .seg{max-width:100%}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#say{font-size:16px;line-height:1.55;margin-bottom:12px}
+h3.label{margin-top:4px}
+.prose code{font:500 .86em var(--mono);color:var(--soft)}
+.eq .live{overflow-wrap:anywhere}
+.transport .btn{padding:0 14px}
+@media (min-width:901px){ .left{position:sticky;top:10px} }
+@media (max-width:900px){
+  .left{display:contents}
+  .stepnav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+  .stepnav.away{display:none}
+  .stepnav ol{order:-1;flex:1 1 100%}
+  .stepnav .btn{flex:1 1 0}
+  .transport{margin-top:0;gap:6px}
+  .transport .btn{flex:1 1 auto;padding:0 8px;font-size:11.5px;letter-spacing:.05em}
+  .viewer{background:var(--paper);padding-bottom:8px}
+  .stage .cap{display:none}
+  .report{margin-top:8px;gap:8px}
+  .rep{min-height:56px;gap:8px;padding:6px 8px 6px 6px}
+  .rep b{font-size:13.5px}
+  .rep small{font-size:11px}
+  .foot .wrap{padding-bottom:130px}
+  .viewer{order:0} .tut aside{order:1} .transport{order:2} .privacy{order:3}
+  .panel .controls{margin-bottom:6px}
+}
+@media (max-width:900px) and (min-height:700px){ .viewer{position:sticky;top:0;z-index:10} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 2 and 4</span><span>Beginner</span><span>New</span></p>
+    <h1>The cube that <em>flips</em></h1>
+    <p class="lede">Keep looking at the cube. It is one drawing, but you will see it in two ways, and it will switch from one to the other while the drawing stays the same. Press a button each time it flips. Then meet a small model that flips for the reason active inference gives: a percept is a hypothesis, and the evidence it leaves unexplained adds up.</p>
+  </section>
+
+  <section class="bench tut" id="bench" aria-label="Simulation">
+    <div class="left">
+      <div class="viewer" id="viewer">
+        <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A wire cube drawn so that it can be seen in two ways."></canvas><p class="cap" id="cap"></p></div>
+        <div class="report" role="group" aria-label="Report what you see">
+          <button class="rep" id="rep0" type="button" aria-pressed="false"><canvas class="ico" id="ico0" width="88" height="88" aria-hidden="true"></canvas><span><b id="rep0t">I see it from above</b><small>key ← or F</small></span></button>
+          <button class="rep" id="rep1" type="button" aria-pressed="false"><canvas class="ico" id="ico1" width="88" height="88" aria-hidden="true"></canvas><span><b id="rep1t">I see it from below</b><small>key → or J</small></span></button>
+        </div>
+      </div>
+      <nav class="stepnav" id="stepnav" aria-label="Walk-through steps">
+        <button class="btn" id="back" type="button">Back</button>
+        <ol id="markers"></ol>
+        <button class="btn" id="free" type="button" aria-pressed="false">Free play</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+      </nav>
+      <div class="controls transport">
+        <button class="btn" id="run" type="button" aria-pressed="true">Pause the model</button>
+        <button class="btn" id="batch" type="button">Run 500 model flips at once</button>
+        <button class="btn" id="clearYou" type="button">Clear my data</button>
+      </div>
+      <p class="note privacy">Your key presses are timed in this page only. Nothing is sent anywhere and nothing is stored; reload the page and they are gone.</p>
+    </div>
+    <aside>
+      <div class="panel" id="steppanel">
+        <p class="label" id="stepno">Step 1 of 7</p>
+        <h2 class="steptitle" id="steptitle" tabindex="-1">You try it</h2>
+        <div class="steptext" id="steptext">
+          <div data-step="1">
+            <p>This is a <b>Necker cube</b>: twelve lines of equal weight, with nothing to say which face is in front. Look at it steadily. After a few seconds it turns inside out, and later it turns back. You did nothing, and the drawing did not change.</p>
+            <p><span class="pre">Do</span>Press the left button when the cube looks <b>seen from above</b> (you look down on its top) and the right button when it looks <b>seen from below</b>. Press again each time it flips. A minute and a half is enough.</p>
+            <p><span class="pre">See</span>The time between two flips is a <b>dwell time</b>. Yours build into the chart below, with their mean and their <b>coefficient of variation</b> (CV: the standard deviation divided by the mean, a measure of how irregular they are).</p>
+          </div>
+          <div data-step="2">
+            <p>The drawing is the flat shadow of a solid. Two different solids cast it: a cube seen from above, and a cube seen from below. They are drawn here on either side of the image, each turned as it would have to be.</p>
+            <p><span class="pre">See</span>The page projects both solids onto the screen and subtracts. The largest difference between the two shadows is printed under the image. It is zero, to the last digit a computer keeps.</p>
+            <p>So the image is exactly as probable under one <b>hypothesis</b> as under the other: the <b>likelihood</b> is equal. Bayes' rule multiplies likelihood by <b>prior</b> (what was believed beforehand) to get the <b>posterior</b> (what is believed now). With equal likelihoods, the posterior is simply the prior. Whatever decides the percept, it is not in the picture.</p>
+          </div>
+          <div data-step="3">
+            <p>Here is a model of a perceiver. Its percept is one of the two hypotheses: the one with the lower <b>free energy</b> F, which for a single hypothesis is its improbability beforehand plus its failure to predict the image.</p>
+            <p>The model also expects the world to hold still: its prior favours whatever it saw a moment ago. That is the <b>stability prior</b>, of strength w₀. It is why you see one cube and not a blend of two.</p>
+            <p>But the percept in force explains only its own reading of the image. The evidence for the rival is left over, as a <b>prediction error</b> ε. The model adds ε up, with a slow leak, into e, and e wears the stability prior down. When e passes the threshold θ the rival has the lower F, and the percept switches. Then e starts again from zero.</p>
+          </div>
+          <div data-step="4">
+            <p><span class="pre">Predict</span>The model has noise in it. Will its flips come as regularly as a clock, or as irregularly as yours?</p>
+            <p><span class="pre">See</span>On the stage, the red trace is the accumulated error e climbing to the gold threshold θ; at each crossing the solid cube on the right turns over. Its dwell times build under yours.</p>
+            <p><span class="pre">Do</span>Fit the model to yourself. The page searches for the accumulation rate α and the noise σ that give the model your mean dwell and your CV. The method is two nested bisections: α is adjusted until the mean is right, σ until the CV is. Two numbers are matched with two settings, so the match itself proves nothing; what it gives you is a model of you to experiment on.</p>
+          </div>
+          <div data-step="5">
+            <p>Dwell times have been measured for sixty years, mostly in binocular rivalry (a different image to each eye). Three things are found again and again. The distribution is lopsided, with a long tail of long dwells. A <b>gamma distribution</b> describes it well (Levelt 1967; Fox &amp; Herrmann 1967; brought up to date by Brascamp, Klink &amp; Levelt 2015). And one dwell says almost nothing about the next (Fox &amp; Herrmann 1967).</p>
+            <p><span class="pre">See</span>The curves are gamma distributions fitted by maximum likelihood to the model's dwells and to yours. The numbers below say how good each fit is, and how strongly each dwell is correlated with the next.</p>
+            <p>Read the verdict under the chart. It is computed from the model as it now runs, and it is not always flattering.</p>
+          </div>
+          <div data-step="6">
+            <p>Now change the picture. The slider adds a faint real depth cue: the edges of the face that is nearer under one reading are drawn a little bolder, and the far ones fainter. In the model this is evidence ℓ, a log-likelihood ratio that is no longer zero.</p>
+            <p><span class="pre">Predict</span>If the cue favours “from above”, which changes more: how long “above” lasts, or how long “below” lasts?</p>
+            <p><span class="pre">See</span>The chart shows the model's mean dwell for each percept at seven strengths of cue, and the result is stated under it. Then test yourself: set the cue, keep reporting, and your own share of time is added.</p>
+            <p>The measured rule is Levelt's second proposition. As first stated in 1965 for binocular rivalry, strengthening one eye's image shortens the other eye's dominance periods and leaves its own unchanged. Brascamp, Klink &amp; Levelt (2015) restate it: a growing difference in strength mainly lengthens the periods of the <b>stronger</b> percept.</p>
+          </div>
+          <div data-step="7">
+            <p>You do not only receive the image; you choose where on it to look. Kawabata, Yamagami &amp; Noaki (1978) reported that the corner being fixated tends to be seen as the near one. Einhäuser, Martin &amp; König (2004) tracked eyes during free viewing and found that eye position and percept are coupled in both directions.</p>
+            <p><span class="pre">Do</span>Click a corner of the image to fixate it (or use the buttons). In the model, <b>this is an assumption</b>: fixating a corner adds evidence κ for the reading in which that corner is near.</p>
+            <p><span class="pre">See</span>Then let the model choose. It scores each place to look by <b>epistemic value</b>: how much it expects to learn about which cube is there. A corner is worth looking at only while the model is unsure, which is just before a flip.</p>
+          </div>
+          <div data-step="8">
+            <p>Every setting is here, and each shows the value the model is using. Nothing was reset on the way: your data, the model's record and the traces carry over. Use the step markers to go back.</p>
+            <p>The second figure is a cylinder of dots turning about its upright axis, shown without depth. Its ambiguity is computed, not drawn: the same moving dots are the shadow of a cylinder whose front moves right and of one whose front moves left.</p>
+          </div>
+        </div>
+
+        <div class="controls" id="stepcontrols">
+          <div class="picker" data-steps="4" role="group" aria-label="A model of you">
+            <button class="btn primary" type="button" id="fit">Fit the model to me</button>
+            <button class="btn" type="button" id="defaults">Default settings</button>
+          </div>
+          <div class="field" data-steps="3 8"><label for="w0">Stability prior, w₀ <output id="w0Out"></output></label><input id="w0" type="range" min="1" max="5" step="0.1"><small>Prior log-odds that the scene is what it was a moment ago, in nats.</small></div>
+          <div class="field" data-steps="4 8"><label for="alpha">Accumulation rate, α <output id="alphaOut"></output></label><input id="alpha" type="range" min="-1" max="1.7" step="0.01"><small>How fast unexplained evidence is added to e, per second.</small></div>
+          <div class="field" data-steps="8"><label for="lambda">Leak, λ <output id="lambdaOut"></output></label><input id="lambda" type="range" min="0" max="2" step="0.05"><small>The fraction of e forgotten per second.</small></div>
+          <div class="field" data-steps="4 8"><label for="sigma">Noise, σ <output id="sigmaOut"></output></label><input id="sigma" type="range" min="0" max="2" step="0.01"><small>Random jitter added to e, in nats per √second.</small></div>
+          <div class="field" data-steps="6 8"><label for="bias">Depth cue in the image, ℓ <output id="biasOut"></output></label><input id="bias" type="range" min="-1.5" max="1.5" step="0.1"><small>Evidence for “from above”, in nats. How bold the drawn cue is for a given ℓ is a setting of this page, not a measurement.</small></div>
+          <div class="seg" id="fixseg" data-steps="7 8" role="group" aria-label="Where the gaze is held">
+            <button class="btn" type="button" data-f="0">Centre</button><button class="btn" type="button" data-f="1">Corner a</button><button class="btn" type="button" data-f="2">Corner b</button>
+          </div>
+          <div class="picker" data-steps="7 8"><button class="btn" type="button" id="auto" aria-pressed="false">Let the model choose where to look</button></div>
+          <div class="field" data-steps="7 8"><label for="kappa">Evidence from a fixated corner, κ <output id="kappaOut"></output></label><input id="kappa" type="range" min="0" max="2.5" step="0.1"><small>A model assumption, in nats.</small></div>
+          <div class="seg" id="figseg" data-steps="8" role="group" aria-label="Figure">
+            <button class="btn" type="button" data-g="cube">Necker cube</button><button class="btn" type="button" data-g="cyl">Turning cylinder</button>
+          </div>
+        </div>
+        <canvas id="fig" width="400" height="260" role="img" aria-label=""></canvas>
+        <p class="figlive" id="figlive" aria-live="off"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Now</h2>
+        <p id="say" aria-live="polite"></p>
+        <dl class="read">
+          <dt>Your flips</dt><dd id="rYn"></dd>
+          <dt>Your mean dwell</dt><dd id="rYm"></dd>
+          <dt>Your CV</dt><dd id="rYc"></dd>
+          <dt>Model's percept</dt><dd id="rMp"></dd>
+          <dt>Accumulated error e</dt><dd id="rMe"></dd>
+          <dt>Threshold θ</dt><dd id="rMt"></dd>
+          <dt>Q(rival)</dt><dd id="rMq"></dd>
+          <dt>Model's flips</dt><dd id="rMn"></dd>
+          <dt>Model's mean dwell</dt><dd id="rMm"></dd>
+          <dt>Model's CV</dt><dd id="rMc"></dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Time your own flips.</b> Before you start, guess how long the cube will stay one way: two seconds, five, ten? Then report for a minute and a half and read your mean.<br><button class="btn" type="button" data-try="you">Take me to step 1</button></div></li>
+      <li><div><b>Take the noise away.</b> Predict what the model's dwell times will look like with no randomness at all. Then look at the chart: every dwell is the same length, and it is the length the formula for T(θ) gives.<br><button class="btn" type="button" data-try="clock">Set it up for me</button></div></li>
+      <li><div><b>Trust the past more.</b> Raise the stability prior from 3 to 4 nats. Predict: a third longer, or much more than that? The wait grows roughly as e<sup>θ</sup>, so one more nat makes the dwells about three times as long.<br><button class="btn" type="button" data-try="stable">Set it up for me</button></div></li>
+      <li><div><b>Let the evidence leak away.</b> With a strong leak and no noise, the error settles below the threshold and the model never flips again. Watch it stall. Then press the second button to give it noise, and it flips again, at irregular intervals: the switches are now caused by chance alone.<br><button class="btn" type="button" data-try="stall">Stall it</button> <button class="btn" type="button" data-try="rescue">Add the noise back</button></div></li>
+      <li><div><b>Tilt the picture.</b> Add one nat of depth cue for “from above”. The model spends most of its time there; then return the cue to zero and watch the two percepts share the time again.<br><button class="btn" type="button" data-try="tilt">Set it up for me</button> <button class="btn" type="button" data-try="untilt">Remove the cue</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>There are two hidden states s: the cube is seen from above, or seen from below. There is one outcome o: the image. Write c for the percept in force and r for its rival. Logarithms are natural, so quantities are in nats.</p>
+
+      <div class="eq"><span class="name">The belief: prior log-odds plus evidence</span>
+        <math display="block"><mrow><mi>z</mi><mo>=</mo><mi>ln</mi><mo>&#8289;</mo><mfrac><mrow><mi>Q</mi><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mrow><mi>Q</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mfrac><mo>=</mo><munder><munder><mrow><mo>(</mo><msub><mi>w</mi><mn>0</mn></msub><mo>−</mo><mi>e</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>stability prior</mtext></munder><mo>+</mo><munder><munder><msub><mi>ℓ</mi><mi>c</mi></msub><mo>⏟</mo></munder><mtext>evidence</mtext></munder><mo>,</mo><mspace width="1em"/><mi>ε</mi><mo>=</mo><mi>Q</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>z</mi></msup></mrow></mfrac></mrow></math>
+        <span class="live" id="eqZ"></span>
+      </div>
+      <p>This is Bayes' rule for two hypotheses, written as log-odds, which add. w₀ is the strength of the stability prior; e is the accumulated error, which is subtracted from it; ℓ<sub>c</sub> is the log-likelihood ratio of the image in favour of the current percept (zero for the plain cube). ε, the posterior probability of the rival, is the part of the evidence the current percept does not account for: the prediction error of Weilnhammer et al. (2017). Code: <code>FLIP.infer</code>.</p>
+
+      <div class="eq"><span class="name">Accumulating the unexplained evidence</span>
+        <math display="block"><mrow><mi>d</mi><mi>e</mi><mo>=</mo><mo>(</mo><mi>α</mi><mi>ε</mi><mo>−</mo><mi>λ</mi><mi>e</mi><mo>)</mo><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mi>d</mi><mi>W</mi><mo>,</mo><mspace width="1em"/><mi>e</mi><mo>≥</mo><mn>0</mn><mo>;</mo><mspace width="1em"/><mtext>when&#160;</mtext><mi>z</mi><mo>&lt;</mo><mn>0</mn><mtext>:&#160;</mtext><mi>c</mi><mo>↔</mo><mi>r</mi><mo>,</mo><mi>e</mi><mo>←</mo><mn>0</mn></mrow></math>
+        <span class="live" id="eqE"></span>
+      </div>
+      <p>α is the rate at which the error is added up, λ the leak, σ the size of the noise and dW a random step with variance dt. The model takes steps of 0.01 s. The switch rule z &lt; 0 is the same as Q(r) &gt; ½, and the same as e &gt; θ with θ = w₀ + ℓ<sub>c</sub>. Code: <code>sim.step</code>.</p>
+
+      <div class="eq"><span class="name">The percept is the hypothesis with the lower free energy</span>
+        <math display="block"><mrow><msub><mi>F</mi><mi>h</mi></msub><mo>=</mo><munder><munder><mrow><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>=</mo><mi>h</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>complexity</mtext></munder><mo>−</mo><munder><munder><mrow><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>=</mo><mi>h</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>accuracy</mtext></munder><mo>,</mo><mspace width="1em"/><msub><mi>F</mi><mi>r</mi></msub><mo>−</mo><msub><mi>F</mi><mi>c</mi></msub><mo>=</mo><mi>z</mi><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>F</mi><mi>h</mi></msub></mrow></msup><mrow><msub><mo>∑</mo><mi>k</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>F</mi><mi>k</mi></msub></mrow></msup></mrow></mfrac></mrow></math>
+        <span class="live" id="eqF"></span>
+      </div>
+      <p>Variational free energy is F = E<sub>Q</sub>[ln Q(s) − ln P(o, s)]. For a belief that commits wholly to one hypothesis h it reduces to the line above. The belief that is free to spread over both hypotheses reaches the lowest value F can take, the surprise −ln P(o), and it is the posterior Q. Code: <code>AIF.vfe</code>, called from <code>FLIP.infer</code>.</p>
+
+      <div class="eq"><span class="name">How long a percept lasts when there is no noise</span>
+        <math display="block"><mrow><mi>T</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>θ</mi></msubsup><mfrac><mrow><mi>d</mi><mi>e</mi></mrow><mrow><mi>α</mi><mi>σ</mi><mo>(</mo><mi>e</mi><mo>−</mo><mi>θ</mi><mo>)</mo><mo>−</mo><mi>λ</mi><mi>e</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mtext>and for&#160;</mtext><mi>λ</mi><mo>=</mo><mn>0</mn><mtext>:&#160;</mtext><mi>T</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mo>+</mo><msup><mi>e</mi><mi>θ</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>α</mi></mfrac></mrow></math>
+        <span class="live" id="eqT"></span>
+      </div>
+      <p>Here σ(x) = 1/(1 + e<sup>−x</sup>) is the logistic function (not the noise). The integral follows from the accumulation equation with the noise removed; the page evaluates it by Simpson's rule (<code>FLIP.dwellQuadrature</code>) and the tests compare it with the stepped model. If the denominator reaches zero before e reaches θ, the error stalls and T is infinite.</p>
+
+      <div class="eq"><span class="name">Where to look: expected free energy of a fixation point u</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mo>−</mo><munder><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>epistemic value</mtext></munder><mo>−</mo><munder><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>pragmatic value</mtext></munder><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mo>&#8289;</mo><mi>E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eqG"></span>
+      </div>
+      <p>Here σ is the softmax. The model prefers no outcome over another, so the pragmatic value is the same for every place to look, and the choice is made by epistemic value against a habit E of keeping the gaze on the centre (0.8) with precision γ = 16; both are settings. Code: <code>AIF.efe</code> and <code>AIF.policyPosterior</code>, called from <code>FLIP.lookPolicy</code>.</p>
+
+      <blockquote>“It is a constructive inside-out process—in which sensations are used to confirm or disconfirm hypotheses about how they were generated”<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 2, p. 16, on perception. The sentence goes on to give its references.</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The reversing cube was described by L. A. Necker in 1832. That the two readings alternate, and that an observer cannot hold one indefinitely, is among the oldest findings in the study of perception.</p>
+        <p>Dwell times in bistable perception have a skewed, single-peaked distribution that a gamma distribution describes well, and successive dwells are close to independent (Levelt 1967; Fox &amp; Herrmann 1967). Brascamp, Klink &amp; Levelt (2015) review fifty years of such measurements and restate Levelt's four propositions about stimulus strength in a form that also holds for bistable figures other than rivalry.</p>
+        <p>The account given here, that the percept in force leaves the evidence for the other unexplained and that this prediction error destabilises it, is the proposal of Hohwy, Roepstorff &amp; Friston (2008). Weilnhammer and colleagues (2017) made it a quantitative model, fitted it to the reports of twenty observers, and found that its prediction-error time course correlated with activity in the inferior frontal gyri and anterior insulae. Parr, Corcoran, Friston &amp; Hohwy (2019) treat looking and attending as actions that gather evidence for or against perceptual hypotheses.</p>
+        <p>These are models and interpretations. This page illustrates the idea; it is not evidence that the brain works this way.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>It is a reconstruction, not a copy. Weilnhammer et al. use a Gaussian stability prior over a continuous variable, a two-peaked likelihood, one update each time their rotating figure overlaps itself, and a probabilistic response rule; their mathematical appendix was not available when this page was written. Here there are two discrete hypotheses, continuous time, an added leak, and noise placed on the accumulated error. Those four choices are this page's.</p>
+        <p>The complete reset of e at each flip makes successive dwells independent by construction. The near-independence of real dwells is therefore built into this model, not explained by it. The small correlations and slow drifts found in long recordings are absent.</p>
+        <p>Other accounts of the same alternation exist, in which the two percepts inhibit each other and the dominant one tires; Weilnhammer et al. compared their model with three of them. This page does not.</p>
+        <p>The effect of fixation is put in by hand as an assumption, with a strength κ that is not measured. Attention, blinks, eye movements proper, the effect of trying to hold a percept, and mixed or unclear percepts are all left out. The fit in step 4 matches two numbers with two settings, holding w₀ and λ fixed. With those at their defaults and a mean dwell near four seconds the model's CV has a ceiling of about 0.85; a more irregular observer cannot be fitted, and close to the ceiling quite different pairs of α and σ fit equally well. Your own timings include your reaction time and are too few to pin down a distribution: with twenty flips a CV is uncertain by about a fifth of its value.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 2 and 4. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Hohwy, J., Roepstorff, A., &amp; Friston, K. (2008). Predictive coding explains binocular rivalry: an epistemological review. <i>Cognition</i>, 108(3), 687–701. <a href="https://doi.org/10.1016/j.cognition.2008.05.010">doi:10.1016/j.cognition.2008.05.010</a></li>
+      <li>Weilnhammer, V., Stuke, H., Hesselmann, G., Sterzer, P., &amp; Schmack, K. (2017). A predictive coding account of bistable perception – a model-based fMRI study. <i>PLoS Computational Biology</i>, 13(5), e1005536. <a href="https://doi.org/10.1371/journal.pcbi.1005536">doi:10.1371/journal.pcbi.1005536</a></li>
+      <li>Parr, T., Corcoran, A. W., Friston, K. J., &amp; Hohwy, J. (2019). Perceptual awareness and active inference. <i>Neuroscience of Consciousness</i>, 2019(1), niz012. <a href="https://doi.org/10.1093/nc/niz012">doi:10.1093/nc/niz012</a></li>
+      <li>Brascamp, J. W., Klink, P. C., &amp; Levelt, W. J. M. (2015). The ‘laws’ of binocular rivalry: 50 years of Levelt's propositions. <i>Vision Research</i>, 109, 20–37. <a href="https://doi.org/10.1016/j.visres.2015.02.019">doi:10.1016/j.visres.2015.02.019</a></li>
+      <li>Levelt, W. J. M. (1967). Note on the distribution of dominance times in binocular rivalry. <i>British Journal of Psychology</i>, 58(1), 143–145. <a href="https://doi.org/10.1111/j.2044-8295.1967.tb01068.x">doi:10.1111/j.2044-8295.1967.tb01068.x</a></li>
+      <li>Fox, R., &amp; Herrmann, J. (1967). Stochastic properties of binocular rivalry alternations. <i>Perception &amp; Psychophysics</i>, 2, 432–436. <a href="https://doi.org/10.3758/BF03208783">doi:10.3758/BF03208783</a></li>
+      <li>Kawabata, N., Yamagami, K., &amp; Noaki, M. (1978). Visual fixation points and depth perception. <i>Vision Research</i>, 18(7), 853–854. <a href="https://doi.org/10.1016/0042-6989(78)90127-X">doi:10.1016/0042-6989(78)90127-X</a></li>
+      <li>Einhäuser, W., Martin, K. A. C., &amp; König, P. (2004). Are switches in perception of the Necker cube related to eye position? <i>European Journal of Neuroscience</i>, 20(10), 2811–2818. <a href="https://doi.org/10.1111/j.1460-9568.2004.03722.x">doi:10.1111/j.1460-9568.2004.03722.x</a></li>
+      <li>Necker, L. A. (1832). Observations on some remarkable optical phænomena seen in Switzerland; and on an optical phænomenon which occurs on viewing a figure of a crystal or geometrical solid. <i>The London and Edinburgh Philosophical Magazine and Journal of Science</i>, 1(5), 329–337. <a href="https://doi.org/10.1080/14786443208647909">doi:10.1080/14786443208647909</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════
+   FLIP — a two-hypothesis model of bistable perception. No DOM. Runs under Node.
+
+   Sources. Hohwy, Roepstorff & Friston (2008): while one percept is in force, the input for the
+   other "remains as an unexplained but explainable prediction error signal". Weilnhammer, Stuke,
+   Hesselmann, Sterzer & Schmack (2017): the current percept sets a stability prior; the residual
+   evidence for the suppressed percept, PE = |P(rival) − 0|, weakens that prior until the posterior
+   crosses one half; at a transition the prior is set back to its initial strength.
+   What is taken from the paper: those four statements. What is this page's own choice (stated on
+   the page): two discrete hypotheses with a prior in log-odds instead of a Gaussian prior on a
+   unit interval with a bimodal likelihood; continuous time with a fixed step instead of one update
+   per stimulus overlap; an explicit leak λ; additive noise on the accumulated error instead of a
+   stochastic response rule. The paper's appendix (S1 Text) was not available when this was written.
+
+   Notation (textbook ch. 4). Hidden state s ∈ {0: "seen from above", 1: "seen from below"}.
+   One outcome o: the image as it is. c is the percept in force, r the rival.
+     evidence  ℓ  = ln P(o|s=0) − ln P(o|s=1)          (nats; 0 for the ambiguous image)
+               ℓ  = bias + fixation term;   ℓ_c = +ℓ if c = 0, −ℓ if c = 1
+     prior     ln P(s=c)/P(s=r) = w0 − e               (stability prior, worn down by e)
+     posterior ln Q(c)/Q(r)     = w0 − e + ℓ_c  = z     (Bayes: log-odds add)
+     error     ε = Q(r) = σ(−z)                         (residual evidence for the rival)
+     dynamics  de = (α ε − λ e) dt + σ_n dW,  e ≥ 0     (leaky accumulation of ε)
+     switch    when Q(r) > ½, i.e. z < 0: c ↔ r, e ← 0.
+
+   Free energy. For a belief committed to hypothesis h (Q = 1 on h):
+     F_h = E_Q[ln Q − ln P(o,s)] = −ln P(h) − ln P(o|h)   (complexity − accuracy)
+   so F_r − F_c = z, the posterior log-odds: "c is the percept" ⇔ "c has the lower free energy",
+   and Q(s) = softmax(−F). Computed with AIF.vfe; tested as identities.
+
+   Deterministic dwell time (σ_n = 0). Starting from e = 0 with threshold θ = w0 + ℓ_c,
+     de/dt = α σ(e − θ) − λ e   ⇒   T(θ) = ∫₀^θ de / (α σ(e − θ) − λ e),
+   finite only if the integrand's denominator stays positive on [0, θ] (otherwise e settles at a
+   fixed point below θ and, without noise, the percept never changes).
+   With no leak the integral closes: 1/σ(e−θ) = 1 + exp(θ − e), so
+     T(θ) = (θ + exp(θ) − 1) / α.
+   Because T is convex in θ, adding evidence ℓ for one percept lengthens its dwell (θ = w0 + ℓ) by
+   more than it shortens the other's (θ = w0 − ℓ). Both statements are tested against the stepped model.
+   ══════════════════════════════════════════════════════════════════════════════════════════ */
+const FLIP = (() => {
+  const DT = 0.01, SQDT = Math.sqrt(DT);                       /* fixed internal step, seconds */
+  const DEFAULTS = { w0: 3, alpha: 6, lambda: 0.3, sigma: 0.8, bias: 0, kappa: 1, gammaPi: 16, habit: 0.8, lookEvery: 0.6, autoLook: false };
+  const NAMES = ['seen from above', 'seen from below'];
+  const sigm = x => 1 / (1 + Math.exp(-x));
+
+  /* ── Geometry: one drawing, two cubes ──
+     View coordinates: x right, y up, z towards the viewer. Orthographic projection keeps (x, y).
+     Interpretation 0 is a cube turned by R0 = Rx(φ)·Ry(ψ) (for φ > 0 we look down on its top face).
+     Its mirror image in the picture plane, M = diag(1,1,−1), has the same projection. A cube is its
+     own mirror image, so that solid is again a cube, turned by the proper rotation
+       R1 = M·R0·M = Rx(−φ)·Ry(−ψ),
+     with the vertex labelled (x,y,z) in cube 0 played by vertex (x,y,−z) in cube 1. */
+  const VERTS = []; for (let i = 0; i < 8; i++) VERTS.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]);
+  const EDGES = []; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) { const x = a ^ b; if (x === 1 || x === 2 || x === 4) EDGES.push([a, b]); }
+  const FACES = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];   /* outward order checked in the tests */
+  const NORMALS = [[0, 0, -1], [0, 0, 1], [0, -1, 0], [0, 1, 0], [-1, 0, 0], [1, 0, 0]];
+  const VIEW = { phi: 0.42, psi: 0.5 };
+  function rot(phi, psi) {                                      /* Rx(phi)·Ry(psi) */
+    const cx = Math.cos(phi), sx = Math.sin(phi), cy = Math.cos(psi), sy = Math.sin(psi);
+    return [[cy, 0, sy], [sx * sy, cx, -sx * cy], [-cx * sy, sx, cx * cy]];
+  }
+  const apply = (R, v) => [R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2], R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2], R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]];
+  /* Vertices of interpretation h in view coordinates, indexed by the vertex of the DRAWING (so index i is the same dot on screen for both). */
+  function cube(h, phi = VIEW.phi, psi = VIEW.psi) {
+    if (h === 0) { const R = rot(phi, psi); return VERTS.map(v => apply(R, v)); }
+    const R = rot(-phi, -psi); return VERTS.map(v => apply(R, [v[0], v[1], -v[2]]));
+  }
+  function projectionDifference(phi = VIEW.phi, psi = VIEW.psi) {
+    const a = cube(0, phi, psi), b = cube(1, phi, psi); let d = 0, dz = 0;
+    for (let i = 0; i < 8; i++) { d = Math.max(d, Math.abs(a[i][0] - b[i][0]), Math.abs(a[i][1] - b[i][1])); dz = Math.max(dz, Math.abs(a[i][2] + b[i][2])); }
+    return { maxXY: d, maxDepthSum: dz };
+  }
+  /* The corner nearest the viewer under each interpretation (index into the drawing's vertices). */
+  function nearCorner(h, phi = VIEW.phi, psi = VIEW.psi) { const c = cube(h, phi, psi); let k = 0; for (let i = 1; i < 8; i++) if (c[i][2] > c[k][2]) k = i; return k; }
+  /* Which interpretation puts drawing-vertex i nearer the viewer. */
+  const nearIn = (i, phi = VIEW.phi, psi = VIEW.psi) => (cube(0, phi, psi)[i][2] > 0 ? 0 : 1);
+
+  /* ── Inference at one moment ── */
+  const channel = l => { const p = sigm(l); return [[p, 1 - p], [1 - p, p]]; };      /* A[o][s]; row 0 is the image actually seen */
+  function infer(c, e, l, w0) {
+    const pc = sigm(w0 - e), prior = c === 0 ? [pc, 1 - pc] : [1 - pc, pc], A = channel(l);
+    const b = AIF.bayes(prior, A, 0);
+    const Fh = [0, 1].map(h => AIF.vfe(h === 0 ? [1, 0] : [0, 1], prior, A, 0));
+    const lc = c === 0 ? l : -l, z = w0 - e + lc;
+    return { prior, A, posterior: b.posterior, surprise: b.surprise, evidence: b.evidence, Fh, F: [Fh[0].F, Fh[1].F],
+      atPosterior: AIF.vfe(b.posterior, prior, A, 0), z, eps: sigm(-z), theta: w0 + lc, lc };
+  }
+
+  /* ── Where to look: an exact one-step choice (aif-core) ──
+     Three fixation points: 0 the centre, 1 the corner that is nearest under "from above", 2 the
+     corner nearest under "from below". MODEL ASSUMPTION (motivated by Kawabata, Yamagami & Noaki 1978):
+     the agent's model says a fixated corner "looks near" with probability σ(κ) if it truly is near,
+     1 − σ(κ) if not; the centre says nothing. No outcome is preferred (C flat), so G differs between
+     fixation points only by epistemic value, the expected information gain about s. */
+  function lookPolicy(qAbove, p) {
+    const qs = [qAbove, 1 - qAbove], pk = sigm(p.kappa), C = [0.5, 0.5];
+    const As = [[[0.5, 0.5], [0.5, 0.5]], [[pk, 1 - pk], [1 - pk, pk]], [[1 - pk, pk], [pk, 1 - pk]]];
+    const ev = As.map(A => AIF.efe(qs, A, C));
+    const lnE = [Math.log(p.habit), Math.log((1 - p.habit) / 2), Math.log((1 - p.habit) / 2)];
+    const Q = AIF.policyPosterior(ev.map(x => x.G), { gamma: p.gammaPi, lnE });
+    return { ev, G: ev.map(x => x.G), epistemic: ev.map(x => x.epistemic), Q, lnE };
+  }
+  const fixEvidence = (fix, kappa) => (fix === 1 ? kappa : fix === 2 ? -kappa : 0);
+
+  function gauss(rnd) { let spare = null; return () => { if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0; while (u === 0) u = rnd(); const v = rnd(), r = Math.sqrt(-2 * Math.log(u)); spare = r * Math.sin(2 * Math.PI * v); return r * Math.cos(2 * Math.PI * v); }; }
+
+  /* ── The stepped model ── */
+  function create(params = {}, seed = 1) {
+    const p = { ...DEFAULTS, ...params }, rnd = AIF.rng(seed), g = gauss(rnd), rndLook = AIF.rng((seed ^ 0x5bd1e995) >>> 0);
+    const s = { p, seed, t: 0, n: 0, c: 0, e: 0, fix: 0, acc: 0, tSwitch: 0, clean: true, dwells: [], switches: 0, lastSwitchT: -1, nextLook: 0, look: null, lastDwell: null };
+    s.l = () => p.bias + fixEvidence(s.fix, p.kappa);
+    s.state = () => infer(s.c, s.e, s.l(), p.w0);
+    s.step = () => {
+      if (p.autoLook && s.t >= s.nextLook - 1e-9) {              /* the agent chooses a fixation point */
+        const qc = sigm(p.w0 - s.e + (s.c === 0 ? s.l() : -s.l())), qA = s.c === 0 ? qc : 1 - qc;
+        s.look = lookPolicy(qA, p); s.fix = AIF.sample(s.look.Q, rndLook); s.nextLook = s.t + p.lookEvery;
+      }
+      const l = s.l(), lc = s.c === 0 ? l : -l, eps = 1 / (1 + Math.exp(p.w0 - s.e + lc));
+      s.e += (p.alpha * eps - p.lambda * s.e) * DT + (p.sigma > 0 ? p.sigma * SQDT * g() : 0);
+      if (s.e < 0) s.e = 0;
+      s.t += DT; s.n++;
+      if (p.w0 - s.e + lc < 0) {                                  /* the rival's posterior has passed one half */
+        const d = s.t - s.tSwitch; s.lastDwell = { d, c: s.c, clean: s.clean };
+        if (s.clean) s.dwells.push({ d, c: s.c });
+        s.c = 1 - s.c; s.e = 0; s.tSwitch = s.t; s.clean = true; s.switches++; s.lastSwitchT = s.t;
+        return true;
+      }
+      return false;
+    };
+    /* Advance by elapsed seconds in fixed steps; the remainder is carried, so the result does not depend on how time is sliced. */
+    s.advance = (seconds, onStep) => { s.acc += seconds; let k = 0; while (s.acc >= DT) { const sw = s.step(); s.acc -= DT; k++; if (onStep) onStep(sw); } return k; };
+    s.runSwitches = (nSw, maxSteps = 5e7) => { let k = 0; const target = s.switches + nSw; while (s.switches < target && k < maxSteps) { s.step(); k++; } return k; };
+    /* Any change of setting makes the dwell in progress a mixture, so it is not counted; the record starts again. */
+    s.set = (k, v) => { if (p[k] === v) return; p[k] = v; s.clean = false; s.dwells = []; if (k === 'autoLook' && !v) { s.fix = 0; s.look = null; } if (k === 'autoLook' && v) s.nextLook = s.t; };
+    s.setFix = f => { if (s.fix === f) return; s.fix = f; s.clean = false; s.dwells = []; };
+    s.clearStats = () => { s.dwells = []; s.clean = false; };
+    return s;
+  }
+  /* Convenience: n dwell times with fixed settings. */
+  function simulateDwells(params, n, seed = 1, maxSteps = 2e7) {
+    const s = create(params, seed); s.runSwitches(n, maxSteps);
+    return { d: s.dwells.map(x => x.d), c: s.dwells.map(x => x.c), complete: s.dwells.length >= n, sim: s };
+  }
+
+  /* ── Analytic dwell time without noise ── */
+  function dwellClosedForm(theta, alpha) { return (theta + Math.exp(theta) - 1) / alpha; }
+  function dwellQuadrature(theta, alpha, lambda, m = 4000) {    /* Simpson's rule on T(θ) = ∫₀^θ de/(α σ(e−θ) − λ e) */
+    if (theta <= 0) return 0;
+    const f = e => { const v = alpha * sigm(e - theta) - lambda * e; return v > 0 ? 1 / v : Infinity; };
+    const h = theta / m; let sum = f(0) + f(theta);
+    for (let i = 1; i < m; i++) sum += f(i * h) * (i % 2 ? 4 : 2);
+    return sum * h / 3;
+  }
+
+  /* ── Statistics of a list of dwell times ── */
+  function stats(x) {
+    const n = x.length; if (n === 0) return { n: 0, mean: NaN, sd: NaN, cv: NaN, skew: NaN, r1: NaN };
+    let m = 0; for (const v of x) m += v; m /= n;
+    let m2 = 0, m3 = 0; for (const v of x) { const d = v - m; m2 += d * d; m3 += d * d * d; }
+    const sd = n > 1 ? Math.sqrt(m2 / (n - 1)) : NaN, pv = m2 / n;
+    let c1 = 0; for (let i = 0; i + 1 < n; i++) c1 += (x[i] - m) * (x[i + 1] - m);
+    return { n, mean: m, sd, cv: sd / m, skew: n > 2 && pv > 0 ? (m3 / n) / Math.pow(pv, 1.5) : NaN, r1: n > 2 && m2 > 0 ? c1 / m2 : NaN };
+  }
+  /* ln Γ (Lanczos), digamma and trigamma (recurrence + asymptotic series): standard forms, tested against known values. */
+  function lgamma(x) { const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1; let a = c[0]; const t = x + g + 0.5; for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a); }
+  function digamma(x) { let r = 0; while (x < 6) { r -= 1 / x; x += 1; } const f = 1 / (x * x);
+    return r + Math.log(x) - 0.5 / x - f * (1 / 12 - f * (1 / 120 - f * (1 / 252 - f * (1 / 240 - f / 132)))); }
+  function trigamma(x) { let r = 0; while (x < 6) { r += 1 / (x * x); x += 1; } const f = 1 / (x * x);
+    return r + 1 / x + f / 2 + (1 / x) * f * (1 / 6 - f * (1 / 30 - f * (1 / 42 - f / 30))); }
+  /* Regularised lower incomplete gamma P(k, x): series for x < k + 1, continued fraction otherwise. */
+  function gammaP(k, x) {
+    if (x <= 0) return 0;
+    if (x < k + 1) { let ap = k, sum = 1 / k, del = sum; for (let i = 0; i < 500; i++) { ap += 1; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
+      return sum * Math.exp(-x + k * Math.log(x) - lgamma(k)); }
+    let b = x + 1 - k, c = 1e300, d = 1 / b, h = d;
+    for (let i = 1; i < 500; i++) { const an = -i * (i - k); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-15) break; }
+    return 1 - Math.exp(-x + k * Math.log(x) - lgamma(k)) * h;
+  }
+  const gammaPdf = (x, k, rate) => (x <= 0 ? 0 : Math.exp(k * Math.log(rate) + (k - 1) * Math.log(x) - rate * x - lgamma(k)));
+  const gammaCdf = (x, k, rate) => gammaP(k, rate * x);
+  function erf(x) { return x >= 0 ? gammaP(0.5, x * x) : -gammaP(0.5, x * x); }           /* erf(x) = P(½, x²) */
+  const lognormCdf = (x, mu, sd) => (x <= 0 ? 0 : 0.5 * (1 + erf((Math.log(x) - mu) / (sd * Math.SQRT2))));
+  const lognormPdf = (x, mu, sd) => (x <= 0 ? 0 : Math.exp(-0.5 * ((Math.log(x) - mu) / sd) ** 2) / (x * sd * Math.sqrt(2 * Math.PI)));
+  /* Gamma by maximum likelihood: with s = ln(mean) − mean(ln x), solve ln k − ψ(k) = s by Newton's method; rate = k / mean. */
+  function gammaFit(x) {
+    const n = x.length; if (n < 3) return null; let m = 0, ml = 0; for (const v of x) { m += v; ml += Math.log(v); } m /= n; ml /= n;
+    const sv = Math.log(m) - ml; if (!(sv > 1e-12)) return null;
+    let k = (3 - sv + Math.sqrt((sv - 3) * (sv - 3) + 24 * sv)) / (12 * sv);
+    for (let i = 0; i < 50; i++) { const step = (Math.log(k) - digamma(k) - sv) / (1 / k - trigamma(k)); const k2 = k - step; k = k2 > 0 ? k2 : k / 2; if (Math.abs(step) < 1e-12 * k) break; }
+    return { shape: k, rate: k / m, mean: m, skew: 2 / Math.sqrt(k), n };
+  }
+  function lognormFit(x) { const n = x.length; if (n < 3) return null; let m = 0; for (const v of x) m += Math.log(v); m /= n; let q = 0; for (const v of x) q += (Math.log(v) - m) ** 2; return { mu: m, sd: Math.sqrt(q / n), n }; }
+  /* Kolmogorov–Smirnov distance between a sample and a distribution function. */
+  function ksDistance(x, cdf) { const s = x.slice().sort((a, b) => a - b), n = s.length; let d = 0; for (let i = 0; i < n; i++) { const F = cdf(s[i]); d = Math.max(d, Math.abs(F - i / n), Math.abs((i + 1) / n - F)); } return d; }
+  function describe(x) {
+    const st = stats(x), g = gammaFit(x), ln = lognormFit(x);
+    return { ...st, gamma: g, lognorm: ln, ksGamma: g ? ksDistance(x, v => gammaCdf(v, g.shape, g.rate)) : NaN, ksLognorm: ln && ln.sd > 0 ? ksDistance(x, v => lognormCdf(v, ln.mu, ln.sd)) : NaN };
+  }
+
+  /* The same stepped model as create(), written as one tight loop for the searches below (no fixation, no looking).
+     It draws the same random numbers in the same order; the tests require its dwells to equal create()'s exactly. */
+  function fastDwells(p, n, seed = 1, maxSteps = 2e7) {
+    const g = gauss(AIF.rng(seed)), w0 = p.w0, alpha = p.alpha, lambda = p.lambda, sn = p.sigma * SQDT, noisy = p.sigma > 0, bias = p.bias || 0, d = [], cs = [];
+    let c = 0, e = 0, t = 0, t0 = 0, lc = bias;
+    for (let k = 0; k < maxSteps && d.length < n; k++) {
+      const eps = 1 / (1 + Math.exp(w0 - e + lc));
+      e += (alpha * eps - lambda * e) * DT + (noisy ? sn * g() : 0); if (e < 0) e = 0;
+      t += DT;
+      if (w0 - e + lc < 0) { d.push(t - t0); cs.push(c); c = 1 - c; lc = c === 0 ? bias : -bias; e = 0; t0 = t; }
+    }
+    return { d, c: cs, complete: d.length >= n };
+  }
+
+  /* ── "A model of you": choose α and σ_n so that the model's mean dwell and CV match an observer's ──
+     Method: moment matching by nested bisection, every candidate simulated with the same seed (common random numbers).
+       inner: at a given σ_n the mean dwell falls as α rises, so bisect ln α until the mean is the observer's;
+       outer: at the matched mean the CV rises with σ_n, so bisect ln σ_n until the CV is the observer's.
+     w0 and λ are held at the values given. A candidate whose dwells run past 3× the target mean is cut short and
+     counted as "too slow". If the noise alone, with the slowest accumulation, already flips faster than the observer,
+     that σ_n counts as "too large". The result is accepted (ok) when both moments are matched to within about 7%.
+     The CV this model can reach has a ceiling (about 0.85 at the default w0 and λ): a more irregular observer is
+     reported as not fitted. Recovery from synthetic observers is tested. */
+  function fitObserver(mean, cv, base = {}, opts = {}) {
+    const seed = opts.seed ?? 4242, b = { ...DEFAULTS, ...base, bias: 0, autoLook: false }, n = opts.n ?? Math.round(Math.max(100, Math.min(400, 1400 / mean)));
+    const A0 = Math.log(0.25), A1 = Math.log(200), S0 = Math.log(0.03), S1 = Math.log(3), inner = opts.inner ?? 9, outer = opts.outer ?? 9;
+    let evals = 0;
+    const run = (la, ls) => { evals++; const r = fastDwells({ ...b, alpha: Math.exp(la), sigma: Math.exp(ls) }, n, seed, Math.ceil(n * 3 * mean / DT)); return r.complete ? stats(r.d) : null; };
+    const matchMean = ls => {
+      const sLo = run(A0, ls); if (sLo && sLo.mean < mean) return { la: A0, st: sLo, edge: 'noise alone is faster' };
+      const sHi = run(A1, ls); if (!sHi || sHi.mean > mean) return { la: A1, st: sHi, edge: 'cannot be this fast' };
+      let lo = A0, hi = A1; for (let i = 0; i < inner; i++) { const mid = (lo + hi) / 2, st = run(mid, ls); if (!st || st.mean > mean) lo = mid; else hi = mid; }
+      const la = (lo + hi) / 2; return { la, st: run(la, ls), edge: null };
+    };
+    let lo = S0, hi = S1, best = null;
+    const score = m => (m.st ? Math.log(m.st.mean / mean) ** 2 + Math.log(m.st.cv / cv) ** 2 : Infinity);
+    for (let i = 0; i < outer; i++) {
+      const ls = (lo + hi) / 2, m = matchMean(ls), L = score(m); if (!best || L < best.L) best = { L, ls, la: m.la, st: m.st };
+      if (m.edge === 'noise alone is faster' || (m.st && m.st.cv > cv)) hi = ls; else lo = ls;
+    }
+    const st = best.st;
+    return { alpha: Math.exp(best.la), sigma: Math.exp(best.ls), loss: best.L, mean: st ? st.mean : NaN, cv: st ? st.cv : NaN, evals, nSim: n, ok: best.L < 0.01 };
+  }
+
+  /* Mean dwell of each percept and the share of time spent "from above", for a list of bias values. */
+  function sweepBias(base, biases, n = 400, seed = 7) {
+    return biases.map(bv => { const r = fastDwells({ ...base, bias: bv }, n, seed, 4e6), T = [0, 0], N = [0, 0];
+      r.d.forEach((d, i) => { T[r.c[i]] += d; N[r.c[i]]++; });
+      return { bias: bv, mean: [T[0] / N[0], T[1] / N[1]], share: T[0] / (T[0] + T[1]), n: r.d.length, rate: r.d.length / (T[0] + T[1]), complete: r.complete }; });
+  }
+
+  return { AIF, DT, DEFAULTS, NAMES, VIEW, VERTS, EDGES, FACES, NORMALS, sigm, rot, apply, cube, projectionDifference, nearCorner, nearIn, channel, infer, lookPolicy, fixEvidence,
+    create, simulateDwells, fastDwells, dwellClosedForm, dwellQuadrature, stats, lgamma, digamma, trigamma, gammaP, gammaPdf, gammaCdf, erf, lognormCdf, lognormPdf, gammaFit, lognormFit, ksDistance, describe, fitObserver, sweepBias };
+})();
+if (typeof window !== 'undefined') window.FLIP = FLIP;
+if (typeof module !== 'undefined') module.exports = FLIP;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from FLIP (the model block) or are the visitor's own timings. */
+(() => {
+'use strict';
+const M = window.FLIP, $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = $('view'), ctx = view.getContext('2d'), fig = $('fig'), fx = fig.getContext('2d');
+const TITLES = [null, 'You try it', 'Two hypotheses, one image', 'A model that expects stability', 'Watch the model flip', 'What the measurements say', 'Change the evidence', 'Looking is acting', 'Free play'];
+const PN = { cube: ['seen from above', 'seen from below'], cyl: ['front moving right', 'front moving left'] };
+const PS = { cube: ['above', 'below'], cyl: ['right', 'left'] };
+const TAU = Math.PI * 2, MIN_FIT = 8;
+const f1 = v => (Number.isFinite(v) ? v.toFixed(1) : '–'), f2 = v => (Number.isFinite(v) ? v.toFixed(2) : '–'), f3 = v => (Number.isFinite(v) ? v.toFixed(3) : '–');
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const nowS = () => performance.now() / 1000;
+
+const sim = M.create({}, 20260);
+const ui = { step: 1, lastStep: 1, seen: new Set([1]), running: !reduce, figure: 'cube', fixVertex: null, fit: null, fitting: false, sweep: null, sweepKey: '' };
+/* the visitor's own record: reports are button presses; a dwell is the time between two different reports */
+const you = { reports: [], dwells: [], cur: null, tStart: 0, lastPress: -1e9, whole: false };
+const tr = [];                                              /* the model's recent trace, one sample every 0.05 s of model time */
+let trCount = 0;
+const corners = [M.nearCorner(0), M.nearCorner(1)];          /* corner a: nearest under "above"; corner b: nearest under "below" */
+
+/* ════════ colours ════════ */
+const SC = { bg: '#0d0f12', ink: '#f1eee9', dim: 'rgba(241,238,233,.62)', faint: 'rgba(241,238,233,.34)', line: 'rgba(255,255,255,.14)', blue: '#8fc1ea', ivory: '#e8dfc9', accent: '#f08462', gold: '#e2c15e', green: '#8fd0b0', violet: '#b9aaea' };
+const HC = [[143, 193, 234], [232, 223, 201]];               /* tints of the two hypotheses on the stage */
+let col = {};
+function readColours() { const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim();
+  col = { ink: g('--ink'), text: g('--text'), soft: g('--soft'), faint: g('--faint'), line: g('--line'), blue: g('--blue'), gold: g('--gold'), accent: g('--accent'), green: g('--green'), violet: g('--violet'), card: g('--card'), wash: g('--wash') }; }
+const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+
+/* ════════ the visitor's task ════════ */
+function conditionKey() { return ui.figure + '|' + sim.p.bias.toFixed(2) + '|' + (sim.p.autoLook ? 'auto' : sim.fix); }
+function report(c) {
+  const t = nowS();
+  if (you.cur === null || t - you.lastPress > 60) { you.cur = c; you.tStart = t; you.whole = false; you.reports.push({ t, c, gap: true }); }
+  else if (c !== you.cur) {
+    const d = t - you.tStart;
+    if (you.whole && you.key === conditionKey()) you.dwells.push({ d, c: you.cur, bias: sim.p.bias, fix: sim.p.autoLook ? -1 : sim.fix, fig: ui.figure });
+    you.cur = c; you.tStart = t; you.whole = true; you.key = conditionKey(); you.reports.push({ t, c });
+  }
+  you.lastPress = t; if (you.reports.length > 400) you.reports.splice(0, 100);
+  sync();
+}
+function spoil() { you.whole = false; }                      /* a setting changed during the dwell in progress: it is not counted */
+const yourDwells = (bias = 0) => you.dwells.filter(x => x.fig === ui.figure && x.fix === 0 && Math.abs(x.bias - bias) < 1e-9);
+function clearYou() { you.reports = []; you.dwells = []; you.cur = null; you.whole = false; ui.fit = null; sync(); }
+
+/* ════════ stage geometry ════════ */
+let W = 0, H = 0, dpr = 1, narrow = false, L = null, ta = 0, cylT = 0, perMix = 0;
+function resizeStage() {
+  const cw = view.clientWidth || 640; narrow = cw < 700; W = cw; H = Math.round(cw * (parseFloat(view.dataset.aspect) || (narrow ? 0.8 : 0.7)));   /* data-aspect: used only to take the catalogue picture */
+  dpr = Math.min(narrow ? 1.5 : 2, window.devicePixelRatio || 1); view.width = Math.round(W * dpr); view.height = Math.round(H * dpr); view.style.height = H + 'px';
+  const fw = fig.clientWidth || 360, fh = narrow ? 230 : 250, fd = Math.min(2, window.devicePixelRatio || 1); fig.width = Math.round(fw * fd); fig.height = Math.round(fh * fd); fig.style.height = fh + 'px'; fig._w = fw; fig._h = fh; fig._d = fd;
+  L = null;
+}
+function targets() {
+  const s = ui.step, stripH = s === 1 ? (narrow ? 52 : 74) : s === 2 ? (narrow ? 44 : 60) : Math.round(H * (narrow ? 0.44 : 0.46));
+  const top = H - stripH, cy = top * 0.5 - (narrow ? 4 : 6);
+  if (s === 1) return { ix: W / 2, iy: cy + 4, ir: Math.min(top * 0.255, W * 0.2), px: W * 0.8, py: cy, pr: top * 0.2, pa: 0, hyp: 0, stripH };
+  if (s === 2) { const r = Math.min(top * 0.2, W * 0.083); return { ix: W / 2, iy: cy, ir: r, px: W * 0.83, py: cy, pr: r, pa: 0, hyp: 1, stripH }; }
+  const r = Math.min(top * 0.235, W * 0.105); return { ix: W * 0.27, iy: cy, ir: r, px: W * 0.73, py: cy, pr: r, pa: 1, hyp: 0, stripH };
+}
+function ease(dt) { const T = targets(); if (!L || reduce || dt <= 0) { L = T; return; } const k = 1 - Math.exp(-dt * 7); for (const key in T) L[key] += (T[key] - L[key]) * k; }
+const angles = () => (reduce ? [M.VIEW.phi, M.VIEW.psi] : [M.VIEW.phi + 0.05 * Math.sin(0.31 * ta), M.VIEW.psi + 0.07 * Math.sin(0.23 * ta + 1)]);
+const imgVerts = () => { const [phi, psi] = angles(); return M.cube(0, phi, psi).map(v => [L.ix + v[0] * L.ir, L.iy - v[1] * L.ir]); };
+
+/* ════════ drawing: the figures ════════ */
+function txt(c, s, x, y, o = {}) { c.font = o.font || `500 ${narrow ? 11 : 12.5}px ${SANS}`; c.fillStyle = o.color || SC.dim; c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); }
+/* The ambiguous cube: twelve rods of equal weight, added as light so that no rod is drawn "in front of" another. */
+function drawWire(cx, cy, r, phi, psi, alpha) {
+  const V = M.cube(0, phi, psi), P = V.map(v => [cx + v[0] * r, cy - v[1] * r]), b = sim.p.bias, fav = b >= 0 ? 1 : -1, amt = Math.min(1, Math.abs(b) / 1.5);
+  let zmax = 0; for (const v of V) zmax = Math.max(zmax, Math.abs(v[2]));
+  const u = Math.max(0.75, r / 95);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (const [wd, al] of [[11 * u, 0.045], [5 * u, 0.11], [1.7 * u, 0.92]]) {
+    for (const [i, j] of M.EDGES) {
+      const zn = fav * (V[i][2] + V[j][2]) / (2 * zmax);          /* depth of this edge under the favoured reading, −1…1; unused when the cue is zero */
+      ctx.lineWidth = wd * (1 + 0.6 * amt * zn); ctx.strokeStyle = `rgba(222,232,255,${alpha * al * (1 + 0.45 * amt * zn)})`;
+      ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = `rgba(232,238,255,${alpha * 0.9})`; for (const p of P) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.3 * u, 0, TAU); ctx.fill(); }
+  ctx.restore(); return P;
+}
+/* One of the two solids, drawn with its faces so that only one reading is possible. */
+function drawSolid(c, cx, cy, r, h, phi, psi, alpha, ghost) {
+  if (alpha <= 0.01) return;
+  const V = M.cube(h, phi, psi), P = V.map(v => [cx + v[0] * r, cy - v[1] * r]), Lg = [-0.36, 0.74, 0.57], base = HC[h], u = Math.max(0.75, r / 95);
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  if (ghost) { c.globalAlpha = alpha * 0.42; c.strokeStyle = `rgb(${base})`; c.lineWidth = 1 * u; c.setLineDash([3 * u, 4 * u]); for (const [i, j] of M.EDGES) { c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[j][0], P[j][1]); c.stroke(); } c.setLineDash([]); }
+  const faces = M.FACES.map(f => { const m = [0, 0, 0]; for (const i of f) for (let k = 0; k < 3; k++) m[k] += V[i][k] / 4; return { f, m }; }).filter(x => x.m[2] > 1e-6).sort((a, b2) => a.m[2] - b2.m[2]);
+  for (const { f, m } of faces) {
+    const lam = Math.max(0, m[0] * Lg[0] + m[1] * Lg[1] + m[2] * Lg[2]), k = 0.2 + 0.74 * lam;
+    c.globalAlpha = alpha * (ghost ? 0.8 : 0.93); c.fillStyle = `rgb(${base.map(v => Math.round(v * k)).join(',')})`;
+    c.beginPath(); f.forEach((i, n) => (n ? c.lineTo(P[i][0], P[i][1]) : c.moveTo(P[i][0], P[i][1]))); c.closePath(); c.fill();
+    c.globalAlpha = alpha; c.strokeStyle = `rgba(${base.map(v => Math.min(255, v + 18)).join(',')},.95)`; c.lineWidth = 1.5 * u; c.stroke();
+  }
+  c.restore();
+}
+/* The turning cylinder: dots on a transparent surface, parallel projection. depthMode −1 draws every dot alike. */
+const DOTS = (() => { const r = M.AIF.rng(77), a = []; for (let i = 0; i < 230; i++) a.push([r() * TAU, r() * 2 - 1]); return a; })();
+function drawCyl(cx, cy, r, mode, alpha) {
+  const Rr = 1.2 * r, Hh = 1.4 * r, b = sim.p.bias, amt = mode < 0 ? Math.min(1, Math.abs(b) / 1.5) : 1, favS = mode < 0 ? (b >= 0 ? 1 : -1) : (mode === 0 ? 1 : -1), u = Math.max(0.75, r / 95);
+  ctx.save(); if (mode < 0) ctx.globalCompositeOperation = 'lighter';
+  for (const [th, y] of DOTS) {
+    const a = th + 0.85 * cylT, x = Math.sin(a), z = favS * Math.cos(a) * (mode < 0 ? amt : 1);
+    const base = mode < 0 ? [222, 232, 255] : HC[mode];
+    ctx.fillStyle = `rgba(${base},${alpha * (mode < 0 ? 0.78 * (1 + 0.4 * z) : 0.2 + 0.75 * (z + 1) / 2)})`;
+    ctx.beginPath(); ctx.arc(cx + x * Rr, cy - y * Hh, u * (mode < 0 ? 2.1 * (1 + 0.3 * z) : 1.3 + 1.5 * (z + 1) / 2), 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function arrow(x0, y0, x1, y1, color, w) { const a = Math.atan2(y1 - y0, x1 - x0), hd = 5 + w * 1.6; ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(a) * hd, y1 - Math.sin(a) * hd); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - Math.cos(a - 0.42) * hd * 1.5, y1 - Math.sin(a - 0.42) * hd * 1.5); ctx.lineTo(x1 - Math.cos(a + 0.42) * hd * 1.5, y1 - Math.sin(a + 0.42) * hd * 1.5); ctx.closePath(); ctx.fill(); ctx.restore(); }
+
+/* ════════ drawing: the strip of traces ════════ */
+const drawn = {};                                            /* numbers as drawn, for the page tests */
+function bars(list, tNow, x0, x1, y, h, TW) {                 /* list: {t, c, end} in the clock tNow belongs to */
+  const X = t => x1 - (tNow - t) / TW * (x1 - x0);
+  for (const a of list) { const xa = Math.max(x0, X(a.t)), xb = Math.min(x1, X(a.end)); if (xb - xa < 0.3 || xb <= x0) continue; ctx.fillStyle = a.c === 0 ? SC.blue : SC.ivory; ctx.fillRect(xa, y, xb - xa, h);
+    if (h >= 12 && xb - xa > 46) txt(ctx, PS[ui.figure][a.c], (xa + xb) / 2, y + h - 3.5, { align: 'center', font: `600 9.5px ${SANS}`, color: '#0d0f12' }); }
+}
+function youBars(x0, x1, y, h, TW) {                         /* a report lasts until the next one; after a break of a minute it is cut off */
+  const t = nowS(), list = you.reports.map((r, i) => { const nx = you.reports[i + 1]; return { t: r.t, c: r.c, end: nx ? (nx.gap ? Math.min(nx.t, r.t + 60) : nx.t) : Math.min(t, you.lastPress + 60) }; });
+  bars(list, t, x0, x1, y, h, TW);
+}
+function timeAxis(x0, x1, y, TW) {
+  ctx.strokeStyle = SC.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
+  const stepT = TW > 25 ? 10 : 5, fnt = `500 ${narrow ? 10 : 11}px ${MONO}`;
+  for (let s = 0; s <= TW; s += stepT) { const x = x1 - s / TW * (x1 - x0); ctx.beginPath(); ctx.moveTo(x + 0.5, y); ctx.lineTo(x + 0.5, y + 4); ctx.stroke(); txt(ctx, s === 0 ? 'now' : `−${s} s`, x, y + (narrow ? 14 : 16), { align: s === 0 ? 'right' : 'center', font: fnt, color: SC.faint }); }
+}
+function legend(x, y) { const fnt = `500 ${narrow ? 10 : 11}px ${SANS}`, n = PS[ui.figure]; ctx.font = fnt; let xx = x;
+  for (let k = 1; k >= 0; k--) { const w = ctx.measureText(n[k]).width; txt(ctx, n[k], xx, y, { align: 'right', font: fnt, color: SC.dim }); xx -= w + 6; ctx.fillStyle = k === 0 ? SC.blue : SC.ivory; ctx.fillRect(xx - 9, y - 8, 9, 9); xx -= 9 + 12; } }
+function drawStrip() {
+  const sH = L.stripH, y0 = H - sH, x0 = narrow ? 46 : 78, x1 = W - (narrow ? 10 : 24), TW = narrow ? 20 : 40, lab = `600 ${narrow ? 9.5 : 10.5}px ${SANS}`;
+  ctx.strokeStyle = SC.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 + 0.5); ctx.lineTo(W, y0 + 0.5); ctx.stroke();
+  if (ui.step === 1) {
+    const bh = narrow ? 12 : 18, y = y0 + (narrow ? 12 : 18);
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(x0, y, x1 - x0, bh); youBars(x0, x1, y, bh, TW);
+    txt(ctx, 'you', x0 - 8, y + bh - (narrow ? 2 : 5), { align: 'right', font: lab, color: SC.dim }); timeAxis(x0, x1, y + bh + 4, TW);
+    if (!you.reports.length) txt(ctx, 'What you report appears here', (x0 + x1) / 2, y + bh - (narrow ? 2 : 5), { align: 'center', font: `500 ${narrow ? 10.5 : 12}px ${SANS}`, color: SC.faint });
+    else if (narrow) legend(x1, y - 5);
+    return;
+  }
+  if (ui.step === 2) {
+    const [phi, psi] = angles(), d = M.projectionDifference(phi, psi); drawn.projDiff = d.maxXY;
+    txt(ctx, `largest difference between the two shadows: ${d.maxXY.toExponential(1)}`, W / 2, y0 + sH / 2 + 4, { align: 'center', font: `500 ${narrow ? 10.5 : 13.5}px ${MONO}`, color: SC.green });
+    return;
+  }
+  /* steps 3 onwards: error trace, posterior (wide screens), percept bars */
+  const p = sim.p, padT = narrow ? 17 : 26, bh = narrow ? 8 : 13, gap = narrow ? 3 : 5, axisH = narrow ? 17 : 20, qH = narrow ? 0 : 36, qGap = narrow ? 0 : 12;
+  const eH = sH - padT - 8 - qH - qGap - 2 * bh - gap - axisH - 4, yE = y0 + padT, yB = yE + eH;
+  const ymax = (p.w0 + Math.abs(p.bias) + ((sim.fix || p.autoLook) ? p.kappa : 0)) * 1.14, Y = e => yB - Math.min(e, ymax) / ymax * eH, tN = sim.t, X = t => x1 - (tN - t) / TW * (x1 - x0);
+  txt(ctx, narrow ? 'ACCUMULATED ERROR e' : 'ACCUMULATED PREDICTION ERROR e (NATS)', x0, y0 + (narrow ? 12 : 17), { font: lab, color: SC.accent });
+  ctx.strokeStyle = SC.line; ctx.beginPath(); ctx.moveTo(x0, yB + 0.5); ctx.lineTo(x1, yB + 0.5); ctx.stroke();
+  const fnt = `500 ${narrow ? 10 : 11}px ${MONO}`; txt(ctx, '0', x0 - 8, yB + 3, { align: 'right', font: fnt, color: SC.faint });
+  let i0 = 0; while (i0 < tr.length && tr[i0].t < tN - TW) i0++;
+  if (tr.length - i0 > 1) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, sH); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 1;                                 /* switches */
+    for (let i = i0 + 1; i < tr.length; i++) if (tr[i].c !== tr[i - 1].c) { const x = Math.round(X(tr[i].t)) + 0.5; ctx.beginPath(); ctx.moveTo(x, yE - 4); ctx.lineTo(x, yB + (qH ? qGap + qH : 0) + 8); ctx.stroke(); }
+    ctx.strokeStyle = SC.gold; ctx.lineWidth = 1.3; ctx.setLineDash([5, 4]); ctx.beginPath();     /* threshold θ */
+    for (let i = i0; i < tr.length; i++) { const x = X(tr[i].t), y = Y(tr[i].th); if (i === i0) ctx.moveTo(x, y); else { ctx.lineTo(x, Y(tr[i - 1].th)); ctx.lineTo(x, y); } } ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(X(tr[i0].t), yB);                                                /* e, filled */
+    for (let i = i0; i < tr.length; i++) { if (i > i0 && tr[i].c !== tr[i - 1].c) ctx.lineTo(X(tr[i].t), Y(tr[i - 1].th)); ctx.lineTo(X(tr[i].t), Y(tr[i].e)); }
+    ctx.lineTo(X(tr[tr.length - 1].t), yB); ctx.closePath(); ctx.fillStyle = 'rgba(240,132,98,.13)'; ctx.fill();
+    ctx.strokeStyle = SC.accent; ctx.lineWidth = narrow ? 1.4 : 1.8; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let i = i0; i < tr.length; i++) { const x = X(tr[i].t); if (i === i0) ctx.moveTo(x, Y(tr[i].e)); else { if (tr[i].c !== tr[i - 1].c) ctx.lineTo(x, Y(tr[i - 1].th)); ctx.lineTo(x, Y(tr[i].e)); } } ctx.stroke();
+    if (qH) { const yQ = yB + qGap, Yq = q => yQ + qH - q * qH;                                   /* posterior */
+      ctx.strokeStyle = SC.line; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(x0, Yq(0.5) + 0.5); ctx.lineTo(x1, Yq(0.5) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = SC.blue; ctx.lineWidth = 1.6; ctx.beginPath(); for (let i = i0; i < tr.length; i++) { const x = X(tr[i].t), y = Yq(tr[i].qA); if (i === i0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke(); }
+    ctx.restore();
+  }
+  const st = sim.state(), th = st.theta;
+  txt(ctx, `θ ${f2(th)}`, x0 - 8, Y(th) + 3, { align: 'right', font: fnt, color: SC.gold });
+  if (!narrow) txt(ctx, 'threshold θ = w₀ + ℓ: switch when e passes it', x1, yE - 9, { align: 'right', font: `500 11px ${SANS}`, color: SC.gold });
+  ctx.fillStyle = SC.accent; ctx.beginPath(); ctx.arc(x1, Y(sim.e), narrow ? 2.5 : 3.5, 0, TAU); ctx.fill();
+  let y = yB + 8;
+  if (qH) { const yQ = yB + qGap; txt(ctx, 'Q(' + PS[ui.figure][0] + ')', x0 - 8, yQ + qH / 2 + 4, { align: 'right', font: lab, color: SC.blue }); txt(ctx, '1', x0 - 8, yQ + 8, { align: 'right', font: fnt, color: SC.faint }); y = yQ + qH + 8; }
+  /* percept bars */
+  const segs = []; for (let i = i0; i < tr.length; i++) { if (i === i0 || tr[i].c !== tr[i - 1].c) { if (segs.length) segs[segs.length - 1].end = tr[i].t; segs.push({ t: tr[i].t, c: tr[i].c, end: tN }); } }
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(x0, y, x1 - x0, bh); ctx.fillRect(x0, y + bh + gap, x1 - x0, bh);
+  bars(segs, tN, x0, x1, y, bh, TW); youBars(x0, x1, y + bh + gap, bh, TW);
+  txt(ctx, 'model', x0 - 8, y + bh - (narrow ? 0 : 2), { align: 'right', font: lab, color: SC.dim }); txt(ctx, 'you', x0 - 8, y + 2 * bh + gap - (narrow ? 0 : 2), { align: 'right', font: lab, color: SC.dim });
+  timeAxis(x0, x1, y + 2 * bh + gap + 3, TW);
+}
+
+/* ════════ drawing: the whole stage ════════ */
+function drawStage() {
+  if (!W) return; if (!L || reduce || !looping) L = targets();     /* no animation running: the layout follows the step at once */
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = SC.bg; ctx.fillRect(0, 0, W, H);
+  const top = H - L.stripH, g = ctx.createRadialGradient(L.ix, L.iy, 0, L.ix, L.iy, Math.max(W, H) * 0.55); g.addColorStop(0, 'rgba(70,92,130,.20)'); g.addColorStop(1, 'rgba(70,92,130,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, top);
+  const [phi, psi] = angles(), cube = ui.figure === 'cube', lab = `600 ${narrow ? 9.5 : 11}px ${SANS}`, labY = r => Math.min(top - (narrow ? 5 : 9), L.iy + r * 1.62 + (narrow ? 13 : 20));
+  /* the image */
+  let P = null; if (cube) P = drawWire(L.ix, L.iy, L.ir, phi, psi, 1); else drawCyl(L.ix, L.iy, L.ir, -1, 1);
+  if (ui.step > 1) txt(ctx, 'THE IMAGE', L.ix, labY(L.ir), { align: 'center', font: lab, color: SC.dim });
+  /* step 2: the two solids that cast it */
+  if (L.hyp > 0.02 && cube) {
+    const xs = [W - L.px, L.px], names = narrow ? ['FROM ABOVE', 'FROM BELOW'] : ['HYPOTHESIS: SEEN FROM ABOVE', 'HYPOTHESIS: SEEN FROM BELOW'];
+    for (let h = 0; h < 2; h++) { drawSolid(ctx, xs[h], L.iy, L.ir, h, phi, psi, L.hyp, true); ctx.globalAlpha = L.hyp; txt(ctx, names[h], xs[h], labY(L.ir), { align: 'center', font: lab, color: `rgb(${HC[h]})` });
+      const d = h === 0 ? 1 : -1, xa = xs[h] + d * L.ir * 1.72, xb = L.ix - d * L.ir * 1.72; if (Math.abs(xb - xa) > 14) { arrow(xa, L.iy, xb, L.iy, SC.green, 1.4); if (!narrow) txt(ctx, 'projects to', (xa + xb) / 2, L.iy - 9, { align: 'center', font: `500 11px ${SANS}`, color: SC.green }); }
+      ctx.globalAlpha = 1; }
+  }
+  /* steps 3 onwards: the model's percept, drawn so that it cannot be seen the other way */
+  if (L.pa > 0.02) {
+    const target = sim.c; perMix = reduce ? target : perMix + (target - perMix) * 0.2;
+    if (cube) { drawSolid(ctx, L.px, L.py, L.pr, 0, phi, psi, L.pa * (1 - perMix), false); drawSolid(ctx, L.px, L.py, L.pr, 1, phi, psi, L.pa * perMix, false); }
+    else drawCyl(L.px, L.py, L.pr, sim.c, L.pa);
+    ctx.globalAlpha = L.pa;
+    txt(ctx, narrow ? 'MODEL: ' + PS[ui.figure][sim.c].toUpperCase() : 'THE MODEL’S PERCEPT: ' + PN[ui.figure][sim.c].toUpperCase(), L.px, labY(L.pr), { align: 'center', font: lab, color: `rgb(${HC[sim.c]})` });
+    const st = sim.state(), xa = L.px - L.pr * 1.72, xb = L.ix + L.ir * 1.72, dy = narrow ? 9 : 16;
+    if (xa - xb > 24) { arrow(xa, L.iy - dy, xb, L.iy - dy, SC.blue, 1.4); arrow(xb, L.iy + dy, xa, L.iy + dy, SC.accent, 1.2 + 5 * st.eps);
+      if (!narrow) { txt(ctx, 'predicts', (xa + xb) / 2, L.iy - dy - 9, { align: 'center', font: `500 11.5px ${SANS}`, color: SC.blue }); txt(ctx, 'unexplained: ε = ' + f2(st.eps), (xa + xb) / 2, L.iy + dy + 22, { align: 'center', font: `500 11.5px ${SANS}`, color: SC.accent }); }
+      else txt(ctx, 'ε ' + f2(st.eps), (xa + xb) / 2, L.iy + dy + 15, { align: 'center', font: `500 10px ${MONO}`, color: SC.accent }); }
+    ctx.globalAlpha = 1;
+  }
+  /* fixation */
+  if (cube && P && ui.step >= 7) {
+    const fnt = `600 ${narrow ? 11 : 13}px ${SANS}`; corners.forEach((k, n) => { const dx = P[k][0] - L.ix, dy2 = P[k][1] - L.iy, m = Math.hypot(dx, dy2) || 1; const lx = P[k][0] + (n === 0 ? -1 : 1) * (narrow ? 11 : 15), ly = P[k][1] + (n === 0 ? -1 : 1) * (narrow ? 9 : 12) + 4; ctx.fillStyle = 'rgba(13,15,18,.85)'; ctx.beginPath(); ctx.arc(lx, ly - 4, narrow ? 7 : 9, 0, TAU); ctx.fill(); txt(ctx, 'ab'[n], lx, ly, { align: 'center', font: fnt, color: SC.green }); });
+    const fv = sim.p.autoLook ? (sim.fix ? corners[sim.fix - 1] : null) : ui.fixVertex, fp = fv === null || sim.fix === 0 ? [L.ix, L.iy] : P[fv];
+    ctx.strokeStyle = SC.green; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fp[0], fp[1], narrow ? 8 : 11, 0, TAU); ctx.moveTo(fp[0] - 4, fp[1]); ctx.lineTo(fp[0] + 4, fp[1]); ctx.moveTo(fp[0], fp[1] - 4); ctx.lineTo(fp[0], fp[1] + 4); ctx.stroke();
+  }
+  drawStrip();
+}
+
+/* ════════ drawing: the figure in the side panel ════════ */
+const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 8 ? 8 : 10) * p; };
+function ftxt(s, x, y, o = {}) { fx.font = o.font || `500 11.5px ${SANS}`; fx.fillStyle = o.color || col.soft; fx.textAlign = o.align || 'left'; fx.textBaseline = 'alphabetic'; fx.fillText(s, x, y); }
+function histogram(x0, y0, w, h, data, o) {
+  const bw = o.xmax / o.bins, counts = new Array(o.bins).fill(0); for (const d of data) { const k = Math.floor(d / bw); if (k < o.bins) counts[k]++; }
+  let ymax = Math.max(4, ...counts); if (o.pdf && data.length) for (let i = 0; i <= 60; i++) ymax = Math.max(ymax, o.pdf(o.xmax * i / 60) * data.length * bw);
+  ymax = nice(ymax * 1.05); const yb = y0 + h;
+  fx.strokeStyle = col.line; fx.lineWidth = 1; fx.beginPath(); fx.moveTo(x0, yb + 0.5); fx.lineTo(x0 + w, yb + 0.5); fx.moveTo(x0 + 0.5, y0); fx.lineTo(x0 + 0.5, yb); fx.stroke();
+  fx.fillStyle = o.color; fx.globalAlpha = 0.85; counts.forEach((c, k) => { if (c) { const bhh = c / ymax * h; fx.fillRect(x0 + k * (w / o.bins) + 1, yb - bhh, w / o.bins - 1.5, bhh); } }); fx.globalAlpha = 1;
+  if (o.pdf && data.length) { fx.strokeStyle = col.ink; fx.lineWidth = 1.5; fx.beginPath(); for (let i = 0; i <= 120; i++) { const x = o.xmax * i / 120, y = yb - Math.min(1, o.pdf(x) * data.length * bw / ymax) * h; if (i) fx.lineTo(x0 + x / o.xmax * w, y); else fx.moveTo(x0, y); } fx.stroke(); }
+  ftxt(String(ymax), x0 - 5, y0 + 9, { align: 'right', font: `500 10px ${MONO}`, color: col.faint }); ftxt('0', x0 - 5, yb + 3, { align: 'right', font: `500 10px ${MONO}`, color: col.faint });
+  ftxt(o.label, x0 + 8, y0 + 11, { font: `600 10.5px ${SANS}`, color: o.color }); if (o.note) ftxt(o.note, x0 + w, y0 + 11, { align: 'right', font: `500 10.5px ${MONO}`, color: col.soft });
+  if (!data.length && o.empty) ftxt(o.empty, x0 + w / 2, y0 + h / 2 + 4, { align: 'center', color: col.faint });
+  if (o.axis) { for (let i = 0; i <= 4; i++) ftxt(String(+(o.xmax * i / 4).toFixed(1)), x0 + w * i / 4, yb + 14, { align: i === 0 ? 'left' : i === 4 ? 'right' : 'center', font: `500 10px ${MONO}`, color: col.faint }); ftxt('dwell time (s)', x0 + w / 2, yb + 28, { align: 'center', color: col.soft }); }
+}
+const q97 = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * 0.97))]; };
+let desc = { you: M.describe([]), model: M.describe([]) };
+const memoStore = {};                                        /* the statistics are recomputed only when the list of dwells has changed */
+function memo(k, arr) { const key = arr.length + '|' + (arr.length ? arr[0] + '|' + arr[arr.length - 1] : ''), m = memoStore[k]; if (m && m.key === key) return m.val; const val = M.describe(arr); memoStore[k] = { key, val }; return val; }
+function drawFig() {
+  const w = fig._w, h = fig._h, d = fig._d; if (!w) return; fx.setTransform(d, 0, 0, d, 0, 0); fx.clearRect(0, 0, w, h);
+  const s = ui.step, yd = yourDwells().map(x => x.d), md = sim.dwells.map(x => x.d), st = sim.state(), p = sim.p, names = PS[ui.figure];
+  desc = { you: memo('you', yd), model: memo('model', md) };
+  const xmax = nice(Math.max(8, 1.15 * Math.max(q97(yd), s >= 4 ? q97(md) : 0))), x0 = 30, pw = w - x0 - 6;
+  const yNote = dsc => (dsc.n ? `n ${dsc.n}  mean ${f1(dsc.mean)} s  CV ${f2(dsc.cv)}` : '');
+  const gpdf = dsc => (s === 5 || s === 8) && dsc.gamma ? (x => M.gammaPdf(x, dsc.gamma.shape, dsc.gamma.rate)) : null;
+  let label = '';
+  if (s === 1) { histogram(x0, 8, pw, h - 46, yd, { xmax, bins: 16, color: col.blue, label: 'YOUR DWELL TIMES', note: yNote(desc.you), axis: true, empty: 'No flips reported yet' });
+    label = `Histogram of your dwell times. ${desc.you.n} recorded.`; }
+  else if (s === 4 || s === 5 || s === 8) { const hh = (h - 52) / 2;
+    histogram(x0, 6, pw, hh, yd, { xmax, bins: 16, color: col.blue, label: 'YOU', note: yNote(desc.you), pdf: desc.you.n >= MIN_FIT ? gpdf(desc.you) : null, empty: 'No flips reported yet (step 1)' });
+    histogram(x0, 6 + hh + 12, pw, hh, md, { xmax, bins: 16, color: col.soft, label: ui.fit ? 'A MODEL OF YOU' : 'THE MODEL', note: yNote(desc.model), pdf: gpdf(desc.model), axis: true, empty: 'The model has not flipped yet' });
+    label = `Two histograms of dwell times. You: ${yNote(desc.you) || 'no data'}. Model: ${yNote(desc.model) || 'no data'}.`; }
+  else if (s === 2) {
+    const groups = [['likelihood P(o|s)', [st.A[0][0], st.A[0][1]], col.green], ['prior P(s)', st.prior, col.gold], ['posterior Q(s)', st.posterior, col.blue]], gw = w / 3, yb = h - 44, ph = h - 84;
+    groups.forEach(([name, v, c], gi) => { const gx = gi * gw; ftxt(name, gx + gw / 2, 16, { align: 'center', font: `600 11px ${SANS}`, color: c });
+      v.forEach((val, k) => { const bx = gx + gw / 2 + (k ? 4 : -4 - gw * 0.26), bwid = gw * 0.26, bhh = val * ph; fx.fillStyle = c; fx.globalAlpha = k === 0 ? 1 : 0.55; fx.fillRect(bx, yb - bhh, bwid, bhh); fx.globalAlpha = 1;
+        ftxt(f2(val), bx + bwid / 2, yb - bhh - 5, { align: 'center', font: `500 11px ${MONO}`, color: col.ink }); ftxt(names[k], bx + bwid / 2, yb + 14, { align: 'center', font: `500 10.5px ${SANS}` }); });
+      if (gi < 2) ftxt(gi === 0 ? '×' : '∝', gx + gw, yb - ph / 2, { align: 'center', font: `400 20px ${SANS}`, color: col.soft }); });
+    fx.strokeStyle = col.line; fx.beginPath(); fx.moveTo(4, yb + 0.5); fx.lineTo(w - 4, yb + 0.5); fx.stroke();
+    ftxt('likelihood × prior, rescaled to sum to one, is the posterior', w / 2, h - 8, { align: 'center' });
+    label = `Likelihood ${f2(st.A[0][0])} and ${f2(st.A[0][1])}; prior ${f2(st.prior[0])} and ${f2(st.prior[1])}; posterior ${f2(st.posterior[0])} and ${f2(st.posterior[1])}.`; }
+  else if (s === 3) {
+    const Fm = Math.max(4, st.F[0], st.F[1]) * 1.05, bx = 86, bwid = w - bx - 50; ftxt('FREE ENERGY OF EACH HYPOTHESIS (NATS)', 4, 14, { font: `600 10.5px ${SANS}`, color: col.accent });
+    for (let k = 0; k < 2; k++) { const y = 30 + k * 46, cpx = st.Fh[k].complexity / Fm * bwid, acc = -st.Fh[k].accuracy / Fm * bwid;
+      ftxt('F ' + names[k], bx - 8, y + 17, { align: 'right', font: `600 11.5px ${SANS}`, color: col.ink }); fx.fillStyle = col.gold; fx.fillRect(bx, y, cpx, 26); fx.fillStyle = col.green; fx.fillRect(bx + cpx, y, acc, 26);
+      ftxt(f2(st.F[k]), bx + cpx + acc + 6, y + 17, { font: `500 12px ${MONO}`, color: col.ink }); if (k === sim.c) ftxt('the percept: lower F', bx + 2, y + 39, { font: `500 10.5px ${SANS}`, color: col.accent }); }
+    fx.fillStyle = col.gold; fx.fillRect(4, 128, 9, 9); ftxt('improbable beforehand: −ln P(s)', 18, 137); fx.fillStyle = col.green; fx.fillRect(4, 144, 9, 9); ftxt('fails to predict the image: −ln P(o|s)', 18, 153);
+    const my = 186, mw = w - 16, sc = mw / (st.theta * 1.25 || 1); ftxt('ACCUMULATED ERROR e AGAINST THE THRESHOLD θ', 4, my - 8, { font: `600 10.5px ${SANS}`, color: col.accent });
+    fx.fillStyle = col.wash; fx.fillRect(8, my, mw, 14); fx.fillStyle = col.accent; fx.fillRect(8, my, Math.min(mw, sim.e * sc), 14); fx.fillStyle = col.gold; fx.fillRect(8 + st.theta * sc - 1, my - 4, 2.5, 22);
+    ftxt(`e = ${f2(sim.e)}`, 8, my + 30, { font: `500 11.5px ${MONO}`, color: col.accent }); ftxt(`θ = ${f2(st.theta)}`, 8 + st.theta * sc, my + 30, { align: 'center', font: `500 11.5px ${MONO}`, color: col.gold });
+    label = `Free energy of ${names[0]}: ${f2(st.F[0])} nats; of ${names[1]}: ${f2(st.F[1])} nats. Accumulated error ${f2(sim.e)} of threshold ${f2(st.theta)}.`; }
+  else if (s === 6) {
+    const sw = ensureSweep(), px0 = 34, pw2 = w - px0 - 8, py0 = 34, ph = h - 82, lo = Math.log(0.3), hi = Math.log(120), Xb = b => px0 + (b + 1.5) / 3 * pw2, Yv = v => py0 + ph - (Math.log(Math.max(0.3, Math.min(120, v))) - lo) / (hi - lo) * ph;
+    ftxt('MODEL: MEAN DWELL OF EACH PERCEPT (S, LOG SCALE)', 4, 12, { font: `600 10.5px ${SANS}`, color: col.soft });
+    fx.strokeStyle = col.line; fx.lineWidth = 1; for (const v of [1, 10, 100]) { fx.beginPath(); fx.moveTo(px0, Yv(v) + 0.5); fx.lineTo(px0 + pw2, Yv(v) + 0.5); fx.stroke(); ftxt(String(v), px0 - 5, Yv(v) + 3, { align: 'right', font: `500 10px ${MONO}`, color: col.faint }); }
+    for (const b of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) ftxt(sgn(b), Xb(b), py0 + ph + 14, { align: b === -1.5 ? 'left' : b === 1.5 ? 'right' : 'center', font: `500 10px ${MONO}`, color: col.faint });
+    ftxt('depth cue ℓ for “' + names[0] + '” (nats)', px0 + pw2 / 2, py0 + ph + 30, { align: 'center' });
+    fx.strokeStyle = col.green; fx.setLineDash([3, 3]); fx.beginPath(); fx.moveTo(Xb(p.bias) + 0.5, py0); fx.lineTo(Xb(p.bias) + 0.5, py0 + ph); fx.stroke(); fx.setLineDash([]);
+    [col.blue, col.soft].forEach((c, k) => { fx.strokeStyle = c; fx.fillStyle = c; fx.lineWidth = 1.8; fx.beginPath(); let started = false; for (const r of sw) { if (!Number.isFinite(r.mean[k])) continue; const x = Xb(r.bias), y = Yv(r.mean[k]); if (started) fx.lineTo(x, y); else { fx.moveTo(x, y); started = true; } } fx.stroke();
+      for (const r of sw) if (Number.isFinite(r.mean[k])) { fx.beginPath(); fx.arc(Xb(r.bias), Yv(r.mean[k]), 2.6, 0, TAU); fx.fill(); }
+      const e = sw[k === 0 ? sw.length - 1 : 0]; if (Number.isFinite(e.mean[k])) ftxt('“' + names[k] + '” lasts', k === 0 ? Xb(1.5) : Xb(-1.5), Yv(e.mean[k]) - 9, { align: k === 0 ? 'right' : 'left', font: `600 11px ${SANS}`, color: c }); });
+    /* the visitor's own means at the cue values they have tested */
+    const byB = {}; for (const x of you.dwells) if (x.fig === ui.figure && x.fix === 0) (byB[x.bias.toFixed(1)] ||= [[], []])[x.c].push(x.d);
+    for (const k in byB) byB[k].forEach((arr, c) => { if (arr.length >= 2) { const m = arr.reduce((a, b2) => a + b2, 0) / arr.length, x = Xb(+k), y = Yv(m); fx.strokeStyle = c === 0 ? col.blue : col.soft; fx.lineWidth = 1.6; fx.beginPath(); fx.moveTo(x - 4, y - 4); fx.lineTo(x + 4, y + 4); fx.moveTo(x - 4, y + 4); fx.lineTo(x + 4, y - 4); fx.stroke(); } });
+    label = 'Mean dwell of each percept in the model against the depth cue. ' + sw.map(r => `Cue ${sgn(r.bias)}: ${names[0]} ${f1(r.mean[0])} s, ${names[1]} ${f1(r.mean[1])} s.`).join(' '); }
+  else if (s === 7) {
+    const px0 = 34, pw2 = w * 0.56 - px0, py0 = 24, ph = h - 72, lp = q => M.lookPolicy(q, p), Imax = lp(0.5).epistemic[1] * 1.15 || 1, qA = st.posterior[0], cur = lp(qA);
+    ftxt('WHAT A LOOK AT A CORNER WOULD TEACH (NATS)', 4, 12, { font: `600 10.5px ${SANS}`, color: col.green });
+    fx.strokeStyle = col.line; fx.beginPath(); fx.moveTo(px0, py0 + ph + 0.5); fx.lineTo(px0 + pw2, py0 + ph + 0.5); fx.moveTo(px0 + 0.5, py0); fx.lineTo(px0 + 0.5, py0 + ph); fx.stroke();
+    fx.strokeStyle = col.green; fx.lineWidth = 1.8; fx.beginPath(); for (let i = 0; i <= 80; i++) { const q = 0.001 + 0.998 * i / 80, y = py0 + ph - lp(q).epistemic[1] / Imax * ph; if (i) fx.lineTo(px0 + q * pw2, y); else fx.moveTo(px0 + q * pw2, y); } fx.stroke();
+    fx.fillStyle = col.blue; fx.beginPath(); fx.arc(px0 + qA * pw2, py0 + ph - cur.epistemic[1] / Imax * ph, 4.5, 0, TAU); fx.fill();
+    ftxt(f2(Imax / 1.15), px0 - 4, py0 + ph - ph / 1.15 + 3, { align: 'right', font: `500 10px ${MONO}`, color: col.faint }); ftxt('0', px0 - 4, py0 + ph + 3, { align: 'right', font: `500 10px ${MONO}`, color: col.faint });
+    for (const q of [0, 0.5, 1]) ftxt(String(q), px0 + q * pw2, py0 + ph + 14, { align: q === 0 ? 'left' : q === 1 ? 'right' : 'center', font: `500 10px ${MONO}`, color: col.faint });
+    ftxt('belief Q(' + names[0] + ')', px0 + pw2 / 2, py0 + ph + 30, { align: 'center' });
+    const bx = w * 0.64, bwid = (w - bx - 6) / 3; ftxt('Q(u): where to look', bx + (w - bx - 6) / 2, py0 + 2, { align: 'center', font: `600 10.5px ${SANS}`, color: col.blue });
+    cur.Q.forEach((q, k) => { const bhh = q * (ph - 14); fx.fillStyle = col.blue; fx.globalAlpha = sim.p.autoLook && sim.fix === k ? 1 : 0.5; fx.fillRect(bx + k * bwid + 3, py0 + ph - bhh, bwid - 6, bhh); fx.globalAlpha = 1;
+      ftxt(f2(q), bx + k * bwid + bwid / 2, py0 + ph - bhh - 4, { align: 'center', font: `500 10.5px ${MONO}`, color: col.ink }); ftxt(['centre', 'a', 'b'][k], bx + k * bwid + bwid / 2, py0 + ph + 14, { align: 'center', font: `500 10.5px ${SANS}` }); });
+    label = `Epistemic value of looking at a corner against belief; now ${f3(cur.epistemic[1])} nats at Q = ${f2(qA)}. Probability of looking at centre, corner a, corner b: ${cur.Q.map(f2).join(', ')}.`; }
+  fig.setAttribute('aria-label', label);
+  $('figlive').innerHTML = figText(s, st);
+}
+function ensureSweep() { const p = sim.p, key = [p.w0, p.alpha, p.lambda, p.sigma].join('|'); if (ui.sweepKey !== key) { ui.sweepKey = key; ui.sweep = M.sweepBias({ ...p, kappa: p.kappa }, [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], 240, 7); } return ui.sweep; }
+function fitLine() { const f = ui.fit; if (!f) return ''; return `A model of you: α = <b>${f2(f.alpha)}</b> per second, σ = <b>${f2(f.sigma)}</b>. In ${f.nSim} simulated flips it gave a mean dwell of ${f2(f.mean)} s and a CV of ${f2(f.cv)}; yours were ${f2(f.target.mean)} s and ${f2(f.target.cv)} over ${f.target.n} flips.`; }
+function verdict(d, who) {
+  if (!d.gamma || d.n < MIN_FIT) return `${who}: too few dwells to fit (${d.n}; at least ${MIN_FIT} are needed).`;
+  const ref = 1.36 / Math.sqrt(d.n), okG = d.ksGamma < ref;
+  let s = `${who} (n = ${d.n}): gamma shape <b>${f2(d.gamma.shape)}</b>, rate <b>${f2(d.gamma.rate)}</b> per s. Largest gap between the data and the fitted gamma, D = ${f3(d.ksGamma)}; `;
+  s += okG ? `below the rough 5% guide 1.36/√n = ${f3(ref)}, so a gamma is not ruled out at this sample size.` : `above the rough 5% guide 1.36/√n = ${f3(ref)}, so the shape is measurably not a gamma.`;
+  s += ` Skewness ${f2(d.skew)}; a gamma with this shape has ${f2(d.gamma.skew)}. Log-normal D = ${f3(d.ksLognorm)}. Correlation of each dwell with the next, r₁ = ${f2(d.r1)}.`;
+  return s;
+}
+function figText(s, st) {
+  const p = sim.p, names = PN[ui.figure], cue = (p.bias !== 0 || sim.fix !== 0 || p.autoLook) && s <= 5 ? ` <b>Note:</b> a depth cue or a fixation is switched on (ℓ = ${sgn(sim.l())} nats), so the image is not the plain one. “Default settings” in step 4 removes it.` : '';
+  if (s === 1) { const d = desc.you; return (d.n ? `Flips recorded: <b>${d.n}</b>. Mean dwell <b>${f2(d.mean)} s</b>. CV <b>${f2(d.cv)}</b>.` : 'Flips recorded: 0. The first press only says where you start; dwell times are counted from the second.') + cue; }
+  if (s === 2) return `P(o|${PS[ui.figure][0]}) = ${f3(st.A[0][0])}, P(o|${PS[ui.figure][1]}) = ${f3(st.A[0][1])}. Prior ${f3(st.prior[0])}, ${f3(st.prior[1])}; posterior ${f3(st.posterior[0])}, ${f3(st.posterior[1])}. The prior shown is the model's at this moment; it moves as the model runs.` + cue;
+  if (s === 3) return `F<sub>${PS[ui.figure][0]}</sub> = ${f3(st.Fh[0].complexity)} + ${f3(-st.Fh[0].accuracy)} = <b>${f3(st.F[0])}</b>; F<sub>${PS[ui.figure][1]}</sub> = ${f3(st.Fh[1].complexity)} + ${f3(-st.Fh[1].accuracy)} = <b>${f3(st.F[1])}</b>. Difference ${f3(Math.abs(st.F[1] - st.F[0]))} = w₀ − e + ℓ<sub>c</sub> = ${f3(st.z)}. Prediction error ε = ${f3(st.eps)}.` + cue;
+  if (s === 4) return (ui.fitting ? 'Fitting…' : ui.fit ? fitLine() : desc.you.n >= MIN_FIT ? 'You have enough flips for a fit. Press “Fit the model to me”.' : `A fit needs at least ${MIN_FIT} of your flips at the plain image; you have ${desc.you.n}. Until then the model runs with its default settings.`) + cue;
+  if (s === 5 || s === 8) { const m = desc.model; let v = verdict(m, ui.fit ? 'Model of you' : 'Model') + '<br>' + verdict(desc.you, 'You');
+    if (m.n >= 200 && m.gamma) v += `<br><b>Verdict.</b> ${m.ksGamma < 1.36 / Math.sqrt(m.n) ? 'With these settings and this many flips the model cannot be told from a gamma.' : (m.skew > m.gamma.skew ? 'The model’s distribution is skewed, as measured ones are, but its tail is longer than a gamma’s: the shape is wrong in detail.' : 'The model’s distribution is less skewed than a gamma with the same mean and spread: the shape is wrong in detail.')} Its r₁ is zero apart from sampling error, and must be: e is reset at each flip, so independence is built in, not explained.`;
+    else v += '<br>Run more model flips (the button under the stage) for a verdict on the shape; 200 are needed.';
+    return v + cue; }
+  if (s === 6) { const sw = ensureSweep(), z = sw[3], a = sw[5], yb = you.dwells.filter(x => x.fig === ui.figure && x.fix === 0 && Math.abs(x.bias - p.bias) < 1e-9), T = [0, 0]; yb.forEach(x => { T[x.c] += x.d; });
+    const dS = a.mean[0] - z.mean[0], dW = a.mean[1] - z.mean[1];
+    let v = `Model, cue ${sgn(a.bias)} against none: “${names[0]}” lasts ${f1(a.mean[0])} s instead of ${f1(z.mean[0])} s (×${f2(a.mean[0] / z.mean[0])}); “${names[1]}” ${f1(a.mean[1])} s instead of ${f1(z.mean[1])} s (×${f2(a.mean[1] / z.mean[1])}). Share of time “${names[0]}”: ${(a.share * 100).toFixed(0)}% against ${(z.share * 100).toFixed(0)}%. Flips per second: ${f2(a.rate)} against ${f2(z.rate)}. `;
+    v += Math.abs(dS) > Math.abs(dW) ? '<b>Result:</b> the favoured percept changes more, as the restated second proposition says, and not as the 1965 wording does.' : '<b>Result:</b> the other percept changes more, as the 1965 wording says, and not as the restated proposition does.';
+    v += yb.length >= 4 ? `<br>You, at ℓ = ${sgn(p.bias)}: “${names[0]}” for <b>${(100 * T[0] / (T[0] + T[1])).toFixed(0)}%</b> of ${f1(T[0] + T[1])} s (${yb.length} dwells; crosses on the chart).` : `<br>You, at ℓ = ${sgn(p.bias)}: ${yb.length} dwells so far; four are needed for a share.`;
+    return v; }
+  if (s === 7) { const lk = M.lookPolicy(st.posterior[0], p), where = sim.fix === 0 ? 'the centre' : 'corner ' + 'ab'[sim.fix - 1];
+    return `Gaze on ${where}${p.autoLook ? ' (chosen by the model)' : ''}: evidence ℓ = ${sgn(sim.l())} nats for “${names[0]}”. Epistemic value of a corner now: <b>${f3(lk.epistemic[1])}</b> nats; of the centre: ${f3(lk.epistemic[0])}. The two corners are equally informative, so the model has no reason to prefer one; it draws between them.`; }
+  return '';
+}
+
+/* ════════ words and numbers ════════ */
+function sayNow() {
+  const s = ui.step, d = desc.you, m = desc.model, st = sim.state(), names = PN[ui.figure];
+  if (s === 1) return d.n === 0 ? (you.cur === null ? 'Nothing is recorded yet. Press the button that matches what you see, and press again each time the figure flips.' : `You see it ${names[you.cur]}. Press the other button when it flips.`) : `You have reported ${d.n} flip${d.n === 1 ? '' : 's'}. Your dwell times average ${f1(d.mean)} s${d.n > 2 ? `, with a coefficient of variation of ${f2(d.cv)}` : ''}.${d.n >= 15 ? ' That is enough to go on.' : ''}`;
+  if (s === 2) return `Both solids cast the same shadow: the largest difference is ${M.projectionDifference(...angles()).maxXY.toExponential(1)}. The likelihood of the image is ${f2(st.A[0][0])} under one hypothesis and ${f2(st.A[0][1])} under the other${sim.l() === 0 ? ', so the posterior equals the prior' : ''}.`;
+  if (s === 3) return `The model sees the figure ${names[sim.c]}. That hypothesis has a free energy of ${f2(st.F[sim.c])} nats; its rival has ${f2(st.F[1 - sim.c])}. The accumulated error is ${f2(sim.e)} of the ${f2(st.theta)} it needs to overturn the percept.`;
+  if (s === 4) return ui.fit ? `The model now has your mean dwell and your CV: α = ${f2(ui.fit.alpha)}, σ = ${f2(ui.fit.sigma)}. It has flipped ${m.n} times since.` : `The model has flipped ${m.n} times${m.n > 2 ? `: mean dwell ${f1(m.mean)} s, CV ${f2(m.cv)}` : ''}. Its flips are irregular because of the noise in e.`;
+  if (s === 5) return m.n >= 200 ? `Over ${m.n} flips the model's dwell times have a gamma shape of ${f2(m.gamma.shape)} and a correlation between successive dwells of ${f2(m.r1)}.` : `The model has ${m.n} flips on record. Run 500 at once for a firmer fit.`;
+  if (s === 6) { const T = [0, 0]; sim.dwells.forEach(x => { T[x.c] += x.d; }); return sim.dwells.length >= 6 ? `With a depth cue of ${sgn(sim.p.bias)} nats, the model has spent ${(100 * T[0] / (T[0] + T[1])).toFixed(0)}% of its last ${sim.dwells.length} dwells' time ${names[0]}.` : `The depth cue is ${sgn(sim.p.bias)} nats. The model's record starts again whenever the cue changes.`; }
+  if (s === 7) return sim.p.autoLook ? 'The model is choosing where to look. It is more likely to leave the centre when its belief is near one half, which is when a look is worth most.' : sim.fix === 0 ? 'The gaze is on the centre, which favours neither reading.' : `The gaze is on corner ${'ab'[sim.fix - 1]}. In this model that adds ${f1(sim.p.kappa)} nats of evidence for the reading in which that corner is near: ${names[sim.fix - 1]}.`;
+  return `Free play. The model sees the figure ${names[sim.c]} and has flipped ${m.n} times with these settings${m.n > 2 ? `: mean dwell ${f1(m.mean)} s, CV ${f2(m.cv)}` : ''}.`;
+}
+const A2S = v => Math.log10(v), S2A = v => Math.pow(10, v);
+function refresh() {                                         /* cheap; called four times a second and on events */
+  const st = sim.state(), d = desc.you, m = desc.model, p = sim.p;
+  $('rYn').textContent = d.n; $('rYm').textContent = d.n ? f2(d.mean) + ' s' : '–'; $('rYc').textContent = d.n > 1 ? f2(d.cv) : '–';
+  $('rMp').textContent = PS[ui.figure][sim.c]; $('rMe').textContent = f2(sim.e); $('rMt').textContent = f2(st.theta); $('rMq').textContent = f3(st.eps);
+  $('rMn').textContent = m.n; $('rMm').textContent = m.n ? f2(m.mean) + ' s' : '–'; $('rMc').textContent = m.n > 1 ? f2(m.cv) : '–';
+  $('eqZ').textContent = `c = ${PS[ui.figure][sim.c]}: z = (${f2(p.w0)} − ${f2(sim.e)}) + (${f2(st.lc)}) = ${f3(st.z)};  ε = 1 / (1 + e^${f3(st.z)}) = ${f3(st.eps)}`;
+  $('eqE').textContent = `drift αε − λe = ${f2(p.alpha)} × ${f3(st.eps)} − ${f2(p.lambda)} × ${f2(sim.e)} = ${f3(p.alpha * st.eps - p.lambda * sim.e)} nats per second;  σ = ${f2(p.sigma)};  θ = ${f2(st.theta)};  flips so far ${sim.switches}`;
+  $('eqF').textContent = `F(${PS[ui.figure][0]}) = ${f3(st.Fh[0].complexity)} − (${f3(st.Fh[0].accuracy)}) = ${f3(st.F[0])};  F(${PS[ui.figure][1]}) = ${f3(st.Fh[1].complexity)} − (${f3(st.Fh[1].accuracy)}) = ${f3(st.F[1])};  F_r − F_c = ${f3(st.F[1 - sim.c] - st.F[sim.c])};  Q = (${f3(st.posterior[0])}, ${f3(st.posterior[1])});  surprise −ln P(o) = ${f3(st.surprise)}`;
+  const Tq = M.dwellQuadrature(st.theta, p.alpha, p.lambda);
+  $('eqT').textContent = `θ = ${f2(st.theta)}, α = ${f2(p.alpha)}, λ = ${f2(p.lambda)}: T = ${Number.isFinite(Tq) ? f2(Tq) + ' s' : 'infinite (the error stalls below θ)'};  with λ = 0 it would be (${f2(st.theta)} + ${f2(Math.exp(st.theta))} − 1) / ${f2(p.alpha)} = ${f2(M.dwellClosedForm(st.theta, p.alpha))} s;  the model's measured mean, with noise: ${m.n ? f2(m.mean) + ' s' : 'no flips yet'}`;
+  const lk = M.lookPolicy(st.posterior[0], p);
+  $('eqG').textContent = `Q(${PS[ui.figure][0]}) = ${f3(st.posterior[0])}: epistemic value centre ${f3(lk.epistemic[0])}, corner a ${f3(lk.epistemic[1])}, corner b ${f3(lk.epistemic[2])};  pragmatic value ${f3(lk.ev[0].pragmatic)} for all;  G = ${lk.G.map(f3).join(', ')};  Q(u) = ${lk.Q.map(f3).join(', ')}`;
+}
+function sync(announce = true) {
+  const p = sim.p, s = ui.step;
+  $('w0').value = p.w0; $('w0Out').textContent = f1(p.w0) + ' nats'; $('alpha').value = A2S(p.alpha); $('alphaOut').textContent = f2(p.alpha) + ' per s';
+  $('lambda').value = p.lambda; $('lambdaOut').textContent = f2(p.lambda) + ' per s'; $('sigma').value = p.sigma; $('sigmaOut').textContent = f2(p.sigma);
+  $('bias').value = p.bias; $('biasOut').textContent = sgn(p.bias) + ' nats' + (p.bias > 0 ? ', for “' + PS[ui.figure][0] + '”' : p.bias < 0 ? ', for “' + PS[ui.figure][1] + '”' : ', none');
+  $('kappa').value = p.kappa; $('kappaOut').textContent = f1(p.kappa) + ' nats';
+  document.querySelectorAll('#fixseg .btn').forEach(b => { b.setAttribute('aria-pressed', String(!p.autoLook && +b.dataset.f === sim.fix)); b.disabled = ui.figure !== 'cube'; });
+  document.querySelectorAll('#figseg .btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === ui.figure)));
+  $('auto').setAttribute('aria-pressed', String(p.autoLook)); $('auto').textContent = p.autoLook ? 'The model is choosing where to look' : 'Let the model choose where to look';
+  $('fit').disabled = ui.fitting;
+  $('stepno').textContent = s === 8 ? 'Free play' : `Step ${s} of 7`; $('steptitle').textContent = TITLES[s];
+  document.querySelectorAll('#steptext [data-step]').forEach(d => d.classList.toggle('on', +d.dataset.step === s));
+  document.querySelectorAll('#stepcontrols [data-steps]').forEach(d => { d.hidden = !d.dataset.steps.split(' ').includes(String(s)); });
+  document.querySelectorAll('.mk').forEach((b, i) => { if (i + 1 === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('seen', ui.seen.has(i + 1)); });
+  $('back').disabled = s === 1; $('next').disabled = s === 8; $('free').setAttribute('aria-pressed', String(s === 8));
+  $('run').textContent = ui.running ? 'Pause the model' : 'Run the model'; $('run').setAttribute('aria-pressed', String(ui.running));
+  $('rep0').setAttribute('aria-pressed', String(you.cur === 0)); $('rep1').setAttribute('aria-pressed', String(you.cur === 1));
+  $('rep0t').textContent = ui.figure === 'cube' ? 'I see it from above' : 'Front moves right'; $('rep1t').textContent = ui.figure === 'cube' ? 'I see it from below' : 'Front moves left';
+  $('cap').textContent = s === 1 ? (ui.figure === 'cube' ? 'Twelve lines of equal weight, in parallel projection. Nothing in the drawing says which face is in front.' : 'Dots on a turning cylinder, in parallel projection. Nothing in the image says which way the front is moving.')
+    : s === 2 ? 'Left and right: the two solids, each turned as it must be. Centre: what both look like from here.'
+    : (narrow ? 'Left: the image. Right: the model’s percept. Red: error e. Gold: threshold θ.' : 'Left: the image, which never changes on its own. Right: the model’s percept. Below: the unexplained evidence adding up until the percept is overturned.');
+  drawFig(); refresh();
+  if (announce) $('say').textContent = sayNow();
+  const d = desc.you, m = desc.model;
+  view.setAttribute('aria-label', (ui.figure === 'cube' ? 'A wire cube that can be seen from above or from below' : 'A cylinder of dots that can be seen turning either way') + (sim.p.bias ? `, with a depth cue of ${sgn(sim.p.bias)} nats` : ', with no depth cue') + `. You have reported ${d.n} flips${d.n ? `, mean dwell ${f1(d.mean)} seconds` : ''}.` + (s >= 3 ? ` The model sees it ${PN[ui.figure][sim.c]}; its accumulated error is ${f2(sim.e)} of a threshold of ${f2(sim.state().theta)}; it has flipped ${m.n} times${m.n ? `, mean dwell ${f1(m.mean)} seconds` : ''}.` : ''));
+  if (reduce || !looping) drawStage();
+}
+
+/* ════════ behaviour ════════ */
+function onStep() { if (++trCount % 5 === 0) { const l = sim.l(), lc = sim.c === 0 ? l : -l, th = sim.p.w0 + lc, qc = M.sigm(sim.p.w0 - sim.e + lc); tr.push({ t: sim.t, e: sim.e, th, qA: sim.c === 0 ? qc : 1 - qc, c: sim.c }); if (tr.length > 1200) tr.splice(0, 300); } }
+function setParam(k, v) { sim.set(k, v); if (k === 'bias') spoil(); if (k === 'autoLook') { ui.fixVertex = null; spoil(); } if (k !== 'bias' && k !== 'kappa' && k !== 'autoLook') ui.fit = null; sync(); }
+function setFix(f, vertex = null) { if (sim.p.autoLook) sim.set('autoLook', false); sim.setFix(f); ui.fixVertex = f === 0 ? null : (vertex ?? corners[f - 1]); spoil(); sync(); }
+function setRunning(on) { ui.running = on; setLoop(); }
+function applyDefaults(extra = {}) { const d = { ...M.DEFAULTS, ...extra }; for (const k of ['w0', 'alpha', 'lambda', 'sigma', 'bias', 'kappa', 'autoLook']) sim.set(k, d[k]); sim.setFix(0); ui.fixVertex = null; ui.fit = null; spoil(); }
+function goStep(n) { n = Math.max(1, Math.min(8, n)); if (n !== 8) ui.lastStep = n; ui.step = n; ui.seen.add(n); if (n < 8 && ui.figure !== 'cube') setFigure('cube', true); sync(); }
+function setFigure(g, quiet) { if (ui.figure === g) return; ui.figure = g; if (g !== 'cube') { if (sim.p.autoLook) sim.set('autoLook', false); sim.setFix(0); ui.fixVertex = null; } you.cur = null; you.whole = false; ui.fit = null; drawIcons(); if (!quiet) sync(); }
+function doFit() {
+  const d = M.stats(yourDwells().map(x => x.d));
+  if (d.n < MIN_FIT) { $('say').textContent = `A fit needs at least ${MIN_FIT} of your flips, timed at the plain image with the gaze free. You have ${d.n}. Go back to step 1 and report a little longer.`; return; }
+  ui.fitting = true; sync(false);
+  setTimeout(() => { const f = M.fitObserver(d.mean, d.cv, { w0: sim.p.w0, lambda: sim.p.lambda });
+    ui.fitting = false;
+    if (f.ok) { sim.set('alpha', f.alpha); sim.set('sigma', f.sigma); sim.set('bias', 0); ui.fit = { ...f, target: { mean: d.mean, cv: d.cv, n: d.n } }; tr.length = 0; sync(); }
+    else { ui.fit = null; sync(false); $('say').textContent = `No setting of α and σ within the sliders' ranges gives a mean dwell of ${f2(d.mean)} s with a CV of ${f2(d.cv)}; the nearest gives ${f2(f.mean)} s and ${f2(f.cv)}. With this stability prior and leak the model cannot be that ${f.cv < d.cv ? 'irregular' : 'regular'}. It is left as it was.`; } }, 30);
+}
+function batch() { const target = sim.switches + 500; let k = 0; while (sim.switches < target && k++ < 4e6) { sim.step(); onStep(); } lastSw = sim.switches; sync(); }
+
+/* icons on the two report buttons */
+function drawIcons() { for (let h = 0; h < 2; h++) { const c = $('ico' + h), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = SC.bg; x.fillRect(0, 0, 88, 88);
+  if (ui.figure === 'cube') drawSolid(x, 44, 44, 22, h, M.VIEW.phi, M.VIEW.psi, 1, false);
+  else { x.strokeStyle = `rgb(${HC[h]})`; x.fillStyle = `rgb(${HC[h]})`; x.lineWidth = 4; const d = h === 0 ? 1 : -1; x.beginPath(); x.moveTo(44 - d * 22, 44); x.lineTo(44 + d * 14, 44); x.stroke(); x.beginPath(); x.moveTo(44 + d * 26, 44); x.lineTo(44 + d * 10, 33); x.lineTo(44 + d * 10, 55); x.closePath(); x.fill(); } } }
+
+const mk = $('markers');
+for (let i = 1; i <= 7; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'mk'; b.textContent = i; b.setAttribute('aria-label', `Step ${i}: ${TITLES[i]}`); b.title = TITLES[i]; b.addEventListener('click', () => goStep(i)); li.appendChild(b); mk.appendChild(li); }
+$('back').addEventListener('click', () => goStep(ui.step - 1)); $('next').addEventListener('click', () => { goStep(ui.step + 1); $('steptitle').focus({ preventScroll: true }); });
+$('free').addEventListener('click', () => goStep(ui.step === 8 ? ui.lastStep : 8));
+$('run').addEventListener('click', () => { setRunning(!ui.running); sync(false); });
+$('batch').addEventListener('click', batch); $('clearYou').addEventListener('click', clearYou);
+$('rep0').addEventListener('click', () => report(0)); $('rep1').addEventListener('click', () => report(1));
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return; const t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+  if (e.key === 'ArrowLeft' || e.key === 'f' || e.key === 'F') { report(0); e.preventDefault(); } else if (e.key === 'ArrowRight' || e.key === 'j' || e.key === 'J') { report(1); e.preventDefault(); }
+});
+$('w0').addEventListener('input', e => setParam('w0', parseFloat(e.target.value)));
+$('alpha').addEventListener('input', e => setParam('alpha', +S2A(parseFloat(e.target.value)).toPrecision(3)));
+$('lambda').addEventListener('input', e => setParam('lambda', parseFloat(e.target.value)));
+$('sigma').addEventListener('input', e => setParam('sigma', parseFloat(e.target.value)));
+$('bias').addEventListener('input', e => setParam('bias', parseFloat(e.target.value)));
+$('kappa').addEventListener('input', e => setParam('kappa', parseFloat(e.target.value)));
+$('auto').addEventListener('click', () => { const on = !sim.p.autoLook; if (on) { sim.setFix(0); } setParam('autoLook', on); });
+document.querySelectorAll('#fixseg .btn').forEach(b => b.addEventListener('click', () => setFix(+b.dataset.f)));
+document.querySelectorAll('#figseg .btn').forEach(b => b.addEventListener('click', () => setFigure(b.dataset.g)));
+$('fit').addEventListener('click', doFit); $('defaults').addEventListener('click', () => { applyDefaults(); sync(); });
+const TRY = { clock: { sigma: 0 }, stable: { w0: 4 }, stall: { lambda: 1.2, sigma: 0 }, rescue: { lambda: 1.2, sigma: 1.5 }, tilt: { bias: 1 }, untilt: {} };
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.try; if (t === 'you') goStep(1); else { applyDefaults(TRY[t]); goStep(8); if (!reduce) setRunning(true); else { ui.running = false; } sync(); }
+  $('bench').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}));
+/* pointing at a corner of the image fixates it (step 7 and free play) */
+view.addEventListener('pointerdown', e => {
+  if (ui.step < 7 || ui.figure !== 'cube' || !L) return; const r = view.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, P = imgVerts();
+  let k = -1, best = narrow ? 24 : 30; P.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; k = i; } });
+  if (k >= 0) { const f = M.nearIn(k) === 0 ? 1 : 2; if (!sim.p.autoLook && ui.fixVertex === k) setFix(0); else setFix(f, k); }
+  else if (Math.hypot(x - L.ix, y - L.iy) < L.ir * 0.5) setFix(0);
+});
+
+/* the frame loop: runs only while the stage is on screen and the tab is visible; under reduced motion only while the model is running */
+let looping = false, raf = 0, last = 0, onScreen = true, uiClock = 0, lastSw = 0;
+function frame(ms) {
+  raf = requestAnimationFrame(frame);
+  const t = ms / 1000, dt = Math.min(0.25, last ? t - last : 0); last = t;
+  if (!reduce) ta += dt;
+  if (ui.running) { cylT += dt; sim.advance(dt, onStep); }
+  ease(dt); drawStage();
+  uiClock += dt; const flipped = sim.switches !== lastSw;
+  if (uiClock > 0.25 || flipped) { uiClock = 0; if (flipped) { lastSw = sim.switches; drawFig(); if (ui.step >= 4 && sim.dwells.length % 10 === 0) $('say').textContent = sayNow(); } else if (ui.step === 2 || ui.step === 3 || ui.step === 7) drawFig(); refresh(); }
+}
+function setLoop() { const want = onScreen && !document.hidden && (!reduce || ui.running); if (want && !looping) { looping = true; last = 0; raf = requestAnimationFrame(frame); } else if (!want && looping) { looping = false; cancelAnimationFrame(raf); } }
+document.addEventListener('visibilitychange', setLoop);
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; setLoop(); }, { threshold: 0.02 }).observe($('stage'));
+new IntersectionObserver(es => { $('stepnav').classList.toggle('away', !es[0].isIntersecting); }, { threshold: 0 }).observe($('bench'));
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeStage(); sync(false); }, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); sync(false); });
+
+readColours(); resizeStage(); drawIcons();
+if (reduce) { for (let i = 0; i < 2400; i++) { sim.step(); onStep(); } }      /* reduced motion: a meaningful still, 24 s of model time, then paused */
+sync(); setLoop(); if (reduce) drawStage();
+window.VIEW = { sim, ui, you, tr, drawn, goStep, report, sync, setParam, setFix, setFigure, setRunning, doFit, batch, yourDwells, get desc() { return desc; }, get L() { return L; }, imgVerts, corners };
+})();
+</script>
+</body>
+</html>

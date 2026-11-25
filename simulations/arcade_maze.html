@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forage: look before you leap — Active Inference Institute</title>
+<meta name="description" content="A maze game in the dark. Play it, or watch an active inference agent play it, and see its beliefs about hidden hunters spread like fog and clear where it looks.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+<style>
+/* ── Arcade: the cabinet screen (shared by the three games) ── */
+.stage{background:#0b0d10}
+.cab{position:relative}
+.scoreline{position:absolute;left:0;right:0;top:0;height:8.75%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4.4%;
+  font:500 clamp(10px,1.45vw,17px)/1 var(--mono);letter-spacing:.12em;color:#f1eee9;text-shadow:0 0 8px rgba(241,238,233,.45);pointer-events:none;white-space:nowrap}
+.scoreline b{font-weight:500} .scoreline .ag{color:#9cc4e8;text-shadow:0 0 8px rgba(127,176,220,.5)} .scoreline .dim{color:rgba(241,238,233,.55)}
+.stage .cap{left:4.4%;right:4.4%;bottom:1.1%;font-size:clamp(10px,1.2vw,12.5px);text-shadow:0 1px 2px #000}
+.controls .seg .btn{padding:0 14px}
+.pad{display:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center;margin:16px auto 0;touch-action:manipulation}
+.pad .btn{padding:0;font-size:18px;min-height:52px}
+@media (hover:none),(max-width:900px){ .pad{display:grid} }
+.mini{display:block;width:100%;height:auto;background:#0b0d10;border:1px solid var(--line)}
+.pol{width:100%;border-collapse:collapse;margin-top:10px;font:500 12.5px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.pol th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}
+.pol th:first-child,.pol td:first-child{text-align:left;padding-left:0}
+.pol td{text-align:right;padding:5px 0 5px 8px;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pol td.path{letter-spacing:.05em;color:var(--blue)} .pol tr.top td.path{color:var(--gold)}
+.pol td.off{color:var(--faint);text-decoration:line-through}
+.key{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:400 14.5px/1.3 var(--serif);color:var(--soft);margin-top:6px}
+.hrow canvas{width:100%;min-width:0;height:30px;display:block}
+.hrow output{font:500 13.5px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;min-width:8.5ch;text-align:right}
+.res{width:100%;border-collapse:collapse;font:500 13px/1.35 var(--mono);font-variant-numeric:tabular-nums;margin-top:10px}
+.res th{font:600 10.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--line)}
+.res th:first-child,.res td:first-child{text-align:left;padding-left:0;font-family:var(--serif);font-size:14.5px;color:var(--soft)}
+.res td{text-align:right;padding:5px 0 5px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 13.5px/1.3 var(--sans);color:var(--text);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.rules{margin:10px 0 0 1.1em} .rules li{margin:0 0 .45em}
+h3.label{margin-top:4px}
+kbd{font:500 12.5px/1 var(--mono);border:1px solid var(--line);padding:2px 6px;background:var(--card)}
+@media (max-width:560px){ .scoreline{font-size:9.5px;letter-spacing:.05em;padding:0 3%} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="arcade.html">Arcade</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>The Arcade</span><span>Beliefs and curiosity</span><span>A game</span></p>
+    <h1>Forage: look before you <em>leap</em></h1>
+    <p class="lede">A hedge maze at night. You have a map and a lantern, but you see the hunters only where you are looking. Everywhere else you have a belief about where they are, drawn as blue haze. The haze spreads when you look away and is wiped clean where you look.</p>
+  </section>
+
+  <section class="bench" aria-label="Game">
+    <div>
+      <div class="stage cab" id="stage">
+        <canvas id="view" width="1280" height="800" role="img" aria-label="A hedge maze seen from above, mostly dark. A forager with a lantern collects seeds while hunters move unseen."></canvas>
+        <p class="scoreline" aria-hidden="true"><span><b id="sYou">SCORE 000000</b> · <b class="ag" id="sAgent">AGENT 000000</b> · <b id="sLevel">LEVEL 1</b></span><span class="dim" id="sLives"></span></p>
+        <p class="cap" id="cap"></p>
+      </div>
+      <p class="sr" id="scoreSr" aria-live="polite"></p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Who plays">
+          <button class="btn" id="mYou" aria-pressed="false">You play</button>
+          <button class="btn" id="mAgent" aria-pressed="true">The agent plays</button>
+          <button class="btn" id="mCoach" aria-pressed="false">Coach</button>
+        </div>
+        <button class="btn" id="bPause" aria-pressed="false">Pause</button>
+        <button class="btn" id="bNew">New game</button>
+        <button class="btn" id="bSound" aria-pressed="false">Sound off</button>
+      </div>
+      <div class="pad" role="group" aria-label="Direction pad">
+        <span></span><button class="btn" data-d="0" aria-label="Up">↑</button><span></span>
+        <button class="btn" data-d="3" aria-label="Left">←</button><button class="btn" data-d="4" aria-label="Stop and wait">■</button><button class="btn" data-d="1" aria-label="Right">→</button>
+        <span></span><button class="btn" data-d="2" aria-label="Down">↓</button><span></span>
+      </div>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="cBeliefs" checked> Show beliefs</label>
+        <label class="check"><input type="checkbox" id="cCur" checked> Agent's curiosity</label>
+        <label class="check"><input type="checkbox" id="cReveal"> Reveal the hunters</label>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="rDepth">Planning depth <output id="oDepth">5 steps</output></label><input type="range" id="rDepth" min="1" max="8" step="1" value="5"><small>How many moves ahead each plan runs.</small></div>
+        <div class="field"><label for="rGamma">Precision γ <output id="oGamma">4.0</output></label><input type="range" id="rGamma" min="0" max="12" step="0.5" value="4"><small>How firmly the agent commits to its best plans.</small></div>
+        <div class="field"><label for="rSeed">Maze seed <output id="oSeed">1</output></label><input type="range" id="rSeed" min="1" max="50" step="1" value="1"><small>The same seed gives the same mazes to you and to the agent.</small></div>
+      </div>
+      <p class="note" style="margin-top:12px">While the agent plays, SCORE is your own best on this seed. Move with the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, a swipe on the screen, the pad, or a gamepad. <kbd>Space</kbd> stops you where you are. <kbd>P</kbd> pauses.</p>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the agent is planning</h2>
+        <canvas class="mini" id="mini" width="600" height="360" role="img" aria-label="Map of the maze with the agent's most probable plans drawn as paths."></canvas>
+        <table class="pol" aria-label="The agent's best plans and their expected free energy">
+          <thead><tr><th scope="col">Plan</th><th scope="col">−pragmatic</th><th scope="col">−epistemic</th><th scope="col">G</th><th scope="col">Q(π)</th></tr></thead>
+          <tbody id="polBody"></tbody>
+        </table>
+        <p class="note" id="polNote" style="margin-top:8px"></p>
+      </div>
+      <div class="panel"><h2>Uncertainty about each hunter</h2>
+        <div id="hrows"></div>
+        <p class="note" style="margin-top:8px">Entropy of the belief, in nats. It climbs while a hunter is out of sight and falls to zero when it is seen. The dotted line is the most it could be, <span id="hmax"></span>.</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="rules"><p class="kicker">The game</p><h2>How it works</h2>
+    <div class="cols">
+      <div class="prose">
+        <h3 class="label">You</h3>
+        <p>You are a beetle with a lantern. Collect every seed to clear the level. You know the hedges and where the seeds are. You see a hunter only if it is in a lit cell: along the straight corridors from where you stand, as far as your light reaches. You see nothing round a corner, so a hunter two steps away can be invisible.</p>
+        <p>Three cells in each maze are <em>lookouts</em>, marked with a diamond. From a lookout you see over the hedges nearby. A lookout gives no points. It gives only information.</p>
+        <p>You have three lives. After a catch the hunters scatter far from the start, and for <span id="tInv"></span> steps you cannot be caught. Each level adds a hunter (up to four), makes them pause less, shortens your light and quickens the pace.</p>
+      </div>
+      <div class="prose">
+        <h3 class="label">The hunters' rule</h3>
+        <p>The hunters are owls. Their rule is simple and is known to the agent. It is the agent's transition model.</p>
+        <ul class="rules">
+          <li>Each step a hunter pauses with probability <span id="tPause"></span> (this level).</li>
+          <li>Otherwise it moves one cell. It prefers to keep going straight (weight e<sup>λ</sup>, λ = <span id="tLam"></span>) and dislikes turning back (weight e<sup>−ρ</sup>, ρ = <span id="tRho"></span>).</li>
+          <li>Within <span id="tScent"></span> steps of you it leans towards you: an exit that brings it one step closer is e<sup>κ</sup> times as likely, κ = <span id="tKap"></span>.</li>
+          <li>You are caught if a hunter ends a step in your cell, or the two of you cross.</li>
+        </ul>
+        <p class="note">These numbers are settings of the game, not results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Play a level yourself.</b> Before you start, guess: how many steps does a hunter stay out of sight before it surprises you? Play with the beliefs hidden, as the game is meant to be played. After each catch the line under the screen tells you how long that hunter had been unseen.<br><button class="btn" id="t1">Set it up for me</button></div></li>
+      <li><div><b>Watch the agent, with its beliefs shown.</b> Predict what the haze will do when the agent turns into a long corridor, and what it will do behind the agent's back. Then watch. The haze is not decoration: it is the probability the agent gives to a hunter being in each cell.<br><button class="btn" id="t2">Set it up for me</button></div></li>
+      <li><div><b>Switch the agent's curiosity off.</b> Will it still visit the lookouts? Will it live as long? Watch for a while, then run the measurement below and compare your guess with the count.<br><button class="btn" id="t3">Set it up for me</button></div></li>
+      <li><div><b>Set the planning depth to 1.</b> The agent now weighs only its next step. Predict how it will meet a hunter that is two cells away round a corner. Then restore the depth and watch the same seed again.<br><button class="btn" id="t4">Depth 1</button> <button class="btn" id="t4b">Depth 5 again</button></div></li>
+      <li><div><b>Play with the coach.</b> You play; the haze and a small gold chevron show what the agent believes and which move it would make. Notice where you and it disagree, and who was right.<br><button class="btn" id="t5">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="measure"><p class="kicker">A fair test</p><h2>What curiosity is worth here: count it</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>Watching one game proves little, because luck is large. This runs whole games in the background, the same seeded mazes for an agent with curiosity and an agent without, at the planning depth and precision you have set. Each game stops at game over or after <span id="tCap"></span> steps.</p>
+        <p>A longer count, made once for this page with a script and not by the button: 200 seeded games each at depth 5 and <i>γ</i> = 4, mean ± standard error. With curiosity the agent survived 742 ± 25 steps and without it 667 ± 24, a difference of 75 ± 34 on the same seeds, about two standard errors. Catches per 1,000 steps were 3.9 with and 4.4 without, a difference within the noise game by game (−0.4 ± 0.5). The score was 1,884 ± 45 with and 1,965 ± 55 without, also within the noise (−81 ± 69). So at these settings curiosity lengthens survival a little and does not raise the score.</p>
+        <p class="controls" style="margin-top:0"><button class="btn primary" id="bMeasure">Run 6 more seeded games each</button> <button class="btn" id="bMeasureReset">Clear</button></p>
+        <p class="note" id="measNote" aria-live="polite">Nothing measured yet.</p>
+      </div>
+      <div>
+        <table class="res" aria-label="Measured comparison of the agent with and without curiosity">
+          <thead><tr><th scope="col"></th><th scope="col">With curiosity</th><th scope="col">Without</th></tr></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+        <p class="note" style="margin-top:8px" id="measVerdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The agent keeps one belief per hunter. A hunter's hidden state <i>s</i> is its cell and its heading. The outcome <i>o</i> is what the forager sees of that hunter from its own cell <i>p</i>: the hunter's state if it is in a lit cell, otherwise "not seen". Because the hunters move independently of each other and can be told apart, the belief about all of them is exactly the product of these separate beliefs.</p>
+
+      <div class="eq"><span class="name">1 · Filtering: predict, then look</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo><mo>∝</mo><mi>A</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msub><mi>p</mi><mi>t</mi></msub><mo>)</mo><munder><mo>∑</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></munder><mi>B</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>p</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math>
+        <span class="live" id="lv1"></span></div>
+      <p><i>B</i> is the hunters' rule above: it spreads the belief one step along the corridors (this is why the haze creeps round corners). <i>A</i> is sight. If the hunter is seen, the belief becomes certain. If it is not seen, every lit cell is ruled out and the rest is rescaled to sum to one. Seeing nothing is evidence too.</p>
+
+      <div class="eq"><span class="name">2 · Epistemic value: what a look is expected to tell you</span>
+        <math display="block"><mrow><mi>I</mi><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mi>ln</mi><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo>)</mo><mi>ln</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>m</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv2"></span></div>
+      <p><i>V</i> is the set of states in cells that would be lit from a cell on the plan, and <i>m</i> is the probability that the hunter is among them. Epistemic value is the expected information gain: the entropy of the predicted outcome minus the expected ambiguity. Sight here is deterministic, so the ambiguity is zero and the information gain is simply the entropy of what would be seen. It is largest where the agent is unsure whether a look will find a hunter, and zero where it already knows.</p>
+
+      <div class="eq"><span class="name">3 · Expected free energy of a plan</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mo>[</mo><munder><munder><mrow><mo>−</mo><msub><mi>E</mi><mi>Q</mi></msub><mo>[</mo><mi>ln</mi><mi>C</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>−pragmatic value</mtext></munder><mo>−</mo><munder><munder><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>I</mi><mi>i</mi></msub><mo>(</mo><mi>τ</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>epistemic value</mtext></munder><mo>]</mo></mrow></math>
+        <span class="live" id="lv3"></span></div>
+      <p>A plan <i>π</i> is a sequence of moves; <i>τ</i> counts its steps; <i>i</i> counts hunters. <i>C</i> holds the preferences, as log-preferences up to a constant: <span id="tC"></span>. The expected log-preference at a step is therefore −<span class="cC"></span> × (probability of being caught there) + <span class="cS"></span> × (seed) + <span class="cP"></span> × (nearer). The probability of being caught is the belief mass that the hunters' rule carries into your cell, or across your path, at that step. The same number can be written as risk plus ambiguity, <i>G</i> = Σ<sub>τ</sub> KL[<i>Q</i>(<i>o</i><sub>τ</sub>|π) ‖ <i>C</i>] + 0. Collecting and looking are not two motives added together afterwards: they are two parts of one quantity. <i>G</i> is a cost; lower is better.</p>
+
+      <div class="eq"><span class="name">4 · From plans to a move</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>P</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>π</mi><mo>:</mo><msub><mi>π</mi><mn>1</mn></msub><mo>=</mo><mi>u</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv4"></span></div>
+      <p><i>σ</i> is the softmax and <i>γ</i> is the precision of beliefs about plans. The agent takes the first move <i>u</i> with the largest summed probability, then plans again from the next cell. With curiosity switched off the epistemic term is left out of <i>G</i>; nothing else changes.</p>
+      <p class="note">Plans are all move sequences of the chosen depth that do not walk into a hedge and do not turn straight back on themselves (except in a dead end). The first move may be a turn back. The agent's plans never wait: a plan that waits first scores better only because it pushes a bad step beyond the horizon. Beliefs along a plan are carried forward with <i>B</i> alone, the standard predictive belief <i>Q</i>(<i>s</i><sub>τ</sub>|π); the agent does not imagine how its future looks would change its future plans.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>In active inference, plans are scored by expected free energy, which separates into a pragmatic part (reaching preferred outcomes) and an epistemic part (expected information gain). Friston and colleagues (2015) set this out and showed that it produces information-seeking first and goal-seeking after; the textbook treats it in chapters 2, 4 and 7. Exact Bayesian filtering over a discrete state space, used here for the haze, is the same belief updating described there for discrete-time models.</p>
+        <p>Games have long served as test beds for these agents. Friston, Daunizeau and Kiebel (2009) used a car on a hill; Tschantz and colleagues (2020) and Fountas and colleagues (2020) scaled expected free energy to learned models in control and game-like tasks.</p>
+        <p>This page is an illustration of the framework. It is not evidence about brains or animals.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The agent is given the hunters' true rule and the true map. It learns nothing: there are no Dirichlet counts and no novelty term. Its plans are short and it does not reason about how what it sees later will change what it does later (sophisticated inference, Friston and colleagues 2021, would). Information is counted for its own sake, whether or not it would change a decision, so the measured benefit of curiosity can be small or negative; the page reports whatever the count is.</p>
+        <p>The size of that benefit, and even its sign, depend on the preferences and on how far the lantern reaches. These comparisons were each made over 200 seeded games. With the settings of this page (lantern reach 1 cell, log-preference −45 for being caught) curiosity added 75 ± 34 steps of survival. With a lantern reach of 2 cells and the same preferences it took away 53 ± 34 steps and 493 ± 72 points. With a much weaker aversion to capture (−10) it shortened survival at either reach (282 ± 11 steps against 443 ± 13 at reach 1).</p>
+        <p>The preferences and the hunters' weights were chosen by hand to make a playable game. The forager's own position is assumed to be known exactly. Waiting is a move for you but not for the agent. The owls and the beetle are characters, not models of any animal.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T. &amp; Pezzulo, G. (2015). Active inference and epistemic value. <i>Cognitive Neuroscience</i> 6(4), 187–214. <a href="https://doi.org/10.1080/17588928.2015.1020053">doi:10.1080/17588928.2015.1020053</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i> 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Smith, R., Friston, K. J. &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i> 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
+      <li>Friston, K. J., Daunizeau, J. &amp; Kiebel, S. J. (2009). Reinforcement learning or active inference? <i>PLoS ONE</i> 4(7), e6421. <a href="https://doi.org/10.1371/journal.pone.0006421">doi:10.1371/journal.pone.0006421</a></li>
+      <li>Friston, K., Da Costa, L., Hafner, D., Hesp, C. &amp; Parr, T. (2021). Sophisticated inference. <i>Neural Computation</i> 33(3), 713–763. <a href="https://doi.org/10.1162/neco_a_01351">doi:10.1162/neco_a_01351</a></li>
+      <li>Tschantz, A., Millidge, B., Seth, A. K. &amp; Buckley, C. L. (2020). Reinforcement learning through active inference. <a href="https://arxiv.org/abs/2002.12636">arXiv:2002.12636</a></li>
+      <li>Fountas, Z., Sajid, N., Mediano, P. A. M. &amp; Friston, K. (2020). Deep active inference agents using Monte-Carlo methods. <i>Advances in Neural Information Processing Systems</i> 33.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="arcade.html">The Arcade</a> · <a href="arcade_rally.html">Rally</a> · <a href="arcade_hill.html">Hill</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────── FORAGE: the model ─────────────────────────
+   No drawing and no DOM. Everything the page shows is computed here.
+
+   THE WORLD
+   A hedge maze of W×H cells with thin hedges between cells. The forager (you, or the agent) carries a map
+   of the hedges and of the seeds. What it cannot see is where the hunters are.
+   Time moves in grid steps. In one step the forager moves one cell (or waits) and every hunter moves one cell
+   (or pauses). Capture: after a step a hunter is in the forager's cell, or the two have crossed.
+
+   HIDDEN STATE of hunter i:  s = (cell, heading), index s = 4·cell + heading, heading = direction of its last move.
+
+   TRANSITION MODEL  B(s' | s, p), p = the forager's cell at the start of the step (the stated hunter rule):
+     with probability q the hunter pauses (s' = s);
+     otherwise it leaves through open exit d with probability ∝ exp( κ·lean(d) + λ·[d = heading] − ρ·[d = reverse] ),
+     lean(d) = dist(cell, p) − dist(next cell, p) if dist(cell, p) ≤ R (within scent), else 0.
+   Hunters do not interact and can be told apart, so given the forager's path they are independent:
+   the joint belief is exactly the product of one belief per hunter (one factor per hunter).
+
+   LIKELIHOOD  A(o | s, p): sight is deterministic. V(p) is the set of cells visible from p (along straight
+   corridors up to the light range, the cells within `lantern` steps, or the wide view from a lookout).
+     o = s    if cell(s) ∈ V(p)      (the hunter is seen, with its heading)
+     o = ∅    otherwise              (not seen)
+
+   FILTERING (exact Bayes, every step):  Q(s_t) ∝ A(o_t | s_t, p_t) · Σ_{s_{t−1}} B(s_t | s_{t−1}, p_{t−1}) Q(s_{t−1}).
+     seen      → Q collapses to a delta on the seen state;
+     not seen  → every state whose cell is in V(p_t) is ruled out and the rest renormalised (negative evidence).
+
+   EXPECTED FREE ENERGY of a policy π (a sequence of moves), summed over its steps τ:
+     G(π) = Σ_τ  KL[Q(o_τ | π) ‖ C(o_τ)] + E_Q[H[A]]                       (risk + ambiguity)
+          = Σ_τ  −E_Q[ln C(o_τ)] − Σ_i I_i(τ)                              (−pragmatic − epistemic)
+   Derivation of the epistemic term. For hunter i with predicted belief Q(s) at step τ and view V = V(p_τ),
+   the sight outcome o is a deterministic function of s, so H[A(o | s)] = 0 for every s (ambiguity is zero) and
+     I = E_Q(o) KL[Q(s | o) ‖ Q(s)] = H[Q(o)] − E_Q(s) H[A(o | s)] = H[Q(o)]
+       = − Σ_{s: cell(s) ∈ V} Q(s) ln Q(s) − (1 − m) ln(1 − m),   m = Σ_{s: cell(s) ∈ V} Q(s).
+   (Friston et al. 2015; Parr, Pezzulo & Friston 2022, ch. 7: epistemic value = posterior predictive entropy − expected ambiguity.)
+   Being caught is itself something seen (a function of the sight outcomes), so its uncertainty is already inside Σ_i I_i.
+   Preferences are given as log-preferences up to a constant: ln C = −cCaught if caught, +cSeed for a seed,
+   +cProg for a step that brings the nearest seed closer, 0 otherwise, and flat over where hunters are seen.
+   The constant is ln Z of the joint outcome space; it is the same for every policy of the same length
+   except for a term of order e^(−cCaught), and is left out (tested).
+   Predicted beliefs along a policy are propagated with B only (no future observations), the standard Q(s_τ | π).
+
+   POLICY POSTERIOR  Q(π) = σ(−γ·G(π)); the agent takes the first move with the largest summed probability. */
+const FORAGE = (() => {
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], STAY = 4;           // headings: 0 north, 1 east, 2 south, 3 west
+  const P0 = { W: 15, H: 9, loopP: 0.16, braidP: 0.9,
+    lambda: 1.5, rho: 2.5, kappa: 1.2, scent: 8,                    // the hunters' rule (settings)
+    lantern: 1, lookoutR: 3.6, lookouts: 3, farD: 7,
+    cCaught: 45, cSeed: 1, cProg: 0.3,                              // log-preferences (settings)
+    invuln: 8, lives: 3, seedPoints: 10 };
+  const levelParams = level => ({ hunters: Math.min(4, 1 + level), pause: 1 / Math.min(6, 2 + level),
+    light: Math.max(4, 10 - level), stepTime: Math.max(0.13, 0.2 - 0.015 * level) });
+
+  /* ── maze ── */
+  function finishMaze(W, H, open, P) {
+    const N = W * H, nbr = new Int16Array(N * 4).fill(-1);
+    for (let c = 0; c < N; c++) for (let d = 0; d < 4; d++) if (open[c * 4 + d]) nbr[c * 4 + d] = c + DX[d] + W * DY[d];
+    const dist = new Int16Array(N * N).fill(-1), queue = new Int16Array(N);
+    for (let a = 0; a < N; a++) { let qh = 0, qt = 0; queue[qt++] = a; dist[a * N + a] = 0;
+      while (qh < qt) { const c = queue[qh++], dc = dist[a * N + c];
+        for (let d = 0; d < 4; d++) { const n = nbr[c * 4 + d]; if (n >= 0 && dist[a * N + n] < 0) { dist[a * N + n] = dc + 1; queue[qt++] = n; } } } }
+    const start = (W >> 1) + (H - 1) * W;
+    const lookouts = [];                                            // farthest-point choice: spread out, away from the start
+    for (let k = 0; k < (P.lookouts | 0) && k < N - 1; k++) { let best = -1, bd = -1;
+      for (let c = 0; c < N; c++) { let m = dist[start * N + c]; for (const l of lookouts) m = Math.min(m, dist[l * N + c]);
+        if (m > bd) { bd = m; best = c; } }
+      if (bd > 0) lookouts.push(best); }
+    const isLookout = new Uint8Array(N); for (const l of lookouts) isLookout[l] = 1;
+    // to[s*4+k]: successor state of s through exit k (−1 if hedge)
+    const to = new Int16Array(N * 16).fill(-1);
+    for (let c = 0; c < N; c++) for (let h = 0; h < 4; h++) for (let d = 0; d < 4; d++) { const n = nbr[c * 4 + d]; if (n >= 0) to[(c * 4 + h) * 4 + d] = n * 4 + d; }
+    return { W, H, N, open, nbr, dist, start, lookouts, isLookout, to, P, visCache: {}, trCache: {} };
+  }
+  function makeMaze(seed, P = P0) {
+    const W = P.W, H = P.H, N = W * H, rnd = AIF.rng(seed), open = new Uint8Array(N * 4);
+    const inb = (c, d) => { const x = c % W + DX[d], y = (c / W | 0) + DY[d]; return x >= 0 && x < W && y >= 0 && y < H ? x + y * W : -1; };
+    const carve = (c, d) => { const n = inb(c, d); open[c * 4 + d] = 1; open[n * 4 + ((d + 2) & 3)] = 1; };
+    const seen = new Uint8Array(N), stack = [Math.floor(rnd() * N)]; seen[stack[0]] = 1;
+    while (stack.length) { const c = stack[stack.length - 1], opts = [];           // depth-first carving: a spanning tree
+      for (let d = 0; d < 4; d++) { const n = inb(c, d); if (n >= 0 && !seen[n]) opts.push(d); }
+      if (!opts.length) { stack.pop(); continue; }
+      const d = opts[Math.floor(rnd() * opts.length)], n = inb(c, d); carve(c, d); seen[n] = 1; stack.push(n); }
+    for (let c = 0; c < N; c++) for (let d = 1; d <= 2; d++) { const n = inb(c, d); if (n >= 0 && !open[c * 4 + d] && rnd() < P.loopP) carve(c, d); }   // loops
+    for (let c = 0; c < N; c++) { let deg = 0; for (let d = 0; d < 4; d++) deg += open[c * 4 + d];                                             // open most dead ends
+      if (deg === 1 && rnd() < P.braidP) { const opts = []; for (let d = 0; d < 4; d++) if (!open[c * 4 + d] && inb(c, d) >= 0) opts.push(d);
+        if (opts.length) carve(c, opts[Math.floor(rnd() * opts.length)]); } }
+    return finishMaze(W, H, open, P);
+  }
+  /* A maze from a list of passages [[cell, heading], …], for tests and small examples. */
+  function customMaze(W, H, passages, P = P0) {
+    const open = new Uint8Array(W * H * 4);
+    for (const [c, d] of passages) { const n = c + DX[d] + W * DY[d]; open[c * 4 + d] = 1; open[n * 4 + ((d + 2) & 3)] = 1; }
+    return finishMaze(W, H, open, P);
+  }
+  const connected = m => { for (let c = 0; c < m.N; c++) if (m.dist[c] < 0) return false; return true; };
+
+  /* V(p): cells visible from p. Returns { list[p] : Int16Array, mask[p] : Uint8Array(N) }, cached per light range. */
+  function visFor(m, light) {
+    if (m.visCache[light]) return m.visCache[light];
+    const N = m.N, P = m.P, list = [], mask = [];
+    for (let p = 0; p < N; p++) { const k = new Uint8Array(N); k[p] = 1;
+      for (let d = 0; d < 4; d++) { let c = p; for (let r = 0; r < light; r++) { c = m.nbr[c * 4 + d]; if (c < 0) break; k[c] = 1; } }   // straight corridors
+      for (let c = 0; c < N; c++) if (m.dist[p * N + c] >= 0 && m.dist[p * N + c] <= P.lantern) k[c] = 1;                               // the lantern
+      if (m.isLookout[p]) { const px = p % m.W, py = p / m.W | 0;                                                                        // the long view
+        for (let c = 0; c < N; c++) { const dx = c % m.W - px, dy = (c / m.W | 0) - py; if (dx * dx + dy * dy <= P.lookoutR * P.lookoutR) k[c] = 1; } }
+      const l = []; for (let c = 0; c < N; c++) if (k[c]) l.push(c);
+      mask.push(k); list.push(Int16Array.from(l)); }
+    return (m.visCache[light] = { list, mask });
+  }
+
+  /* B(· | s, p) without the pause: pr[s*4+k] = probability of leaving state s through exit k. p = −1: no forager in the maze. */
+  function transFor(m, p) {
+    const key = p; if (m.trCache[key]) return m.trCache[key];
+    const N = m.N, P = m.P, pr = new Float64Array(N * 16);
+    for (let c = 0; c < N; c++) { const dc = p < 0 ? Infinity : m.dist[c * N + p];
+      for (let h = 0; h < 4; h++) { const s = c * 4 + h; let z = 0;
+        for (let d = 0; d < 4; d++) { const n = m.nbr[c * 4 + d]; if (n < 0) continue;
+          const lean = dc <= P.scent ? dc - m.dist[n * N + p] : 0;
+          const w = Math.exp(P.kappa * lean + (d === h ? P.lambda : 0) - (d === ((h + 2) & 3) ? P.rho : 0));
+          pr[s * 4 + d] = w; z += w; }
+        if (z > 0) for (let d = 0; d < 4; d++) pr[s * 4 + d] /= z; } }
+    return (m.trCache[key] = pr);
+  }
+  /* Predict: out = B·b. */
+  function predict(m, pr, pause, b, out) {
+    out.fill(0); const to = m.to, n = b.length;
+    for (let s = 0; s < n; s++) { const v = b[s]; if (v === 0) continue; out[s] += pause * v; const mv = (1 - pause) * v, s4 = s * 4;
+      for (let k = 0; k < 4; k++) { const t = to[s4 + k]; if (t >= 0) out[t] += mv * pr[s4 + k]; } }
+    return out;
+  }
+  /* Update with the sight outcome o (a state index if the hunter is seen, −1 if it is not). In place.
+     Returns the predicted probability of the outcome that occurred. */
+  function update(b, mask, o) {
+    if (o >= 0) { const ev = b[o]; b.fill(0); b[o] = 1; return ev; }
+    let z = 0; for (let s = 0; s < b.length; s++) { if (mask[s >> 2]) b[s] = 0; else z += b[s]; }
+    if (z > 0) for (let s = 0; s < b.length; s++) b[s] /= z;
+    return z;
+  }
+  const entropy = b => { let h = 0; for (let s = 0; s < b.length; s++) { const v = b[s]; if (v > 0) h -= v * Math.log(v); } return h; };
+  /* Expected information gain from looking out over the cells in `mask`, for belief b (see the derivation above). */
+  function infoGain(b, mask) {
+    let h = 0, mIn = 0; for (let s = 0; s < b.length; s++) { const v = b[s]; if (v > 0 && mask[s >> 2]) { h -= v * Math.log(v); mIn += v; } }
+    const out = 1 - mIn; if (out > 1e-15) h -= out * Math.log(out);
+    return h;
+  }
+  const cellMass = (b, c) => b[c * 4] + b[c * 4 + 1] + b[c * 4 + 2] + b[c * 4 + 3];
+
+  /* D: the prior at the start of a life. The hunters are somewhere at least farD steps from the start cell. */
+  function prior(m) {
+    const N = m.N, b = new Float64Array(N * 4), far = farCells(m);
+    for (const c of far) for (let h = 0; h < 4; h++) b[c * 4 + h] = 1 / (far.length * 4);
+    return b;
+  }
+  function farCells(m) { const N = m.N; let far = [], f = m.P.farD;
+    while (!far.length && f >= 0) { for (let c = 0; c < N; c++) if (m.dist[m.start * N + c] >= f) far.push(c); f--; }
+    return far; }
+
+  /* ── the game ── */
+  const mix = (seed, level) => (Math.imul(seed | 0, 2654435761) ^ Math.imul(level + 17, 40503) ^ 0x9e3779b9) >>> 0;
+  function newGame(seed, P = P0) {
+    const g = { seed, P, level: 0, score: 0, lives: P.lives, step: 0, over: false, events: [], phase: 0,
+      caught: 0, levelsCleared: 0, lastCatch: null, lastPlan: null, want: -1, wantTtl: 0 };
+    startLevel(g); return g;
+  }
+  function startLevel(g) {
+    g.level++; const P = g.P; g.lp = levelParams(g.level);
+    g.maze = makeMaze(mix(g.seed, g.level), P); g.rnd = AIF.rng(mix(g.seed, g.level) ^ 0x5bd1e995);
+    const m = g.maze; g.seeds = new Uint8Array(m.N).fill(1); g.seeds[m.start] = 0; g.seedsLeft = m.N - 1;
+    g.hunters = []; g.beliefs = []; g.track = []; g.tmp = new Float64Array(m.N * 4);
+    for (let i = 0; i < g.lp.hunters; i++) { g.hunters.push({ c: 0, from: 0, h: 0, moved: false }); g.beliefs.push(null); g.track.push(null); }
+    g.H = new Array(g.lp.hunters).fill(0);
+    startLife(g, 0);
+  }
+  function startLife(g, invuln) {
+    const m = g.maze, far = farCells(m); g.player = { c: m.start, from: m.start, dir: -1 }; g.invuln = invuln; g.lifeStart = g.step; g.want = -1;
+    for (let i = 0; i < g.hunters.length; i++) { const h = g.hunters[i];
+      h.c = h.from = far[Math.floor(g.rnd() * far.length)]; h.h = Math.floor(g.rnd() * 4); h.moved = false;
+      g.beliefs[i] = prior(m); g.track[i] = { seen: false, lastSeen: -1, appearedAt: -1, unseenRun: 0, massNear: 0, ruledOut: 0 }; }
+    look(g);
+  }
+  /* The sight outcome for every hunter from the forager's cell, and the Bayesian update. */
+  function look(g) {
+    const m = g.maze, mask = visFor(m, g.lp.light).mask[g.player.c];
+    for (let i = 0; i < g.hunters.length; i++) { const h = g.hunters[i], b = g.beliefs[i], tr = g.track[i], seen = !!mask[h.c];
+      if (seen && !tr.seen) {                                        // it has just come into view: what did the belief say?
+        tr.unseenRun = tr.lastSeen < 0 ? g.step - g.lifeStart : g.step - tr.lastSeen; tr.appearedAt = g.step; let near = 0;
+        for (let c = 0; c < m.N; c++) if (m.dist[h.c * m.N + c] <= 2) near += cellMass(b, c);
+        tr.massNear = near; g.events.push({ type: 'seen', hunter: i }); }
+      const ev = update(b, mask, seen ? h.c * 4 + h.h : -1);
+      tr.ruledOut = seen ? 1 - ev : 1 - ev; tr.evidence = ev; tr.seen = seen; if (seen) tr.lastSeen = g.step;
+      g.H[i] = entropy(b); }
+  }
+  /* One grid step. action: 0–3 move, 4 wait. */
+  function step(g, action) {
+    g.events.length = 0; if (g.over) return g;
+    const m = g.maze, P = g.P, p0 = g.player.c, pr = transFor(m, p0), q = g.lp.pause;
+    for (let i = 0; i < g.hunters.length; i++) { const h = g.hunters[i]; h.from = h.c; h.moved = false;
+      if (g.rnd() >= q) { const s4 = (h.c * 4 + h.h) * 4, r = g.rnd(); let acc = 0, pick = -1;
+        for (let k = 0; k < 4; k++) { const t = m.to[s4 + k]; if (t < 0) continue; acc += pr[s4 + k]; pick = t; if (r < acc) break; }
+        if (pick >= 0) { h.c = pick >> 2; h.h = pick & 3; h.moved = true; } } else g.rnd();
+      const out = predict(m, pr, q, g.beliefs[i], g.tmp); g.tmp = g.beliefs[i]; g.beliefs[i] = out; }
+    let p1 = p0; if (action >= 0 && action < 4 && m.open[p0 * 4 + action]) { p1 = m.nbr[p0 * 4 + action]; g.player.dir = action; }
+    g.player.from = p0; g.player.c = p1; g.step++;
+    let by = -1;
+    if (g.invuln > 0) g.invuln--;
+    else for (let i = 0; i < g.hunters.length; i++) { const h = g.hunters[i];
+      if (h.c === p1 || (h.moved && p1 !== p0 && h.c === p0 && h.from === p1)) { by = i; break; } }
+    g.anim = { pf: p0, pt: p1, h: g.hunters.map(h => ({ f: h.from, t: h.c, hd: h.h })), by };
+    look(g);
+    if (by >= 0) {
+      const tr = g.track[by];
+      g.lastCatch = { hunter: by, step: g.step, lifeSteps: g.step - g.lifeStart, unseenRun: tr.unseenRun, warning: g.step - tr.appearedAt, massNear: tr.massNear };
+      g.lives--; g.caught++; g.events.push({ type: 'caught', hunter: by });
+      if (g.lives <= 0) { g.over = true; g.events.push({ type: 'over' }); } else startLife(g, P.invuln);
+      return g;
+    }
+    if (g.seeds[p1]) { g.seeds[p1] = 0; g.seedsLeft--; g.score += P.seedPoints; g.events.push({ type: 'seed' }); }
+    if (m.isLookout[p1] && p1 !== p0) g.events.push({ type: 'lookout' });
+    if (g.seedsLeft === 0) { g.score += 100 * g.level; g.levelsCleared++; startLevel(g); g.anim = null; g.events.push({ type: 'level' }); }
+    return g;
+  }
+  /* Input buffer for a human: the wanted turn is remembered for a few steps and taken at the first cell where it is open. */
+  function press(g, d) { g.want = d; g.wantTtl = 5; }
+  function humanAction(g) {
+    const m = g.maze, c = g.player.c;
+    if (g.want === STAY) { g.player.dir = -1; g.want = -1; return STAY; }
+    if (g.want >= 0) { if (m.open[c * 4 + g.want]) { const d = g.want; g.want = -1; return d; } if (--g.wantTtl <= 0) g.want = -1; }
+    return g.player.dir >= 0 && m.open[c * 4 + g.player.dir] ? g.player.dir : STAY;
+  }
+  /* Real time → grid steps. The logic runs only at whole steps, so the result does not depend on the frame rate. */
+  function advance(g, dt, controller, maxSteps = 3) {
+    g.phase += dt / g.lp.stepTime; let n = 0;
+    while (g.phase >= 1 && n < maxSteps && !g.over) { g.phase -= 1; step(g, controller(g)); n++; }
+    if (g.phase >= 1) g.phase = g.over ? 1 : g.phase % 1;
+    return n;
+  }
+
+  /* ── planning: expected free energy of move sequences ── */
+  function plan(g, o = {}) {
+    const depth = o.depth ?? 5, gamma = o.gamma ?? 4, curious = o.curiosity ?? true;
+    const m = g.maze, N = m.N, P = g.P, nh = g.hunters.length, q = g.lp.pause, vis = visFor(m, g.lp.light).mask;
+    const bufs = []; for (let t = 0; t <= depth; t++) { const row = []; for (let i = 0; i < nh; i++) row.push(t === 0 ? g.beliefs[i] : new Float64Array(N * 4)); bufs.push(row); }
+    const eaten = new Uint8Array(N), policies = [], moves = [], cells = [], terms = [];
+    const nearest = c => { let best = 1e9; const row = c * N; for (let x = 0; x < N; x++) if (g.seeds[x] && !eaten[x]) { const d = m.dist[row + x]; if (d < best) best = d; } return best; };
+    const rec = (c, last, tau, prag, epi) => {
+      if (tau === depth) { policies.push({ moves: moves.slice(), cells: cells.slice(), steps: terms.map(t => ({ ...t })), pragmatic: prag, epistemic: epi, G: -prag - (curious ? epi : 0) }); return; }
+      const pr = transFor(m, c); let exits = 0; for (let d = 0; d < 4; d++) exits += m.open[c * 4 + d];
+      for (let a = 0; a < 4; a++) {                                                  // the agent's plans never wait (see the note on pruning)
+        if (!m.open[c * 4 + a]) continue; if (last >= 0 && a === ((last + 2) & 3) && exits > 1) continue;   // no immediate reversal inside a plan
+        const c1 = a === STAY ? c : m.nbr[c * 4 + a], back = (a + 2) & 3, mask = vis[c1];
+        let safe = 1, I = 0; const Ii = [];
+        for (let i = 0; i < nh; i++) { const b0 = bufs[tau][i], b1 = predict(m, pr, q, b0, bufs[tau + 1][i]);
+          let hit = cellMass(b1, c1);                                                  // hunter i in the forager's new cell
+          if (a !== STAY) for (let h = 0; h < 4; h++) hit += (1 - q) * b0[c1 * 4 + h] * pr[(c1 * 4 + h) * 4 + back];   // … or crossing it
+          safe *= 1 - Math.min(1, hit); const ig = infoGain(b1, mask); Ii.push(ig); I += ig; }
+        const pCaught = tau < g.invuln ? 0 : 1 - safe;
+        const seed = g.seeds[c1] && !eaten[c1] ? 1 : 0, dB = nearest(c), dA = nearest(c1), prog = dA < dB ? 1 : 0;
+        const pg = -P.cCaught * pCaught + P.cSeed * seed + P.cProg * prog;             // E_Q[ln C(o_τ)]
+        moves.push(a); cells.push(c1); terms.push({ pCaught, seed, prog, pragmatic: pg, epistemic: I, Ii });
+        if (seed) eaten[c1] = 1;
+        rec(c1, a, tau + 1, prag + pg, epi + I);
+        if (seed) eaten[c1] = 0; moves.pop(); cells.pop(); terms.pop();
+      }
+    };
+    rec(g.player.c, -1, 0, 0, 0);
+    const G = policies.map(p => p.G), Q = AIF.policyPosterior(G, { gamma });
+    const firstP = [0, 0, 0, 0, 0]; policies.forEach((p, k) => { p.q = Q[k]; firstP[p.moves[0]] += Q[k]; });
+    let action = STAY, bp = -1; for (let a = 0; a < 5; a++) if (firstP[a] > bp + 1e-12) { bp = firstP[a]; action = a; }
+    const order = policies.map((_, k) => k).sort((a, b) => G[a] - G[b]);
+    return { policies, order, firstP, action, depth, gamma, curiosity: curious, best: policies[order[0]] };
+  }
+  const agentController = o => g => { const pl = plan(g, typeof o === 'function' ? o() : o); g.lastPlan = pl; return pl.action; };
+
+  /* A whole game played by the agent, for the measured comparison. */
+  function runGame(seed, o = {}, maxSteps = 1500, P = P0) {
+    const g = newGame(seed, P), ctl = agentController(o);
+    while (!g.over && g.step < maxSteps) step(g, ctl(g));
+    return { seed, score: g.score, steps: g.step, caught: g.caught, level: g.level, over: g.over, catchesPer1000: 1000 * g.caught / g.step };
+  }
+  return { P0, STAY, DX, DY, levelParams, makeMaze, customMaze, connected, visFor, transFor, predict, update, entropy, infoGain, cellMass, prior, farCells,
+    newGame, step, press, humanAction, advance, plan, agentController, runGame };
+})();
+if (typeof module !== 'undefined') module.exports = { AIF, FORAGE };
+
+</script>
+<script>
+/* VIEW: drawing, input, sound, the frame loop. All numbers come from FORAGE (the model block). */
+(() => {
+  'use strict';
+  const F = FORAGE, $ = id => document.getElementById(id), P = F.P0;
+  const cv = $('view'), ctx = cv.getContext('2d'), mini = $('mini'), mctx = mini.getContext('2d');
+  const LW = 1280, LH = 800, TOP = 70, ARROWS = ['↑', '→', '↓', '←', '■'], ROMAN = ['I', 'II', 'III', 'IV'];
+  const COL = { ink: '#f1eee9', blue: '#7fb0dc', gold: '#e2bf58', red: '#e8714f', violet: '#b3a3e0', green: '#86caab' };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = { mode: 'agent', beliefs: true, reveal: false, curiosity: true, depth: 5, gamma: 4, seed: 1, paused: reduced, sound: false, lowQ: false };
+  const MEAS = { cap: 1500, batch: 6 };
+  let g, shadow, R = null, hold = null, vp = 0, scale = 1, layers = null, layerMaze = null, visible = true, onScreen = true;
+  let best = {}, Hhist = [], lastCatchText = '', frameMs = 16, t0 = 0, clock = 0;
+  const opts = () => ({ depth: st.depth, gamma: st.gamma, curiosity: st.curiosity });
+
+  /* ── game set-up ── */
+  function planNow(game) { game.lastPlan = F.plan(game, opts()); game.planStep = game.step; game.planLevel = game.level; return game.lastPlan; }
+  const agentCtl = game => { if (game.planStep !== game.step || game.planLevel !== game.level) planNow(game); return game.lastPlan.action; };
+  const controller = game => (st.mode === 'agent' ? agentCtl(game) : F.humanAction(game));
+  function newGame(keepSay) {
+    g = F.newGame(st.seed); planNow(g);
+    shadow = st.mode === 'agent' ? null : F.newGame(st.seed);
+    R = null; snap(true); vp = 0; Hhist = g.H.map(() => []); buildHRows(); lastCatchText = '';
+    hold = st.mode === 'agent' ? null : { type: 'ready', t: 0, dur: Infinity };
+    if (!keepSay) say(st.mode === 'agent' ? 'The agent is playing. The blue haze is its belief about where the hunters are.' : 'Press an arrow key, swipe, or use the pad to start.');
+    refresh(true);
+  }
+  function setMode(m) {
+    st.mode = m; for (const [id, k] of [['mYou', 'you'], ['mAgent', 'agent'], ['mCoach', 'coach']]) $(id).setAttribute('aria-pressed', String(k === m));
+    if (m === 'you') setBeliefs(false); else setBeliefs(true);
+    if (st.paused && !reduced) setPaused(false);
+    newGame();
+  }
+  function setBeliefs(v) { st.beliefs = v; $('cBeliefs').checked = v; }
+  function setPaused(v) { st.paused = v; $('bPause').setAttribute('aria-pressed', String(v)); $('bPause').textContent = v ? 'Play' : 'Pause'; }
+
+  /* ── the render snapshot: one grid step, drawn from its start (vp = 0) to its end (vp = 1) ── */
+  function marginal(game) { const N = game.maze.N, a = new Float32Array(N); for (const b of game.beliefs) for (let c = 0; c < N; c++) a[c] += F.cellMass(b, c); return a; }
+  function snap(still) {
+    const m = g.maze, vis = F.visFor(m, g.lp.light).mask, a = still ? null : g.anim, prev = R && R.m === m ? R : null, marg = marginal(g);
+    const pt = a ? a.pt : g.player.c, caught = !!a && a.by >= 0;
+    R = { m, pf: a ? a.pf : pt, pt, by: a ? a.by : -1, dir: a && a.pt !== a.pf ? dirOf(m, a.pf, a.pt) : (prev ? prev.dir : 0),
+      h: a ? a.h : g.hunters.map(h => ({ f: h.c, t: h.c, hd: h.h })),
+      lf: prev ? prev.lt : vis[pt], lt: vis[pt], bf: prev ? prev.bt : marg, bt: caught && prev ? prev.bt : marg,
+      ate: a && !caught && prev && prev.seedAt && prev.seedAt[pt] && !g.seeds[pt] ? pt : -1, seedAt: g.seeds.slice() };
+  }
+  const dirOf = (m, a, b) => { const d = b - a; return d === -m.W ? 0 : d === 1 ? 1 : d === m.W ? 2 : 3; };
+
+  /* ── geometry and layers ── */
+  const geo = m => { const cs = Math.min((LW - 110) / m.W, (LH - TOP - 28) / m.H); return { cs, x0: (LW - m.W * cs) / 2, y0: TOP + (LH - TOP - 28 - m.H * cs) / 2 }; };
+  const cx = (G, m, c) => G.x0 + (c % m.W + 0.5) * G.cs, cy = (G, m, c) => G.y0 + ((c / m.W | 0) + 0.5) * G.cs;
+  function resize() {
+    const w = cv.clientWidth || 640, dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
+    const bw = Math.max(320, Math.round(w * dpr)), bh = Math.round(bw * LH / LW);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    scale = bw / LW; layers = null;
+  }
+  function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function buildLayers() {
+    const m = g.maze, G = geo(m), w = cv.width, h = cv.height;
+    const walls = bright => { const c = mk(w, h), x = c.getContext('2d'); x.setTransform(scale, 0, 0, scale, 0, 0);
+      x.lineCap = 'round'; x.lineWidth = Math.max(2.4, 1.3 / scale); x.strokeStyle = bright ? COL.ink : 'rgba(241,238,233,.27)';
+      if (bright && !st.lowQ) { x.shadowColor = 'rgba(241,238,233,.55)'; x.shadowBlur = 9 * scale; }
+      x.beginPath();
+      for (let c2 = 0; c2 < m.N; c2++) { const X = G.x0 + (c2 % m.W) * G.cs, Y = G.y0 + (c2 / m.W | 0) * G.cs;
+        if (!m.open[c2 * 4]) { x.moveTo(X, Y); x.lineTo(X + G.cs, Y); }
+        if (!m.open[c2 * 4 + 3]) { x.moveTo(X, Y); x.lineTo(X, Y + G.cs); }
+        if (!m.open[c2 * 4 + 2] && (c2 / m.W | 0) === m.H - 1) { x.moveTo(X, Y + G.cs); x.lineTo(X + G.cs, Y + G.cs); }
+        if (!m.open[c2 * 4 + 1] && c2 % m.W === m.W - 1) { x.moveTo(X + G.cs, Y); x.lineTo(X + G.cs, Y + G.cs); } }
+      x.stroke(); return c; };
+    const ov = mk(w, h), o = ov.getContext('2d');                       // scanlines and the curvature vignette
+    o.fillStyle = 'rgba(0,0,0,.2)'; const pitch = Math.max(3, Math.round(3 * scale)); for (let y = 0; y < h; y += pitch) o.fillRect(0, y, w, 1);
+    const vg = o.createRadialGradient(w / 2, h / 2, h * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.56);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.7, 'rgba(0,0,0,.18)'); vg.addColorStop(1, 'rgba(0,0,0,.62)'); o.fillStyle = vg; o.fillRect(0, 0, w, h);
+    const hl = o.createLinearGradient(0, 0, 0, h * 0.28); hl.addColorStop(0, 'rgba(241,238,233,.035)'); hl.addColorStop(1, 'rgba(241,238,233,0)'); o.fillStyle = hl; o.fillRect(0, 0, w, h * 0.28);
+    const blob = c3 => { const b = mk(64, 64), x = b.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
+      gr.addColorStop(0, c3 + '1)'); gr.addColorStop(0.55, c3 + '.5)'); gr.addColorStop(1, c3 + '0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return b; };
+    layers = { dim: walls(false), bright: walls(true), ov, haze: blob('rgba(104,160,214,'), lamp: blob('rgba(241,238,233,') }; layerMaze = m;
+  }
+
+  /* ── drawing ── */
+  const ease = t => t * t * (3 - 2 * t);
+  function glow(c, color, blur) { if (st.lowQ) { c.shadowBlur = 0; return; } c.shadowColor = color; c.shadowBlur = blur * scale; }
+  function draw() {
+    if (!layers || layerMaze !== g.maze) buildLayers();
+    const m = R.m, G = geo(m), cs = G.cs, w = cv.width, h = cv.height, t = Math.min(1, vp), e = ease(t), N = m.N;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0;
+    ctx.fillStyle = '#0b0d10'; ctx.fillRect(0, 0, w, h);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const light = c => R.lf[c] + (R.lt[c] - R.lf[c]) * e;
+    // lit floor
+    for (let c = 0; c < N; c++) { const L = light(c); if (L > 0.01) { ctx.fillStyle = `rgba(241,238,233,${0.05 * L})`; ctx.fillRect(G.x0 + (c % m.W) * cs, G.y0 + (c / m.W | 0) * cs, cs, cs); } }
+    // beliefs: the haze
+    if (st.beliefs) { ctx.globalCompositeOperation = 'lighter';
+      for (let c = 0; c < N; c++) { const v = R.bf[c] + (R.bt[c] - R.bf[c]) * e; if (v < 0.0008) continue;
+        ctx.globalAlpha = Math.min(0.92, 1.5 * Math.sqrt(v)); ctx.drawImage(layers.haze, cx(G, m, c) - cs * 0.82, cy(G, m, c) - cs * 0.82, cs * 1.64, cs * 1.64); }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    // hedges: dim everywhere (the map), bright where lit
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layers.dim, 0, 0);
+    for (const [test, alpha] of [[c => R.lf[c] && R.lt[c], 1], [c => !R.lf[c] && R.lt[c], e], [c => R.lf[c] && !R.lt[c], 1 - e]]) {
+      if (alpha < 0.02) continue; ctx.save(); ctx.beginPath(); let any = false; const pad = 7 * scale;
+      for (let c = 0; c < N; c++) if (test(c)) { any = true; ctx.rect((G.x0 + (c % m.W) * cs) * scale - pad, (G.y0 + (c / m.W | 0) * cs) * scale - pad, cs * scale + 2 * pad, cs * scale + 2 * pad); }
+      if (any) { ctx.clip(); ctx.globalAlpha = alpha; ctx.drawImage(layers.bright, 0, 0); } ctx.restore(); }
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    // lookouts
+    for (const l of m.lookouts) { const X = cx(G, m, l), Y = cy(G, m, l), r = cs * 0.3, L = 0.45 + 0.55 * light(l);
+      ctx.strokeStyle = `rgba(241,238,233,${0.75 * L})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X, Y - r); ctx.lineTo(X + r, Y); ctx.lineTo(X, Y + r); ctx.lineTo(X - r, Y); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X - r * 0.45, Y); ctx.lineTo(X + r * 0.45, Y); ctx.moveTo(X, Y - r * 0.45); ctx.lineTo(X, Y + r * 0.45); ctx.stroke(); }
+    // seeds (preferred outcomes: gold)
+    for (let c = 0; c < N; c++) { const has = g.maze === m && (g.seeds[c] || (c === R.ate && t < 0.7)); if (!has) continue; const L = light(c);
+      ctx.fillStyle = `rgba(226,191,88,${0.38 + 0.62 * L})`; const r = cs * (0.052 + 0.02 * L);
+      ctx.beginPath(); ctx.arc(cx(G, m, c), cy(G, m, c), r, 0, 6.2832); ctx.fill(); }
+    // the agent's plans
+    const pl = g.lastPlan, showPlan = st.beliefs && pl && g.maze === m && pl.policies.length && !(hold && hold.type !== 'ready');
+    if (showPlan && st.mode === 'agent') {
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      for (let k = Math.min(3, pl.order.length - 1); k >= 0; k--) { const p = pl.policies[pl.order[k]]; if (k > 0 && p.q < 0.02) continue;
+        ctx.strokeStyle = k === 0 ? 'rgba(226,191,88,.75)' : `rgba(127,176,220,${0.25 + 0.5 * Math.min(1, p.q * 3)})`; ctx.lineWidth = k === 0 ? 2.4 : 1.4;
+        ctx.setLineDash(k === 0 ? [2, 7] : [1, 6]); ctx.beginPath(); ctx.moveTo(cx(G, m, R.pt), cy(G, m, R.pt)); for (const c of p.cells) ctx.lineTo(cx(G, m, c), cy(G, m, c)); ctx.stroke(); }
+      ctx.setLineDash([]); }
+    // hunters
+    const flap = Math.sin(clock * 9);
+    for (let i = 0; i < R.h.length; i++) { const H = R.h[i], X = cx(G, m, H.f) + (cx(G, m, H.t) - cx(G, m, H.f)) * e, Y = cy(G, m, H.f) + (cy(G, m, H.t) - cy(G, m, H.f)) * e;
+      let a = Math.sqrt(Math.max(light(H.t), light(H.f) * (1 - e))); if (R.by === i) a = 1;
+      if (a < 0.03 && st.reveal) drawOwl(X, Y, cs * 0.3, H.hd, i, 0.3, true, flap);
+      else if (a >= 0.03) drawOwl(X, Y, cs * 0.3, H.hd, i, a, false, flap); }
+    // forager
+    { const X = cx(G, m, R.pf) + (cx(G, m, R.pt) - cx(G, m, R.pf)) * e, Y = cy(G, m, R.pf) + (cy(G, m, R.pt) - cy(G, m, R.pf)) * e;
+      const inv = g.invuln > 0 && !(hold && hold.type === 'caught'), blink = inv && Math.floor(clock * 8) % 2 === 0;
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.16; ctx.drawImage(layers.lamp, X - cs * 1.5, Y - cs * 1.5, cs * 3, cs * 3); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      if (!blink) drawBeetle(X, Y, cs * 0.27, R.dir, R.pf !== R.pt ? clock * 16 : 0, hold && hold.type === 'caught' && t >= 1);
+      if (showPlan && st.mode === 'coach' && pl.action < 4) { const d = pl.action, px = cx(G, m, R.pt) + F.DX[d] * cs * 0.47, py = cy(G, m, R.pt) + F.DY[d] * cs * 0.47;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(d * Math.PI / 2); ctx.strokeStyle = COL.gold; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; glow(ctx, 'rgba(226,191,88,.8)', 8);
+        ctx.beginPath(); ctx.moveTo(-cs * 0.11, cs * 0.05); ctx.lineTo(0, -cs * 0.06); ctx.lineTo(cs * 0.11, cs * 0.05); ctx.stroke(); ctx.restore(); } }
+    // messages
+    if (hold || st.paused) { let big = '', small = '';
+      if (hold && hold.type === 'ready') { big = 'READY'; small = 'PRESS AN ARROW OR SWIPE'; }
+      else if (hold && hold.type === 'caught' && t >= 1) { big = 'CAUGHT'; }
+      else if (hold && hold.type === 'level') { big = 'LEVEL CLEAR'; }
+      else if (hold && hold.type === 'over') { big = 'GAME OVER'; small = st.mode === 'agent' ? '' : 'PRESS ENTER OR TAP'; }
+      else if (st.paused && !hold) { big = 'PAUSED'; }
+      if (big) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const Y = LH * 0.5;
+        ctx.fillStyle = 'rgba(11,13,16,.72)'; ctx.fillRect(LW / 2 - 270, Y - 62, 540, small ? 132 : 104);
+        ctx.strokeStyle = 'rgba(241,238,233,.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(LW / 2 - 270, Y - 62, 540, small ? 132 : 104);
+        ctx.fillStyle = big === 'CAUGHT' || big === 'GAME OVER' ? COL.red : COL.ink; glow(ctx, ctx.fillStyle, 14); ctx.font = '500 54px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+        ctx.fillText(big, LW / 2, Y - 10); if (small) { ctx.fillStyle = COL.ink; ctx.font = '500 24px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'; ctx.fillText(small, LW / 2, Y + 44); } ctx.shadowBlur = 0; } }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layers.ov, 0, 0);
+  }
+  /* The forager: a beetle carrying a lantern on a stalk. Drawn facing north, then turned. */
+  function drawBeetle(X, Y, r, dir, walk, down) {
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(dir * Math.PI / 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = COL.ink; ctx.lineWidth = Math.max(1.6, 1.1 / scale); glow(ctx, 'rgba(241,238,233,.7)', 7);
+    const s = Math.sin(walk) * 0.22;
+    ctx.beginPath();                                                    // six legs
+    for (const side of [-1, 1]) for (let k = -1; k <= 1; k++) { const sw = (k === 0 ? -s : s) * side * r;
+      ctx.moveTo(side * r * 0.62, k * r * 0.48); ctx.lineTo(side * r * 1.08, k * r * 0.62 + sw - r * 0.08); ctx.lineTo(side * r * 1.22, k * r * 0.72 + sw + (k < 0 ? -r * 0.22 : r * 0.2)); }
+    ctx.stroke();
+    ctx.fillStyle = '#0b0d10';
+    ctx.beginPath(); ctx.ellipse(0, r * 0.18, r * 0.7, r * 0.92, 0, 0, 6.2832); ctx.fill(); ctx.stroke();       // wing cases
+    ctx.beginPath(); ctx.moveTo(0, -r * 0.5); ctx.lineTo(0, r * 1.08); ctx.moveTo(-r * 0.62, -r * 0.24); ctx.quadraticCurveTo(0, -r * 0.56, r * 0.62, -r * 0.24); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -r * 0.88, r * 0.34, 0, 6.2832); ctx.fill(); ctx.stroke();                       // head
+    ctx.beginPath(); ctx.moveTo(-r * 0.16, -r * 1.16); ctx.quadraticCurveTo(-r * 0.5, -r * 1.5, -r * 0.72, -r * 1.36); ctx.moveTo(r * 0.16, -r * 1.16); ctx.quadraticCurveTo(r * 0.36, -r * 1.5, r * 0.5, -r * 1.62); ctx.stroke();
+    if (!down) { ctx.fillStyle = '#fff7df'; glow(ctx, 'rgba(255,240,200,.95)', 16); ctx.beginPath(); ctx.arc(r * 0.56, -r * 1.78, r * 0.2, 0, 6.2832); ctx.fill(); }   // the lantern
+    ctx.restore(); ctx.shadowBlur = 0;
+  }
+  /* A hunter: an owl seen from above, eyes turned the way it is heading. Pips under it tell the owls apart. */
+  function drawOwl(X, Y, r, hd, i, alpha, ghost, flap) {
+    ctx.save(); ctx.translate(X, Y); ctx.globalAlpha = alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = COL.red; ctx.lineWidth = Math.max(1.7, 1.1 / scale); if (ghost) ctx.setLineDash([3, 4]); else glow(ctx, 'rgba(232,113,79,.8)', 9);
+    const wv = r * (0.16 + 0.1 * flap);
+    ctx.fillStyle = '#0b0d10';
+    ctx.beginPath(); ctx.moveTo(-r * 0.72, -r * 0.2); ctx.quadraticCurveTo(-r * 1.45, -r * 0.1 - wv, -r * 1.3, r * 0.62); ctx.quadraticCurveTo(-r * 0.95, r * 0.5, -r * 0.66, r * 0.6);   // wings
+    ctx.moveTo(r * 0.72, -r * 0.2); ctx.quadraticCurveTo(r * 1.45, -r * 0.1 - wv, r * 1.3, r * 0.62); ctx.quadraticCurveTo(r * 0.95, r * 0.5, r * 0.66, r * 0.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-r * 0.78, -r * 0.5); ctx.lineTo(-r * 0.86, -r * 1.12); ctx.lineTo(-r * 0.3, -r * 0.84); ctx.quadraticCurveTo(0, -r * 0.96, r * 0.3, -r * 0.84); ctx.lineTo(r * 0.86, -r * 1.12); ctx.lineTo(r * 0.78, -r * 0.5);
+    ctx.bezierCurveTo(r * 1.0, r * 0.5, r * 0.5, r * 1.02, 0, r * 1.02); ctx.bezierCurveTo(-r * 0.5, r * 1.02, -r * 1.0, r * 0.5, -r * 0.78, -r * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();   // body with ear tufts
+    const ex = F.DX[hd] * r * 0.11, ey = F.DY[hd] * r * 0.11;
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * r * 0.36, -r * 0.24, r * 0.29, 0, 6.2832); ctx.stroke();
+      if (!ghost) { ctx.fillStyle = COL.red; ctx.beginPath(); ctx.arc(sx * r * 0.36 + ex, -r * 0.24 + ey, r * 0.11, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#0b0d10'; } }
+    ctx.beginPath(); ctx.moveTo(-r * 0.09, r * 0.04); ctx.lineTo(0, r * 0.24); ctx.lineTo(r * 0.09, r * 0.04); ctx.stroke();                                        // beak
+    ctx.shadowBlur = 0; ctx.setLineDash([]); ctx.fillStyle = COL.red;
+    for (let k = 0; k <= i; k++) { ctx.beginPath(); ctx.arc((k - i / 2) * r * 0.3, r * 0.62, r * 0.065, 0, 6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+
+  /* ── the side panel ── */
+  function drawMini() {
+    const m = g.maze, w = mini.width, h = mini.height, cs = Math.min((w - 20) / m.W, (h - 20) / m.H), x0 = (w - m.W * cs) / 2, y0 = (h - m.H * cs) / 2;
+    const X = c => x0 + (c % m.W + 0.5) * cs, Y = c => y0 + ((c / m.W | 0) + 0.5) * cs;
+    mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.fillStyle = '#0b0d10'; mctx.fillRect(0, 0, w, h);
+    const marg = marginal(g);
+    for (let c = 0; c < m.N; c++) { if (marg[c] < 0.0008) continue; mctx.fillStyle = `rgba(104,160,214,${Math.min(0.9, 1.5 * Math.sqrt(marg[c]))})`; mctx.fillRect(x0 + (c % m.W) * cs + 1, y0 + (c / m.W | 0) * cs + 1, cs - 2, cs - 2); }
+    mctx.strokeStyle = 'rgba(241,238,233,.5)'; mctx.lineWidth = 1.5; mctx.lineCap = 'round'; mctx.beginPath();
+    for (let c = 0; c < m.N; c++) { const a = x0 + (c % m.W) * cs, b = y0 + (c / m.W | 0) * cs;
+      if (!m.open[c * 4]) { mctx.moveTo(a, b); mctx.lineTo(a + cs, b); } if (!m.open[c * 4 + 3]) { mctx.moveTo(a, b); mctx.lineTo(a, b + cs); }
+      if ((c / m.W | 0) === m.H - 1) { mctx.moveTo(a, b + cs); mctx.lineTo(a + cs, b + cs); } if (c % m.W === m.W - 1) { mctx.moveTo(a + cs, b); mctx.lineTo(a + cs, b + cs); } }
+    mctx.stroke();
+    mctx.fillStyle = 'rgba(226,191,88,.55)'; for (let c = 0; c < m.N; c++) if (g.seeds[c]) mctx.fillRect(X(c) - 1.5, Y(c) - 1.5, 3, 3);
+    const pl = g.lastPlan; if (pl && pl.policies.length) { mctx.lineJoin = 'round';
+      for (let k = Math.min(3, pl.order.length - 1); k >= 0; k--) { const p = pl.policies[pl.order[k]];
+        mctx.strokeStyle = k === 0 ? COL.gold : `rgba(127,176,220,${0.45 + 0.5 * Math.min(1, p.q * 2)})`; mctx.lineWidth = k === 0 ? 5 : 3; mctx.beginPath(); mctx.moveTo(X(g.player.c), Y(g.player.c));
+        for (const c of p.cells) mctx.lineTo(X(c), Y(c)); mctx.stroke(); } }
+    mctx.fillStyle = COL.ink; mctx.beginPath(); mctx.arc(X(g.player.c), Y(g.player.c), cs * 0.24, 0, 6.2832); mctx.fill();
+    mctx.strokeStyle = COL.ink; mctx.lineWidth = 1.5; for (const l of m.lookouts) { const r = cs * 0.3; mctx.beginPath(); mctx.moveTo(X(l), Y(l) - r); mctx.lineTo(X(l) + r, Y(l)); mctx.lineTo(X(l), Y(l) + r); mctx.lineTo(X(l) - r, Y(l)); mctx.closePath(); mctx.stroke(); }
+  }
+  const f2 = x => (Object.is(+x.toFixed(2), -0) ? 0 : x).toFixed(2), f3 = x => x.toFixed(3), sgn = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
+  const pad6 = n => String(Math.max(0, n | 0)).padStart(6, '0');
+  function buildHRows() {
+    $('hrows').innerHTML = g.H.map((_, i) => `<div class="hrow"><span>Owl ${ROMAN[i]}</span><canvas id="hc${i}" width="360" height="60" role="img" aria-label="Entropy of the belief about owl ${ROMAN[i]} over the last steps"></canvas><output id="ho${i}"></output></div>`).join('');
+    $('hmax').textContent = `ln ${4 * g.maze.N} = ${f2(Math.log(4 * g.maze.N))} nats`;
+  }
+  function refresh(full) {
+    const pl = g.lastPlan, agentScore = st.mode === 'agent' ? g.score : shadow.score, you = st.mode === 'agent' ? (best[st.seed] || 0) : g.score;
+    $('sYou').textContent = 'SCORE ' + pad6(you); $('sAgent').textContent = 'AGENT ' + pad6(agentScore); $('sLevel').textContent = 'LEVEL ' + g.level;
+    $('sLives').textContent = 'LIVES ' + g.lives;
+    if (st.mode !== 'agent' && g.score > (best[st.seed] || 0)) best[st.seed] = g.score;
+    if (g.H.length !== Hhist.length) { Hhist = g.H.map(() => []); buildHRows(); }
+    const Hmax = Math.log(4 * g.maze.N);
+    g.H.forEach((H, i) => { const a = Hhist[i]; a.push(H); if (a.length > 120) a.shift();
+      const c = $('hc' + i), x = c.getContext('2d'); x.clearRect(0, 0, 360, 60); x.strokeStyle = 'rgba(138,136,134,.7)'; x.setLineDash([2, 4]); x.beginPath(); x.moveTo(0, 4); x.lineTo(360, 4); x.stroke(); x.setLineDash([]);
+      x.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#2c5d8a'; x.lineWidth = 2.5; x.beginPath();
+      a.forEach((v, k) => { const px = 360 - (a.length - 1 - k) * 3, py = 56 - 52 * v / Hmax; k ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+      $('ho' + i).textContent = g.track[i].seen ? 'seen · 0.00' : f2(H) + ' nats'; });
+    drawMini();
+    if (pl && pl.policies.length) {
+      $('polBody').innerHTML = pl.order.slice(0, 4).map((k, r) => { const p = pl.policies[k];
+        return `<tr class="${r ? '' : 'top'}"><td class="path">${p.moves.map(a => ARROWS[a]).join('')}</td><td>${sgn(-p.pragmatic)}</td><td class="${pl.curiosity ? '' : 'off'}">${sgn(-p.epistemic)}</td><td>${sgn(p.G)}</td><td>${f2(p.q)}</td></tr>`; }).join('');
+      $('polNote').textContent = `${pl.policies.length} plans of ${pl.depth} ${pl.depth === 1 ? 'step' : 'steps'} weighed from this cell. Gold: the best. Lower G is better.` + (pl.curiosity ? '' : ' Curiosity is off: the struck-out column is not counted.');
+      const b = pl.best, s1 = b.steps[0], sumC = b.steps.reduce((a, s) => a + s.pCaught, 0), nS = b.steps.reduce((a, s) => a + s.seed, 0), nP = b.steps.reduce((a, s) => a + s.prog, 0);
+      const tr = g.track[0];
+      $('lv1').textContent = `Owl I, this step: before the look, the predicted belief put ${f3(tr.seen ? tr.evidence : 1 - tr.evidence)} on ${tr.seen ? 'the state it was seen in' : 'the lit cells'}. ` +
+        (tr.seen ? 'It was seen, so the belief is now certain: entropy 0.00 nats.' : `It was not seen, so that mass is ruled out and the rest is divided by ${f3(tr.evidence)}. Entropy now ${f2(g.H[0])} nats.`);
+      $('lv2').textContent = `First step of the best plan (${ARROWS[b.moves[0]]}): I = ${s1.Ii.map((v, i) => `${f3(v)} (owl ${ROMAN[i]})`).join(' + ')} = ${f3(s1.epistemic)} nats`;
+      $('lv3').textContent = `Best plan ${b.moves.map(a => ARROWS[a]).join('')}: pragmatic = −${P.cCaught} × ${f3(sumC)} + ${P.cSeed} × ${nS} + ${P.cProg} × ${nP} = ${sgn(b.pragmatic)};  epistemic = ${f2(b.epistemic)}${pl.curiosity ? '' : ' (not counted)'};  G = ${sgn(b.G)} nats`;
+      $('lv4').textContent = `γ = ${pl.gamma.toFixed(1)};  ${pl.policies.length} plans;  Q(best) = ${f2(b.q)};  P(u): ` + [0, 1, 2, 3].filter(a => g.maze.open[g.player.c * 4 + a]).map(a => `${ARROWS[a]} ${f2(pl.firstP[a])}`).join('  ') + `;  move: ${ARROWS[pl.action]}`;
+    }
+    const seenN = g.track.filter(t => t.seen).length;
+    cv.setAttribute('aria-label', `Hedge maze, level ${g.level}. ${st.mode === 'agent' ? 'The agent' : 'You'}: score ${g.score}, ${g.lives} ${g.lives === 1 ? 'life' : 'lives'}, ${g.seedsLeft} seeds left. ${seenN} of ${g.hunters.length} hunters in view.` + (st.beliefs ? ' Blue haze shows the belief about the unseen hunters.' : ''));
+    $('cap').textContent = lastCatchText;
+  }
+  function say(t) { $('say').textContent = t; }
+  const pct = x => Math.round(100 * x) + '%';
+  function catchSentence(game, who) {
+    const c = game.lastCatch, n = ROMAN[c.hunter];
+    return `${who} caught by owl ${n} after ${c.lifeSteps} steps. It had been out of sight for ${c.unseenRun} ${c.unseenRun === 1 ? 'step' : 'steps'} when it appeared, ${c.warning} ${c.warning === 1 ? 'step' : 'steps'} before the catch; just before it appeared, the belief put ${pct(c.massNear)} of its probability within two steps of that spot.`;
+  }
+
+  /* ── one grid step has happened ── */
+  function onStep() {
+    const ev = g.events.slice(); snap(false); vp = g.phase;
+    if (shadow && !shadow.over) F.step(shadow, agentCtl(shadow));
+    if (!g.over) planNow(g);
+    for (const e of ev) {
+      if (e.type === 'seed') beep('seed');
+      else if (e.type === 'seen') { beep('seen'); if (!ev.some(x => x.type === 'caught')) say(`Owl ${ROMAN[e.hunter]} has come into view. The belief about it collapses to a single cell: entropy 0.00 nats.`); }
+      else if (e.type === 'lookout') say(`A lookout: ${F.visFor(g.maze, g.lp.light).list[g.player.c].length} cells in view at once. ${g.track.filter(t => t.seen).length} of ${g.hunters.length} owls seen from here.`);
+      else if (e.type === 'caught') { beep('caught'); vp = 0; g.phase = 0; hold = { type: 'caught', t: 0, dur: st.mode === 'agent' ? 1.5 : 2.6 };
+        lastCatchText = catchSentence(g, st.mode === 'agent' ? 'The agent was' : 'You were'); say(lastCatchText); $('scoreSr').textContent = `Caught. ${g.lives} lives left. Score ${g.score}.`; }
+      else if (e.type === 'level') { beep('level'); vp = 1; g.phase = 0; hold = { type: 'level', t: 0, dur: 1.5 }; say(`Level ${g.level - 1} cleared. Level ${g.level}: ${g.lp.hunters} owls, light reaches ${g.lp.light} cells.`); $('scoreSr').textContent = `Level cleared. Score ${g.score}.`; }
+      else if (e.type === 'over') { hold = { type: 'over', t: 0, dur: st.mode === 'agent' ? 4 : Infinity, after: 'caught' };
+        say(lastCatchText + ` Game over: ${st.mode === 'agent' ? 'the agent scored' : 'you scored'} ${g.score}` + (shadow ? `; the agent, on the same mazes, has ${shadow.score} so far.` : '.')); }
+    }
+    refresh();
+  }
+  function endHold() {
+    const h = hold; hold = null;
+    if (h.type === 'over') { if (st.mode === 'agent') { st.seed = st.seed % 50 + 1; $('rSeed').value = st.seed; $('oSeed').textContent = st.seed; } newGame(); return; }
+    snap(true); vp = 0; g.phase = 0; refresh();
+  }
+
+  /* ── loop ── */
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible || !onScreen) { t0 = now; return; }
+    const raw = now - t0; t0 = now; const dt = Math.min(0.1, Math.max(0, raw) / 1000);
+    if (raw < 250) { frameMs += (raw - frameMs) * 0.05; if (frameMs > 30 && !st.lowQ) { st.lowQ = true; layers = null; } }
+    pollPad();
+    if (!st.paused) { clock += dt;
+      if (hold) { if (hold.type === 'caught' || hold.type === 'over') vp = Math.min(1, vp + dt / g.lp.stepTime);
+        hold.t += dt; if (hold.t >= hold.dur) endHold(); }
+      else { const n = F.advance(g, dt, controller, 1); vp = g.phase; if (n) onStep(); } }
+    draw();
+  }
+
+  /* ── input ── */
+  function input(d) {
+    if (st.mode === 'agent') return false;
+    if (hold && hold.type === 'over') { newGame(); return true; }
+    if (hold && hold.type === 'ready') { if (d === 4) return true; hold = null; say(st.mode === 'coach' ? 'You are playing. The gold chevron is the move the agent would make.' : 'You are playing. Collect every seed.'); }
+    if (st.paused) setPaused(false);
+    F.press(g, d); return true;
+  }
+  const KEYS = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 };
+  addEventListener('keydown', e => {
+    const tag = document.activeElement && document.activeElement.tagName, typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key in KEYS && !typing) { if (input(KEYS[e.key])) e.preventDefault(); }
+    else if ((e.key === ' ' || e.key === 'x' || e.key === 'X') && !typing && tag !== 'BUTTON' && tag !== 'A') { if (input(4)) e.preventDefault(); }
+    else if ((e.key === 'p' || e.key === 'P') && !typing) setPaused(!st.paused);
+    else if (e.key === 'Enter' && hold && hold.type === 'over' && tag !== 'BUTTON' && tag !== 'A') newGame();
+  });
+  let sw = null;
+  cv.addEventListener('pointerdown', e => { sw = { x: e.clientX, y: e.clientY, used: false }; if (st.mode !== 'agent') e.preventDefault(); ensureAudio(); });
+  cv.addEventListener('pointermove', e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 22) { input(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0)); sw.x = e.clientX; sw.y = e.clientY; sw.used = true; } });
+  const swEnd = () => { if (sw && !sw.used) { if (hold && hold.type === 'over' && st.mode !== 'agent') newGame(); else if (!(hold && hold.type === 'ready')) input(4); } sw = null; };
+  cv.addEventListener('pointerup', swEnd); cv.addEventListener('pointercancel', () => { sw = null; });
+  document.querySelectorAll('.pad .btn').forEach(b => b.addEventListener('click', () => { if (st.mode === 'agent') setMode('you'); input(+b.dataset.d); }));
+  let padDir = -1;
+  function pollPad() {
+    if (!navigator.getGamepads) return; let d = -1;
+    for (const gp of navigator.getGamepads()) { if (!gp) continue; const b = gp.buttons, ax = gp.axes;
+      if ((b[12] && b[12].pressed) || ax[1] < -0.5) d = 0; else if ((b[15] && b[15].pressed) || ax[0] > 0.5) d = 1; else if ((b[13] && b[13].pressed) || ax[1] > 0.5) d = 2; else if ((b[14] && b[14].pressed) || ax[0] < -0.5) d = 3; else if (b[0] && b[0].pressed) d = 4; }
+    if (d !== padDir) { padDir = d; if (d >= 0) input(d); }
+  }
+
+  /* ── sound: off unless switched on ── */
+  let ac = null;
+  function ensureAudio() { if (st.sound && !ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } } if (ac && ac.state === 'suspended') ac.resume(); }
+  function tone(f, t, dur, type, vol) { const o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02); }
+  let alt = 0;
+  function beep(kind) {
+    if (!st.sound || !ac) return; const t = ac.currentTime;
+    if (kind === 'seed') { tone((alt ^= 1) ? 880 : 740, t, 0.05, 'square', 0.035); }
+    else if (kind === 'seen') { tone(220, t, 0.09, 'triangle', 0.09); tone(165, t + 0.1, 0.12, 'triangle', 0.09); }
+    else if (kind === 'caught') { [392, 330, 262, 196].forEach((f, k) => tone(f, t + k * 0.11, 0.14, 'square', 0.05)); }
+    else if (kind === 'level') { [392, 494, 587, 784].forEach((f, k) => tone(f, t + k * 0.08, 0.1, 'square', 0.045)); }
+  }
+
+  /* ── the measured comparison ── */
+  const meas = { on: [], off: [], queue: [], running: false, next: 1 };
+  function measStats(a) { const n = a.length; if (!n) return null; const mean = k => a.reduce((s, r) => s + r[k], 0) / n, se = k => { if (n < 2) return NaN; const mu = mean(k); return Math.sqrt(a.reduce((s, r) => s + (r[k] - mu) ** 2, 0) / (n - 1) / n); };
+    const steps = a.reduce((s, r) => s + r.steps, 0), caught = a.reduce((s, r) => s + r.caught, 0);
+    return { n, score: mean('score'), scoreSe: se('score'), steps: mean('steps'), stepsSe: se('steps'), rate: 1000 * caught / steps, perLife: caught ? steps / caught : NaN, caught, total: steps }; }
+  function measRender() {
+    const A = measStats(meas.on), B = measStats(meas.off), cell = (s, f) => (s ? f(s) : '—'), pm = (v, se) => Math.round(v) + (isNaN(se) ? '' : ' ± ' + Math.round(se));
+    const row = (name, f) => `<tr><td>${name}</td><td>${cell(A, f)}</td><td>${cell(B, f)}</td></tr>`;
+    $('resBody').innerHTML = row('Games played', s => s.n) + row(`Steps survived (of ${MEAS.cap})`, s => pm(s.steps, s.stepsSe)) + row('Score', s => pm(s.score, s.scoreSe)) +
+      row('Catches per 1,000 steps', s => s.rate.toFixed(1)) + row('Steps per life lost', s => (isNaN(s.perLife) ? 'no catch' : Math.round(s.perLife)));
+    const left = meas.queue.length + (meas.cur ? 1 : 0);
+    $('measNote').textContent = meas.running ? `Running: ${left} ${left === 1 ? 'game' : 'games'} to go.` : (A ? `Done: seeds 1 to ${A.n}, depth ${meas.depth}, γ = ${meas.gamma.toFixed(1)}. Mean ± standard error.` : 'Nothing measured yet.');
+    if (A && B && A.n === B.n && A.n >= 2 && !meas.running) { const d = A.steps - B.steps, se = Math.hypot(A.stepsSe, B.stepsSe), ds = A.score - B.score, ses = Math.hypot(A.scoreSe, B.scoreSe);
+      const word = (x, s) => (Math.abs(x) < 2 * s || !(s > 0) ? 'within the noise' : 'larger than the noise');
+      $('measVerdict').textContent = `With curiosity the agent survived ${Math.abs(Math.round(d))} steps ${d >= 0 ? 'longer' : 'less'} on average (${word(d, se)}: twice the standard error is ${Math.round(2 * se)}) and scored ${Math.abs(Math.round(ds))} ${ds >= 0 ? 'more' : 'less'} (${word(ds, ses)}: ${Math.round(2 * ses)}). This is the count for these settings, whatever it shows.`; }
+    else if (!A) $('measVerdict').textContent = '';
+  }
+  function measSlice() {
+    const end = performance.now() + 9;
+    while (performance.now() < end) {
+      if (!meas.cur) { const job = meas.queue.shift(); if (!job) { meas.running = false; measRender(); return; } meas.cur = { job, game: F.newGame(job.seed), o: { depth: meas.depth, gamma: meas.gamma, curiosity: job.cur } }; }
+      const c = meas.cur, gm = c.game; F.step(gm, F.plan(gm, c.o).action);
+      if (gm.over || gm.step >= MEAS.cap) { (c.job.cur ? meas.on : meas.off).push({ score: gm.score, steps: gm.step, caught: gm.caught }); meas.cur = null; measRender(); }
+    }
+    setTimeout(measSlice, 0);
+  }
+  function measStart() {
+    if (meas.depth !== st.depth || meas.gamma !== st.gamma) measClear();
+    meas.depth = st.depth; meas.gamma = st.gamma;
+    for (let k = 0; k < MEAS.batch; k++) { meas.queue.push({ seed: meas.next, cur: true }, { seed: meas.next, cur: false }); meas.next++; }
+    if (!meas.running) { meas.running = true; measRender(); setTimeout(measSlice, 0); }
+  }
+  function measClear() { meas.on = []; meas.off = []; meas.queue = []; meas.cur = null; meas.next = 1; meas.running = false; measRender(); }
+
+  /* ── controls ── */
+  $('mYou').onclick = () => setMode('you'); $('mAgent').onclick = () => setMode('agent'); $('mCoach').onclick = () => setMode('coach');
+  $('bPause').onclick = () => setPaused(!st.paused);
+  $('bNew').onclick = () => { if (st.paused && !reduced) setPaused(false); newGame(); };
+  $('bSound').onclick = () => { st.sound = !st.sound; $('bSound').setAttribute('aria-pressed', String(st.sound)); $('bSound').textContent = st.sound ? 'Sound on' : 'Sound off'; ensureAudio(); if (st.sound) beep('level'); };
+  $('cBeliefs').onchange = e => { st.beliefs = e.target.checked; };
+  $('cReveal').onchange = e => { st.reveal = e.target.checked; };
+  const replan = () => { if (g && !g.over) { planNow(g); refresh(); } };
+  function setCur(v) { st.curiosity = v; $('cCur').checked = v; replan(); }
+  function setDepth(v) { st.depth = v; $('rDepth').value = v; $('oDepth').textContent = v + (v === 1 ? ' step' : ' steps'); replan(); }
+  function setGamma(v) { st.gamma = v; $('rGamma').value = v; $('oGamma').textContent = v.toFixed(1); replan(); }
+  $('cCur').onchange = e => { setCur(e.target.checked); say(e.target.checked ? 'Curiosity on: the epistemic term is counted in G again.' : 'Curiosity off: the agent now scores plans by their pragmatic value alone. Its beliefs are updated exactly as before.'); };
+  $('rDepth').oninput = e => setDepth(+e.target.value); $('rGamma').oninput = e => setGamma(+e.target.value);
+  $('rSeed').oninput = e => { st.seed = +e.target.value; $('oSeed').textContent = st.seed; }; $('rSeed').onchange = () => newGame();
+  $('bMeasure').onclick = measStart; $('bMeasureReset').onclick = measClear;
+  const go = () => $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  const play = () => { if (st.paused) setPaused(false); };
+  $('t1').onclick = () => { setCur(true); setDepth(5); setMode('you'); play(); go(); $('view').focus({ preventScroll: true }); };
+  $('t2').onclick = () => { setCur(true); setDepth(5); setMode('agent'); play(); go(); say('Watch the haze. It creeps along the corridors behind the agent and is wiped away where the agent looks.'); };
+  $('t3').onclick = () => { setDepth(5); setMode('agent'); setCur(false); play(); go(); say('Curiosity off: the agent now scores plans by their pragmatic value alone. Its beliefs are updated exactly as before.'); };
+  $('t4').onclick = () => { setCur(true); setMode('agent'); setDepth(1); play(); go(); say('Depth 1: the agent weighs only its next step.'); };
+  $('t4b').onclick = () => { setCur(true); setMode('agent'); setDepth(5); play(); go(); say('Depth 5 again, on the same seed.'); };
+  $('t5').onclick = () => { setCur(true); setDepth(5); setMode('coach'); play(); go(); };
+  cv.tabIndex = 0;
+
+  /* ── text that quotes settings ── */
+  const lp1 = F.levelParams(1);
+  $('tInv').textContent = P.invuln; $('tLam').textContent = P.lambda; $('tRho').textContent = P.rho; $('tKap').textContent = P.kappa; $('tScent').textContent = P.scent;
+  $('tCap').textContent = MEAS.cap;
+  $('tC').textContent = `−${P.cCaught} for being caught, +${P.cSeed} for a seed, +${P.cProg} for a step that brings the nearest seed nearer, and no preference about where hunters are seen`;
+  document.querySelectorAll('.cC').forEach(e => { e.textContent = P.cCaught; }); document.querySelectorAll('.cS').forEach(e => { e.textContent = P.cSeed; }); document.querySelectorAll('.cP').forEach(e => { e.textContent = P.cProg; });
+  const pauseText = () => { $('tPause').textContent = g.lp.pause.toFixed(2); };
+
+  /* ── start ── */
+  resize(); addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { threshold: 0.02 }).observe(cv);
+  newGame(true); measRender();
+  { const ctl = agentCtl; for (let k = 0; k < 46 && !g.over; k++) { F.step(g, ctl(g)); if (g.events.some(e => e.type === 'caught' || e.type === 'level')) break; g.H.forEach((H, i) => { Hhist[i].push(H); }); }   // open on a game already under way
+    if (!g.over) planNow(g); snap(true); g.phase = 0; vp = 0; refresh(true); pauseText(); }
+  say(reduced ? 'Paused on a game in progress. Press Play to watch the agent, or choose "You play".' : 'The agent is playing. The blue haze is its belief about where the hunters are: it spreads where the agent is not looking and is wiped clean where it looks.');
+  setPaused(st.paused);
+  window.FORAGE_VIEW = { st, get g() { return g; }, get shadow() { return shadow; }, get hold() { return hold; }, meas, MEAS, input, setMode };
+  requestAnimationFrame(t => { t0 = t; requestAnimationFrame(frame); });
+})();
+
+</script>
+</body>
+</html>

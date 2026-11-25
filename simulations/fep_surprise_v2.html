@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The fish that expects its water — Active Inference Institute</title>
+<meta name="description" content="Pour warm or cold water into a pond and watch a fish reduce its prediction error in two ways: by revising its belief and by swimming until it feels what it expects.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+<style>
+/* piece-specific rules */
+.stage+.stage{margin-top:10px}
+.stage canvas#view{cursor:crosshair}
+.ctl{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl .label{margin-bottom:0}
+.ctl .controls{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.seg{flex-wrap:nowrap}
+.read dt i{display:inline-block;width:8px;height:8px;margin-right:8px;vertical-align:1px;background:var(--faint)}
+.read dt i.b{background:var(--blue)} .read dt i.g{background:var(--green)} .read dt i.a{background:var(--accent)} .read dt i.y{background:var(--gold)} .read dt i.v{background:var(--violet)} .read dt i.w{background:transparent;border:1px solid var(--soft)}
+.read dt small{font:400 12.5px/1.3 var(--sans);color:var(--faint);display:block;margin-left:16px}
+.read .rule{grid-column:1/-1;height:1px;background:var(--line);margin:4px 0}
+.meter.split{display:flex;height:8px;margin:10px 0 4px}
+.meter.split>i{position:static;height:100%}
+.meter.split>i.q2{background:var(--gold)}
+.meterkey{font:400 12.5px/1.4 var(--sans);color:var(--soft);margin-bottom:8px}
+#say{font:400 16.5px/1.5 var(--serif);color:var(--ink);min-height:7.5em}
+.steps li>div{min-width:0}
+.steps .pred{display:block;font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.eq math{display:block;padding:3px 0;text-align:left}
+.eq .live b{font-weight:500;color:var(--ink)}
+.prose h3.label{margin-top:4px}
+.prose ul{margin:0 0 .9em 1.1em} .prose li{margin-bottom:.4em}
+@media (max-width:520px){ .seg .btn{padding:0 12px} .btn{padding:0 14px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="fep_surprise.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 1–4</span><span>Beginner</span><span>New edition</span></p>
+    <h1>The fish that <em>expects</em> its water</h1>
+    <p class="lede">This fish expects to be in water at 16&nbsp;°C. When the water feels wrong it can close the gap in two ways: change its belief, or swim until the water feels right. You control the pond. Press and hold in the water to pour.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A pond seen from the side, warm near the surface and cold near the bottom, with one fish."></canvas><p class="cap" id="cap">Press and hold in the water to pour. The dashed gold line is water at the fish’s preferred temperature.</p></div>
+      <div class="stage"><canvas id="trace" width="1280" height="380" role="img" aria-label="Scrolling traces of temperature, belief, free energy and surprise over the last 30 seconds."></canvas></div>
+
+      <div class="ctl" role="group" aria-labelledby="l-world">
+        <p class="label" id="l-world">The pond (yours to change)</p>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="What the pointer pours">
+            <button class="btn" id="mWarm" aria-pressed="false">Pointer pours warm</button>
+            <button class="btn" id="mCold" aria-pressed="true">Pointer pours cold</button>
+          </div>
+          <button class="btn" id="bCold">Pour cold on the fish</button>
+          <button class="btn" id="bWarm">Pour warm on the fish</button>
+          <button class="btn" id="bShade" aria-pressed="false">Shade over the fish</button>
+        </div>
+      </div>
+      <div class="ctl" role="group" aria-labelledby="l-fish">
+        <p class="label" id="l-fish">The fish (switches for the experiment)</p>
+        <div class="controls">
+          <button class="btn" id="bPerc" aria-pressed="true">Perception on</button>
+          <button class="btn" id="bAct" aria-pressed="true">Action on</button>
+        </div>
+        <div class="controls">
+          <div class="field"><label for="sPy"><span>Sensory precision Π<sub>y</sub></span> <output id="oPy" for="sPy">4</output></label>
+            <input type="range" id="sPy" min="-2" max="4" step="0.5" value="2" aria-describedby="hPy"><small id="hPy">How reliable the temperature sense is. The noise in the sense has variance 1/Π<sub>y</sub>, and the fish knows it.</small></div>
+          <div class="field"><label for="sPm"><span>Prior precision Π<sub>μ</sub></span> <output id="oPm" for="sPm">2</output></label>
+            <input type="range" id="sPm" min="-2" max="4" step="0.5" value="1" aria-describedby="hPm"><small id="hPm">How firmly the fish expects 16&nbsp;°C.</small></div>
+        </div>
+      </div>
+      <div class="ctl" role="group" aria-label="Display">
+        <div class="controls">
+          <button class="btn primary" id="bPlay">Pause</button>
+          <button class="btn" id="bReset">Reset the pond</button>
+          <button class="btn" id="bColour" aria-pressed="false">Temperature colours</button>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the fish senses and believes</h2>
+        <dl class="read">
+          <dt><i class="w"></i>Water at the fish, T<small>hidden from the fish</small></dt><dd id="rT">–</dd>
+          <dt><i class="g"></i>Sensation y = g(T) + noise</dt><dd id="rY">–</dd>
+          <dt><i class="b"></i>Belief μ</dt><dd id="rMu">–</dd>
+          <dt><i class="b"></i>Prediction g(μ)</dt><dd id="rG">–</dd>
+          <dt><i class="y"></i>Preferred η<small>a setting</small></dt><dd id="rEta">–</dd>
+          <dt class="rule" aria-hidden="true"></dt>
+          <dt><i class="a"></i>Sensory error ε<sub>y</sub> = y − g(μ)</dt><dd id="rEy">–</dd>
+          <dt><i class="a"></i>Prior error ε<sub>μ</sub> = μ − η</dt><dd id="rEm">–</dd>
+          <dt><i class="v"></i>Weighted Π<sub>y</sub>ε<sub>y</sub></dt><dd id="rXy">–</dd>
+          <dt><i class="v"></i>Weighted Π<sub>μ</sub>ε<sub>μ</sub></dt><dd id="rXm">–</dd>
+          <dt class="rule" aria-hidden="true"></dt>
+          <dt>Depth</dt><dd id="rZ">–</dd>
+          <dt>Speed<small>mean over the last half second</small></dt><dd id="rV">–</dd>
+        </dl>
+      </div>
+      <div class="panel"><h2>Free energy, in nats</h2>
+        <dl class="read">
+          <dt><i class="a"></i>Sensory term ½Π<sub>y</sub>ε<sub>y</sub>²</dt><dd id="rQy">–</dd>
+          <dt><i class="y"></i>Prior term ½Π<sub>μ</sub>ε<sub>μ</sub>²</dt><dd id="rQm">–</dd>
+          <dt>Precision terms</dt><dd id="rPt">–</dd>
+          <dt><i class="a"></i>Free energy F</dt><dd id="rF">–</dd>
+          <dt><i class="a"></i>Surprise −ln p(y)</dt><dd id="rS">–</dd>
+          <dt>F − surprise</dt><dd id="rGap">–</dd>
+        </dl>
+        <div class="meter split" aria-hidden="true"><i id="mQy"></i><i class="q2" id="mQm"></i></div>
+        <p class="meterkey">The two error terms, on a scale of 0 to <span id="mMax">4</span> nats: sensory (red), prior (gold).</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <div class="prose"><p>Before each step, say what you think will happen. Then press the button and watch the pond, the gauge at its right, and the traces below it.</p></div>
+    <ol class="steps">
+      <li><div><b>Watch the fish at rest.</b> A slow wave rocks the layer where warm water meets cold. The fish rides it, staying on the dashed gold line. Its error is small and wobbles with the noise in its sense.<span class="pred">Predict: how far apart will free energy and surprise be?</span><button class="btn" data-step="1">Set up a quiet pond</button></div></li>
+      <li><div><b>Pour cold water on the fish.</b> Three things happen, in order. The sensation drops, so the error jumps. The belief moves towards the sensation. Then the fish swims, and the error goes.<span class="pred">Predict: which way will it swim, and where will it stop?</span><button class="btn" data-step="2">Pour cold on the fish</button></div></li>
+      <li><div><b>Switch action off and pour again.</b> The fish can now only change its mind. Its belief shifts towards the cold, and free energy falls part of the way. The water is still not what it expects, so the error stays for as long as the water stays cold.<span class="pred">Predict: will free energy return to its resting value?</span><button class="btn" data-step="3">Action off, pour cold</button></div></li>
+      <li><div><b>Switch perception off instead.</b> The belief is now fixed at 16&nbsp;°C. All of the error drives the swimming, and free energy sits far above surprise until the fish arrives.<span class="pred">Predict: will the fish get back sooner or later than in step 2?</span><button class="btn" data-step="4">Perception off, pour cold</button></div></li>
+      <li><div><b>Make the sense unreliable, then reliable.</b> Precision sets how much an error counts. With low sensory precision the fish trusts its prior, barely revises its belief, and reacts late. With high precision it reacts at once.<span class="pred">Predict: with a noisy sense, how long before the fish moves?</span><button class="btn" data-step="5">Low precision, pour cold</button> <button class="btn" data-step="6">High precision, pour cold</button></div></li>
+      <li><div><b>Shade the surface.</b> Under the lily pads the water cools slowly from the top. The fish drifts to keep itself in water at 16&nbsp;°C, and no large error ever appears. Remove the shade and it drifts back.<span class="pred">Predict: will the fish move up, down or sideways?</span><button class="btn" data-step="7">Float lily pads over the fish</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The fish cannot read the water temperature directly. It has a sensation, and a model of how sensations are caused. Every number below is the model’s current value.</p>
+
+      <div class="eq"><span class="name">1 · The world makes a sensation</span>
+        <math display="block"><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>+</mo><mi>ω</mi></mrow></math>
+        <math display="block"><mrow><mi>g</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mi>r</mi><mspace width="0.2em"></mspace><mi>tanh</mi><mo>(</mo><mfrac><mrow><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>r</mi></msub></mrow><mi>s</mi></mfrac><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mfrac><mi>r</mi><mi>s</mi></mfrac><mspace width="0.2em"></mspace><msup><mi>sech</mi><mn>2</mn></msup><mo>(</mo><mfrac><mrow><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>r</mi></msub></mrow><mi>s</mi></mfrac><mo>)</mo></mrow></math>
+        <span class="live" id="e1"></span></div>
+      <p><i>T</i> is the temperature of the water at the fish. <i>g</i> is the response of its temperature sense, which flattens out at the extremes, as receptors do. <i>ω</i> is noise whose variance is 1/Π<sub>y</sub>; the number Π<sub>y</sub> is the <b>precision</b> of the sense, the inverse of its variance. The constants <i>r</i>&nbsp;=&nbsp;10, <i>T<sub>r</sub></i>&nbsp;=&nbsp;15&nbsp;°C and <i>s</i>&nbsp;=&nbsp;8&nbsp;°C are settings.</p>
+
+      <div class="eq"><span class="name">2 · Free energy of the fish’s belief</span>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Π</mi><mi>μ</mi></msub><msubsup><mi>ε</mi><mi>μ</mi><mn>2</mn></msubsup></mrow></math>
+        <math display="block"><mrow><mspace width="1.6em"></mspace><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><msub><mi>Π</mi><mi>y</mi></msub><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><msub><mi>Π</mi><mi>μ</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><msub><mi>Π</mi><mi>q</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>2</mn><mi>π</mi></mrow></math>
+        <math display="block"><mrow><msub><mi>ε</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mi>g</mi><mo>(</mo><mi>μ</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>ε</mi><mi>μ</mi></msub><mo>=</mo><mi>μ</mi><mo>−</mo><mi>η</mi></mrow></math>
+        <math display="block"><mrow><msub><mi>Π</mi><mi>q</mi></msub><mo>=</mo><msub><mi>Π</mi><mi>y</mi></msub><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>μ</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msub><mi>Π</mi><mi>μ</mi></msub></mrow></math>
+        <span class="live" id="e2"></span></div>
+      <p>The fish’s model says two things. Sensations come from the water temperature through <i>g</i>, with precision Π<sub>y</sub>. And the water it is in should be at <i>η</i>&nbsp;=&nbsp;16&nbsp;°C, with precision Π<sub>μ</sub>. Its belief about the water is a bell curve centred on <i>μ</i> with precision Π<sub>q</sub>; this is the Laplace approximation. The <b>sensory prediction error</b> ε<sub>y</sub> is the sensation minus the sensation the belief predicts. The <b>prior error</b> ε<sub>μ</sub> is the belief minus the preferred temperature. <b>Free energy</b> <i>F</i> adds the two squared errors, each weighted by its precision, to terms that depend only on the precisions.</p>
+
+      <div class="eq"><span class="name">3 · Perception: change the belief</span>
+        <math display="block"><mrow><mover><mi>μ</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>μ</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>μ</mi></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mspace width="1.6em"></mspace><mo>=</mo><msub><mi>κ</mi><mi>μ</mi></msub><mo>[</mo><msub><mi>Π</mi><mi>y</mi></msub><mspace width="0.15em"></mspace><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>μ</mi><mo>)</mo><mspace width="0.15em"></mspace><msub><mi>ε</mi><mi>y</mi></msub><mo>−</mo><msub><mi>Π</mi><mi>μ</mi></msub><mspace width="0.15em"></mspace><msub><mi>ε</mi><mi>μ</mi></msub><mo>]</mo></mrow></math>
+        <span class="live" id="e3"></span></div>
+      <p>The belief slides downhill on <i>F</i>. The sensory error pulls it towards what is felt; the prior error pulls it back towards what is expected. Each pull is weighted by its precision. The derivative is taken of the two error terms, with Π<sub>q</sub> held at its current value, which is the usual scheme. The rate κ<sub>μ</sub>&nbsp;=&nbsp;0.4 is a setting.</p>
+
+      <div class="eq"><span class="name">4 · Action: change the sensation</span>
+        <math display="block"><mrow><mover><mi mathvariant="bold">x</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>y</mi></mrow></mfrac><mfrac><mrow><mo>∂</mo><mi>y</mi></mrow><mrow><mo>∂</mo><mi mathvariant="bold">x</mi></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mspace width="1.6em"></mspace><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mspace width="0.15em"></mspace><msub><mi>Π</mi><mi>y</mi></msub><mspace width="0.15em"></mspace><msub><mi>ε</mi><mi>y</mi></msub><mspace width="0.15em"></mspace><msup><mi>g</mi><mo>′</mo></msup><mo>(</mo><mi>T</mi><mo>)</mo><mspace width="0.15em"></mspace><mo>∇</mo><mi>T</mi></mrow></math>
+        <span class="live" id="e4"></span></div>
+      <p>Swimming cannot change the belief. It can only change what is sensed, so action sees free energy through the sensation alone. The fish’s velocity points down the slope of <i>F</i>: towards warmer water when it feels colder than it predicts, and the reverse. It stops when ε<sub>y</sub> is zero. <i>∇T</i> is the local slope of temperature across the pond, in °C per metre, measured over 5&nbsp;cm. The gain κ<sub>a</sub>&nbsp;=&nbsp;0.0025 and a top speed of 0.5&nbsp;m/s are settings.</p>
+
+      <div class="eq"><span class="name">5 · Surprise, and why F stays on or above it</span>
+        <math display="block"><mrow><mo>−</mo><mi>ln</mi><mi>p</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mo>∫</mo><mi mathvariant="script">N</mi><mo>(</mo><mi>y</mi><mo>;</mo><mi>g</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>,</mo><msubsup><mi>Π</mi><mi>y</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>)</mo><mspace width="0.2em"></mspace><mi mathvariant="script">N</mi><mo>(</mo><mi>v</mi><mo>;</mo><mi>η</mi><mo>,</mo><msubsup><mi>Π</mi><mi>μ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>)</mo><mspace width="0.2em"></mspace><mi>d</mi><mi>v</mi></mrow></math>
+        <math display="block"><mrow><mi>F</mi><mspace width="0.4em"></mspace><mo>≳</mo><mspace width="0.4em"></mspace><mo>−</mo><mi>ln</mi><mi>p</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>
+        <span class="live" id="e5"></span></div>
+      <p><b>Surprise</b> is how improbable the sensation is under the fish’s whole model, whatever the water temperature <i>v</i> might be. Here it is found by adding up the integral numerically over 3,600 slices. Free energy is built to sit on or above surprise, and the gap between them measures how far the belief is from the best belief available. For a straight-line receptor that statement is exact. With the curved receptor used here, the Laplace form is an approximation: in the tests it fell below surprise by at most 0.05 nats while the fish was being disturbed and recovering, and by up to 0.17 nats at beliefs far from anything the fish reaches.</p>
+      <p>This is why the two switches do different things. Perception closes the gap between <i>F</i> and surprise. It cannot lower surprise itself, because it cannot change the sensation. Only action does that.</p>
+      <blockquote>“perception can minimize variational free energy by reducing the discrepancy between approximate and true posterior but cannot go further in minimizing surprise. The next step of surprise minimization entails changing the sensations one gathers by acting, which is where inference goes beyond perception and becomes active.”<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, p. 52</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The free energy principle describes a living thing as a system that keeps itself in the states it expects to occupy, which is the same as keeping the long-run surprise of its sensations low (Friston 2010). The equations here are the simplest continuous-time form of that idea: predictive coding under the Laplace approximation, as set out step by step by Bogacz (2017) and Buckley and colleagues (2017), and in chapter 4 of the textbook by Parr, Pezzulo and Friston (2022). Predictive coding as an account of perception goes back to Rao and Ballard (1999).</p>
+        <p>Letting action reduce the same prediction error, through a reflex that fulfils the predicted sensation, follows Friston and colleagues (2010) and Adams, Shipp and Friston (2013). Treating a preferred bodily state as a prior expectation that behaviour fulfils follows Pezzulo, Rigoli and Friston (2015).</p>
+        <p>Fish do choose their water temperature by swimming. Given a gradient, a fish settles in a narrow, species-typical band of temperature, its preferred temperature (Reynolds and Casterlin 1979).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates it. It is not evidence for it.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>The published schemes use generalised coordinates of motion, hierarchies of causes, and beliefs about how states change. This fish has one hidden cause, one sensation and no model of dynamics. Precisions are fixed by you and are not learned.</li>
+          <li>The fish is handed the local slope of its sensation, ∂y/∂x. A real fish has to find the slope by moving and comparing.</li>
+          <li>The fish’s model is calibrated: the precision it assumes for its sense is the true one. Moving the Π<sub>y</sub> slider changes both the noise and the fish’s trust in the sense.</li>
+          <li>Velocity follows the gradient directly, with a speed limit. There is no inertia, no energy cost and no other motive such as food or shelter. The swimming motion is drawn, not simulated.</li>
+          <li>The water only conducts heat. There is no buoyancy and no flow, so cold water poured near the surface does not sink. The mixing rate is set far higher than in a real pond so that a pour spreads in seconds, and the standing layers and their slow wave are imposed, not computed.</li>
+          <li>The preferred temperature of 16&nbsp;°C and the receptor curve are settings, not measurements from a species. The faint colour of poured water is drawn so that you can see it; the temperature colours are a false-colour overlay.</li>
+          <li>The earlier version of this page included a predator shadow and a narrator. Neither was computed from a stated model, so both have been left out.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i>, 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+      <li>Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning. <i>Journal of Mathematical Psychology</i>, 76, 198–211. <a href="https://doi.org/10.1016/j.jmp.2015.11.003">doi:10.1016/j.jmp.2015.11.003</a></li>
+      <li>Buckley, C. L., Kim, C. S., McGregor, S. &amp; Seth, A. K. (2017). The free energy principle for action and perception: a mathematical review. <i>Journal of Mathematical Psychology</i>, 81, 55–79. <a href="https://doi.org/10.1016/j.jmp.2017.09.004">doi:10.1016/j.jmp.2017.09.004</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 1–4. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K. J., Daunizeau, J., Kilner, J. &amp; Kiebel, S. J. (2010). Action and behavior: a free-energy formulation. <i>Biological Cybernetics</i>, 102, 227–260. <a href="https://doi.org/10.1007/s00422-010-0364-z">doi:10.1007/s00422-010-0364-z</a></li>
+      <li>Adams, R. A., Shipp, S. &amp; Friston, K. J. (2013). Predictions not commands: active inference in the motor system. <i>Brain Structure and Function</i>, 218, 611–643. <a href="https://doi.org/10.1007/s00429-012-0475-5">doi:10.1007/s00429-012-0475-5</a></li>
+      <li>Pezzulo, G., Rigoli, F. &amp; Friston, K. (2015). Active Inference, homeostatic regulation and adaptive behavioural control. <i>Progress in Neurobiology</i>, 134, 17–35. <a href="https://doi.org/10.1016/j.pneurobio.2015.09.001">doi:10.1016/j.pneurobio.2015.09.001</a></li>
+      <li>Rao, R. P. N. &amp; Ballard, D. H. (1999). Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects. <i>Nature Neuroscience</i>, 2, 79–87. <a href="https://doi.org/10.1038/4580">doi:10.1038/4580</a></li>
+      <li>Reynolds, W. W. &amp; Casterlin, M. E. (1979). Behavioral thermoregulation and the “final preferendum” paradigm. <i>American Zoologist</i>, 19, 211–224. <a href="https://doi.org/10.1093/icb/19.1.211">doi:10.1093/icb/19.1.211</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="fep_surprise.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* MODEL — a fish that keeps itself in the water it expects. No drawing, no DOM.
+
+   Continuous-time predictive coding with action, after Bogacz (2017), Buckley et al. (2017),
+   Friston (2010) and Parr, Pezzulo & Friston (2022, ch. 4.5).
+
+   WORLD (the generative process)
+     A pond in section, x across (0..W m), z down (0..D m).
+     T(x,z,t) = T0(x,z,t) + θ(x,z,t)
+       T0  standing stratification: warm above, cold below, a tanh thermocline whose depth is rocked
+           by a slow travelling wave (a setting; it only keeps the water at the fish from being still).
+       θ   the disturbance the visitor makes, on an NX×NZ grid of square cells.
+             ∂θ/∂t = κ_T ∇²θ − λ θ + pour + shade,   no flux through the walls.
+           pour : mixing towards the poured water's temperature, r·w(x,z)·(T_pour − T)
+           shade: lost solar heating, −S·exp(−z/ℓ) under the shaded stretch of surface.
+           Explicit finite volumes; fluxes are exchanged between neighbours, so diffusion conserves
+           Σθ to rounding, and the heat budget Σθ·dA = Q_pour + Q_shade + Q_exchange is exact.
+     Sensation: y = g(T at the fish) + ω,   ω an Ornstein–Uhlenbeck noise with variance 1/Π_y
+                and correlation time τ_ω.
+     Receptor:  g(T) = r·tanh((T − T_r)/s),   g′(T) = (r/s)·sech²((T − T_r)/s).
+                (a linear receptor g = (r/s)(T − T_r) is kept for the exact tests.)
+
+   FISH (the generative model), hidden cause v = temperature of the water it is in
+     p(y | v) = N(g(v), 1/Π_y)        p(v) = N(η, 1/Π_μ)
+     Belief q(v) = N(μ, 1/Π_q) with Π_q = Π_y g′(μ)² + Π_μ (the curvature of the energy at μ,
+     Gauss–Newton form; exact when g is linear).
+     Errors  ε_y = y − g(μ),  ε_μ = μ − η.
+     Energy  E(μ,y) = ½Π_y ε_y² + ½Π_μ ε_μ²                       (the two quadratic terms)
+     Free energy under the Laplace approximation (Buckley et al. 2017, their F = L(μ) − ½ln 2πΣ*):
+       F = E − ½ln Π_y − ½ln Π_μ + ½ln Π_q + ½ln 2π
+     Derivation: −ln p(y,μ) = E − ½lnΠ_y − ½lnΠ_μ + ln 2π.  For q = N(μ,Σ) and a quadratic expansion
+     of −ln p(y,v) about μ with curvature Π_q:  F = −ln p(y,μ) + ½ΣΠ_q − ½ln(2πeΣ); at Σ = 1/Π_q this
+     is −ln p(y,μ) + ½ln Π_q − ½ln 2π.  For linear g this is the exact variational free energy, so
+     F ≥ −ln p(y) with equality at the posterior mean.  Tested against quadrature.
+     Perception  dμ/dt = −κ_μ ∂E/∂μ = κ_μ [Π_y g′(μ) ε_y − Π_μ ε_μ]     (Π_q held at its current value)
+     Action      dx/dt = −κ_a ∂E/∂y · ∂y/∂x = −κ_a Π_y ε_y g′(T) ∇T,     speed capped at v_max.
+                 The fish is given the local slope of its sensation, ∂y/∂x = g′(T)∇T (a reflex arc).
+     Surprise    −ln p(y) = −ln ∫ N(y; g(v), 1/Π_y) N(v; η, 1/Π_μ) dv,   by the trapezium rule.
+*/
+var POND = (function () {
+  'use strict';
+  /* same generator as AIF.rng in simulations/kit/aif-core.js (mulberry32) */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const LN2PI = Math.log(2 * Math.PI);
+
+  const DEFAULTS = {
+    W: 3.6, D: 1.6, NX: 72, NZ: 32,            // pond size (m) and grid; cells are W/NX = D/NZ = 0.05 m
+    Ttop: 22, Tbot: 12, zc: 0.8, wth: 0.30,    // stratification: °C, thermocline depth and half-width (m)
+    waveA: 0.05, waveL: 3.6, waveP: 18,        // thermocline wave: amplitude (m), wavelength (m), period (s)
+    kappaT: 0.004, lambda: 0.02,               // effective diffusivity (m²/s) and heat exchange rate (1/s)
+    Twarm: 28, Tcold: 4, pourR: 0.14, pourRate: 7,   // poured water (°C), blob radius (m), mixing rate (1/s)
+    shadeS: 0.16, shadeL: 0.8, shadeHalf: 0.7, // shade: lost heating at the surface (°C/s), depth scale, half-width (m)
+    rMax: 10, Tref: 15, sRec: 8,               // receptor: g(T) = rMax·tanh((T − Tref)/sRec)
+    receptor: 'tanh',                          // 'tanh' on the page; 'linear' for exact tests
+    eta: 16,                                   // preferred temperature, the prior mean (°C)
+    PiY: 4, PiMu: 2,                           // sensory and prior precision
+    kMu: 0.4, kA: 0.0025, vMax: 0.5,            // perception rate, action gain, top speed (m/s)
+    tauN: 0.05,                                // correlation time of sensory noise (s)
+    dt: 1 / 120,                               // fixed internal step (s)
+    noise: true, perception: true, action: true, seed: 11
+  };
+
+  /* ── receptor ── */
+  function g(T, P) { return P.receptor === 'linear' ? (P.rMax / P.sRec) * (T - P.Tref) : P.rMax * Math.tanh((T - P.Tref) / P.sRec); }
+  function dg(T, P) { if (P.receptor === 'linear') return P.rMax / P.sRec; const c = Math.cosh((T - P.Tref) / P.sRec); return (P.rMax / P.sRec) / (c * c); }
+  /* inverse, used only to draw the sensation on a temperature scale */
+  function gInv(y, P) { if (P.receptor === 'linear') return P.Tref + y * P.sRec / P.rMax; const u = Math.max(-0.999999, Math.min(0.999999, y / P.rMax)); return P.Tref + P.sRec * Math.atanh(u); }
+
+  /* ── free energy and its gradients ── */
+  function errors(mu, y, P) { return { eY: y - g(mu, P), eMu: mu - P.eta }; }
+  function energy(mu, y, P) { const e = errors(mu, y, P); return 0.5 * P.PiY * e.eY * e.eY + 0.5 * P.PiMu * e.eMu * e.eMu; }
+  function beliefPrecision(mu, P) { const d = dg(mu, P); return P.PiY * d * d + P.PiMu; }
+  function freeEnergy(mu, y, P) {
+    const e = errors(mu, y, P), qY = 0.5 * P.PiY * e.eY * e.eY, qMu = 0.5 * P.PiMu * e.eMu * e.eMu, Pq = beliefPrecision(mu, P);
+    const precisionTerms = -0.5 * Math.log(P.PiY) - 0.5 * Math.log(P.PiMu) + 0.5 * Math.log(Pq) + 0.5 * LN2PI;
+    return { F: qY + qMu + precisionTerms, quadY: qY, quadMu: qMu, precisionTerms, Pq, eY: e.eY, eMu: e.eMu };
+  }
+  function dEdmu(mu, y, P) { const e = errors(mu, y, P); return -P.PiY * dg(mu, P) * e.eY + P.PiMu * e.eMu; }
+  function dEdy(mu, y, P) { return P.PiY * (y - g(mu, P)); }
+  /* exact posterior mean for a linear receptor y = a v + b + noise: (Π_y a (y − b) + Π_μ η)/(Π_y a² + Π_μ) */
+  function linearPosteriorMean(y, P) { const a = P.rMax / P.sRec, b = -a * P.Tref; return (P.PiY * a * (y - b) + P.PiMu * P.eta) / (P.PiY * a * a + P.PiMu); }
+
+  /* surprise −ln p(y): trapezium rule on v ∈ [−30, 60] °C, log-sum-exp for safety */
+  function surprise(y, P, n) {
+    n = n || 3600; const lo = -30, hi = 60, h = (hi - lo) / n; let m = -Infinity; const L = new Float64Array(n + 1);
+    for (let i = 0; i <= n; i++) { const v = lo + i * h, ey = y - g(v, P), ev = v - P.eta; const l = -0.5 * P.PiY * ey * ey - 0.5 * P.PiMu * ev * ev; L[i] = l; if (l > m) m = l; }
+    let s = 0; for (let i = 0; i <= n; i++) s += (i === 0 || i === n ? 0.5 : 1) * Math.exp(L[i] - m);
+    return -(m + Math.log(s * h) + 0.5 * Math.log(P.PiY) + 0.5 * Math.log(P.PiMu) - LN2PI);
+  }
+  /* exact variational free energy of a Gaussian belief N(mu, 1/Pq), by quadrature: E_q[−ln p(y,v)] − H[q].
+     Not shown on the page; used by the tests to measure how good the Laplace form is. */
+  function freeEnergyGaussian(mu, Pq, y, P, n) {
+    n = n || 801; const sd = 1 / Math.sqrt(Pq), h = 16 * sd / (n - 1); let s = 0, wsum = 0;
+    for (let i = 0; i < n; i++) { const u = -8 * sd + i * h, v = mu + u, w = Math.exp(-0.5 * Pq * u * u) * (i === 0 || i === n - 1 ? 0.5 : 1);
+      const ey = y - g(v, P), ev = v - P.eta; s += w * (0.5 * P.PiY * ey * ey + 0.5 * P.PiMu * ev * ev); wsum += w; }
+    const expE = s / wsum;
+    return expE - 0.5 * Math.log(P.PiY) - 0.5 * Math.log(P.PiMu) + LN2PI - 0.5 * (1 + LN2PI - Math.log(Pq));
+  }
+
+  /* ── the pond and the fish ── */
+  function create(opts) {
+    const P = Object.assign({}, DEFAULTS, opts || {});
+    const NX = P.NX, NZ = P.NZ, dx = P.W / NX, dA = dx * dx;
+    const th = new Float64Array(NX * NZ), tmp = new Float64Array(NX * NZ);
+    let rand = rng(P.seed), spare = null;
+    const gauss = () => { if (spare !== null) { const s = spare; spare = null; return s; } let u = 0; while (u < 1e-12) u = rand(); const r = Math.sqrt(-2 * Math.log(u)), a = 2 * Math.PI * rand(); spare = r * Math.sin(a); return r * Math.cos(a); };
+    const S = { t: 0, x: P.W * 0.5, z: P.zc, mu: P.eta, n: 0, y: 0, T: 0, vx: 0, vz: 0, gx: 0, gz: 0,
+      Qpour: 0, Qshade: 0, Qexch: 0, pours: [], shade: null };
+
+    function T0(x, z, t) { const k = 2 * Math.PI / P.waveL, w = 2 * Math.PI / P.waveP; const zi = P.zc + P.waveA * Math.sin(k * x - w * t); return P.Tbot + (P.Ttop - P.Tbot) * 0.5 * (1 - Math.tanh((z - zi) / P.wth)); }
+    /* bilinear interpolation of θ between cell centres (clamped at the walls) */
+    function theta(x, z) {
+      let fx = x / dx - 0.5, fz = z / dx - 0.5; fx = Math.max(0, Math.min(NX - 1, fx)); fz = Math.max(0, Math.min(NZ - 1, fz));
+      const i = Math.min(NX - 2, Math.floor(fx)), j = Math.min(NZ - 2, Math.floor(fz)), a = fx - i, b = fz - j, o = j * NX + i;
+      return (1 - a) * (1 - b) * th[o] + a * (1 - b) * th[o + 1] + (1 - a) * b * th[o + NX] + a * b * th[o + NX + 1];
+    }
+    function Tat(x, z) { return T0(x, z, S.t) + theta(x, z); }
+    /* local slope of temperature, by central difference over ± half a cell */
+    function gradT(x, z) { const h = dx * 0.5; return [(Tat(x + h, z) - Tat(x - h, z)) / (2 * h), (Tat(x, z + h) - Tat(x, z - h)) / (2 * h)]; }
+    function heat() { let s = 0; for (let i = 0; i < th.length; i++) s += th[i]; return s * dA; }
+
+    function diffuse(dt) {
+      const c = P.kappaT * dt / (dx * dx);
+      for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
+        const o = j * NX + i, v = th[o]; let f = 0;
+        if (i > 0) f += th[o - 1] - v; if (i < NX - 1) f += th[o + 1] - v;
+        if (j > 0) f += th[o - NX] - v; if (j < NZ - 1) f += th[o + NX] - v;
+        tmp[o] = v + c * f;
+      }
+      th.set(tmp);
+    }
+    function exchange(dt) { if (P.lambda <= 0) return; let s = 0; const k = P.lambda * dt; for (let i = 0; i < th.length; i++) { const d = -k * th[i]; th[i] += d; s += d; } S.Qexch += s * dA; }
+    function applyPour(p, dt) {
+      const R = P.pourR, r3 = 3 * R, i0 = Math.max(0, Math.floor((p.x - r3) / dx)), i1 = Math.min(NX - 1, Math.ceil((p.x + r3) / dx)),
+        j0 = Math.max(0, Math.floor((p.z - r3) / dx)), j1 = Math.min(NZ - 1, Math.ceil((p.z + r3) / dx)); let s = 0;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const cx = (i + 0.5) * dx, cz = (j + 0.5) * dx, r2 = (cx - p.x) * (cx - p.x) + (cz - p.z) * (cz - p.z), w = Math.exp(-r2 / (2 * R * R));
+        const Tc = T0(cx, cz, S.t) + th[j * NX + i], d = Math.min(1, P.pourRate * w * dt) * (p.temp - Tc); th[j * NX + i] += d; s += d;
+      }
+      S.Qpour += s * dA;
+    }
+    function applyShade(dt) {
+      const sh = S.shade; if (!sh) return; let s = 0;
+      for (let i = 0; i < NX; i++) { const cx = (i + 0.5) * dx; if (Math.abs(cx - sh.x) > P.shadeHalf) continue;
+        for (let j = 0; j < NZ; j++) { const d = -P.shadeS * Math.exp(-(j + 0.5) * dx / P.shadeL) * dt; th[j * NX + i] += d; s += d; } }
+      S.Qshade += s * dA;
+    }
+
+    function sense() { S.T = Tat(S.x, S.z); S.y = g(S.T, P) + S.n; }
+    function stepNoise(dt) {
+      if (!P.noise) { S.n = 0; return; }
+      const rho = Math.exp(-dt / P.tauN); S.n = S.n * rho + Math.sqrt((1 - rho * rho) / P.PiY) * gauss();
+    }
+    function step() {
+      const dt = P.dt;
+      /* world */
+      S.t += dt; diffuse(dt); exchange(dt);
+      for (let k = S.pours.length - 1; k >= 0; k--) { const p = S.pours[k]; applyPour(p, dt); if (p.left !== Infinity) { p.left -= dt; if (p.left <= 0) S.pours.splice(k, 1); } }
+      applyShade(dt);
+      /* sensation */
+      stepNoise(dt); sense();
+      /* both gradients are taken at the same state, then both updates are applied */
+      const dmu = P.perception ? -P.kMu * dEdmu(S.mu, S.y, P) : 0;
+      let vx = 0, vz = 0; const gr = gradT(S.x, S.z); S.gx = gr[0]; S.gz = gr[1];
+      if (P.action) {
+        const drive = -P.kA * dEdy(S.mu, S.y, P) * dg(S.T, P); vx = drive * gr[0]; vz = drive * gr[1];
+        const sp = Math.hypot(vx, vz); if (sp > P.vMax) { vx *= P.vMax / sp; vz *= P.vMax / sp; }
+      }
+      S.mu += dt * dmu;
+      const m = 0.12; let nx = S.x + dt * vx, nz = S.z + dt * vz;
+      if (nx < m) { nx = m; vx = 0; } if (nx > P.W - m) { nx = P.W - m; vx = 0; }
+      if (nz < m) { nz = m; vz = 0; } if (nz > P.D - m) { nz = P.D - m; vz = 0; }
+      S.x = nx; S.z = nz; S.vx = vx; S.vz = vz;
+    }
+    function advance(seconds) { const n = Math.round(seconds / P.dt); for (let i = 0; i < n; i++) step(); return n; }
+
+    /* everything the page shows, computed from the current state */
+    function read(withSurprise) {
+      const f = freeEnergy(S.mu, S.y, P), gm = g(S.mu, P);
+      const r = { t: S.t, x: S.x, z: S.z, T: S.T, y: S.y, yAsT: gInv(S.y, P), mu: S.mu, gmu: gm, dgmu: dg(S.mu, P), dgT: dg(S.T, P),
+        eY: f.eY, eMu: f.eMu, xiY: P.PiY * f.eY, xiMu: P.PiMu * f.eMu, quadY: f.quadY, quadMu: f.quadMu, precisionTerms: f.precisionTerms,
+        Pq: f.Pq, F: f.F, dmu: P.perception ? -P.kMu * dEdmu(S.mu, S.y, P) : 0, vx: S.vx, vz: S.vz, speed: Math.hypot(S.vx, S.vz), gx: S.gx, gz: S.gz,
+        PiY: P.PiY, PiMu: P.PiMu, eta: P.eta };
+      if (withSurprise !== false) { r.surprise = surprise(S.y, P); r.gap = r.F - r.surprise; }
+      return r;
+    }
+    function reset(seed) {
+      th.fill(0); S.t = 0; S.x = P.W * 0.5; S.mu = P.eta; S.n = 0; S.vx = S.vz = 0; S.Qpour = S.Qshade = S.Qexch = 0; S.pours.length = 0; S.shade = null;
+      if (seed !== undefined) P.seed = seed; rand = rng(P.seed); spare = null;
+      S.z = depthOf(P.eta, S.x); sense();
+    }
+    /* depth at which the undisturbed water has temperature Tq, at position x now (bisection) */
+    function depthOf(Tq, x) { let a = 0, b = P.D; for (let k = 0; k < 50; k++) { const m = 0.5 * (a + b); if (T0(x, m, S.t) > Tq) a = m; else b = m; } return 0.5 * (a + b); }
+
+    const api = {
+      P, S, th, NX, NZ, dx, dA, step, advance, read, reset, T0, Tat, theta, gradT, heat, depthOf, diffuse,
+      /* the visitor's hands on the world */
+      pourStart(x, z, temp) { const p = { x, z, temp, left: Infinity }; S.pours.push(p); return p; },
+      pourMove(p, x, z) { p.x = x; p.z = z; },
+      pourStop(p) { const k = S.pours.indexOf(p); if (k >= 0) S.pours.splice(k, 1); },
+      pourFor(x, z, temp, seconds) { S.pours.push({ x, z, temp, left: seconds }); },
+      setShade(x) { S.shade = (x === null || x === undefined) ? null : { x }; }
+    };
+    reset();
+    return api;
+  }
+
+  return { DEFAULTS, rng, g, dg, gInv, errors, energy, beliefPrecision, freeEnergy, dEdmu, dEdy, linearPosteriorMean, surprise, freeEnergyGaussian, create };
+})();
+if (typeof window !== 'undefined') window.POND = POND;
+if (typeof module !== 'undefined') module.exports = POND;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from POND (the model block). */
+(function () {
+  'use strict';
+  const M = window.POND, $ = id => document.getElementById(id);
+  const pond = M.create(), P = pond.P, S = pond.S;
+  const cv = $('view'), ctx = cv.getContext('2d'), tc = $('trace'), tx = tc.getContext('2d'), stageEl = $('stage');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { blue: '#8fc0ea', gold: '#e6c66a', acc: '#f08a68', green: '#8fd3b4', violet: '#b9a9e6', ink: '#f1eee9' };
+  const SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+  const MONO = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace';
+  const fmt = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace('-', '−');
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const dr = M.rng(4242);                       // decoration only (plants, pebbles, motes)
+  const rr = (a, b) => a + (b - a) * dr();
+
+  /* ── state of the view ── */
+  let playing = !reduce, pourTemp = P.Tcold, colours = false, quality = 2, visible = true, onScreen = true;
+  let pointerPour = null, pointerPos = null, scheduled = [];
+  let G = null;                                 // geometry
+  let back = null, snap = null, field = null, fieldCtx = null, fieldImg = null;
+  const vis = { x: S.x, z: S.z, vx: 0, vz: 0, sp: 0, dir: 1, turn: 1, pitch: 0, phase: 0, amp: 0, fin: 0, camX: 0 };
+  const TR = { n: 600, T: [], y: [], mu: [], F: [], s: [], fMax: 4, lo: 13, hi: 19 };   // 30 s at 20 Hz
+  let stepCount = 0, lastRead = pond.read();
+  const speedWin = [];                          // positions over the last half second
+  const ev = { phase: 'rest', t0: 0, z0: 0, x0: 0, peak: 0, since: 0, emaT: P.eta, emaE: 0 };
+
+  /* ── simulation stepping (fixed internal step) ── */
+  function sample() {
+    const r = pond.read(true); lastRead = r;
+    TR.T.push(r.T); TR.y.push(r.yAsT); TR.mu.push(r.mu); TR.F.push(r.F); TR.s.push(r.surprise);
+    if (TR.T.length > TR.n) { TR.T.shift(); TR.y.shift(); TR.mu.shift(); TR.F.shift(); TR.s.shift(); }
+  }
+  function runSteps(n) {
+    for (let i = 0; i < n; i++) {
+      for (let k = scheduled.length - 1; k >= 0; k--) if (S.t >= scheduled[k].t) { scheduled[k].fn(); scheduled.splice(k, 1); }
+      pond.step(); stepCount++;
+      ev.emaT += (S.T - ev.emaT) * 0.02; ev.emaE += ((S.y - M.g(S.mu, P)) - ev.emaE) * 0.03;
+      if (stepCount % 6 === 0) { sample(); speedWin.push([S.x, S.z]); if (speedWin.length > 11) speedWin.shift(); }
+    }
+  }
+  function meanSpeed() { if (speedWin.length < 2) return 0; const a = speedWin[0], b = speedWin[speedWin.length - 1]; return Math.hypot(b[0] - a[0], b[1] - a[1]) / ((speedWin.length - 1) * 6 * P.dt); }
+
+  /* ── geometry and static layers ── */
+  const DECO = { pebbles: [], plants: [], far: [], motes: [], shafts: [], reeds: [], pads: [] };
+  (function makeDeco() {
+    for (let i = 0; i < 230; i++) { const row = dr(); DECO.pebbles.push({ x: rr(-0.05, P.W + 0.05), row, r: rr(0.018, 0.05) * (0.6 + 0.9 * row), sq: rr(0.55, 0.85), hue: Math.floor(rr(0, 6)), lum: rr(-0.12, 0.12), rot: rr(-0.4, 0.4) }); }
+    DECO.pebbles.sort((a, b) => a.row - b.row);
+    const clumps = [[0.34, 7, 'r'], [0.95, 3, 'w'], [1.3, 4, 'r'], [2.38, 3, 'w'], [2.72, 6, 'r'], [3.3, 3, 'w']];
+    for (const [cx, n, kind] of clumps) for (let i = 0; i < n; i++) DECO.plants.push({ kind, x: cx + rr(-0.13, 0.13), h: kind === 'r' ? rr(0.35, 0.8) : rr(0.4, 0.72), ph: rr(0, 6.28), lean: rr(-0.16, 0.16), leaves: Math.floor(rr(7, 11)), tone: rr(0, 1), sp: rr(0.35, 0.7), w: rr(0.012, 0.022) });
+    DECO.plants.sort((a, b) => a.tone - b.tone);
+    for (let i = 0; i < 16; i++) DECO.far.push({ x: rr(0, P.W), h: rr(0.3, 0.9), w: rr(0.008, 0.018), ph: rr(0, 6.28), a: rr(0.07, 0.15) });
+    for (let i = 0; i < 54; i++) DECO.motes.push({ x: rr(0, P.W), z: rr(0.03, P.D), r: rr(0.5, 1.5), a: rr(0.10, 0.34), ph: rr(0, 6.28), sp: rr(0.004, 0.014) });
+    for (let i = 0; i < 8; i++) DECO.shafts.push({ x: rr(-0.2, P.W), w: rr(0.10, 0.34), a: rr(0.05, 0.12), ph: rr(0, 6.28), sp: rr(0.12, 0.3) });
+    for (let i = 0; i < 9; i++) DECO.reeds.push({ x: P.W - rr(0.56, 1.0), h: rr(0.16, 0.4), lean: rr(-0.05, 0.02), w: rr(0.006, 0.011), tone: dr() });
+    DECO.pads = [{ x: 0.36, w: 0.2 }, { x: 0.62, w: 0.15 }, { x: 0.13, w: 0.13 }];
+  })();
+
+  function layout() {
+    const cssW = Math.max(240, stageEl.clientWidth), narrow = cssW < 560;
+    const cssH = Math.round(narrow ? cssW * 1.14 : cssW * 0.625);
+    let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2); if (quality === 0) dpr = Math.min(dpr, 1);
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    let scale, air, bedH;
+    if (narrow) { const waterH = cssH * 0.735; scale = waterH / P.D; air = cssH * 0.105; bedH = cssH - air - waterH; }
+    else { scale = cssW / P.W; const rest = cssH - scale * P.D; air = rest * 0.4; bedH = rest - air; }
+    const gw = narrow ? 98 : 104;
+    G = { cssW, cssH, dpr, scale, air, bedH, narrow, gw, viewW: cssW / scale, worldPx: P.W * scale, bedY: air + P.D * scale };
+    vis.camX = clamp(S.x - G.viewW / 2, 0, Math.max(0, P.W - G.viewW));
+    const th = narrow ? 250 : 210; tc.width = Math.round(cssW * dpr); tc.height = Math.round(th * dpr); G.th = th;
+    buildBack();
+    if (!field) { field = document.createElement('canvas'); field.width = pond.NX + 2; field.height = pond.NZ + 2; fieldCtx = field.getContext('2d'); fieldImg = fieldCtx.createImageData(pond.NX + 2, pond.NZ + 2); }
+  }
+  const X = x => (x - vis.camX) * G.scale, Y = z => G.air + z * G.scale;
+
+  const PEB = [[118, 108, 96], [146, 132, 112], [96, 98, 100], [160, 142, 118], [84, 78, 72], [132, 124, 116]];
+  function buildBack() {
+    back = document.createElement('canvas'); back.width = Math.round(G.worldPx * G.dpr); back.height = Math.round(G.cssH * G.dpr);
+    const b = back.getContext('2d'); b.scale(G.dpr, G.dpr); const s = G.scale, W = G.worldPx, air = G.air, bedY = G.bedY, H = G.cssH;
+    /* air: pale sky and a soft far bank */
+    let g = b.createLinearGradient(0, 0, 0, air); g.addColorStop(0, '#dfe9e6'); g.addColorStop(1, '#b9cfc8'); b.fillStyle = g; b.fillRect(0, 0, W, air + 1);
+    b.fillStyle = 'rgba(112,140,120,.42)'; b.beginPath(); b.moveTo(0, air);
+    for (let i = 0; i <= 60; i++) { const x = W * i / 60; b.lineTo(x, air - air * (0.3 + 0.07 * Math.sin(i * 0.45) + 0.05 * Math.sin(i * 1.3 + 1) + 0.025 * Math.sin(i * 3.7))); }
+    b.lineTo(W, air); b.closePath(); b.fill();
+    b.fillStyle = 'rgba(64,92,78,.38)'; b.beginPath(); b.moveTo(0, air);
+    for (let i = 0; i <= 60; i++) { const x = W * i / 60; b.lineTo(x, air - air * (0.14 + 0.05 * Math.sin(i * 0.7 + 2) + 0.03 * Math.sin(i * 2.3))); }
+    b.lineTo(W, air); b.closePath(); b.fill();
+    /* water column: sunlit green-blue above, darker and bluer below */
+    g = b.createLinearGradient(0, air, 0, bedY + G.bedH * 0.4);
+    g.addColorStop(0, '#6fb3a6'); g.addColorStop(0.16, '#4a9990'); g.addColorStop(0.45, '#2a7479'); g.addColorStop(0.78, '#17525e'); g.addColorStop(1, '#0d3a47');
+    b.fillStyle = g; b.fillRect(0, air, W, H - air);
+    /* a soft glow where the sun enters */
+    g = b.createRadialGradient(W * 0.36, air, 0, W * 0.36, air, W * 0.5); g.addColorStop(0, 'rgba(214,240,214,.30)'); g.addColorStop(1, 'rgba(214,240,214,0)'); b.fillStyle = g; b.fillRect(0, air, W, H - air);
+    /* far plants, low contrast */
+    for (const f of DECO.far) { b.strokeStyle = 'rgba(18,58,54,' + f.a + ')'; b.lineWidth = f.w * s; b.lineCap = 'round'; b.beginPath(); const x0 = f.x * s; b.moveTo(x0, bedY + 4); b.bezierCurveTo(x0 + 6 * Math.sin(f.ph), bedY - f.h * s * 0.4, x0 - 8 * Math.cos(f.ph), bedY - f.h * s * 0.7, x0 + 10 * Math.sin(f.ph * 2), bedY - f.h * s); b.stroke(); }
+    /* bed: silt, then pebbles from back to front */
+    const bedTop = x => bedY + 3 * Math.sin(x / s * 3.1) + 2 * Math.sin(x / s * 7.3 + 1);
+    g = b.createLinearGradient(0, bedY - 4, 0, H); g.addColorStop(0, '#4b4a3c'); g.addColorStop(0.35, '#35362e'); g.addColorStop(1, '#14171a');
+    b.fillStyle = g; b.beginPath(); b.moveTo(0, H); for (let x = 0; x <= W; x += 6) b.lineTo(x, bedTop(x)); b.lineTo(W, H); b.closePath(); b.fill();
+    for (const p of DECO.pebbles) {
+      const px = p.x * s, py = bedY + 2 + p.row * (G.bedH - 6), r = p.r * s, c = PEB[p.hue], dim = 0.5 + 0.34 * (1 - p.row) + p.lum, depthDim = 1 - 0.5 * p.row;
+      const col = k => 'rgb(' + c.map(v => Math.round(clamp(v * dim * k * depthDim + 6, 0, 255))).join(',') + ')';
+      b.save(); b.translate(px, py); b.rotate(p.rot);
+      b.fillStyle = 'rgba(6,10,12,.45)'; b.beginPath(); b.ellipse(1, r * p.sq * 0.55, r * 1.05, r * p.sq * 0.6, 0, 0, 6.2832); b.fill();
+      const gg = b.createRadialGradient(-r * 0.35, -r * p.sq * 0.45, r * 0.05, 0, 0, r * 1.05); gg.addColorStop(0, col(1.5)); gg.addColorStop(0.55, col(1)); gg.addColorStop(1, col(0.5));
+      b.fillStyle = gg; b.beginPath(); b.ellipse(0, 0, r, r * p.sq, 0, 0, 6.2832); b.fill(); b.restore();
+    }
+    g = b.createLinearGradient(0, bedY, 0, H); g.addColorStop(0, 'rgba(8,30,38,.10)'); g.addColorStop(1, 'rgba(4,10,14,.62)'); b.fillStyle = g; b.fillRect(0, bedY - 2, W, H - bedY + 2);
+    /* reeds standing through the surface at the right bank */
+    for (const r of DECO.reeds) { const x0 = r.x * s, top = air - r.h * s; const gr = b.createLinearGradient(0, top, 0, bedY); gr.addColorStop(0, r.tone > 0.5 ? '#7d8f4e' : '#93984f'); gr.addColorStop(0.3, '#55713f'); gr.addColorStop(1, '#1f4034');
+      b.strokeStyle = gr; b.lineWidth = Math.max(1.2, r.w * s); b.lineCap = 'round'; b.beginPath(); b.moveTo(x0, bedY + 6); b.quadraticCurveTo(x0 + r.lean * s * 0.4, (top + bedY) / 2, x0 + r.lean * s, top); b.stroke(); }
+  }
+
+  /* ── colour of temperature ── */
+  const STOPS = [[4, 30, 52, 150], [10, 40, 118, 200], [14, 96, 200, 206], [16, 240, 234, 180], [19, 248, 190, 92], [23, 236, 122, 60], [28, 200, 48, 40]];
+  function tempRGB(T) { T = clamp(T, 4, 28); let k = 0; while (k < STOPS.length - 2 && T > STOPS[k + 1][0]) k++; const a = STOPS[k], b = STOPS[k + 1], u = (T - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+  let Tgrid = new Float32Array(pond.NX * pond.NZ);
+  function updateField() {
+    const NX = pond.NX, NZ = pond.NZ, d = fieldImg.data, th = pond.th, dx = pond.dx, W2 = NX + 2;
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const o = j * NX + i; Tgrid[o] = pond.T0((i + 0.5) * dx, (j + 0.5) * dx, S.t) + th[o]; }
+    for (let j = 0; j < NZ + 2; j++) for (let i = 0; i < W2; i++) {      /* one cell of padding, copied from the edge */
+      const o = clamp(j - 1, 0, NZ - 1) * NX + clamp(i - 1, 0, NX - 1), q = (j * W2 + i) * 4;
+      if (colours) { const c = tempRGB(Tgrid[o]); d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = 205; }
+      else { const v = th[o], a = Math.min(1, Math.abs(v) / 9); if (v > 0) { d[q] = 255; d[q + 1] = 196; d[q + 2] = 120; } else { d[q] = 176; d[q + 1] = 222; d[q + 2] = 255; } d[q + 3] = 96 * Math.pow(a, 0.8); }
+    }
+    fieldCtx.putImageData(fieldImg, 0, 0);
+  }
+  /* contour of T = η on the grid of cell centres (marching squares) */
+  function isoSegments() {
+    const NX = pond.NX, NZ = pond.NZ, dx = pond.dx, e = P.eta, segs = [];
+    const lerp = (a, b) => (e - a) / (b - a);
+    for (let j = 0; j < NZ - 1; j++) for (let i = 0; i < NX - 1; i++) {
+      const a = Tgrid[j * NX + i], b = Tgrid[j * NX + i + 1], c = Tgrid[(j + 1) * NX + i + 1], d = Tgrid[(j + 1) * NX + i];
+      const pts = [];
+      if ((a > e) !== (b > e)) pts.push([i + lerp(a, b), j]);
+      if ((b > e) !== (c > e)) pts.push([i + 1, j + lerp(b, c)]);
+      if ((d > e) !== (c > e)) pts.push([i + lerp(d, c), j + 1]);
+      if ((a > e) !== (d > e)) pts.push([i, j + lerp(a, d)]);
+      for (let k = 0; k + 1 < pts.length; k += 2) segs.push([(pts[k][0] + 0.5) * dx, (pts[k][1] + 0.5) * dx, (pts[k + 1][0] + 0.5) * dx, (pts[k + 1][1] + 0.5) * dx]);
+    }
+    return segs;
+  }
+
+  /* ── the fish (a perch, seen from the side) ── */
+  const PROF = [[0, 0.004, 0.004], [0.04, 0.042, 0.034], [0.12, 0.085, 0.07], [0.22, 0.118, 0.094], [0.34, 0.136, 0.108], [0.46, 0.128, 0.108], [0.58, 0.106, 0.096], [0.70, 0.08, 0.076], [0.82, 0.054, 0.052], [0.92, 0.038, 0.038], [1, 0.036, 0.036]];
+  function prof(s, k) { let i = 0; while (i < PROF.length - 2 && s > PROF[i + 1][0]) i++; const a = PROF[i], b = PROF[i + 1], u = clamp((s - a[0]) / (b[0] - a[0]), 0, 1), w = u * u * (3 - 2 * u); return a[k] + (b[k] - a[k]) * w; }
+  function drawFish(c, L, phase, amp, fin, t) {
+    /* local frame: nose at +x, back at −y. Swimming waves are sideways (towards and away from the viewer),
+       so from the side they show as foreshortening of the rear body and tail, which is what is drawn. */
+    const N = 22, xs = new Float64Array(N + 1), yaw = new Float64Array(N + 1), bodyL = 0.8 * L; let acc = 0;
+    for (let i = 0; i <= N; i++) { const s = i / N; yaw[i] = amp * (0.12 + 0.88 * s * s) * Math.sin(6.6 * s - phase); if (i > 0) acc += Math.cos((yaw[i] + yaw[i - 1]) / 2) / N; xs[i] = 0.44 * L - acc * bodyL; }
+    const xa = s => { const f = clamp(s, 0, 1) * N, i = Math.min(N - 1, Math.floor(f)); return xs[i] + (xs[i + 1] - xs[i]) * (f - i); };
+    const top = s => -prof(s, 1) * L, bot = s => prof(s, 2) * L;
+    const tailYaw = amp * Math.sin(6.6 - phase - 0.5), tc = Math.max(0.45, Math.cos(tailYaw * 1.25)), xt = xs[N];
+    const tone = 0.5 + 0.5 * Math.sin(6.6 - phase - 0.5);
+    /* caudal fin */
+    const cl = 0.2 * L * tc;
+    let g = c.createLinearGradient(xt, -0.1 * L, xt, 0.1 * L); g.addColorStop(0, 'rgba(98,108,78,.92)'); g.addColorStop(0.55, 'rgba(128,116,74,.92)'); g.addColorStop(1, 'rgba(188,104,52,.92)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(xt + 0.02 * L, -0.034 * L); c.quadraticCurveTo(xt - cl * 0.5, -0.06 * L, xt - cl, -0.105 * L);
+    c.quadraticCurveTo(xt - cl * 0.74, -0.03 * L, xt - cl * 0.7, 0); c.quadraticCurveTo(xt - cl * 0.74, 0.03 * L, xt - cl, 0.105 * L); c.quadraticCurveTo(xt - cl * 0.5, 0.06 * L, xt + 0.02 * L, 0.034 * L); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(40,44,30,.35)'; c.lineWidth = Math.max(0.4, L * 0.006);
+    c.beginPath(); for (let k = -4; k <= 4; k++) { const u = k / 4; c.moveTo(xt, u * 0.03 * L); c.lineTo(xt - cl * (0.72 + 0.26 * Math.abs(u)), u * 0.1 * L); } c.stroke();
+    /* dorsal fins */
+    const fan = (s0, s1, h, n, fill, peak, spiny) => {
+      c.fillStyle = fill; c.beginPath(); c.moveTo(xa(s0), top(s0) + 1);
+      const tips = []; for (let k = 0; k <= n; k++) { const u = k / n, s = s0 + (s1 - s0) * u; const hh = h * L * Math.pow(Math.sin(Math.PI * Math.pow(u, peak) * 0.94 + 0.12), 0.8) * (0.9 + 0.1 * Math.sin(t * 1.3 + k)); tips.push([xa(s) - hh * 0.35, top(s) - hh, xa(s), top(s)]); }
+      for (const p of tips) c.lineTo(p[0], p[1]);
+      c.lineTo(xa(s1), top(s1) + 1); for (let k = n; k >= 0; k--) { const s = s0 + (s1 - s0) * k / n; c.lineTo(xa(s), top(s) + 1.2); } c.closePath(); c.fill();
+      c.strokeStyle = spiny ? 'rgba(36,40,28,.6)' : 'rgba(46,48,32,.35)'; c.lineWidth = Math.max(0.4, L * (spiny ? 0.008 : 0.005)); c.beginPath(); for (const p of tips) { c.moveTo(p[2], p[3]); c.lineTo(p[0], p[1]); } c.stroke();
+      return tips;
+    };
+    const d1 = fan(0.25, 0.55, 0.115, 9, 'rgba(104,112,88,.86)', 0.62, true);
+    c.fillStyle = 'rgba(22,26,20,.6)'; c.beginPath(); c.ellipse((d1[8][0] + d1[8][2]) / 2 + 0.01 * L, (d1[8][1] + d1[8][3]) / 2 + 0.008 * L, 0.02 * L, 0.014 * L, -0.5, 0, 6.2832); c.fill();
+    fan(0.58, 0.78, 0.085, 8, 'rgba(136,134,92,.8)', 0.7, false);
+    /* anal and pelvic fins (orange-red in perch) */
+    const low = (s0, s1, len, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(xa(s0), bot(s0) - 1.5); c.quadraticCurveTo(xa(s0) - len * L * 0.25, bot(s0) + len * L * 0.9, xa(s0) - len * L * 0.75, bot(s0) + len * L); c.quadraticCurveTo(xa(s1) - len * L * 0.3, bot(s1) + len * L * 0.55, xa(s1), bot(s1) - 1.5); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,40,16,.4)'; c.lineWidth = Math.max(0.4, L * 0.005); c.beginPath(); for (let k = 1; k < 5; k++) { const u = k / 5; c.moveTo(xa(s0 + (s1 - s0) * u), bot(s0 + (s1 - s0) * u) - 1); c.lineTo(xa(s0) - len * L * (0.75 - 0.4 * u), bot(s0) + len * L * (1 - 0.42 * u)); } c.stroke(); };
+    low(0.64, 0.78, 0.085, 'rgba(206,96,44,.92)'); low(0.33, 0.43, 0.1, 'rgba(214,104,48,.92)');
+    /* body */
+    const body = new Path2D(), ring = [];
+    for (let i = 0; i <= N; i++) ring.push([xa(i / N), top(i / N)]);
+    for (let i = N; i >= 1; i--) ring.push([xa(i / N), bot(i / N)]);
+    const R = ring.length; body.moveTo((ring[R - 1][0] + ring[0][0]) / 2, (ring[R - 1][1] + ring[0][1]) / 2);
+    for (let i = 0; i < R; i++) { const q = ring[i], nx = ring[(i + 1) % R]; body.quadraticCurveTo(q[0], q[1], (q[0] + nx[0]) / 2, (q[1] + nx[1]) / 2); }
+    body.closePath();
+    g = c.createLinearGradient(0, -0.14 * L, 0, 0.11 * L); g.addColorStop(0, '#34422a'); g.addColorStop(0.3, '#6c7c44'); g.addColorStop(0.55, '#a4a766'); g.addColorStop(0.8, '#d6d0a6'); g.addColorStop(1, '#efe9d2');
+    c.fillStyle = g; c.fill(body);
+    c.save(); c.clip(body);
+    /* dark bars, tapering down the flank */
+    for (let k = 0; k < 7; k++) { const s = 0.2 + k * 0.105, x = xa(s), w = (0.034 - 0.002 * k) * L, t0 = top(s), len = (prof(s, 1) + prof(s, 2)) * L * (0.74 - 0.03 * k);
+      const bg = c.createLinearGradient(0, t0, 0, t0 + len); bg.addColorStop(0, 'rgba(24,32,20,.72)'); bg.addColorStop(0.6, 'rgba(24,32,20,.45)'); bg.addColorStop(1, 'rgba(24,32,20,0)');
+      c.fillStyle = bg; c.beginPath(); c.moveTo(x + w, t0 - 2); c.lineTo(x - w, t0 - 2); c.quadraticCurveTo(x - w * 0.9, t0 + len * 0.6, x - w * 0.35, t0 + len); c.quadraticCurveTo(x + w * 0.7, t0 + len * 0.6, x + w, t0 - 2); c.fill(); }
+    /* scales: a faint lattice */
+    if (L > 44) { c.strokeStyle = 'rgba(20,30,18,.10)'; c.lineWidth = 0.5; c.beginPath(); const st = Math.max(3, L * 0.035); for (let x = xs[N]; x < xa(0.2); x += st) for (let y = -0.11 * L, r = 0; y < 0.08 * L; y += st * 0.8, r++) { const ox = (r % 2) * st * 0.5; c.moveTo(x + ox + st * 0.5, y); c.arc(x + ox, y, st * 0.5, 0, 1.3); } c.stroke(); }
+    /* light from above, and the sideways swing of the tail read as a change of tone */
+    g = c.createLinearGradient(0, -0.14 * L, 0, 0.02 * L); g.addColorStop(0, 'rgba(210,235,215,.34)'); g.addColorStop(0.35, 'rgba(210,235,215,.08)'); g.addColorStop(1, 'rgba(210,235,215,0)'); c.fillStyle = g; c.fillRect(-L, -L, 2 * L, 2 * L);
+    g = c.createLinearGradient(xt, 0, xa(0.45), 0); g.addColorStop(0, 'rgba(255,255,240,' + (0.22 * tone * Math.min(1, amp * 2.2)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,255,240,0)'); c.fillStyle = g; c.fillRect(-L, -L, 2 * L, 2 * L);
+    g = c.createLinearGradient(xt, 0, xa(0.45), 0); g.addColorStop(0, 'rgba(0,10,10,' + (0.26 * (1 - tone) * Math.min(1, amp * 2.2)).toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,10,10,0)'); c.fillStyle = g; c.fillRect(-L, -L, 2 * L, 2 * L);
+    g = c.createRadialGradient(xa(0.36), -0.03 * L, 0, xa(0.36), -0.03 * L, 0.3 * L); g.addColorStop(0, 'rgba(255,255,235,.20)'); g.addColorStop(1, 'rgba(255,255,235,0)'); c.fillStyle = g; c.fillRect(-L, -L, 2 * L, 2 * L);
+    /* head: darker crown, gill cover */
+    g = c.createLinearGradient(xa(0), 0, xa(0.22), 0); g.addColorStop(0, 'rgba(40,50,30,.42)'); g.addColorStop(1, 'rgba(40,50,30,0)'); c.fillStyle = g; c.fillRect(xa(0.24), -L, L, L);
+    c.restore();
+    c.strokeStyle = 'rgba(30,38,24,.55)'; c.lineWidth = Math.max(0.6, L * 0.009); c.beginPath(); c.moveTo(xa(0.2), top(0.2) * 0.72); c.quadraticCurveTo(xa(0.265), 0.005 * L, xa(0.215), bot(0.215) * 0.86); c.stroke();
+    c.strokeStyle = 'rgba(30,38,24,.3)'; c.lineWidth = Math.max(0.5, L * 0.006); c.beginPath(); c.moveTo(xa(0.135), top(0.135) * 0.5); c.quadraticCurveTo(xa(0.17), 0.01 * L, xa(0.15), bot(0.15) * 0.7); c.stroke();
+    /* lateral line */
+    c.strokeStyle = 'rgba(34,40,26,.42)'; c.lineWidth = Math.max(0.5, L * 0.006); c.beginPath(); c.moveTo(xa(0.22), -0.045 * L); c.bezierCurveTo(xa(0.4), -0.07 * L, xa(0.7), -0.02 * L, xa(1), -0.002 * L); c.stroke();
+    /* outline, very soft */
+    c.strokeStyle = 'rgba(16,24,18,.38)'; c.lineWidth = Math.max(0.5, L * 0.007); c.stroke(body);
+    /* mouth and eye */
+    c.strokeStyle = 'rgba(24,28,18,.7)'; c.lineWidth = Math.max(0.6, L * 0.008); c.beginPath(); c.moveTo(xa(0) - 0.002 * L, 0.006 * L); c.quadraticCurveTo(xa(0.035), 0.022 * L, xa(0.075), 0.03 * L); c.stroke();
+    const ex = xa(0.105), ey = -0.03 * L, er = 0.027 * L;
+    c.fillStyle = '#1b1a12'; c.beginPath(); c.arc(ex, ey, er * 1.12, 0, 6.2832); c.fill();
+    g = c.createRadialGradient(ex, ey, er * 0.3, ex, ey, er); g.addColorStop(0, '#f1c45a'); g.addColorStop(1, '#b9792a'); c.fillStyle = g; c.beginPath(); c.arc(ex, ey, er, 0, 6.2832); c.fill();
+    c.fillStyle = '#0c0c0a'; c.beginPath(); c.arc(ex + er * 0.08, ey, er * 0.56, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(ex - er * 0.25, ey - er * 0.3, er * 0.17, 0, 6.2832); c.fill();
+    /* pectoral fin, sculling */
+    c.save(); c.translate(xa(0.255), 0.035 * L); c.rotate(0.5 + 0.38 * Math.sin(fin)); const pl = 0.13 * L;
+    c.fillStyle = 'rgba(226,206,150,.5)'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-pl * 0.5, -pl * 0.34, -pl, -pl * 0.16); c.quadraticCurveTo(-pl * 1.02, pl * 0.2, -pl * 0.6, pl * 0.3); c.quadraticCurveTo(-pl * 0.2, pl * 0.2, 0, 0); c.fill();
+    c.strokeStyle = 'rgba(120,96,50,.45)'; c.lineWidth = Math.max(0.4, L * 0.005); c.beginPath(); for (let k = 0; k < 5; k++) { c.moveTo(0, 0); c.lineTo(-pl * (0.95 - 0.08 * k), pl * (-0.14 + 0.1 * k)); } c.stroke(); c.restore();
+  }
+
+  /* ── drawing the stage ── */
+  function label(c, text, x, y, col, align, size) { c.font = '500 ' + (size || 11) + 'px ' + SANS; c.textAlign = align || 'left'; c.textBaseline = 'middle'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,14,18,.7)'; c.lineJoin = 'round'; c.strokeText(text, x, y); c.fillStyle = col; c.fillText(text, x, y); }
+
+  function draw(tNow, dtFrame) {
+    const c = ctx, s = G.scale, t = tNow, air = G.air, bedY = G.bedY, cssW = G.cssW, cssH = G.cssH;
+    /* camera (narrow screens show a window that follows the fish) */
+    const camT = clamp(vis.x - G.viewW / 2, 0, Math.max(0, P.W - G.viewW)); vis.camX += (camT - vis.camX) * Math.min(1, dtFrame * 2.5);
+    c.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
+    c.drawImage(back, Math.round(vis.camX * s * G.dpr), 0, Math.round(cssW * G.dpr), back.height, 0, 0, cssW, cssH);
+    const shade = S.shade;
+    /* light shafts */
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (const f of DECO.shafts) {
+      const wx = f.x + 0.12 * Math.sin(t * f.sp + f.ph), x0 = X(wx), w = f.w * s * (0.8 + 0.2 * Math.sin(t * f.sp * 1.7 + f.ph)), sl = 0.42 * P.D * s;
+      let a = f.a * (0.75 + 0.25 * Math.sin(t * 0.4 + f.ph * 2)); if (shade && Math.abs(wx + f.w / 2 - shade.x) < P.shadeHalf) a *= 0.12;
+      const g = c.createLinearGradient(0, air, 0, bedY + 10); g.addColorStop(0, 'rgba(226,250,220,' + a.toFixed(3) + ')'); g.addColorStop(0.7, 'rgba(200,240,220,' + (a * 0.28).toFixed(3) + ')'); g.addColorStop(1, 'rgba(200,240,220,0)');
+      c.fillStyle = g; c.beginPath(); c.moveTo(x0, air); c.lineTo(x0 + w, air); c.lineTo(x0 + w * 1.5 + sl, bedY + 10); c.lineTo(x0 + sl - w * 0.3, bedY + 10); c.closePath(); c.fill();
+    }
+    c.restore();
+    /* shadow under the lily pads */
+    if (shade) { const x0 = X(shade.x - P.shadeHalf), x1 = X(shade.x + P.shadeHalf); const g = c.createLinearGradient(0, air, 0, bedY); g.addColorStop(0, 'rgba(4,22,28,.50)'); g.addColorStop(1, 'rgba(4,22,28,.16)');
+      c.fillStyle = g; c.beginPath(); c.moveTo(x0, air); c.lineTo(x1, air); c.lineTo(x1 + 0.3 * s, bedY + 8); c.lineTo(x0 + 0.3 * s, bedY + 8); c.closePath(); c.fill(); }
+    /* rooted plants, swaying */
+    for (const p of DECO.plants) if (p.tone <= 0.8) drawPlant(c, p, t, s, bedY, 1);
+    /* lily stems */
+    for (const pad of DECO.pads) { c.strokeStyle = 'rgba(52,92,60,.75)'; c.lineWidth = Math.max(1, 0.006 * s); c.beginPath(); c.moveTo(X(pad.x), air + 1); c.bezierCurveTo(X(pad.x + 0.12 + 0.03 * Math.sin(t * 0.5 + pad.x)), air + 0.5 * s, X(pad.x - 0.1), air + 1.1 * s, X(0.3 + pad.x * 0.2), bedY + 4); c.stroke(); }
+    /* motes */
+    c.fillStyle = '#eaf6e8'; for (const m of DECO.motes) { const mx = (m.x + t * m.sp + 0.03 * Math.sin(t * 0.3 + m.ph)) % P.W, mz = m.z + 0.02 * Math.sin(t * 0.23 + m.ph * 3); const px = X(mx); if (px < -4 || px > cssW + 4) continue; c.globalAlpha = m.a * (0.7 + 0.3 * Math.sin(t * 0.8 + m.ph)); c.beginPath(); c.arc(px, Y(mz), m.r, 0, 6.2832); c.fill(); } c.globalAlpha = 1;
+    /* the thermocline: refraction shimmer, by sliding thin strips of the picture sideways */
+    if (quality >= 1 && !colours) {
+      const yc = Y(P.zc), half = P.wth * 1.5 * s, sh = 3, segW = 110, d = G.dpr;
+      if (!snap || snap.width !== cv.width) { snap = document.createElement('canvas'); snap.width = cv.width; } const bandH = Math.ceil((2 * half + sh) * d); if (snap.height !== bandH) snap.height = bandH;
+      const sy0 = Math.round((yc - half) * d); snap.getContext('2d').drawImage(cv, 0, sy0, cv.width, bandH, 0, 0, cv.width, bandH);
+      for (let yy = yc - half; yy < yc + half; yy += sh) {
+        const u = (yy - yc) / (P.wth * s), env = 1 / Math.pow(Math.cosh(u * 1.3), 2);
+        for (let xx = 0, k = 0; xx < cssW; xx += segW, k++) {
+          const off = env * 1.25 * Math.sin(yy * 0.21 + t * 1.7 + k * 1.3 + 0.8 * Math.sin(yy * 0.07 - t * 0.9 + k));
+          if (Math.abs(off) < 0.2) continue;
+          c.drawImage(snap, Math.round(xx * d), Math.round(yy * d) - sy0, Math.round(segW * d), Math.round(sh * d), xx + off, yy, segW, sh);
+        }
+      }
+      c.save(); c.globalCompositeOperation = 'lighter'; c.lineWidth = 1;
+      for (let k = 0; k < 5; k++) { c.strokeStyle = 'rgba(214,240,226,' + (0.035 + 0.015 * Math.sin(t * 0.7 + k)).toFixed(3) + ')'; c.beginPath(); for (let px = 0; px <= cssW; px += 8) { const wx = vis.camX + px / s; const zi = P.zc + P.waveA * Math.sin(2 * Math.PI * wx / P.waveL - 2 * Math.PI * S.t / P.waveP) + (k - 2) * 0.05 + 0.012 * Math.sin(wx * 9 + t * 1.1 + k * 2); if (px === 0) c.moveTo(px, Y(zi)); else c.lineTo(px, Y(zi)); } c.stroke(); }
+      c.restore();
+    }
+    /* temperature: faint tint of what was poured, or the false-colour overlay */
+    updateField();
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.beginPath(); c.rect(0, air, cssW, P.D * s); c.clip();
+    c.drawImage(field, X(-pond.dx * 0.5), Y(-pond.dx * 0.5), (P.W + pond.dx) * s, (P.D + pond.dx) * s); c.restore();
+    /* water at the preferred temperature */
+    const segs = isoSegments(); c.save(); c.strokeStyle = colours ? '#16150f' : C.gold; c.globalAlpha = 0.85; c.lineWidth = 1.3; c.setLineDash([7, 5]); c.lineDashOffset = 0; c.beginPath();
+    let lab = null; for (const q of segs) { c.moveTo(X(q[0]), Y(q[1])); c.lineTo(X(q[2]), Y(q[3])); const px = X(q[0]); if (px > 14 && px < 40 && (!lab || q[1] > lab[1])) lab = [px, Y(q[1])]; }
+    c.stroke(); c.restore();
+    if (lab) label(c, 'water at η = ' + fmt(P.eta, 0) + ' °C', 14, lab[1] - 11, C.gold, 'left', 11);
+    /* bed caustics */
+    if (quality >= 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.beginPath(); c.rect(0, bedY - 4, cssW, G.bedH + 4); c.clip();
+      for (let k = 0; k < 7; k++) { c.strokeStyle = 'rgba(190,240,210,' + (0.05 + 0.02 * Math.sin(t + k)).toFixed(3) + ')'; c.lineWidth = 2 + (k % 3) * 1.5; c.beginPath(); for (let px = -10; px <= cssW + 10; px += 10) { const wx = vis.camX + px / s; const y = bedY + 6 + k * (G.bedH / 7.5) + 5 * Math.sin(wx * 6 + t * 0.9 + k * 1.7) + 3 * Math.sin(wx * 13 - t * 1.3 + k); if (px === -10) c.moveTo(px, y); else c.lineTo(px, y); } c.stroke(); }
+      c.restore(); }
+    /* the fish */
+    const L = 0.42 * s, fx = X(vis.x), fy = Y(vis.z);
+    c.save(); c.translate(fx, fy); c.scale(vis.turn, 1); c.rotate(vis.pitch); drawFish(c, L, vis.phase, vis.amp, vis.fin, t); c.restore();
+    /* where action is taking it */
+    const svx = vis.vx, svz = vis.vz, sp = Math.hypot(svx, svz);
+    if (sp > 0.035 && P.action) { const len = Math.min(0.5 * s, 14 + sp * s * 0.7), ux = svx / sp, uz = svz / sp, ax = fx + ux * (L * 0.62), ay = fy + uz * (L * 0.62), bx = ax + ux * len, by = ay + uz * len;
+      c.strokeStyle = C.acc; c.fillStyle = C.acc; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.beginPath(); c.moveTo(bx + ux * 7, by + uz * 7); c.lineTo(bx - uz * 4, by + ux * 4); c.lineTo(bx + uz * 4, by - ux * 4); c.closePath(); c.fill();
+      label(c, 'action', bx + ux * 12 + (Math.abs(ux) < 0.5 ? 8 : 0), by + uz * 12, C.acc, Math.abs(ux) < 0.5 ? 'left' : (ux > 0 ? 'left' : 'right'), 10.5); }
+    /* front plants */
+    for (const p of DECO.plants) if (p.tone > 0.8) drawPlant(c, p, t + 2, s, bedY + 10, 1.3);
+    /* surface: bright moving line, pads and their shade raft */
+    c.save(); const g2 = c.createLinearGradient(0, air - 2, 0, air + 16); g2.addColorStop(0, 'rgba(236,250,240,.75)'); g2.addColorStop(0.25, 'rgba(200,236,220,.28)'); g2.addColorStop(1, 'rgba(200,236,220,0)'); c.fillStyle = g2;
+    c.beginPath(); c.moveTo(0, air + 16); for (let px = 0; px <= cssW; px += 6) { const wx = vis.camX + px / s; c.lineTo(px, air - 1 + 1.3 * Math.sin(wx * 9 + t * 1.4) + 0.8 * Math.sin(wx * 21 - t * 2.1)); } c.lineTo(cssW, air + 16); c.closePath(); c.fill(); c.restore();
+    const padAt = (wx, w, k) => { const px = X(wx), py = air - 0.5 + 1.0 * Math.sin(wx * 9 + t * 1.4), ww = w * s; c.fillStyle = 'rgba(12,40,30,.5)'; c.beginPath(); c.ellipse(px, py + 2.5, ww / 2, 2.4, 0, 0, 6.2832); c.fill();
+      const pg = c.createLinearGradient(px - ww / 2, 0, px + ww / 2, 0); pg.addColorStop(0, '#3f6f3a'); pg.addColorStop(0.5, '#6f9a4c'); pg.addColorStop(1, '#3a6836'); c.fillStyle = pg; c.beginPath(); c.ellipse(px, py, ww / 2, Math.max(1.6, ww * 0.045), 0, 0, 6.2832); c.fill();
+      if (k) { c.fillStyle = '#f4f1e6'; for (let q = -2; q <= 2; q++) { c.beginPath(); c.ellipse(px + q * 2.6, py - 5 - (2 - Math.abs(q)) * 1.2, 2.2, 5, q * 0.32, 0, 6.2832); c.fill(); } c.fillStyle = '#e6c04e'; c.beginPath(); c.arc(px, py - 4, 1.8, 0, 6.2832); c.fill(); } };
+    DECO.pads.forEach((p, i) => padAt(p.x, p.w, i === 0));
+    if (shade) { for (let k = 0; k < 7; k++) padAt(shade.x - P.shadeHalf + (k + 0.5) * (2 * P.shadeHalf / 7), 2 * P.shadeHalf / 7 * 0.92, k === 4); label(c, 'lily pads: shade', X(shade.x), air - 16, C.ink, 'center', 10.5); }
+    /* the pour */
+    if (pointerPos && pointerPour) { const warm = pointerPour.temp > 16, col = warm ? '#ffcf8a' : '#bfe4ff'; c.strokeStyle = col; c.lineWidth = 1.2; c.setLineDash([3, 3]); c.beginPath(); c.arc(X(pointerPour.x), Y(pointerPour.z), P.pourR * 1.6 * s, 0, 6.2832); c.stroke(); c.setLineDash([]);
+      label(c, (warm ? 'warm ' : 'cold ') + fmt(pointerPour.temp, 0) + ' °C', X(pointerPour.x), Y(pointerPour.z) - P.pourR * 1.6 * s - 10, col, 'center', 10.5); }
+    drawGauge(c);
+  }
+
+  function drawPlant(c, p, t, s, baseY, k) {
+    const x0 = X(p.x); if (x0 < -90 || x0 > G.cssW + 90) return; const h = p.h * s * k, sway = Math.sin(t * p.sp + p.ph), dark = k > 1;
+    const pt = u => { const bend = (p.lean * s + sway * 0.06 * s) * u * u + 0.014 * s * Math.sin(u * 4 + t * p.sp * 1.3 + p.ph) * u; return [x0 + bend * k, baseY - h * u]; };
+    const lum = dark ? 0.42 : 0.62 + 0.5 * p.tone;
+    if (p.kind === 'r') {            /* ribbon grass: one long tapering blade */
+      const w = p.w * s * k, n = 9, L = [], R = [];
+      for (let i = 0; i <= n; i++) { const u = i / n, q = pt(u), ww = w * (1 - 0.85 * u * u) * 0.5; L.push([q[0] - ww, q[1]]); R.push([q[0] + ww, q[1]]); }
+      const g = c.createLinearGradient(0, baseY, 0, baseY - h); g.addColorStop(0, 'rgba(' + Math.round(22 * lum) + ',' + Math.round(64 * lum) + ',' + Math.round(44 * lum) + ',.95)'); g.addColorStop(1, 'rgba(' + Math.round(96 * lum) + ',' + Math.round(150 * lum) + ',' + Math.round(84 * lum) + ',.9)');
+      c.fillStyle = g; c.beginPath(); c.moveTo(L[0][0], baseY + 4); for (const q of L) c.lineTo(q[0], q[1]); for (let i = n; i >= 0; i--) c.lineTo(R[i][0], R[i][1]); c.lineTo(R[0][0], baseY + 4); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(190,230,170,' + (dark ? 0.05 : 0.16) + ')'; c.lineWidth = 0.7; c.beginPath(); for (let i = 0; i <= n; i++) { const q = pt(i / n); if (i === 0) c.moveTo(q[0], q[1]); else c.lineTo(q[0], q[1]); } c.stroke();
+      return;
+    }
+    /* pondweed: a stem with alternate oval leaves */
+    const n = quality >= 1 ? p.leaves : Math.ceil(p.leaves / 2);
+    c.strokeStyle = 'rgb(' + Math.round(40 * lum) + ',' + Math.round(88 * lum) + ',' + Math.round(54 * lum) + ')'; c.lineWidth = Math.max(1, 0.007 * s * k); c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, baseY + 3); for (let i = 1; i <= 10; i++) { const q = pt(i / 10); c.lineTo(q[0], q[1]); } c.stroke();
+    for (let i = 2; i <= n; i++) { const u = i / n, q = pt(u), q2 = pt(Math.max(0, u - 0.03)), ang = Math.atan2(q[1] - q2[1], q[0] - q2[0]), ll = (0.05 + 0.035 * (1 - u)) * s * k, sd = i % 2 ? 1 : -1;
+      const l2 = lum * (0.8 + 0.45 * u), a = ang + sd * (0.75 + 0.14 * Math.sin(t * 0.8 + i + p.ph));
+      c.fillStyle = 'rgba(' + Math.round(70 * l2) + ',' + Math.round(126 * l2) + ',' + Math.round(72 * l2) + ',.88)';
+      c.beginPath(); c.ellipse(q[0] + Math.cos(a) * ll * 0.5, q[1] + Math.sin(a) * ll * 0.5, ll * 0.5, ll * 0.17, a, 0, 6.2832); c.fill(); }
+  }
+
+  /* thermometer gauge: preferred η, belief μ, sensation y (read back as °C), water T */
+  function drawGauge(c) {
+    const r = lastRead, gw = G.gw, x0 = G.cssW - gw, y0 = G.air + 8, y1 = G.bedY - 6, lo = 4, hi = 28;
+    c.fillStyle = 'rgba(6,14,18,.62)'; c.fillRect(x0, 0, gw, G.cssH); c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(x0, 0, 1, G.cssH);
+    const yT = T => y1 - (clamp(T, lo, hi) - lo) / (hi - lo) * (y1 - y0 - 14), tubeX = x0 + 24, tw = 7;
+    label(c, '°C', x0 + 10, G.air * 0.5, 'rgba(241,238,233,.75)', 'left', 10.5);
+    /* tube, filled with the temperature colours */
+    const top = yT(hi), bot = yT(lo), g = c.createLinearGradient(0, bot, 0, top); for (const st of STOPS) g.addColorStop((st[0] - lo) / (hi - lo), 'rgba(' + st[1] + ',' + st[2] + ',' + st[3] + ',' + (colours ? 0.95 : 0.4) + ')');
+    c.fillStyle = g; c.fillRect(tubeX, top, tw, bot - top); c.strokeStyle = 'rgba(241,238,233,.5)'; c.lineWidth = 1; c.strokeRect(tubeX + 0.5, top + 0.5, tw - 1, bot - top - 1);
+    c.font = '500 9.5px ' + MONO; c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let T = lo; T <= hi; T += 2) { const y = yT(T); c.fillStyle = 'rgba(241,238,233,.45)'; c.fillRect(tubeX - (T % 4 === 0 ? 6 : 3), y, T % 4 === 0 ? 6 : 3, 1); if (T % 4 === 0) { c.fillStyle = 'rgba(241,238,233,.7)'; c.fillText(String(T), tubeX - 8, y); } }
+    /* belief: ±1 standard deviation band and a pointer */
+    const sd = 1 / Math.sqrt(r.Pq), yMu = yT(r.mu); c.fillStyle = 'rgba(143,192,234,.45)'; c.fillRect(tubeX - 1, yT(r.mu + sd), tw + 2, Math.max(2, yT(r.mu - sd) - yT(r.mu + sd)));
+    const items = [
+      { y: yT(P.eta), col: C.gold, text: 'η prior', kind: 'line' },
+      { y: yMu, col: C.blue, text: 'μ belief', kind: 'tri' },
+      { y: yT(r.yAsT), col: C.green, text: 'y sensed', kind: 'dot' },
+      { y: yT(r.T), col: C.ink, text: 'T water', kind: 'ring' }];
+    const mx = tubeX + tw;
+    for (const it of items) {
+      if (it.kind === 'line') { c.strokeStyle = it.col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(tubeX - 3, it.y); c.lineTo(mx + 5, it.y); c.stroke(); }
+      else if (it.kind === 'tri') { c.fillStyle = it.col; c.beginPath(); c.moveTo(mx + 1, it.y); c.lineTo(mx + 8, it.y - 4.5); c.lineTo(mx + 8, it.y + 4.5); c.closePath(); c.fill(); }
+      else if (it.kind === 'dot') { c.fillStyle = it.col; c.beginPath(); c.arc(tubeX + tw / 2, it.y, 3.2, 0, 6.2832); c.fill(); }
+      else { c.strokeStyle = it.col; c.lineWidth = 1.4; c.beginPath(); c.arc(tubeX + tw / 2, it.y, 5.2, 0, 6.2832); c.stroke(); }
+    }
+    /* direct labels, pushed apart so they never overlap */
+    const lab = items.map(it => ({ it, y: it.y })).sort((a, b) => a.y - b.y), gap = 12.5;
+    for (let pass = 0; pass < 8; pass++) { for (let i = 1; i < lab.length; i++) { const d = lab[i].y - lab[i - 1].y; if (d < gap) { const m = (gap - d) / 2; lab[i - 1].y -= m; lab[i].y += m; } } }
+    const lx = mx + 12;
+    for (const l of lab) { c.strokeStyle = l.it.col; c.globalAlpha = 0.5; c.lineWidth = 1; c.beginPath(); c.moveTo(mx + 9, l.it.y); c.lineTo(lx - 2, l.y); c.stroke(); c.globalAlpha = 1; c.font = '500 10.5px ' + SANS; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = l.it.col; c.fillText(l.it.text, lx, l.y); }
+  }
+
+  /* ── traces ── */
+  function drawTrace() {
+    const c = tx, w = G.cssW, h = G.th, d = G.dpr; c.setTransform(d, 0, 0, d, 0, 0); c.fillStyle = '#0d0f12'; c.fillRect(0, 0, w, h);
+    const padL = 34, padR = 76, x0 = padL, x1 = w - padR, n = TR.n, count = TR.T.length, px = i => x1 - (count - 1 - i) * (x1 - x0) / (n - 1);
+    const h1 = (h - 30) * 0.5, top1 = 20, top2 = top1 + h1 + 22, h2 = h - top2 - 18;
+    const frame = (top, hh, title) => { c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, top + hh + 0.5); c.lineTo(x1, top + hh + 0.5); c.moveTo(x0 - 0.5, top); c.lineTo(x0 - 0.5, top + hh); c.stroke(); c.font = '600 9.5px ' + SANS; c.fillStyle = 'rgba(241,238,233,.62)'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(title, x0, top - 6); };
+    const line = (arr, yf, col, lw, dash) => { if (!count) return; c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < count; i++) { const y = yf(arr[i]); if (i === 0) c.moveTo(px(i), y); else c.lineTo(px(i), y); } c.stroke(); c.setLineDash([]); };
+    const tick = (y, text) => { c.font = '500 9.5px ' + MONO; c.fillStyle = 'rgba(241,238,233,.6)'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(text, x0 - 5, y); c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(x0, Math.round(y), x1 - x0, 1); };
+    const labels = (list, top, hh) => { list.sort((a, b) => a.y - b.y); for (let pass = 0; pass < 8; pass++) for (let i = 1; i < list.length; i++) { const dd = list[i].y - list[i - 1].y; if (dd < 12) { const m = (12 - dd) / 2; list[i - 1].y -= m; list[i].y += m; } }
+      for (const l of list) { c.font = '500 10.5px ' + SANS; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = l.col; c.fillText(l.text, x1 + 7, clamp(l.y, top - 4, top + hh + 6)); } };
+    /* temperatures */
+    let lo = P.eta - 3, hi = P.eta + 3; for (let i = 0; i < count; i++) { lo = Math.min(lo, TR.T[i], TR.mu[i]); hi = Math.max(hi, TR.T[i], TR.mu[i]); }
+    TR.lo += (lo - 0.5 - TR.lo) * 0.15; TR.hi += (hi + 0.5 - TR.hi) * 0.15; const yA = v => top1 + h1 - (clamp(v, TR.lo, TR.hi) - TR.lo) / (TR.hi - TR.lo) * h1;
+    frame(top1, h1, 'AT THE FISH, °C'); const stepT = (TR.hi - TR.lo) > 14 ? 4 : 2; for (let T = Math.ceil(TR.lo / stepT) * stepT; T <= TR.hi; T += stepT) tick(yA(T), String(T));
+    c.strokeStyle = C.gold; c.lineWidth = 1.2; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(x0, yA(P.eta)); c.lineTo(x1, yA(P.eta)); c.stroke(); c.setLineDash([]);
+    line(TR.y, yA, 'rgba(143,211,180,.55)', 1); line(TR.T, yA, 'rgba(241,238,233,.85)', 1.3); line(TR.mu, yA, C.blue, 2);
+    if (count) labels([{ y: yA(P.eta), col: C.gold, text: 'η prior' }, { y: yA(TR.mu[count - 1]), col: C.blue, text: 'μ belief' }, { y: yA(TR.y[count - 1]), col: C.green, text: 'y sensed' }, { y: yA(TR.T[count - 1]), col: C.ink, text: 'T water' }], top1, h1);
+    /* free energy and surprise */
+    let fm = 4; for (let i = 0; i < count; i++) fm = Math.max(fm, TR.F[i], TR.s[i]); TR.fMax += (fm * 1.08 - TR.fMax) * 0.15; const sq = v => Math.sign(v) * Math.sqrt(Math.abs(v)), sLo = -0.5, yB = v => top2 + h2 - (clamp(sq(v), sLo, sq(TR.fMax)) - sLo) / (sq(TR.fMax) - sLo) * h2;
+    frame(top2, h2, 'FREE ENERGY F AND SURPRISE, NATS (SQUARE-ROOT SCALE)'); for (const v of [0, 1, 4, 16, 64, 256]) if (v <= TR.fMax) tick(yB(v), String(v));
+    if (count > 1) { c.fillStyle = 'rgba(240,138,104,.22)'; c.beginPath(); for (let i = 0; i < count; i++) { const y = yB(TR.F[i]); if (i === 0) c.moveTo(px(i), y); else c.lineTo(px(i), y); } for (let i = count - 1; i >= 0; i--) c.lineTo(px(i), yB(TR.s[i])); c.closePath(); c.fill(); }
+    line(TR.s, yB, 'rgba(241,238,233,.9)', 1.2, [3, 3]); line(TR.F, yB, C.acc, 1.8);
+    if (count) labels([{ y: yB(TR.F[count - 1]) - 3, col: C.acc, text: 'F' }, { y: yB(TR.s[count - 1]) + 3, col: C.ink, text: 'surprise' }], top2, h2);
+    c.font = '500 9.5px ' + SANS; c.fillStyle = 'rgba(241,238,233,.5)'; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillText('30 s ago', x0, h - 5); c.textAlign = 'right'; c.fillText('now', x1, h - 5);
+  }
+
+  /* ── read-outs, live equation lines, the sentence ── */
+  const put = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; };
+  function updateReadouts() {
+    const r = lastRead;
+    put('rT', fmt(r.T, 1) + ' °C'); put('rY', fmt(r.y, 2)); put('rMu', fmt(r.mu, 1) + ' °C'); put('rG', fmt(r.gmu, 2)); put('rEta', fmt(P.eta, 1) + ' °C');
+    put('rEy', fmt(r.eY, 2)); put('rEm', fmt(r.eMu, 2) + ' °C'); put('rXy', fmt(r.xiY, 2)); put('rXm', fmt(r.xiMu, 2));
+    put('rZ', fmt(r.z, 2) + ' m'); put('rV', fmt(meanSpeed(), 2) + ' m/s');
+    put('rQy', fmt(r.quadY, 2)); put('rQm', fmt(r.quadMu, 2)); put('rPt', fmt(r.precisionTerms, 2)); put('rF', fmt(r.F, 2)); put('rS', fmt(r.surprise, 2)); put('rGap', fmt(r.gap, 2));
+    const tot = r.quadY + r.quadMu, mMax = tot > 40 ? 160 : tot > 10 ? 40 : tot > 4 ? 10 : 4; put('mMax', String(mMax));
+    $('mQy').style.width = Math.min(100, 100 * r.quadY / mMax) + '%'; $('mQm').style.width = Math.min(100 - Math.min(100, 100 * r.quadY / mMax), 100 * r.quadMu / mMax) + '%';
+  }
+  function updateMaths() {
+    const r = lastRead, h = (id, s) => { const el = $(id); if (el.innerHTML !== s) el.innerHTML = s; }, b = (v, d) => '<b>' + fmt(v, d) + '</b>';
+    h('e1', 'T = ' + b(r.T, 2) + ' °C · g(T) = ' + b(M.g(r.T, P), 3) + ' · ω = ' + b(S.n, 3) + ' · y = ' + b(r.y, 3) + ' · g′(T) = ' + b(r.dgT, 3));
+    h('e2', 'ε<sub>y</sub> = ' + fmt(r.y, 3) + ' − ' + fmt(r.gmu, 3) + ' = ' + b(r.eY, 3) + ' · ε<sub>μ</sub> = ' + fmt(r.mu, 3) + ' − ' + fmt(P.eta, 0) + ' = ' + b(r.eMu, 3) + ' · Π<sub>y</sub> = ' + b(P.PiY, 2) + ' · Π<sub>μ</sub> = ' + b(P.PiMu, 2) + ' · Π<sub>q</sub> = ' + b(r.Pq, 3) +
+      '<br>F = ' + fmt(r.quadY, 3) + ' + ' + fmt(r.quadMu, 3) + ' − ' + fmt(0.5 * Math.log(P.PiY), 3) + ' − ' + fmt(0.5 * Math.log(P.PiMu), 3) + ' + ' + fmt(0.5 * Math.log(r.Pq), 3) + ' + ' + fmt(0.5 * Math.log(2 * Math.PI), 3) + ' = ' + b(r.F, 3) + ' nats');
+    h('e3', P.perception ? 'μ̇ = ' + fmt(P.kMu, 1) + ' × [' + fmt(P.PiY, 2) + ' × ' + fmt(r.dgmu, 3) + ' × ' + fmt(r.eY, 3) + ' − ' + fmt(P.PiMu, 2) + ' × ' + fmt(r.eMu, 3) + '] = ' + b(r.dmu, 3) + ' °C/s' : 'Perception is switched off: μ̇ = <b>0</b>, μ stays at ' + b(r.mu, 2) + ' °C');
+    const drive = -P.kA * r.xiY * r.dgT, raw = Math.hypot(drive * r.gx, drive * r.gz);
+    h('e4', P.action ? '∇T = (' + fmt(r.gx, 2) + ', ' + fmt(r.gz, 2) + ') °C/m (across, down) · −κ<sub>a</sub>Π<sub>y</sub>ε<sub>y</sub>g′(T) = −' + fmt(P.kA, 4) + ' × ' + fmt(P.PiY, 2) + ' × ' + fmt(r.eY, 3) + ' × ' + fmt(r.dgT, 3) + ' = ' + b(drive, 4) +
+      '<br>ẋ = (' + b(r.vx, 3) + ', ' + b(r.vz, 3) + ') m/s' + (raw > P.vMax ? ' (capped at the top speed, ' + fmt(P.vMax, 1) + ' m/s)' : '') : 'Action is switched off: ẋ = <b>0</b>');
+    h('e5', '−ln p(y) = ' + b(r.surprise, 3) + ' nats (' + fmt(r.surprise / Math.LN2, 2) + ' bits) · F = ' + b(r.F, 3) + ' nats · F − surprise = ' + b(r.gap, 3) + ' nats');
+  }
+  function say(text) { const el = $('say'), h = text.replace(/([εΠ])_([yμ])/g, '$1<sub>$2</sub>'); if (el.innerHTML !== h) el.innerHTML = h; }
+  function describe() {
+    const r = lastRead, dev = ev.emaT - P.eta, e = ev.emaE, t = S.t, big = Math.abs(dev) > 1.5, word = dev < 0 ? 'colder' : 'warmer';
+    let ph = ev.phase;
+    if (ph === 'rest' && big) { ph = 'hit'; ev.t0 = t; ev.z0 = S.z; ev.x0 = S.x; ev.peak = dev; ev.said = 0; }
+    else if (ph !== 'rest' && Math.abs(dev) < 0.5 && Math.abs(e) < 0.6) { ph = 'back'; }
+    if (ph === 'hit') { if (Math.abs(dev) > Math.abs(ev.peak)) ev.peak = dev; }
+    if (ph === 'hit' && (ev.said === 0 || (ev.said === 1 && t - ev.t0 > 4))) {
+      ev.said++;
+      const first = ev.said === 1, head = first ? 'The water at the fish is now ' + fmt(r.T, 1) + ' °C, ' + fmt(Math.abs(r.T - P.eta), 1) + ' °C ' + (r.T < P.eta ? 'colder' : 'warmer') + ' than it expects. ' : 'After ' + fmt(t - ev.t0, 0) + ' s the water at the fish is ' + fmt(r.T, 1) + ' °C. ';
+      if (P.perception && P.action) say(head + (first ? 'The sensory error ε_y has jumped to ' + fmt(r.eY, 1) + '. Its belief is moving to ' + fmt(r.mu, 1) + ' °C, and it has begun to swim.' : 'The fish is still swimming towards water at ' + fmt(P.eta, 0) + ' °C. Free energy is ' + fmt(r.F, 1) + ' nats.'));
+      else if (P.perception) say(head + 'Action is off, so the fish stays put. Its belief has shifted to ' + fmt(r.mu, 1) + ' °C, but the sensory error is still ' + fmt(r.eY, 1) + ' and free energy is ' + fmt(r.F, 1) + ' nats. Changing its mind closes only part of the gap.');
+      else if (P.action) say(head + 'Perception is off, so the belief stays at ' + fmt(r.mu, 1) + ' °C. The whole error, ε_y = ' + fmt(r.eY, 1) + ', drives the swimming. Free energy is ' + fmt(r.F, 1) + ' nats against a surprise of ' + fmt(r.surprise, 1) + '.');
+      else say(head + 'Perception and action are both off. Nothing reduces the error: ε_y = ' + fmt(r.eY, 1) + ', free energy ' + fmt(r.F, 1) + ' nats.');
+      announce();
+    }
+    if (ph === 'back' && ev.phase !== 'rest') {
+      const moved = Math.hypot(S.x - ev.x0, S.z - ev.z0);
+      say('Back in water at ' + fmt(r.T, 1) + ' °C, ' + fmt(t - ev.t0, 1) + ' s after the disturbance. ' + (P.action ? 'The fish swam ' + fmt(moved, 2) + ' m to get there. ' : 'The fish did not move; the water itself came back. ') + 'Its belief is ' + fmt(r.mu, 1) + ' °C and free energy is ' + fmt(r.F, 2) + ' nats, against a surprise of ' + fmt(r.surprise, 2) + '.');
+      ph = 'rest'; announce();
+    }
+    ev.phase = ph;
+  }
+  function restSentence() { const r = lastRead; say('At rest. The water at the fish is ' + fmt(r.T, 1) + ' °C and its belief is ' + fmt(r.mu, 1) + ' °C. Free energy is ' + fmt(r.F, 2) + ' nats, against a surprise of ' + fmt(r.surprise, 2) + ' nats.'); }
+  function announce() {
+    const r = lastRead;
+    cv.setAttribute('aria-label', 'A pond seen from the side, warm near the surface and cold near the bottom. The fish is ' + fmt(r.z, 2) + ' metres down in water at ' + fmt(r.T, 1) + ' degrees; it expects ' + fmt(P.eta, 0) + ' and believes ' + fmt(r.mu, 1) + '. Perception is ' + (P.perception ? 'on' : 'off') + ', action is ' + (P.action ? 'on' : 'off') + (S.shade ? '. Lily pads shade the surface' : '') + '.');
+    tc.setAttribute('aria-label', 'Traces over the last 30 seconds. Now: water ' + fmt(r.T, 1) + ' degrees, belief ' + fmt(r.mu, 1) + ' degrees, free energy ' + fmt(r.F, 2) + ' nats, surprise ' + fmt(r.surprise, 2) + ' nats.');
+  }
+
+  /* ── frame loop ── */
+  let qLock = false, raf = 0, lastT = 0, accum = 0, uiT = 0, mathT = 0, slow = 0, wall = 0;
+  function animateFish(dt) {
+    const k = Math.min(1, dt / 0.12); vis.x += (S.x - vis.x) * k; vis.z += (S.z - vis.z) * k;
+    const kv = Math.min(1, dt / 0.3); vis.vx += (S.vx - vis.vx) * kv; vis.vz += (S.vz - vis.vz) * kv; const sp = Math.hypot(vis.vx, vis.vz); vis.sp = sp;
+    if (Math.abs(vis.vx) > 0.04) vis.dir = vis.vx > 0 ? 1 : -1; vis.turn += (vis.dir - vis.turn) * Math.min(1, dt * 5); if (Math.abs(vis.turn) < 0.08) vis.turn = 0.08 * (vis.dir || 1);
+    const pitchT = clamp(Math.atan2(vis.vz, Math.abs(vis.vx) + 0.14), -0.85, 0.85); vis.pitch += (pitchT - vis.pitch) * Math.min(1, dt * 4);
+    const u = Math.min(1, sp / P.vMax); vis.amp += ((0.16 + 0.62 * u) - vis.amp) * Math.min(1, dt * 5); vis.phase += dt * 2 * Math.PI * (1.1 + 4.2 * u); vis.fin += dt * (3.2 + 4 * u);
+  }
+  function frame(now) {
+    raf = 0; if (!visible || !onScreen) return;
+    const dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 0.016); lastT = now; wall += dt;
+    if (playing) { accum += dt; const n = Math.min(14, Math.floor(accum / P.dt)); accum -= n * P.dt; if (accum > 0.05) accum = 0; runSteps(n); animateFish(dt); }
+    const t0 = performance.now();
+    draw(wall, dt); drawTrace();
+    const cost = performance.now() - t0; slow = slow * 0.95 + (cost > 24 ? 1 : 0) * 0.05; if (slow > 0.6 && quality > 0 && !qLock) { quality--; slow = 0; if (quality === 0) layout(); }
+    if (now - uiT > 125) { uiT = now; updateReadouts(); if (playing) describe(); }
+    if (now - mathT > 250) { mathT = now; updateMaths(); }
+    if (playing) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && visible && onScreen) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function redrawOnce() { if (!G) return; lastRead = pond.read(true); draw(wall, 0.016); drawTrace(); updateReadouts(); updateMaths(); }
+  function setPlaying(p) { playing = p; const b = $('bPlay'); b.textContent = p ? 'Pause' : 'Play'; if (p) kick(); else redrawOnce(); }
+
+  /* ── controls ── */
+  function syncControls() {
+    $('bPerc').setAttribute('aria-pressed', String(P.perception)); $('bPerc').textContent = 'Perception ' + (P.perception ? 'on' : 'off');
+    $('bAct').setAttribute('aria-pressed', String(P.action)); $('bAct').textContent = 'Action ' + (P.action ? 'on' : 'off');
+    $('sPy').value = String(Math.log2(P.PiY)); $('sPm').value = String(Math.log2(P.PiMu)); put('oPy', fmt(P.PiY, 2)); put('oPm', fmt(P.PiMu, 2));
+    $('sPy').setAttribute('aria-valuetext', 'precision ' + P.PiY); $('sPm').setAttribute('aria-valuetext', 'precision ' + P.PiMu);
+    $('bShade').setAttribute('aria-pressed', String(!!S.shade));
+    $('mWarm').setAttribute('aria-pressed', String(pourTemp === P.Twarm)); $('mCold').setAttribute('aria-pressed', String(pourTemp === P.Tcold));
+    $('bColour').setAttribute('aria-pressed', String(colours));
+  }
+  function resetAll(o) {
+    o = o || {}; scheduled.length = 0; if (pointerPour) { pointerPour = null; pointerPos = null; }
+    P.perception = o.perception !== false; P.action = o.action !== false; P.PiY = o.PiY || M.DEFAULTS.PiY; P.PiMu = o.PiMu || M.DEFAULTS.PiMu;
+    pond.reset(P.seed); TR.T.length = TR.y.length = TR.mu.length = TR.F.length = TR.s.length = 0; speedWin.length = 0; stepCount = 0;
+    runSteps(Math.round(3 / P.dt));               // three seconds, so the traces start with a baseline
+    vis.x = S.x; vis.z = S.z; vis.vx = vis.vz = 0; vis.pitch = 0; ev.phase = 'rest'; ev.emaT = S.T; ev.emaE = 0;
+    syncControls(); sample(); restSentence(); announce();
+  }
+  function pourOnFish(temp, delay) { const go = () => { pond.pourFor(S.x, S.z, temp, 1.5); }; if (delay) scheduled.push({ t: S.t + delay, fn: go }); else go(); }
+  function toStage() { const r = stageEl.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+
+  $('mWarm').onclick = () => { pourTemp = P.Twarm; syncControls(); say('The pointer now pours warm water at ' + P.Twarm + ' °C. Press and hold in the pond.'); };
+  $('mCold').onclick = () => { pourTemp = P.Tcold; syncControls(); say('The pointer now pours cold water at ' + P.Tcold + ' °C. Press and hold in the pond.'); };
+  $('bCold').onclick = () => { pourOnFish(P.Tcold); if (!playing) setPlaying(true); };
+  $('bWarm').onclick = () => { pourOnFish(P.Twarm); if (!playing) setPlaying(true); };
+  $('bShade').onclick = () => { pond.setShade(S.shade ? null : clamp(S.x, P.shadeHalf, P.W - P.shadeHalf)); syncControls(); announce(); say(S.shade ? 'Lily pads now shade the surface above the fish. The water beneath cools slowly from the top; watch the gold line and the fish drift.' : 'The shade is gone. The cooled water warms again over about a minute.'); if (!playing) setPlaying(true); };
+  $('bPerc').onclick = () => { P.perception = !P.perception; syncControls(); announce(); say(P.perception ? 'Perception is on: the belief μ moves to reduce free energy.' : 'Perception is off: the belief stays at ' + fmt(S.mu, 1) + ' °C whatever the fish feels.'); redrawOnce(); };
+  $('bAct').onclick = () => { P.action = !P.action; syncControls(); announce(); say(P.action ? 'Action is on: the fish swims to make its sensation match its prediction.' : 'Action is off: the fish stays where it is, at ' + fmt(S.z, 2) + ' m.'); redrawOnce(); };
+  $('sPy').oninput = e => { P.PiY = Math.pow(2, +e.target.value); syncControls(); say('Sensory precision Π_y is ' + fmt(P.PiY, 2) + '. The noise in the sense has standard deviation ' + fmt(1 / Math.sqrt(P.PiY), 2) + ', about ' + fmt(1 / Math.sqrt(P.PiY) / M.dg(P.eta, P), 1) + ' °C near ' + P.eta + ' °C.'); lastRead = pond.read(true); redrawOnce(); };
+  $('sPm').oninput = e => { P.PiMu = Math.pow(2, +e.target.value); syncControls(); say('Prior precision Π_μ is ' + fmt(P.PiMu, 2) + '. The fish expects ' + P.eta + ' °C give or take ' + fmt(1 / Math.sqrt(P.PiMu), 2) + ' °C.'); lastRead = pond.read(true); redrawOnce(); };
+  $('bPlay').onclick = () => setPlaying(!playing);
+  $('bReset').onclick = () => { resetAll(); redrawOnce(); if (!reduce) setPlaying(true); };
+  $('bColour').onclick = () => { colours = !colours; syncControls(); say(colours ? 'Temperature colours are on: blue is cold, red is warm, pale yellow is the preferred ' + P.eta + ' °C. The same colours fill the gauge.' : 'Temperature colours are off.'); redrawOnce(); };
+  document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+    const k = +btn.getAttribute('data-step');
+    if (k === 1) resetAll();
+    if (k === 2) { resetAll(); pourOnFish(P.Tcold, 1.5); }
+    if (k === 3) { resetAll({ action: false }); pourOnFish(P.Tcold, 1.5); }
+    if (k === 4) { resetAll({ perception: false }); pourOnFish(P.Tcold, 1.5); }
+    if (k === 5) { resetAll({ PiY: 0.25 }); pourOnFish(P.Tcold, 1.5); }
+    if (k === 6) { resetAll({ PiY: 16 }); pourOnFish(P.Tcold, 1.5); }
+    if (k === 7) { resetAll(); pond.setShade(clamp(S.x, P.shadeHalf, P.W - P.shadeHalf)); syncControls(); say('Lily pads now shade the surface above the fish. The water beneath cools slowly from the top; watch the gold line and the fish drift.'); }
+    toStage(); setPlaying(true);
+  }));
+
+  /* pointer: press and hold in the water to pour */
+  function toWorld(e) { const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) * G.cssW / r.width, py = (e.clientY - r.top) * G.cssH / r.height; return { px, py, x: vis.camX + px / G.scale, z: (py - G.air) / G.scale }; }
+  cv.addEventListener('pointerdown', e => { const w = toWorld(e); if (w.px > G.cssW - G.gw || w.z < 0 || w.z > P.D) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    pointerPour = pond.pourStart(clamp(w.x, 0, P.W), clamp(w.z, 0.02, P.D), pourTemp); pointerPos = w; if (!playing) setPlaying(true); });
+  cv.addEventListener('pointermove', e => { if (!pointerPour) return; const w = toWorld(e); pond.pourMove(pointerPour, clamp(w.x, 0, P.W), clamp(w.z, 0.02, P.D)); pointerPos = w; });
+  const endPour = () => { if (pointerPour) { pond.pourStop(pointerPour); pointerPour = null; pointerPos = null; } };
+  cv.addEventListener('pointerup', endPour); cv.addEventListener('pointercancel', endPour); cv.addEventListener('lostpointercapture', endPour);
+
+  /* ── start ── */
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && playing) kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && playing) kick(); }, { threshold: 0.02 }).observe(stageEl.parentNode);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); redrawOnce(); }, 120); });
+
+  layout();
+  resetAll();
+  /* opening state: cold water has just been poured beside the fish, so something is already happening */
+  pond.pourFor(S.x - 0.1, S.z - 0.02, P.Tcold, 1.2); runSteps(Math.round(0.9 / P.dt));
+  vis.x = S.x; vis.z = S.z; vis.vx = S.vx; vis.vz = S.vz; lastRead = pond.read(true);
+  { const r = lastRead; say('Cold water has just been poured beside the fish. The water it feels is ' + fmt(r.T, 1) + ' °C, not the ' + P.eta + ' °C it expects, so its sensory error ε_y is ' + fmt(r.eY, 1) + '. Watch its belief move, then the fish.'); ev.phase = 'hit'; ev.t0 = S.t - 0.9; ev.z0 = S.z; ev.x0 = S.x; ev.said = 1; ev.peak = r.T - P.eta; }
+  announce(); setPlaying(playing); redrawOnce();
+  window.POND_VIEW = { lockQuality(q) { qLock = true; quality = q; layout(); redrawOnce(); }, redraw: redrawOnce, vis, pond, state: () => ({ playing, colours, pourTemp, quality, phase: ev.phase }), read: () => lastRead, meanSpeed, trace: TR };
+})();
+</script>
+</body>
+</html>

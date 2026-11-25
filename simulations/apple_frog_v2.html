@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apple or frog? Perception as inference — Active Inference Institute</title>
+<meta name="description" content="Watch a prior and a likelihood become a posterior, set a belief by hand, and see why variational free energy can never fall below surprise.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── piece-specific rules ── */
+.stage canvas{touch-action:pan-y}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px;align-items:start}
+.fig{background:var(--card);border:1px solid var(--line);padding:18px}
+.fig h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.fig>p{font-size:15.5px;line-height:1.5;color:var(--soft);margin-bottom:12px;max-width:62ch}
+.fig .stage{border-color:var(--line)}
+.choice{width:100%;border-collapse:collapse;margin:14px 0 4px;font:400 14px/1.35 var(--sans)}
+.choice th,.choice td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:baseline}
+.choice th:first-child,.choice td:first-child{text-align:left}
+.choice thead th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.choice td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.choice td:first-child{font-family:var(--sans)}
+.choice tr.best td:first-child{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px}
+.setting{font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);padding:2px 5px;margin-left:6px;white-space:nowrap}
+.read dd small{font:400 12px/1 var(--sans);color:var(--soft)}
+.read dt.sep,.read dt.sep+dd{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.read dt.k-gold{color:var(--gold)} .read dt.k-blue{color:var(--blue)} .read dt.k-green{color:var(--green)} .read dt.k-accent{color:var(--accent-deep)}
+#say{font-size:16px;line-height:1.55}
+.steps .field{margin-top:10px;max-width:420px}
+.steps p{font-size:16px;line-height:1.55}
+.eq math[display=block]{margin:8px 0}
+.eq .mrow{margin:6px 0;white-space:nowrap}
+.eq math.l mtext{font-family:var(--sans);font-size:.72em;fill:currentColor;color:var(--soft)}
+.eq p.words{font:400 15px/1.5 var(--serif);color:var(--text);margin-top:10px;max-width:70ch}
+.prose h3.label{margin-top:4px}
+@media (max-width:900px){ .figs{grid-template-columns:1fr} }
+@media (max-width:520px){ .controls .btn{padding:0 13px} .seg{display:flex;width:100%} .seg .btn{flex:1 1 0} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="Apple-Frog.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapter 2</span><span>Beginner</span><span>New edition</span></p>
+    <h1>Apple or frog? Perception as <em>inference</em></h1>
+    <p class="lede">Something green sits among the apples. You expect an apple; then it jumps. What you see next is not read off the eye: it is worked out, from what you expected and from how well each explanation predicts the jump. Press <b>It jumps</b> again and watch the belief move.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="An orchard bough with a green shape among the apples, beside a unit-square diagram of the model."></canvas></div>
+      <div class="controls" role="group" aria-label="Observations">
+        <div class="seg"><button class="btn primary" id="obsJump" type="button">It jumps</button><button class="btn" id="obsStill" type="button">It stays still</button></div>
+        <button class="btn" id="watch" type="button" title="The outcome is drawn from what is really on the bough">Watch again</button>
+        <button class="btn" id="clear" type="button">Clear observations</button>
+        <button class="btn" id="play" type="button" aria-pressed="false">Pause motion</button>
+      </div>
+      <div class="controls" role="group" aria-label="The generative model">
+        <div class="field"><label for="pf"><span>Prior P(frog), before any look</span><output id="pfOut" for="pf"></output></label><input id="pf" type="range" min="0" max="100" step="1" value="10"><small>P(apple) is the rest. The textbook uses 0.10.</small></div>
+        <div class="field"><label for="jf"><span>Likelihood P(jumps | frog)</span><output id="jfOut" for="jf"></output></label><input id="jf" type="range" min="0" max="100" step="1" value="81"><small>How often a frog jumps while you watch.</small></div>
+        <div class="field"><label for="ja"><span>Likelihood P(jumps | apple)</span><output id="jaOut" for="ja"></output></label><input id="ja" type="range" min="0" max="100" step="1" value="1"><small>How often an apple appears to jump.</small></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="reset" type="button">Reset to the textbook’s numbers</button>
+        <span class="note" id="truthLabel">Really on the bough <span class="setting">setting</span></span>
+        <div class="seg" role="group" aria-labelledby="truthLabel"><button class="btn" id="truthFrog" type="button" aria-pressed="true">Frog</button><button class="btn" id="truthApple" type="button" aria-pressed="false">Apple</button></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the observer believes</h2>
+        <dl class="read">
+          <dt>Observations so far</dt><dd id="rN"></dd>
+          <dt>Latest observation <i>y</i></dt><dd id="rY"></dd>
+          <dt class="k-gold">Prior P(frog) before it</dt><dd id="rPrior"></dd>
+          <dt class="k-green">Evidence P(<i>y</i>)</dt><dd id="rEv"></dd>
+          <dt class="k-blue">Posterior P(frog | <i>y</i>)</dt><dd id="rPost"></dd>
+          <dt class="k-accent">Surprise −ln P(<i>y</i>)</dt><dd id="rSur"></dd>
+          <dt>Bayesian surprise</dt><dd id="rBS"></dd>
+          <dt class="sep k-blue">Belief in use, Q(frog)</dt><dd id="rQ"></dd>
+          <dt class="k-accent">Free energy F[Q, <i>y</i>]</dt><dd id="rF"></dd>
+          <dt>F − surprise</dt><dd id="rGap"></dd>
+          <dt class="sep k-green">Accumulated log evidence</dt><dd id="rCum"></dd>
+        </dl>
+        <p class="note" style="margin-top:10px">Information is in nats (natural logarithms). One nat is about 1.44 bits.</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="figs" aria-label="Free energy and repeated observation">
+    <div class="fig" id="figF">
+      <h2>Free energy of any belief</h2>
+      <p>Hold a belief Q of your own. The curve is its variational free energy. It touches the surprise line at one point only: the exact posterior.</p>
+      <div class="stage"><canvas id="fe" width="800" height="560" role="img" aria-label="Free energy plotted against the belief Q(frog)."></canvas></div>
+      <div class="controls">
+        <div class="field"><label for="q"><span>Your belief Q(frog)</span><output id="qOut" for="q"></output></label><input id="q" type="range" min="0" max="1000" step="1" value="100"><small>Dragging this holds the belief where you put it.</small></div>
+        <button class="btn" id="perceive" type="button" aria-pressed="true">Let perception run</button>
+      </div>
+    </div>
+    <div class="fig" id="figA">
+      <h2>Look again, or look away</h2>
+      <p>Each new observation uses the last posterior as its prior. The other route is action: look at a different tree, where what is seen is likely to fit what is expected.</p>
+      <div class="stage"><canvas id="seq" width="800" height="560" role="img" aria-label="Belief and accumulated log evidence over successive observations."></canvas></div>
+      <table class="choice" aria-describedby="choiceNote">
+        <thead><tr><th scope="col">Choice</th><th scope="col">Expects a jump</th><th scope="col">Expected surprise</th><th scope="col">Chosen with</th></tr></thead>
+        <tbody>
+          <tr id="rowStay"><td>Keep looking here</td><td id="cStayJ"></td><td id="cStayS"></td><td id="cStayP"></td></tr>
+          <tr id="rowAway"><td>Look at another tree</td><td id="cAwayJ"></td><td id="cAwayS"></td><td id="cAwayP"></td></tr>
+        </tbody>
+      </table>
+      <p class="note" id="choiceNote">Expected surprise is how badly the outcomes each choice predicts fit the outcomes the observer prefers, in nats. Lower is better.</p>
+      <div class="controls">
+        <div class="field"><label for="pref"><span>Preferred outcome: P(stays still) <span class="setting">setting</span></span><output id="prefOut" for="pref"></output></label><input id="pref" type="range" min="50" max="99" step="1" value="91"><small>How strongly the observer expects still, apple-like sights. 0.50 is no preference.</small></div>
+        <button class="btn primary" id="look" type="button">Look at another tree</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Predict the posterior before you see it.</b>
+        <p>The observer is 90% sure of an apple. Frogs jump 81% of the time, apples 1%. If the thing jumps, how sure of a frog should the observer be? Set your guess, then press <i>It jumps</i>. In the square, the answer is the share of the lit area that lies in the frog column.</p>
+        <div class="field"><label for="guess"><span>My guess for P(frog | jumps)</span><output id="guessOut" for="guess">0.50</output></label><input id="guess" type="range" min="0" max="100" step="1" value="50"></div>
+        <button class="btn" data-step="1" type="button">Set it up for me</button></div></li>
+      <li><div><b>Make the prior stubborn.</b>
+        <p>Now the observer is 99% sure of an apple. Guess how many jumps it takes before a frog is the better explanation, then press <i>It jumps</i> and count. Afterwards drag the prior to exactly 0: the frog column has no width, so no amount of jumping can ever fill it.</p>
+        <button class="btn" data-step="2" type="button">Set it up for me</button></div></li>
+      <li><div><b>Try to get free energy below surprise.</b>
+        <p>The belief Q is now yours to hold. Drag <i>Your belief Q(frog)</i> anywhere you like and watch the dot ride the curve. Predict where it is lowest. The gap above the dashed line is the divergence between your belief and the exact posterior, and it is never negative.</p>
+        <button class="btn" data-step="3" type="button">Set it up for me</button></div></li>
+      <li><div><b>Make the observation useless, then impossible.</b>
+        <p>Both likelihoods are set to 0.30, so a jump says nothing about what jumped. Predict the posterior. It equals the prior, and the Bayesian surprise is 0, although the surprise is not. Then drag both likelihoods to 0: the model now says a jump cannot happen, and the page reports that instead of a number.</p>
+        <button class="btn" data-step="4" type="button">Set it up for me</button></div></li>
+      <li><div><b>Keep watching a real frog.</b>
+        <p>A frog is really there, and the textbook’s numbers are back. Press <i>Watch again</i> many times. Each outcome is drawn with the frog’s own probabilities, so it sometimes sits still. Predict what one still moment does to a belief built on several jumps, and watch the accumulated log evidence fall with every look.</p>
+        <button class="btn" data-step="5" type="button">Set it up for me</button></div></li>
+      <li><div><b>Take the other route: act.</b>
+        <p>The thing has jumped and the observer could change its mind. Instead, press <i>Look at another tree</i>. Compare the surprise of what is seen there with the surprise of the jump. Then weaken the preference to 0.50 and see the two choices become equally good.</p>
+        <button class="btn" data-step="6" type="button">Set it up for me</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose" style="max-width:none">
+      <p style="max-width:66ch">The notation is that of chapter 2 of the textbook: <i>x</i> is the hidden state (frog or apple) and <i>y</i> is the observation (jumps or does not jump). Later chapters write <i>s</i> and <i>o</i> for the same things. Every value below is recomputed from the sliders and the latest observation.</p>
+
+      <div class="eq"><span class="name">1 · Bayes’ rule (textbook eq. 2.1 and 2.2)</span>
+        <math display="block"><mrow><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mi>P</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>x</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv1"></span>
+        <p class="words">The prior P(<i>x</i>) is the belief before looking. The likelihood P(<i>y</i> | <i>x</i>) says how probable each observation is under each explanation. Their product is a joint probability: one rectangle of the square. The evidence P(<i>y</i>) is the lit area, and the posterior P(<i>x</i> | <i>y</i>) is each lit rectangle as a share of it.</p></div>
+
+      <div class="eq"><span class="name">2 · Two kinds of surprise (eq. 2.3 and 2.4)</span>
+        <math display="block"><mrow><mi>ℑ</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>y</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>y</mi><mo>)</mo><mo>[</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>y</mi><mo>)</mo><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow></math>
+        <span class="live" id="lv2"></span>
+        <p class="words">Surprise ℑ scores how poorly the model predicted the observation. Bayesian surprise is a Kullback–Leibler divergence: it scores how far the belief had to move. They are different things. An observer certain of apples has zero Bayesian surprise when the thing jumps, because it does not update at all, yet its surprise is large.</p></div>
+
+      <div class="eq"><span class="name">3 · Variational free energy (eq. 2.5)</span>
+        <div class="mrow"><math displaystyle="true" class="l"><mrow><mi>F</mi><mo>[</mo><mi>Q</mi><mo>,</mo><mi>y</mi><mo>]</mo><mo>=</mo><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>ln</mi><mo>&#8289;</mo><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo>)</mo><mo>]</mo><mspace width="2em"/><mtext class="tag2">energy − entropy</mtext></mrow></math></div>
+        <div class="mrow"><math displaystyle="true" class="l"><mrow><mphantom><mi>F</mi><mo>[</mo><mi>Q</mi><mo>,</mo><mi>y</mi><mo>]</mo></mphantom><mo>=</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>x</mi><mo>)</mo><mo>]</mo><mspace width="2em"/><mtext class="tag2">complexity − accuracy</mtext></mrow></math></div>
+        <div class="mrow"><math displaystyle="true" class="l"><mrow><mphantom><mi>F</mi><mo>[</mo><mi>Q</mi><mo>,</mo><mi>y</mi><mo>]</mo></mphantom><mo>=</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>y</mi><mo>)</mo><mo>]</mo><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>y</mi><mo>)</mo><mspace width="2em"/><mtext class="tag2">divergence + surprise</mtext></mrow></math></div>
+        <span class="live" id="lv3"></span>
+        <p class="words">Q(<i>x</i>) is any belief at all about the hidden state; E<sub>Q</sub> is an average taken under it. A divergence is never negative, so the last line gives F ≥ −ln P(<i>y</i>): free energy is an upper bound on surprise, and the bound is exact when Q is the exact posterior. Perception lowers F by moving Q. With <i>Let perception run</i> pressed, the log-odds of Q move at a rate proportional to −∂F/∂Q(frog), which carries Q to the posterior.</p></div>
+
+      <div class="eq"><span class="name">4 · Observing again</span>
+        <math display="block"><mrow><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>x</mi><mo>|</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mi>P</mi><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>|</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>|</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></mfrac></mrow></math>
+        <math display="block"><mrow><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>τ</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><msub><mi>y</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>τ</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math>
+        <span class="live" id="lv4"></span>
+        <p class="words">The thing on the bough does not change between looks, so the posterior after one observation is the prior for the next. The log evidence of the whole run is the sum of the log evidence of each look, which is minus the sum of the surprises. After <i>Look at another tree</i> the thing is a new one, so the prior starts again from the slider.</p></div>
+
+      <div class="eq"><span class="name">5 · The choice between looking here and looking away</span>
+        <math display="block"><mrow><mi>S</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>y</mi></munder><mi>Q</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>u</mi><mo>)</mo><mi>ln</mi><mo>&#8289;</mo><mi>C</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>P</mi><mo>(</mo><mi>y</mi><mo>|</mo><mi>x</mi><mo>)</mo><mi>Q</mi><mo>(</mo><mi>x</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>S</mi><mo>)</mo></mrow></math>
+        <span class="live" id="lv5"></span>
+        <p class="words">Here <i>u</i> is an action: keep looking here, or look at another tree. Q(<i>x</i> | <i>u</i>) is what the observer expects to be there: its current belief if it stays, its original prior if it looks at something new. C(<i>y</i>) is the distribution of outcomes it prefers, and σ is the softmax, which turns scores into probabilities. S is the expected surprise of the outcomes under those preferences. This is only half of the quantity used in active inference. The full score, expected free energy G, also subtracts the information a look is expected to yield; it is shown in the live line for comparison and taught in later simulations.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>By acting on the world to change the way in which data are generated, we can ensure a model is fit for purpose by choosing those data that are least surprising under our model.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 2, p. 24</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The example, its numbers and its equations are those of chapter 2 of Parr, Pezzulo and Friston (2022): a prior of 0.9 on apple, likelihoods of jumping of 0.81 for a frog and 0.01 for an apple, a posterior of 0.9 on frog after a jump, a surprise of about 2.4 nats and a Bayesian surprise of about 1.8 nats. Bayes’ rule and the identity F = divergence + surprise are mathematics, true of any probabilistic model.</p>
+        <p>That free energy bounds surprise, and that it can be lowered either by changing beliefs (perception) or by changing what is sampled (action), is the central construction of the free energy principle (Friston 2010) and of active inference (Friston et al. 2017). The term Bayesian surprise for the divergence between posterior and prior follows Itti and Baldi (2009).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates it; it is not evidence that brains work this way.</p></div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>With two states the exact posterior is easy to compute, so nothing here needs to be approximated. Free energy earns its place in models where the evidence P(<i>y</i>) cannot be computed and Q must come from a restricted family. That is the subject of chapter 4.</p>
+        <p>The choice between looking here and looking away uses expected surprise only, one step ahead, with a preference you set by hand. Active inference scores policies by expected free energy, which adds the value of information, plans over several steps, and includes habits and a precision on policy beliefs (chapters 4 and 7; Da Costa et al. 2020; Smith, Friston &amp; Whyte 2022).</p>
+        <p>The world here is the simplest possible. The thing never changes between looks, and the other tree holds a frog with the same probability as the prior slider says. The observer’s model and the process that generates its observations share the same likelihoods, which the textbook is careful to say need not be true. Nothing is learned: the likelihoods stay where you put them. The picture of the frog and apple is a drawing of the belief Q, not a model of vision.</p></div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 2, “The Low Road to Active Inference”. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i>, 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i>, 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Smith, R., Friston, K. J., &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i>, 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
+      <li>Itti, L., &amp; Baldi, P. (2009). Bayesian surprise attracts human attention. <i>Vision Research</i>, 49(10), 1295–1306. <a href="https://doi.org/10.1016/j.visres.2008.09.007">doi:10.1016/j.visres.2008.09.007</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="Apple-Frog.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+if (typeof module !== 'undefined') module.exports = AIF;
+
+/* ── Apple or frog: the model of Parr, Pezzulo & Friston (2022), chapter 2, figure 2.1 ──
+   Hidden states x: 0 = frog, 1 = apple.   Outcomes y: 0 = jumps, 1 = does not jump.
+   A[y][x] = P(y | x). All quantities are computed from three numbers: P(frog), P(jumps | frog), P(jumps | apple).
+   No DOM access in this block. */
+const MODEL = (() => {
+  const TEXTBOOK = Object.freeze({ priorFrog: 0.1, jumpFrog: 0.81, jumpApple: 0.01 });
+  const STATES = ['frog', 'apple'], OUTCOMES = ['jumps', 'does not jump'];
+  const prior = pf => [pf, 1 - pf];
+  const likelihood = (jf, ja) => [[jf, ja], [1 - jf, 1 - ja]];
+
+  /* Bayes' rule for one observation (eq. 2.1, 2.2) with surprise and Bayesian surprise (eq. 2.4).
+     If P(y) = 0 the observation is impossible under the model: surprise is infinite and no posterior exists.
+     0·ln 0 is taken as 0 throughout (AIF.xlogy, AIF.kl), so priors and likelihoods of exactly 0 or 1 are handled. */
+  function infer(pf, jf, ja, o) {
+    const P = prior(pf), A = likelihood(jf, ja);
+    const joint = P.map((p, s) => p * A[o][s]);
+    const evidence = AIF.sum(joint);
+    if (!(evidence > 0)) return { prior: P, A, o, joint, evidence: 0, impossible: true, posterior: null, surprise: Infinity, bayesianSurprise: null };
+    const b = AIF.bayes(P, A, o);
+    return { prior: P, A, o, joint, evidence: b.evidence, impossible: false, posterior: b.posterior, surprise: b.surprise, bayesianSurprise: AIF.kl(b.posterior, P) };
+  }
+
+  /* Variational free energy of any belief Q = [q, 1 − q] (eq. 2.5), in all three forms.
+     F may be +∞ (Q puts mass where the joint probability is zero); it is never NaN. */
+  function freeEnergy(q, pf, jf, ja, o) {
+    const Q = [q, 1 - q], i = infer(pf, jf, ja, o);
+    const entropy = AIF.entropy(Q);
+    const energy = AIF.sum(Q.map((x, s) => (x === 0 ? 0 : -x * Math.log(i.joint[s]))));
+    if (i.impossible) {
+      const complexity = AIF.kl(Q, i.prior), accuracy = AIF.sum(Q.map((x, s) => AIF.xlogy(x, i.A[o][s])));
+      return { impossible: true, F: Infinity, complexity, accuracy, divergence: null, surprise: Infinity, energy, entropy };
+    }
+    const v = AIF.vfe(Q, i.prior, i.A, o);
+    return { impossible: false, F: v.F, complexity: v.complexity, accuracy: v.accuracy, divergence: v.divergence, surprise: v.surprise, energy, entropy };
+  }
+
+  /* F as a function of Q(frog), for the plot. */
+  function curve(pf, jf, ja, o, n = 201) {
+    const q = [], F = [];
+    for (let k = 0; k < n; k++) { const x = k / (n - 1); q.push(x); F.push(freeEnergy(x, pf, jf, ja, o).F); }
+    return { q, F };
+  }
+
+  /* Perception as descent on F. Write Q(frog) = σ(v), with v the log-odds. Then
+       ∂F/∂Q(frog) = ln[Q(frog)/Q(apple)] − ln[P(y, frog)/P(y, apple)] = v − v*,   v* = log-odds of the exact posterior.
+     The scheme v̇ = −κ ∂F/∂Q(frog) = −κ (v − v*) has the exact solution v(t+dt) = v* + (v − v*) e^(−κ dt),
+     used here so the path does not depend on the frame rate. (Derivative checked by finite differences in the tests.)
+     Log-odds are clamped to ±LIM so beliefs of exactly 0 or 1 can still move. */
+  const LIM = 30, logit = p => Math.max(-LIM, Math.min(LIM, Math.log(p / (1 - p))));
+  function perceive(q, target, dt, rate = 1) {
+    const v = logit(q), vs = logit(target), v2 = vs + (v - vs) * Math.exp(-rate * dt);
+    const q2 = 1 / (1 + Math.exp(-v2));
+    /* arrive exactly: close in log-odds, or (near 0 and 1, where log-odds lose precision) close in probability */
+    if (Math.abs(v2 - vs) < 1e-3 || Math.abs(q2 - target) < 1e-9) return target;
+    return q2;
+  }
+
+  /* A run of observations. events = [{ o, look }]. Each posterior is the next prior; look = true means the
+     observer turned to a new object first, so the prior restarts from p.priorFrog.
+     cumLogEvidence = Σ ln P(y_t | earlier y on the same object) = ln P(all observations). */
+  function run(p, events) {
+    let belief = p.priorFrog, cum = 0, impossible = false; const steps = [];
+    for (const e of events) {
+      if (e.look) belief = p.priorFrog;
+      const r = infer(belief, p.jumpFrog, p.jumpApple, e.o), priorFrog = belief;
+      if (r.impossible) { impossible = true; cum = -Infinity; } else { cum += Math.log(r.evidence); belief = r.posterior[0]; }
+      steps.push(Object.assign(r, { look: !!e.look, priorFrog, posteriorFrog: r.impossible ? null : belief, cumLogEvidence: cum }));
+    }
+    return { steps, belief, cumLogEvidence: cum, impossible };
+  }
+
+  /* The action route, as a one-step choice. For each action u, the predicted outcomes are Q(y|u) = Σ_x P(y|x) Q(x|u):
+     Q(x | stay) is the current belief, Q(x | look away) is the prior for a new object.
+     Score: expected surprise under preferred outcomes C(y), S(u) = −Σ_y Q(y|u) ln C(y)  (minus the pragmatic value
+     of AIF.efe). Choice probabilities σ(−γ S). The full expected free energy G = S − epistemic value is returned
+     for comparison but is not what makes the choice here. */
+  function choice(beliefFrog, p, prefStill, gamma = 1) {
+    const A = likelihood(p.jumpFrog, p.jumpApple), C = [1 - prefStill, prefStill];
+    const score = qf => { const e = AIF.efe([qf, 1 - qf], A, C);
+      return { qo: e.qo, expectedSurprise: -e.pragmatic, epistemic: e.epistemic, risk: e.risk, ambiguity: e.ambiguity, G: e.G }; };
+    const stay = score(beliefFrog), away = score(p.priorFrog);
+    const prob = AIF.softmax([-gamma * stay.expectedSurprise, -gamma * away.expectedSurprise]);
+    return { C, stay, away, prob };
+  }
+
+  /* State of one visit: the three numbers, the list of observations, what is really on the bough, a seeded generator. */
+  class Session {
+    constructor(seed = 1) { this.seed = seed; this.reset(); }
+    reset() { this.params = Object.assign({}, TEXTBOOK); this.prefStill = 0.91; this.truth = 0; this.rnd = AIF.rng(this.seed); this.events = [{ o: 0, look: false }]; return this; }
+    clear() { this.events = []; return this; }
+    set(key, value) { this.params[key] = Math.max(0, Math.min(1, value)); return this; }
+    observe(o) { this.events.push({ o, look: false }); return o; }
+    /* The generative process: the outcome is drawn from the likelihood column of what is really there. */
+    drawOutcome() { return AIF.sample(AIF.col(likelihood(this.params.jumpFrog, this.params.jumpApple), this.truth), this.rnd); }
+    watch() { const o = this.drawOutcome(); this.events.push({ o, look: false }); return o; }
+    /* Action: a new object, frog with probability priorFrog, and one look at it. */
+    lookAway() { this.truth = AIF.sample(prior(this.params.priorFrog), this.rnd); const o = this.drawOutcome(); this.events.push({ o, look: true }); return o; }
+    state() {
+      const r = run(this.params, this.events), last = r.steps.length ? r.steps[r.steps.length - 1] : null;
+      return { params: this.params, events: this.events, truth: this.truth, prefStill: this.prefStill, run: r, last, n: r.steps.length,
+        belief: r.belief, choice: choice(r.belief, this.params, this.prefStill) };
+    }
+  }
+
+  return { AIF, TEXTBOOK, STATES, OUTCOMES, prior, likelihood, infer, freeEnergy, curve, perceive, logit, run, choice, Session };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls and the frame loop. All numbers shown come from MODEL. */
+(() => {
+'use strict';
+const M = window.MODEL, R_ = M.AIF, $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = new M.Session(20220329);
+let st = S.state(), curve = null;
+const V = { q: st.last.posterior[0], auto: true, playing: !reduce, t: 0, jumpT: -9, stillT: -9, fadeT: -9, sag: 0, shake: 0, sceneSeed: 3, guessArmed: false, quality: 1, slow: 0,
+  g: { pf: st.last.prior[0], jf: st.params.jumpFrog, ja: st.params.jumpApple, post: st.last.posterior[0], lit: 1 }, dirtyF: true, dirtySeq: true };
+const COL = { ink: '#f1eee9', soft: 'rgba(241,238,233,.74)', faint: 'rgba(241,238,233,.46)', line: 'rgba(255,255,255,.16)', gold: '#d6b24a', blue: '#7fb0dc', green: '#7cc0a2', accent: '#e8734f' };
+const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+const YN = ['jumps', 'does not jump'], YS = ['jumps', 'still'];
+const fx = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x)) ? '—' : x === Infinity ? '∞' : x === -Infinity ? '−∞' : (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace('-', '−');
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function T(c, s, x, y, o = {}) { c.font = (o.w || 500) + ' ' + (o.size || 12) + 'px ' + (o.mono ? MONO : SANS); c.fillStyle = o.col || COL.soft; c.textAlign = o.al || 'left'; c.textBaseline = o.base || 'alphabetic'; c.fillText(s, x, y); return c.measureText(s).width; }
+function TW(c, s, o = {}) { c.font = (o.w || 500) + ' ' + (o.size || 12) + 'px ' + (o.mono ? MONO : SANS); return c.measureText(s).width; }
+function fit(cv, hCss) {
+  const w = cv.clientWidth || 300, dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
+  cv.style.height = hCss + 'px'; const W = Math.round(w * dpr), H = Math.round(hCss * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return { c, w, h: hCss, dpr };
+}
+
+/* ───────── the orchard bough ───────── */
+const THING_S = 0.7;
+function makeScene(seed) {
+  const r = R_.rng(seed * 7919 + 11), R = (a, b) => a + (b - a) * r();
+  const b = [-0.06, R(0.6, 0.65), 0.3, R(0.56, 0.62), 0.62, R(0.5, 0.55), 1.08, R(0.42, 0.47)];
+  const leaves = [];
+  for (let i = 0; i < 26; i++) { const s = R(0.02, 0.98), up = r() < 0.55, o = { s, up, len: R(0.11, 0.18), ang: R(-0.9, 0.9), tone: r(), ph: R(0, 6.28), front: r() < 0.25 };
+    if (Math.abs(s - THING_S) < 0.13) { if (up) continue; o.front = false; } leaves.push(o); }
+  leaves.push({ s: THING_S + 0.17, up: true, len: 0.19, ang: 0.35, tone: 0.72, ph: 1, front: true });
+  leaves.push({ s: THING_S - 0.17, up: true, len: 0.17, ang: -0.5, tone: 0.5, ph: 2, front: false });
+  const apples = [{ s: R(0.1, 0.2), drop: R(0.13, 0.19), r: R(0.082, 0.096) }, { s: R(0.37, 0.47), drop: R(0.17, 0.23), r: R(0.076, 0.09) }];
+  const hang = { x: R(0.16, 0.3), y: R(0.2, 0.26), r: R(0.07, 0.082) };
+  const bokeh = []; for (let i = 0; i < 14; i++) bokeh.push({ x: r(), y: r() * 0.9, r: R(0.05, 0.17), a: R(0.05, 0.15), f: R(0.1, 0.3), p: R(0, 6.28), warm: r() });
+  const far = []; for (let i = 0; i < 18; i++) far.push({ x: r(), y: r() * 0.7, len: R(0.14, 0.3), ang: R(0, 6.28), a: R(0.25, 0.6) });
+  const dapples = []; for (let i = 0; i < 8; i++) dapples.push({ s: r(), a: R(0.1, 0.24), f: R(0.15, 0.4), p: R(0, 6.28), r: R(0.035, 0.075) });
+  return { b, leaves, apples, hang, bokeh, far, dapples };
+}
+let scene = makeScene(V.sceneSeed);
+function boughPt(s, w, h) {
+  const P = scene.b, u = 1 - s;
+  const x = (u * u * u * P[0] + 3 * u * u * s * P[2] + 3 * u * s * s * P[4] + s * s * s * P[6]) * w;
+  const y = (u * u * u * P[1] + 3 * u * u * s * P[3] + 3 * u * s * s * P[5] + s * s * s * P[7]) * h;
+  const dx = (3 * u * u * (P[2] - P[0]) + 6 * u * s * (P[4] - P[2]) + 3 * s * s * (P[6] - P[4])) * w;
+  const dy = (3 * u * u * (P[3] - P[1]) + 6 * u * s * (P[5] - P[3]) + 3 * s * s * (P[7] - P[5])) * h, L = Math.hypot(dx, dy);
+  return { x, y: y + V.sag * h * Math.exp(-((s - THING_S) * (s - THING_S)) / 0.06), tx: dx / L, ty: dy / L, nx: -dy / L, ny: dx / L, th: h * (0.09 - 0.036 * s) };
+}
+function leaf(c, x, y, ang, L, tone, veins) {
+  c.save(); c.translate(x, y); c.rotate(ang); const W = L * 0.25;
+  c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(L * 0.25, -W * 1.5, L * 0.75, -W * 1.1, L, 0); c.bezierCurveTo(L * 0.75, W * 1.1, L * 0.25, W * 1.5, 0, 0);
+  const g = c.createLinearGradient(0, -W, L * 0.4, W); const hue = 98 + tone * 26, li = 13 + tone * 17;
+  g.addColorStop(0, 'hsl(' + hue + ',42%,' + (li + 9) + '%)'); g.addColorStop(1, 'hsl(' + (hue + 8) + ',40%,' + li + '%)');
+  c.fillStyle = g; c.fill();
+  c.strokeStyle = 'hsla(' + (hue - 10) + ',45%,' + (li + 22) + '%,.55)'; c.lineWidth = Math.max(0.6, L * 0.012);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * 0.5, -W * 0.12, L, 0); c.stroke();
+  if (veins) { c.lineWidth = Math.max(0.4, L * 0.006); c.beginPath();
+    for (let k = 1; k < 5; k++) { const p = k / 5 * L; c.moveTo(p, -W * 0.05); c.lineTo(p + L * 0.12, -W * (0.95 - k * 0.12)); c.moveTo(p, 0); c.lineTo(p + L * 0.12, W * (0.95 - k * 0.12)); } c.stroke(); }
+  c.restore();
+}
+const RED = { hi: '#f4a07c', mid: '#c93a2c', lo: '#5d1014', patch: 'rgba(222,200,96,.5)' }, GREEN = { hi: '#dbe88e', mid: '#86ad3e', lo: '#2a4519', patch: 'rgba(226,140,92,.28)' };
+function fruit(c, r, pal) {
+  c.beginPath(); c.moveTo(0, -0.8 * r); c.bezierCurveTo(0.5 * r, -1.04 * r, 1.06 * r, -0.6 * r, 1.0 * r, 0.04 * r); c.bezierCurveTo(0.95 * r, 0.7 * r, 0.42 * r, 1.0 * r, 0, 0.93 * r);
+  c.bezierCurveTo(-0.42 * r, 1.0 * r, -0.95 * r, 0.7 * r, -1.0 * r, 0.04 * r); c.bezierCurveTo(-1.06 * r, -0.6 * r, -0.5 * r, -1.04 * r, 0, -0.8 * r); c.closePath();
+  const g = c.createRadialGradient(-0.38 * r, -0.42 * r, r * 0.06, -0.1 * r, 0, r * 1.25); g.addColorStop(0, pal.hi); g.addColorStop(0.45, pal.mid); g.addColorStop(1, pal.lo);
+  c.fillStyle = g; c.fill();
+  c.save(); c.clip();
+  let p = c.createRadialGradient(0.25 * r, -0.7 * r, 0, 0.25 * r, -0.7 * r, r * 0.8); p.addColorStop(0, pal.patch); p.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = p; c.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+  p = c.createRadialGradient(0, -0.84 * r, 0, 0, -0.84 * r, r * 0.3); p.addColorStop(0, 'rgba(20,12,6,.7)'); p.addColorStop(1, 'rgba(20,12,6,0)'); c.fillStyle = p; c.fillRect(-r, -r * 1.2, r * 2, r * 0.8);
+  c.restore();
+  c.fillStyle = 'rgba(255,255,255,.42)'; c.beginPath(); c.ellipse(-0.42 * r, -0.44 * r, r * 0.13, r * 0.07, -0.7, 0, 6.3); c.fill();
+  c.strokeStyle = '#3b2a1c'; c.lineWidth = Math.max(1.2, r * 0.07); c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -0.8 * r); c.quadraticCurveTo(0.03 * r, -1.1 * r, 0.14 * r, -1.3 * r); c.stroke();
+}
+function limb(c, pts, wid, col, edge) {
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let pass = 0; pass < 2; pass++) { c.strokeStyle = pass ? col : edge; c.lineWidth = pass ? wid : wid + Math.max(1, wid * 0.22); c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke(); }
+}
+function frogBody(c, R) {
+  c.beginPath(); c.moveTo(-1.06 * R, -0.24 * R); c.bezierCurveTo(-0.95 * R, -0.8 * R, -0.15 * R, -0.98 * R, 0.5 * R, -0.5 * R); c.bezierCurveTo(0.95 * R, -0.18 * R, 1.02 * R, 0.36 * R, 0.6 * R, 0.5 * R);
+  c.bezierCurveTo(0.1 * R, 0.63 * R, -0.5 * R, 0.56 * R, -0.76 * R, 0.3 * R); c.bezierCurveTo(-0.96 * R, 0.14 * R, -1.13 * R, -0.02 * R, -1.06 * R, -0.24 * R); c.closePath();
+}
+/* A European tree frog in profile, facing left. j = 0 sitting, j = 1 legs extended in the air. Feet rest at y = +0.62 R. */
+function frog(c, R, j) {
+  const L = (a, b) => (a + (b - a) * j) * R, edge = '#1f3a16', legc = '#5b9432';
+  c.save(); c.rotate(-0.28 * j);
+  limb(c, [[-0.36 * R, 0.2 * R], [L(-0.42, -0.78), L(0.46, 0.36)], [L(-0.56, -1.1), L(0.6, 0.4)]], 0.1 * R, '#4a7d2a', edge);
+  limb(c, [[0.42 * R, 0.2 * R], [L(0.1, 1.0), L(0.1, 0.42)], [L(0.7, 1.5), L(0.5, 0.74)], [L(0.26, 1.95), L(0.6, 0.9)]], 0.13 * R, '#4a7d2a', edge);
+  const g = c.createRadialGradient(-0.3 * R, -0.6 * R, R * 0.08, 0, -0.05 * R, R * 1.3); g.addColorStop(0, '#b4d962'); g.addColorStop(0.5, '#69a536'); g.addColorStop(1, '#2b531d');
+  frogBody(c, R); c.fillStyle = g; c.fill(); c.strokeStyle = edge; c.lineWidth = Math.max(0.8, R * 0.025); c.stroke();
+  c.save(); frogBody(c, R); c.clip();
+  c.fillStyle = 'rgba(236,238,200,.82)'; c.beginPath(); c.ellipse(-0.3 * R, 0.62 * R, 0.85 * R, 0.3 * R, 0.08, 0, 6.3); c.fill();
+  c.strokeStyle = 'rgba(58,38,20,.62)'; c.lineWidth = R * 0.085; c.lineCap = 'round'; c.beginPath(); c.moveTo(-1.02 * R, -0.3 * R); c.quadraticCurveTo(-0.6 * R, -0.52 * R, -0.2 * R, -0.3 * R); c.quadraticCurveTo(0.3 * R, -0.02 * R, 0.78 * R, 0.3 * R); c.stroke();
+  c.strokeStyle = 'rgba(240,236,190,.5)'; c.lineWidth = R * 0.03; c.beginPath(); c.moveTo(-0.25 * R, -0.22 * R); c.quadraticCurveTo(0.3 * R, 0.07 * R, 0.76 * R, 0.37 * R); c.stroke();
+  c.restore();
+  c.fillStyle = '#6aa637'; c.strokeStyle = edge; c.lineWidth = Math.max(0.8, R * 0.025); c.beginPath(); c.arc(-0.56 * R, -0.62 * R, 0.2 * R, 0, 6.3); c.fill(); c.stroke();
+  c.fillStyle = '#d9a63a'; c.beginPath(); c.arc(-0.57 * R, -0.63 * R, 0.14 * R, 0, 6.3); c.fill();
+  c.fillStyle = '#12100c'; c.beginPath(); c.ellipse(-0.57 * R, -0.63 * R, 0.105 * R, 0.05 * R, 0, 0, 6.3); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(-0.62 * R, -0.69 * R, 0.028 * R, 0, 6.3); c.fill();
+  c.strokeStyle = 'rgba(25,40,15,.8)'; c.lineWidth = Math.max(0.7, R * 0.02); c.beginPath(); c.moveTo(-1.07 * R, -0.2 * R); c.quadraticCurveTo(-0.82 * R, -0.12 * R, -0.55 * R, -0.2 * R); c.stroke();
+  c.fillStyle = 'rgba(25,40,15,.8)'; c.beginPath(); c.arc(-0.96 * R, -0.36 * R, 0.022 * R, 0, 6.3); c.fill();
+  const hip = [0.5 * R, 0.16 * R], knee = [L(-0.04, 0.98), L(0.04, 0.5)], ank = [L(0.64, 1.56), L(0.5, 0.86)], toe = [L(0.12, 2.06), L(0.6, 1.06)];
+  limb(c, [ank, toe], 0.09 * R, legc, edge); limb(c, [knee, ank], 0.19 * R, legc, edge); limb(c, [hip, knee], 0.33 * R, '#63a035', edge);
+  const sh = [-0.5 * R, 0.22 * R], el = [L(-0.6, -0.92), L(0.47, 0.3)], hand = [L(-0.82, -1.28), L(0.6, 0.26)];
+  limb(c, [sh, el, hand], 0.11 * R, legc, edge);
+  c.fillStyle = '#9cc85a'; for (const p of [toe, hand]) { c.beginPath(); c.arc(p[0], p[1], 0.075 * R, 0, 6.3); c.fill(); c.strokeStyle = edge; c.lineWidth = Math.max(0.6, R * 0.02); c.stroke(); }
+  c.restore();
+}
+const layerA = document.createElement('canvas'), layerF = document.createElement('canvas'); let layerKey = '';
+function thingLayers(R, dpr, j) {
+  const size = Math.ceil(R * 6.4 * dpr), key = size + '|' + j.toFixed(3);
+  if (layerA.width !== size) { layerA.width = layerA.height = size; layerF.width = layerF.height = size; layerKey = '';
+    const a = layerA.getContext('2d'); a.setTransform(dpr, 0, 0, dpr, size / 2, size / 2); a.translate(0, -0.27 * R); fruit(a, 0.88 * R, GREEN); }
+  if (key !== layerKey) { layerKey = key; const f = layerF.getContext('2d'); f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, size, size); f.setTransform(dpr, 0, 0, dpr, size / 2, size / 2); frog(f, R, j); }
+  return R * 6.4;
+}
+function drawScene(c, r, dpr) {
+  const w = r.w, h = r.h, t = V.t, hq = V.quality > 0;
+  c.save(); c.beginPath(); c.rect(r.x, r.y, w, h); c.clip(); c.translate(r.x, r.y);
+  let g = c.createLinearGradient(0, 0, w * 0.5, h); g.addColorStop(0, '#1b2e1f'); g.addColorStop(0.5, '#0f1b14'); g.addColorStop(1, '#070b09'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  g = c.createRadialGradient(w * 0.16, -h * 0.12, 0, w * 0.16, -h * 0.12, h * 1.05); g.addColorStop(0, 'rgba(240,222,150,.30)'); g.addColorStop(0.5, 'rgba(180,200,110,.09)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  for (const f of scene.far) leafSil(c, f.x * w, f.y * h, f.ang + 0.03 * Math.sin(t * 0.5 + f.x * 9), f.len * h, f.a);
+  const nb = hq ? scene.bokeh.length : 7;
+  for (let i = 0; i < nb; i++) { const b = scene.bokeh[i], x = b.x * w + Math.sin(t * b.f + b.p) * h * 0.02, y = b.y * h + Math.cos(t * b.f * 0.8 + b.p) * h * 0.012, rr = b.r * h, a = b.a * (0.75 + 0.25 * Math.sin(t * b.f * 2 + b.p));
+    g = c.createRadialGradient(x, y, 0, x, y, rr); const col = b.warm > 0.5 ? '236,222,150' : '170,214,130'; g.addColorStop(0, 'rgba(' + col + ',' + a + ')'); g.addColorStop(0.7, 'rgba(' + col + ',' + a * 0.55 + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+  const sway = (ph, k) => (0.045 + V.shake * 0.16) * Math.sin(t * (0.9 + k * 0.3) + ph) + V.shake * 0.1 * Math.sin(t * 17 + ph);
+  /* an apple hanging from a twig that enters from above */
+  { const a = scene.hang, x = a.x * w, y = a.y * h, rr = a.r * h; c.strokeStyle = '#3a2c20'; c.lineWidth = Math.max(1.5, h * 0.012); c.lineCap = 'round'; c.beginPath(); c.moveTo(x + h * 0.1, -4); c.quadraticCurveTo(x + h * 0.06, y - rr * 2.4, x + rr * 0.14, y - rr * 1.25); c.stroke();
+    leaf(c, x + h * 0.07, y - rr * 2.3, 0.5 + sway(1, 0), h * 0.2, 0.6, hq); leaf(c, x + h * 0.075, y - rr * 2.6, 2.5 + sway(2, 1), h * 0.19, 0.35, hq);
+    c.save(); c.translate(x, y); c.rotate(0.03 * Math.sin(t * 0.7)); fruit(c, rr, RED); c.restore(); leaf(c, x + h * 0.085, y - rr * 2.9, 1.5 + sway(3, 0), h * 0.17, 0.85, hq); }
+  const leafAt = lf => { const p = boughPt(lf.s, w, h), sgn = lf.up ? -1 : 1, bx = p.x + p.nx * sgn * p.th * 0.4, by = p.y + p.ny * sgn * p.th * 0.4;
+    leaf(c, bx, by, Math.atan2(p.ny * sgn, p.nx * sgn) + lf.ang + sway(lf.ph, lf.tone), lf.len * h, lf.tone, hq); };
+  for (const lf of scene.leaves) if (!lf.front) leafAt(lf);
+  for (const a of scene.apples) { const p = boughPt(a.s, w, h), rr = a.r * h, x = p.x + Math.sin(t * 0.6 + a.s * 20) * h * 0.004, y = p.y + a.drop * h + rr;
+    c.strokeStyle = '#3a2c20'; c.lineWidth = Math.max(1.2, h * 0.008); c.beginPath(); c.moveTo(p.x, p.y); c.quadraticCurveTo(p.x + 2, y - rr * 1.8, x + rr * 0.14, y - rr * 1.28); c.stroke();
+    c.save(); c.translate(x, y); fruit(c, rr, RED); c.restore(); }
+  /* the bough */
+  const N = 26, top = [], botm = [];
+  for (let i = 0; i <= N; i++) { const p = boughPt(i / N, w, h); top.push([p.x - p.nx * p.th / 2, p.y - p.ny * p.th / 2]); botm.push([p.x + p.nx * p.th / 2, p.y + p.ny * p.th / 2]); }
+  const boughPath = () => { c.beginPath(); c.moveTo(top[0][0], top[0][1]); for (const q of top) c.lineTo(q[0], q[1]); for (let i = N; i >= 0; i--) c.lineTo(botm[i][0], botm[i][1]); c.closePath(); };
+  const pm = boughPt(0.5, w, h); g = c.createLinearGradient(pm.x - pm.nx * pm.th * 0.6, pm.y - pm.ny * pm.th * 0.6, pm.x + pm.nx * pm.th * 0.6, pm.y + pm.ny * pm.th * 0.6);
+  g.addColorStop(0, '#8a745a'); g.addColorStop(0.3, '#5b4a3a'); g.addColorStop(0.75, '#2c231c'); g.addColorStop(1, '#15110e'); boughPath(); c.fillStyle = g; c.fill();
+  c.save(); boughPath(); c.clip();
+  c.strokeStyle = 'rgba(20,14,10,.35)'; c.lineWidth = 1;
+  for (let k = 0; k < (hq ? 5 : 2); k++) { c.beginPath(); for (let i = 0; i <= N; i++) { const f = (k + 0.7) / 5.6, wob = Math.sin(i * 1.7 + k * 2.1) * 1.4, x = top[i][0] + (botm[i][0] - top[i][0]) * f, y = top[i][1] + (botm[i][1] - top[i][1]) * f + wob; if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+  if (hq) for (const d of scene.dapples) { const s = (d.s + 0.02 * Math.sin(t * d.f + d.p) + 1) % 1, p = boughPt(s, w, h), rr = d.r * h, a = d.a * (0.7 + 0.3 * Math.sin(t * d.f * 1.7 + d.p));
+    g = c.createRadialGradient(p.x, p.y - p.th * 0.2, 0, p.x, p.y - p.th * 0.2, rr); g.addColorStop(0, 'rgba(255,234,170,' + a + ')'); g.addColorStop(1, 'rgba(255,234,170,0)'); c.fillStyle = g; c.fillRect(p.x - rr, p.y - rr, rr * 2, rr * 2); }
+  c.restore();
+  /* the ambiguous thing: an apple layer and a frog layer, mixed in proportion to the belief Q */
+  const R = h * (r.narrow ? 0.14 : 0.125), p = boughPt(THING_S, w, h), ax = p.x - p.nx * p.th / 2, ay = p.y - p.ny * p.th / 2 - 0.58 * R;
+  let lift = 0, ext = 0, sq = 1;
+  const tau = (t - V.jumpT) / 1.0;
+  if (tau >= 0 && tau < 1) { if (tau < 0.18) sq = 1 - 0.16 * Math.sin(Math.PI * tau / 0.18); else if (tau < 0.82) { const a = (tau - 0.18) / 0.64; lift = 4 * a * (1 - a) * h * 0.17; ext = Math.pow(Math.sin(Math.PI * a), 0.7); } else sq = 1 - 0.12 * Math.sin(Math.PI * (tau - 0.82) / 0.18); }
+  const q = V.q, size = thingLayers(R, dpr, ext);
+  c.fillStyle = 'rgba(0,0,0,' + 0.32 * (1 - Math.min(1, lift / (h * 0.2))) + ')'; c.beginPath(); c.ellipse(ax, ay + 0.6 * R, R * 0.95, R * 0.14, Math.atan2(p.ty, p.tx), 0, 6.3); c.fill();
+  c.save(); c.translate(ax, ay - lift + 0.62 * R); c.scale(1 + (1 - sq) * 0.6, sq); c.translate(0, -0.62 * R);
+  c.globalAlpha = 1 - q; if (q < 1) c.drawImage(layerA, -size / 2, -size / 2, size, size);
+  c.globalAlpha = q; if (q > 0) c.drawImage(layerF, -size / 2, -size / 2, size, size);
+  c.restore(); c.globalAlpha = 1;
+  const ts = (t - V.stillT) / 0.9; if (ts >= 0 && ts < 1) { c.strokeStyle = 'rgba(241,238,233,' + 0.5 * (1 - ts) + ')'; c.lineWidth = 1; c.beginPath(); c.arc(ax, ay, R * (1.9 - 0.5 * ts), 0, 6.3); c.stroke(); }
+  for (const lf of scene.leaves) if (lf.front) leafAt(lf);
+  g = c.createRadialGradient(w * 0.5, h * 0.45, h * 0.35, w * 0.5, h * 0.5, Math.max(w, h) * 0.85); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const fa = 1 - (t - V.fadeT) / 0.7; if (fa > 0) { c.fillStyle = 'rgba(5,7,6,' + fa + ')'; c.fillRect(0, 0, w, h); }
+  /* caption: the picture is the belief */
+  c.fillStyle = 'rgba(8,10,11,.66)'; c.fillRect(0, h - 34, w, 34);
+  const lab = w < 440 ? 'Drawn as the belief Q(frog) = ' : 'The green shape is drawn as the belief: Q(frog) = ';
+  const tw = T(c, lab, 14, h - 13, { size: 12, col: COL.soft }); T(c, fx(q, 2), 14 + tw, h - 13, { size: 12.5, mono: true, col: COL.blue, w: 600 });
+  if (w > 290) { const bw = 54, bx = w - 14 - bw; c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(bx, h - 21, bw, 6); c.fillStyle = COL.blue; c.fillRect(bx, h - 21, bw * q, 6); }
+  c.restore();
+}
+function leafSil(c, x, y, ang, L, a) { c.save(); c.translate(x, y); c.rotate(ang); const W = L * 0.26; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(L * 0.25, -W * 1.5, L * 0.75, -W * 1.1, L, 0); c.bezierCurveTo(L * 0.75, W * 1.1, L * 0.25, W * 1.5, 0, 0); c.fillStyle = 'rgba(16,32,20,' + a + ')'; c.fill(); c.restore(); }
+
+/* ───────── the unit square: width = prior, height = likelihood, area = joint ───────── */
+function drawDiagram(c, r) {
+  const last = st.last, o = last ? last.o : null, imp = !!(last && last.impossible), g = V.g;
+  const pr = last ? last.prior : M.prior(st.params.priorFrog), A = M.likelihood(st.params.jumpFrog, st.params.jumpApple);
+  const padX = 34, top = 76, bot = 86, side = Math.min(r.w - 2 * padX, r.h - top - bot), sx = r.x + (r.w - side) / 2, sy = r.y + top + (r.h - top - bot - side) * 0.4;
+  c.fillStyle = '#0d0f12'; c.fillRect(r.x, r.y, r.w, r.h);
+  c.save(); c.font = '600 10.5px ' + SANS; try { c.letterSpacing = '1.5px'; } catch (e) {} c.fillStyle = COL.soft; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('THE MODEL AS AREAS', sx - 18, r.y + 24); c.restore();
+  T(c, 'width = prior · height = likelihood · area = both', sx - 18, r.y + 41, { size: 11.5, col: COL.faint });
+  const wf = g.pf * side, xs = [sx, sx + wf], ws = [wf, side - wf], J = [g.jf, g.ja], names = ['frog', 'apple'];
+  for (let s = 0; s < 2; s++) { const hj = J[s] * side, cells = [[xs[s], sy + side - hj, ws[s], hj], [xs[s], sy, ws[s], side - hj]];
+    for (let y = 0; y < 2; y++) { const [cx, cy, cw, ch] = cells[y], lit = o === y && !imp;
+      c.fillStyle = lit ? (s === 0 ? 'rgba(124,192,162,' + (0.25 + 0.67 * g.lit) + ')' : 'rgba(124,192,162,' + (0.14 + 0.3 * g.lit) + ')') : 'rgba(255,255,255,.035)'; c.fillRect(cx, cy, cw, ch);
+      if (lit && s === 1 && cw > 3 && ch > 3) { c.save(); c.beginPath(); c.rect(cx, cy, cw, ch); c.clip(); c.strokeStyle = 'rgba(124,192,162,.5)'; c.lineWidth = 1; c.beginPath(); for (let k = -ch; k < cw; k += 7) { c.moveTo(cx + k, cy + ch); c.lineTo(cx + k + ch, cy); } c.stroke(); c.restore(); }
+      const v = pr[s] * A[y][s], txt = fx(v, 3), col = lit ? (s === 0 ? '#0b1410' : COL.ink) : COL.faint;
+      if (cw > 46 && ch > 17) T(c, txt, cx + cw / 2, cy + ch / 2, { size: 12, mono: true, al: 'center', base: 'middle', col, w: lit ? 600 : 500 });
+      else if (ch > 46 && cw > 15) { c.save(); c.translate(cx + cw / 2, cy + ch / 2); c.rotate(-Math.PI / 2); T(c, txt, 0, 0, { size: 12, mono: true, al: 'center', base: 'middle', col, w: lit ? 600 : 500 }); c.restore(); }
+    }
+    c.strokeStyle = 'rgba(241,238,233,.34)'; c.lineWidth = 1; if (hj > 0.5 && hj < side - 0.5 && ws[s] > 0.5) { c.beginPath(); c.moveTo(xs[s], Math.round(sy + side - hj) + 0.5); c.lineTo(xs[s] + ws[s], Math.round(sy + side - hj) + 0.5); c.stroke(); }
+  }
+  c.strokeStyle = 'rgba(241,238,233,.34)'; if (wf > 0.5 && wf < side - 0.5) { c.beginPath(); c.moveTo(Math.round(sx + wf) + 0.5, sy); c.lineTo(Math.round(sx + wf) + 0.5, sy + side); c.stroke(); }
+  c.strokeStyle = 'rgba(241,238,233,.7)'; c.strokeRect(Math.round(sx) + 0.5, Math.round(sy) + 0.5, Math.round(side), Math.round(side));
+  /* widths: the prior (gold) */
+  c.strokeStyle = COL.gold; c.lineWidth = 1.5;
+  const brH = (x1, x2) => { if (x2 - x1 < 1) return; c.beginPath(); c.moveTo(x1 + 1, sy - 4); c.lineTo(x1 + 1, sy - 9); c.lineTo(x2 - 1, sy - 9); c.lineTo(x2 - 1, sy - 4); c.stroke(); };
+  brH(sx, sx + wf); brH(sx + wf, sx + side);
+  T(c, 'P(frog) = ' + fx(pr[0], 2), sx, sy - 16, { size: 12, col: COL.gold, w: 600 }); T(c, 'P(apple) = ' + fx(pr[1], 2), sx + side, sy - 16, { size: 12, col: COL.gold, w: 600, al: 'right' });
+  /* heights: the likelihoods */
+  c.strokeStyle = COL.soft; c.lineWidth = 1.5;
+  const brV = (x, dir, hj, text) => { const y2 = sy + side, y1 = y2 - hj; if (hj >= 1) { c.beginPath(); c.moveTo(x - dir * 5, y1 + 1); c.lineTo(x, y1 + 1); c.lineTo(x, y2 - 1); c.lineTo(x - dir * 5, y2 - 1); c.stroke(); }
+    const tw = TW(c, text, { size: 11.5 }), cy = clamp(y2 - hj / 2, sy + tw / 2, sy + side - tw / 2); c.save(); c.translate(x + dir * 11, cy); c.rotate(-Math.PI / 2); T(c, text, 0, 0, { size: 11.5, al: 'center', base: 'middle', col: COL.soft }); c.restore(); };
+  brV(sx - 8, -1, J[0] * side, 'P(jumps | frog) = ' + fx(A[0][0], 2)); brV(sx + side + 8, 1, J[1] * side, 'P(jumps | apple) = ' + fx(A[0][1], 2));
+  /* below: the lit areas, and the posterior as their ratio */
+  const y1 = sy + side + 22, by = y1 + 9, bh = 16;
+  if (o === null) { c.setLineDash([4, 4]); c.strokeStyle = COL.faint; c.lineWidth = 1; c.strokeRect(sx + 0.5, by + 0.5, side, bh); c.setLineDash([]);
+    T(c, 'Nothing observed yet, so no row is lit.', sx, y1, { size: 11.5, col: COL.faint }); T(c, 'The posterior will appear here.', sx, by + bh + 17, { size: 11.5, col: COL.faint }); }
+  else if (imp) { c.setLineDash([4, 4]); c.strokeStyle = COL.accent; c.lineWidth = 1; c.strokeRect(sx + 0.5, by + 0.5, side, bh); c.setLineDash([]);
+    T(c, 'The lit area is zero: P(' + YS[o] + ') = 0.', sx, y1, { size: 11.5, col: COL.accent, w: 600 }); T(c, 'Impossible under this model. No posterior exists.', sx, by + bh + 17, { size: 11.5, col: COL.accent }); }
+  else { const jn = last.joint;
+    c.fillStyle = 'rgba(124,192,162,.92)'; c.fillRect(sx, y1 - 9, 9, 9); let x = sx + 13; x += T(c, 'frog, ' + YS[o] + ' ', x, y1, { size: 11.5, col: COL.soft }); T(c, fx(jn[0], 3), x, y1, { size: 11.5, mono: true, col: COL.green, w: 600 });
+    const t2 = 'apple, ' + YS[o] + ' ', n2 = fx(jn[1], 3), wN = TW(c, n2, { size: 11.5, mono: true, w: 600 }), wT = TW(c, t2, { size: 11.5 }); let xr = sx + side - wN; T(c, n2, xr, y1, { size: 11.5, mono: true, col: COL.green, w: 600 }); xr -= wT; T(c, t2, xr, y1, { size: 11.5, col: COL.soft });
+    c.fillStyle = 'rgba(124,192,162,.44)'; c.fillRect(xr - 13, y1 - 9, 9, 9); c.strokeStyle = 'rgba(124,192,162,.7)'; c.lineWidth = 1; c.strokeRect(xr - 12.5, y1 - 8.5, 8, 8);
+    const pw = clamp(g.post, 0, 1) * side; c.fillStyle = COL.blue; c.fillRect(sx, by, pw, bh); c.fillStyle = 'rgba(127,176,220,.34)'; c.fillRect(sx + pw, by, side - pw, bh); c.strokeStyle = 'rgba(241,238,233,.6)'; c.strokeRect(sx + 0.5, by + 0.5, side, bh);
+    const f1 = 'P(frog | ' + YS[o] + ') = ' + fx(jn[0], 3) + ' ⁄ ' + fx(last.evidence, 3) + ' = ', big = side > 250;
+    x = sx + T(c, f1, sx, by + bh + 17, { size: big ? 12 : 11, col: COL.blue }); T(c, fx(last.posterior[0], 2), x, by + bh + 17, { size: big ? 12.5 : 11.5, mono: true, col: COL.blue, w: 700 });
+    if (side > 300) T(c, 'apple ' + fx(last.posterior[1], 2), sx + side, by + bh + 17, { size: 11.5, col: 'rgba(127,176,220,.75)', al: 'right' });
+  }
+}
+function stageLayout(w) {
+  if (w >= 560) { const h = Math.round(w * 10 / 16), dw = Math.min(Math.round(h * 0.92), Math.round(w * 0.58)); return { h, scene: { x: 0, y: 0, w: w - dw, h, narrow: false }, diag: { x: w - dw, y: 0, w: dw, h } }; }
+  const sh = Math.round(w * 0.68), dh = (w - 68) + 76 + 92; return { h: sh + dh, scene: { x: 0, y: 0, w, h: sh, narrow: true }, diag: { x: 0, y: sh, w, h: dh } };
+}
+const cvS = $('view'), cvF = $('fe'), cvQ = $('seq');
+function drawStage() {
+  const lay = stageLayout(cvS.clientWidth || 300), f = fit(cvS, lay.h);
+  drawDiagram(f.c, lay.diag); drawScene(f.c, lay.scene, f.dpr);
+  f.c.strokeStyle = COL.line; f.c.lineWidth = 1; f.c.beginPath(); if (lay.diag.x > 0) { f.c.moveTo(lay.diag.x + 0.5, 0); f.c.lineTo(lay.diag.x + 0.5, lay.h); } else { f.c.moveTo(0, lay.diag.y + 0.5); f.c.lineTo(f.w, lay.diag.y + 0.5); } f.c.stroke();
+}
+
+/* ───────── free energy against Q(frog) ───────── */
+function drawF() {
+  const w0 = cvF.clientWidth || 300, f = fit(cvF, Math.round(w0 >= 460 ? w0 * 0.66 : w0 * 0.98)), c = f.c, w = f.w, h = f.h, last = st.last;
+  c.fillStyle = '#0d0f12'; c.fillRect(0, 0, w, h);
+  const ml = 44, mr = 16, mt = 18, pb = h - 122, pw = w - ml - mr, ph = pb - mt;
+  if (!last || last.impossible) {
+    c.strokeStyle = COL.line; c.strokeRect(ml + 0.5, mt + 0.5, pw, ph);
+    const msg = !last ? ['No observation yet.', 'Free energy F[Q, y] is defined once there is an outcome y.'] : ['P(y) = 0: the observation is impossible under the model.', 'Surprise and free energy are infinite for every belief Q.'];
+    T(c, msg[0], ml + pw / 2, mt + ph / 2 - 8, { size: 13.5, al: 'center', col: last ? COL.accent : COL.ink, w: 600 }); wrap(c, msg[1], ml + pw / 2, mt + ph / 2 + 14, pw - 30, 16, { size: 12, al: 'center', col: COL.soft });
+    T(c, 'your belief Q(frog)', ml + pw / 2, pb + 32, { size: 11.5, al: 'center', col: COL.faint }); return;
+  }
+  const P = st.last, pf = P.prior[0], jf = st.params.jumpFrog, ja = st.params.jumpApple, sur = P.surprise, post = P.posterior[0];
+  let mx = sur + 1; for (let k = 0; k < curve.q.length; k++) if (curve.q[k] >= 0.02 && curve.q[k] <= 0.98 && isFinite(curve.F[k])) mx = Math.max(mx, curve.F[k]);
+  const ymax = Math.ceil(Math.min(sur + 6, mx * 1.06) * 2) / 2, X = q => ml + q * pw, Y = v => pb - Math.min(v, ymax * 1.5) / ymax * ph;
+  /* region no belief can reach */
+  c.save(); c.beginPath(); c.rect(ml, Y(sur), pw, pb - Y(sur)); c.clip(); c.fillStyle = 'rgba(232,115,79,.07)'; c.fillRect(ml, mt, pw, ph); c.strokeStyle = 'rgba(232,115,79,.16)'; c.lineWidth = 1; c.beginPath(); for (let k = -ph; k < pw; k += 9) { c.moveTo(ml + k, pb); c.lineTo(ml + k + ph, mt); } c.stroke(); c.restore();
+  c.strokeStyle = COL.line; c.lineWidth = 1; c.fillStyle = COL.faint;
+  const stepY = ymax > 8 ? 2 : 1; for (let v = 0; v <= ymax + 1e-9; v += stepY) { c.beginPath(); c.moveTo(ml, Math.round(Y(v)) + 0.5); c.lineTo(ml + pw, Math.round(Y(v)) + 0.5); c.stroke(); T(c, String(v), ml - 8, Y(v), { size: 11, mono: true, al: 'right', base: 'middle', col: COL.faint }); }
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) T(c, v === 0 ? '0' : v === 1 ? '1' : String(v), X(v), pb + 15, { size: 11, mono: true, al: 'center', col: COL.faint });
+  T(c, 'your belief Q(frog)', ml + pw / 2, pb + 32, { size: 11.5, al: 'center', col: COL.faint });
+  c.save(); c.translate(13, mt + ph / 2); c.rotate(-Math.PI / 2); T(c, 'nats', 0, 0, { size: 11, al: 'center', base: 'middle', col: COL.faint }); c.restore();
+  /* the curve F(Q) */
+  c.save(); c.beginPath(); c.rect(ml, mt - 2, pw, ph + 4); c.clip(); c.strokeStyle = COL.accent; c.lineWidth = 2.2; c.lineJoin = 'round'; c.beginPath(); let pen = false;
+  for (let k = 0; k < curve.q.length; k++) { const v = curve.F[k]; if (!isFinite(v)) { pen = false; continue; } const x = X(curve.q[k]), y = Y(v); if (pen) c.lineTo(x, y); else { c.moveTo(x, y); pen = true; } } c.stroke(); c.restore();
+  /* surprise line and the posterior */
+  const ys = Math.round(Y(sur)) + 0.5; c.setLineDash([6, 5]); c.strokeStyle = COL.ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(ml, ys); c.lineTo(ml + pw, ys); c.stroke(); c.setLineDash([]);
+  const leftSide = post > 0.5, lx = leftSide ? ml + 8 : ml + pw - 8, al = leftSide ? 'left' : 'right';
+  if (pb - ys > 34) { T(c, 'surprise −ln P(y) = ' + fx(sur, 2), lx, ys + 15, { size: 12, col: COL.ink, al, w: 600 }); if (pb - ys > 50) T(c, 'no belief reaches below this line', lx, ys + 31, { size: 11, col: COL.faint, al }); }
+  else T(c, 'surprise −ln P(y) = ' + fx(sur, 2), lx, ys - 7, { size: 12, col: COL.ink, al, w: 600 });
+  T(c, 'free energy F[Q, y]', leftSide ? X(0.03) + 10 : X(0.97) - 10, mt + 14, { size: 12, col: COL.accent, al: leftSide ? 'left' : 'right', w: 600 });
+  c.strokeStyle = COL.blue; c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(X(post), ys); c.lineTo(X(post), pb); c.stroke(); c.setLineDash([]);
+  c.fillStyle = COL.blue; c.beginPath(); c.moveTo(X(post), pb); c.lineTo(X(post) - 5, pb + 7); c.lineTo(X(post) + 5, pb + 7); c.closePath(); c.fill();
+  if (pb - ys > 22) T(c, 'exact posterior ' + fx(post, 2), X(post) + (leftSide ? -8 : 8), pb - 8, { size: 11.5, col: COL.blue, al: leftSide ? 'right' : 'left' });
+  /* the visitor's belief */
+  const fe = M.freeEnergy(V.q, pf, jf, ja, P.o), xq = X(V.q), yq = isFinite(fe.F) ? Math.max(mt, Y(fe.F)) : mt, off = !isFinite(fe.F) || fe.F > ymax;
+  c.strokeStyle = COL.blue; c.lineWidth = 2.5; c.beginPath(); c.moveTo(xq, ys); c.lineTo(xq, yq); c.stroke();
+  c.fillStyle = '#0d0f12'; c.strokeStyle = COL.ink; c.lineWidth = 2; c.beginPath(); c.arc(xq, yq, 5.5, 0, 6.3); c.fill(); c.stroke();
+  if (ys - yq > 16 || off) { const right = V.q < 0.62; T(c, (off ? '↑ ' : '') + 'divergence ' + fx(fe.divergence, 2), xq + (right ? 10 : -10), (ys + yq) / 2 + (off ? 6 : 0), { size: 11.5, col: COL.blue, al: right ? 'left' : 'right', base: 'middle', w: 600 }); }
+  /* the two decompositions, on one scale */
+  const scale = pw / ymax, seg = (y, parts, total) => { let x = ml; c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(ml, y, pw, 10); for (const [v, col] of parts) { const ww = isFinite(v) ? Math.min(pw - (x - ml), Math.max(0, v) * scale) : pw - (x - ml); c.fillStyle = col; c.fillRect(x, y, ww, 10); x += ww; } };
+  const line = (y, parts) => { let x = ml; for (const [s, col, mono] of parts) x += T(c, s, x, y, { size: w < 380 ? 10.5 : 11.5, col, mono: !!mono, w: mono ? 600 : 500 }); };
+  const yA = pb + 58, yB = pb + 94;
+  line(yA - 5, [['complexity ', COL.gold], [fx(fe.complexity, 2), COL.gold, 1], ['  −  accuracy ', COL.green], ['(' + fx(fe.accuracy, 2) + ')', COL.green, 1], ['  =  F ', COL.soft], [fx(fe.F, 2), COL.accent, 1]]);
+  seg(yA, [[fe.complexity, COL.gold], [-fe.accuracy, COL.green]]);
+  line(yB - 5, [['divergence ', COL.blue], [fx(fe.divergence, 2), COL.blue, 1], ['  +  surprise ', COL.ink], [fx(fe.surprise, 2), COL.ink, 1], ['  =  F ', COL.soft], [fx(fe.F, 2), COL.accent, 1]]);
+  seg(yB, [[fe.surprise, 'rgba(241,238,233,.78)'], [fe.divergence, COL.blue]]);
+}
+function wrap(c, s, x, y, maxW, lh, o) { const words = s.split(' '); let ln = ''; for (const wd of words) { if (TW(c, ln + wd, o) > maxW && ln) { T(c, ln.trim(), x, y, o); y += lh; ln = ''; } ln += wd + ' '; } T(c, ln.trim(), x, y, o); }
+
+/* ───────── belief and accumulated log evidence over observations ───────── */
+function drawSeq() {
+  const w0 = cvQ.clientWidth || 300, f = fit(cvQ, Math.round(w0 >= 460 ? w0 * 0.66 : w0 * 0.98)), c = f.c, w = f.w, h = f.h, steps = st.run.steps, n = steps.length;
+  c.fillStyle = '#0d0f12'; c.fillRect(0, 0, w, h);
+  const ml = 44, mr = 16, pw = w - ml - mr, t1 = 26, b2 = h - 34, hb = (b2 - t1 - 44), b1 = t1 + hb * 0.5, t2 = b1 + 44;
+  const k0 = Math.max(0, n - 30), span = Math.max(6, n - k0), X = k => ml + (k - k0) / span * pw;
+  /* belief panel */
+  const Yb = v => b1 - v * (b1 - t1); c.strokeStyle = COL.line; c.lineWidth = 1;
+  for (const v of [0, 0.5, 1]) { c.beginPath(); c.moveTo(ml, Math.round(Yb(v)) + 0.5); c.lineTo(ml + pw, Math.round(Yb(v)) + 0.5); c.stroke(); T(c, v === 0.5 ? '0.5' : String(v), ml - 8, Yb(v), { size: 11, mono: true, al: 'right', base: 'middle', col: COL.faint }); }
+  T(c, w < 420 ? 'belief P(frog)' : 'belief P(frog) after each observation', ml, t1 - 10, { size: 12, col: COL.blue, w: 600 });
+  /* log evidence panel */
+  let lo = -1; for (const s of steps) if (isFinite(s.cumLogEvidence)) lo = Math.min(lo, s.cumLogEvidence);
+  const ymin = -Math.ceil(-lo * 1.05), Ye = v => t2 + (Math.max(v, ymin) / ymin) * (b2 - t2);
+  for (const v of [0, ymin / 2, ymin]) { c.beginPath(); c.moveTo(ml, Math.round(Ye(v)) + 0.5); c.lineTo(ml + pw, Math.round(Ye(v)) + 0.5); c.stroke(); T(c, fx(v, Number.isInteger(v) ? 0 : 1), ml - 8, Ye(v), { size: 11, mono: true, al: 'right', base: 'middle', col: COL.faint }); }
+  T(c, w < 420 ? 'log evidence so far, ln P(y₁…yₜ), nats' : 'accumulated log evidence, ln P(all observations), in nats', ml, t2 - 10, { size: 12, col: COL.green, w: 600 });
+  T(c, k0 > 0 ? 'observation number (last 30 shown)' : 'observation number', ml + pw / 2, h - 8, { size: 11.5, al: 'center', col: COL.faint });
+  for (let k = k0; k <= k0 + span; k++) if (span <= 12 || k % 5 === 0) T(c, String(k), X(k), b2 + 14, { size: 10.5, mono: true, al: 'center', col: COL.faint });
+  if (!n) { T(c, 'No observations yet. Each one adds a point.', ml + pw / 2, (t1 + b1) / 2 + 4, { size: 12, al: 'center', col: COL.soft }); }
+  /* new-tree markers */
+  for (let k = Math.max(1, k0 + 1); k <= n; k++) if (steps[k - 1].look) { const x = Math.round(X(k - 0.5)) + 0.5; c.setLineDash([3, 4]); c.strokeStyle = COL.gold; c.beginPath(); c.moveTo(x, t1); c.lineTo(x, b2); c.stroke(); c.setLineDash([]); T(c, 'new tree', x + 4, t1 + 11, { size: 10.5, col: COL.gold }); }
+  /* belief trace: the prior before the first look, then each posterior */
+  c.strokeStyle = COL.blue; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
+  const bel = k => k === 0 ? st.params.priorFrog : (steps[k - 1].posteriorFrog === null ? steps[k - 1].priorFrog : steps[k - 1].posteriorFrog);
+  c.moveTo(X(k0), Yb(bel(k0)));
+  for (let k = k0 + 1; k <= n; k++) { if (steps[k - 1].look) { c.moveTo(X(k - 0.5), Yb(steps[k - 1].priorFrog)); } c.lineTo(X(k), Yb(bel(k))); } c.stroke();
+  for (let k = k0; k <= n; k++) { const s = k ? steps[k - 1] : null, x = X(k), y = Yb(bel(k));
+    if (s && s.impossible) { c.strokeStyle = COL.accent; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + 4, y + 4); c.moveTo(x + 4, y - 4); c.lineTo(x - 4, y + 4); c.stroke(); }
+    else { c.fillStyle = k === 0 ? COL.gold : COL.blue; c.beginPath(); c.arc(x, y, k === n ? 4 : 3, 0, 6.3); c.fill(); }
+    if (s) { if (s.o === 0) { c.fillStyle = COL.green; c.beginPath(); c.moveTo(x, b1 + 7); c.lineTo(x - 4, b1 + 14); c.lineTo(x + 4, b1 + 14); c.closePath(); c.fill(); } else { c.fillStyle = COL.faint; c.fillRect(x - 4, b1 + 10, 8, 2); } } }
+  if (n) { const y = Yb(bel(n)); T(c, fx(bel(n), 2), Math.min(X(n) + 8, ml + pw - 30), clamp(y - 9, t1 + 8, b1 - 4), { size: 11.5, mono: true, col: COL.blue, w: 600 }); }
+  if (k0 === 0) T(c, 'prior', X(0) + 8, clamp(Yb(bel(0)) + (n && bel(1) < bel(0) ? -8 : 14), t1 + 8, b1 + 13), { size: 10.5, col: COL.gold });
+  /* log evidence trace */
+  c.strokeStyle = COL.green; c.lineWidth = 2; c.beginPath(); const ce = k => k === 0 ? 0 : steps[k - 1].cumLogEvidence; c.moveTo(X(k0), Ye(ce(k0)));
+  for (let k = k0 + 1; k <= n; k++) c.lineTo(X(k), Ye(ce(k))); c.stroke();
+  for (let k = k0; k <= n; k++) { c.fillStyle = isFinite(ce(k)) ? COL.green : COL.accent; c.beginPath(); c.arc(X(k), Ye(ce(k)), k === n ? 4 : 2.5, 0, 6.3); c.fill(); }
+  if (n) T(c, fx(ce(n), 2), Math.min(X(n) + 8, ml + pw - 36), clamp(Ye(ce(n)) - 8, t2 + 10, b2 - 4), { size: 11.5, mono: true, col: isFinite(ce(n)) ? COL.green : COL.accent, w: 600 });
+  T(c, '▲ jumps', ml + pw - 78, t1 - 10, { size: 10.5, col: COL.green, al: 'right' }); T(c, '– stays still', ml + pw, t1 - 10, { size: 10.5, col: COL.faint, al: 'right' });
+}
+
+/* ───────── read-outs, sentences, live values ───────── */
+function feNow() { const P = st.last; return P ? M.freeEnergy(V.q, P.prior[0], st.params.jumpFrog, st.params.jumpApple, P.o) : null; }
+function showQ() {
+  const fe = feNow(); $('rQ').textContent = fx(V.q, 2); $('rF').textContent = fe ? fx(fe.F, 2) : '—'; $('rGap').textContent = fe ? fx(fe.divergence, 2) : '—';
+  $('q').value = Math.round(V.q * 1000); $('qOut').textContent = fx(V.q, 3);
+  const P = st.last;
+  $('lv3').textContent = !P ? 'No observation yet, so there is no y to score.' : fe.impossible ? 'P(y) = 0: F is infinite for every Q.' :
+    'Q(frog) = ' + fx(V.q, 3) + ' · energy ' + fx(fe.energy, 3) + ' − entropy ' + fx(fe.entropy, 3) + ' = ' + fx(fe.energy - fe.entropy, 3) + ' · complexity ' + fx(fe.complexity, 3) + ' − accuracy (' + fx(fe.accuracy, 3) + ') = ' + fx(fe.complexity - fe.accuracy, 3) + ' · divergence ' + fx(fe.divergence, 3) + ' + surprise ' + fx(fe.surprise, 3) + ' = ' + fx(fe.divergence + fe.surprise, 3) + ' nats';
+  V.dirtyF = true;
+}
+function sentence(extra) {
+  const P = st.last, p = st.params; let s;
+  if (!P) { const j = M.infer(p.priorFrog, p.jumpFrog, p.jumpApple, 0); s = 'Nothing has been observed yet. The belief is the prior, P(frog) = ' + fx(p.priorFrog, 2) + '. Under this model a jump is expected with probability ' + fx(j.evidence, 3) + '.'; }
+  else if (P.impossible) s = 'The model gives “' + YN[P.o] + '” a probability of exactly 0, so this observation is impossible under the model. Surprise is infinite and no posterior is defined. Move a slider, or clear the observations, and every number returns.';
+  else { s = (P.look ? 'The observer looked at another tree, and the thing there ' : st.n > 1 ? 'Observation ' + st.n + ': the last posterior became the prior, and the thing ' : 'The thing ') + (P.o === 0 ? 'jumped' : 'stayed still') + '. The model gave that a probability of ' + fx(P.evidence, 3) + ', a surprise of ' + fx(P.surprise, 2) + ' nats. Bayes’ rule moves P(frog) from ' + fx(P.prior[0], 2) + ' to ' + fx(P.posterior[0], 2) + ', a Bayesian surprise of ' + fx(P.bayesianSurprise, 2) + ' nats.'; }
+  if (extra) s += ' ' + extra; $('say').textContent = s;
+}
+function update(extra) {
+  st = S.state(); const P = st.last, p = st.params;
+  curve = P && !P.impossible ? M.curve(P.prior[0], p.jumpFrog, p.jumpApple, P.o, 161) : null;
+  $('pf').value = Math.round(p.priorFrog * 100); $('jf').value = Math.round(p.jumpFrog * 100); $('ja').value = Math.round(p.jumpApple * 100); $('pref').value = Math.round(st.prefStill * 100);
+  $('pfOut').textContent = fx(p.priorFrog, 2); $('jfOut').textContent = fx(p.jumpFrog, 2); $('jaOut').textContent = fx(p.jumpApple, 2); $('prefOut').textContent = fx(st.prefStill, 2);
+  $('truthFrog').setAttribute('aria-pressed', st.truth === 0); $('truthApple').setAttribute('aria-pressed', st.truth === 1);
+  $('rN').textContent = String(st.n); $('rY').textContent = P ? YN[P.o] : 'none yet';
+  $('rPrior').textContent = fx(P ? P.prior[0] : p.priorFrog, 3); $('rEv').textContent = P ? fx(P.evidence, 3) : '—';
+  $('rPost').textContent = !P ? '—' : P.impossible ? 'undefined' : fx(P.posterior[0], 3);
+  $('rSur').textContent = P ? fx(P.surprise, 2) : '—'; $('rBS').textContent = !P ? '—' : P.impossible ? 'undefined' : fx(P.bayesianSurprise, 2);
+  $('rCum').textContent = fx(st.run.cumLogEvidence, 2);
+  if (V.auto && P && !P.impossible && !V.playing) V.q = P.posterior[0];
+  if (!P) V.q = p.priorFrog;
+  showQ();
+  /* the choice */
+  const ch = st.choice; $('cStayJ').textContent = fx(ch.stay.qo[0], 3); $('cAwayJ').textContent = fx(ch.away.qo[0], 3); $('cStayS').textContent = fx(ch.stay.expectedSurprise, 2); $('cAwayS').textContent = fx(ch.away.expectedSurprise, 2);
+  $('cStayP').textContent = fx(ch.prob[0], 2); $('cAwayP').textContent = fx(ch.prob[1], 2);
+  const d = ch.stay.expectedSurprise - ch.away.expectedSurprise; $('rowStay').className = d < -1e-9 ? 'best' : ''; $('rowAway').className = d > 1e-9 ? 'best' : '';
+  /* live values under the equations */
+  if (!P) { $('lv1').textContent = 'No observation yet. Prior: P(frog) = ' + fx(p.priorFrog, 2) + ', P(apple) = ' + fx(1 - p.priorFrog, 2) + '.'; $('lv2').textContent = 'No observation yet.'; }
+  else { const y = YN[P.o];
+    $('lv1').textContent = 'P(' + y + ') = ' + fx(P.prior[0], 3) + ' × ' + fx(P.A[P.o][0], 2) + ' + ' + fx(P.prior[1], 3) + ' × ' + fx(P.A[P.o][1], 2) + ' = ' + fx(P.joint[0], 4) + ' + ' + fx(P.joint[1], 4) + ' = ' + fx(P.evidence, 4) + (P.impossible ? ' · impossible under the model, so no posterior is defined' : ' · P(frog | ' + y + ') = ' + fx(P.joint[0], 4) + ' ⁄ ' + fx(P.evidence, 4) + ' = ' + fx(P.posterior[0], 3) + ' · P(apple | ' + y + ') = ' + fx(P.posterior[1], 3));
+    $('lv2').textContent = P.impossible ? 'ℑ = −ln 0 = ∞ · Bayesian surprise is undefined, because there is no posterior' :
+      'ℑ = −ln ' + fx(P.evidence, 4) + ' = ' + fx(P.surprise, 3) + ' nats (' + fx(P.surprise / Math.LN2, 2) + ' bits) · D_KL = ' + klTerm(P.posterior[0], P.prior[0]) + ' + ' + klTerm(P.posterior[1], P.prior[1]) + ' = ' + fx(P.bayesianSurprise, 3) + ' nats'; }
+  const sp = st.run.steps.map(s => fx(s.surprise, 2)); $('lv4').textContent = !st.n ? 'No observations yet: ln P = 0.' : 'ln P(y₁…y' + st.n + ') = −(' + (sp.length > 8 ? '… + ' + sp.slice(-8).join(' + ') : sp.join(' + ')) + ') = ' + fx(st.run.cumLogEvidence, 3) + ' nats · belief now P(frog) = ' + fx(st.belief, 3);
+  const ln = c2 => fx(Math.log(c2), 3);
+  $('lv5').textContent = 'C = [jumps ' + fx(ch.C[0], 2) + ', still ' + fx(ch.C[1], 2) + '] · stay: Q(y) = [' + fx(ch.stay.qo[0], 3) + ', ' + fx(ch.stay.qo[1], 3) + '], S = −(' + fx(ch.stay.qo[0], 3) + ' × ' + ln(ch.C[0]) + ' + ' + fx(ch.stay.qo[1], 3) + ' × ' + ln(ch.C[1]) + ') = ' + fx(ch.stay.expectedSurprise, 3) + ' · look away: Q(y) = [' + fx(ch.away.qo[0], 3) + ', ' + fx(ch.away.qo[1], 3) + '], S = ' + fx(ch.away.expectedSurprise, 3) + ' · Q(u) = [' + fx(ch.prob[0], 3) + ', ' + fx(ch.prob[1], 3) + '] · for comparison, full G: stay ' + fx(ch.stay.G, 3) + ', look away ' + fx(ch.away.G, 3);
+  sentence(extra);
+  const desc = !P ? 'no observation yet' : P.impossible ? 'the observation ' + YN[P.o] + ' is impossible under the model' : 'after the observation ' + YN[P.o] + ', the posterior probability of frog is ' + fx(P.posterior[0], 2);
+  cvS.setAttribute('aria-label', 'An orchard bough with red apples and one green shape drawn as a blend of apple and frog. Beside it, a unit square whose column widths are the prior, P(frog) = ' + fx(P ? P.prior[0] : p.priorFrog, 2) + ', and whose heights are the likelihoods of jumping, ' + fx(p.jumpFrog, 2) + ' for a frog and ' + fx(p.jumpApple, 2) + ' for an apple. Currently ' + desc + '.');
+  const fe = feNow(); cvF.setAttribute('aria-label', !P || P.impossible ? 'Free energy plot: ' + desc + '.' : 'Free energy against the belief Q(frog). The curve touches the surprise line, ' + fx(P.surprise, 2) + ' nats, at the exact posterior ' + fx(P.posterior[0], 2) + '. The belief in use is ' + fx(V.q, 2) + ' with free energy ' + fx(fe.F, 2) + ' nats.');
+  cvQ.setAttribute('aria-label', 'Belief and accumulated log evidence over ' + st.n + ' observations. The belief in frog is now ' + fx(st.belief, 2) + ' and the accumulated log evidence is ' + fx(st.run.cumLogEvidence, 2) + ' nats.');
+  V.dirtyF = V.dirtySeq = true; kick();
+}
+function klTerm(a, b) { return a === 0 ? '0' : fx(a, 3) + ' × (ln ' + fx(a, 3) + ' − ln ' + fx(b, 3) + ')'; }
+
+/* ───────── time ───────── */
+let raf = 0, lastTs = 0, docVisible = !document.hidden; const seen = new Map([[cvS, true], [cvF, false], [cvQ, false]]);
+const anySeen = () => seen.get(cvS) || seen.get(cvF) || seen.get(cvQ), running = () => V.playing && docVisible && anySeen();
+function targets() { const P = st.last, p = st.params; return { pf: P ? P.prior[0] : p.priorFrog, jf: p.jumpFrog, ja: p.jumpApple, post: P && !P.impossible ? P.posterior[0] : V.g.post, lit: 1 }; }
+function settle() { Object.assign(V.g, targets()); V.sag = 0; V.shake = 0; V.jumpT = V.stillT = V.fadeT = -9; const P = st.last; if (V.auto && P && !P.impossible && V.q !== P.posterior[0]) { V.q = P.posterior[0]; showQ(); } }
+function advance(dt) {
+  V.t += dt; const tg = targets(), k = 1 - Math.exp(-dt * 9); for (const key in tg) { V.g[key] += (tg[key] - V.g[key]) * k; if (Math.abs(tg[key] - V.g[key]) < 1e-4) V.g[key] = tg[key]; }
+  const P = st.last; if (V.auto && P && !P.impossible && V.q !== P.posterior[0] && V.t - V.jumpT > 0.5) { V.q = M.perceive(V.q, P.posterior[0], dt, 2.6); showQ(); }
+  const tau = V.t - V.jumpT; V.sag = 0; V.shake = 0;
+  if (tau >= 0 && tau < 2.2) { if (tau < 0.18) V.sag = 0.012 * Math.sin(Math.PI * tau / 0.18); else { V.sag = -0.014 * Math.exp(-5 * (tau - 0.18)) * Math.sin(16 * (tau - 0.18)); V.shake = Math.exp(-3 * (tau - 0.18)); }
+    if (tau > 0.82) { V.sag += 0.016 * Math.exp(-5 * (tau - 0.82)) * Math.sin(15 * (tau - 0.82)); V.shake = Math.max(V.shake, Math.exp(-3 * (tau - 0.82))); } }
+}
+function frame(ts) {
+  raf = 0; const raw = (ts - lastTs) / 1000; lastTs = ts; const dt = clamp(raw || 0, 0, 0.05);
+  if (raw > 0.034) { if (++V.slow > 45) V.quality = 0; } else if (V.slow > 0) V.slow--;
+  advance(dt);
+  if (seen.get(cvS)) drawStage(); if (V.dirtyF && seen.get(cvF)) { drawF(); V.dirtyF = false; } if (V.dirtySeq && seen.get(cvQ)) { drawSeq(); V.dirtySeq = false; }
+  if (running()) raf = requestAnimationFrame(frame);
+}
+function drawAll() { drawStage(); drawF(); drawSeq(); V.dirtyF = V.dirtySeq = false; }
+function kick() { if (running()) { if (!raf) { lastTs = performance.now(); raf = requestAnimationFrame(frame); } } else { settle(); drawAll(); } }
+
+/* ───────── input ───────── */
+function observed(o, look, extra) {
+  const P = S.state().last;
+  if (!V.auto) { /* the visitor is holding Q: leave it where it is */ } else if (P) V.q = P.prior[0];
+  V.g.lit = 0; if (look) { V.sceneSeed++; scene = makeScene(V.sceneSeed); V.fadeT = V.t; }
+  if (o === 0) V.jumpT = V.t + (look ? 0.5 : 0); else V.stillT = V.t + (look ? 0.5 : 0);
+  update(extra);
+}
+$('obsJump').addEventListener('click', () => { S.observe(0); let ex = ''; if (V.guessArmed) { const P = S.state().last; V.guessArmed = false; if (!P.impossible) ex = 'You guessed ' + fx(+$('guess').value / 100, 2) + '; the posterior is ' + fx(P.posterior[0], 2) + '.'; } observed(0, false, ex); });
+$('obsStill').addEventListener('click', () => { S.observe(1); V.guessArmed = false; observed(1, false); });
+$('watch').addEventListener('click', () => { const o = S.watch(); observed(o, false, 'The outcome was drawn from what is really there, ' + (S.truth === 0 ? 'a frog' : 'an apple') + '.'); });
+$('clear').addEventListener('click', () => { S.clear(); V.auto = true; $('perceive').setAttribute('aria-pressed', 'true'); update(); });
+$('reset').addEventListener('click', () => { S.reset(); V.auto = true; $('perceive').setAttribute('aria-pressed', 'true'); V.q = M.TEXTBOOK.priorFrog; V.jumpT = V.t; update('The textbook’s numbers are back.'); });
+for (const [id, key] of [['pf', 'priorFrog'], ['jf', 'jumpFrog'], ['ja', 'jumpApple']]) $(id).addEventListener('input', e => { S.set(key, +e.target.value / 100); const P = S.state().last; if (V.auto && P && !P.impossible) V.q = P.posterior[0]; update(); });
+$('pref').addEventListener('input', e => { S.prefStill = +e.target.value / 100; const ch = S.state().choice; update('With a preference of ' + fx(S.prefStill, 2) + ' for still sights, staying has an expected surprise of ' + fx(ch.stay.expectedSurprise, 2) + ' nats and looking away ' + fx(ch.away.expectedSurprise, 2) + '.'); });
+$('truthFrog').addEventListener('click', () => { S.truth = 0; update('A frog is now really on the bough. Watch again to draw outcomes from it.'); });
+$('truthApple').addEventListener('click', () => { S.truth = 1; update('An apple is now really on the bough. Watch again to draw outcomes from it.'); });
+$('q').addEventListener('input', e => { V.auto = false; $('perceive').setAttribute('aria-pressed', 'false'); V.q = +e.target.value / 1000; showQ(); const fe = feNow();
+  if (fe && !fe.impossible) $('say').textContent = 'You are holding Q(frog) = ' + fx(V.q, 2) + '. Its free energy is ' + fx(fe.F, 2) + ' nats, which is ' + fx(fe.divergence, 2) + ' above the surprise of ' + fx(fe.surprise, 2) + '. That gap is the divergence between your belief and the exact posterior, ' + fx(st.last.posterior[0], 2) + '.';
+  kick(); });
+$('perceive').addEventListener('click', () => { V.auto = !V.auto; $('perceive').setAttribute('aria-pressed', String(V.auto)); const P = st.last;
+  $('say').textContent = V.auto ? (P && !P.impossible ? 'Perception is running: Q moves down the free energy curve until it reaches the exact posterior, ' + fx(P.posterior[0], 2) + ', where F equals the surprise, ' + fx(P.surprise, 2) + ' nats.' : 'Perception is running, but there is no posterior to move towards yet.') : 'Q is held where it is. Drag the slider to choose a belief.'; kick(); });
+$('look').addEventListener('click', () => { const before = S.state(), o = S.lookAway(), after = S.state().last; let ex = '';
+  if (before.last && !before.last.impossible && !after.impossible) ex = 'This is the action route: the surprise here is ' + fx(after.surprise, 2) + ' nats, against ' + fx(before.last.surprise, 2) + ' for the last observation on the old bough.';
+  observed(o, true, ex); });
+$('play').addEventListener('click', () => { V.playing = !V.playing; syncPlay(); kick(); });
+function syncPlay() { $('play').textContent = V.playing ? 'Pause motion' : 'Play motion'; $('play').setAttribute('aria-pressed', String(!V.playing)); }
+$('guess').addEventListener('input', e => { $('guessOut').textContent = fx(+e.target.value / 100, 2); });
+const go = id => $(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+const setP = (pf, jf, ja) => { S.set('priorFrog', pf).set('jumpFrog', jf).set('jumpApple', ja); };
+const autoOn = on => { V.auto = on; $('perceive').setAttribute('aria-pressed', String(on)); };
+const stepsDo = {
+  1: () => { S.reset().clear(); autoOn(true); V.guessArmed = true; update('Set your guess in step 1, then press “It jumps”.'); go('stage'); },
+  2: () => { S.reset().clear(); setP(0.01, 0.81, 0.01); autoOn(true); update('The prior is now 0.99 apple. Press “It jumps” and count how many jumps it takes for P(frog) to pass 0.5.'); go('stage'); },
+  3: () => { S.reset(); autoOn(false); V.q = 0.5; const s0 = S.state().last, fe = M.freeEnergy(0.5, s0.prior[0], S.params.jumpFrog, S.params.jumpApple, 0); update('Q is yours to hold, starting at 0.50, where F = ' + fx(fe.F, 2) + ' nats. Try to bring it below the surprise.'); go('figF'); },
+  4: () => { S.reset(); setP(0.1, 0.3, 0.3); autoOn(true); const P = S.state().last; V.q = P.posterior[0]; update('Both likelihoods are equal, so the jump carries no information about what jumped.'); go('stage'); },
+  5: () => { S.reset().clear(); S.truth = 0; autoOn(true); update('A frog is really there. Press “Watch again” several times.'); go('stage'); },
+  6: () => { S.reset(); autoOn(true); V.q = S.state().last.posterior[0]; const ch = S.state().choice; update('Looking away has an expected surprise of ' + fx(ch.away.expectedSurprise, 2) + ' nats, staying ' + fx(ch.stay.expectedSurprise, 2) + '. Press “Look at another tree”.'); go('figA'); }
+};
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => stepsDo[b.dataset.step]()));
+
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { for (const e of es) seen.set(e.target, e.isIntersecting); kick(); }, { rootMargin: '80px' }); [cvS, cvF, cvQ].forEach(cv => io.observe(cv)); } else { seen.set(cvF, true); seen.set(cvQ, true); }
+document.addEventListener('visibilitychange', () => { docVisible = !document.hidden; kick(); });
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawAll(); }, 80); });
+syncPlay(); V.jumpT = reduce ? -9 : 0.6; if (!reduce) V.q = st.last.prior[0];
+update(); drawAll();
+})();
+</script>
+</body>
+</html>

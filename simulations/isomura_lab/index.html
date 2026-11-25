@@ -1,0 +1,263 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Takuya Isomura’s Research — a walk-through · Active Inference Institute</title><meta name="description" content="A walk-through laboratory explaining published research by Takuya Isomura and colleagues: a pedagogical simulation by the Active Inference Institute."><link rel="icon" href="../../assets/favicon-32.png"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Kurenaido&family=Yomogi&family=Klee+One&display=swap">
+<style>
+/* layout: one walkable building fills the screen; a paper slip (the wall label) slides in from the right, a rail of stops sits at the foot */
+:root{
+  --paper:#eef1ee; --paper-2:#e2e7e3; --ink:#17222b; --ink-soft:#52616b; --rule:rgba(23,34,43,.16);
+  --ai:#1f4e79; --shu:#bf3a22; --moss:#55773a; --chip:rgba(238,241,238,.92); --focus:#1f4e79;
+  --page:#cfd8d3; --night:0;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark;
+    --paper:#10181e; --paper-2:#18232b; --ink:#e3ebe7; --ink-soft:#9aa9ad; --rule:rgba(227,235,231,.18);
+    --ai:#86b6e6; --shu:#f08467; --moss:#a3c77c; --chip:rgba(16,24,30,.9); --focus:#86b6e6; --page:#0b1116; --night:1; }
+}
+:root[data-theme="dark"]{ color-scheme:dark;
+  --paper:#10181e; --paper-2:#18232b; --ink:#e3ebe7; --ink-soft:#9aa9ad; --rule:rgba(227,235,231,.18);
+  --ai:#86b6e6; --shu:#f08467; --moss:#a3c77c; --chip:rgba(16,24,30,.9); --focus:#86b6e6; --page:#0b1116; --night:1; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#app{position:relative;height:100%;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#scene.dragging{cursor:grabbing} #scene.over{cursor:pointer}
+.chip{background:var(--chip);border:1px solid var(--rule);border-radius:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mast{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:14px;display:flex;align-items:center;gap:12px;padding:7px 14px 8px 10px}
+.seal{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--shu);color:var(--paper);font-family:var(--display);font-weight:700;font-size:.82rem;line-height:1.02;border-radius:2px;text-align:center;letter-spacing:.02em}
+.mast h1{margin:0;font-family:var(--display);font-weight:500;font-size:1.18rem;line-height:1.15;letter-spacing:.01em}
+.mast p{margin:0;font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em}
+.top{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px;display:flex;gap:8px}
+.top button{padding:7px 13px 8px;font-size:.86rem;letter-spacing:.03em;cursor:pointer}
+.top button:hover{border-color:var(--ai)}
+.top .primary{border-color:var(--ai);color:var(--ai);font-weight:500}
+.top button[aria-pressed="true"]{background:var(--ai);color:var(--paper);border-color:var(--ai)}
+
+/* the wall label */
+.label{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:68px;bottom:98px;width:min(452px,calc(100% - 32px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--ai);border-radius:2px;box-shadow:0 20px 50px -22px rgba(6,14,20,.6);transform:translateX(calc(100% + 34px));opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.75,.25,1),opacity .35s,visibility 0s linear .5s;z-index:2}
+.label.open{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.75,.25,1),opacity .35s,visibility 0s}
+.label-scroll{overflow-y:auto;padding:18px 24px 26px;overscroll-behavior:contain}
+.label .close{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;background:none;border-radius:50%;cursor:pointer;font-size:1.35rem;line-height:1;color:var(--ink-soft)}
+.label .close:hover{background:var(--rule);color:var(--ink)}
+.where{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 34px 8px 0;font-size:.78rem;letter-spacing:.06em;color:var(--ink-soft)}
+.where b{font-family:var(--display);font-weight:500;font-size:.98rem;letter-spacing:.08em;color:var(--shu)}
+.label h2{margin:0 0 2px;font-family:var(--display);font-weight:500;font-size:1.56rem;line-height:1.22;text-wrap:balance}
+.label .when{margin:0;color:var(--ink-soft);font-size:.93rem}
+.nut{margin:12px 0 0;padding:10px 14px 11px;background:var(--paper-2);border-left:3px solid var(--shu);border-radius:1px;font-family:var(--display);font-size:1.08rem;line-height:1.5}
+.nut b{display:block;font-family:var(--body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--shu);margin-bottom:2px}
+.facts{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.5;color:var(--ink-soft)}
+.facts span{display:block;padding-left:1.1em;text-indent:-1.1em}
+.facts span::before{content:"・"}
+.label h3{margin:22px 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ai)}
+.label p.r{margin:0 0 .7em;max-width:36em}
+.label p.r b{font-weight:700}
+.label .kit{margin:0 0 .5em;padding:0;list-style:none;display:grid;gap:9px}
+.label .kit li{padding:9px 12px 10px;background:var(--paper-2);border-left:2px solid var(--moss);border-radius:1px;font-size:.93rem;line-height:1.5}
+.label .kit li b{display:block;font-weight:700}
+.label .kit li i{font-style:normal;color:var(--ink-soft);font-size:.82rem;letter-spacing:.04em}
+.eq{margin:.2em 0 .8em;padding:10px 12px;background:var(--paper-2);border-radius:1px;overflow-x:auto;font-family:var(--display);font-size:1.04rem;line-height:1.7;white-space:nowrap}
+.eq small{display:block;font-family:var(--body);font-size:.8rem;color:var(--ink-soft);white-space:normal;line-height:1.45;margin-top:4px}
+.eq var{font-style:italic}
+.yes,.no{margin:0 0 .5em;padding:8px 12px 9px;border-radius:1px;font-size:.94rem;line-height:1.5;background:var(--paper-2)}
+.yes{border-left:2px solid var(--moss)} .no{border-left:2px solid var(--shu)}
+.yes b,.no b{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;display:block}
+.yes b{color:var(--moss)} .no b{color:var(--shu)}
+.cite{margin:.4em 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-soft)}
+.cite a,.about a,.label p.r a,.kit a{color:var(--ai);text-underline-offset:2px}
+.kit li b a{font-weight:400;font-size:.82rem;margin-left:6px;white-space:nowrap}
+.label p.r a.watch{display:inline-block;padding:9px 18px 10px;background:var(--ai);color:var(--paper);border-radius:2px;text-decoration:none;font-weight:500}
+.label p.r a.watch:hover{background:var(--ink)}
+.try{margin:6px 0 4px;padding:10px;border:1px solid var(--ai);border-radius:2px;background:var(--paper-2)}
+.try canvas{display:block;width:100%;height:auto;border-radius:1px;touch-action:none;background:var(--paper)}
+.try .row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0;align-items:center}
+.try button{padding:5px 11px 6px;background:var(--paper);border:1px solid var(--ai);border-radius:2px;cursor:pointer;font-size:.88rem;line-height:1.25}
+.try button:hover{border-color:var(--ink)}
+.try button[aria-pressed="true"]{background:var(--ai);color:var(--paper)}
+.try label.sl{display:block;flex:1 1 100%;font-size:.86rem}
+.try label.sl strong{font-weight:700;color:var(--ai);font-variant-numeric:tabular-nums}
+.try label.sl input{display:block;width:100%;margin:4px 0 0;accent-color:var(--ai)}
+.try .out{margin:9px 0 0;font-size:.86rem;line-height:1.45;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-height:2.6em}
+.do{margin:0 0 .6em;padding:0 0 0 1.3em}
+.do li{margin:0 0 .3em}
+.onward{margin:22px 0 0;padding:10px 14px 11px;width:100%;text-align:left;background:none;border:1px solid var(--ai);border-radius:2px;cursor:pointer;font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.onward small{display:block;font-family:var(--body);font-size:.76rem;letter-spacing:.08em;color:var(--ink-soft)}
+.onward:hover{background:var(--paper-2)}
+
+/* the visitors' book */
+.book-form{display:grid;gap:8px;margin:4px 0 6px}
+.book-form textarea,.book-form input{width:100%;padding:9px 11px;font:inherit;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;resize:vertical}
+.book-form textarea:focus,.book-form input:focus{border-color:var(--ai);outline:none}
+.book-form .row{display:flex;flex-wrap:wrap;gap:7px}
+.book-form .row button{padding:4px 12px 6px;background:var(--paper);border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-size:1.05rem;line-height:1.3}
+.book-form .row button[aria-pressed="true"]{border-color:var(--ai);color:var(--ai)}
+.book-page,.entry{padding:14px 18px 12px;background:var(--paper-2);border-radius:1px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px);background-position:0 8px}
+.ink{margin:0;font-size:1.36rem;line-height:34px;color:var(--ai);overflow-wrap:anywhere;white-space:pre-wrap}
+.ink.sig{font-size:1.08rem;text-align:right;color:var(--ink-soft)}
+.book-form .sign{justify-self:start;padding:8px 18px 9px;background:var(--ai);color:var(--paper);border:1px solid var(--ai);border-radius:2px;cursor:pointer;font-weight:500}
+.book-form .sign:disabled{opacity:.6}
+.book-note{margin:0;font-size:.86rem;color:var(--ink-soft);min-height:1.4em}
+.book-list{display:grid;gap:14px;padding:4px 3px 6px}
+.entry .rm{margin-top:6px;padding:2px 9px 3px;background:none;border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-size:.76rem;color:var(--ink-soft)}
+.entry .rm:hover{border-color:var(--shu);color:var(--shu)}
+
+.mini{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:64px;width:280px;height:292px;padding:0;cursor:pointer;z-index:3;box-shadow:0 16px 40px -18px rgba(6,14,20,.55)}
+body.plain .mini{display:none}
+@media (max-width:760px){.mini{width:230px;height:240px;top:84px;right:max(8px,env(safe-area-inset-right,0px))} .top{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 52px)}}
+.notice{padding:26px 30px 28px;max-width:34em}
+.notice .eyebrow{margin:0 0 6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--shu)}
+.notice h2{margin:0 0 12px;font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.2}
+.notice p{margin:0 0 12px}
+.notice .enter{margin-top:6px;padding:10px 22px 11px;background:var(--ai);color:var(--paper);border:1px solid var(--ai);border-radius:2px;cursor:pointer;font-weight:500}
+
+/* rail of stops */
+.rail{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100% - 32px);padding:6px 8px}
+.rail .step{flex:none;width:34px;height:44px;border:0;background:none;cursor:pointer;font-size:1.6rem;line-height:1;border-radius:2px}
+.rail .step:hover{background:var(--rule)}
+.dots{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:2px;min-width:0;flex:1 1 auto;position:relative}
+.dots::-webkit-scrollbar{display:none}
+.dots button{flex:none;min-width:30px;height:44px;padding:0 4px;border:1px solid transparent;background:none;border-radius:2px;cursor:pointer;font-family:var(--display);font-size:.98rem;color:var(--ink-soft);line-height:1}
+.dots button small{display:block;font-family:var(--body);font-size:.56rem;letter-spacing:.04em;margin-top:3px;opacity:.8}
+.dots button:hover{border-color:var(--rule);color:var(--ink)}
+.dots button[aria-current="true"]{background:var(--ai);color:var(--paper)}
+.dots .gap{flex:none;width:1px;margin:8px 3px;background:var(--rule)}
+.clock{flex:none;padding:0 8px 0 6px;font-size:.76rem;line-height:1.25;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock b{display:block;font-size:.9rem;color:var(--ink);font-weight:500}
+.hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:92px;max-width:17em;margin:0;padding:8px 12px;font-size:.84rem;line-height:1.4;color:var(--ink-soft);transition:opacity .6s;pointer-events:none}
+.hint.gone{opacity:0}
+.fail{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+.fail p{max-width:30em;background:var(--paper);padding:20px 24px;border:1px solid var(--rule)}
+dialog{width:min(740px,calc(100% - 28px));max-height:calc(100% - 40px);padding:0;border:1px solid var(--rule);border-top:3px solid var(--ai);border-radius:2px;background:var(--paper);color:var(--ink);font-family:var(--body)}
+dialog::backdrop{background:rgba(6,14,20,.55)}
+.about{padding:22px 26px 26px}
+.about h2{margin:0 0 8px;font-family:var(--display);font-weight:500;font-size:1.5rem}
+.about h3{margin:20px 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ai)}
+.about p{margin:0 0 10px;max-width:40em}
+.about .done{margin-top:14px;padding:7px 16px 8px;background:none;border:1px solid var(--ai);border-radius:2px;cursor:pointer}
+.roomlist{display:grid;gap:14px}
+.roomlist h4{margin:0 0 5px;font-family:var(--display);font-weight:500;font-size:1.02rem}
+.roomlist h4 span{font-family:var(--body);font-size:.76rem;color:var(--ink-soft);letter-spacing:.06em;margin-left:8px}
+.roomlist div{display:flex;flex-wrap:wrap;gap:6px}
+.roomlist button{padding:5px 11px 6px;background:none;border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-size:.9rem;line-height:1.25;text-align:left}
+.roomlist button:hover{border-color:var(--ai)}
+
+/* plain mode: the same stops as a page, when there is no 3D */
+body.plain{overflow:auto}
+body.plain #app{height:auto;min-height:100%;overflow:visible;padding-bottom:110px}
+body.plain #scene,body.plain .hint{display:none}
+body.plain .label{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:78px auto 0;width:min(820px,calc(100% - 32px));transform:none;opacity:1;visibility:visible;transition:none;box-shadow:none}
+body.plain .label .close{display:none}
+body.plain .label-scroll{overflow:visible;padding:22px clamp(16px,4vw,40px) 30px}
+body.plain .rail{position:fixed}
+
+@media (max-width:760px){
+  .mast{top:10px;padding:5px 10px 6px 7px;gap:8px}
+  .mast{padding:4px} .mast div{display:none} .seal{width:30px;height:30px;font-size:.7rem}
+  .top{top:10px;gap:4px} .top button{padding:6px 6px 7px;font-size:.72rem} #skyBtn{display:none}
+  .hint{display:none}
+  .rail{bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px;padding:4px}
+  .clock{display:none}
+  .label{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:auto;height:52%;transform:translateY(calc(100% + 90px))}
+  .label-scroll{padding:14px 16px 20px}
+  .label h2{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){ .label,.label.open,.hint{transition:none} }
+
+.game{position:absolute;inset:0;z-index:6;pointer-events:none;font-family:var(--body)}
+.game>*{pointer-events:auto}
+.g-top{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 10px 8px 16px;max-width:calc(100% - 32px)}
+.g-top b{font-family:var(--display);font-weight:500;font-size:1.05rem;white-space:nowrap}
+.g-top button{padding:6px 12px;background:transparent;border:1px solid var(--rule);border-radius:2px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.g-dots{display:flex;gap:4px}.g-dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink-soft);display:block}
+.g-dots i.ok{background:var(--moss);border-color:var(--moss)}.g-dots i.bad{background:var(--shu);border-color:var(--shu)}.g-dots i.now{border-color:var(--ink);box-shadow:0 0 0 2px var(--chip)}
+.g-bar{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top,0px)) + 58px);transform:translateX(-50%);width:min(420px,calc(100% - 64px));height:8px;background:rgba(0,0,0,.35);border-radius:4px;overflow:hidden;pointer-events:none}
+.g-bar i{display:block;height:100%;background:#fff;width:100%}
+.g-msg{position:absolute;left:0;right:0;top:calc(max(14px,env(safe-area-inset-top,0px)) + 78px);margin:0;text-align:center;font-family:var(--display);font-size:1.5rem;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;padding:0 16px}
+.g-msg.bad{font-weight:700;color:#ffe14a}
+.g-swim{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:132px;height:132px;border-radius:50%;border:3px solid #fff;background:rgba(10,18,26,.55);color:#fff;font-family:var(--display);font-size:1.5rem;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.g-swim small{display:block;font-family:var(--body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.g-swim.on{background:#fff;color:#0b1116}
+.g-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34em,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:24px 28px 26px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-top:3px solid var(--shu);border-radius:2px;box-shadow:0 30px 70px -24px rgba(0,0,0,.7)}
+.g-card .eyebrow{margin:0 0 6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--shu)}
+.g-card h2{margin:0 0 12px;font-family:var(--display);font-weight:500;font-size:1.5rem;line-height:1.2}
+.g-card p{margin:0 0 11px;line-height:1.55}
+.g-card kbd{font-family:var(--body);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 6px;background:var(--paper-2)}
+.g-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.g-row button,.trial-start button{padding:10px 20px 11px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-weight:500}
+.g-row button.pri,.trial-start button{background:var(--ai);border-color:var(--ai);color:var(--paper)}
+.trial-start p{margin:8px 0 0;color:var(--ink-soft);font-size:.9rem}
+.g-flash{position:absolute;inset:0;background:#fff7b0;opacity:0;pointer-events:none!important}
+.g-flash.on{animation:gzap .7s ease-out}
+@keyframes gzap{0%{opacity:.95}25%{opacity:.3}40%{opacity:.8}100%{opacity:0}}
+body.gaming .label,body.gaming .rail,body.gaming .hint,body.gaming .mini,body.gaming .top,body.gaming .mast{display:none!important}
+body.gaming #scene{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.g-flash.on{animation-duration:.01s}}
+</style>
+
+<div id="app">
+  <canvas id="scene" aria-label="A walk-through laboratory: an entrance and corridor with three boards of background, a fish room, an imaging room with a virtual-reality rig where you can do the fish’s task, a theory room, a reef tank, a hall of the people whose work came first, a viewing room, and back rooms on the earlier experiments with cells in a dish. The Rooms button lists every stop."></canvas>
+  <header class="mast chip">
+    <span class="seal" aria-hidden="true">研究<br>見学</span>
+    <div><h1>Takuya Isomura’s Research</h1><p>A walk-through by the Active Inference Institute · 研究室見学</p></div>
+  </header>
+  <div class="top">
+    <button class="chip primary" id="tourBtn" type="button">Start the tour</button>
+    <button class="chip" id="roomsBtn" type="button">Rooms</button>
+    <button class="chip" id="mapBtn" type="button" aria-pressed="false">Map</button>
+    <button class="chip" id="fishBtn" type="button" aria-pressed="false">Fish view</button>
+    <button class="chip" id="skyBtn" type="button">Sky: now</button>
+    <button class="chip" id="aboutBtn" type="button">About</button>
+    <a class="chip" id="homeLink" href="../../pages/simulations.html" style="padding:7px 13px 8px;font-size:.86rem;letter-spacing:.03em;text-decoration:none;color:inherit">All simulations</a>
+  </div>
+  <aside class="label" id="label" aria-live="polite" aria-label="Wall label">
+    <button class="close" id="labelClose" type="button" aria-label="Close label">×</button>
+    <div class="label-scroll" id="labelScroll"></div>
+  </aside>
+  <nav class="rail chip" aria-label="Tour stops">
+    <button class="step" id="prev" type="button" aria-label="Previous stop">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="step" id="next" type="button" aria-label="Next stop">›</button>
+    <div class="clock" id="clock"></div>
+  </nav>
+  <canvas class="chip mini" id="mini" hidden width="560" height="584" role="img" aria-label="Floor plan showing where you are. Select a room to be walked there."></canvas>
+  <p class="hint chip" id="hint">Start the tour, or wander. Drag to look round. Walk with the arrow keys or W A S D, or select a spot on the floor. Select any piece of equipment to stand in front of it.</p>
+  <div class="game" id="game" hidden>
+    <div class="g-top chip"><b id="gTrial">Be the fish</b><span id="gDots" class="g-dots" aria-hidden="true"></span><button id="gQuit" type="button">Leave the tank</button></div>
+    <div class="g-bar" aria-hidden="true"><i id="gBar"></i></div>
+    <p class="g-msg" id="gMsg" aria-live="assertive"></p>
+    <button class="g-swim" id="gSwim" type="button">Swim<small>hold</small></button>
+    <div class="g-card" id="gCard" hidden></div>
+    <div class="g-flash" id="gFlash" aria-hidden="true"></div>
+  </div>
+  <div class="fail" id="fail" hidden><p>The walk-through needs WebGL, which this browser has switched off. The whole tour is below as a page, with every working board.</p></div>
+</div>
+
+<dialog id="notice"><div class="notice"><p class="eyebrow">教育用シミュレーション · Pedagogical simulation</p><h2>Before you enter</h2><p>This is a <b>pedagogical simulation</b> created by the <b>Active Inference Institute</b>. It explains published research by Takuya Isomura and colleagues in a form you can walk through.</p><p>It is a teaching aid, not a publication by the researchers, and they have not reviewed it. The building is imagined and several exhibits are simplified models, marked as such.</p><p>For further information and the original academic papers, please contact the author directly. The papers are also linked in the library, beside the entrance.</p><button class="enter" id="noticeDone" type="button">Enter the lab</button></div></dialog>
+<dialog id="about"><div class="about" id="aboutBody"></div></dialog>
+<dialog id="rooms"><div class="about"><h2>Rooms</h2><p>Choose a stop to be walked there.</p><div class="roomlist" id="roomList"></div><button class="done" id="roomsDone" type="button">Back to the lab</button></div></dialog>
+
+<script src="three.min.js"></script>
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="exhibits.js"></script>
+<script src="film.js"></script>
+<script src="fish.js"></script>
+<script src="live.js"></script>
+<script src="prism.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="ui.js"></script>
+<script src="extras.js"></script>
+<script src="props.js"></script>
+<script src="reef.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+<script src="rig3d.js"></script>
+<script src="decor.js"></script>
+
+</body></html>

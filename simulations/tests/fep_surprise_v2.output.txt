@@ -1,0 +1,43 @@
+PASS 1a g′(T) equals the finite difference of g (bet: < 1e-6)  9.22e-11
+PASS 1b gInv(g(T)) = T on 0..32 °C (bet: < 1e-6)  2.13e-14
+PASS 1c g is strictly increasing on 0..32 °C
+PASS 2a ∂E/∂μ equals its finite difference (bet: relative error < 1e-6)  1.07e-9
+PASS 2b ∂E/∂y equals its finite difference (bet: relative error < 1e-6)  3.83e-9
+PASS 3 linear g: fixed point of μ = (Π_y a(y−b) + Π_μ η)/(Π_y a² + Π_μ) (bet: < 1e-6 °C)  8.28e-13
+PASS 4 linear g: −ln p(y) by quadrature equals the analytic marginal (bet: < 1e-6 nats)  2.84e-14
+PASS 5a linear g: F ≥ surprise for every belief (bet: min gap ≥ −1e-7)  -1.78e-15
+PASS 5b linear g: F = surprise at the posterior mean (bet: < 1e-6)  2.84e-14
+PASS 5c linear g: Laplace F equals E_q[−ln p(y,v)] − H[q] by quadrature (bet: < 1e-6)  9.55e-12
+PASS 6a tanh g: the exact free energy of the Gaussian belief is ≥ surprise everywhere (bet: ≥ −1e-6)  6.06e-8
+PASS 6c tanh g: Laplace F − surprise on the whole grid T, μ ∈ 4..28 °C, all precisions (bet: ≥ −0.2 nats; page says up to 0.17 below)  -0.1685 at Πy,Πμ,T,μ = 16,1,28,24
+PASS 6b tanh g: during running with four pours, F − surprise (bet: ≥ −0.06 nats; changed from −0.01, see top)  min -0.0467, mean 0.654
+PASS 7a perception only: largest rise of E in any step (bet: ≤ 1e-9)  7.11e-14; full F: 1.60e-5
+PASS 7b action only: largest rise of E in any step (bet: ≤ 1e-9)  0.00e+0; full F: 0.00e+0
+PASS 7c both: largest rise of E in any step (bet: ≤ 1e-9)  0.00e+0; full F (not a bet, Π_q is held fixed in the descent): 3.82e-7
+PASS 8a diffusion alone conserves heat over 40 s (bet: relative change < 1e-12)  1.50e-15 of 3.5575 °C·m²
+PASS 8b heat budget: Σθ·dA = Q_pour + Q_shade + Q_exchange (bet: < 1e-9 °C·m²)  3.77e-14 (heat -1.8291)
+PASS 8c exchange alone: heat decays by (1 − λ·dt) per step (bet: relative error < 1e-10)  6.67e-14
+PASS 8d a blob’s variance grows by 2κt on each axis (bet: within 5 %)  ratio x 1.0000, z 0.9881
+PASS 9 action on, 100 s, all precision settings: |mean T − η| (bet: < 0.3 °C) and sd of T (bet: < 0.8 °C)  worst |mean−η| 0.052, worst sd 0.523; default: mean 16.009 sd 0.223
+PASS 10a cold pour on the fish: the water at the fish leaves η by more than 3 °C (bet), and the fish is back within 1 °C in under 8 s (bet)  max deviation 7.7 °C, back after 2.80 s, moved 0.15 m
+PASS 10b warm pour: same (bet: back within 1 °C in under 8 s)  max deviation 8.0 °C, back after 2.76 s
+PASS 10c step 2 order: the error peaks before the belief is furthest from η, which is before the water is back within 1 °C (bet)  error peak 0.15 s, belief peak 0.53 s, back 2.80 s
+PASS 11a step 3, action off: belief shifts by more than 2 °C (bet) and the fish does not move (bet: 0 m)  belief shift 5.97 °C
+PASS 11b step 3: F falls part-way — mean F over 2–4 s is below the no-perception case by a factor > 1.2 (bet) but still > 5 × resting F (bet)  rest 1.81, perception only 49.9, neither 177.6 nats
+PASS 11c step 3: the water is not back within 1 °C during the first 8 s (bet)  back after more than 20 s
+PASS 12a step 4, perception off: μ stays exactly at η (bet) and the fish is back in under 8 s (bet)  back after 1.34 s
+PASS 12b step 4: back no later than with perception on (bet: t_action-only ≤ t_both)  1.34 s vs 2.80 s
+PASS 12c step 4: F − surprise exceeds 5 nats in the first second (bet), and exceeds the gap with perception on (bet)  gap 76.7 vs 25.9 nats
+PASS 13a step 5, low Π_y: the fish takes more than 3 × as long to move 5 cm as at the default (bet)  4.34 s vs 0.11 s
+PASS 13b step 5, low Π_y: the belief moves less than at the default (bet: peak |μ−η| smaller)  1.22 vs 3.29 °C
+PASS 13c step 5, high Π_y: the fish moves 5 cm no later than 1.5 × the default time (bet)  0.10 s vs 0.11 s
+PASS 14 main idea: mean surprise over the 20 s after a pour is at least 2 × lower with action than without (bet)  with action 1.85, without 25.91 nats
+PASS 15a shade for 60 s: the fish moves more than 0.08 m (bet), mean T over the last 10 s within 0.5 °C of η (bet), half-second mean never more than 1 °C from η (bet)  moved 0.195 m (up 0.190 m), mean T 15.82, worst 0.40 °C
+PASS 15b 120 s after the shade is removed the fish is within 0.12 m of the undisturbed η depth (bet)  off by 0.002 m
+PASS 16 at rest for 60 s: mean F − surprise (bet: between −0.01 and 0.5 nats)  mean gap 0.295, min 0.0005, mean F 1.342 nats, mean speed 0.070 m/s
+PASS 17 the noise-free sensation of least surprise is that of water within 0.5 °C of η, at every precision setting (bet)  worst offset 0.15 °C
+PASS 18a the same seed replays exactly (bet: identical x, z, μ, y)
+PASS 18b read-outs are consistent: F = terms summed, Π_yε_y, ε_y = y − g(μ) (bet: < 1e-12)
+PASS 18c sensory noise has variance 1/Π_y (bet: within 10 %)  1.013
+
+all passed

@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dopamine Dial — Active Inference Institute</title>
+<meta name="description" content="Turn a dial for prior precision and watch a simulated mouse and a simulated dopamine cell: in active inference, dopamine is proposed to report confidence in what to do.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.bench.wide{grid-template-columns:minmax(0,1fr)}
+.bench.wide aside{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.bench.wide aside .panel+.panel{margin-top:0}
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;margin-top:16px}
+.deck .controls{margin:0}
+.dialbox{display:grid;justify-items:center;gap:6px;width:190px}
+.dial{width:168px;height:168px;touch-action:none;cursor:grab;border-radius:50%;-webkit-user-select:none;user-select:none}
+.dial:active{cursor:grabbing}
+.dial svg{display:block;width:100%;height:100%}
+.dial .ring{fill:var(--card);stroke:var(--line)}
+.dial .knob{fill:var(--wash);stroke:var(--ink);stroke-width:1.2}
+.dial .tick{stroke:var(--faint);stroke-width:1}
+.dial .tick.major{stroke:var(--ink);stroke-width:1.4}
+.dial .arc{fill:none;stroke:var(--violet);stroke-width:5}
+.dial .needle{stroke:var(--violet);stroke-width:4;stroke-linecap:square}
+.dial text{font:500 10px var(--sans);fill:var(--soft);text-anchor:middle}
+.dial text.val{font:500 25px var(--mono);fill:var(--ink)}
+.dial text.unit{font:600 9px var(--sans);letter-spacing:.12em;fill:var(--soft)}
+.dialbox .label{margin:0;text-align:center}
+.dialbox small{font:400 12.5px/1.35 var(--sans);color:var(--soft);text-align:center}
+.rows{display:grid;gap:10px}
+.say{font:400 17px/1.55 var(--serif);min-height:5.2em}
+.meter>i{background:var(--violet)}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:18px}
+.fig canvas{display:block;width:100%;height:auto}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table.num{border-collapse:collapse;width:100%;font:400 14px/1.4 var(--sans);min-width:560px}
+table.num th,table.num td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.num th{font:600 12px/1.3 var(--sans);letter-spacing:.02em;color:var(--soft);vertical-align:bottom;white-space:normal}
+table.num td{font:500 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+table.num th:first-child,table.num td:first-child{text-align:left}
+table.num tr.here td{background:var(--wash)}
+.prose h3{margin-top:1.2em}
+.prose ul{margin:0 0 .9em 1.2em} .prose li{margin:.25em 0}
+.swatch{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline}
+.eq math{display:block;margin:2px 0}
+progress{width:160px;height:8px;accent-color:var(--violet);vertical-align:middle}
+@media (max-width:900px){ .bench.wide aside{grid-template-columns:1fr} .deck{grid-template-columns:1fr;justify-items:center} .deck .controls{justify-content:center} }
+table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:left}
+.hero h1{max-width:none}
+.hero .lede{max-width:74ch}
+.hero{padding-top:clamp(22px,3.4vw,40px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="dopamine_daniel.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapter 5</span><span>Advanced</span><span>New edition</span></p>
+    <h1>The dopamine dial: <em>confidence</em> in what to do</h1>
+    <p class="lede">In active inference, dopamine is proposed to report precision: how confident an animal is that what it is doing will bring what it prefers. Precision is not set by hand. The mouse on the left infers it at every step, and the simulated cell on the right fires when it changes.</p>
+  </section>
+
+  <section class="bench wide" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A mouse in an arena with a cue lamp and two water ports, beside a recording of a simulated dopamine cell."></canvas><p class="cap" id="cap"></p></div>
+      <div class="deck">
+        <div class="dialbox">
+          <p class="label" id="dialLabel">Prior precision</p>
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-labelledby="dialLabel" aria-valuemin="0.25" aria-valuemax="8" aria-valuenow="1" aria-valuetext="gamma zero 1.00"></div>
+          <small>γ₀ = 1/β₀, the level the mouse starts each trial with. Drag, or use the arrow keys.</small>
+        </div>
+        <div class="rows">
+          <div class="controls">
+            <button class="btn primary" id="play" aria-pressed="true">Pause</button>
+            <div class="seg" role="group" aria-label="Speed"><button class="btn" id="sp1" aria-pressed="true">1×</button><button class="btn" id="sp4" aria-pressed="false">4×</button></div>
+            <button class="btn" id="run50">Run 50 trials</button>
+            <button class="btn" id="omit" aria-pressed="false">Withhold water once</button>
+            <button class="btn" id="rev" aria-pressed="false">Reverse the lamp</button>
+            <button class="btn" id="reset">New naive mouse</button>
+          </div>
+          <div class="controls">
+            <div class="field"><label for="zeta">Likelihood precision ζ <output id="zetaOut">1.00</output></label><input type="range" id="zeta" min="-2" max="2" step="0.25" value="0"><small>How far the mouse trusts what it sees. Acetylcholine, in Parr &amp; Friston (2017).</small></div>
+            <div class="field"><label for="omega">Transition precision ω <output id="omegaOut">1.00</output></label><input type="range" id="omega" min="-2" max="2" step="0.25" value="0"><small>How far it trusts the world to stay as it was. Noradrenaline, in the same paper.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>What the mouse believes</h2>
+        <dl class="read">
+          <dt>Trial</dt><dd id="rTrial">–</dd>
+          <dt>Water is at the left port</dt><dd id="rCtx">–</dd>
+          <dt>Most probable policy</dt><dd id="rPol">–</dd>
+          <dt>Uncertainty about policy, H[π] (nats)</dt><dd id="rH">–</dd>
+          <dt>Precision now, γ</dt><dd id="rG">–</dd>
+          <dt>Change at this event, Δγ</dt><dd id="rDG">–</dd>
+          <dt>Learnt: P(blue | water left)</dt><dd id="rA">–</dd>
+        </dl>
+        <div class="meter" aria-hidden="true"><i id="gMeter"></i></div>
+        <p class="note">The bar shows γ on a scale from 0 to 4γ₀. Every number is read from the model at the last event.</p>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" class="say" aria-live="polite"></p>
+        <p class="note" id="tally"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="howto"><p class="kicker">Reading the picture</p><h2>A mouse, a lamp and two ports</h2>
+    <div class="cols">
+      <div class="prose">
+        <p>On each trial, water is behind one of two ports, left or right, chosen at random. The mouse has two moves. It can go straight to a port and guess. Or it can first visit a lamp, which lights blue or amber, and then choose a port. The lamp's colour tells where the water is on 95 trials in 100, but a new mouse does not know which colour means which side. It has to learn that from experience.</p>
+        <p>A <em>policy</em> is a plan: a sequence of moves. The pale paths on the floor are the four policies, and the brighter a path, the more the mouse believes it is the one it is following. When the mouse is unsure it pauses and looks about for longer; when it is confident it runs faster. Those two features of the drawing are set by the model's numbers: the pause by the entropy of its next move, the speed by the precision γ. The link between γ and running speed is a drawing convention here, not a result.</p>
+      </div>
+      <div class="prose">
+        <p>The right-hand view is drawn like a recording from a dopamine cell in the midbrain. Each row of ticks is one trial; each tick is one spike. Under the rows, the bars count spikes across trials, and the thin line is the firing rate the model asked for. The rows are lined up on three events: leaving the start box, reaching the lamp, and reaching the port.</p>
+        <p>The cell is a read-out, added for illustration. Its rate is a resting rate plus a gain times the rate of change of precision, and spikes are drawn at random from that rate. The resting rate, gain and timing are settings. What is computed by the theory is the size and sign of each change in precision.</p>
+        <blockquote>Achieving a reward (or fulfilling our preferences) or encountering a cue indicative of a future reward enhances our confidence that we are pursuing a policy that minimizes expected free energy. This increase in confidence manifests as a spike in dopamine.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 5, p. 97</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="across"><p class="kicker">Measured, not drawn</p><h2>Behaviour across the dial</h2>
+    <div class="prose">
+      <p>Each point below is an average over <span id="swN">12</span> simulated mice with different random seeds. Every mouse starts naive, runs <span id="swTrain">40</span> trials (the last <span id="swLast">20</span> are scored), and then the meaning of the lamp is reversed for <span id="swRev">20</span> more. The measurement starts when this section comes into view and takes a few seconds.</p>
+    </div>
+    <div class="controls"><button class="btn" id="sweep">Measure again</button><span class="note" id="swState" aria-live="polite">Not yet measured.</span></div>
+    <div class="fig"><canvas id="dialfig" width="1160" height="330" role="img" aria-label="Four small charts of behaviour against prior precision. Not yet measured."></canvas>
+      <div class="tablewrap"><table class="num" id="swTable"><thead><tr><th>Prior precision γ₀</th><th>Hesitation at the lamp: entropy of the port choice (nats)</th><th>Consults the lamp first</th><th>Trials with water</th><th>Learnt P(blue | water left)</th><th>Errors after reversal, out of <span class="swRevN">20</span></th><th>Water after reversal</th></tr></thead><tbody><tr><td colspan="7">Waiting for the measurement.</td></tr></tbody></table></div>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <p><b>What the dial does here.</b> With low prior precision the mouse's choices are close to random even when it has learnt what the lamp means: it knows, but does not act on what it knows. With high prior precision it commits to the port the lamp indicates and collects more water. The price appears when the lamp is reversed. A confident mouse keeps following the old meaning, so it makes more errors and collects less water until the new meaning has been learnt. An <em>error after reversal</em> is a trial on which the mouse saw the lamp and then went to the port that the old meaning pointed to.</p>
+        <p>What the mouse <em>learns</em> barely changes across the dial: see the column for the learnt meaning of blue. In this model dopamine sets how strongly beliefs drive action, and learning is done by a separate rule. FitzGerald, Dolan &amp; Friston (2015) report the same dissociation in their simulations: lowering precision "impairs performance but spares learning".</p>
+      </div>
+      <div class="prose">
+        <p><b>What this may and may not say about people.</b> Friston and colleagues (2012) simulated a loss of dopamine as a loss of precision, in a different, continuous-time model, and obtained behaviour "reminiscent of" Parkinson's disease. The textbook summarises the proposal for policies: "its depletion in severe Parkinson’s disease causes akinesia—a failure to enact specific policies—while exogenous dopamine agonists promote impulsive behaviors" (chapter 5, p. 94). The left and right ends of the dial are a toy version of that contrast: indecision at one end, rigid commitment at the other. The page makes no clinical claim beyond those papers, and this mouse cannot stay still, so it cannot show akinesia.</p>
+        <p>This is a hypothesis about dopamine, and it has a well-supported competitor. Schultz, Dayan &amp; Montague (1997) explained the same recordings as a <em>reward prediction error</em>: the difference between the reward received and the reward predicted. Both accounts predict a burst to an unexpected reward, a burst that moves to the cue with learning, and a pause when a predicted reward is withheld. A picture like the one above cannot tell them apart.</p>
+      </div>
+    </div>
+    <h3 class="label" style="margin-top:28px">The other two precisions</h3>
+    <div class="prose"><p>Parr &amp; Friston (2017) give the same treatment to two more distributions in the mouse's model: the likelihood, with precision ζ, which they relate to acetylcholine, and the transitions, with precision ω, which they relate to noradrenaline. Here both are sliders, with the same protocol as above and the dial at its current setting. The two columns of confidence separate them: ζ changes how sure the mouse is of the water's side while it looks at the lamp; ω changes how much of that confidence survives the walk to the port.</p></div>
+    <div class="controls"><button class="btn" id="sweep2">Measure both</button><span class="note" id="sw2State" aria-live="polite">Not yet measured.</span></div>
+    <div class="fig"><div class="tablewrap" style="margin-top:0"><table class="num" id="sw2Table"><thead><tr><th>Setting</th><th>Confidence in the water's side at the lamp</th><th>Confidence carried to the port</th><th>Burst at the lamp, mean Δγ</th><th>Consults the lamp first</th><th>Trials with water</th><th>Learnt P(blue | water left)</th><th>Errors after reversal, out of <span class="swRevN">20</span></th></tr></thead><tbody><tr><td colspan="8">Press the button to measure.</td></tr></tbody></table></div></div>
+    <p class="note" id="sw2Note" style="margin-top:10px"></p>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <ol class="steps">
+      <li><div><b>Start with a naive mouse and watch ten trials.</b> Predict first: will the cell fire at the lamp or at the water? A naive mouse learns nothing from the lamp's colour, so reaching the lamp leaves its confidence where it was. Water it could not count on raises its confidence, and the burst comes at the port.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
+      <li><div><b>Let it learn for 50 trials, then look at the lower rows.</b> Predict: once blue reliably means left, where should confidence rise? The burst should now come at the lamp, and the water, being expected, should add little. Compare the panel of early trials with the panel of late trials.<br><button class="btn" data-step="2">Run 50 trials</button></div></li>
+      <li><div><b>Withhold the water once.</b> Predict what the cell does at the moment the water should have arrived. The mouse followed a lamp it trusts and found a dry port, an outcome worse than it expected under its policy. Precision falls, and the cell falls silent for a moment.<br><button class="btn" data-step="3">Withhold water on the next lamp trial</button></div></li>
+      <li><div><b>Turn the dial down, then up.</b> Predict how the mouse will move at each setting. At γ₀ = 0.25 it dithers at the lamp and often takes the wrong port, though it has learnt what the colours mean. At γ₀ = 4 it runs straight to the port the lamp indicates. Then read the charts under "Behaviour across the dial".<br><button class="btn" data-step="4a">Dial down to 0.25</button> <button class="btn" data-step="4b">Dial up to 4</button></div></li>
+      <li><div><b>Reverse the lamp at each dial setting.</b> Blue now means the other side. Predict which mouse suffers more. The confident mouse keeps obeying the old meaning and meets dry port after dry port, each with a pause in the cell, until its learnt mapping turns over. Then watch it recover.<br><button class="btn" data-step="5">Reverse the lamp</button></div></li>
+      <li><div><b>Now the other two precisions.</b> Put the dial back to 1. Lower ζ and the lamp itself becomes hard to believe. Lower ω and the lamp is believed, but the belief fades before it can be used. Predict which one removes the burst at the lamp, then measure.<br><button class="btn" data-step="6a">Set ζ to 0.25</button> <button class="btn" data-step="6b">Set ω to 0.25</button> <button class="btn" data-step="6c">Both back to 1</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>The mouse has a generative model of a trial. Hidden states <i>s</i> are its place (start box, lamp, left port, right port) and the context (water left or water right). Outcomes <i>o</i> are what it can observe: nothing, a blue lamp, an amber lamp, water or a dry port. The likelihood <b>A</b> = P(o | s) says what is seen where; the transitions <b>B</b>(u) = P(s′ | s, u) say where a move <i>u</i> leads; <b>C</b> = P(o) holds its preferences (ln C is +1 for water, −2 for a dry port and 0 otherwise, a setting); <b>D</b> is its belief at the start, with the two contexts equally likely. A policy π is a pair of moves. There are four. The live numbers below refer to the event shown most recently on the stage, and list the policies in the order: lamp then left, lamp then right, straight left, straight right.</p>
+
+      <div class="eq"><span class="name">1 · Expected free energy of a policy (model code: <code>stepG</code>, <code>assess</code>)</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>≥</mo><mi>τ</mi></mrow></munder><mo>[</mo><munder><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>risk</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>|</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>ambiguity</mtext></munder><mo>−</mo><munder><munder><mrow><mi>W</mi><mo>(</mo><mi>π</mi><mo>,</mo><mi>t</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>novelty</mtext></munder><mo>]</mo></mrow></math>
+        <span class="live" id="eqG">–</span></div>
+      <p>G is a cost: lower is better. <em>Risk</em> is how far the outcomes a policy is expected to bring differ from the preferred ones. <em>Ambiguity</em> is how uncertain outcomes would be even if the state were known. <em>Novelty</em> is the information the mouse expects to gain about <b>A</b> itself, here about what the lamp's colours mean (textbook, section 7.5). The sum runs over the present step τ and those still to come, using each policy's own beliefs.</p>
+
+      <div class="eq"><span class="name">2 · Beliefs about policies, before and after the evidence (<code>AIF.precision</code>)</span>
+        <math display="block"><mrow><msub><mi>π</mi><mn>0</mn></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mi>G</mi><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mi>π</mi><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mi>G</mi><mo>−</mo><mi>F</mi><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mi>F</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eqPi">–</span></div>
+      <p>σ is the softmax function, which turns a list of numbers into probabilities. F(π) is the variational free energy of the outcomes so far under policy π; with exact inference, as here, it equals the surprise of those outcomes under that policy. A policy the mouse did not follow predicts the wrong place, so its F is about 16 nats higher and it drops out of π, though not out of π₀. Habits (the prior <b>E</b> over policies) are flat in this model and are omitted.</p>
+
+      <div class="eq"><span class="name">3 · Expected precision (<code>AIF.precision</code>; Friston et al. 2017)</span>
+        <math display="block"><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mi>π</mi><mo>−</mo><msub><mi>π</mi><mn>0</mn></msub><mo>)</mo><mo>·</mo><mi>G</mi><mo>,</mo><mspace width="1.2em"/><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><mi>β</mi></mfrac></mrow></math>
+        <span class="live" id="eqB">–</span></div>
+      <p>This is the centre of the page. (π − π₀)·G is the expected free energy of the policies the evidence supports, minus the expected free energy the mouse anticipated before the evidence. If the mouse finds itself on a better course than it anticipated, the term is negative, β falls and precision γ rises. If things have gone worse than anticipated, γ falls. Because π and π₀ themselves depend on γ, the equation is solved by iteration to its fixed point. The dial sets β₀ = 1/γ₀. In the start box nothing yet separates the policies, so π = π₀ and γ = γ₀ exactly.</p>
+
+      <div class="eq"><span class="name">4 · Learning what the lamp means (<code>AIF.learnA</code>, <code>smooth</code>)</span>
+        <math display="block"><mrow><mi mathvariant="bold">a</mi><mo>←</mo><mi mathvariant="bold">a</mi><mo>+</mo><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>o</mi><mi>t</mi></msub><mo>⊗</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><msub><mi>o</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>o</mi><mn>3</mn></msub><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mi mathvariant="bold">A</mi><mo>=</mo><mfrac><mi mathvariant="bold">a</mi><mrow><munder><mo>∑</mo><mi>o</mi></munder><mi mathvariant="bold">a</mi></mrow></mfrac></mrow></math>
+        <span class="live" id="eqA">–</span></div>
+      <p>The mouse keeps Dirichlet counts <b>a</b>: a tally of how often each outcome has gone with each state. After every trial it adds what it saw, weighted by its belief, looking back from the end of the trial, about which state it was in. Each lamp cell starts at 2, which means the colours carry no meaning at first.</p>
+
+      <div class="eq"><span class="name">5 · The other precisions (<code>gibbs</code>; Parr &amp; Friston 2017; textbook Box 7.1)</span>
+        <math display="block"><mrow><msub><mi mathvariant="bold">A</mi><mi>ζ</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ζ</mi><mi>ln</mi><mi mathvariant="bold">A</mi><mo>)</mo><mo>,</mo><mspace width="1.2em"/><msub><mi mathvariant="bold">B</mi><mi>ω</mi></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ω</mi><mi>ln</mi><mi mathvariant="bold">B</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eqZ">–</span></div>
+      <p>Each column of the matrix is raised to a power and rescaled to sum to one. Below 1 the distribution is flattened: the mouse trusts it less. Above 1 it is sharpened. Zeros stay zero, so the mouse never doubts which place it is in.</p>
+
+      <div class="eq"><span class="name">6 · The model cell: an illustrative read-out (<code>rateAt</code>, <code>spikes</code>)</span>
+        <math display="block"><mrow><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mi>g</mi><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><mi>Δ</mi><msub><mi>γ</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mi>r</mi></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>T</mi><mi>r</mi></msub></mrow></msup></mrow></math>
+        <span class="live" id="eqR">–</span></div>
+      <p>After each event at time t<sub>k</sub>, γ is taken to relax to its new value with time constant T<sub>r</sub>; the sum runs over the events that have already happened. Spikes are drawn at random (a Poisson process) from the rate r(t). A cell cannot fire at less than zero, so a pause can only be as deep as the resting rate allows. Friston and colleagues (2017) plot the rate of change of precision in the same way; the resting rate r₀, the gain g, the time constant and the one-second spacing of events are settings chosen so that the picture is legible.</p>
+
+      <h3 class="label">Four bets, and how they came out</h3>
+      <p>Four results from the recordings were written down as bets before the model was built. Each is recomputed in your browser from the equations above, with the dial at 1 and ζ = ω = 1. The preferences and the starting counts are settings, and they were chosen with these bets in view; the two checks at the foot of the table show where the model still departs from the recordings.</p>
+      <div class="tablewrap"><table class="num" id="bets"><thead><tr><th>Bet</th><th>Computed</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      <p id="betNote"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols"><div class="prose"><h3 class="label">What is established</h3>
+      <p>Schultz, Dayan &amp; Montague (1997) reviewed recordings from midbrain dopamine cells in monkeys: a burst to an unexpected reward, a burst to a cue that predicts reward once the animal has learnt it, and a pause when a predicted reward does not arrive. Those are observations.</p>
+      <p>The reading of them shown here is a proposal. Friston and colleagues (2012) suggested that dopamine reports precision. Friston and colleagues (2014) made that the precision of beliefs about policies in a discrete model and noted that its changes resemble dopamine responses. Schwartenbeck and colleagues (2015) found that activity in the human dopaminergic midbrain, measured with functional imaging, followed trial-by-trial estimates of precision from such a model. FitzGerald, Dolan &amp; Friston (2015) added learning and simulated the transfer of responses from reward to cue. Friston and colleagues (2017) set out the update rule used here. Parr &amp; Friston (2017) proposed the roles for acetylcholine and noradrenaline. The textbook summarises all of this in chapter 5, and adds that the role of serotonin "seems less clear" (p. 97); it is not modelled here.</p>
+      <p>The free energy principle is a modelling framework. This page illustrates one model built within it. It is not evidence that the brain works this way.</p>
+    </div><div class="prose"><h3 class="label">What this model leaves out</h3>
+      <ul>
+        <li>The published simulations use approximate (variational) message passing in a T-maze with more policies, including staying put. This page uses exact inference in a smaller task, with four policies and no option to stay.</li>
+        <li>The published equations sum expected free energy over all time steps of a policy. Here the sum runs over the present and remaining steps.</li>
+        <li>With the dial above 1 the model departs from the recordings in two ways that the bets table reports: a fully expected reward produces a small dip instead of no response, and the burst at the lamp stops growing with the lamp's reliability.</li>
+        <li>ζ and ω are fixed by sliders. In Parr &amp; Friston (2017) they are inferred, as γ is, and their task allowed the animal to look again; this one does not. Here ζ applies to every observation at once.</li>
+        <li>The mouse's model allows the water to change side with probability 0.02 per step. In the simulated world it never does within a trial.</li>
+        <li>The spikes, their timing, the running speed and the pauses are illustrations. Real dopamine cells are diverse, and their activity is also discussed in terms of salience, movement and effort, none of which is modelled.</li>
+        <li>The original version of this page gave serotonin a role and showed a dopamine-to-serotonin ratio. No active inference paper supplies that mechanism, so it is not carried over.</li>
+      </ul>
+    </div></div>
+    <ul class="sources">
+      <li>Schultz, W., Dayan, P. &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <i>Science</i> 275, 1593–1599. <a href="https://doi.org/10.1126/science.275.5306.1593">doi:10.1126/science.275.5306.1593</a></li>
+      <li>Friston, K. J., Shiner, T., FitzGerald, T., Galea, J. M., Adams, R., Brown, H., Dolan, R. J., Moran, R., Stephan, K. E. &amp; Bestmann, S. (2012). Dopamine, affordance and active inference. <i>PLoS Computational Biology</i> 8, e1002327. <a href="https://doi.org/10.1371/journal.pcbi.1002327">doi:10.1371/journal.pcbi.1002327</a></li>
+      <li>Friston, K., Schwartenbeck, P., FitzGerald, T., Moutoussis, M., Behrens, T. &amp; Dolan, R. J. (2014). The anatomy of choice: dopamine and decision-making. <i>Philosophical Transactions of the Royal Society B</i> 369, 20130481. <a href="https://doi.org/10.1098/rstb.2013.0481">doi:10.1098/rstb.2013.0481</a></li>
+      <li>Schwartenbeck, P., FitzGerald, T. H. B., Mathys, C., Dolan, R. &amp; Friston, K. (2015). The dopaminergic midbrain encodes the expected certainty about desired outcomes. <i>Cerebral Cortex</i> 25(10), 3434–3445. <a href="https://doi.org/10.1093/cercor/bhu159">doi:10.1093/cercor/bhu159</a></li>
+      <li>FitzGerald, T. H. B., Dolan, R. J. &amp; Friston, K. (2015). Dopamine, reward learning, and active inference. <i>Frontiers in Computational Neuroscience</i> 9, 136. <a href="https://doi.org/10.3389/fncom.2015.00136">doi:10.3389/fncom.2015.00136</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i> 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Parr, T. &amp; Friston, K. J. (2017). Uncertainty, epistemics and active inference. <i>Journal of the Royal Society Interface</i> 14, 20170376. <a href="https://doi.org/10.1098/rsif.2017.0376">doi:10.1098/rsif.2017.0376</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 5 (pp. 94–98), Box 7.1 (precision, pp. 138–139), section 7.5 (learning and novelty). <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="dopamine_daniel.html">Original version</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────── The task and the agent ─────────────────────────
+   A mouse in a small arena. Three time steps per trial (τ = 1, 2, 3), two moves.
+   Places: 0 start box, 1 cue lamp, 2 left port, 3 right port (ports are absorbing, as the arms of the
+   T-maze in Friston et al. 2017). Context: 0 = water at the left port, 1 = water at the right port.
+   Hidden state s = place × context (index place·2 + context), 8 states.
+   Outcomes (one modality, 7 levels): 0 nothing (start box) · 1 lamp blue · 2 lamp amber ·
+                                      3 water at left · 4 dry at left · 5 water at right · 6 dry at right.
+   Four policies of two moves: lamp then left, lamp then right, straight to the left port, straight to the right port.
+   Preferences ln C: water +1, a dry port −2, anything else 0 (settings; the asymmetry makes a blind guess unattractive).
+
+   What is computed at each step τ, for every policy π (all exact, using AIF.* from the library above):
+     F(π) = −ln P(o₁..o_τ | π)                     evidence for the policy: exact filtering under π's own moves (AIF.filter)
+     G(π) = Σ_{t ≥ τ} [risk + ambiguity − novelty]  expected free energy over the present and remaining steps,
+                                                    from π's own posterior (AIF.efe, AIF.novelty)
+     β = β₀ + (π − π₀)·G,  γ = 1/β                  expected precision (AIF.precision)
+   The sum over t ≥ τ (present step included) follows the SPM routine used for the figures of
+   Friston et al. (2017); the paper's equations sum over all t. Inference here is exact, not marginal message passing.
+
+   A policy that the mouse did not follow predicts the wrong place. To keep its evidence finite the likelihood has a
+   floor: A ← (1 − ε)A + ε/7, ε = 1e-6. Such a policy then has F ≈ ln(7/ε) ≈ 15.8 nats more than the others and is
+   discounted by exp(−15.8); its beliefs are those the mouse would have held had it followed that policy.
+
+   Precision of the likelihood ζ and of transitions ω (Parr & Friston 2017; textbook Box 7.1, Gibbs form):
+     A_ζ = σ(ζ ln Ā) column by column,  B_ω = σ(ω ln B̄) column by column   (zeros stay zero).
+   They are fixed settings here; in Parr & Friston (2017) they are inferred, as γ is. */
+const MODEL = (() => {
+  const nS = 8, nO = 7, EPS = 1e-6, KAPPA = 0.02;
+  const POLICIES = [[1, 2], [1, 3], [2, 2], [3, 3]];
+  const PLACE = ['start box', 'lamp', 'left port', 'right port'];
+  const POLICY_NAME = ['lamp, then left', 'lamp, then right', 'straight to the left port', 'straight to the right port'];
+  const OUTCOME = ['nothing', 'lamp blue', 'lamp amber', 'water at left', 'dry at left', 'water at right', 'dry at right'];
+  const DEFAULTS = { beta0: 1, zeta: 1, omega: 1, c: 1, cd: 2, validity: 0.95, pWater: 0.98, a0: 2, known: 256, eta: 1 };
+  const zeros = (r, c) => Array.from({ length: r }, () => new Array(c).fill(0));
+
+  /* The world's likelihood P(o|s). mapping 0: blue means water left; mapping 1: reversed. */
+  function worldA(validity, pWater, mapping = 0) {
+    const A = zeros(nO, nS);
+    for (let ctx = 0; ctx < 2; ctx++) {
+      A[0][0 + ctx] = 1;
+      const blueCtx = mapping === 0 ? 0 : 1;
+      A[1][2 + ctx] = ctx === blueCtx ? validity : 1 - validity;
+      A[2][2 + ctx] = ctx === blueCtx ? 1 - validity : validity;
+      A[3][4 + ctx] = ctx === 0 ? pWater : 1 - pWater; A[4][4 + ctx] = ctx === 0 ? 1 - pWater : pWater;
+      A[5][6 + ctx] = ctx === 1 ? pWater : 1 - pWater; A[6][6 + ctx] = ctx === 1 ? 1 - pWater : pWater;
+    }
+    return A;
+  }
+  /* Transitions P(s'|s,u): move to place u unless already at a port; context flips with probability kappa. */
+  function makeB(kappa) {
+    return [0, 1, 2, 3].map(u => {
+      const B = zeros(nS, nS);
+      for (let loc = 0; loc < 4; loc++) for (let ctx = 0; ctx < 2; ctx++) {
+        const to = loc >= 2 ? loc : u;
+        B[to * 2 + ctx][loc * 2 + ctx] = 1 - kappa; B[to * 2 + (1 - ctx)][loc * 2 + ctx] = kappa;
+      }
+      return B;
+    });
+  }
+  /* Gibbs form: each column p ↦ σ(w ln p) = p^w / Σ p^w, zeros kept at zero. */
+  function gibbs(M, w) {
+    const P = M.map(row => row.map(x => (x > 0 ? Math.pow(x, w) : 0)));
+    return AIF.normaliseCols(P);
+  }
+  const floorA = A => A.map(row => row.map(x => (1 - EPS) * x + EPS / nO));
+  /* Dirichlet counts the mouse starts with: the lamp's meaning unknown (a0 in each cell), everything else well known. */
+  function initialCounts(p) {
+    const a = worldA(0.5, p.pWater).map(row => row.map(x => x * p.known));
+    for (let ctx = 0; ctx < 2; ctx++) { a[1][2 + ctx] = p.a0; a[2][2 + ctx] = p.a0; }
+    return a;
+  }
+  const prefs = (c, cd) => AIF.softmax([0, 0, 0, c, -cd, c, -cd]);
+
+  function makeAgent(opts = {}) {
+    const p = { ...DEFAULTS, ...opts };
+    const ag = { p, a: opts.a ? opts.a.map(r => r.slice()) : initialCounts(p), D: [0.5, 0.5, 0, 0, 0, 0, 0, 0], C: prefs(p.c, p.cd) };
+    refresh(ag); return ag;
+  }
+  /* Rebuild the matrices the agent uses from its counts and its precisions. */
+  function refresh(ag) {
+    ag.Abar = AIF.normaliseCols(ag.a);
+    ag.A = floorA(gibbs(ag.Abar, ag.p.zeta));
+    ag.B = agentB(ag.p.omega);
+    ag.C = prefs(ag.p.c, ag.p.cd);
+    return ag;
+  }
+  const Bcache = {}; const agentB = w => Bcache[w] || (Bcache[w] = makeB(KAPPA).map(B => gibbs(B, w)));
+  const WAcache = {}; const worldAc = (v, p, m) => { const k = v + '|' + p + '|' + m; return WAcache[k] || (WAcache[k] = worldA(v, p, m)); };
+
+  /* One step of expected free energy for predicted states qs. */
+  function stepG(ag, qs) {
+    const e = AIF.efe(qs, ag.A, ag.C); const nov = AIF.novelty(ag.a, qs);
+    return { G: e.G - nov, risk: e.risk, ambiguity: e.ambiguity, epistemic: e.epistemic, pragmatic: e.pragmatic, novelty: nov };
+  }
+
+  /* Everything the agent infers at step τ = obs.length, having seen obs[0..τ−1]. */
+  function assess(ag, obs) {
+    const tau = obs.length, T = 3;
+    const per = POLICIES.map(pol => {
+      const fl = AIF.filter(ag.D, ag.A, ag.B, obs, pol.slice(0, tau - 1));
+      const F = AIF.sum(fl.map(x => x.surprise));
+      let qs = fl[tau - 1].posterior; const now = stepG(ag, qs);
+      const tot = { G: now.G, risk: now.risk, ambiguity: now.ambiguity, novelty: now.novelty };
+      for (let t = tau; t < T; t++) { qs = AIF.matVec(ag.B[pol[t - 1]], qs); const e = stepG(ag, qs); for (const k in tot) tot[k] += e[k]; }
+      return { F, ...tot, post: fl[tau - 1].posterior };
+    });
+    const G = per.map(x => x.G), F = per.map(x => x.F);
+    const pr = AIF.precision(G, { beta0: ag.p.beta0, F, iters: 28 });
+    /* fixed-point equation, term by term, for the page */
+    const EG = AIF.dot(pr.pi, G), EG0 = AIF.dot(pr.pi0, G);
+    /* next move: marginal of π over the action each policy takes now */
+    let pu = null, Hu = 0;
+    if (tau < T) { pu = [0, 0, 0, 0]; POLICIES.forEach((pol, k) => { pu[pol[tau - 1]] += pr.pi[k]; }); Hu = AIF.entropy(pu); }
+    /* state belief averaged over policies (dominated by the policy actually followed) */
+    const qs = new Array(nS).fill(0); per.forEach((x, k) => x.post.forEach((v, s) => { qs[s] += pr.pi[k] * v; }));
+    const pctx = [0, 0]; qs.forEach((v, s) => { pctx[s % 2] += v; });
+    return { tau, G, F, per, gamma: pr.gamma, beta: pr.beta, pi: pr.pi, pi0: pr.pi0, EG, EG0, pu, Hu, Hpi: AIF.entropy(pr.pi), qs, pctx };
+  }
+
+  /* Exact smoothing Q(s_t | o_1..T) for the moves actually made (forward–backward). */
+  function smooth(ag, obs, actions) {
+    const fl = AIF.filter(ag.D, ag.A, ag.B, obs, actions); const T = obs.length;
+    const out = new Array(T); out[T - 1] = fl[T - 1].posterior.slice();
+    let back = new Array(nS).fill(1);
+    for (let t = T - 2; t >= 0; t--) {
+      const B = ag.B[actions[t]]; const nb = new Array(nS).fill(0);
+      for (let s = 0; s < nS; s++) for (let s2 = 0; s2 < nS; s2++) nb[s] += B[s2][s] * ag.A[obs[t + 1]][s2] * back[s2];
+      back = nb; out[t] = AIF.normalise(fl[t].posterior.map((x, s) => x * back[s]));
+    }
+    return out;
+  }
+
+  /* One trial. world = {validity, pWater, mapping}; opts.omit withholds water (opts.omitAfterLamp: only if the lamp was consulted first); opts.ctx fixes the context;
+     opts.learn=false freezes the counts. Returns a record of everything inferred. */
+  function runTrial(ag, world, rnd, opts = {}) {
+    const WA = worldAc(world.validity, world.pWater, world.mapping || 0);
+    const ctx = opts.ctx != null ? opts.ctx : (rnd() < 0.5 ? 0 : 1);
+    let loc = 0; const obs = [0], actions = [], steps = []; let omitted = false;
+    for (let tau = 1; tau <= 3; tau++) {
+      const st = assess(ag, obs); steps.push(st);
+      if (tau === 3) break;
+      const u = opts.moves ? opts.moves[tau - 1] : AIF.sample(st.pu, rnd); actions.push(u);
+      loc = loc >= 2 ? loc : u;
+      let o = AIF.sample(AIF.col(WA, loc * 2 + ctx), rnd);
+      if ((opts.omit || (opts.omitAfterLamp && actions[0] === 1)) && (o === 3 || o === 5)) { o += 1; omitted = true; }
+      obs.push(o);
+    }
+    const g0 = 1 / ag.p.beta0;
+    const gamma = steps.map(s => s.gamma);
+    const dgamma = gamma.map((g, i) => g - (i ? gamma[i - 1] : g0));
+    const cueFirst = actions[0] === 1;
+    const portStep = obs.findIndex(o => o >= 3);              // index into obs (1 or 2), −1 if no port visited
+    const water = obs.some(o => o === 3 || o === 5);
+    const port = portStep < 0 ? -1 : (obs[portStep] <= 4 ? 0 : 1);
+    let sm = null;
+    if (opts.learn !== false) {
+      sm = smooth(ag, obs, actions);
+      for (let t = 0; t < 3; t++) ag.a = AIF.learnA(ag.a, obs[t], sm[t], ag.p.eta);
+      refresh(ag);
+    }
+    return { ctx, obs, actions, steps, gamma, dgamma, g0, cueFirst, portStep, port, water, omitted,
+             correct: port === ctx, lampSays: obs[1] === 1 ? 'blue' : obs[1] === 2 ? 'amber' : null };
+  }
+
+  /* ── The illustrative read-out: a model dopamine cell ──
+     γ(t) relaxes exponentially (time constant TAU_S) from its old to its new value after each event at t_e:
+       dγ/dt = (Δγ/TAU_S)·exp(−(t − t_e)/TAU_S),  rate(t) = max(0, BASE + GAIN·dγ/dt)  spikes per second.
+     Without the floor the expected number of extra spikes after an event is GAIN·Δγ·(1 − e^{−w/TAU_S}) in a window w.
+     BASE, GAIN, TAU_S and the event times are settings chosen for legibility, not fitted to data. */
+  const READ = { BASE: 5, GAIN: 15, TAU_S: 0.09, T0: -0.5, T1: 3.0, events: [0, 1, 2], DT: 0.002 };
+  function rateAt(t, dgamma) {
+    let d = 0;
+    for (let i = 0; i < dgamma.length; i++) { const x = t - READ.events[i]; if (x >= 0) d += dgamma[i] / READ.TAU_S * Math.exp(-x / READ.TAU_S); }
+    return Math.max(0, READ.BASE + READ.GAIN * d);
+  }
+  function spikes(dgamma, rnd) {
+    const out = [];
+    for (let t = READ.T0; t < READ.T1; t += READ.DT) if (rnd() < rateAt(t + READ.DT / 2, dgamma) * READ.DT) out.push(t + READ.DT * rnd());
+    return out;
+  }
+
+  /* ── Experiments over many seeded mice ── */
+  const mean = v => (v.length ? AIF.sum(v) / v.length : NaN);
+  /* Train nTrain trials, then reverse the lamp's meaning for nRev trials. Measures are averages over mice. */
+  function experiment(opts = {}) {
+    const { nMice = 24, nTrain = 20, nRev = 30, seed = 1, settle = 10 } = opts;
+    const world = { validity: DEFAULTS.validity, pWater: DEFAULTS.pWater, mapping: 0, ...(opts.world || {}) };
+    const H = [], H2 = [], cue = [], rew = [], burst = [], persev = [], revRew = [], recov = [], conf2 = [], conf3 = [], learned = [];
+    for (let m = 0; m < nMice; m++) {
+      const rnd = AIF.rng(seed * 7919 + m * 104729 + 13), ag = makeAgent(opts.agent || {});
+      for (let i = 0; i < nTrain; i++) {
+        const r = runTrial(ag, world, rnd);
+        if (i >= settle) {
+          H.push(r.steps[0].Hu); cue.push(r.cueFirst ? 1 : 0); rew.push(r.water ? 1 : 0);
+          if (r.cueFirst) { burst.push(r.dgamma[1]); H2.push(r.steps[1].Hu); conf2.push(Math.max(...r.steps[1].pctx));
+            const q3 = AIF.matVec(ag.B[2], r.steps[1].qs); let even = 0; q3.forEach((v, s) => { if (s % 2 === 0) even += v; }); conf3.push(Math.max(even, 1 - even)); }
+        }
+      }
+      learned.push(ag.Abar[1][2]);                       // learned P(blue | lamp, water left)
+      const w2 = { ...world, mapping: 1 }; let pe = 0, rr = 0, rec = nRev;  let run = 0;
+      for (let i = 0; i < nRev; i++) {
+        const r = runTrial(ag, w2, rnd);
+        /* a perseverative error: lamp consulted, then the port the OLD meaning points to */
+        if (r.cueFirst && r.port >= 0 && r.port === (r.lampSays === 'blue' ? 0 : 1)) pe++;
+        if (r.water) rr++;
+        /* recovered: first trial that begins a run of 3 choices following the NEW meaning after consulting the lamp */
+        if (r.cueFirst && r.port >= 0 && r.port === (r.lampSays === 'blue' ? 1 : 0)) { run++; if (run === 3 && rec === nRev) rec = i - 2; } else run = 0;
+      }
+      persev.push(pe); revRew.push(rr / nRev); recov.push(rec);
+    }
+    return { entropy: mean(H), entropy2: mean(H2), pCue: mean(cue), reward: mean(rew), burst: mean(burst), persev: mean(persev), revReward: mean(revRew),
+             recovery: mean(recov), confAtLamp: mean(conf2), confCarried: mean(conf3), learned: mean(learned), nMice, nTrain, nRev, settle };
+  }
+
+  /* A cleanly specified single trial for the four bets: the mouse is walked lamp → port the lamp indicates. */
+  function probe(ag, world, { omit = false, ctx = 0, lamp = null } = {}) {
+    const WA = worldA(world.validity, world.pWater, world.mapping || 0);
+    const obs = [0]; const s1 = assess(ag, obs);
+    const oLamp = lamp != null ? lamp : (ctx === (world.mapping ? 1 : 0) ? 1 : 2); obs.push(oLamp);
+    const s2 = assess(ag, obs);
+    /* port the agent itself now thinks best */
+    const port = s2.pu[2] >= s2.pu[3] ? 0 : 1;
+    const wet = port === ctx && !omit; obs.push(port === 0 ? (wet ? 3 : 4) : (wet ? 5 : 6));
+    const s3 = assess(ag, obs); const g0 = 1 / ag.p.beta0;
+    return { steps: [s1, s2, s3], gamma: [s1.gamma, s2.gamma, s3.gamma], dgamma: [s1.gamma - g0, s2.gamma - s1.gamma, s3.gamma - s2.gamma], port, wet, obs };
+  }
+  /* An agent that already holds given beliefs about the lamp (n pseudo-observations at the stated validity). */
+  function trainedAgent(validity, n = 40, opts = {}) {
+    const ag = makeAgent(opts);
+    for (let ctx = 0; ctx < 2; ctx++) { ag.a[1][2 + ctx] += n * (ctx === 0 ? validity : 1 - validity); ag.a[2][2 + ctx] += n * (ctx === 0 ? 1 - validity : validity); }
+    return refresh(ag);
+  }
+
+  /* The four bets, computed without sampling: a naive agent and agents holding 30 pseudo-observations of the lamp.
+     Thresholds are the bets; they are also asserted in the test file. */
+  function bets(opts = {}) {
+    const world = { validity: DEFAULTS.validity, pWater: DEFAULTS.pWater, mapping: 0 };
+    const naive = probe(makeAgent(opts), world), tr = probe(trainedAgent(0.95, 30, opts), world), om = probe(trainedAgent(0.95, 30, opts), world, { omit: true });
+    const vs = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99];
+    const info = vs.map(v => probe(trainedAgent(v, 30, opts), { ...world, validity: v }).dgamma[1]);
+    let mono = true; for (let i = 1; i < info.length; i++) if (!(info[i] > info[i - 1])) mono = false;
+    return {
+      naive: { lamp: naive.dgamma[1], water: naive.dgamma[2] }, trained: { lamp: tr.dgamma[1], water: tr.dgamma[2] }, omitted: om.dgamma[2],
+      validities: vs, info,
+      bet1: tr.dgamma[1] > 0.2,
+      bet2: tr.dgamma[1] - naive.dgamma[1] > 0.2 && naive.dgamma[2] - tr.dgamma[2] > 0.2 && Math.abs(naive.dgamma[1]) < 0.05 && naive.dgamma[2] > 0.15,
+      bet3: om.dgamma[2] < -0.5 && om.dgamma[2] < tr.dgamma[2] - 0.3,
+      bet4: mono
+    };
+  }
+
+  return { AIF, bets, POLICY_NAME, POLICIES, PLACE, OUTCOME, DEFAULTS, READ, EPS, KAPPA, nS, nO, worldA, makeB, gibbs, floorA, initialCounts, prefs,
+           makeAgent, refresh, stepG, assess, smooth, runTrial, rateAt, spikes, experiment, probe, trainedAgent };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from window.MODEL. */
+(() => {
+  'use strict';
+  const M = window.MODEL, AIF = M.AIF, R = M.READ;
+  const $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d');
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fx = (x, d = 2) => { let s = (+x).toFixed(d); if (/^-0\.?0*$/.test(s)) s = s.slice(1); return s.replace('-', '−'); };
+  const sg = (x, d = 2) => (x >= 0 && !/^-/.test((+x).toFixed(d)) ? '+' : '') + fx(x, d);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
+  const MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace";
+  const COL = { ink: '#f1eee9', dim: 'rgba(241,238,233,.6)', faint: 'rgba(241,238,233,.28)', line: 'rgba(255,255,255,.14)',
+    violet: '#b7a6ee', blue: '#8cc0f0', gold: '#e3c466', green: '#8ed0ae', accent: '#f08462', lampBlue: '#58a6ff', lampAmber: '#ffb040' };
+  const SIDE = ['left', 'right'];
+
+  /* ───────── state ───────── */
+  const S = { seed: 20, playing: !reduced, speed: 1, quality: 1, t: 0, shown: null, sweep: null, sweep2: null };
+  const world = { validity: M.DEFAULTS.validity, pWater: M.DEFAULTS.pWater, mapping: 0 };
+  function newMouse(keep) {
+    const p = keep ? { beta0: S.agent.p.beta0, zeta: S.agent.p.zeta, omega: S.agent.p.omega } : {};
+    S.agent = M.makeAgent(p); S.rnd = AIF.rng(S.seed); S.spk = AIF.rng(S.seed + 911); S.n = 0;
+    world.mapping = 0; S.pendingOmit = false; clearRecording(); S.cur = null;
+  }
+  function clearRecording() { S.early = []; S.late = []; S.dry = []; S.direct = 0; S.lampTrials = 0; S.stats = null; }
+  function compute() {
+    const before = S.agent.Abar[1][2];
+    const r = M.runTrial(S.agent, world, S.rnd, { omitAfterLamp: S.pendingOmit });
+    if (r.omitted) { S.pendingOmit = false; }
+    S.n++; return { r, n: S.n, before, spk: M.spikes(r.dgamma, S.spk), learnt: S.agent.Abar[1][2], a: [S.agent.a[1][2], S.agent.a[2][2], S.agent.a[1][3], S.agent.a[2][3]] };
+  }
+  function book(tr) {
+    const r = tr.r;
+    if (!r.cueFirst) { S.direct++; return; }
+    S.lampTrials++;
+    if (r.water) { if (S.early.length < 8) S.early.push(tr); else { S.late.push(tr); if (S.late.length > 12) S.late.shift(); } }
+    else { S.dry.push(tr); if (S.dry.length > 12) S.dry.shift(); }
+    S.stats = null;
+  }
+  function instant(n) { if (S.cur && !S.cur.booked) { book(S.cur); S.cur.booked = true; } for (let i = 0; i < n; i++) book(compute()); startTrial(); }
+  function restartTrial() { startTrial(); }
+
+  /* ───────── layout ───────── */
+  let L = null, bg = null;
+  function layout() {
+    const cssW = Math.max(280, cv.clientWidth || cv.parentNode.clientWidth || 1160);
+    const portrait = cssW < 820, W = portrait ? 800 : 1280, H = portrait ? 1240 : 800;
+    const dpr = Math.min(window.devicePixelRatio || 1, cssW < 700 ? 1.5 : 2) * S.quality;
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssW * H / W * dpr);
+    const F = clamp(11.5 * W / cssW, 13, 26);
+    const sc = portrait ? { x: 0, y: 0, w: 800, h: 500 } : { x: 0, y: 0, w: 540, h: 800 };
+    const rec = portrait ? { x: 0, y: 500, w: 800, h: 740 } : { x: 540, y: 0, w: 740, h: 800 };
+    const capH = portrait ? 0 : 3 * F, barsH = portrait ? 0 : F * 7.6;
+    const ar = { x0: sc.x + 26, y0: sc.y + 22, x1: sc.x + sc.w - 26, y1: sc.y + sc.h - 18 - capH - barsH };
+    const cx = (ar.x0 + ar.x1) / 2, ah = ar.y1 - ar.y0, cy = ar.y0 + ah * 0.47;
+    const mL = portrait ? 80 : 88;
+    const nodes = {
+      start: { x: cx, y: ar.y1 - ah * (portrait ? 0.2 : 0.16) }, lamp: { x: cx, y: ar.y0 + 6 }, lampStand: { x: cx, y: ar.y0 + mL * 0.95 + 22 },
+      portL: { x: ar.x0 + 4, y: cy }, portR: { x: ar.x1 - 4, y: cy }, standL: { x: ar.x0 + mL * 0.9 + 14, y: cy }, standR: { x: ar.x1 - mL * 0.9 - 14, y: cy }
+    };
+    L = { W, H, portrait, F, k: cv.width / W, sc, rec, ar, cx, cy, mL, nodes, capH, barsH };
+    buildBg();
+  }
+  const standOf = loc => [L.nodes.start, L.nodes.lampStand, L.nodes.standL, L.nodes.standR][loc];
+  const faceOf = loc => [-Math.PI / 2, -Math.PI / 2, Math.PI, 0][loc];
+  function pathPoint(a, b, t) {            // quadratic curve between two stands
+    const A = standOf(a), B = standOf(b);
+    const C = a === 0 && b === 1 ? { x: A.x, y: (A.y + B.y) / 2 } : a === 0 ? { x: A.x, y: lerp(A.y, B.y, 0.75) } : { x: lerp(A.x, B.x, 0.12), y: lerp(A.y, B.y, 0.9) };
+    const u = 1 - t, x = u * u * A.x + 2 * u * t * C.x + t * t * B.x, y = u * u * A.y + 2 * u * t * C.y + t * t * B.y;
+    const dx = 2 * u * (C.x - A.x) + 2 * t * (B.x - C.x), dy = 2 * u * (C.y - A.y) + 2 * t * (B.y - C.y);
+    return { x, y, th: Math.atan2(dy, dx) };
+  }
+  const dist = (a, b) => { let d = 0, p = pathPoint(a, b, 0); for (let i = 1; i <= 12; i++) { const q = pathPoint(a, b, i / 12); d += Math.hypot(q.x - p.x, q.y - p.y); p = q; } return d; };
+
+  function buildBg() {
+    bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height;
+    const g = bg.getContext('2d'); g.setTransform(L.k, 0, 0, L.k, 0, 0);
+    g.fillStyle = '#0d0f12'; g.fillRect(0, 0, L.W, L.H);
+    const { ar, nodes, F } = L, rnd = AIF.rng(7);
+    /* floor */
+    g.fillStyle = '#1a1d22'; g.fillRect(ar.x0, ar.y0, ar.x1 - ar.x0, ar.y1 - ar.y0);
+    const sh = g.createRadialGradient(L.cx, (ar.y0 + ar.y1) / 2, 40, L.cx, (ar.y0 + ar.y1) / 2, Math.max(ar.x1 - ar.x0, ar.y1 - ar.y0) * 0.62);
+    sh.addColorStop(0, 'rgba(255,255,255,.035)'); sh.addColorStop(1, 'rgba(0,0,0,.28)');
+    g.fillStyle = sh; g.fillRect(ar.x0, ar.y0, ar.x1 - ar.x0, ar.y1 - ar.y0);
+    for (let i = 0; i < 520; i++) {       // bedding flecks
+      const x = lerp(ar.x0 + 4, ar.x1 - 4, rnd()), y = lerp(ar.y0 + 4, ar.y1 - 4, rnd()), a = rnd() * Math.PI, l = 2 + rnd() * 4;
+      g.strokeStyle = `rgba(${200 + rnd() * 40 | 0},${185 + rnd() * 30 | 0},${150 + rnd() * 30 | 0},${0.05 + rnd() * 0.07})`; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+    /* walls */
+    g.strokeStyle = '#4a4f58'; g.lineWidth = 7; g.strokeRect(ar.x0 - 3.5, ar.y0 - 3.5, ar.x1 - ar.x0 + 7, ar.y1 - ar.y0 + 7);
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; g.strokeRect(ar.x0 - 7, ar.y0 - 7, ar.x1 - ar.x0 + 14, ar.y1 - ar.y0 + 14);
+    g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 5; g.strokeRect(ar.x0 + 2.5, ar.y0 + 2.5, ar.x1 - ar.x0 - 5, ar.y1 - ar.y0 - 5);
+    /* start box: three low walls, open towards the arena */
+    const s = nodes.start, bw = L.mL * 1.25, bh = L.mL * (L.portrait ? 1.0 : 1.5);
+    g.strokeStyle = '#5a606a'; g.lineWidth = 4; g.beginPath();
+    g.moveTo(s.x - bw / 2, s.y - bh * 0.34); g.lineTo(s.x - bw / 2, s.y + bh * 0.62); g.lineTo(s.x + bw / 2, s.y + bh * 0.62); g.lineTo(s.x + bw / 2, s.y - bh * 0.34); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(s.x - bw / 2, s.y - bh * 0.34, bw, bh * 0.96);
+    /* ports: spout from the wall, with a shallow well */
+    for (const side of [0, 1]) {
+      const p = side ? nodes.portR : nodes.portL, d = side ? -1 : 1;
+      g.fillStyle = '#2a2e35'; g.fillRect(p.x - (side ? 0 : 10), p.y - 30, 10, 60);
+      const mg = g.createLinearGradient(0, p.y - 7, 0, p.y + 7); mg.addColorStop(0, '#c9ced6'); mg.addColorStop(0.5, '#8d939c'); mg.addColorStop(1, '#565b63');
+      g.fillStyle = mg; g.fillRect(Math.min(p.x, p.x + d * 30), p.y - 6, 30, 12);
+      g.fillStyle = '#31363e'; g.beginPath(); g.ellipse(p.x + d * 38, p.y, 13, 15, 0, 0, 7); g.fill();
+      g.strokeStyle = '#6b717b'; g.lineWidth = 1.5; g.stroke();
+      g.fillStyle = '#9aa0a9'; g.beginPath(); g.arc(p.x + d * 31, p.y, 4, 0, 7); g.fill();
+    }
+    /* lamp housing in the far wall */
+    const lp = nodes.lamp; g.fillStyle = '#23272e'; g.fillRect(lp.x - 44, lp.y - 12, 88, 24); g.strokeStyle = '#5a606a'; g.lineWidth = 1.5; g.strokeRect(lp.x - 44, lp.y - 12, 88, 24);
+    /* labels */
+    g.font = `600 ${F * 0.82}px ${SANS}`; g.fillStyle = COL.dim; g.textBaseline = 'alphabetic';
+    const sp = t => t.split('').join(' ');
+    if (L.portrait) { g.textAlign = 'left'; g.fillText(sp('START BOX'), s.x + bw / 2 + 12, s.y + F * 0.3); } else { g.textAlign = 'center'; g.fillText(sp('START BOX'), s.x, s.y + bh * 0.62 + F * 1.25); }
+    g.textAlign = 'left'; g.fillText(sp('CUE LAMP'), lp.x + 54, lp.y + F * 0.9 + 6);
+    g.fillText(sp('LEFT PORT'), ar.x0 + 10, L.cy + 30 + F * 1.2);
+    g.textAlign = 'right'; g.fillText(sp('RIGHT PORT'), ar.x1 - 10, L.cy + 30 + F * 1.2);
+    /* recording panel ground */
+    const r = L.rec; g.fillStyle = '#0b0d10'; g.fillRect(r.x, r.y, r.w, r.h);
+    g.strokeStyle = COL.line; g.lineWidth = 1; g.beginPath();
+    if (L.portrait) { g.moveTo(r.x, r.y + .5); g.lineTo(r.x + r.w, r.y + .5); } else { g.moveTo(r.x + .5, r.y); g.lineTo(r.x + .5, r.y + r.h); }
+    g.stroke();
+  }
+
+  /* ───────── a trial as a sequence of display segments ───────── */
+  function startTrial() {
+    const tr = compute(), r = tr.r;
+    const l1 = r.actions[0], l2 = l1 >= 2 ? l1 : r.actions[1]; tr.locs = [0, l1, l2];
+    const hes = H => 0.12 + 1.0 * Math.min(1, H / Math.LN2);
+    const run = (a, b, g) => dist(a, b) / (430 * clamp(Math.sqrt(g), 0.55, 2.2));
+    const segs = [{ type: 'pre', dur: 0.4, m0: -0.5, m1: 0, at: 0 }, { type: 'obs', k: 0, dur: 0.5, m0: 0, m1: 0.5, at: 0 }];
+    const h0 = hes(r.steps[0].Hu), r0 = run(0, l1, r.gamma[0]);
+    segs.push({ type: 'hes', k: 0, dur: h0, m0: 0.5, m1: 0.5 + 0.5 * h0 / (h0 + r0), at: 0, H: r.steps[0].Hu });
+    segs.push({ type: 'run', from: 0, to: l1, dur: r0, m0: 0.5 + 0.5 * h0 / (h0 + r0), m1: 1 });
+    segs.push({ type: 'obs', k: 1, dur: 0.6, m0: 1, m1: 1.5, at: l1 });
+    if (l1 === 1) {
+      const h1 = hes(r.steps[1].Hu), r1 = run(1, l2, r.gamma[1]);
+      segs.push({ type: 'hes', k: 1, dur: h1, m0: 1.5, m1: 1.5 + 0.5 * h1 / (h1 + r1), at: 1, H: r.steps[1].Hu });
+      segs.push({ type: 'run', from: 1, to: l2, dur: r1, m0: 1.5 + 0.5 * h1 / (h1 + r1), m1: 2 });
+    } else segs.push({ type: 'stay', dur: 0.5, m0: 1.5, m1: 2, at: l1 });
+    segs.push({ type: 'obs', k: 2, dur: 0.6, m0: 2, m1: 2.5, at: l2 }, { type: 'post', dur: 0.6, m0: 2.5, m1: 3, at: l2 }, { type: 'iti', dur: 0.5, m0: 3, m1: 3, at: l2 });
+    let t = 0; for (const s of segs) { s.t0 = t; t += s.dur; }
+    tr.segs = segs; tr.total = t; tr.d = 0; tr.si = -1; tr.k = -1; tr.booked = false;
+    S.cur = tr; if (!S.mouse) S.mouse = { x: 0, y: 0, th: -Math.PI / 2, alpha: 1, gait: 0, head: 0 };
+    advance(0);
+  }
+  /* show everything up to and including event k of the current trial, without animating */
+  function jumpTo(frac) { const tr = S.cur; tr.d = tr.total * frac; tr.si = -1; tr.k = -1; advance(0); }
+  function advance(dt) {
+    const tr = S.cur; tr.d += dt;
+    if (tr.d >= tr.total) { if (!tr.booked) { book(tr); tr.booked = true; } startTrial(); return; }
+    let si = 0; while (si < tr.segs.length - 1 && tr.d >= tr.segs[si + 1].t0) si++;
+    const s = tr.segs[si], u = clamp((tr.d - s.t0) / s.dur, 0, 1);
+    tr.mt = lerp(s.m0, s.m1, u);
+    if (si !== tr.si) {
+      tr.si = si;
+      for (let j = 0; j <= si; j++) { const q = tr.segs[j]; if (q.type === 'obs' && q.k > tr.k) { tr.k = q.k; onEvent(tr, q.k); } }
+      if (s.type === 'iti' && !tr.booked) { book(tr); tr.booked = true; tally(); }
+    }
+    /* mouse pose */
+    const m = S.mouse; let target = m.th, moving = false;
+    if (s.type === 'run') { const p = pathPoint(s.from, s.to, u * u * (3 - 2 * u)); m.x = p.x; m.y = p.y; target = p.th; moving = true; m.head = 0; }
+    else {
+      const p = standOf(s.at); m.x = p.x; m.y = p.y; target = faceOf(s.at); m.head = 0;
+      if (s.type === 'hes') {             // look to and fro between the options, more widely when more uncertain
+        const amp = 0.25 + 0.85 * Math.min(1, s.H / Math.LN2), w = Math.sin((tr.d - s.t0) * 7.5);
+        if (s.at === 1) target = Math.PI / 2 + w * amp * 1.15; else m.head = w * amp;
+      }
+    }
+    let dth = Math.atan2(Math.sin(target - m.th), Math.cos(target - m.th));
+    const maxTurn = (moving ? 14 : 9) * Math.max(dt, 0.0001); m.th += dt === 0 ? dth : clamp(dth, -maxTurn, maxTurn);
+    if (moving) m.gait += dt * 16;
+    m.alpha = s.type === 'iti' ? 1 - u : s.type === 'pre' ? u : 1;
+    m.moving = moving;
+  }
+
+  /* ───────── words and read-outs, on events only ───────── */
+  const polShort = ['lamp → left', 'lamp → right', 'straight left', 'straight right'];
+  function onEvent(tr, k) {
+    const r = tr.r, st = r.steps[k], g0 = r.g0, prev = k ? r.gamma[k - 1] : g0, d = r.dgamma[k];
+    S.shown = { tr, k };
+    const word = d > 0.08 ? 'a burst in the model cell' : d < -0.08 ? 'a pause in the model cell' : 'almost no change in the model cell';
+    const move = `Precision ${Math.abs(d) < 0.005 ? 'stays at' : d > 0 ? 'rises from ' + fx(prev) + ' to' : 'falls from ' + fx(prev) + ' to'} ${fx(st.gamma)} (Δγ ${sg(d)}): ${word}.`;
+    let s;
+    if (k === 0) s = `Trial ${tr.n}. In the start box nothing yet favours one policy over another, so precision sits at its prior, γ₀ = ${fx(g0)}. The mouse gives ${fx(st.pu[1])} to visiting the lamp first.`;
+    else if (k === 1 && r.cueFirst) {
+      const p = st.pctx[0], side = p >= 0.5 ? 'left' : 'right', pp = Math.max(p, 1 - p);
+      s = `Trial ${tr.n}. The lamp shows ${r.lampSays}. The mouse now gives ${fx(pp)} to water on the ${side}${pp < 0.6 ? ', so the colour has told it little' : ''}. ${move}`;
+    } else if (k === 1) s = `Trial ${tr.n}. The mouse went straight to the ${SIDE[r.port]} port and found ${r.water ? 'water' : 'it dry'}. ${move} This trial is not added to the rows of the recording.`;
+    else if (r.cueFirst) s = `Trial ${tr.n}. ${r.omitted ? 'The water was withheld: the ' + SIDE[r.port] + ' port is dry.' : r.water ? 'Water at the ' + SIDE[r.port] + ' port.' : 'The ' + SIDE[r.port] + ' port is dry.'} ${move}`;
+    else s = `Trial ${tr.n}. The mouse stays at the ${SIDE[r.port]} port. ${move}`;
+    $('say').textContent = s;
+    /* read-outs */
+    $('rTrial').textContent = tr.n; $('rCtx').textContent = fx(st.pctx[0]);
+    let best = 0; st.pi.forEach((v, i) => { if (v > st.pi[best]) best = i; });
+    $('rPol').textContent = `${polShort[best]} ${fx(st.pi[best])}`; $('rH').textContent = fx(st.Hpi);
+    $('rG').textContent = fx(st.gamma); $('rDG').textContent = sg(d); $('rA').textContent = fx(k === 2 ? tr.learnt : tr.before);
+    $('gMeter').style.width = clamp(st.gamma / (4 * g0), 0, 1) * 100 + '%';
+    maths(tr, k); label(tr, k); if (k === 0) tally();
+  }
+  function tally() {
+    $('tally').textContent = `In the recording: ${S.early.length} early and ${S.late.length} late trials with water, ${S.dry.length} with a dry port. Not shown there: ${S.direct} trial${S.direct === 1 ? '' : 's'} straight to a port.` + (S.pendingOmit ? ' Water will be withheld on the next trial that goes by the lamp to the correct port.' : '') + (world.mapping ? ' The lamp is reversed: blue now goes with water on the right.' : '');
+  }
+  function label(tr, k) {
+    const r = tr.r, st = r.steps[k], where = M.PLACE[tr.locs[k]];
+    cv.setAttribute('aria-label', `Trial ${tr.n}. The mouse is at the ${where}` + (k >= 1 && r.cueFirst ? `; the lamp shows ${r.lampSays}` : '') + (k === 2 || (k === 1 && !r.cueFirst) ? (r.water ? '; water was delivered' : '; the port is dry') : '') +
+      `. Belief that water is on the left ${fx(st.pctx[0])}. Precision ${fx(st.gamma)}, change ${sg(r.dgamma[k])}. Prior precision ${fx(r.g0)}. Recording of the model dopamine cell: ${S.early.length} early trials, ${S.late.length} late trials, ${S.dry.length} dry-port trials.`);
+  }
+  const vec = (v, d = 2) => '[' + v.map(x => fx(x, d)).join(', ') + ']';
+  function maths(tr, k) {
+    const r = tr.r, st = r.steps[k]; let b = 0; st.pi.forEach((v, i) => { if (v > st.pi[b]) b = i; }); const p = st.per[b];
+    $('eqG').textContent = `Step τ = ${k + 1}. Most probable policy (${M.POLICY_NAME[b]}): risk ${fx(p.risk)} + ambiguity ${fx(p.ambiguity)} − novelty ${fx(p.novelty)} = ${fx(p.G)} nats. All four: G = ${vec(st.G)}`;
+    $('eqPi').textContent = `γ = ${fx(st.gamma)} · G = ${vec(st.G)} · F = ${vec(st.F)} · π₀ = ${vec(st.pi0)} · π = ${vec(st.pi)}`;
+    $('eqB').textContent = `β₀ ${fx(1 / r.g0, 3)} + (π·G ${fx(st.EG, 3)} − π₀·G ${fx(st.EG0, 3)}) = β ${fx(st.beta, 3)} · γ = 1/β = ${fx(st.gamma, 3)} · change since the last event Δγ = ${sg(r.dgamma[k], 3)}`;
+    const a = tr.a;
+    $('eqA').textContent = `After trial ${tr.n}: counts a(blue, water left) ${fx(a[0])}, a(amber, water left) ${fx(a[1])}, a(blue, water right) ${fx(a[2])}, a(amber, water right) ${fx(a[3])} → P(blue | water left) = ${fx(a[0])} / ${fx(a[0] + a[1])} = ${fx(a[0] / (a[0] + a[1]))}`;
+    const ag = S.agent, ks = M.KAPPA, om = ag.p.omega, stay = Math.pow(1 - ks, om) / (Math.pow(1 - ks, om) + Math.pow(ks, om));
+    $('eqZ').textContent = `ζ = ${fx(ag.p.zeta)}: P(blue | lamp, water left) ${fx(ag.Abar[1][2])} → ${fx(ag.A[1][2])} · ω = ${fx(om)}: P(water stays on its side for one step) ${fx(1 - ks)} → ${fx(stay, 3)}`;
+    const d = r.dgamma[k];
+    $('eqR').textContent = `r₀ = ${R.BASE} spikes/s · g = ${R.GAIN} spikes per unit of γ · T_r = ${R.TAU_S} s · this event: Δγ = ${sg(d, 3)}, so the rate just after it is max(0, ${R.BASE} + ${R.GAIN} × ${fx(d, 3)} / ${R.TAU_S}) = ${fx(Math.max(0, R.BASE + R.GAIN * d / R.TAU_S), 1)} spikes/s`;
+  }
+
+  /* ───────── drawing ───────── */
+  function drawScene() {
+    const { nodes, F, ar } = L, tr = S.cur, r = tr.r, k = tr.k, st = r.steps[Math.max(0, k)];
+    /* policies as paths, brightness by belief π */
+    const paths = [[0, 1, 2], [0, 1, 3], [0, 2], [0, 3]];
+    ctx.lineCap = 'round';
+    paths.forEach((pp, i) => {
+      const w = st.pi[i]; ctx.strokeStyle = `rgba(140,192,240,${0.07 + 0.6 * w})`; ctx.lineWidth = 1.5 + 9 * w; ctx.setLineDash(i >= 2 ? [2, 9] : []);
+      ctx.beginPath();
+      for (let j = 0; j < pp.length - 1; j++) for (let q = 0; q <= 16; q++) { const p = pathPoint(pp[j], pp[j + 1], q / 16), off = (i % 2 ? 1 : -1) * (j === 0 && pp.length === 3 ? 5 : 0); if (j === 0 && q === 0) ctx.moveTo(p.x + off, p.y); else ctx.lineTo(p.x + off, p.y); }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    /* lamp */
+    const lit = k >= 1 && r.cueFirst && tr.si < tr.segs.length - 1, lc = r.lampSays === 'blue' ? COL.lampBlue : COL.lampAmber, lp = nodes.lamp;
+    if (lit) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(lp.x, lp.y + 8, 4, lp.x, lp.y + 8, L.mL * 3.1);
+      g.addColorStop(0, lc + 'aa'); g.addColorStop(0.25, lc + '44'); g.addColorStop(1, lc + '00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.rect(ar.x0, ar.y0, ar.x1 - ar.x0, L.mL * 3.2); ctx.fill(); ctx.restore();
+    }
+    for (let i = -1; i <= 1; i++) { ctx.fillStyle = lit ? lc : '#3a3f47'; ctx.beginPath(); ctx.arc(lp.x + i * 24, lp.y, 7, 0, 7); ctx.fill(); if (lit) { ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(lp.x + i * 24 - 2, lp.y - 2, 2.4, 0, 7); ctx.fill(); } }
+    /* water, or its absence, at the port reached */
+    const portShown = (r.cueFirst ? k >= 2 : k >= 1) && tr.si < tr.segs.length - 1;
+    if (portShown) {
+      const side = r.port, p = side ? nodes.portR : nodes.portL, d = side ? -1 : 1, x = p.x + d * 38, y = p.y;
+      if (r.water) {
+        const g = ctx.createRadialGradient(x - 3, y - 4, 1, x, y, 11); g.addColorStop(0, '#f4fbff'); g.addColorStop(0.35, '#9fd4ff'); g.addColorStop(1, '#2f7fc4');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9.5, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(x - 3.2, y - 3.6, 2, 0, 7); ctx.fill();
+      } else { ctx.strokeStyle = COL.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.moveTo(x - 6, y + 6); ctx.lineTo(x + 6, y - 6); ctx.stroke(); }
+    }
+    /* belief about each port */
+    ctx.font = `500 ${F * 0.92}px ${MONO}`; ctx.textBaseline = 'alphabetic';
+    for (const side of [0, 1]) {
+      const p = side ? nodes.portR : nodes.portL, v = st.pctx[side], x = side ? ar.x1 - 10 : ar.x0 + 10, bw = L.mL * 1.25, y = p.y - 44;
+      ctx.fillStyle = 'rgba(140,192,240,.18)'; ctx.fillRect(side ? x - bw : x, y, bw, 6); ctx.fillStyle = COL.blue; ctx.fillRect(side ? x - bw * v : x, y, bw * v, 6);
+      ctx.textAlign = side ? 'right' : 'left'; ctx.fillText(`P(water) ${fx(v)}`, x, y - 8);
+    }
+    drawMouse();
+    if (L.barsH) {                          // beliefs about the four policies, as bars
+      const x = ar.x0 - 4, w = ar.x1 - ar.x0 + 8, y0 = ar.y1 + 12 + F * 1.3, rh = F * 1.38, lw = F * 9.2, vw = F * 3;
+      ctx.font = `600 ${F * 0.82}px ${SANS}`; ctx.textAlign = 'left'; ctx.fillStyle = COL.dim; ctx.fillText('BELIEFS ABOUT POLICIES  π', x, y0 - F * 0.35);
+      ctx.textAlign = 'right'; ctx.fillStyle = COL.faint; ctx.fillText(`H[π] ${fx(st.Hpi)} nats`, x + w, y0 - F * 0.35);
+      M.POLICY_NAME.forEach((nm, i) => {
+        const y = y0 + i * rh + F * 0.3;
+        ctx.font = `400 ${F * 0.86}px ${SANS}`; ctx.textAlign = 'left'; ctx.fillStyle = COL.ink; ctx.fillText(nm, x, y + F * 0.72);
+        ctx.fillStyle = 'rgba(140,192,240,.16)'; ctx.fillRect(x + lw, y + F * 0.12, w - lw - vw, F * 0.66);
+        ctx.fillStyle = COL.blue; ctx.fillRect(x + lw, y + F * 0.12, (w - lw - vw) * st.pi[i], F * 0.66);
+        ctx.font = `500 ${F * 0.86}px ${MONO}`; ctx.textAlign = 'right'; ctx.fillStyle = COL.blue; ctx.fillText(fx(st.pi[i]), x + w, y + F * 0.72);
+      });
+    }
+  }
+  function drawMouse() {
+    const m = S.mouse, Lm = L.mL, g = ctx; if (m.alpha <= 0.01) return;
+    g.save(); g.globalAlpha = m.alpha; g.translate(m.x, m.y);
+    /* soft shadow, offset as if lit from the far wall */
+    g.save(); g.translate(3, 6); g.rotate(m.th); g.fillStyle = 'rgba(0,0,0,.38)'; g.beginPath(); g.ellipse(-Lm * 0.05, 0, Lm * 0.5, Lm * 0.25, 0, 0, 7); g.fill(); g.restore();
+    g.rotate(m.th);
+    const sway = m.moving ? Math.sin(m.gait) : 0, breath = 1 + 0.015 * Math.sin(S.t * 5);
+    /* tail */
+    const tw = Math.sin(S.t * 2.1) * 0.12 + sway * 0.2;
+    g.strokeStyle = '#d7a79c'; g.lineCap = 'round'; g.lineWidth = Lm * 0.055; g.beginPath(); g.moveTo(-Lm * 0.36, 0);
+    g.bezierCurveTo(-Lm * 0.62, Lm * (0.02 + tw * 0.4), -Lm * 0.8, Lm * (0.2 * tw + 0.12), -Lm * 1.08, Lm * (tw * 0.5 + 0.04)); g.stroke();
+    g.lineWidth = Lm * 0.03; g.strokeStyle = '#c4958b'; g.beginPath(); g.moveTo(-Lm * 0.9, Lm * (0.33 * tw + 0.09)); g.quadraticCurveTo(-Lm * 1.0, Lm * (tw * 0.42 + 0.07), -Lm * 1.08, Lm * (tw * 0.5 + 0.04)); g.stroke();
+    /* feet */
+    g.fillStyle = '#e2b6aa';
+    for (const [fxp, fy, ph] of [[-0.2, 0.2, 0], [-0.2, -0.2, Math.PI], [0.2, 0.17, Math.PI], [0.2, -0.17, 0]]) {
+      const o = m.moving ? Math.sin(m.gait + ph) * Lm * 0.07 : 0; g.beginPath(); g.ellipse(Lm * fxp + o, Lm * fy, Lm * 0.07, Lm * 0.035, 0, 0, 7); g.fill();
+    }
+    /* body */
+    const fur = g.createRadialGradient(-Lm * 0.05, -Lm * 0.05, Lm * 0.04, -Lm * 0.05, 0, Lm * 0.48);
+    fur.addColorStop(0, '#e6ddd2'); fur.addColorStop(0.6, '#c4b8aa'); fur.addColorStop(1, '#93877a');
+    g.fillStyle = fur; g.beginPath(); g.ellipse(-Lm * 0.07, sway * Lm * 0.012, Lm * 0.36, Lm * 0.205 * breath, 0, 0, 7); g.fill();
+    /* head, turned by the scan angle */
+    g.translate(Lm * 0.2, 0); g.rotate(m.head * 0.8);
+    for (const sgn of [-1, 1]) {
+      g.fillStyle = '#a99c8e'; g.beginPath(); g.ellipse(Lm * 0.035, sgn * Lm * 0.125, Lm * 0.075, Lm * 0.085, sgn * 0.3, 0, 7); g.fill();
+      g.fillStyle = '#d9a99f'; g.beginPath(); g.ellipse(Lm * 0.04, sgn * Lm * 0.127, Lm * 0.048, Lm * 0.058, sgn * 0.3, 0, 7); g.fill();
+    }
+    const hf = g.createRadialGradient(Lm * 0.05, 0, Lm * 0.02, Lm * 0.05, 0, Lm * 0.26); hf.addColorStop(0, '#ebe3d9'); hf.addColorStop(1, '#a89c8e');
+    g.fillStyle = hf; g.beginPath(); g.moveTo(Lm * 0.3, 0);
+    g.bezierCurveTo(Lm * 0.24, -Lm * 0.07, Lm * 0.1, -Lm * 0.15, -Lm * 0.04, -Lm * 0.12); g.bezierCurveTo(-Lm * 0.12, -Lm * 0.07, -Lm * 0.12, Lm * 0.07, -Lm * 0.04, Lm * 0.12);
+    g.bezierCurveTo(Lm * 0.1, Lm * 0.15, Lm * 0.24, Lm * 0.07, Lm * 0.3, 0); g.fill();
+    g.fillStyle = '#16120f'; for (const sgn of [-1, 1]) { g.beginPath(); g.arc(Lm * 0.13, sgn * Lm * 0.075, Lm * 0.02, 0, 7); g.fill(); }
+    g.fillStyle = '#d88f8a'; g.beginPath(); g.arc(Lm * 0.295, 0, Lm * 0.022, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(245,240,232,.5)'; g.lineWidth = 0.8; const wt = Math.sin(S.t * 19) * 0.07;
+    for (const sgn of [-1, 1]) for (let i = 0; i < 3; i++) { const a = sgn * (0.75 + i * 0.32 + wt); g.beginPath(); g.moveTo(Lm * 0.25, sgn * Lm * 0.025); g.lineTo(Lm * 0.25 + Math.cos(a) * Lm * 0.2, sgn * Lm * 0.025 + Math.sin(a) * Lm * 0.2); g.stroke(); }
+    g.restore();
+  }
+
+  function panelStats() {
+    if (S.stats) return S.stats;
+    const nb = 70, mk = arr => {
+      const bins = new Array(nb).fill(0), curve = new Array(141).fill(0); let dl = 0, dw = 0;
+      arr.forEach(tr => { tr.spk.forEach(t => { const b = Math.floor((t - R.T0) / 0.05); if (b >= 0 && b < nb) bins[b]++; }); dl += tr.r.dgamma[1]; dw += tr.r.dgamma[2];
+        for (let i = 0; i <= 140; i++) curve[i] += M.rateAt(R.T0 + i * 0.025, tr.r.dgamma); });
+      const n = arr.length || 1; return { n: arr.length, hz: bins.map(c => c / (n * 0.05)), curve: curve.map(c => c / n), lamp: dl / n, water: dw / n };
+    };
+    const ps = [mk(S.early), mk(S.late), mk(S.dry)]; let mx = 30; ps.forEach(p => { if (p.n) mx = Math.max(mx, ...p.hz, ...p.curve); });
+    return (S.stats = { ps, max: Math.ceil(mx / 20) * 20 });
+  }
+  function drawRec() {
+    const { rec, F } = L, g = ctx, tr = S.cur, st = panelStats();
+    const padL = F * 1.1 + 8, padR = F * 0.9 + 8, x0 = rec.x + padL, x1 = rec.x + rec.w - padR, X = t => x0 + (t - R.T0) / (R.T1 - R.T0) * (x1 - x0);
+    const capH = L.portrait ? 3.4 * F : 3 * F;
+    let y = rec.y + F * 0.6;
+    g.textBaseline = 'alphabetic'; g.font = `600 ${F * 0.82}px ${SANS}`; g.fillStyle = COL.dim; g.textAlign = 'left';
+    y += F; g.fillText('MODEL DOPAMINE CELL · one row per trial', x0, y);
+    g.textAlign = 'right'; g.fillStyle = COL.faint; if (!L.portrait) g.fillText('illustrative read-out of dγ/dt', x1, y);
+    y += F * 0.5;
+    const axisH = F * 1.7, stripH = Math.max(F * 5.2, (rec.h - (y - rec.y) - capH - axisH) * 0.2);
+    const ph = (rec.y + rec.h - capH - axisH - stripH - y) / 3;
+    const names = L.portrait ? ['EARLY · first 8 with water', 'LATE · latest 12 with water', 'DRY PORT · latest 12'] : ['EARLY · first 8 with water', 'LATE · latest 12 with water', 'DRY PORT AFTER THE LAMP · latest 12'], sets = [S.early, S.late, S.dry];
+    const yTop = y;
+    for (let i = 0; i < 3; i++) {
+      const py = y + i * ph, p = st.ps[i], rows = sets[i];
+      g.font = `600 ${F * 0.8}px ${SANS}`; g.textAlign = 'left'; g.fillStyle = COL.ink; g.fillText(names[i], x0, py + F * 1.15);
+      g.font = `500 ${F * 0.8}px ${MONO}`; g.textAlign = 'right'; g.fillStyle = p.n ? COL.violet : COL.faint;
+      g.fillText(p.n ? `Δγ lamp ${sg(p.lamp)}  port ${sg(p.water)}  n ${p.n}` : 'no trials yet', x1, py + F * 1.15);
+      const ry = py + F * 1.55, ah = ph - F * 1.55 - 8, psh = ah * 0.42, rh = (ah - psh - 4) / (i ? 12 : 8);
+      /* raster */
+      g.fillStyle = COL.ink; g.globalAlpha = 0.86;
+      rows.forEach((t, j) => { for (const s of t.spk) g.fillRect(X(s) - 0.7, ry + j * rh + 0.6, 1.5, Math.max(1.5, rh - 1.4)); });
+      g.globalAlpha = 1;
+      rows.forEach((t, j) => { if (t.r.omitted) { g.fillStyle = COL.accent; g.fillRect(x0 - 7, ry + j * rh + 0.6, 4, Math.max(1.5, rh - 1.4)); } });
+      /* histogram and the rate the model asked for */
+      const by = ry + ah, bw = (x1 - x0) / 70;
+      g.fillStyle = 'rgba(183,166,238,.62)';
+      if (p.n) p.hz.forEach((h, b) => { const hh = Math.min(1, h / st.max) * psh; g.fillRect(x0 + b * bw + 0.5, by - hh, bw - 1, hh); });
+      if (p.n) { g.strokeStyle = COL.ink; g.lineWidth = 1.3; g.beginPath(); p.curve.forEach((c, q) => { const xx = X(R.T0 + q * 0.025), yy = by - Math.min(1, c / st.max) * psh; if (q) g.lineTo(xx, yy); else g.moveTo(xx, yy); }); g.stroke(); }
+      g.strokeStyle = COL.line; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, by + .5); g.lineTo(x1, by + .5); g.stroke();
+      g.font = `500 ${F * 0.7}px ${MONO}`; g.fillStyle = COL.faint; g.textAlign = 'left'; g.fillText(`${st.max} Hz`, x0 + 3, by - psh + F * 0.62);
+    }
+    /* event lines and axis */
+    const yAx = y + 3 * ph;
+    g.strokeStyle = COL.faint; g.setLineDash([3, 5]); g.lineWidth = 1;
+    R.events.forEach(e => { g.beginPath(); g.moveTo(X(e) + .5, yTop + F * 1.5); g.lineTo(X(e) + .5, yAx + axisH + stripH - 6); g.stroke(); });
+    g.setLineDash([]); g.font = `600 ${F * 0.78}px ${SANS}`; g.fillStyle = COL.dim; g.textAlign = 'center';
+    ['start', 'lamp', 'port'].forEach((s, i) => g.fillText(s, X(R.events[i]), yAx + F * 1.1));
+    if (!L.portrait) { g.textAlign = 'right'; g.fillStyle = COL.faint; g.font = `500 ${F * 0.72}px ${MONO}`; g.fillText('events 1 s apart', x1, yAx + F * 1.1); }
+    /* this trial: γ(t) and its spikes, up to the cursor */
+    const sy = yAx + axisH, sh = stripH - 10, r = tr.r, mt = tr.mt;
+    const gs = [r.g0, ...r.gamma], lo = Math.min(...gs), hi = Math.max(...gs), pad = Math.max(0.15 * r.g0, (hi - lo) * 0.2), Y = v => sy + sh - 4 - (v - (lo - pad)) / (hi - lo + 2 * pad) * (sh - F * 1.5);
+    g.font = `600 ${F * 0.8}px ${SANS}`; g.textAlign = 'left'; g.fillStyle = COL.ink; g.fillText(`THIS TRIAL · precision γ`, x0, sy + F * 0.95);
+    g.font = `500 ${F * 0.8}px ${MONO}`; g.textAlign = 'right'; g.fillStyle = COL.violet; g.fillText(`γ ${fx(gammaAt(r, mt))}` + (r.cueFirst ? '' : '  straight to a port'), x1, sy + F * 0.95);
+    g.strokeStyle = COL.faint; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0, Y(r.g0) + .5); g.lineTo(x1, Y(r.g0) + .5); g.stroke(); g.setLineDash([]);
+    g.font = `500 ${F * 0.7}px ${MONO}`; g.fillStyle = COL.faint; g.textAlign = 'left'; g.fillText('γ₀', x0 + 2, Y(r.g0) - 4);
+    g.strokeStyle = COL.violet; g.lineWidth = 2.2; g.lineJoin = 'round'; g.beginPath();
+    for (let t = R.T0; t <= mt + 1e-9; t += 0.01) { const xx = X(t), yy = Y(gammaAt(r, t)); if (t === R.T0) g.moveTo(xx, yy); else g.lineTo(xx, yy); }
+    g.stroke();
+    g.fillStyle = COL.ink; g.globalAlpha = 0.9; for (const s of tr.spk) if (s <= mt) g.fillRect(X(s) - 0.8, sy + sh - 3, 1.6, -F * 0.55); g.globalAlpha = 1;
+    g.strokeStyle = COL.accent; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X(mt), yTop + F * 1.5); g.lineTo(X(mt), sy + sh); g.stroke();
+  }
+  /* γ(t) for drawing: relaxation towards each new fixed point, the integral of the dγ/dt used by MODEL.rateAt */
+  function gammaAt(r, t) { let g = r.g0; for (let i = 0; i < 3; i++) { const x = t - R.events[i]; if (x >= 0) g += r.dgamma[i] * (1 - Math.exp(-x / R.TAU_S)); } return g; }
+
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0); ctx.setTransform(L.k, 0, 0, L.k, 0, 0);
+    drawScene(); drawRec();
+  }
+
+  /* ───────── loop ───────── */
+  let last = 0, raf = 0, visible = true, onScreen = true, slow = 0;
+  function frame(now) {
+    raf = 0; if (!S.playing || !visible || !onScreen) return;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (dt > 0.034) { if (++slow > 40 && S.quality > 0.7) { S.quality = 0.7; layout(); slow = 0; } } else slow = Math.max(0, slow - 1);
+    S.t += dt; const step = 1 / 120; let acc = dt * S.speed;       // fixed internal step for the animation clock
+    while (acc > 1e-9) { const h = Math.min(step, acc); advance(h); acc -= h; }
+    draw(); raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && S.playing && visible && onScreen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function setPlaying(p) { S.playing = p; $('play').textContent = p ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', p ? 'true' : 'false'); if (p) kick(); else draw(); }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold: 0.02 }).observe(cv);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); draw(); drawFig(); }, 120); });
+
+  /* ───────── the dial ───────── */
+  const dial = $('dial'); let dialE = 0;                      // γ₀ = 2^dialE, dialE from −2 to 3 in quarter steps
+  const ang = e => (-135 + (e + 2) / 5 * 270) * Math.PI / 180;
+  function buildDial() {
+    let s = '<svg viewBox="0 0 168 168" aria-hidden="true"><circle class="ring" cx="84" cy="84" r="82"/>';
+    for (let e = -2; e <= 3.001; e += 0.25) { const a = ang(e) - Math.PI / 2, maj = Math.abs(e - Math.round(e)) < 1e-6, r0 = maj ? 62 : 66, r1 = 72;
+      s += `<line class="tick${maj ? ' major' : ''}" x1="${84 + Math.cos(a) * r0}" y1="${84 + Math.sin(a) * r0}" x2="${84 + Math.cos(a) * r1}" y2="${84 + Math.sin(a) * r1}"/>`;
+      if (maj) s += `<text x="${84 + Math.cos(a) * 77.5}" y="${84 + Math.sin(a) * 77.5 + 3.5}" style="font-size:8.5px">${Math.pow(2, e)}</text>`; }
+    s += '<path class="arc" id="dialArc" d=""/><circle class="knob" cx="84" cy="84" r="54"/><line class="needle" id="dialNeedle" x1="84" y1="84" x2="84" y2="30"/><circle class="knob" cx="84" cy="84" r="33"/>' +
+      '<text class="val" id="dialVal" x="84" y="91">1.00</text><text class="unit" x="84" y="106">γ₀</text></svg>';
+    dial.innerHTML = s;
+  }
+  function setDial(e, quiet) {
+    e = clamp(Math.round(e * 4) / 4, -2, 3); const changed = e !== dialE; dialE = e; const g0 = Math.pow(2, e), a = ang(e) - Math.PI / 2;
+    const n = $('dialNeedle'); n.setAttribute('x1', 84 + Math.cos(a) * 34); n.setAttribute('y1', 84 + Math.sin(a) * 34); n.setAttribute('x2', 84 + Math.cos(a) * 54); n.setAttribute('y2', 84 + Math.sin(a) * 54);
+    const a0 = ang(-2) - Math.PI / 2; $('dialArc').setAttribute('d', `M ${84 + Math.cos(a0) * 58} ${84 + Math.sin(a0) * 58} A 58 58 0 ${a - a0 > Math.PI ? 1 : 0} 1 ${84 + Math.cos(a) * 58} ${84 + Math.sin(a) * 58}`);
+    $('dialVal').textContent = g0 < 1 ? g0.toFixed(2) : g0 >= 10 ? g0.toFixed(0) : g0.toFixed(2);
+    dial.setAttribute('aria-valuenow', g0.toFixed(3)); dial.setAttribute('aria-valuetext', `gamma zero ${g0.toFixed(2)}, beta zero ${(1 / g0).toFixed(2)}`);
+    if (changed && !quiet) { S.agent.p.beta0 = 1 / g0; settingChanged(`Prior precision set to γ₀ = ${fx(g0)}. The mouse keeps what it has learnt; the recording starts again at the new setting.`); drawFig(); }
+  }
+  function settingChanged(msg) { M.refresh(S.agent); clearRecording(); startTrial(); if (msg) $('say').textContent = msg; tally(); if (!S.playing) draw(); }
+  function dialFromPointer(ev) {
+    const b = dial.getBoundingClientRect(), dx = ev.clientX - (b.left + b.width / 2), dy = ev.clientY - (b.top + b.height / 2);
+    let deg = Math.atan2(dx, -dy) * 180 / Math.PI; deg = clamp(deg, -135, 135); setDial(-2 + (deg + 135) / 270 * 5);
+  }
+  let dragging = false;
+  dial.addEventListener('pointerdown', ev => { dragging = true; dial.setPointerCapture(ev.pointerId); dialFromPointer(ev); ev.preventDefault(); dial.focus(); });
+  dial.addEventListener('pointermove', ev => { if (dragging) dialFromPointer(ev); });
+  dial.addEventListener('pointerup', () => { dragging = false; }); dial.addEventListener('pointercancel', () => { dragging = false; });
+  dial.addEventListener('keydown', ev => {
+    const k = ev.key; let e = dialE;
+    if (k === 'ArrowRight' || k === 'ArrowUp') e += 0.25; else if (k === 'ArrowLeft' || k === 'ArrowDown') e -= 0.25; else if (k === 'PageUp') e += 1; else if (k === 'PageDown') e -= 1; else if (k === 'Home') e = -2; else if (k === 'End') e = 3; else return;
+    ev.preventDefault(); setDial(e);
+  });
+
+  /* ───────── other controls ───────── */
+  $('play').addEventListener('click', () => setPlaying(!S.playing));
+  function setSpeed(v) { S.speed = v; $('sp1').setAttribute('aria-pressed', v === 1 ? 'true' : 'false'); $('sp4').setAttribute('aria-pressed', v === 4 ? 'true' : 'false'); }
+  $('sp1').addEventListener('click', () => setSpeed(1)); $('sp4').addEventListener('click', () => setSpeed(4));
+  function run50() { instant(50); jumpTo(0.2); $('say').textContent = `Fifty more trials have been run. The mouse now gives blue a probability of ${fx(S.agent.Abar[1][2])} when the water is on the left. Compare the early and late rows of the recording.`; tally(); draw(); }
+  $('run50').addEventListener('click', run50);
+  function setOmit(on) { S.pendingOmit = on; $('omit').setAttribute('aria-pressed', on ? 'true' : 'false'); tally(); }
+  $('omit').addEventListener('click', () => { setOmit(!S.pendingOmit); if (S.pendingOmit) { startTrial(); if (!S.playing) draw(); } });
+  function setRev(on) { world.mapping = on ? 1 : 0; $('rev').setAttribute('aria-pressed', on ? 'true' : 'false'); startTrial(); $('say').textContent = on ? 'The lamp is now reversed: blue goes with water on the right. The mouse has not been told.' : 'The lamp is back to its first meaning: blue goes with water on the left.'; tally(); if (!S.playing) draw(); }
+  $('rev').addEventListener('click', () => setRev(!world.mapping));
+  function resetMouse(pre) {
+    newMouse(true); S.prevLearnt = null; $('rev').setAttribute('aria-pressed', 'false'); $('omit').setAttribute('aria-pressed', 'false');
+    for (let i = 0; i < (pre || 0); i++) book(compute()); startTrial(); tally(); if (!S.playing) draw();
+  }
+  $('reset').addEventListener('click', () => { resetMouse(0); $('say').textContent = 'A new, naive mouse: it does not yet know what the colours of the lamp mean. Its counts, its trial number and the recording all start again; the dial and the two sliders keep their settings.'; });
+  const zeta = $('zeta'), omega = $('omega');
+  function setZO(z, o, quiet) {
+    if (z != null) { zeta.value = Math.log2(z); S.agent.p.zeta = z; $('zetaOut').textContent = z.toFixed(2); zeta.setAttribute('aria-valuetext', 'zeta ' + z.toFixed(2)); }
+    if (o != null) { omega.value = Math.log2(o); S.agent.p.omega = o; $('omegaOut').textContent = o.toFixed(2); omega.setAttribute('aria-valuetext', 'omega ' + o.toFixed(2)); }
+    if (!quiet) settingChanged(`Likelihood precision ζ = ${fx(S.agent.p.zeta)}, transition precision ω = ${fx(S.agent.p.omega)}. The mouse keeps its counts; the recording starts again.`);
+  }
+  zeta.addEventListener('input', () => setZO(Math.pow(2, +zeta.value), null)); omega.addEventListener('input', () => setZO(null, Math.pow(2, +omega.value)));
+  S.ctl = { setDial, setZO, setRev, setOmit, run50, resetMouse, setPlaying, setSpeed };
+
+  /* ───────── Try this ───────── */
+  const toStage = () => { $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); };
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.step;
+    if (s === '1') { setDial(0, true); S.agent.p.beta0 = 1; setZO(1, 1, true); resetMouse(0); setSpeed(1); $('say').textContent = 'A naive mouse, dial at 1. Watch where the cell fires on the first ten trials: at the lamp, or at the water.'; setPlaying(true); }
+    else if (s === '2') { run50(); setPlaying(true); }
+    else if (s === '3') { if (S.agent.Abar[1][2] < 0.75 && world.mapping === 0) instant(50); setOmit(true); startTrial(); $('say').textContent = 'Water will be withheld on the next trial on which the mouse visits the lamp and then picks the port with the water. Watch the port event in the strip at the foot of the recording.'; setPlaying(true); }
+    else if (s === '4a') { setDial(-2); setPlaying(true); }
+    else if (s === '4b') { setDial(2); setPlaying(true); }
+    else if (s === '5') { setRev(true); setSpeed(4); setPlaying(true); }
+    else if (s === '6a') { setDial(0, true); S.agent.p.beta0 = 1; setZO(0.25, 1); setPlaying(true); }
+    else if (s === '6b') { setDial(0, true); S.agent.p.beta0 = 1; setZO(1, 0.25); setPlaying(true); }
+    else if (s === '6c') { setZO(1, 1); setPlaying(true); }
+    toStage();
+  }));
+
+  /* ───────── measurements across the dial, in small chunks so the page stays responsive ───────── */
+  const PROTO = { nTrain: 40, settle: 20, nRev: 20, nMice: 12 }, DIALS = [0.25, 0.5, 1, 2, 4, 8];
+  $('swN').textContent = PROTO.nMice; $('swTrain').textContent = PROTO.nTrain; $('swLast').textContent = PROTO.nTrain - PROTO.settle; $('swRev').textContent = PROTO.nRev;
+  document.querySelectorAll('.swRevN').forEach(e => { e.textContent = PROTO.nRev; });
+  const KEYS = ['entropy2', 'pCue', 'reward', 'learned', 'persev', 'revReward', 'confAtLamp', 'confCarried', 'burst'];
+  function measure(settings, onProgress, onDone) {
+    const acc = settings.map(() => ({ sum: {}, n: {} })); let i = 0, m = 0; const total = settings.length * PROTO.nMice; const token = {};
+    function chunk() {
+      if (token.cancel) return; const t0 = performance.now();
+      while (i < settings.length && performance.now() - t0 < 24) {
+        const e = M.experiment({ agent: settings[i], nMice: 1, seed: m + 1, nTrain: PROTO.nTrain, settle: PROTO.settle, nRev: PROTO.nRev });
+        KEYS.forEach(k => { if (isFinite(e[k])) { acc[i].sum[k] = (acc[i].sum[k] || 0) + e[k]; acc[i].n[k] = (acc[i].n[k] || 0) + 1; } });
+        if (++m === PROTO.nMice) { m = 0; i++; }
+      }
+      const res = acc.map(a => { const o = {}; KEYS.forEach(k => { o[k] = a.n[k] ? a.sum[k] / a.n[k] : NaN; }); return o; });
+      onProgress((i * PROTO.nMice + m) / total, res, i);
+      if (i < settings.length) setTimeout(chunk, 0); else onDone(res);
+    }
+    setTimeout(chunk, 0); return token;
+  }
+  const pct = x => isFinite(x) ? Math.round(x * 100) + '%' : '–';
+  function runSweep() {
+    if (S.sweepTok) S.sweepTok.cancel = true;
+    const z = S.agent.p.zeta, o = S.agent.p.omega; S.sweep = { rows: [], done: 0, z, o };
+    S.sweepTok = measure(DIALS.map(g => ({ beta0: 1 / g, zeta: z, omega: o })), (f, res, done) => { S.sweep.rows = res; S.sweep.done = done; $('swState').textContent = `Measuring: ${Math.round(f * 100)}%`; drawFig(); fillSweep(); },
+      res => { S.sweep.rows = res; S.sweep.done = DIALS.length; S.sweep.complete = true; $('swState').textContent = `Measured with ${PROTO.nMice} mice at each of ${DIALS.length} settings, ζ = ${fx(z)}, ω = ${fx(o)}.`; drawFig(); fillSweep(); });
+  }
+  function fillSweep() {
+    const sw = S.sweep, g0 = Math.pow(2, dialE);
+    $('swTable').tBodies[0].innerHTML = DIALS.map((g, i) => { const r = sw.rows[i]; if (!r || i >= sw.done) return `<tr><td>${g}</td><td colspan="6">…</td></tr>`;
+      return `<tr${Math.abs(g - g0) < 1e-9 ? ' class="here"' : ''}><td>${g}</td><td>${fx(r.entropy2)}</td><td>${pct(r.pCue)}</td><td>${pct(r.reward)}</td><td>${fx(r.learned)}</td><td>${fx(r.persev, 1)}</td><td>${pct(r.revReward)}</td></tr>`; }).join('');
+  }
+  $('sweep').addEventListener('click', runSweep);
+  function drawFig() {
+    const c = $('dialfig'), g = c.getContext('2d'), cssW = c.clientWidth || 1100, narrow = cssW < 640;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), Hc = narrow ? Math.round(cssW * 1.05) : Math.round(Math.max(250, cssW * 0.27));
+    c.width = Math.round(cssW * dpr); c.height = Math.round(Hc * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cssW, Hc);
+    const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    const colr = { ink: v('--ink'), soft: v('--soft'), line: v('--line'), violet: v('--violet'), green: v('--green'), accent: v('--accent'), blue: v('--blue'), faint: v('--faint') };
+    const sw = S.sweep, cols = narrow ? 2 : 4, rowsN = narrow ? 2 : 1, pw = cssW / cols, phh = Hc / rowsN;
+    const defs = [
+      { t: 'Hesitation at the lamp', u: 'entropy of port choice, nats', max: 0.75, keys: [['entropy2', colr.blue]], ref: [Math.LN2, 'ln 2: a coin toss'] },
+      { t: 'Consults the lamp first', u: 'share of trials', max: 1, keys: [['pCue', colr.blue]] },
+      { t: 'Trials with water', u: 'before and after reversal', max: 1, keys: [['reward', colr.green, 'before'], ['revReward', colr.accent, 'after']] },
+      { t: 'Errors after reversal', u: `of ${PROTO.nRev} trials`, max: PROTO.nRev, keys: [['persev', colr.accent]] }];
+    const X = (i, x0, w) => x0 + i / (DIALS.length - 1) * w, here = Math.log2(Math.pow(2, dialE) / 0.25) / Math.log2(32) * (DIALS.length - 1);
+    defs.forEach((d, q) => {
+      const ox = (q % cols) * pw, oy = Math.floor(q / cols) * phh, x0 = ox + 38, w = pw - 58, y0 = oy + 50, h = phh - 92;
+      g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = colr.ink; g.font = `600 13px ${SANS}`; g.fillText(d.t, ox + 8, oy + 18);
+      g.fillStyle = colr.soft; g.font = `400 12px ${SANS}`; g.fillText(d.u, ox + 8, oy + 35);
+      g.strokeStyle = colr.line; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0 + .5); g.lineTo(x0 + w, y0 + .5); g.moveTo(x0, y0 + h + .5); g.lineTo(x0 + w, y0 + h + .5); g.stroke();
+      g.font = `500 11px ${MONO}`; g.fillStyle = colr.soft; g.textAlign = 'right'; g.fillText(d.max === 1 ? '100%' : String(d.max), x0 - 5, y0 + 4); g.fillText('0', x0 - 5, y0 + h + 4);
+      g.textAlign = 'center'; DIALS.forEach((dv, i) => g.fillText(String(dv), X(i, x0, w), y0 + h + 17));
+      g.font = `400 11px ${SANS}`; g.fillText('prior precision γ₀', x0 + w / 2, y0 + h + 33);
+      if (here >= 0 && here <= DIALS.length - 1) { g.strokeStyle = colr.violet; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(here, x0, w) + .5, y0); g.lineTo(X(here, x0, w) + .5, y0 + h); g.stroke(); g.setLineDash([]); }
+      if (d.ref) { const yy = y0 + h - d.ref[0] / d.max * h; g.strokeStyle = colr.faint; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 + w, yy); g.stroke(); g.setLineDash([]); g.fillStyle = colr.soft; g.textAlign = 'right'; g.font = `400 11px ${SANS}`; g.fillText(d.ref[1], x0 + w, yy - 4); }
+      if (!sw) { g.fillStyle = colr.soft; g.textAlign = 'center'; g.font = `400 12px ${SANS}`; g.fillText('not yet measured', x0 + w / 2, y0 + h / 2); return; }
+      d.keys.forEach(([k, col, lab]) => {
+        g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath(); let started = false, lastP = null;
+        for (let i = 0; i < sw.done; i++) { const val = sw.rows[i][k]; if (!isFinite(val)) continue; const xx = X(i, x0, w), yy = y0 + h - clamp(val / d.max, 0, 1) * h; if (started) g.lineTo(xx, yy); else { g.moveTo(xx, yy); started = true; } lastP = [xx, yy]; }
+        g.stroke();
+        for (let i = 0; i < sw.done; i++) { const val = sw.rows[i][k]; if (!isFinite(val)) continue; g.beginPath(); g.arc(X(i, x0, w), y0 + h - clamp(val / d.max, 0, 1) * h, 3.2, 0, 7); g.fill(); }
+        if (lab && lastP && sw.done === DIALS.length) { g.font = `600 11px ${SANS}`; g.textAlign = 'right'; g.fillText(lab, lastP[0] - 2, lastP[1] + (k === 'reward' ? -9 : 17)); }
+      });
+    });
+    if (sw && sw.complete) { const a = sw.rows[0], b = sw.rows[DIALS.length - 1];
+      c.setAttribute('aria-label', `Four charts against prior precision from 0.25 to 8. Entropy of the port choice falls from ${fx(a.entropy2)} to ${fx(b.entropy2)} nats. Share of trials consulting the lamp first goes from ${pct(a.pCue)} to ${pct(b.pCue)}. Trials with water rise from ${pct(a.reward)} to ${pct(b.reward)} before reversal and go from ${pct(a.revReward)} to ${pct(b.revReward)} after it. Errors after reversal go from ${fx(a.persev, 1)} to ${fx(b.persev, 1)} of ${PROTO.nRev}. The table below gives every value.`); }
+  }
+  function runSweep2() {
+    if (S.sweep2Tok) S.sweep2Tok.cancel = true; const b0 = S.agent.p.beta0;
+    const sets = [['ζ = 0.25, ω = 1', 0.25, 1], ['ζ = 1, ω = 1', 1, 1], ['ζ = 4, ω = 1', 4, 1], ['ζ = 1, ω = 0.25', 1, 0.25], ['ζ = 1, ω = 4', 1, 4]];
+    const fill = (res, done) => { $('sw2Table').tBodies[0].innerHTML = sets.map((s, i) => { const r = res[i]; if (!r || i >= done) return `<tr><td>${s[0]}</td><td colspan="7">…</td></tr>`;
+      return `<tr><td>${s[0]}</td><td>${fx(r.confAtLamp)}</td><td>${fx(r.confCarried)}</td><td>${sg(r.burst)}</td><td>${pct(r.pCue)}</td><td>${pct(r.reward)}</td><td>${fx(r.learned)}</td><td>${fx(r.persev, 1)}</td></tr>`; }).join(''); };
+    S.sweep2Tok = measure(sets.map(s => ({ beta0: b0, zeta: s[1], omega: s[2] })), (f, res, done) => { $('sw2State').textContent = `Measuring: ${Math.round(f * 100)}%`; fill(res, done); },
+      res => { S.sweep2 = res; fill(res, sets.length); $('sw2State').textContent = `Measured with ${PROTO.nMice} mice at each setting, dial at γ₀ = ${fx(1 / b0)}.`;
+        const lz = res[0], base = res[1], lo = res[3];
+        $('sw2Note').textContent = `Read from this run: lowering ζ to 0.25 takes confidence at the lamp from ${fx(base.confAtLamp)} to ${fx(lz.confAtLamp)}, and it is ${fx(lz.confCarried)} on arrival at the port. Lowering ω to 0.25 leaves ${fx(lo.confAtLamp)} at the lamp, of which ${fx(lo.confCarried)} reaches the port. Confidence at the lamp also depends on what each mouse managed to learn, shown in the next-to-last column. In this short task both changes cost water, and their effects on the choice of port are similar; Parr & Friston (2017) studied visual search, a task in which the animal can look again.`; });
+  }
+  $('sweep2').addEventListener('click', runSweep2);
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !S.sweep) { runSweep(); io.disconnect(); } }, { threshold: 0.05 }); io.observe($('across')); }
+
+  /* ───────── the four bets, recomputed here ───────── */
+  function fillBets() {
+    const b = M.bets(), hi = M.bets({ beta0: 0.25 }), y = ok => ok ? 'Held' : 'Did not hold';
+    const ser = (o) => o.validities.map((v, i) => `${v}: ${sg(o.info[i])}`).join(' · ');
+    const rows = [
+      ['1 · A burst when an informative lamp is seen', `Δγ at the lamp, mouse that has learnt the lamp: ${sg(b.trained.lamp)}`, y(b.bet1)],
+      ['2 · With learning, the response moves from the water to the lamp', `naive mouse: lamp ${sg(b.naive.lamp)}, water ${sg(b.naive.water)} · after learning: lamp ${sg(b.trained.lamp)}, water ${sg(b.trained.water)}`, y(b.bet2)],
+      ['3 · A dip when expected water is withheld', `Δγ at the dry port after learning: ${sg(b.omitted)}`, y(b.bet3)],
+      ['4 · A more reliable lamp gives a larger burst', `Δγ at the lamp by reliability — ${ser(b)}`, y(b.bet4)],
+      ['Check · bet 4 again with the dial at 4', `${ser(hi)}`, y(hi.bet4)],
+      ['Check · fully expected water gives no response', `Δγ at the water after learning: dial at 1, ${sg(b.trained.water)}; dial at 4, ${sg(hi.trained.water)}`, y(Math.abs(b.trained.water) < 0.05 && Math.abs(hi.trained.water) < 0.05)]];
+    $('bets').tBodies[0].innerHTML = rows.map(r => `<tr><td class="txt">${r[0]}</td><td class="txt">${r[1]}</td><td class="txt">${r[2]}</td></tr>`).join('');
+    $('betNote').textContent = `The two checks are reported because they do not come out as the recordings would suggest. After learning, expected water moves precision by ${sg(b.trained.water)} with the dial at 1, a small dip where the recordings show no response. And once one policy is clearly the best, π₀ already favours it before the evidence arrives, so π − π₀ shrinks and the burst stops growing: with the dial at 4 the largest burst comes from a lamp of middling reliability. A lamp known to be uninformative (reliability 0.5) lowers precision slightly, because going to it was a wasted move.`;
+  }
+
+  /* ───────── start ───────── */
+  buildDial(); setDial(0, true);
+  S.agent = M.makeAgent(); newMouse(false); layout();
+  for (let i = 0; i < 16; i++) book(compute());       // sixteen trials are run before the first frame, so the recording is not empty
+  startTrial(); if (reduced) { const q = S.cur.segs.find(x => x.type === 'obs' && x.k === 1); jumpTo((q.t0 + 0.45) / S.cur.total); } tally(); fillBets(); drawFig(); draw();
+  $('cap').textContent = L.portrait ? 'Above: the task. Below: spikes of a model dopamine cell.' : 'Left: the task, seen from above. Right: spikes of a model dopamine cell, lined up on the events of each trial. Sixteen trials were run before the page opened.';
+  setPlaying(!reduced);
+  window.VIEW = S;
+})();
+</script>
+</body>
+</html>

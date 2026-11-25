@@ -1,0 +1,47 @@
+PASS 1 the model block is identical, character for character, to the one in self_evidencing_tree_v2.html  22116 characters
+PASS 2a no banned terms, no narrator, no opinion words in the page or the quiz
+PASS 2b no timers in the quiz: no countdown or time-remaining text
+PASS 2c 9 to 12 questions in three levels, at least three per level  12 questions
+PASS 2d every question has three options, a key and an equation
+PASS 2e topics cover precision, target form, action, shared models, complexity and accuracy
+PASS 3 [level 1] build: the experiment selects the keyed option A  measured → A  (filled=24 tFull=30.6 F=0.266 cert=0.935)
+PASS 3e build: the explanation quotes the measured numbers
+PASS 3r build: the experiment is repeatable (same measurement twice)
+PASS 3 [level 1] swap: the experiment selects the keyed option B  measured → B  (palm=24 sapling=8 Fb=0.0997 Fa=1471 F=0.0998)
+PASS 3e swap: the explanation quotes the measured numbers
+PASS 3r swap: the experiment is repeatable (same measurement twice)
+PASS 3 [level 1] graft: the experiment selects the keyed option B  measured → B  (dTip=0.00953 dGraft=7.10 best=21 p=0.997 Fi=421 FiEnd=0.00409 sel=21)
+PASS 3e graft: the explanation quotes the measured numbers
+PASS 3r graft: the experiment is repeatable (same measurement twice)
+PASS 3 [level 1] regen: the experiment selects the keyed option A  measured → A  (filled=24 removed=12 added=12 Fb=0.0997 Fa=409 F=0.194 tFull=34.0)
+PASS 3e regen: the explanation quotes the measured numbers
+PASS 3r regen: the experiment is repeatable (same measurement twice)
+PASS 3 [level 2] lowpi: the experiment selects the keyed option B  measured → B  (filled=5 cert=0.159 F=1.90 Fl=1.88)
+PASS 3e lowpi: the explanation quotes the measured numbers
+PASS 3r lowpi: the experiment is repeatable (same measurement twice)
+PASS 3 [level 2] deaf: the experiment selects the keyed option C  measured → C  (filled=7 normalPlaced=6 cert=0.402 F=123)
+PASS 3e deaf: the explanation quotes the measured numbers
+PASS 3r deaf: the experiment is repeatable (same measurement twice)
+PASS 3 [level 2] knock: the experiment selects the keyed option B  measured → B  (filled=7 otherEmpty=10 Fb=0.0997 F=1632)
+PASS 3e knock: the explanation quotes the measured numbers
+PASS 3r knock: the experiment is repeatable (same measurement twice)
+PASS 3 [level 2] cut: the experiment selects the keyed option B  measured → B  (Fb=0.0997 Fa=409 F=612 Fl=607 ratio=6136 filled=8 n=12)
+PASS 3e cut: the explanation quotes the measured numbers
+PASS 3r cut: the experiment is repeatable (same measurement twice)
+PASS 3 [level 3] prior: the experiment selects the keyed option B  measured → B  (cert=0.148 filled=5 F=233 Fp=41.6 Fs=191)
+PASS 3e prior: the explanation quotes the measured numbers
+PASS 3r prior: the experiment is repeatable (same measurement twice)
+PASS 3 [level 3] mixed: the experiment selects the keyed option C  measured → C  (sapling=9 shrub=5 F=11.3 cert=0.579)
+PASS 3e mixed: the explanation quotes the measured numbers
+PASS 3r mixed: the experiment is repeatable (same measurement twice)
+PASS 3 [level 3] rest: the experiment selects the keyed option C  measured → C  (own=0.000105 sig=0.00262 prior=0.0968 F=0.0995 cert=0.997)
+PASS 3e rest: the explanation quotes the measured numbers
+PASS 3r rest: the experiment is repeatable (same measurement twice)
+PASS 3 [level 3] scale: the experiment selects the keyed option B  measured → B  (moved=0.000547 Fb=0.0997 F=0.198 ratio=1.99)
+PASS 3e scale: the explanation quotes the measured numbers
+PASS 3r scale: the experiment is repeatable (same measurement twice)
+PASS 4 seed 2: all twelve experiments select the same option as with the seed shown on the page
+PASS 4 seed 3: all twelve experiments select the same option as with the seed shown on the page
+
+all bets passed
+exit 0

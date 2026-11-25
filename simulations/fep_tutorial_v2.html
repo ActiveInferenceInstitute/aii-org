@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From beliefs to action: the complete loop — Active Inference Institute</title>
+<meta name="description" content="Build the whole perception–action loop of discrete active inference in eight steps, on one small pond, with every number computed live.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific rules ── */
+.tut{align-items:start}
+.left{min-width:0}
+.stepnav{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.stepnav ol{display:flex;list-style:none;flex:1 1 auto;border:1px solid var(--ink);min-width:0}
+.stepnav li{flex:1 1 0;display:flex}
+.mk{flex:1;min-width:0;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--card);font:600 13.5px/1 var(--sans);color:var(--soft);cursor:pointer;padding:0}
+.stepnav li:last-child .mk{border-right:0}
+.mk.seen{color:var(--ink)}
+.mk:hover{background:var(--wash)}
+.mk[aria-current="step"]{background:var(--accent);color:#fff}
+.stepnav .btn{padding:0 14px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default;pointer-events:none}
+.panel h2.steptitle{font:400 clamp(23px,2.4vw,28px)/1.15 var(--serif);color:var(--ink);margin:0 0 10px;letter-spacing:0;text-transform:none}
+.steptext p{margin:0 0 .7em;font-size:16px;line-height:1.55}
+.steptext b{color:var(--ink);font-weight:600}
+.steptext [data-step]{display:none}
+.steptext [data-step].on{display:block}
+.pre{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-right:6px}
+#fig{display:block;width:100%;margin:10px 0 6px;touch-action:pan-y}
+.figlive{font:500 12.5px/1.6 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;overflow-wrap:anywhere}
+.figlive b{color:var(--ink);font-weight:600}
+.panel .controls{margin-top:12px}
+[hidden]{display:none!important}
+.panel .seg .btn{padding:0 9px;font-size:11px;letter-spacing:.04em}
+.tut aside{min-width:0}
+.panel .seg{max-width:100%}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.picker span{font:500 13px/1.3 var(--sans);color:var(--text)}
+.read dd.wide{grid-column:1/-1;text-align:left}
+#say{font-size:16px;line-height:1.55;margin-bottom:12px}
+h3.label{margin-top:4px}
+details.tables{margin:16px 0}
+details.tables summary{cursor:pointer;font:600 13px/1.4 var(--sans);letter-spacing:.04em;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.tblwrap{overflow-x:auto;margin:6px 0 16px;border:1px solid var(--line);background:var(--card)}
+table.mx{border-collapse:collapse;font:400 11.5px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+table.mx th,table.mx td{padding:3px 6px;border:1px solid var(--line);text-align:right;white-space:nowrap}
+table.mx th{font:600 10.5px/1.3 var(--sans);color:var(--soft);text-align:center}
+table.mx caption{caption-side:top;text-align:left;font:600 12px/1.4 var(--sans);padding:6px 8px;color:var(--ink)}
+table.mx td.z{color:var(--faint)}
+@media (min-width:901px){ .left{position:sticky;top:10px} }
+@media (max-width:900px){
+  .left{display:contents}
+  .stepnav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+  .stepnav.away{display:none}
+  .stepnav ol{order:-1;flex:1 1 100%}
+  .stepnav .btn{flex:1 1 0}
+  body{padding-bottom:0}
+  .transport{margin-top:0;flex-wrap:nowrap;gap:6px}
+  .transport .btn{flex:1 1 0;padding:0 6px;font-size:11.5px;letter-spacing:.05em}
+  .stage .cap{position:static;padding:7px 12px 8px;background:#0d0f12}
+}
+@media (max-width:900px) and (min-height:640px){ .stage{position:sticky;top:0;z-index:10} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="fep_tutorial.html">Original version</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 2, 4 and 7</span><span>Intermediate</span><span>New edition</span></p>
+    <h1>From beliefs to action: the complete <em>loop</em></h1>
+    <p class="lede">A fish looks for food it cannot see. In eight steps you build the whole loop of active inference on one small pond: a model, an observation, a belief, a plan, an action, and the next observation. Every number is computed as you watch.</p>
+  </section>
+
+  <section class="bench tut" id="bench" aria-label="Simulation">
+    <div class="left">
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A pond seen from above with a fish, three food patches, reeds, shallows and a silted corner."></canvas><p class="cap" id="cap"></p></div>
+      <nav class="stepnav" id="stepnav" aria-label="Tutorial steps">
+        <button class="btn" id="back" type="button">Back</button>
+        <ol id="markers"></ol>
+        <button class="btn" id="free" type="button" aria-pressed="false">Free play</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+      </nav>
+      <div class="controls transport">
+        <button class="btn" id="run" type="button" aria-pressed="false">Run the loop</button>
+        <button class="btn" id="once" type="button">One step</button>
+        <button class="btn" id="newpond" type="button">New pond</button>
+      </div>
+    </div>
+    <aside>
+      <div class="panel" id="steppanel">
+        <p class="label" id="stepno">Step 1 of 8</p>
+        <h2 class="steptitle" id="steptitle" tabindex="-1">The generative model</h2>
+        <div class="steptext" id="steptext">
+          <div data-step="1">
+            <p>The fish cannot see the food. What it has is a <b>generative model</b>: its own account of how the pond produces what it senses. A <b>hidden state</b> is a pair, the zone the fish is in and the patch where the food lies, so there are 6 × 3 = 18 states. The model is four tables.</p>
+            <p><b>A</b> gives the probability of each outcome in each state. <b>B</b> says how states change under each action. <b>C</b> says which outcomes the fish expects to meet, being a fish that eats. <b>D</b> is its belief before sensing anything.</p>
+            <p><span class="pre">Look</span>The loop is running. The row of A for the latest outcome, and the table B for the latest action, are outlined as they are used. In the Silt columns of A the three scent rows are nearly equal: murky water says little. Point at any cell to read it.</p>
+          </div>
+          <div data-step="2">
+            <p>The loop is paused on one moment. An <b>outcome</b> has just arrived: what the fish senses. Before it arrived the fish held a <b>prior</b> belief about the state. A gives the <b>likelihood</b> of this outcome in each state.</p>
+            <p><span class="pre">Predict</span>Which patch does this outcome favour?</p>
+            <p><span class="pre">See</span>Each prior bar is multiplied by the likelihood below it, and the products are rescaled to sum to one. That is Bayes' rule, and the result is the <b>posterior</b>: the blue glow on the pond. The fish always knows its own zone, so only the food is uncertain. <b>Surprise</b> is −ln P(o): large when the outcome was not expected.</p>
+          </div>
+          <div data-step="3">
+            <p><b>Variational free energy</b> F scores any belief Q about the hidden state against the outcome just sensed. It can be split in two ways. As complexity minus accuracy: how far Q has moved from the prior, less how well Q explains the outcome. Or as divergence plus surprise: how far Q is from the exact posterior, plus the surprise.</p>
+            <p><span class="pre">Predict</span>Divergence cannot be negative. What is the lowest F can go?</p>
+            <p><span class="pre">Do</span>Drag the slider to pull Q away from the posterior, back towards the prior. F rises above surprise by exactly the divergence. Perception, here, is finding the Q that brings F down to surprise.</p>
+          </div>
+          <div data-step="4">
+            <p>Now the fish looks ahead. For each <b>action</b> it could take (stay, or move one zone clockwise or anticlockwise) it pushes its belief through B to get the states it expects next, and then through A to get the outcomes it expects to sense there.</p>
+            <p><span class="pre">Predict</span>Which action leads to the least certain outcome?</p>
+            <p><span class="pre">See</span>One row per action. Blue: where the food is expected to be. Green: the predicted outcomes. Nothing has been preferred yet; these are only predictions.</p>
+          </div>
+          <div data-step="5">
+            <p><b>Preferences</b> are written as a probability distribution C over outcomes. The fish expects to eat, and does not expect the glare of open water above it. The numbers are log-preferences passed through a softmax (a function that turns scores into probabilities).</p>
+            <p><b>Risk</b> is the Kullback–Leibler divergence from the outcomes an action predicts to the outcomes the fish prefers. It is small when the two distributions match.</p>
+            <p><span class="pre">Do</span>Move the two sliders. Gold outlines show C behind each prediction. Set both to zero and every action has nearly the same risk.</p>
+          </div>
+          <div data-step="6">
+            <p>A <b>policy</b> π is a sequence of actions. With a planning horizon of H moves there are 3<sup>H</sup> policies, and the fish rolls every one of them forward: B for each move, then A for what it would sense. These futures are <b>counterfactual</b>: none has happened.</p>
+            <p><span class="pre">Do</span>Step through the policies. The chosen one is drawn on the pond. Change the horizon and watch the number of policies grow.</p>
+            <p><span class="pre">See</span>The food belief blurs a little at each step, because the food may move.</p>
+          </div>
+          <div data-step="7">
+            <p><b>Expected free energy</b> G scores each policy; lower is better. At each future step it is risk plus <b>ambiguity</b>, the expected uncertainty of outcomes given states (high in the Silt).</p>
+            <p>The same G is also minus <b>epistemic value</b> (how much the outcomes are expected to change the fish's beliefs) minus <b>pragmatic value</b> (how well they are expected to match C).</p>
+            <p><span class="pre">Do</span>Switch between the two views. The red tick, G, does not move: the two are one quantity, and their difference is printed below.</p>
+          </div>
+          <div data-step="8">
+            <p>The fish turns scores into a belief about what it will do: Q(π) is a softmax of −γG. The <b>precision</b> γ sets how sharply the best policies stand out. The first moves of all policies, weighted by Q(π), give the probability of each action.</p>
+            <p><span class="pre">Do</span>Move γ and watch Q(π) flatten or sharpen. Then act. The pond answers with a new outcome, and the loop is back at step 2 with a new moment to examine.</p>
+            <p><span class="pre">See</span>Run the loop. The traces show free energy, the best G and the fish's uncertainty about the food over time. Green marks are meals.</p>
+          </div>
+          <div data-step="9">
+            <p>All the controls are here, and each shows the value the model is using. Nothing resets when you move between the steps and free play; use the step markers to return to any piece of the loop.</p>
+            <p>The challenges under <a href="#try">Try this</a> set the pond up for four experiments.</p>
+          </div>
+        </div>
+
+        <canvas id="fig" width="400" height="300" role="img" aria-label=""></canvas>
+        <p class="figlive" id="figlive" aria-live="off"></p>
+
+        <div class="controls" id="stepcontrols">
+          <div class="seg" id="bseg" data-steps="1" role="group" aria-label="Action shown in table B">
+            <button class="btn" type="button" data-u="0" aria-label="Show B for stay">B: stay</button><button class="btn" type="button" data-u="1" aria-label="Show B for clockwise">clockwise</button><button class="btn" type="button" data-u="2" aria-label="Show B for anticlockwise">anticlockwise</button>
+          </div>
+          <div class="field" data-steps="3"><label for="lam">Q pulled from posterior towards prior, λ <output id="lamOut">0.00</output></label><input id="lam" type="range" min="0" max="1" step="0.01" value="0"><small>Q = (1 − λ) · posterior + λ · prior. A setting for this step only; the fish itself uses λ = 0.</small></div>
+          <div class="field" data-steps="5 9"><label for="eatPref">Preference for eating <output id="eatPrefOut"></output></label><input id="eatPref" type="range" min="0" max="6" step="0.25"><small>Log-preference for the outcome “eating”, in nats.</small></div>
+          <div class="field" data-steps="5 9"><label for="aversion">Aversion to glare <output id="aversionOut"></output></label><input id="aversion" type="range" min="0" max="4" step="0.25"><small>Minus the log-preference for “glare”, the outcome of the exposed Shallows.</small></div>
+          <div class="field" data-steps="6 7 9"><label for="horizon">Planning horizon H <output id="horizonOut"></output></label><input id="horizon" type="range" min="1" max="4" step="1"><small>Moves ahead that each policy covers.</small></div>
+          <div class="picker" data-steps="6 7" role="group" aria-label="Choose a policy">
+            <button class="btn" type="button" id="polPrev" aria-label="Previous policy">Prev</button>
+            <button class="btn" type="button" id="polNext" aria-label="Next policy">Next policy</button>
+            <button class="btn" type="button" id="polBest">Lowest G</button>
+          </div>
+          <div class="seg" id="gseg" data-steps="7 9" role="group" aria-label="How G is split">
+            <button class="btn" type="button" data-v="ra">Risk + ambiguity</button><button class="btn" type="button" data-v="ep">Epistemic + pragmatic</button>
+          </div>
+          <div class="field" data-steps="8 9"><label for="gamma">Precision γ <output id="gammaOut"></output></label><input id="gamma" type="range" min="0" max="8" step="0.25"><small>At γ = 0 every policy is equally probable.</small></div>
+          <div class="picker" data-steps="8" role="group" aria-label="Act once">
+            <button class="btn primary" type="button" id="actMax">Take the most probable action</button>
+            <button class="btn" type="button" id="actSample">Sample an action</button>
+          </div>
+          <div class="seg" id="mseg" data-steps="8 9" role="group" aria-label="How actions are chosen when the loop runs">
+            <button class="btn" type="button" data-m="max">Run: most probable</button><button class="btn" type="button" data-m="sample">Run: sampled</button>
+          </div>
+          <div class="field" data-steps="9"><label for="scent">Scent information <output id="scentOut"></output></label><input id="scent" type="range" min="0" max="1" step="0.05"><small>1: scent as tabulated in A. 0: scent says nothing about the food.</small></div>
+          <div class="field" data-steps="9"><label for="foodMove">Chance the food moves, per step <output id="foodMoveOut"></output></label><input id="foodMove" type="range" min="0" max="0.3" step="0.01"><small>Used both by the pond and by the fish's table B.</small></div>
+          <div class="field" data-steps="9"><label for="speed">Loop speed <output id="speedOut"></output></label><input id="speed" type="range" min="0.4" max="3" step="0.1" value="0.6"><small>Time steps per second while running.</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Now</h2>
+        <p id="say" aria-live="polite"></p>
+        <dl class="read">
+          <dt>Time step t</dt><dd id="rT"></dd>
+          <dt>Outcome o</dt><dd id="rO"></dd>
+          <dt>Q(food at Patch 1, 2, 3)</dt><dd id="rQ"></dd>
+          <dt>Free energy F (nats)</dt><dd id="rF"></dd>
+          <dt>Surprise −ln P(o)</dt><dd id="rS"></dd>
+          <dt>Lowest G (nats)</dt><dd id="rG"></dd>
+          <dt>Best policy</dt><dd id="rP"></dd>
+          <dt>Times eaten</dt><dd id="rE"></dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <p class="prose">The eight steps above are the main exercise. When you have walked them, these four experiments use free play. Each button sets the pond up; the settings it changes are listed.</p>
+    <ol class="steps">
+      <li><div><b>Walk the loop once, then let it run.</b> Go from step 1 to step 8, predicting before you press each control. At step 8 press “Run the loop” and return to step 2: the same arithmetic now runs on a new moment.<br><button class="btn" type="button" data-try="walk">Start at step 1</button></div></li>
+      <li><div><b>Shorten the horizon to one move.</b> Predict: from the Reeds, no single move reaches a patch. Will the fish set off? With H = 1 it scores only the next moment: the Shallows cost it glare, the Silt offers nothing, so staying has the lowest G and it never eats. Then raise H to 2 and it plans round the Shallows, through the Silt.<br><button class="btn" type="button" data-try="h1">Set H = 1 and run</button></div></li>
+      <li><div><b>Flatten the preferences.</b> Predict: with nothing preferred, will the fish stay still? Pragmatic value is now the same for every policy, so G is ordered by epistemic value alone. The fish goes where its beliefs are expected to change most. It crosses the Shallows without concern and patrols the patches, because that is where the information is.<br><button class="btn" type="button" data-try="flat">Set both preferences to 0 and run</button></div></li>
+      <li><div><b>Make the scent uninformative.</b> Predict: what can the fish still learn from? Go to step 2 after a scent arrives: likelihood is flat, so the posterior equals the prior. Only eating, or failing to eat at a patch, now moves its beliefs, so it must visit patches to find out. In a pond this small that costs it little.<br><button class="btn" type="button" data-try="scent">Set scent information to 0 and run</button></div></li>
+      <li><div><b>Turn precision down to zero, then recover.</b> Predict: what does Q(π) look like at γ = 0? Every policy is equally probable and sampled actions are a random walk; meals become rare. Raise γ again and watch the count of meals pick up.<br><button class="btn" type="button" data-try="gamma">Set γ = 0, sampled actions, and run</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Hidden states are written <i>s</i>, outcomes <i>o</i>, actions <i>u</i> and policies <i>π</i>. P is the fish's generative model; Q is its current belief. Logarithms are natural, so quantities are in nats. The values under each equation are those of the moment now on the stage.</p>
+
+      <div class="eq"><span class="name">Perception: Bayes' rule (step 2)</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"/><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"/><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eqBayes"></span></div>
+      <p>P(o | s) is a row of A. P(s) is D at the first moment and afterwards B(u) applied to the previous posterior. Code: <code>AIF.bayes</code>.</p>
+
+      <div class="eq"><span class="name">Variational free energy (step 3)</span>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo></mrow><mtext>complexity</mtext></munder><mo>−</mo><munder><mrow><msub><mi>E</mi><mi>Q</mi></msub><mo>[</mo><mi>ln</mi><mspace width="0.15em"/><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo></mrow><mtext>accuracy</mtext></munder><mo>=</mo><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>)</mo><mo>]</mo></mrow><mtext>divergence</mtext></munder><mo>−</mo><munder><mrow><mi>ln</mi><mspace width="0.15em"/><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow><mtext>−surprise</mtext></munder></mrow></math>
+        <span class="live" id="eqF"></span></div>
+      <p>D<sub>KL</sub> is the Kullback–Leibler divergence, a measure of how far one distribution is from another; it is never negative. So F ≥ −ln P(o), with equality when Q is the exact posterior. Code: <code>AIF.vfe</code>.</p>
+
+      <div class="eq"><span class="name">Expected free energy of a policy (steps 5 to 7)</span>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mspace width="0.2em"/><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>risk</mtext></munder><mo>+</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>ambiguity</mtext></munder></mrow></math>
+        <math display="block"><mrow><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mspace width="0.2em"/><mo>−</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>,</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>epistemic value</mtext></munder><mo>−</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>ln</mi><mspace width="0.15em"/><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>pragmatic value</mtext></munder></mrow></math>
+        <span class="live" id="eqG"></span></div>
+      <p>τ runs over the future steps of the policy. Q(s<sub>τ</sub> | π) comes from applying B for each action in turn; Q(o<sub>τ</sub> | π) = A · Q(s<sub>τ</sub> | π); P(o<sub>τ</sub>) is C; H is Shannon entropy. Code: <code>AIF.efe</code>, summed in <code>AIF.evaluatePolicies</code>.</p>
+
+      <div class="eq"><span class="name">Policy selection (step 8)</span>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mspace width="0.15em"/><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>π</mi><mo>:</mo><msub><mi>π</mi><mn>1</mn></msub><mo>=</mo><mi>u</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo></mrow></math>
+        <span class="live" id="eqPi"></span></div>
+      <p>σ is the softmax. The textbook's general form is Q(π) = σ(ln E − γG − F), with E a prior over policies (habit) and F the free energy of past outcomes under each policy. Here E is flat, and every policy is re-evaluated from the current posterior at every step, so the F term is the same for all policies and drops out. Code: <code>AIF.policyPosterior</code> and <code>sim.plan</code>.</p>
+
+      <details class="tables"><summary>The four tables written out in full</summary><div id="tables"></div></details>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <blockquote>Interestingly, the expected free energy of a policy comprises two parts. The first quantifies the extent to which the policy is expected to resolve uncertainty (exploration) and the second how consistent the predicted outcomes are with an agent’s goals (exploitation).<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 1, p. 10</cite></blockquote>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>The mathematics on this page is standard. Variational free energy is an upper bound on surprise, and its two decompositions are identities (Friston 2010; Parr, Pezzulo &amp; Friston 2022, chapter 2). The discrete-state scheme, with tables A, B, C and D, expected free energy and a softmax over policies, is set out in the textbook (chapters 4 and 7), in Da Costa et al. (2020) and in the tutorial of Smith, Friston &amp; Whyte (2022). The two readings of expected free energy, and the idea that the same quantity yields both information-seeking and goal-seeking, come from Friston et al. (2015, 2017).</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates how such a model works. It is not evidence about what fish, or brains, do.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>The pond is invented for teaching: the probabilities in A and B are settings, not measurements of any fish. The fish always knows its own zone and its moves never fail. There is one kind of outcome, where published models usually have several.</p>
+        <p>Beliefs are updated by exact Bayes, so at the fish's own belief F equals surprise. Larger models use approximate, factorised beliefs found by gradient descent on F, and then F stays above surprise. The fish does not learn its tables (no Dirichlet counts), has no habits (E is flat), and its precision γ is a slider and is not itself inferred. Policies are re-planned in full at every step; with a horizon of 4 that is 81 policies, which is why the pond is small.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
+      <li>Smith, R., Friston, K. J., &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i>, 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
+      <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i>, 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
+      <li>Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T., &amp; Pezzulo, G. (2015). Active inference and epistemic value. <i>Cognitive Neuroscience</i>, 6(4), 187–214. <a href="https://doi.org/10.1080/17588928.2015.1020053">doi:10.1080/17588928.2015.1020053</a></li>
+      <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i>, 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="fep_tutorial.html">Original version</a></span>
+</div></footer>
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ───────────────────────── The pond model ─────────────────────────
+   A fish in a pond of six zones arranged in a ring. Food sits at one of three patches and occasionally moves.
+   Hidden state  s = (zone ℓ, food patch k), flattened as s = 6·k + ℓ   (18 states).
+   Outcomes o    = nothing | faint scent | strong scent | eating | glare   (5 outcomes).
+   Actions u     = stay | clockwise | anticlockwise.
+   A = P(o|s), B(u) = P(s′|s,u), C = P(o) preferred, D = P(s₁): all written out below by build().
+   Scheme: at each time step the fish (1) receives an outcome, (2) updates its belief by exact Bayes,
+   (3) rolls every policy of length H forward, (4) scores it with expected free energy G,
+   (5) forms Q(π) = σ(−γG) (flat habits E; because every policy is re-evaluated from the current posterior
+   at every step, the evidence term F(π) is the same for all policies and cancels in the softmax),
+   (6) acts on the first action of the policies, marginalised: Q(u) = Σ_π Q(π)[π₁ = u].
+   Follows Parr, Pezzulo & Friston 2022 ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022. */
+const MODEL = (() => {
+  const ZONES = [
+    { key: 'reeds',    name: 'Reeds',    short: 'Re', kind: 'cover'   },
+    { key: 'shallows', name: 'Shallows', short: 'Sh', kind: 'exposed' },
+    { key: 'p1',       name: 'Patch 1',  short: 'P1', kind: 'patch'   },
+    { key: 'p2',       name: 'Patch 2',  short: 'P2', kind: 'patch'   },
+    { key: 'p3',       name: 'Patch 3',  short: 'P3', kind: 'patch'   },
+    { key: 'silt',     name: 'Silt',     short: 'Si', kind: 'murky'   }
+  ];
+  const nL = 6, nK = 3, nS = nL * nK;
+  const PATCH_ZONE = [2, 3, 4];              // zone index of patch k
+  const EXPOSED = 1, MURKY = 5;
+  const OUTCOMES = ['nothing', 'faint scent', 'strong scent', 'eating', 'glare'];
+  const nO = OUTCOMES.length;
+  const ACTIONS = ['stay', 'clockwise', 'anticlockwise'];
+  const STEP = [0, 1, -1];
+  const stateIndex = (loc, food) => nL * food + loc;
+  const locOf = s => s % nL, foodOf = s => Math.floor(s / nL);
+  const ringDist = (a, b) => { const d = Math.abs(a - b) % nL; return Math.min(d, nL - d); };
+  const move = (loc, u) => (loc + STEP[u] + nL) % nL;
+
+  /* Scent by ring distance from the food, over (nothing, faint, strong). Settings, not measurements. */
+  const SCENT = { 1: [0.05, 0.20, 0.75], 2: [0.20, 0.65, 0.15], 3: [0.80, 0.17, 0.03] };
+  const P_EAT = 0.9;        // at the food: eating with this probability, otherwise a strong scent
+  const P_GLARE = 0.8;      // in the exposed shallows
+  const MURK = 0.1;         // fraction of the scent signal that survives in the silt
+
+  const DEFAULTS = { scent: 1, eatPref: 3, aversion: 1.5, foodMove: 0.08, horizon: 3, gamma: 2, mode: 'max' };
+
+  /* A[o][s]. `scent` ∈ [0,1] mixes the scent distribution with a flat one (1 = as tabulated, 0 = no information). */
+  function buildA(scent) {
+    const A = Array.from({ length: nO }, () => new Array(nS).fill(0));
+    for (let k = 0; k < nK; k++) for (let l = 0; l < nL; l++) {
+      const s = stateIndex(l, k), d = ringDist(l, PATCH_ZONE[k]);
+      if (d === 0) { A[3][s] = P_EAT; A[2][s] = 1 - P_EAT; continue; }
+      const w = scent * (l === MURKY ? MURK : 1);
+      const sc = SCENT[d].map(x => w * x + (1 - w) / 3);
+      const share = l === EXPOSED ? 1 - P_GLARE : 1;
+      for (let i = 0; i < 3; i++) A[i][s] = share * sc[i];
+      if (l === EXPOSED) A[4][s] = P_GLARE;
+    }
+    return A;
+  }
+  /* B[u][s′][s]: the fish moves deterministically round the ring; the food stays with probability 1 − m
+     and otherwise jumps to one of the other two patches with equal probability, independently of the fish. */
+  function buildB(m) {
+    return ACTIONS.map((_, u) => {
+      const M = Array.from({ length: nS }, () => new Array(nS).fill(0));
+      for (let k = 0; k < nK; k++) for (let l = 0; l < nL; l++) {
+        const s = stateIndex(l, k), l2 = move(l, u);
+        for (let k2 = 0; k2 < nK; k2++) M[stateIndex(l2, k2)][s] = k2 === k ? 1 - m : m / (nK - 1);
+      }
+      return M;
+    });
+  }
+  /* C = σ(ln-preferences): eating is preferred by `eatPref` nats, glare is disliked by `aversion` nats. */
+  const lnPrefs = (eatPref, aversion) => [0, 0, 0, eatPref, -aversion];
+  const buildC = (eatPref, aversion) => AIF.softmax(lnPrefs(eatPref, aversion));
+  /* D: the fish knows where it starts; `food` is its prior over the three patches. */
+  function buildD(loc, food) {
+    const D = new Array(nS).fill(0);
+    for (let k = 0; k < nK; k++) D[stateIndex(loc, k)] = food[k];
+    return D;
+  }
+  function build(p) {
+    return { A: buildA(p.scent), B: buildB(p.foodMove), C: buildC(p.eatPref, p.aversion), lnC: lnPrefs(p.eatPref, p.aversion) };
+  }
+  /* All action sequences of length h, first action varying slowest. */
+  function policies(h) {
+    let out = [[]];
+    for (let i = 0; i < h; i++) out = out.flatMap(p => ACTIONS.map((_, u) => p.concat(u)));
+    return out;
+  }
+  const foodMarginal = q => Array.from({ length: nK }, (_, k) => { let z = 0; for (let l = 0; l < nL; l++) z += q[stateIndex(l, k)]; return z; });
+  const locMarginal = q => Array.from({ length: nL }, (_, l) => { let z = 0; for (let k = 0; k < nK; k++) z += q[stateIndex(l, k)]; return z; });
+  /* Ambiguity of each state: the entropy of its column of A. */
+  const ambiguityByState = A => Array.from({ length: nS }, (_, s) => AIF.entropy(AIF.col(A, s)));
+  /* Index of the largest entry, taking the first of any that tie to within tol. */
+  function argmaxFirst(v, tol = 1e-9) { const m = Math.max(...v); return v.findIndex(x => x >= m - tol); }
+  /* A displaced belief for the free-energy step: Q_λ = (1 − λ)·posterior + λ·prior. */
+  const mixBelief = (post, prior, lam) => post.map((x, i) => (1 - lam) * x + lam * prior[i]);
+
+  /* A simulation: the world (true state, hidden from the fish) and the fish (beliefs), with seeded noise. */
+  function create(opts = {}) {
+    const p = Object.assign({}, DEFAULTS, opts.params || {});
+    const sim = { params: p, seed: opts.seed ?? 7 };
+    let worldRnd, actRnd;
+
+    sim.rebuild = () => { Object.assign(sim, build(p)); sim.policies = policies(p.horizon); };
+
+    /* Perception: exact Bayes for the current outcome, and its free energy. */
+    sim.perceive = () => {
+      sim.bayes = AIF.bayes(sim.prior, sim.A, sim.o);
+      sim.post = sim.bayes.posterior;
+      sim.vfe = AIF.vfe(sim.post, sim.prior, sim.A, sim.o);
+    };
+    /* Planning: G for every policy, the policy posterior and the action marginal. */
+    sim.plan = () => {
+      sim.evals = AIF.evaluatePolicies(sim.post, sim.A, sim.B, sim.C, sim.policies);
+      sim.G = sim.evals.map(e => e.G);
+      sim.qpi = AIF.policyPosterior(sim.G, { gamma: p.gamma });
+      sim.qu = ACTIONS.map((_, u) => AIF.sum(sim.qpi.filter((_, i) => sim.policies[i][0] === u)));
+      sim.best = argmaxFirst(sim.qpi);
+      sim.identityGap = Math.max(...sim.evals.map(e => Math.abs((e.risk + e.ambiguity) - (-e.epistemic - e.pragmatic))));
+    };
+    /* One-step prediction under action u: Q(s′|u) = B(u)·Q(s), Q(o′|u) = A·Q(s′|u), and its G terms. */
+    sim.predict = u => { const qs = AIF.matVec(sim.B[u], sim.post); return Object.assign({ qs }, AIF.efe(qs, sim.A, sim.C)); };
+    sim.freeEnergyOf = lam => { const q = mixBelief(sim.post, sim.prior, lam); return Object.assign({ q }, AIF.vfe(q, sim.prior, sim.A, sim.o)); };
+
+    sim.reset = (o2 = {}) => {
+      if (o2.seed !== undefined) sim.seed = o2.seed;
+      worldRnd = AIF.rng(sim.seed); actRnd = AIF.rng(sim.seed + 1013);
+      sim.rebuild();
+      const loc = o2.loc ?? 0;
+      const food = o2.food ?? AIF.sample([1 / 3, 1 / 3, 1 / 3], worldRnd);
+      sim.foodPrior = o2.foodPrior ?? [1 / 3, 1 / 3, 1 / 3];
+      sim.D = buildD(loc, sim.foodPrior);
+      sim.t = 0; sim.sTrue = stateIndex(loc, food); sim.eats = 0; sim.lastAction = null; sim.foodMoved = false;
+      sim.prior = sim.D.slice();
+      sim.o = AIF.sample(AIF.col(sim.A, sim.sTrue), worldRnd);
+      if (sim.o === 3) sim.eats++;
+      sim.obsLog = [sim.o]; sim.actLog = [];
+      sim.perceive(); sim.plan();
+      sim.history = [snapshot()];
+      return sim;
+    };
+    function snapshot() {
+      return { t: sim.t, loc: locOf(sim.sTrue), food: foodOf(sim.sTrue), o: sim.o, F: sim.vfe.F, surprise: sim.bayes.surprise,
+        Gbest: sim.G[sim.best], Hfood: AIF.entropy(foodMarginal(sim.post)), pTrue: sim.post[sim.sTrue], eats: sim.eats, u: null };
+    }
+    /* Choose an action from Q(u): the most probable (first of any ties), or a sample. */
+    sim.choose = () => (p.mode === 'sample' ? AIF.sample(sim.qu, actRnd) : argmaxFirst(sim.qu));
+    /* Act: the world moves on, returns a new outcome, and the fish updates. Closes the loop. */
+    sim.act = u => {
+      if (u === undefined || u === null) u = sim.choose();
+      sim.history[sim.history.length - 1].u = u;
+      const before = foodOf(sim.sTrue);
+      sim.sTrue = AIF.sample(AIF.col(sim.B[u], sim.sTrue), worldRnd);
+      sim.foodMoved = foodOf(sim.sTrue) !== before;
+      sim.prior = AIF.matVec(sim.B[u], sim.post);
+      sim.o = AIF.sample(AIF.col(sim.A, sim.sTrue), worldRnd);
+      sim.t++; sim.lastAction = u; sim.actLog.push(u); sim.obsLog.push(sim.o);
+      if (sim.o === 3) sim.eats++;
+      sim.perceive(); sim.plan();
+      sim.history.push(snapshot());
+      if (sim.history.length > 400) sim.history.shift();
+      return u;
+    };
+    /* Change a setting without resetting the world: the matrices are rebuilt and the current moment is re-inferred. */
+    sim.set = (name, value) => {
+      p[name] = value; sim.rebuild();
+      if (sim.prior) { sim.perceive(); sim.plan(); }
+    };
+    return sim.reset(opts);
+  }
+
+  return { ZONES, OUTCOMES, ACTIONS, nL, nK, nS, nO, PATCH_ZONE, EXPOSED, MURKY, SCENT, P_EAT, P_GLARE, MURK, DEFAULTS,
+    stateIndex, locOf, foodOf, ringDist, move, buildA, buildB, buildC, buildD, lnPrefs, build, policies,
+    foodMarginal, locMarginal, ambiguityByState, argmaxFirst, mixBelief, create, AIF };
+})();
+if (typeof window !== 'undefined') window.MODEL = MODEL;
+if (typeof module !== 'undefined') module.exports = MODEL;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. All numbers shown come from window.MODEL. */
+(() => {
+'use strict';
+const M = window.MODEL, AIF = M.AIF;
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sim = M.create({ seed: 11 });
+const ui = { step: 1, lastStep: 1, running: false, lam: 0, bShown: 0, sel: null, gView: 'ra', speed: 0.6, seen: new Set([1]), tip: '' };
+const drawn = {};                       // strings last written on the figure, kept so they can be checked against the model
+const TITLES = ['', 'The generative model', 'An observation arrives', 'Variational free energy', 'Prediction', 'Preferences',
+  'Policies and counterfactuals', 'Expected free energy', 'Selection and action', 'Free play'];
+const OUT_SHORT = ['none', 'faint', 'strong', 'eat', 'glare'];
+const ACT_GLYPH = ['•', '↻', '↺'];
+const fx = (x, d) => (Number.isFinite(x) ? (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d) : '∞');   /* no “−0.000” */
+const f3 = x => fx(x, 3), f2 = x => fx(x, 2);
+const zoneName = l => M.ZONES[l].name;
+const stateName = s => zoneName(M.locOf(s)) + ', food at Patch ' + (M.foodOf(s) + 1);
+const polName = p => p.map(u => M.ACTIONS[u]).join(', ');
+const polGlyph = p => p.map(u => ACT_GLYPH[u]).join(' ');
+const selIdx = () => (ui.sel === null || ui.sel >= sim.policies.length ? sim.best : ui.sel);
+const order = () => sim.G.map((_, i) => i).sort((a, b) => sim.G[a] - sim.G[b] || a - b);
+
+/* ════════════════════════ The stage: a pond seen from above ════════════════════════ */
+const view = $('view'), c = view.getContext('2d');
+const CX = 640, CY = 378, AX = 598, AY = 336, RX = 405, RY = 212;
+const zoneAngle = l => Math.PI + l * Math.PI / 3;
+const ringPt = th => [CX + RX * Math.cos(th), CY + RY * Math.sin(th)];
+const zonePt = l => ringPt(zoneAngle(l));
+const outward = (l, d) => { const [x, y] = zonePt(l); const vx = x - CX, vy = y - CY, n = Math.hypot(vx, vy); return [x + vx / n * d, y + vy / n * d]; };
+const pondPt = (th, k = 1) => { const w = 1 + 0.02 * Math.sin(3 * th + 0.6) + 0.014 * Math.cos(5 * th + 1.1); return [CX + AX * k * w * Math.cos(th), CY + AY * k * w * Math.sin(th)]; };
+function pondPath(x, k = 1) { x.beginPath(); for (let i = 0; i <= 140; i++) { const p = pondPt(i / 140 * TAU, k); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); } x.closePath(); }
+const deco = AIF.rng(4242);              // decoration only: pebbles, pads, reeds. Never used by the model.
+const rr = (a, b) => a + (b - a) * deco();
+
+/* fixed scenery */
+const pads = [], reeds = [], pebbles = [], glints = [], worms = [];
+(function scenery() {
+  const padSpots = [[2, -70, -52, 46], [2, 62, -70, 38], [2, 96, 16, 30], [3, 92, -64, 44], [3, 110, 34, 36], [3, 40, 92, 28], [4, 86, 50, 46], [4, -52, 84, 36], [4, 128, -18, 28], [0, 96, 108, 30], [1, 150, -30, 24]];
+  for (const [z, dx, dy, r] of padSpots) { const [x, y] = zonePt(z); pads.push({ x: x + dx, y: y + dy, r, rot: rr(0, TAU), flower: false, tone: rr(0, 1) }); }
+  pads[0].flower = true; pads[6].flower = true; pads[3].flower = true;
+  for (let i = 0; i < 26; i++) {
+    const th = Math.PI + rr(-0.62, 0.62), b = pondPt(th, rr(0.9, 1.03)), n = 5 + Math.floor(rr(0, 5));
+    for (let j = 0; j < n; j++) { const a = rr(-1.0, 1.0) + (th - Math.PI) * 0.6, len = rr(40, 112); reeds.push({ x: b[0] + rr(-10, 10), y: b[1] + rr(-10, 10), a, len, w: rr(3.5, 6.5), bend: rr(-0.35, 0.35), tone: rr(0, 1), head: deco() < 0.22 }); }
+  }
+  const tones = ['#a59b85', '#8f8a7c', '#c9c2ae', '#e3ddcc', '#7d776a', '#b3a892', '#9aa39a', '#bcae96'];
+  for (let i = 0; i < 1700; i++) { const th = rr(0, TAU), k = Math.sqrt(rr(0, 1)) * 0.99, p = pondPt(th, k); pebbles.push({ x: p[0], y: p[1], r: 2 + Math.pow(deco(), 2.2) * 11, e: rr(0.6, 1), rot: rr(0, 3.14), col: tones[Math.floor(rr(0, tones.length))] }); }
+  for (let i = 0; i < 16; i++) { const p = zonePt(1); glints.push({ x: p[0] + rr(-150, 150), y: p[1] + rr(-90, 70), ph: rr(0, TAU), s: rr(0.6, 1.4) }); }
+  for (let i = 0; i < 17; i++) { const a = rr(0, TAU), d = Math.sqrt(deco()) * 30; worms.push({ x: Math.cos(a) * d, y: Math.sin(a) * d * 0.8, a: rr(0, TAU), len: rr(9, 16), ph: rr(0, TAU) }); }
+})();
+
+let bottom = null, top = null, caust = null, SC = 1, cssW = 0, quality = 1;
+function makeCaustics() {
+  const n = 192, pts = [], cv = document.createElement('canvas'); cv.width = cv.height = n;
+  for (let i = 0; i < 20; i++) pts.push([rr(0, n), rr(0, n)]);
+  const x = cv.getContext('2d'), im = x.createImageData(n, n), d = im.data;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    let f1 = 1e9, f2b = 1e9;
+    for (const p of pts) { let dx = Math.abs(i - p[0]), dy = Math.abs(j - p[1]); if (dx > n / 2) dx = n - dx; if (dy > n / 2) dy = n - dy; const q = dx * dx + dy * dy; if (q < f1) { f2b = f1; f1 = q; } else if (q < f2b) f2b = q; }
+    const v = Math.exp(-(Math.sqrt(f2b) - Math.sqrt(f1)) * 0.5), k = (j * n + i) * 4;
+    d[k] = 255; d[k + 1] = 252; d[k + 2] = 232; d[k + 3] = Math.round(255 * Math.min(1, v * v));
+  }
+  x.putImageData(im, 0, 0); return cv;
+}
+function padShape(x, p) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, p.r, 0.17, TAU - 0.17); x.closePath(); }
+function reedShape(x, r, ox, oy) {
+  const ex = r.x + Math.cos(r.a) * r.len, ey = r.y + Math.sin(r.a) * r.len, mx = (r.x + ex) / 2 - Math.sin(r.a) * r.len * r.bend, my = (r.y + ey) / 2 + Math.cos(r.a) * r.len * r.bend;
+  const nx = -Math.sin(r.a) * r.w / 2, ny = Math.cos(r.a) * r.w / 2;
+  x.beginPath(); x.moveTo(r.x + nx + ox, r.y + ny + oy); x.quadraticCurveTo(mx + nx * 0.7 + ox, my + ny * 0.7 + oy, ex + ox, ey + oy); x.quadraticCurveTo(mx - nx * 0.7 + ox, my - ny * 0.7 + oy, r.x - nx + ox, r.y - ny + oy); x.closePath();
+  return [ex, ey];
+}
+function buildLayers() {
+  const W = view.width, H = view.height;
+  bottom = document.createElement('canvas'); bottom.width = W; bottom.height = H;
+  top = document.createElement('canvas'); top.width = W; top.height = H;
+  const b = bottom.getContext('2d'), t = top.getContext('2d');
+  b.setTransform(SC, 0, 0, SC, 0, 0); t.setTransform(SC, 0, 0, SC, 0, 0);
+  /* bank */
+  b.fillStyle = '#151a13'; b.fillRect(0, 0, 1280, 800);
+  const d2 = AIF.rng(99);
+  for (let i = 0; i < 2400; i++) { const x = d2() * 1280, y = d2() * 800, a = d2() * TAU, l = 4 + d2() * 9; b.strokeStyle = `hsl(${88 + d2() * 30},${22 + d2() * 16}%,${10 + d2() * 11}%)`; b.lineWidth = 1.4; b.beginPath(); b.moveTo(x, y); b.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); b.stroke(); }
+  /* bed */
+  b.save(); pondPath(b); b.clip();
+  b.fillStyle = '#cfc4a4'; b.fillRect(0, 0, 1280, 800);
+  for (const p of pebbles) {
+    b.save(); b.translate(p.x, p.y); b.rotate(p.rot);
+    b.fillStyle = 'rgba(40,36,26,.28)'; b.beginPath(); b.ellipse(1.6, 2.2, p.r, p.r * p.e, 0, 0, TAU); b.fill();
+    b.fillStyle = p.col; b.beginPath(); b.ellipse(0, 0, p.r, p.r * p.e, 0, 0, TAU); b.fill();
+    if (p.r > 5) { b.fillStyle = 'rgba(255,255,255,.22)'; b.beginPath(); b.ellipse(-p.r * 0.25, -p.r * 0.3 * p.e, p.r * 0.45, p.r * 0.3 * p.e, 0, 0, TAU); b.fill(); }
+    b.restore();
+  }
+  /* depth: deeper and greener towards the middle */
+  b.save(); b.translate(CX, CY); b.scale(1, AY / AX);
+  let gr = b.createRadialGradient(0, 0, 40, 0, 0, AX * 1.02);
+  gr.addColorStop(0, 'rgba(14,66,78,.80)'); gr.addColorStop(0.45, 'rgba(30,96,100,.62)'); gr.addColorStop(0.8, 'rgba(66,132,124,.40)'); gr.addColorStop(1, 'rgba(120,170,150,.20)');
+  b.fillStyle = gr; b.fillRect(-AX * 1.1, -AX * 1.1, AX * 2.2, AX * 2.2); b.restore();
+  /* the exposed shallows: a pale sandbar close under the surface */
+  const sh = outward(1, 70);
+  gr = b.createRadialGradient(sh[0], sh[1], 20, sh[0], sh[1], 250);
+  gr.addColorStop(0, 'rgba(246,236,202,.88)'); gr.addColorStop(0.55, 'rgba(240,228,190,.5)'); gr.addColorStop(1, 'rgba(240,228,190,0)');
+  b.fillStyle = gr; b.fillRect(0, 0, 1280, 800);
+  /* the silted corner */
+  const si = zonePt(5);
+  for (const [dx, dy, r, a] of [[-40, 60, 250, 0.9], [-150, 20, 200, 0.85], [60, 110, 190, 0.8], [-90, 120, 220, 0.9], [20, -10, 150, 0.55], [-170, -60, 140, 0.5], [130, 60, 120, 0.4]]) {
+    gr = b.createRadialGradient(si[0] + dx, si[1] + dy, 10, si[0] + dx, si[1] + dy, r);
+    gr.addColorStop(0, `rgba(86,72,46,${a})`); gr.addColorStop(0.6, `rgba(92,80,52,${a * 0.6})`); gr.addColorStop(1, 'rgba(96,84,56,0)');
+    b.fillStyle = gr; b.fillRect(0, 0, 1280, 800);
+  }
+  /* shadows on the bed */
+  b.fillStyle = 'rgba(8,26,28,.24)';
+  for (const p of pads) { b.beginPath(); b.ellipse(p.x + 15, p.y + 20, p.r * 1.02, p.r * 1.02, 0, 0, TAU); b.fill(); }
+  b.fillStyle = 'rgba(8,26,28,.16)';
+  for (const r of reeds) { reedShape(b, r, 10, 15); b.fill(); }
+  /* shade under the bank */
+  pondPath(b); b.strokeStyle = 'rgba(6,14,10,.30)'; b.lineWidth = 70; b.stroke(); b.lineWidth = 30; b.stroke(); b.lineWidth = 12; b.stroke();
+  b.restore();
+  pondPath(b); b.strokeStyle = 'rgba(214,222,190,.22)'; b.lineWidth = 2.5; b.stroke();
+  /* surface layer: pads, flowers, reeds */
+  for (const p of pads) {
+    t.save(); t.translate(p.x, p.y); t.rotate(p.rot); padShape(t, p);
+    const g2 = t.createRadialGradient(-p.r * 0.3, -p.r * 0.3, p.r * 0.1, 0, 0, p.r);
+    g2.addColorStop(0, p.tone > 0.5 ? '#86b45e' : '#7aa858'); g2.addColorStop(0.7, '#4b8443'); g2.addColorStop(1, '#2f6534');
+    t.fillStyle = g2; t.fill(); t.strokeStyle = 'rgba(18,48,24,.7)'; t.lineWidth = 1.3; t.stroke();
+    t.strokeStyle = 'rgba(200,226,160,.26)'; t.lineWidth = 1;
+    for (let i = 0; i < 12; i++) { const a = 0.3 + i * (TAU - 0.6) / 11; t.beginPath(); t.moveTo(0, 0); t.lineTo(Math.cos(a) * p.r * 0.93, Math.sin(a) * p.r * 0.93); t.stroke(); }
+    t.strokeStyle = 'rgba(255,255,255,.2)'; t.lineWidth = 2; t.beginPath(); t.arc(0, 0, p.r * 0.86, 3.4, 4.6); t.stroke();
+    t.restore();
+    if (p.flower) {
+      const fx = p.x + p.r * 0.75, fy = p.y - p.r * 0.5;
+      for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 9; i++) { const a = i * TAU / 9 + ring * 0.35, R = ring ? 9 : 15; t.save(); t.translate(fx, fy); t.rotate(a); t.fillStyle = ring ? '#fff6f2' : '#f3d9dc'; t.strokeStyle = 'rgba(150,90,100,.35)'; t.lineWidth = 0.6; t.beginPath(); t.ellipse(R * 0.62, 0, R * 0.62, R * 0.27, 0, 0, TAU); t.fill(); t.stroke(); t.restore(); }
+      t.fillStyle = '#e2b53a'; t.beginPath(); t.arc(fx, fy, 3.6, 0, TAU); t.fill();
+    }
+  }
+  for (const r of reeds) {
+    const tip = reedShape(t, r, 0, 0);
+    const g3 = t.createLinearGradient(r.x, r.y, tip[0], tip[1]);
+    g3.addColorStop(0, r.tone > 0.5 ? '#34502a' : '#2c4526'); g3.addColorStop(1, r.tone > 0.5 ? '#9aa85e' : '#7f9450');
+    t.fillStyle = g3; t.fill(); t.strokeStyle = 'rgba(14,26,12,.45)'; t.lineWidth = 0.7; t.stroke();
+    if (r.head) { t.save(); t.translate(tip[0], tip[1]); t.rotate(r.a); t.fillStyle = '#5b4126'; t.beginPath(); t.ellipse(-9, 0, 11, 3.2, 0, 0, TAU); t.fill(); t.restore(); }
+  }
+}
+function resizeStage() {
+  const w = view.clientWidth; if (!w) return;
+  const dpr = Math.min(window.innerWidth < 700 ? 1.5 : 2, window.devicePixelRatio || 1) * quality;
+  const bw = Math.round(w * dpr); cssW = w;
+  if (view.width !== bw || !bottom) { view.width = bw; view.height = Math.round(bw * 0.625); SC = bw / 1280; buildLayers(); }
+}
+
+/* the fish */
+const fish = { th: zoneAngle(M.locOf(sim.sTrue)), from: 0, to: 0, t0: -1e9, dur: 0.9, head: -Math.PI / 2 + 0.25, moving: 0 };
+fish.from = fish.to = fish.th;
+const ripples = [];
+function fishTo(u) {
+  const step = [0, 1, -1][u];
+  fish.from = fish.th; fish.to = zoneAngle(M.locOf(sim.sTrue));
+  while (fish.to - fish.from > Math.PI) fish.to -= TAU; while (fish.to - fish.from < -Math.PI) fish.to += TAU;
+  fish.t0 = now(); fish.dur = Math.min(1.0, 0.75 / ui.speed);
+  if (reduce || !step) { fish.th = fish.to; fish.from = fish.to; if (reduce && step) fish.head = Math.atan2(RY * Math.cos(fish.th) * step, -RX * Math.sin(fish.th) * step); }
+}
+const now = () => performance.now() / 1000;
+const W_TAB = [0.34, 0.62, 0.82, 0.95, 1, 0.98, 0.92, 0.82, 0.69, 0.55, 0.42, 0.30, 0.21, 0.14, 0.10];
+const widthAt = u => { const f = u * (W_TAB.length - 1), i = Math.min(W_TAB.length - 2, Math.floor(f)); return W_TAB[i] + (W_TAB[i + 1] - W_TAB[i]) * (f - i); };
+function drawFish(x, y, h, T, effort) {
+  const L = 150, HW = 19, N = 22, dx = Math.cos(h), dy = Math.sin(h), nx = -dy, ny = dx;
+  const amp = 5 + 13 * effort, wf = 3.2 + 6 * effort, sp = [], lf = [], rt = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, al = (0.5 - u) * L, lat = amp * u * u * Math.sin(T * wf - u * 5.2) - amp * 0.12 * Math.sin(T * wf);
+    const px = x + dx * al + nx * lat, py = y + dy * al + ny * lat, w = HW * widthAt(u);
+    sp.push([px, py]); lf.push([px + nx * w, py + ny * w]); rt.push([px - nx * w, py - ny * w]);
+  }
+  const body = (ox, oy) => { c.beginPath(); const nose = [sp[0][0] + dx * 13, sp[0][1] + dy * 13]; c.moveTo(rt[0][0] + ox, rt[0][1] + oy); c.quadraticCurveTo(nose[0] - nx * 5 + ox, nose[1] - ny * 5 + oy, nose[0] + ox, nose[1] + oy); c.quadraticCurveTo(nose[0] + nx * 5 + ox, nose[1] + ny * 5 + oy, lf[0][0] + ox, lf[0][1] + oy); for (const p of lf) c.lineTo(p[0] + ox, p[1] + oy); for (let i = N; i >= 0; i--) c.lineTo(rt[i][0] + ox, rt[i][1] + oy); c.closePath(); };
+  const tb = sp[N], tsw = amp * 1.5 * Math.sin(T * wf - 6.2);
+  const tail = (ox, oy) => { c.beginPath(); c.moveTo(tb[0] + nx * 2.5 + ox, tb[1] + ny * 2.5 + oy); c.quadraticCurveTo(tb[0] - dx * 18 + nx * (14 + tsw) + ox, tb[1] - dy * 18 + ny * (14 + tsw) + oy, tb[0] - dx * 40 + nx * (21 + tsw) + ox, tb[1] - dy * 40 + ny * (21 + tsw) + oy); c.quadraticCurveTo(tb[0] - dx * 24 + nx * tsw + ox, tb[1] - dy * 24 + ny * tsw + oy, tb[0] - dx * 40 + nx * (-21 + tsw) + ox, tb[1] - dy * 40 + ny * (-21 + tsw) + oy); c.quadraticCurveTo(tb[0] - dx * 18 + nx * (-14 + tsw) + ox, tb[1] - dy * 18 + ny * (-14 + tsw) + oy, tb[0] - nx * 2.5 + ox, tb[1] - ny * 2.5 + oy); c.closePath(); };
+  /* shadow on the bed */
+  c.fillStyle = 'rgba(6,24,26,.26)'; body(15, 20); c.fill(); tail(15, 20); c.fill();
+  /* pectoral fins */
+  const pf = sp[5], flap = 0.25 * Math.sin(T * (2.2 + 4 * effort));
+  for (const s of [1, -1]) { c.save(); c.translate(pf[0] + nx * s * HW * 0.85, pf[1] + ny * s * HW * 0.85); c.rotate(h + s * (2.25 + flap)); c.fillStyle = 'rgba(176,170,120,.55)'; c.strokeStyle = 'rgba(60,62,40,.5)'; c.lineWidth = 0.8; c.beginPath(); c.ellipse(13, 0, 15, 6, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+  /* tail fin */
+  c.fillStyle = 'rgba(112,108,70,.82)'; c.strokeStyle = 'rgba(40,44,28,.6)'; c.lineWidth = 0.9; tail(0, 0); c.fill(); c.stroke();
+  /* body: pale flanks, dark olive back, faint bars */
+  body(0, 0); c.fillStyle = '#a9a674'; c.fill();
+  c.save(); body(0, 0); c.clip();
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = 'rgba(66,78,42,.72)'; c.lineWidth = HW * 1.15; c.beginPath(); sp.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0] + dx * 9, p[1] + dy * 9))); c.stroke();
+  c.strokeStyle = 'rgba(30,38,22,.7)'; c.lineWidth = HW * 0.5; c.stroke();
+  c.strokeStyle = 'rgba(24,30,18,.30)'; c.lineWidth = 3.4;
+  for (const i of [6, 8, 10, 12, 14, 16]) { const w = HW * widthAt(i / N) * 0.95; c.beginPath(); c.moveTo(sp[i][0] + nx * w, sp[i][1] + ny * w); c.lineTo(sp[i][0] - nx * w, sp[i][1] - ny * w); c.stroke(); }
+  c.restore();
+  body(0, 0); c.strokeStyle = 'rgba(28,32,20,.75)'; c.lineWidth = 1.1; c.stroke();
+  /* dorsal fin, seen edge-on */
+  c.strokeStyle = 'rgba(20,24,14,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(sp[7][0], sp[7][1]); for (let i = 8; i <= 13; i++) c.lineTo(sp[i][0], sp[i][1]); c.stroke();
+  /* eyes */
+  for (const s of [1, -1]) { const ex = sp[1][0] + dx * 2 + nx * s * HW * 0.58, ey = sp[1][1] + dy * 2 + ny * s * HW * 0.58; c.fillStyle = '#0d0f0a'; c.beginPath(); c.arc(ex, ey, 3.1, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(ex - 0.9, ey - 1, 0.9, 0, TAU); c.fill(); }
+}
+function drawFood(x, y, T) {
+  c.save(); c.translate(x, y);
+  c.fillStyle = 'rgba(6,24,26,.2)'; c.beginPath(); c.ellipse(10, 14, 40, 30, 0, 0, TAU); c.fill();
+  c.lineCap = 'round';
+  for (const w of worms) {
+    const a = w.a + 0.35 * Math.sin(T * 1.7 + w.ph), bx = Math.cos(a) * w.len / 2, by = Math.sin(a) * w.len / 2, k = 4 * Math.sin(T * 2.3 + w.ph);
+    c.strokeStyle = 'rgba(70,14,10,.5)'; c.lineWidth = 4.6; c.beginPath(); c.moveTo(w.x - bx, w.y - by); c.quadraticCurveTo(w.x - by * 0.3 + k * 0.4, w.y + bx * 0.3 + k * 0.4, w.x + bx, w.y + by); c.stroke();
+    c.strokeStyle = '#c8452f'; c.lineWidth = 3.1; c.stroke();
+    c.strokeStyle = 'rgba(255,190,160,.55)'; c.lineWidth = 1; c.stroke();
+  }
+  c.restore();
+}
+function label(s, x, y, size, o = {}) {
+  c.font = `${o.weight || 600} ${size}px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif`;
+  c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+  if (o.chip) { const w = c.measureText(s).width + size * 0.9, h = size * 1.55; c.fillStyle = o.chip; c.fillRect(x - w / 2, y - h / 2, w, h); if (o.edge) { c.strokeStyle = o.edge; c.lineWidth = 1.5; c.strokeRect(x - w / 2, y - h / 2, w, h); } }
+  else { c.lineJoin = 'round'; c.strokeStyle = 'rgba(6,14,14,.72)'; c.lineWidth = size * 0.26; c.strokeText(s, x, y); }
+  c.fillStyle = o.color || '#f1eee9'; c.fillText(s, x, y);
+}
+const foodPos = k => outward(M.PATCH_ZONE[k], 78);
+function drawStage(T) {
+  if (!bottom) return;
+  const k = cssW / 1280, LS = Math.max(20, 11 / k), post = M.foodMarginal(sim.post);
+  c.setTransform(SC, 0, 0, SC, 0, 0);
+  c.drawImage(bottom, 0, 0, 1280, 800);
+  /* caustics: two drifting layers of light on the bed */
+  c.save(); pondPath(c, 0.985); c.clip();
+  c.globalCompositeOperation = 'lighter';
+  const layers = quality < 1 ? [[380, 9, 5, 0.12]] : [[380, 9, 5, 0.10], [270, -7, 6, 0.07]];
+  for (const [sz, vx, vy, al] of layers) { c.globalAlpha = al; const ox = ((T * vx) % sz + sz) % sz - sz, oy = ((T * vy) % sz + sz) % sz - sz; for (let x = ox; x < 1280; x += sz) for (let y = oy; y < 800; y += sz) c.drawImage(caust, x, y, sz, sz); }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  /* belief about the food: a blue glow whose strength is the posterior probability */
+  for (let i = 0; i < M.nK; i++) {
+    const [x, y] = foodPos(i), p = post[i]; if (p < 0.004) continue;
+    const g = c.createRadialGradient(x, y, 8, x, y, 150);
+    g.addColorStop(0, `rgba(96,170,255,${0.86 * p})`); g.addColorStop(0.5, `rgba(70,140,250,${0.5 * p})`); g.addColorStop(1, 'rgba(60,130,250,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, 150, 0, TAU); c.fill();
+    c.strokeStyle = `rgba(170,210,255,${0.25 + 0.6 * p})`; c.lineWidth = 1.5 + 2.5 * p; c.beginPath(); c.arc(x, y, 62, 0, TAU); c.stroke();
+  }
+  /* the food, where it really is */
+  const fp = foodPos(M.foodOf(sim.sTrue)); drawFood(fp[0], fp[1], T);
+  /* the fish */
+  const tn = now(); let effort = 0.12;
+  if (fish.th !== fish.to || fish.from !== fish.to) {
+    const u = Math.min(1, (tn - fish.t0) / fish.dur), e = u * u * (3 - 2 * u); fish.th = fish.from + (fish.to - fish.from) * e;
+    const dir = Math.sign(fish.to - fish.from) || 1; fish.head = Math.atan2(RY * Math.cos(fish.th) * dir, -RX * Math.sin(fish.th) * dir);
+    effort = 0.2 + 0.8 * Math.sin(Math.PI * u); if (u >= 1) { fish.th = fish.from = fish.to; }
+  }
+  const [fx0, fy0] = ringPt(fish.th), fx = fx0 + 3 * Math.sin(T * 0.7), fy = fy0 + 2.5 * Math.cos(T * 0.9);
+  c.save(); c.translate(fx, fy); c.scale(1.25, 1.25); drawFish(0, 0, fish.head + 0.05 * Math.sin(T * 0.6), T, effort); c.restore();
+  /* silt hanging in the water over the murky corner */
+  const si = zonePt(5);
+  for (const [dx, dy, r, ph] of [[-20, 10, 150, 0], [50, 50, 120, 2], [-90, 60, 130, 4]]) {
+    const x = si[0] + dx + 14 * Math.sin(T * 0.21 + ph), y = si[1] + dy + 10 * Math.cos(T * 0.17 + ph), g = c.createRadialGradient(x, y, 5, x, y, r);
+    g.addColorStop(0, 'rgba(98,84,54,.50)'); g.addColorStop(1, 'rgba(98,84,54,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+  }
+  /* glints on the shallows */
+  for (const q of glints) { const a = Math.max(0, Math.sin(T * 1.3 * q.s + q.ph)); if (a < 0.5) continue; const s = (a - 0.5) * 2; c.strokeStyle = `rgba(255,255,240,${0.75 * s})`; c.lineWidth = 1.6; c.beginPath(); c.moveTo(q.x - 9 * s, q.y); c.lineTo(q.x + 9 * s, q.y); c.moveTo(q.x, q.y - 5 * s); c.lineTo(q.x, q.y + 5 * s); c.stroke(); }
+  c.restore();
+  c.drawImage(top, 0, 0, 1280, 800);
+  /* ripples on the surface */
+  c.save(); pondPath(c, 0.99); c.clip();
+  for (let i = ripples.length - 1; i >= 0; i--) { const r = ripples[i], a = (T - r.t) / r.life; if (a > 1) { ripples.splice(i, 1); continue; } if (a < 0) continue;
+    for (const o of [0, 0.22]) { const q = a - o; if (q <= 0) continue; c.strokeStyle = `rgba(240,250,250,${0.34 * (1 - q) * (1 - q)})`; c.lineWidth = 1.6; c.beginPath(); c.ellipse(r.x, r.y, r.size * q, r.size * q * 0.92, 0, 0, TAU); c.stroke(); } }
+  c.restore();
+  c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1.5; c.setLineDash([2, 10]); c.beginPath(); c.ellipse(CX, CY, RX, RY, 0, 0, TAU); c.stroke(); c.setLineDash([]);
+  overlays(LS);
+  /* direct labels */
+  const lab = [[0, 0, -124], [1, -10, -96], [2, 30, -130], [3, 60, -152], [4, 30, 146], [5, -30, 128]];
+  for (const [l, dx, dy] of lab) { const p = zonePt(l); let x = p[0] + dx, y = p[1] + dy; x = Math.max(LS * 3.2, Math.min(1280 - LS * 3.2, x)); y = Math.max(LS * 0.9, Math.min(800 - LS * 3.6, y));
+    label(M.ZONES[l].name.toUpperCase(), x, y, LS * 0.86, { weight: 600 });
+    const kk = M.PATCH_ZONE.indexOf(l); if (kk >= 0) label('Q ' + f2(post[kk]), x, y + LS * 1.25, LS * 0.92, { color: '#bfe0ff', weight: 600 }); }
+  const cvx = CX - fx0, cvy = CY - fy0, cn = Math.hypot(cvx, cvy) || 1, cd = 96 + LS * 1.2 + Math.abs(cvx / cn) * LS * 3;
+  label('senses: ' + M.OUTCOMES[sim.o], fx0 + cvx / cn * cd, fy0 + cvy / cn * (96 + LS), LS * 0.9, { chip: 'rgba(10,26,20,.82)', edge: 'rgba(140,214,180,.85)', color: '#c9f0dc', weight: 600 });
+}
+function arcPath(a0, a1) { c.beginPath(); const n = 24; for (let i = 0; i <= n; i++) { const p = ringPt(a0 + (a1 - a0) * i / n); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } }
+function overlays(LS) {
+  const loc = M.locOf(sim.sTrue);
+  if (ui.step === 4) {
+    for (const u of [1, 2]) { const s = u === 1 ? 1 : -1, a0 = zoneAngle(loc) + s * 0.24, a1 = zoneAngle(loc) + s * 0.82;
+      c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 3; c.setLineDash([9, 8]); arcPath(a0, a1); c.stroke(); c.setLineDash([]);
+      const p = ringPt(a1), q = ringPt(a1 - s * 0.05), an = Math.atan2(p[1] - q[1], p[0] - q[0]); c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.moveTo(p[0] + Math.cos(an) * 16, p[1] + Math.sin(an) * 16); c.lineTo(p[0] + Math.cos(an + 2.4) * 13, p[1] + Math.sin(an + 2.4) * 13); c.lineTo(p[0] + Math.cos(an - 2.4) * 13, p[1] + Math.sin(an - 2.4) * 13); c.fill();
+      const m = ringPt((a0 + a1) / 2), vx = m[0] - CX, vy = m[1] - CY, n = Math.hypot(vx, vy); label(M.ACTIONS[u], m[0] - vx / n * LS * 1.6, m[1] - vy / n * LS * 1.6, LS * 0.8, { weight: 500 }); }
+  }
+  if (ui.step === 6 || ui.step === 7) {
+    const pol = sim.policies[selIdx()]; let l = loc, a = zoneAngle(loc); const visits = {};
+    c.strokeStyle = 'rgba(255,214,120,.95)'; c.lineWidth = 4; c.setLineDash([3, 9]); c.lineCap = 'round';
+    pol.forEach((u, i) => { const s = [0, 1, -1][u]; if (s) { arcPath(a, a + s * Math.PI / 3); c.stroke(); a += s * Math.PI / 3; l = M.move(l, u); } (visits[l] = visits[l] || { a, n: [] }).n.push(i + 1); });
+    c.setLineDash([]); c.lineCap = 'butt';
+    for (const v of Object.values(visits)) { const p = ringPt(v.a), vx = p[0] - CX, vy = p[1] - CY, n = Math.hypot(vx, vy); label('τ ' + v.n.join(','), p[0] - vx / n * LS * 2.6, p[1] - vy / n * LS * 2.6, LS * 0.82, { chip: 'rgba(40,30,6,.85)', edge: 'rgba(255,214,120,.9)', color: '#ffe6ad' }); }
+  }
+}
+
+/* ════════════════════════ The figure beside the stage ════════════════════════ */
+const fig = $('fig'); let g = null, FW = 0; const col = {}; const hits = [];
+const SANS = (px, w = 500) => `${w} ${px}px ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif`;
+const MONO = (px, w = 500) => `${w} ${px}px ui-monospace,'SF Mono',Menlo,Consolas,monospace`;
+function readColours() { const cs = getComputedStyle(document.documentElement); for (const k of ['paper', 'wash', 'card', 'ink', 'text', 'soft', 'faint', 'line', 'accent', 'gold', 'blue', 'green', 'violet']) col[k] = cs.getPropertyValue('--' + k).trim(); }
+function setupFig(h) {
+  const w = fig.clientWidth || 360, dpr = Math.min(2, window.devicePixelRatio || 1);
+  fig.style.height = h + 'px'; fig.width = Math.round(w * dpr); fig.height = Math.round(h * dpr);
+  g = fig.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); FW = w; hits.length = 0;
+}
+function txt(s, x, y, o = {}) { g.font = o.font || SANS(11); g.fillStyle = o.color || col.soft; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic'; g.fillText(s, x, y); }
+function hline(x0, x1, y, color = col.line) { g.strokeStyle = color; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, Math.round(y) + 0.5); g.lineTo(x1, Math.round(y) + 0.5); g.stroke(); }
+/* vertical bars on a 0..max scale, value printed above each */
+function vbars(x, y, w, h, vals, color, o = {}) {
+  const n = vals.length, max = o.max || 1, slot = w / n, bw = Math.min(o.bw || 34, slot * 0.62);
+  hline(x, x + w, y + h, col.faint);
+  vals.forEach((v, i) => {
+    const cx = x + slot * (i + 0.5), bh = Math.max(0, Math.min(1, v / max)) * h;
+    if (o.ghost) { const gh = Math.min(1, o.ghost[i] / max) * h; g.strokeStyle = o.ghostColor || col.gold; g.lineWidth = 1.5; g.strokeRect(cx - bw / 2 - 2.5, y + h - gh, bw + 5, gh); }
+    g.fillStyle = color; g.globalAlpha = o.alpha || 1; g.fillRect(cx - bw / 2, y + h - bh, bw, bh); g.globalAlpha = 1;
+    if (o.fmt !== null) txt((o.fmt || f3)(v), cx, y + h - Math.max(bh, o.ghost ? Math.min(1, o.ghost[i] / max) * h : 0) - 4, { font: MONO(o.fs || 10.5), align: 'center', color: col.text });
+    if (o.labels) txt(o.labels[i], cx, y + h + 13, { font: SANS(o.lfs || 10.5), align: 'center' });
+  });
+}
+function heat(Mx, x, y, cw, ch, color, o = {}) {
+  const R = Mx.length, C = Mx[0].length;
+  g.fillStyle = col.wash; g.fillRect(x, y, C * cw, R * ch);
+  g.fillStyle = color;
+  for (let r = 0; r < R; r++) for (let q = 0; q < C; q++) { const v = Mx[r][q]; if (v <= 0) continue; g.globalAlpha = (o.dim || 1) * (0.1 + 0.9 * Math.pow(v, 0.75)); g.fillRect(x + q * cw, y + r * ch, cw - (cw > 6 ? 1 : 0), ch - (ch > 6 ? 1 : 0)); }
+  g.globalAlpha = 1;
+  if (o.sep) { g.strokeStyle = col.card; g.lineWidth = 2; for (let k = 1; k < 3; k++) { g.beginPath(); g.moveTo(x + k * 6 * cw - 0.5, y); g.lineTo(x + k * 6 * cw - 0.5, y + R * ch); g.stroke(); if (o.sep === 2) { g.beginPath(); g.moveTo(x, y + k * 6 * ch - 0.5); g.lineTo(x + C * cw, y + k * 6 * ch - 0.5); g.stroke(); } } }
+  if (o.row !== undefined && o.row !== null) { g.strokeStyle = col.accent; g.lineWidth = 2; g.strokeRect(x - 1, y + o.row * ch - 1, C * cw + 1, ch + 1); }
+  if (o.cols) { g.strokeStyle = col.blue; g.lineWidth = 1.25; for (const q of o.cols) g.strokeRect(x + q * cw - 0.5, y - 0.5, cw, R * ch); }
+  if (o.frame) { g.strokeStyle = col.accent; g.lineWidth = 2; g.strokeRect(x - 2, y - 2, C * cw + 3, R * ch + 3); }
+}
+const support = () => sim.post.map((p, i) => (p > 1e-6 ? i : -1)).filter(i => i >= 0);
+/* A small strip of the four tables; those used by the current step are lit. */
+function strip(y, use) {
+  const dimOf = k => (use[k] ? 1 : 0.25), gap = Math.max(10, (FW - 324) / 3), bu = use.B && use.B.u !== undefined && use.B.u !== null ? use.B.u : ui.bShown;
+  const head = (s, xx, on) => txt(s, xx, y + 10, { font: SANS(10, 600), color: on ? col.ink : col.faint });
+  let x = 1; head('A', x, use.A); heat(sim.A, x, y + 16, 5, 6, col.green, { dim: dimOf('A'), row: use.A && use.A.row !== undefined ? use.A.row : null });
+  head('D', x, use.D); g.clearRect(x - 1, y, 30, 13); head('A', x, use.A);
+  txt('D', x, y + 16 + 30 + 22, { font: SANS(10, 600), color: use.D ? col.ink : col.faint }); heat([sim.D], x + 14, y + 16 + 30 + 12, 76 / 18, 12, col.gold, { dim: dimOf('D') });
+  x += 90 + gap; head('B(' + M.ACTIONS[bu] + ')', x, use.B); heat(sim.B[bu], x, y + 16, 4, 4, col.text, { dim: dimOf('B') });
+  x += 72 + gap; head('C', x, use.C); heat([sim.C], x, y + 16, 14, 14, col.gold, { dim: dimOf('C') });
+  OUT_SHORT.forEach((o, i) => txt(o[0], x + 14 * i + 7, y + 41, { font: SANS(8.5), align: 'center', color: col.faint }));
+  txt('tables in use at this step:', x, y + 64, { font: SANS(9.5), color: col.faint });
+  txt(Object.keys(use).filter(k => use[k]).join(', '), x, y + 78, { font: SANS(10.5, 600), color: col.ink });
+  hline(0, FW, y + 98);
+  return y + 98 + 18;
+}
+function fig1() {
+  const ML = 74, cell = Math.floor((FW - ML - 2) / 18), H = 284 + 25 * cell;
+  setupFig(H); const x = ML, sup = support(); let y = 12;
+  const colHead = yy => { for (let k = 0; k < 3; k++) { txt('food at Patch ' + (k + 1), x + (k * 6 + 3) * cell, yy, { font: SANS(10, 600), align: 'center', color: col.soft }); }
+    for (let s = 0; s < 18; s++) txt(M.ZONES[s % 6].short, x + (s + 0.5) * cell, yy + 13, { font: SANS(cell < 17 ? 8.5 : 9.5), align: 'center', color: col.faint }); };
+  txt('A = P(o | s)', 0, y, { font: SANS(11.5, 600), color: col.ink }); txt('outcome o in rows, state s in columns', FW, y, { font: SANS(10), align: 'right', color: col.faint });
+  y += 16; colHead(y); y += 19;
+  heat(sim.A, x, y, cell, cell, col.green, { sep: 1, row: sim.o, cols: sup });
+  M.OUTCOMES.forEach((o, r) => txt(o, x - 6, y + (r + 0.5) * cell + 3.5, { font: SANS(10, r === sim.o ? 700 : 500), align: 'right', color: r === sim.o ? col.accent : col.soft }));
+  const yA = y; hits.push({ x, y, w: 18 * cell, h: 5 * cell, tip: (px, py) => { const r = Math.floor((py - yA) / cell), s = Math.floor((px - x) / cell); return `A: P(${M.OUTCOMES[r]} | ${stateName(s)}) = ${f3(sim.A[r][s])}`; } });
+  y += 5 * cell + 6;
+  /* current belief, aligned with the columns */
+  const qh = 22; txt('Q(s)', x - 6, y + qh - 4, { font: SANS(10, 600), align: 'right', color: col.blue });
+  hline(x, x + 18 * cell, y + qh, col.faint); g.fillStyle = col.blue; sim.post.forEach((p, s) => { if (p > 0) g.fillRect(x + s * cell + 2, y + qh - p * qh, cell - 5, p * qh); });
+  hits.push({ x, y, w: 18 * cell, h: qh, tip: px => { const s = Math.floor((px - x) / cell); return `Q(${stateName(s)}) = ${f3(sim.post[s])}`; } });
+  y += qh + 8;
+  txt('D = P(s₁)', x - 6, y + cell / 2 + 3.5, { font: SANS(10, 600), align: 'right', color: col.soft }); heat([sim.D], x, y, cell, cell, col.gold, { sep: 1 });
+  hits.push({ x, y, w: 18 * cell, h: cell, tip: px => { const s = Math.floor((px - x) / cell); return `D: P(${stateName(s)}) = ${f3(sim.D[s])}`; } });
+  y += cell + 30;
+  const u = ui.bShown;
+  txt(`B(${M.ACTIONS[u]}) = P(s′ | s, u)`, 0, y, { font: SANS(11.5, 600), color: col.ink }); txt('to s′ in rows, from s in columns', FW, y, { font: SANS(10), align: 'right', color: col.faint });
+  y += 16; colHead(y); y += 19;
+  heat(sim.B[u], x, y, cell, cell, col.text, { sep: 2, cols: sup, frame: sim.lastAction === u && ui.step === 1 });
+  for (let s = 0; s < 18; s++) txt(M.ZONES[s % 6].short, x - 6, y + (s + 0.5) * cell + 3, { font: SANS(cell < 17 ? 8.5 : 9.5), align: 'right', color: col.faint });
+  for (let k = 0; k < 3; k++) { g.save(); g.translate(x - 30, y + (k * 6 + 3) * cell); g.rotate(-Math.PI / 2); txt('food at Patch ' + (k + 1), 0, 0, { font: SANS(10, 600), align: 'center', color: col.soft }); g.restore(); }
+  const yB = y; hits.push({ x, y, w: 18 * cell, h: 18 * cell, tip: (px, py) => { const r = Math.floor((py - yB) / cell), s = Math.floor((px - x) / cell); return `B(${M.ACTIONS[u]}): P(${stateName(r)} | ${stateName(s)}) = ${f3(sim.B[u][r][s])}`; } });
+  y += 18 * cell + 30;
+  txt('C = P(o), preferred outcomes', 0, y, { font: SANS(11.5, 600), color: col.ink }); txt('ln-preference → probability', FW, y, { font: SANS(10), align: 'right', color: col.faint });
+  y += 10; const bw = FW - ML - 100;
+  M.OUTCOMES.forEach((o, r) => { const yy = y + r * 17; txt(o, x - 6, yy + 11, { font: SANS(10), align: 'right' }); g.fillStyle = col.wash; g.fillRect(x, yy + 2, bw, 11); g.fillStyle = col.gold; g.fillRect(x, yy + 2, bw * sim.C[r], 11);
+    txt((sim.lnC[r] >= 0 ? '+' : '−') + Math.abs(sim.lnC[r]).toFixed(2) + ' → ' + f3(sim.C[r]), FW, yy + 11, { font: MONO(10.5), align: 'right', color: col.text }); });
+  drawn.C = sim.C.map(f3);
+  fig.setAttribute('aria-label', `The four tables of the generative model as heat maps. A has 5 outcomes by 18 states, with the row for the latest outcome, ${M.OUTCOMES[sim.o]}, outlined. B is shown for the action ${M.ACTIONS[u]}. C, the preferred outcomes: ${M.OUTCOMES.map((o, i) => o + ' ' + f3(sim.C[i])).join(', ')}. D puts one third on each food patch with the fish in the Reeds.`);
+  return ui.tip || `A: 5 outcomes × 18 states. B(u): 18 × 18 for each of 3 actions. C: 5 outcomes. D: 18 states. Every column of A and of B sums to 1. Latest outcome: <b>${M.OUTCOMES[sim.o]}</b>${sim.lastAction === null ? '' : '; latest action: <b>' + M.ACTIONS[sim.lastAction] + '</b>'}.`;
+}
+const here = () => M.locOf(sim.sTrue);
+const sliceFood = v => [0, 1, 2].map(k => v[M.stateIndex(here(), k)]);
+const PL = ['food at Patch 1', 'food at Patch 2', 'food at Patch 3'];
+function fig2() {
+  setupFig(432); let y = strip(0, { A: { row: sim.o }, D: sim.t === 0, B: sim.t > 0 ? { u: sim.lastAction } : null });
+  const ML = 104, w = FW - ML - 4, h = 58, pr = sliceFood(sim.prior), lk = [0, 1, 2].map(k => sim.A[sim.o][M.stateIndex(here(), k)]), po = sliceFood(sim.post);
+  txt(`Outcome at t = ${sim.t}: `, 0, y, { font: SANS(11.5, 600), color: col.ink }); const ow = g.measureText(`Outcome at t = ${sim.t}: `).width; txt(`${M.OUTCOMES[sim.o]}, sensed in the ${zoneName(here())}`, ow, y, { font: SANS(11.5, 600), color: col.green });
+  y += 22;
+  const rows = [['prior P(s)', sim.t === 0 ? 'from D' : 'B(u) · last Q', pr, col.gold], ['likelihood', 'P(o | s), row of A', lk, col.green], ['posterior Q(s)', '∝ prior × likelihood', po, col.blue]];
+  rows.forEach(([a, b, v, cc], i) => { const yy = y + i * (h + 34); txt(a, 0, yy + h - 18, { font: SANS(11, 600), color: cc }); txt(b, 0, yy + h - 4, { font: SANS(9.5), color: col.faint });
+    vbars(ML, yy, w, h, v, cc, { labels: i === 2 ? PL : null }); if (i < 2) txt(i ? '∝' : '×', 8, yy + h + 20, { font: SANS(15), color: col.soft, align: 'center' }); });
+  drawn.prior = pr.map(f3); drawn.lik = lk.map(f3); drawn.post = po.map(f3);
+  const k = M.argmaxFirst(po);
+  fig.setAttribute('aria-label', `Bayes' rule as three rows of bars over the three food patches. Prior ${pr.map(f3).join(', ')}. Likelihood of ${M.OUTCOMES[sim.o]} ${lk.map(f3).join(', ')}. Posterior ${po.map(f3).join(', ')}.`);
+  return `Q(food at Patch ${k + 1}) = P(o|s) · P(s) / P(o) = <b>${f3(lk[k])} × ${f3(pr[k])} / ${f3(sim.bayes.evidence)} = ${f3(po[k])}</b><br>P(o) = ${lk.map((l, i) => f3(l) + '·' + f3(pr[i])).join(' + ')} = ${f3(sim.bayes.evidence)} · surprise −ln P(o) = <b>${f3(sim.bayes.surprise)}</b> nats`;
+}
+function fig3() {
+  setupFig(352); let y = strip(0, { A: { row: sim.o } });
+  const fe = sim.freeEnergyOf(ui.lam), q = sliceFood(fe.q), po = sliceFood(sim.post), ML = 104, w = FW - ML - 4;
+  txt('belief Q(s)', 0, y + 34, { font: SANS(11, 600), color: col.blue }); txt('outline: exact posterior', 0, y + 48, { font: SANS(9.5), color: col.faint });
+  vbars(ML, y, w, 62, q, col.blue, { labels: PL, ghost: po, ghostColor: col.blue });
+  y += 62 + 40;
+  const ends = [0, 0.25, 0.5, 0.75, 1].map(l => sim.freeEnergyOf(l).F).filter(Number.isFinite), fmax = Math.max(0.6, ...ends, fe.surprise) * 1.08, X = 2, BW = FW - 4, sx = v => X + BW * Math.min(1, v / fmax);
+  const row = (name, parts, yy) => { txt(name, X, yy, { font: SANS(11, 600), color: col.ink }); let x0 = 0; g.fillStyle = col.wash; g.fillRect(X, yy + 7, BW, 20);
+    parts.forEach(([lab, v, cc]) => { const a = sx(x0), b = Number.isFinite(v) ? sx(x0 + v) : X + BW; g.fillStyle = cc; g.fillRect(a, yy + 7, Math.max(0, b - a), 20); x0 += Number.isFinite(v) ? v : fmax; });
+    let lx = X; parts.forEach(([lab, v, cc]) => { txt(lab + ' ', lx, yy + 42, { font: SANS(10.5), color: cc }); lx += g.measureText(lab + ' ').width; txt(f3(v), lx, yy + 42, { font: MONO(10.5), color: col.text }); lx += g.measureText(f3(v)).width + 14; });
+    txt('F = ' + f3(fe.F), FW - 2, yy + 42, { font: MONO(11, 700), align: 'right', color: col.accent }); };
+  row('F = complexity − accuracy', [['complexity', fe.complexity, col.gold], ['−accuracy', -fe.accuracy, col.green]], y);
+  row('F = divergence + surprise', [['surprise', fe.surprise, col.accent], ['divergence', fe.divergence, col.blue]], y + 66);
+  const xs = sx(fe.surprise); g.strokeStyle = col.ink; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(xs + 0.5, y + 2); g.lineTo(xs + 0.5, y + 96); g.stroke(); g.setLineDash([]);
+  txt('−ln P(o) = ' + f3(fe.surprise) + ', the floor', Math.min(xs + 5, FW - 150), y + 60, { font: SANS(10), color: col.ink });
+  txt('nats: 0', X, y + 124, { font: SANS(9.5), color: col.faint }); txt(f2(fmax), FW - 2, y + 124, { font: MONO(9.5), align: 'right', color: col.faint });
+  drawn.F = f3(fe.F); drawn.surprise = f3(fe.surprise); drawn.divergence = f3(fe.divergence); drawn.complexity = f3(fe.complexity); drawn.accuracy = f3(fe.accuracy);
+  fig.setAttribute('aria-label', `Free energy of the belief Q at lambda ${ui.lam.toFixed(2)}: F ${f3(fe.F)} nats, made of complexity ${f3(fe.complexity)} minus accuracy ${f3(fe.accuracy)}, or of divergence ${f3(fe.divergence)} plus surprise ${f3(fe.surprise)}.`);
+  const inf = !Number.isFinite(fe.F) ? '<br>Q gives weight to a state that cannot produce this outcome, so ln P(o|s) = −∞ there and F is infinite.' : '';
+  return `F = complexity − accuracy = ${f3(fe.complexity)} − (${f3(fe.accuracy)}) = <b>${f3(fe.F)}</b><br>F = divergence + surprise = ${f3(fe.divergence)} + ${f3(fe.surprise)} = <b>${f3(fe.divergence + fe.surprise)}</b><br>F − surprise = <b>${f3(fe.F - fe.surprise)}</b> nats${inf}`;
+}
+function actionRows(y, withC) {
+  const ML = 96, FWD = 54, x1 = ML + FWD + 14, w = FW - x1 - (withC ? 60 : 2), h = 46, preds = [0, 1, 2].map(u => sim.predict(u));
+  txt('food', ML + FWD / 2, y, { font: SANS(9.5), align: 'center', color: col.blue }); txt('predicted outcomes Q(o | u)', x1 + w / 2, y, { font: SANS(9.5), align: 'center', color: col.green }); if (withC) txt('risk', FW - 2, y, { font: SANS(9.5), align: 'right', color: col.gold });
+  y += 20;
+  preds.forEach((p, u) => { const yy = y + u * (h + 34), dest = M.move(here(), u);
+    txt(M.ACTIONS[u], 0, yy + h - 16, { font: SANS(11, 600), color: col.ink }); txt('→ ' + zoneName(dest), 0, yy + h - 2, { font: SANS(10), color: col.soft });
+    vbars(ML, yy, FWD, h, M.foodMarginal(p.qs), col.blue, { fmt: null, bw: 11, labels: ['1', '2', '3'], lfs: 9 });
+    vbars(x1, yy, w, h, p.qo, col.green, { fmt: f2, fs: 10, labels: OUT_SHORT, lfs: 9.5, ghost: withC ? sim.C : null });
+    if (withC) txt(f3(p.risk), FW - 2, yy + h - 8, { font: MONO(11, 600), align: 'right', color: col.text }); });
+  return preds;
+}
+function fig4() {
+  setupFig(116 + 258); const y = strip(0, { B: {}, A: {} }), preds = actionRows(y, false);
+  drawn.qo = preds.map(p => p.qo.map(f2));
+  const amb = preds.map(p => p.ambiguity), u = amb.indexOf(Math.max(...amb));
+  fig.setAttribute('aria-label', 'Predicted outcomes for each action. ' + preds.map((p, i) => `${M.ACTIONS[i]} to ${zoneName(M.move(here(), i))}: ${M.OUTCOMES.map((o, k) => o + ' ' + f2(p.qo[k])).join(', ')}`).join('. ') + '.');
+  return `Q(s′ | u) = B(u) · Q(s), then Q(o′ | u) = A · Q(s′ | u).<br>` + preds.map((p, i) => `${M.ACTIONS[i]}: entropy of Q(o′) = ${f3(AIF.entropy(p.qo))} nats`).join(' · ') + `<br>Least certain outcome: <b>${M.ACTIONS[amb.indexOf(Math.max(...preds.map(p => AIF.entropy(p.qo))))] || M.ACTIONS[preds.map(p => AIF.entropy(p.qo)).indexOf(Math.max(...preds.map(p => AIF.entropy(p.qo))))]}</b>.`;
+}
+function fig5() {
+  setupFig(116 + 96 + 258); let y = strip(0, { C: true, A: {}, B: {} });
+  txt('C = P(o)', 0, y + 30, { font: SANS(11, 600), color: col.gold }); txt('preferred outcomes', 0, y + 44, { font: SANS(9.5), color: col.faint });
+  vbars(164, y, FW - 164 - 60, 50, sim.C, col.gold, { labels: OUT_SHORT, lfs: 9.5, fmt: f3, fs: 10 });
+  M.OUTCOMES.forEach((o, i) => { const slot = (FW - 164 - 60) / 5; txt((sim.lnC[i] >= 0 ? '+' : '−') + Math.abs(sim.lnC[i]).toFixed(2), 164 + slot * (i + 0.5), y + 77, { font: MONO(9.5), align: 'center', color: col.soft }); });
+  txt('ln-preference (nats)', 0, y + 77, { font: SANS(9.5), color: col.faint });
+  y += 96; const preds = actionRows(y, true);
+  drawn.risk = preds.map(p => f3(p.risk)); drawn.C = sim.C.map(f3);
+  fig.setAttribute('aria-label', `Preferred outcomes C: ${M.OUTCOMES.map((o, i) => o + ' ' + f3(sim.C[i])).join(', ')}. Risk of each action in nats: ${preds.map((p, i) => M.ACTIONS[i] + ' ' + f3(p.risk)).join(', ')}.`);
+  return `risk(u) = KL[ Q(o′|u) ‖ C ]<br>` + preds.map((p, i) => `${M.ACTIONS[i]} <b>${f3(p.risk)}</b>`).join(' · ') + ' nats';
+}
+function fig6() {
+  const H = sim.params.horizon, i = selIdx(), e = sim.evals[i], pol = sim.policies[i];
+  setupFig(116 + 250); let y = strip(0, { B: { u: pol[0] }, A: {} });
+  txt(`Policy ${order().indexOf(i) + 1} of ${sim.policies.length}, ranked by G:`, 0, y, { font: SANS(11.5, 600), color: col.ink });
+  txt(polName(pol), 0, y + 16, { font: SANS(11.5, 600), color: col.gold });
+  y += 34; const ML = 56, cw = (FW - ML) / 4; let l = here();
+  ['move', 'zone', 'food', '', '', 'outcomes', '', '', 'G(π, τ)'].forEach((s, r) => s && txt(s, 0, y + [10, 26, 62, 0, 0, 132, 0, 0, 180][r], { font: SANS(10), color: [col.ink, col.soft, col.blue, 0, 0, col.green, 0, 0, col.accent][r] }));
+  e.steps.forEach((st, tau) => { const x = ML + tau * cw; l = M.move(l, pol[tau]);
+    txt('τ = ' + (tau + 1) + '  ' + ACT_GLYPH[pol[tau]], x + cw / 2, y + 10, { font: SANS(11, 600), align: 'center', color: col.ink });
+    txt(zoneName(l), x + cw / 2, y + 26, { font: SANS(10.5), align: 'center', color: col.soft });
+    vbars(x + cw * 0.14, y + 36, cw * 0.72, 36, M.foodMarginal(st.qs), col.blue, { fmt: null, bw: 12, labels: ['1', '2', '3'], lfs: 9 });
+    vbars(x + 3, y + 100, cw - 6, 44, st.qo, col.green, { fmt: null, bw: 9, labels: H > 3 || FW < 380 ? ['n', 'f', 's', 'e', 'g'] : ['n', 'f', 's', 'eat', 'gl'], lfs: 9 });
+    txt(f3(st.G), x + cw / 2, y + 180, { font: MONO(10.5), align: 'center', color: col.text }); });
+  txt('n nothing · f faint · s strong · e eating · g glare', FW - 2, y + 204, { font: SANS(9.5), align: 'right', color: col.faint });
+  drawn.stepG = e.steps.map(s => f3(s.G));
+  fig.setAttribute('aria-label', `Roll-out of the policy ${polName(pol)}. ` + e.steps.map((st, tau) => `Step ${tau + 1}: food belief ${M.foodMarginal(st.qs).map(f2).join(', ')}; most likely outcome ${M.OUTCOMES[M.argmaxFirst(st.qo)]}; G ${f3(st.G)}`).join('. ') + '.');
+  return `3<sup>${H}</sup> = ${sim.policies.length} policies. This one: G(π) = ${e.steps.map(s => f3(s.G)).join(' + ')} = <b>${f3(e.G)}</b> nats`;
+}
+/* G for every policy, sorted, as stacked bars; a red tick marks G itself. */
+function gBars(x, y, w, h) {
+  const ord = order(), n = ord.length, ep = ui.gView === 'ep', sel = selIdx();
+  const lo = ep ? Math.min(0, ...sim.evals.map(e => -e.epistemic)) : 0, hi = Math.max(...sim.evals.map(e => (ep ? -e.pragmatic : e.risk + e.ambiguity)), 1e-9) * 1.04;
+  const Y = v => y + h - (v - lo) / (hi - lo) * h, slot = w / n, bw = Math.max(1.5, Math.min(26, slot * 0.72));
+  txt('nats', x - 4, y - 4, { font: SANS(9.5), align: 'right', color: col.faint });
+  for (const v of [0, hi / 1.04]) { hline(x, x + w, Y(v), v === 0 ? col.faint : col.line); txt(v === 0 ? '0' : f2(v), x - 4, Y(v) + 3.5, { font: MONO(9.5), align: 'right', color: col.faint }); }
+  ord.forEach((i, r) => { const e = sim.evals[i], cx = x + slot * (r + 0.5); g.globalAlpha = i === sel ? 1 : 0.72;
+    if (ep) { g.fillStyle = col.gold; g.fillRect(cx - bw / 2, Y(-e.pragmatic), bw, Y(0) - Y(-e.pragmatic)); g.fillStyle = col.blue; g.fillRect(cx - bw / 2, Y(0), bw, Y(-e.epistemic) - Y(0)); }
+    else { g.fillStyle = col.gold; g.fillRect(cx - bw / 2, Y(e.risk), bw, Y(0) - Y(e.risk)); g.fillStyle = col.green; g.fillRect(cx - bw / 2, Y(e.risk + e.ambiguity), bw, Y(e.risk) - Y(e.risk + e.ambiguity)); }
+    g.globalAlpha = 1; g.fillStyle = col.accent; g.fillRect(cx - Math.max(bw, 3) / 2 - 1, Y(e.G) - 1.25, Math.max(bw, 3) + 2, 2.5);
+    if (i === sel) { g.fillStyle = col.ink; g.beginPath(); g.moveTo(cx, y + h + 4); g.lineTo(cx - 5, y + h + 12); g.lineTo(cx + 5, y + h + 12); g.fill(); } });
+  hits.push({ x, y, w, h: h + 14, pick: px => ord[Math.max(0, Math.min(n - 1, Math.floor((px - x) / slot)))] });
+  const key = ep ? [['− pragmatic value', col.gold], ['− epistemic value (below 0)', col.blue], ['G', col.accent]] : [['risk', col.gold], ['ambiguity', col.green], ['G', col.accent]];
+  let kx = x; key.forEach(([s, cc]) => { g.fillStyle = cc; g.fillRect(kx, y - 13, 9, s === 'G' ? 3 : 9); txt(s, kx + 13, y - 5, { font: SANS(10), color: col.text }); kx += 13 + g.measureText(s).width + 14; });
+  txt('policies, lowest G first →', x + w, y + h + 24, { font: SANS(9.5), align: 'right', color: col.faint });
+}
+function gLive() {
+  const i = selIdx(), e = sim.evals[i];
+  return `Policy shown (▲): ${polName(sim.policies[i])}<br>G = risk + ambiguity = ${f3(e.risk)} + ${f3(e.ambiguity)} = <b>${f3(e.risk + e.ambiguity)}</b><br>G = −epistemic − pragmatic = −(${f3(e.epistemic)}) − (${f3(e.pragmatic)}) = <b>${f3(-e.epistemic - e.pragmatic)}</b><br>Largest difference between the two forms over all ${sim.policies.length} policies: <b>${sim.identityGap.toExponential(1)}</b>`;
+}
+function fig7() {
+  setupFig(116 + 250); const y = strip(0, { A: {}, B: {}, C: true });
+  gBars(40, y + 22, FW - 44, 180);
+  const e = sim.evals[selIdx()]; drawn.G = f3(e.G); drawn.risk = f3(e.risk); drawn.ambiguity = f3(e.ambiguity); drawn.epistemic = f3(e.epistemic); drawn.pragmatic = f3(e.pragmatic);
+  fig.setAttribute('aria-label', `Expected free energy of all ${sim.policies.length} policies as stacked bars, lowest first, split as ${ui.gView === 'ep' ? 'minus epistemic value and minus pragmatic value' : 'risk and ambiguity'}. Lowest G ${f3(sim.G[sim.best])} for ${polName(sim.policies[sim.best])}. Selected policy ${polName(sim.policies[selIdx()])}: G ${f3(e.G)}.`);
+  return gLive();
+}
+function qpiBars(x, y, w, h) {
+  const ord = order(), n = ord.length, max = Math.max(...sim.qpi), slot = w / n, bw = Math.max(1.5, Math.min(26, slot * 0.72)), sel = selIdx();
+  txt('Q(π)', x, y - 5, { font: SANS(10, 600), color: col.blue }); txt('same order as G: lowest G first →', x + w, y - 5, { font: SANS(9.5), align: 'right', color: col.faint });
+  hline(x, x + w, y + h, col.faint); hline(x, x + w, y, col.line); txt(f2(max), x - 4, y + 3.5, { font: MONO(9.5), align: 'right', color: col.faint }); txt('0', x - 4, y + h + 3.5, { font: MONO(9.5), align: 'right', color: col.faint });
+  ord.forEach((i, r) => { const cx = x + slot * (r + 0.5), bh = sim.qpi[i] / max * h; g.fillStyle = col.blue; g.globalAlpha = i === sel ? 1 : 0.75; g.fillRect(cx - bw / 2, y + h - bh, bw, bh); g.globalAlpha = 1; });
+  hits.push({ x, y, w, h, pick: px => ord[Math.max(0, Math.min(n - 1, Math.floor((px - x) / slot)))] });
+}
+function quBars(x, y, w) {
+  const best = M.argmaxFirst(sim.qu);
+  txt('Q(u), the next action', x, y, { font: SANS(10, 600), color: col.blue });
+  sim.qu.forEach((p, u) => { const yy = y + 8 + u * 19; txt(M.ACTIONS[u], x + 84, yy + 11, { font: SANS(10.5, u === best ? 700 : 500), align: 'right', color: u === best ? col.ink : col.soft }); g.fillStyle = col.wash; g.fillRect(x + 90, yy + 2, w - 140, 12); g.fillStyle = col.blue; g.fillRect(x + 90, yy + 2, (w - 140) * p, 12); txt(f3(p), x + w, yy + 12, { font: MONO(10.5), align: 'right', color: col.text }); });
+  drawn.qu = sim.qu.map(f3);
+  return y + 8 + 3 * 19 + 8;
+}
+function series(x, y, w) {
+  const hs = sim.history.slice(-60), n = hs.length, den = Math.max(14, n - 1), rows = [['F', 'F', col.accent], ['lowest G', 'Gbest', col.gold], ['H[Q(food)]', 'Hfood', col.blue]], rh = 34;
+  txt(`last ${n} time steps`, x + w, y, { font: SANS(9.5), align: 'right', color: col.faint });
+  rows.forEach(([name, key, cc], r) => { const yy = y + 8 + r * (rh + 14), vals = hs.map(q => q[key]), hi = Math.max(...vals, 1e-6), lo = Math.min(0, ...vals);
+    txt(name, x, yy + 10, { font: SANS(10, 600), color: cc }); txt(f3(vals[n - 1]), x, yy + 24, { font: MONO(10.5), color: col.text });
+    const px = x + 84, pw = w - 84; hline(px, px + pw, yy + rh, col.line); g.strokeStyle = cc; g.lineWidth = 1.5; g.beginPath();
+    vals.forEach((v, i) => { const X = px + i / den * pw, Y = yy + rh - (v - lo) / (hi - lo || 1) * (rh - 3); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke();
+    const lx = px + (n - 1) / den * pw, ly = yy + rh - (vals[n - 1] - lo) / (hi - lo || 1) * (rh - 3); g.fillStyle = cc; g.beginPath(); g.arc(lx, ly, 2.5, 0, TAU); g.fill();
+    if (r === 0) { g.fillStyle = col.green; hs.forEach((q, i) => { if (q.o === 3) g.fillRect(px + i / den * pw - 1, yy + rh + 2, 2, 6); }); } });
+  txt('green marks under F: eating', x + w, y + 8 + 3 * (rh + 14) + 2, { font: SANS(9.5), align: 'right', color: col.green });
+  return y + 8 + 3 * (rh + 14) + 10;
+}
+const HQ = () => AIF.entropy(sim.qpi);
+function piLive() {
+  return `Q(π) = σ(−γG), γ = ${sim.params.gamma.toFixed(2)} · entropy of Q(π) = <b>${f3(HQ())}</b> of at most ${f3(Math.log(sim.policies.length))} nats<br>Q(u): ${sim.qu.map((p, u) => M.ACTIONS[u] + ' <b>' + f3(p) + '</b>').join(' · ')}<br>Eaten <b>${sim.eats}</b> times in ${sim.t + 1} moments`;
+}
+function fig8() {
+  setupFig(116 + 372); let y = strip(0, { A: {}, B: {}, C: true, D: sim.t === 0 });
+  qpiBars(40, y + 8, FW - 44, 86); y = quBars(0, y + 122, FW); y = series(0, y + 12, FW);
+  fig.setAttribute('aria-label', `Policy posterior with precision ${sim.params.gamma}. Action probabilities: ${sim.qu.map((p, u) => M.ACTIONS[u] + ' ' + f3(p)).join(', ')}. Entropy of the policy posterior ${f3(HQ())} nats. Traces of free energy, lowest G and uncertainty about the food over the last ${Math.min(60, sim.history.length)} time steps. Eaten ${sim.eats} times.`);
+  return piLive();
+}
+function fig9() {
+  setupFig(640); let y = 12; const po = M.foodMarginal(sim.post);
+  txt('Q(food), the belief', 0, y, { font: SANS(10, 600), color: col.blue });
+  vbars(0, y + 14, FW, 44, po, col.blue, { labels: PL, fmt: f3 }); drawn.post = po.map(f3);
+  y += 96; gBars(40, y + 14, FW - 44, 120); y += 190; qpiBars(40, y, FW - 44, 50); y += 76; y = quBars(0, y, FW); series(0, y + 10, FW);
+  fig.setAttribute('aria-label', `Free play dashboard. Belief about the food: ${po.map(f3).join(', ')}. Lowest G ${f3(sim.G[sim.best])} nats. Action probabilities: ${sim.qu.map((p, u) => M.ACTIONS[u] + ' ' + f3(p)).join(', ')}. Eaten ${sim.eats} times in ${sim.t + 1} moments.`);
+  return piLive() + `<br>Lowest G = <b>${f3(sim.G[sim.best])}</b> (${polName(sim.policies[sim.best])}) · two forms of G differ by at most ${sim.identityGap.toExponential(1)}`;
+}
+const FIGS = [null, fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9];
+function drawFig() { if (!fig.clientWidth) return; $('figlive').innerHTML = FIGS[ui.step](); }
+
+/* ════════════════════════ Text read-outs ════════════════════════ */
+function sayNow() {
+  const po = M.foodMarginal(sim.post), k = M.argmaxFirst(po), z = zoneName(here());
+  let s = sim.lastAction === null ? `Time step 0. The fish starts in the ${z}.` :
+    `Time step ${sim.t}. The fish chose “${M.ACTIONS[sim.lastAction]}” and is ${sim.lastAction === 0 ? 'still ' : 'now '}in the ${z}.`;
+  s += ` It senses ${M.OUTCOMES[sim.o]}, an outcome it gave probability ${f2(sim.bayes.evidence)} (surprise ${f2(sim.bayes.surprise)} nats).`;
+  s += Math.max(...po) > 0.995 ? ` It is now sure the food is at Patch ${k + 1}.` : ` It now puts ${f2(po[k])} on the food being at Patch ${k + 1}.`;
+  if (sim.foodMoved) s += ' The food has just moved; the fish has not been told.';
+  s += ` Next it favours “${M.ACTIONS[M.argmaxFirst(sim.qu)]}” (probability ${f2(Math.max(...sim.qu))}).`;
+  return s;
+}
+function renderTables() {
+  const sh = s => M.ZONES[s % 6].short + '·' + (Math.floor(s / 6) + 1), cell = v => `<td${v === 0 ? ' class="z"' : ''}>${v === 0 ? '0' : v.toFixed(3)}</td>`;
+  const headS = '<tr><th></th>' + Array.from({ length: 18 }, (_, s) => `<th scope="col">${sh(s)}</th>`).join('') + '</tr>';
+  let h = '<p class="note">States are written zone·patch: Re·2 is “fish in the Reeds, food at Patch 2”. Zones: Re Reeds, Sh Shallows, P1 to P3 the patches, Si Silt. These are the tables the model is using now.</p>';
+  h += `<div class="tblwrap"><table class="mx"><caption>A = P(o | s)</caption>${headS}` + sim.A.map((r, o) => `<tr><th scope="row">${M.OUTCOMES[o]}</th>${r.map(cell).join('')}</tr>`).join('') + '</table></div>';
+  sim.B.forEach((B, u) => { h += `<div class="tblwrap"><table class="mx"><caption>B(${M.ACTIONS[u]}) = P(s′ | s, u): rows s′, columns s</caption>${headS}` + B.map((r, s2) => `<tr><th scope="row">${sh(s2)}</th>${r.map(cell).join('')}</tr>`).join('') + '</table></div>'; });
+  h += '<div class="tblwrap"><table class="mx"><caption>C = P(o) = σ(ln-preferences)</caption><tr><th></th>' + M.OUTCOMES.map(o => `<th scope="col">${o}</th>`).join('') + '</tr><tr><th scope="row">ln-preference</th>' + sim.lnC.map(v => `<td>${v.toFixed(2)}</td>`).join('') + '</tr><tr><th scope="row">C</th>' + sim.C.map(cell).join('') + '</tr></table></div>';
+  h += `<div class="tblwrap"><table class="mx"><caption>D = P(s₁)</caption>${headS}<tr><th scope="row">D</th>${sim.D.map(cell).join('')}</tr></table></div>`;
+  $('tables').innerHTML = h;
+}
+let tablesKey = '';
+function sync(announce = true) {
+  const p = sim.params, po = M.foodMarginal(sim.post);
+  /* controls always show the model's values */
+  for (const k of ['eatPref', 'aversion', 'horizon', 'gamma', 'scent', 'foodMove']) { $(k).value = p[k]; $(k + 'Out').textContent = k === 'horizon' ? p[k] + (p[k] === 1 ? ' move, ' : ' moves, ') + sim.policies.length + ' policies' : p[k].toFixed(2) + (k === 'eatPref' || k === 'aversion' ? ' nats' : ''); }
+  $('lam').value = ui.lam; $('lamOut').textContent = ui.lam.toFixed(2); $('speed').value = ui.speed; $('speedOut').textContent = ui.speed.toFixed(1) + ' per second';
+  document.querySelectorAll('#bseg .btn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.u === ui.bShown)));
+  document.querySelectorAll('#gseg .btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === ui.gView)));
+  document.querySelectorAll('#mseg .btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === p.mode)));
+  /* step chrome */
+  $('stepno').textContent = ui.step === 9 ? 'Free play' : `Step ${ui.step} of 8`; $('steptitle').textContent = TITLES[ui.step];
+  document.querySelectorAll('#steptext [data-step]').forEach(d => d.classList.toggle('on', +d.dataset.step === ui.step));
+  document.querySelectorAll('#stepcontrols [data-steps]').forEach(d => { d.hidden = !d.dataset.steps.split(' ').includes(String(ui.step)); });
+  document.querySelectorAll('.mk').forEach((b, i) => { if (i + 1 === ui.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('seen', ui.seen.has(i + 1)); });
+  $('back').disabled = ui.step === 1; $('next').disabled = ui.step === 9; 
+  $('free').setAttribute('aria-pressed', String(ui.step === 9)); $('free').hidden = false;
+  $('run').textContent = ui.running ? 'Pause the loop' : 'Run the loop'; $('run').setAttribute('aria-pressed', String(ui.running));
+  /* read-out */
+  $('rT').textContent = sim.t; $('rO').textContent = M.OUTCOMES[sim.o]; $('rQ').textContent = po.map(f3).join('  ');
+  $('rF').textContent = f3(sim.vfe.F); $('rS').textContent = f3(sim.bayes.surprise); $('rG').textContent = f3(sim.G[sim.best]);
+  $('rP').textContent = polGlyph(sim.policies[sim.best]); $('rP').title = polName(sim.policies[sim.best]); $('rE').textContent = `${sim.eats} of ${sim.t + 1}`;
+  if (announce) $('say').textContent = sayNow();
+  $('cap').textContent = cssW && cssW < 520 ? 'Food: where it really is. Blue glow: the fish’s belief.' : 'Seen from above. The food is drawn where it really is; the blue glow, and Q, show where the fish believes it is.';
+  view.setAttribute('aria-label', `A pond seen from above. The fish is in the ${zoneName(here())} and senses ${M.OUTCOMES[sim.o]}. The food is really at Patch ${M.foodOf(sim.sTrue) + 1}. The fish's belief that the food is at Patch 1, 2, 3: ${po.map(f2).join(', ')}. It has eaten ${sim.eats} times in ${sim.t + 1} moments.`);
+  /* equations with their current values */
+  const k = M.argmaxFirst(po), s = M.stateIndex(here(), k), e = sim.evals[selIdx()];
+  $('eqBayes').innerHTML = `s = (${stateName(s)}), o = ${M.OUTCOMES[sim.o]}: Q(s) = ${f3(sim.A[sim.o][s])} × ${f3(sim.prior[s])} / ${f3(sim.bayes.evidence)} = ${f3(sim.post[s])}`;
+  $('eqF').innerHTML = `at the posterior: ${f3(sim.vfe.complexity)} − (${f3(sim.vfe.accuracy)}) = ${f3(sim.vfe.F)} = ${f3(sim.vfe.divergence)} + ${f3(sim.vfe.surprise)}`;
+  $('eqG').innerHTML = `π = (${polName(sim.policies[selIdx()])}): ${f3(e.risk)} + ${f3(e.ambiguity)} = ${f3(e.G)} = −(${f3(e.epistemic)}) − (${f3(e.pragmatic)}); difference ${sim.identityGap.toExponential(1)} at most over all policies`;
+  $('eqPi').innerHTML = `γ = ${p.gamma.toFixed(2)}; Q(π) of the best policy = ${f3(sim.qpi[sim.best])}; Q(u) = ${sim.qu.map((q, u) => M.ACTIONS[u] + ' ' + f3(q)).join(', ')}`;
+  const key = [p.scent, p.eatPref, p.aversion, p.foodMove, sim.D.join()].join('|'); if (key !== tablesKey) { tablesKey = key; renderTables(); }
+  drawFig(); if (reduce || !looping) drawStage(now());
+}
+
+/* ════════════════════════ Behaviour ════════════════════════ */
+function doAct(u) {
+  const a = sim.act(u); ui.bShown = a; ui.sel = null; ui.tip = ''; fishTo(a);
+  if (a) { const p = ringPt(fish.from); ripples.push({ x: p[0], y: p[1], t: now(), life: 2.2, size: 80 }); }
+  sync();
+}
+function goStep(n, o = {}) {
+  n = Math.max(1, Math.min(9, n)); if (n !== 9) ui.lastStep = n;
+  ui.step = n; ui.seen.add(n); ui.tip = '';
+  if (n >= 2 && n <= 7 && !o.keepRunning) setRunning(false);
+  sync(false);
+}
+let timer = null;
+function setRunning(on) { ui.running = on; acc = 0; if (reduce) { clearInterval(timer); if (on) timer = setInterval(() => doAct(), 1000 / ui.speed); } }
+function setParam(k, v) { sim.set(k, v); if (k === 'horizon') ui.sel = null; sync(); }
+
+const mk = $('markers');
+for (let i = 1; i <= 8; i++) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'mk'; b.textContent = i; b.setAttribute('aria-label', `Step ${i}: ${TITLES[i]}`); b.title = TITLES[i]; b.addEventListener('click', () => goStep(i)); li.appendChild(b); mk.appendChild(li); }
+$('back').addEventListener('click', () => goStep(ui.step - 1));
+$('next').addEventListener('click', () => goStep(ui.step + 1));
+$('free').addEventListener('click', () => goStep(ui.step === 9 ? ui.lastStep : 9));
+$('run').addEventListener('click', () => { setRunning(!ui.running); sync(false); });
+$('once').addEventListener('click', () => { setRunning(false); doAct(); });
+$('newpond').addEventListener('click', () => { sim.reset({ seed: sim.seed + 1 }); ui.sel = null; ui.lam = 0; ui.bShown = 0; fish.th = fish.from = fish.to = zoneAngle(here()); sync(); });
+for (const k of ['eatPref', 'aversion', 'horizon', 'gamma', 'scent', 'foodMove']) $(k).addEventListener('input', e => setParam(k, parseFloat(e.target.value)));
+$('lam').addEventListener('input', e => { ui.lam = parseFloat(e.target.value); sync(false); });
+$('speed').addEventListener('input', e => { ui.speed = parseFloat(e.target.value); if (reduce && ui.running) setRunning(true); sync(false); });
+document.querySelectorAll('#bseg .btn').forEach(b => b.addEventListener('click', () => { ui.bShown = +b.dataset.u; ui.tip = ''; sync(false); }));
+document.querySelectorAll('#gseg .btn').forEach(b => b.addEventListener('click', () => { ui.gView = b.dataset.v; sync(false); }));
+document.querySelectorAll('#mseg .btn').forEach(b => b.addEventListener('click', () => setParam('mode', b.dataset.m)));
+const stepSel = d => { const ord = order(), r = ord.indexOf(selIdx()); ui.sel = ord[(r + d + ord.length) % ord.length]; sync(false); };
+$('polPrev').addEventListener('click', () => stepSel(-1)); $('polNext').addEventListener('click', () => stepSel(1)); $('polBest').addEventListener('click', () => { ui.sel = null; sync(false); });
+$('actMax').addEventListener('click', () => { setRunning(false); doAct(M.argmaxFirst(sim.qu)); });
+$('actSample').addEventListener('click', () => { setRunning(false); const m = sim.params.mode; sim.params.mode = 'sample'; const u = sim.choose(); sim.params.mode = m; doAct(u); });
+const TRY = { h1: { horizon: 1 }, flat: { eatPref: 0, aversion: 0 }, scent: { scent: 0 }, gamma: { gamma: 0, mode: 'sample' } };
+document.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.try;
+  if (t === 'walk') { goStep(1); setRunning(!reduce); sync(false); }
+  else { Object.assign(sim.params, M.DEFAULTS, TRY[t]); sim.reset({ seed: 21 }); ui.sel = null; ui.lam = 0; ui.bShown = 0; fish.th = fish.from = fish.to = zoneAngle(here()); goStep(9); setRunning(true); sync(); }
+  $('bench').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}));
+/* pointing at the figure: read a cell, or pick a policy */
+function figPoint(e, click) {
+  const r = fig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  for (const h of hits) if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) {
+    if (h.tip) { const s = h.tip(x, y); if (s !== ui.tip) { ui.tip = s; $('figlive').textContent = s; } return; }
+    if (h.pick && click) { ui.sel = h.pick(x); sync(false); return; }
+  }
+}
+fig.addEventListener('pointermove', e => figPoint(e, false));
+fig.addEventListener('pointerdown', e => figPoint(e, true));
+
+/* the frame loop: runs only while the stage is on screen and the tab is visible */
+let looping = false, raf = 0, last = 0, acc = 0, onScreen = true, slow = 0, frames = 0, nextRipple = 0;
+function frame(ms) {
+  raf = requestAnimationFrame(frame);
+  const t = ms / 1000, dt = Math.min(0.25, t - last || 0); last = t;
+  if (ui.running) { acc += dt; const iv = 1 / ui.speed; if (acc >= iv) { acc = Math.min(acc - iv, iv * 0.5); doAct(); } }
+  if (t > nextRipple) { nextRipple = t + 1.2 + Math.random() * 2.5; const p = pondPt(Math.random() * TAU, Math.sqrt(Math.random()) * 0.85); ripples.push({ x: p[0], y: p[1], t, life: 3, size: 46 + Math.random() * 40 }); }
+  const t0 = performance.now(); drawStage(now()); const cost = performance.now() - t0;
+  if (quality === 1 && ++frames > 20) { slow = slow * 0.9 + (cost > 24 ? 1 : 0); if (slow > 6) { quality = 0.6; bottom = null; resizeStage(); } }
+}
+function setLoop() { const want = !reduce && onScreen && !document.hidden; if (want && !looping) { looping = true; last = 0; raf = requestAnimationFrame(frame); } else if (!want && looping) { looping = false; cancelAnimationFrame(raf); } }
+document.addEventListener('visibilitychange', setLoop);
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; setLoop(); }, { threshold: 0.02 }).observe($('stage'));
+new IntersectionObserver(es => { $('stepnav').classList.toggle('away', !es[0].isIntersecting); }, { threshold: 0 }).observe($('bench'));
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { resizeStage(); sync(false); }, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); sync(false); });
+
+caust = makeCaustics(); readColours(); resizeStage();
+ui.running = !reduce;                     /* opening state: the loop already running at step 1 */
+sync(); setLoop(); if (reduce) drawStage(0);
+window.VIEW = { sim, ui, drawn, goStep, doAct, setRunning, sync, f3, f2 };
+})();
+</script>
+</body>
+</html>
