@@ -11,10 +11,10 @@ Cross-cutting documentation for the organizational website. The index is
 | File | Focus |
 | --- | --- |
 | [`README.md`](README.md) | Index of this directory and of the distributed folder guides |
-| [`site-architecture.md`](site-architecture.md) | Layout, shared components, page contract, URL rules |
-| [`local-development.md`](local-development.md) | Local preview and editing workflow |
-| [`validation.md`](validation.md) | The `check-site.mjs` check and the CI job |
-| [`research-sources.md`](research-sources.md) | Primary-source verification for the research bibliography |
+| [`site-architecture.md`](architecture/site-architecture.md) | Layout, shared components, page contract, URL rules |
+| [`local-development.md`](guides/local-development.md) | Local preview and editing workflow |
+| [`validation.md`](guides/validation.md) | The `check-site.mjs` check and the CI job |
+| [`research-sources.md`](reference/research-sources.md) | Primary-source verification for the research bibliography |
 
 ## Rules
 

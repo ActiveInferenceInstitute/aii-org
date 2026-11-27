@@ -3,8 +3,8 @@
 The website is a static [GitHub Pages](https://pages.github.com/) site: plain
 HTML, one shared stylesheet, and vanilla JavaScript. There is no build system,
 bundler, or package installation. This document describes how the pieces fit
-together; [`../AGENTS.md`](../AGENTS.md) is the terse convention list and
-[`../pages/AGENTS.md`](../pages/AGENTS.md) states the per-page rules.
+together; [`../AGENTS.md`](../../AGENTS.md) is the terse convention list and
+[`../pages/AGENTS.md`](../../pages/AGENTS.md) states the per-page rules.
 
 ## Layout
 
@@ -47,8 +47,8 @@ some standalone simulations load Google Fonts for typography.
 ## Page contract
 
 A core page under `pages/` must include, as specified in
-[`../pages/AGENTS.md`](../pages/AGENTS.md) and
-[`../CONTRIBUTING.md`](../CONTRIBUTING.md):
+[`../pages/AGENTS.md`](../../pages/AGENTS.md) and
+[`../CONTRIBUTING.md`](../../CONTRIBUTING.md):
 
 - `<link rel="stylesheet" href="../site.css">` in `<head>`;
 - `<div id="site-header"></div>` before the page content;
@@ -69,7 +69,7 @@ way.
 The `simulations/` directory is deliberately independent of the shared
 components: each catalogue simulation is a self-contained single-file HTML
 application with inline styles and logic. Most use Canvas 2D; `human_eye.html` requires WebGL and a Canvas 2D overlay.
-[`../simulations/README.md`](../simulations/README.md) is the catalogue and
+[`../simulations/README.md`](../../simulations/README.md) is the catalogue and
 convention reference.
 
 The public catalogue presents 12 main entries and three supplemental entries (`cochlea.html`, `human_eye.html`, and `t_maze_crr.html`). The discussion experiment `human_ai_fep(experiment_only_for_discussion_AICACP).html` remains unlisted but directly accessible; that is not a privacy boundary.
@@ -78,11 +78,11 @@ The public catalogue presents 12 main entries and three supplemental entries (`c
 
 - **A new page** — follow the page contract above, then add it to the navigation
   in `site-components.js` and the checks in
-  [`validation.md`](validation.md).
+  [`validation.md`](../guides/validation.md).
 - **A new simulation** — drop a self-contained `snake_case` HTML file into
   `simulations/`, then update `pages/simulations.html` and
   `simulations/README.md` together. See
-  [`../simulations/README.md`](../simulations/README.md).
+  [`../simulations/README.md`](../../simulations/README.md).
 
 After any change to navigation or local links, run the check described in
-[`validation.md`](validation.md).
+[`validation.md`](../guides/validation.md).

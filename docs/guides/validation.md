@@ -39,11 +39,11 @@ External services, Markdown heading fragments, CSS `url(...)` references, and
 links generated inside simulation scripts. A green check means local
 destinations resolve; it does not establish that an external page is live or that
 it is the right source (see
-[`research-sources.md`](research-sources.md) for scholarly-link policy).
+[`research-sources.md`](../reference/research-sources.md) for scholarly-link policy).
 
 ## Continuous integration
 
-[`../.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs the site check
+[`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs the site check
 on every push and pull request targeting `main`:
 
 - `ubuntu-latest`, with a ten-minute job timeout;
@@ -53,7 +53,7 @@ on every push and pull request targeting `main`:
 - `bun scripts/check-site.mjs`.
 
 A `concurrency` group cancels superseded runs for the same ref.
-[`../.github/dependabot.yml`](../.github/dependabot.yml) keeps the pinned actions
+[`../.github/dependabot.yml`](../../.github/dependabot.yml) keeps the pinned actions
 current.
 
 ## Recommended local sequence
