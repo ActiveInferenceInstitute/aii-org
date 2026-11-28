@@ -1,0 +1,30 @@
+paper:
+  title: "A portable static website and simulation catalogue for the Active Inference Institute"
+  subtitle: "A software methods report on publication and educational demonstrations"
+
+authors:
+  - name: "Active Inference Institute"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/aii-org"
+  release_status: "unreleased"
+
+metadata:
+  language: "en"
+  license: "CC-BY-4.0"
+
+keywords:
+  - "static website"
+  - "educational simulations"
+  - "documentation"
+  - "link validation"
+
+manuscript_dir: "docs/manuscript"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false

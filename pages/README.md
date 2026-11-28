@@ -19,4 +19,4 @@ All pages are accessible from the navigation mega-menu injected by `site-compone
 
 Each page includes the shared stylesheet, header/footer mount points, and script, as specified in [`AGENTS.md`](AGENTS.md). The content belongs in `<main id="main-content" tabindex="-1">` for keyboard access through the shared skip link. Local URLs remain relative so both custom-domain and `/aii-org/` previews work.
 
-Run `bun scripts/check-site.mjs` from the repository root after editing links or anchors. For research metadata, direct scholarly records and unresolved citation decisions are documented in [`docs/research-sources.md`](../docs/research-sources.md). See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for rendered and external-link checks.
+Run `bun scripts/check-site.mjs` from the repository root after editing links or anchors. For research metadata, direct scholarly records and unresolved citation decisions are documented in [`docs/reference/research-sources.md`](../docs/reference/research-sources.md). See [`CONTRIBUTING.md`](../CONTRIBUTING.md) for rendered and external-link checks.

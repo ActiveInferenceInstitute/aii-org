@@ -14,11 +14,11 @@ Stop the server after testing. Check the changed page at desktop and mobile
 widths, exercise its navigation with a keyboard, and inspect the browser
 console for errors. When you change relative paths, also preview under an
 `/aii-org/` mount, because that is the deployed project path (see
-[`site-architecture.md`](site-architecture.md)).
+[`site-architecture.md`](../architecture/site-architecture.md)).
 
 ## Editing workflow
 
-1. Read [`../CONTRIBUTING.md`](../CONTRIBUTING.md) and the directory guide for the
+1. Read [`../CONTRIBUTING.md`](../../CONTRIBUTING.md) and the directory guide for the
    area you are changing.
 2. Make the change, keeping the site dependency-free.
 3. Run the link and fragment check from the repository root:
@@ -34,9 +34,9 @@ console for errors. When you change relative paths, also preview under an
 ## Adding a page
 
 Core pages live in `pages/` and depend on the shared root components. Follow the
-page contract in [`site-architecture.md`](site-architecture.md#page-contract),
+page contract in [`site-architecture.md`](../architecture/site-architecture.md#page-contract),
 then add the page to the navigation in `site-components.js` and to
-[`../pages/README.md`](../pages/README.md).
+[`../pages/README.md`](../../pages/README.md).
 
 ## Adding a simulation
 
@@ -48,11 +48,11 @@ and `Apple-Frog.html` names remain for link stability.
 When you add a catalogue simulation, add its HTML file, its thumbnail under
 `assets/` (when appropriate), its catalogue entry, and its documentation entry
 together. Keep experimental work out of the public catalogue until it is ready.
-See [`../simulations/README.md`](../simulations/README.md) for the catalogue and
+See [`../simulations/README.md`](../../simulations/README.md) for the catalogue and
 conventions.
 
 ## Documentation
 
 Update the nearest `README.md` when structure or behaviour changes. Keep
-[`../TO-DO.md`](../TO-DO.md) limited to outstanding, actionable work; remove
+[`../TO-DO.md`](../../TO-DO.md) limited to outstanding, actionable work; remove
 completed items after verification.

@@ -12,6 +12,7 @@ async function collect(directory) {
   const files = await readdir(directory, { withFileTypes: true });
   for (const file of files) {
     if (file.name.startsWith('.') || file.name === 'node_modules') continue;
+    if (directory === root && file.name === 'output') continue;
     const path = resolve(directory, file.name);
     if (file.isDirectory()) await collect(path);
     else if (['.html', '.md'].includes(extname(path))) {
