@@ -21,6 +21,7 @@ bun scripts/check-site.mjs /path/to/site-copy
 ### What it checks
 
 - Local links in `.html` files and inline Markdown links in `.md` files.
+- Local documentation links inside the committed `.aii/` sidecar.
 - Local assets (`href` and `src` destinations).
 - HTML fragment (`#id`) targets within local HTML documents.
 - Same-domain absolute URLs that point back into the site.
@@ -67,3 +68,11 @@ python3 -m http.server 8000   # then preview the changed page
 ```
 
 See [`local-development.md`](local-development.md) for the preview workflow.
+
+## InstituteOS federation
+
+The site check runs independently of the InstituteOS SDK. Before advancing the
+InstituteOS federation pin, validate the sidecar declarations and run this
+site check on the exact candidate revision in a clean checkout. The historical
+baseline in `.aii/readiness.json` describes an earlier assessment. Current site
+validation must come from a fresh run on the candidate.
