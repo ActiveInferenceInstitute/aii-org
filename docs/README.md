@@ -9,25 +9,25 @@ Start with [`../README.md`](../README.md) for the project overview and
 
 ## Choose a reading path
 
-- **New contributor** — read [`local-development.md`](local-development.md) for
-  the local preview and edit workflow, then [`validation.md`](validation.md) for
+- **New contributor** — read [`local-development.md`](guides/local-development.md) for
+  the local preview and edit workflow, then [`validation.md`](guides/validation.md) for
   the check that must pass before a pull request.
-- **Site editor** — read [`site-architecture.md`](site-architecture.md) for the
+- **Site editor** — read [`site-architecture.md`](architecture/site-architecture.md) for the
   shared-component contract, the page requirements, and the URL rules.
 - **Research or bibliography editor** — read
-  [`research-sources.md`](research-sources.md) for the primary-source records and
+  [`research-sources.md`](reference/research-sources.md) for the primary-source records and
   editorial decisions behind `pages/research.html`.
-- **Maintainer** — read [`validation.md`](validation.md) for the link/fragment
+- **Maintainer** — read [`validation.md`](guides/validation.md) for the link/fragment
   check and the continuous-integration job.
 
 ## Documents in this directory
 
 | Document | Purpose |
 | --- | --- |
-| [`site-architecture.md`](site-architecture.md) | Repository layout, shared components, page contract, and URL rules |
-| [`local-development.md`](local-development.md) | Local preview, editing workflow, and adding a page or simulation |
-| [`validation.md`](validation.md) | The `check-site.mjs` link/fragment check and the CI job |
-| [`research-sources.md`](research-sources.md) | Primary-source verification and editorial decisions for the research bibliography |
+| [`site-architecture.md`](architecture/site-architecture.md) | Repository layout, shared components, page contract, and URL rules |
+| [`local-development.md`](guides/local-development.md) | Local preview, editing workflow, and adding a page or simulation |
+| [`validation.md`](guides/validation.md) | The `check-site.mjs` link/fragment check and the CI job |
+| [`research-sources.md`](reference/research-sources.md) | Primary-source verification and editorial decisions for the research bibliography |
 | [`AGENTS.md`](AGENTS.md) | Conventions for maintainers and automated agents editing `docs/` |
 
 ## Directory guides
@@ -52,3 +52,7 @@ Each content directory carries its own guide:
 | [`../TO-DO.md`](../TO-DO.md) | Outstanding scoped work; completed items are removed |
 | [`../scripts/check-site.mjs`](../scripts/check-site.mjs) | Local link, asset, and HTML fragment check |
 | [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml) | The hosted site check |
+
+## Manuscript
+
+[Paper source and template render instructions](manuscript/README.md).

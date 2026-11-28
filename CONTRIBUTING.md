@@ -58,7 +58,7 @@ The server command is for local preview; stop it after testing. Check the change
 
 Use a direct DOI, publisher article, or repository record for each work. Verify the destination's title, author order, year, venue, and publication type; a working HTTP response alone does not establish that it is the right paper. Distinguish journal articles, proceedings, preprints, posters, and transcripts. Retain original publication titles even when the surrounding site uses UK spelling.
 
-Record primary sources, access dates, corrections, and unresolved entries in [`docs/research-sources.md`](docs/research-sources.md). Do not infer Institute affiliation from a topic alone, or label a selection as a complete bibliography. Recheck external links when editing; prefer a verified current programme page over an old route such as `/research` or `/fellowships`.
+Record primary sources, access dates, corrections, and unresolved entries in [`docs/reference/research-sources.md`](docs/reference/research-sources.md). Do not infer Institute affiliation from a topic alone, or label a selection as a complete bibliography. Recheck external links when editing; prefer a verified current programme page over an old route such as `/research` or `/fellowships`.
 
 ## Pull requests
 

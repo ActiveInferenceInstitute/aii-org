@@ -99,7 +99,7 @@ The public catalogue presents 12 main companion demos plus three supplemental �
 
 This repository keeps documentation close to the files it describes:
 
-- [`docs/README.md`](docs/README.md) — index of the cross-cutting documentation: [site architecture](docs/site-architecture.md), [local development](docs/local-development.md), and [validation](docs/validation.md).
+- [`docs/README.md`](docs/README.md) — index of the cross-cutting documentation: [site architecture](docs/architecture/site-architecture.md), [local development](docs/guides/local-development.md), and [validation](docs/guides/validation.md).
 - [`pages/README.md`](pages/README.md) — core site pages and shared-component requirements.
 - [`simulations/README.md`](simulations/README.md) — public simulation catalogue and experimental files.
 - [`assets/README.md`](assets/README.md) — site media, documents, and asset subdirectories.
@@ -107,7 +107,7 @@ This repository keeps documentation close to the files it describes:
 - [`assets/sab/README.md`](assets/sab/README.md) — Scientific Advisory Board headshots.
 - [`AGENTS.md`](AGENTS.md) and directory-level `AGENTS.md` files — repository conventions for maintainers and automated agents.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — contribution, local preview, and pull-request guidance.
-- [`docs/research-sources.md`](docs/research-sources.md) — primary-source records and editorial decisions for the research bibliography.
+- [`docs/reference/research-sources.md`](docs/reference/research-sources.md) — primary-source records and editorial decisions for the research bibliography.
 - [`scripts/check-site.mjs`](scripts/check-site.mjs) — local link, asset, and HTML fragment checks, including shared navigation; run with `bun scripts/check-site.mjs`.
 - [`TO-DO.md`](TO-DO.md) — outstanding scoped work; completed items are removed.
 
