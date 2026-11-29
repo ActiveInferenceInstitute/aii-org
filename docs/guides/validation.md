@@ -1,7 +1,7 @@
 # Validation
 
-The repository has one automated check: `scripts/check-site.mjs`. It is the gate
-for link, asset, and fragment integrity, and the hosted CI job runs exactly it.
+The repository's automated site check is `scripts/check-site.mjs`. It verifies
+local links, assets, and HTML fragments.
 
 ## The site check
 
@@ -44,8 +44,12 @@ it is the right source (see
 
 ## Continuous integration
 
-[`../.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs the site check
-on every push and pull request targeting `main`:
+GitHub currently reports the hosted `Site check` workflow as manually disabled.
+While it is paused, run the local check from a clean checkout and record its
+output and the exact revision with the pull request.
+
+[`ci.yml`](../../.github/workflows/ci.yml) defines the site check for pushes to
+`main` and pull requests targeting `main`:
 
 - `ubuntu-latest`, with a ten-minute job timeout;
 - a read-only checkout (`permissions: contents: read`, credentials not
@@ -68,6 +72,12 @@ python3 -m http.server 8000   # then preview the changed page
 ```
 
 See [`local-development.md`](local-development.md) for the preview workflow.
+
+## GitHub Pages publication
+
+GitHub Pages publishes the repository root from `main`. After a publication,
+verify that the successful deployment matches the intended `main` revision,
+then check the affected URLs on the live site.
 
 ## InstituteOS federation
 
