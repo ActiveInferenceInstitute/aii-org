@@ -58,7 +58,8 @@ body {
   display: flex; align-items: center; justify-content: space-between;
   height: 72px; padding: 0 40px;
 }
-.logo-container canvas { display: block; }
+.logo-container { min-width: 0; }
+.logo-container canvas { display: block; max-width: 100%; }
 .logo-container a { text-decoration: none; }
 
 .nav-links { display: flex; gap: 0; align-items: center; }
@@ -209,7 +210,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  .mobile-menu-btn { display: block; }
+  .mobile-menu-btn { display: block; flex: none; min-width: 44px; min-height: 44px; }
   .nav-links { display: none; }
   .header-inner { padding: 0 16px; height: 60px; }
   .mega-menu { top: 60px; }
