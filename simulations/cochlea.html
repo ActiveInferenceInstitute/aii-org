@@ -238,6 +238,7 @@ const N_BANDS=64; // §Ω: frequency bands along basilar membrane (tonotopic map
 let t=0,lt=0,lit=.60,dep=.70,crrGain=1.0,zm=1.0;
 let show={hc:true,wave:true,crr:true,veins:true,labels:true,symmetry:false};
 let micActive=false,audioCtx=null,analyser=null,freqData=null;
+let micRequest=null,micStream=null,micSource=null;
 let toneActive=false,oscillator=null,toneGain=null,toneFreq=440,toneVol=0.15;
 
 // ═══════════════════════════════════════════════════════════════
@@ -313,27 +314,70 @@ function ensureAudioCtx(){
   return audioCtx;
 }
 
-async function toggleMic(){
+function closeAudioIfIdle(){
+  if(!micActive&&!toneActive&&audioCtx){
+    const ctx=audioCtx;
+    audioCtx=null;
+    void ctx.close().catch(error=>console.error(error));
+  }
+}
+
+function stopMicrophone(){
+  if(micRequest)micRequest.cancelled=true;
+  micActive=false;
+  micSource?.disconnect();
+  micSource=null;
+  micStream?.getTracks().forEach(track=>track.stop());
+  micStream=null;
+  analyser=null;
+  freqData=null;
   const btn=document.getElementById('micBtn');
-  if(micActive){
-    micActive=false;btn.textContent='Enable Microphone';btn.classList.remove('active');
-    analyser=null;freqData=null;
-    // Don't close audioCtx if tone is still playing
-    if(!toneActive&&audioCtx){audioCtx.close();audioCtx=null;}
+  btn.textContent=micRequest?'Cancelling microphone…':'Enable Microphone';
+  btn.classList.remove('active');
+  closeAudioIfIdle();
+}
+
+async function toggleMic(){
+  if(micActive||micRequest){
+    stopMicrophone();
     return;
   }
+  const btn=document.getElementById('micBtn');
+  const request={cancelled:false};
+  micRequest=request;
+  btn.textContent='Cancel Microphone Request';
+  let stream;
+  let source;
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(request.cancelled)return;
     const ctx=ensureAudioCtx();
-    const src=ctx.createMediaStreamSource(stream);
-    analyser=ctx.createAnalyser();
-    analyser.fftSize=2048;analyser.smoothingTimeConstant=0.7;
-    // §Z₂: mic → analyser ONLY (sensory evidence pathway)
-    src.connect(analyser);
-    // Oscillator is NOT connected here — it goes to speakers only
-    freqData=new Uint8Array(analyser.frequencyBinCount);
-    micActive=true;btn.textContent='Microphone Active';btn.classList.add('active');
-  }catch(e){btn.textContent='Mic Denied';console.error(e);}
+    source=ctx.createMediaStreamSource(stream);
+    const nextAnalyser=ctx.createAnalyser();
+    nextAnalyser.fftSize=2048;
+    nextAnalyser.smoothingTimeConstant=0.7;
+    source.connect(nextAnalyser);
+    freqData=new Uint8Array(nextAnalyser.frequencyBinCount);
+    micStream=stream;
+    micSource=source;
+    analyser=nextAnalyser;
+    micActive=true;
+    btn.textContent='Microphone Active';
+    btn.classList.add('active');
+  }catch(error){
+    if(!request.cancelled){
+      btn.textContent='Mic Denied';
+      console.error(error);
+    }
+  }finally{
+    micRequest=null;
+    if(!micActive){
+      source?.disconnect();
+      stream?.getTracks().forEach(track=>track.stop());
+      closeAudioIfIdle();
+      if(request.cancelled)btn.textContent='Enable Microphone';
+    }
+  }
 }
 
 function toggleTone(){
@@ -342,7 +386,7 @@ function toggleTone(){
     toneActive=false;btn.textContent='Play Tone';btn.classList.remove('active');
     if(oscillator){oscillator.stop();oscillator=null;}
     if(toneGain){toneGain.disconnect();toneGain=null;}
-    if(!micActive&&audioCtx){audioCtx.close();audioCtx=null;}
+    closeAudioIfIdle();
     return;
   }
   const ctx=ensureAudioCtx();
@@ -358,6 +402,11 @@ function toggleTone(){
   oscillator.start();
   toneActive=true;btn.textContent='Tone Playing: '+Math.round(toneFreq)+' Hz';btn.classList.add('active');
 }
+
+addEventListener('pagehide',()=>{
+  stopMicrophone();
+  if(toneActive)toggleTone();
+});
 
 function getFFTForBand(bandIdx){
   if(!micActive||!analyser||!freqData)return 0;

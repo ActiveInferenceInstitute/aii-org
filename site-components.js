@@ -203,7 +203,8 @@
     const D = devicePixelRatio || 1;
     const baseW = parseInt(canvas.width), baseH = parseInt(canvas.height);
     canvas.width = baseW * D; canvas.height = baseH * D;
-    canvas.style.width = baseW + 'px'; canvas.style.height = baseH + 'px';
+    canvas.style.width = baseW + 'px';
+    canvas.style.height = canvasId === 'header-logo' ? 'auto' : baseH + 'px';
     ctx.scale(D, D);
     const H = baseH, cx = 22 * scale, cy = H / 2, s = 18 * scale;
     ctx.fillStyle = '#fff';
@@ -243,8 +244,22 @@
   const overlay = document.getElementById('mega-overlay');
   let closeTimer = null;
 
+  function cancelMenuClose() {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
+  function deferMenuClose(item, delay) {
+    if (!item.classList.contains('active')) return;
+    cancelMenuClose();
+    closeTimer = setTimeout(() => {
+      closeTimer = null;
+      if (item.classList.contains('active') && !item.contains(document.activeElement)) closeAll();
+    }, delay);
+  }
+
   function openMenu(item) {
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    cancelMenuClose();
     navItems.forEach(ni => {
       if (ni !== item) { ni.classList.remove('active'); const b = ni.querySelector('button'); if (b) b.setAttribute('aria-expanded','false'); }
     });
@@ -254,6 +269,7 @@
   }
 
   function closeAll() {
+    cancelMenuClose();
     navItems.forEach(ni => { ni.classList.remove('active'); const b = ni.querySelector('button'); if (b) b.setAttribute('aria-expanded','false'); });
     overlay.classList.remove('active');
   }
@@ -262,16 +278,16 @@
     const trigger = item.querySelector('button');
     const menu = item.querySelector('.mega-menu');
     if (trigger) trigger.addEventListener('click', e => { e.stopPropagation(); item.classList.contains('active') ? closeAll() : openMenu(item); });
-    item.addEventListener('mouseenter', () => { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } openMenu(item); });
-    item.addEventListener('mouseleave', () => { closeTimer = setTimeout(closeAll, 250); });
-    // Keyboard: open on trigger focus, close when focus leaves the whole item+menu
+    item.addEventListener('mouseenter', () => openMenu(item));
+    item.addEventListener('mouseleave', () => deferMenuClose(item, 250));
+    // Close only after focus has left the whole item and its menu.
     item.addEventListener('focusin', () => openMenu(item));
-    item.addEventListener('focusout', () => { closeTimer = setTimeout(() => {
-      if (!item.contains(document.activeElement)) closeAll(); else if (closeTimer) clearTimeout(closeTimer);
-    }, 150); });
+    item.addEventListener('focusout', () => deferMenuClose(item, 150));
     if (menu) {
-      menu.addEventListener('mouseenter', () => { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } });
-      menu.addEventListener('mouseleave', () => { closeTimer = setTimeout(closeAll, 250); });
+      menu.addEventListener('mouseenter', () => {
+        if (item.classList.contains('active')) cancelMenuClose();
+      });
+      menu.addEventListener('mouseleave', () => deferMenuClose(item, 250));
     }
   });
 
