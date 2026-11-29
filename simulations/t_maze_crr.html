@@ -1331,7 +1331,8 @@ class Rat {
     }
     
     reset() {
-        this.loc = 'center'; 
+        this.loc = 'center';
+        this.pending = null;
         this.x = .5; this.y = .72; 
         this.tx = .5; this.ty = .72;
         this.ang = 0; this.mov = false; this.ph = 0; this.step = 1;
@@ -1378,7 +1379,8 @@ class Rat {
         return {c: cohBuild, p: memPref, t: cohBuild + memPref};
     }
     
-    validPolicies() { 
+    validPolicies() {
+        if (this.pending) return [];
         if (this.loc === 'center') return ['cue', 'left', 'right']; 
         if (this.loc === 'cue') return ['left', 'right']; 
         return []; 
@@ -1421,10 +1423,19 @@ class Rat {
     
     // Execute policy — this is the rupture moment δ(now)
     execute(pol) {
-        this.loc = pol;
-        const l = this.locs[pol];
-        this.tx = l.x; this.ty = l.y;
+        if (!this.validPolicies().includes(pol)) return;
+        this.pending = pol;
+        const target = this.locs[pol];
+        this.tx = target.x;
+        this.ty = target.y;
         this.mov = true;
+    }
+
+    arrive() {
+        const pol = this.pending;
+        this.pending = null;
+        this.loc = pol;
+        this.mov = false;
         this.step++;
         
         // Update coherence field based on observation
@@ -1451,15 +1462,15 @@ class Rat {
             const dx = this.tx - this.x;
             const dy = this.ty - this.y;
             const d = Math.sqrt(dx*dx + dy*dy);
-            if (d > 0.008) {
-                const speed = 0.35 * dt;
+            const speed = 0.35 * dt;
+            if (d > speed) {
                 this.x += (dx / d) * speed;
                 this.y += (dy / d) * speed;
                 this.ang = Math.atan2(dy, dx);
             } else {
                 this.x = this.tx;
                 this.y = this.ty;
-                this.mov = false;
+                this.arrive();
             }
         }
     }
@@ -1624,6 +1635,12 @@ const rat = new Rat();
 const render = new Render(canvas, rat);
 
 let autoRun = false;
+let autoTimer = null;
+
+function cancelAutoStep() {
+    clearTimeout(autoTimer);
+    autoTimer = null;
+}
 let lastTime = 0;
 
 // Slider handlers
@@ -1649,6 +1666,7 @@ $('prefSlider').oninput = e => {
 };
 
 $('stepBtn').onclick = () => {
+    cancelAutoStep();
     if (!rat.mov) {
         const result = rat.selectPolicy();
         if (result) {
@@ -1663,10 +1681,12 @@ $('stepBtn').onclick = () => {
 
 $('autoBtn').onclick = () => {
     autoRun = !autoRun;
+    if (!autoRun) cancelAutoStep();
     $('autoBtn').classList.toggle('active', autoRun);
 };
 
 $('resetBtn').onclick = () => {
+    cancelAutoStep();
     rat.reset();
     updateUI();
 };
@@ -1734,21 +1754,19 @@ function loop(time) {
     
     rat.update(dt);
     
-    if (autoRun && !rat.mov) {
-        const policies = rat.validPolicies();
-        if (policies.length) {
-            setTimeout(() => {
-                if (autoRun) {
-                    const result = rat.selectPolicy();
-                    if (result) {
-                        rat.execute(result.pol);
-                        showThought(result);
-                    }
-                }
-            }, 400);
-        } else {
-            setTimeout(() => { if (autoRun) { rat.reset(); updateUI(); } }, 800);
-        }
+    if (autoRun && !rat.mov && autoTimer === null) {
+        const delay = rat.validPolicies().length ? 400 : 800;
+        autoTimer = setTimeout(() => {
+            autoTimer = null;
+            if (!autoRun || rat.mov) return;
+            const result = rat.selectPolicy();
+            if (result) {
+                rat.execute(result.pol);
+                showThought(result);
+            } else {
+                rat.reset();
+            }
+        }, delay);
     }
     
     render.draw();
