@@ -75,9 +75,25 @@ See [`local-development.md`](local-development.md) for the preview workflow.
 
 ## GitHub Pages publication
 
-GitHub Pages publishes the repository root from `main`. After a publication,
-verify that the successful deployment matches the intended `main` revision,
-then check the affected URLs on the live site.
+GitHub Pages publishes the repository root from `main`. Verify the successful
+deployment's exact Git SHA in GitHub and compare the public site shell and
+representative simulations against that commit:
+
+```bash
+python3 scripts/check_deployed_site.py --commit "$(git rev-parse HEAD)" > /path/to/pages-readback.json
+```
+
+The checker uses configured network transport. It compares the selected public
+files by exact bytes and rereads the homepage and shared JavaScript at the end.
+A missing, stale, changed, or timed-out file produces an unverified receipt
+and a nonzero exit. Review other affected URLs for changes outside this scope.
+
+When Pages remains stale, a maintainer with Pages write permission can request
+a build of the configured source:
+
+```bash
+gh api -X POST repos/ActiveInferenceInstitute/aii-org/pages/builds
+```
 
 ## InstituteOS federation
 
