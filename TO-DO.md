@@ -30,7 +30,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 - [ ] G24-SIM-S1 — response-card synchronization for null and reset states.
 - [ ] G24-SIM-SC1 — reachable merging classification with threat precedence preserved.
 - [ ] G24-SIM-T2 — rebuilt sliders reflect retained model values.
-- [ ] G24-SIM-AN1 — elapsed-time exploration decay and zero-dt behavior.
 
 ## Owner decision
 
