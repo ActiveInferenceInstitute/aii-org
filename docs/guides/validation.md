@@ -73,6 +73,16 @@ python3 -m http.server 8000   # then preview the changed page
 
 See [`local-development.md`](local-development.md) for the preview workflow.
 
+## Simulation model checks
+
+When changing simulation logic, use Node.js to run the relevant check in `simulations/tests/`. For the original tree quiz, run this from the repository root:
+
+```bash
+node simulations/tests/tree_quiz.test.js
+```
+
+The [simulation guide](../../simulations/README.md) explains the available model checks and their recorded outputs. The GitHub Actions site check runs the Bun link and asset checks. Run the Node model checks locally.
+
 ## GitHub Pages publication
 
 GitHub Pages publishes the repository root from `main`. Verify the successful

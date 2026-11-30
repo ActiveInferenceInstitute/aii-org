@@ -52,7 +52,7 @@ python3 -m http.server 8000
 
 The link check uses Bun's built-in HTML parser and requires no package installation. It checks HTML and inline Markdown links, local assets, HTML fragment targets, same-domain absolute URLs, and links injected by the shared header/footer. An optional directory argument checks a copy: `bun scripts/check-site.mjs /path/to/site-copy`. It exits nonzero on missing targets. It does not check external services, Markdown heading fragments, CSS URLs, or links generated inside simulation scripts.
 
-The server command is for local preview; stop it after testing. Check the changed page at desktop and mobile widths, exercise its navigation with a keyboard, and inspect browser errors. Also preview under an `/aii-org/` mount when changing relative paths. There is no build pipeline or simulation test suite.
+The server command is for local preview; stop it after testing. Check the changed page at desktop and mobile widths, exercise its navigation with a keyboard, and inspect browser errors. Also preview under an `/aii-org/` mount when changing relative paths. The site needs no build step. When changing simulation logic, run the relevant [Node model check](docs/guides/validation.md#simulation-model-checks).
 
 ## Research and scholarly links
 
