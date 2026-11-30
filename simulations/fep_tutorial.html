@@ -757,8 +757,10 @@
                     { label: "Believes it will observe", id: "prefObs", type: "text", value: "Food, Safety" }
                 ],
                 controls: [
-                    { label: "Food preference", id: "foodPref", min: 0, max: 1, value: 0.8, step: 0.1 },
-                    { label: "Safety preference", id: "safetyPref", min: 0, max: 1, value: 0.5, step: 0.1 }
+                    { label: "Food preference", id: "foodPref", min: 0, max: 1, step: 0.1, getValue: () => Fish.preferences.food,
+                        setValue: value => { Fish.preferences.food = value; } },
+                    { label: "Safety preference", id: "safetyPref", min: 0, max: 1, step: 0.1, getValue: () => Fish.preferences.safety,
+                        setValue: value => { Fish.preferences.safety = value; } }
                 ],
                 showPolicies: false,
                 actions: [{ label: "🍕 Drop Food", action: "dropFood" }, { label: "⚠️ Danger", action: "addDanger" }],
@@ -792,12 +794,12 @@
             },
             {
                 title: "Expected Free Energy",
-                instruction: `Now the crucial step: <span class="concept">Expected Free Energy (G)</span>.<div class="equation-box"><div class="equation-main">G(π) = Expected Ambiguity + Risk</div><div class="equation-note">Expected surprise for FUTURE observations under policy π</div></div><div class="comparison-box"><div class="compare-item"><div class="compare-title">VFE (F)</div><div class="compare-text">Current surprise<br>No preferences<br>Drives perception</div></div><div class="compare-item highlight"><div class="compare-title">EFE (G)</div><div class="compare-text">Expected future surprise<br>Includes preferences<br>Drives action</div></div></div>The fish selects the policy with <em>lowest</em> G.`,
-                task: "Watch the G values for each policy. The fish chooses the policy with LOWEST expected free energy.",
+                instruction: `Now the crucial step: <span class="concept">Expected Free Energy (G)</span>.<div class="equation-box"><div class="equation-main">G(π) = Expected Ambiguity + Risk</div><div class="equation-note">Expected surprise for FUTURE observations under policy π</div></div><div class="comparison-box"><div class="compare-item"><div class="compare-title">VFE (F)</div><div class="compare-text">Current surprise<br>No preferences<br>Drives perception</div></div><div class="compare-item highlight"><div class="compare-title">EFE (G)</div><div class="compare-text">Expected future surprise<br>Includes preferences<br>Drives action</div></div></div>The fish selects the policy with <em>lowest</em> G. This demo approximates G with weighted penalties and a danger adjustment.`,
+                task: "Compare the raw G scores with the 1 − G bars. Lower G produces a longer bar. Only the drawn bars are clipped to the 0–1 range.",
                 concepts: [
-                    { label: "G(explore)", id: "gExplore", type: "bar", value: 0.4, color: "#6c8" },
-                    { label: "G(exploit)", id: "gExploit", type: "bar", value: 0.5, color: "#6c8" },
-                    { label: "G(safe)", id: "gSafe", type: "bar", value: 0.7, color: "#6c8" }
+                    { label: "1 − G(explore)", id: "gExplore", policy: "explore", type: "bar", value: 0.4, color: "#6c8" },
+                    { label: "1 − G(exploit)", id: "gExploit", policy: "exploit", type: "bar", value: 0.5, color: "#6c8" },
+                    { label: "1 − G(safe)", id: "gSafe", policy: "safe", type: "bar", value: 0.7, color: "#6c8" }
                 ],
                 controls: null,
                 showPolicies: true,
@@ -815,7 +817,8 @@
                     { label: "Dominant driver", id: "dominant", type: "text", value: "Balanced" }
                 ],
                 controls: [
-                    { label: "Sensory precision (π)", id: "precision", min: 0.1, max: 1, value: 0.5, step: 0.1 }
+                    { label: "Sensory precision (π)", id: "precision", min: 0.1, max: 1, step: 0.1,
+                        getValue: () => Fish.sensoryPrecision, setValue: value => { Fish.sensoryPrecision = value; } }
                 ],
                 showPolicies: true,
                 actions: [{ label: "❓ Mystery", action: "dropMystery" }, { label: "🍕 Food", action: "dropFood" }],
@@ -1347,6 +1350,7 @@
         }
         
         function loadStep(stepIndex) {
+            if (!state.tutorialActive) return;
             if (stepIndex >= tutorialSteps.length) {
                 finishTutorial();
                 return;
@@ -1395,18 +1399,18 @@
                 controlsSection.classList.add('visible');
                 let html = '';
                 step.controls.forEach(c => {
-                    html += `<div class="slider-group"><div class="slider-label"><span>${c.label}</span><span id="${c.id}Val">${c.value.toFixed(2)}</span></div><input type="range" class="slider" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></div>`;
+                    const current = c.getValue();
+                    html += `<div class="slider-group"><div class="slider-label"><label for="${c.id}">${c.label}</label><span id="${c.id}Val">${current.toFixed(2)}</span></div><input type="range" class="slider" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${current}"></div>`;
                 });
                 document.getElementById('controlsContent').innerHTML = html;
                 
                 step.controls.forEach(c => {
                     const slider = document.getElementById(c.id);
                     slider.addEventListener('input', (e) => {
-                        document.getElementById(c.id + 'Val').textContent = parseFloat(e.target.value).toFixed(2);
-                        if (c.id.includes('food')) Fish.preferences.food = parseFloat(e.target.value);
-                        if (c.id.includes('safety')) Fish.preferences.safety = parseFloat(e.target.value);
-                        if (c.id.includes('precision')) Fish.sensoryPrecision = parseFloat(e.target.value);
-                        if (state.prefsAdjusted !== undefined) state.prefsAdjusted++;
+                        const value = e.target.valueAsNumber;
+                        c.setValue(value);
+                        document.getElementById(c.id + 'Val').textContent = value.toFixed(2);
+                        state.prefsAdjusted++;
                     });
                 });
             } else {
@@ -1454,11 +1458,14 @@
         
         function finishTutorial() {
             document.getElementById('tutorialComplete').classList.add('visible');
+            document.getElementById('freePlayBtn').focus();
         }
-        
+
         function enterFreePlay() {
-            document.getElementById('tutorialComplete').classList.remove('visible');
+            const completion = document.getElementById('tutorialComplete');
+            if (!state.tutorialActive || !completion.classList.contains('visible')) return;
             state.tutorialActive = false;
+            completion.classList.remove('visible');
             
             // Show all visualizations
             state.showBeliefZone = true;
@@ -1471,6 +1478,7 @@
             state.showDecomposition = true;
             
             // Update header
+            document.getElementById('stepIndicator').style.display = 'none';
             document.getElementById('stepNumber').textContent = 'Free Play';
             document.getElementById('stepTitle').textContent = 'Explore Active Inference';
             
@@ -1481,7 +1489,8 @@
                 • High food pref + low safety → exploits aggressively<br>
                 • Low precision → trusts priors, slow to update<br>
                 • Add mysteries → watch epistemic value rise<br>
-                • Add danger → safety policy dominates
+                • Add danger → safety policy dominates<br><br>
+                The 1 − G bar is clipped to the display range. Policy evaluation uses the raw G scores.
             `;
             document.getElementById('taskBox').style.display = 'none';
             
@@ -1499,7 +1508,7 @@
                     <div class="concept-bar"><div class="concept-fill" id="freeEntropy" style="width: 50%; background: #fc6"></div></div>
                 </div>
                 <div class="concept-item">
-                    <div class="concept-label">EFE G(π) of selected</div>
+                    <div class="concept-label">Selected policy 1 − G</div>
                     <div class="concept-bar"><div class="concept-fill" id="freeEFE" style="width: 40%; background: #6c8"></div></div>
                 </div>
                 <div class="concept-item" style="margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(100,150,200,0.15);">
@@ -1585,8 +1594,9 @@
                 Fish.y = canvasHeight / 2;
             };
             document.getElementById('nextBtn').classList.remove('primary');
+            document.getElementById('actionBtn1').focus();
         }
-        
+
         function handleAction(action) {
             const margin = 30;
             if (action === 'dropFood') {
@@ -1607,6 +1617,11 @@
             }
         }
         
+        function drawInversePolicyScore(fill, score) {
+            const inverse = Math.min(1, Math.max(0, 1 - score));
+            fill.style.width = (inverse * 100) + '%';
+        }
+
         function updateUI() {
             // Free play mode - update live metrics
             if (!state.tutorialActive) {
@@ -1622,7 +1637,7 @@
                 
                 const sel = Fish.policies[Fish.selectedPolicy];
                 if (sel) {
-                    if (efeEl) efeEl.style.width = ((1 - sel.g) * 100) + '%';
+                    if (efeEl) drawInversePolicyScore(efeEl, sel.g);
                     if (epistEl) epistEl.style.width = (sel.epistemic * 100) + '%';
                     if (pragEl) pragEl.style.width = (sel.pragmatic * 100) + '%';
                     
@@ -1657,9 +1672,7 @@
                     if (c.id === 'predError') el.style.width = (Fish.predictionError * 100) + '%';
                     else if (c.id === 'vfe') el.style.width = Math.min(100, Fish.vfe * 150) + '%';
                     else if (c.id === 'updating') el.textContent = Fish.vfe > 0.3 ? 'Updating...' : 'Stable';
-                    else if (c.id === 'gExplore') el.style.width = ((1 - Fish.policies.explore.g) * 100) + '%';
-                    else if (c.id === 'gExploit') el.style.width = ((1 - Fish.policies.exploit.g) * 100) + '%';
-                    else if (c.id === 'gSafe') el.style.width = ((1 - Fish.policies.safe.g) * 100) + '%';
+                    else if (c.policy) drawInversePolicyScore(el, Fish.policies[c.policy].g);
                     else if (c.id === 'epistemic') {
                         const sel = Fish.policies[Fish.selectedPolicy];
                         el.style.width = (sel.epistemic * 100) + '%';
