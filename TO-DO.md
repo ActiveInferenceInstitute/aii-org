@@ -8,8 +8,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 
 ## P2 / medium — acceptance pending
 
-- [ ] G24-SIM-T1 — coherent one-way Free Play transition.
-- [ ] G24-SIM-T3 — truthful inverse-G labels and presentation-only clipping.
 - [ ] G24-SIM-TR1 — stored growth proxy versus formal F, including catalogue consumer.
 - [ ] G24-SIM-AN2 — distinct role controllers and actual control consumers, including catalogue.
 - [ ] G24-SIM-N1 — visual culling versus complete dynamics and fixed endpoint, including catalogue.
@@ -29,7 +27,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 - [ ] G24-SIM-I1 — hidden presentation gating with world evolution preserved.
 - [ ] G24-SIM-S1 — response-card synchronization for null and reset states.
 - [ ] G24-SIM-SC1 — reachable merging classification with threat precedence preserved.
-- [ ] G24-SIM-T2 — rebuilt sliders reflect retained model values.
 
 ## Owner decision
 
