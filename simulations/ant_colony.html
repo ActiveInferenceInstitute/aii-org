@@ -653,9 +653,13 @@ function senseGrad(wx,wy,angle,isFood){
     front:sample(wx+cos(angle)*d*1.5,wy+sin(angle)*d*1.5,isFood)}}
 
 function evaporate(dt){
-  const r=pow(1-evapRate*0.012,dt*60);
+  if(dt===0)return;
+  // Both retention factors are calibrated per 60 Hz frame.
+  const nominalFrames=dt*60;
+  const r=pow(1-evapRate*0.012,nominalFrames);
+  const exploreRetention=r*pow(.97,nominalFrames);
   for(let i=0;i<pherFood.length;i++){pherFood[i]*=r;if(pherFood[i]<.001)pherFood[i]=0}
-  for(let i=0;i<pherExplore.length;i++){pherExplore[i]*=r*.97;if(pherExplore[i]<.001)pherExplore[i]=0}
+  for(let i=0;i<pherExplore.length;i++){pherExplore[i]*=exploreRetention;if(pherExplore[i]<.001)pherExplore[i]=0}
 }
 
 // ─── NEST & FOOD ─────────────────────────────────────────
