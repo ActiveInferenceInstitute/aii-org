@@ -8,8 +8,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 
 ## P2 / medium — acceptance pending
 
-- [ ] G24-SIM-A1 — truthful non-monotonic heuristic explanation and action history.
-- [ ] G24-SIM-A2 — zero-evidence endpoints, undefined displays and recovery.
 - [ ] G24-SIM-T1 — coherent one-way Free Play transition.
 - [ ] G24-SIM-T3 — truthful inverse-G labels and presentation-only clipping.
 - [ ] G24-SIM-TR1 — stored growth proxy versus formal F, including catalogue consumer.
