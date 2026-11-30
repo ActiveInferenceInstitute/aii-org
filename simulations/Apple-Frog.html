@@ -507,7 +507,14 @@
             color: var(--text-secondary);
         }
 
-        /* Free Energy Gauge */
+        .evidence-status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Heuristic gauge */
         .fe-gauge {
             height: 120px;
             display: flex;
@@ -877,7 +884,7 @@
                         <span class="quote-source">— Chapter 2, Active Inference Textbook</span>
                     </div>
 
-                    <p>Look at the <strong>Prediction Error</strong> indicator on the right. It shows the magnitude of the mismatch between your belief and the actual stimulus.</p>
+                    <p>The <strong>Prediction Error</strong> indicator shows the absolute difference between the posterior probability of apple and the stimulus setting.</p>
 
                     <div class="concept-highlight">
                         <h4>The Problem</h4>
@@ -927,22 +934,18 @@
                     <h3 class="step-title">Free Energy</h3>
                 </div>
                 <div class="tutorial-content">
-                    <p>Both perception and action serve the <strong>same objective</strong>: minimizing <strong>variational free energy</strong>.</p>
+                    <p>Active inference describes both perception and action in terms of <strong>variational free energy</strong>.</p>
 
                     <div class="equation">F = D_KL[Q(μ) || P(μ|o)] − ln P(o)</div>
 
-                    <p>Free energy is an upper bound on surprise. It increases when:</p>
-                    <ul style="margin: 16px 0 16px 20px; color: var(--text-secondary); font-size: 14px;">
-                        <li>Your beliefs diverge from the true state</li>
-                        <li>Observations are unexpected under your model</li>
-                    </ul>
+                    <p>For a fixed model, free energy is an upper bound on surprise. The KL term measures how far an approximate belief is from the model's posterior.</p>
 
                     <div class="concept-highlight">
                         <h4>The Fundamental Insight</h4>
                         <p>Living organisms minimize free energy by actively controlling their action-perception loops. This is the "active" in Active Inference.</p>
                     </div>
 
-                    <p>Watch the <strong>Free Energy gauge</strong>. It decreases when you successfully resolve prediction errors.</p>
+                    <p>The <strong>Heuristic Score</strong> gauge adds the squared mismatch to 0.3 times the Bernoulli KL from posterior to prior, with the probabilities in the KL term clamped to 0.01–0.99. This illustrative score can rise, fall or stay the same after either choice.</p>
                 </div>
                 <div class="tutorial-nav">
                     <button class="btn" onclick="prevStep()">← Back</button>
@@ -966,11 +969,11 @@
                             <li>Observe the <strong>Stimulus</strong> (what's actually there)</li>
                             <li>Note the <strong>Prediction Error</strong></li>
                             <li>Choose: <strong>Update Belief</strong> or <strong>Look Elsewhere</strong></li>
-                            <li>Watch <strong>Free Energy</strong> decrease</li>
+                            <li>Compare how the <strong>Heuristic Score</strong> and prediction error change</li>
                         </ol>
                     </div>
 
-                    <p style="margin-top: 20px;">Notice how both strategies reduce prediction error, but in fundamentally different ways:</p>
+                    <p style="margin-top: 20px;">Compare which input each strategy changes in this demo.</p>
 
                     <p><strong style="color: var(--accent-blue);">Perception</strong> = Model fits world<br>
                     <strong style="color: var(--accent-gold);">Action</strong> = World fits model</p>
@@ -1070,11 +1073,11 @@
                 <div class="action-buttons">
                     <button class="action-btn perception" onclick="performPerception()">
                         <h4>Update Belief</h4>
-                        <p>Change mind to fit world</p>
+                        <p>Move prior toward stimulus</p>
                     </button>
                     <button class="action-btn action" onclick="performAction()">
                         <h4>Look Elsewhere</h4>
-                        <p>Change world to fit mind</p>
+                        <p>Sample near the prior</p>
                     </button>
                 </div>
             </div>
@@ -1103,6 +1106,7 @@
                         <span class="dist-value" id="posterior-frog-val">50%</span>
                     </div>
                 </div>
+                    <p class="evidence-status" id="evidence-status" role="status" hidden>Zero evidence under this prior. The posterior, prediction error and heuristic score are undefined.</p>
             </div>
 
             <!-- Prediction Error -->
@@ -1121,19 +1125,19 @@
                 </div>
             </div>
 
-            <!-- Free Energy -->
+            <!-- Heuristic score -->
             <div class="metric-card">
                 <div class="metric-header">
-                    <span class="metric-title">Variational Free Energy F</span>
+                    <span class="metric-title">Heuristic Score</span>
                     <span class="metric-value" id="fe-value">0.00</span>
                 </div>
                 <div class="fe-gauge">
                     <div class="fe-bar-container">
-                        <div class="fe-bar" id="fe-bar" style="height: 10%;"></div>
+                        <div class="fe-bar" id="fe-bar" style="height: 0%;"></div>
                     </div>
                     <div class="fe-labels">
-                        <span>Low (Good)</span>
-                        <span>High (Bad)</span>
+                        <span>Lower score</span>
+                        <span>Higher score</span>
                     </div>
                 </div>
             </div>
@@ -1142,6 +1146,7 @@
             <div class="metric-card" style="flex: 1;">
                 <div class="metric-header">
                     <span class="metric-title">Action History</span>
+                    <small>Newest first</small>
                 </div>
                 <div class="history-log" id="history-log">
                     <div class="history-item" style="background: transparent; text-align: center; color: var(--text-muted);">
@@ -1173,7 +1178,7 @@
                 </div>
             </div>
             
-            <p>Both strategies minimize the same quantity: <strong>variational free energy</strong>—the discrepancy between your model and the world.</p>
+            <p>Active inference describes these choices in terms of <strong>variational free energy</strong>. The demo uses an illustrative score to track the result of each choice.</p>
             
             <button class="btn btn-primary start-btn" onclick="closeIntroModal()">Begin Tutorial →</button>
         </div>
@@ -1193,7 +1198,7 @@
          * 
          * Demonstrates the Low Road to Active Inference (Chapter 2)
          * - Perception as inference
-         * - Prediction error and free energy
+         * - Prediction error and a heuristic score
          * - Two ways to minimize discrepancy: perception vs action
          * 
          * Part of the Active Inference Institute pedagogical simulations
@@ -1211,7 +1216,7 @@
             stimulus: 0.5,        // True state (0 = frog, 1 = apple)
             posterior: 0.5,       // Updated belief after inference
             predictionError: 0,   // |posterior - stimulus|
-            freeEnergy: 0,        // Variational free energy
+            heuristic: 0,         // Squared mismatch plus weighted, clamped KL
             
             // CRR internal tracking (not shown in GUI)
             coherence: 0,         // Accumulated alignment between belief and world
@@ -1235,6 +1240,7 @@
             posteriorFrogBar: document.getElementById('posterior-frog-bar'),
             posteriorAppleVal: document.getElementById('posterior-apple-val'),
             posteriorFrogVal: document.getElementById('posterior-frog-val'),
+            evidenceStatus: document.getElementById('evidence-status'),
             peVisual: document.getElementById('pe-visual'),
             peIcon: document.getElementById('pe-icon'),
             peMagnitude: document.getElementById('pe-magnitude'),
@@ -1290,7 +1296,7 @@
             const unnormFrog = likelihoodFrog * (1 - state.prior);
             const normConstant = unnormApple + unnormFrog;
             
-            state.posterior = normConstant > 0 ? unnormApple / normConstant : 0.5;
+            state.posterior = normConstant > 0 ? unnormApple / normConstant : null;
         }
 
         /**
@@ -1300,22 +1306,19 @@
          * This is the discrepancy between what we believe and what's there
          */
         function computePredictionError() {
-            // Prediction error is mismatch between belief and reality
-            state.predictionError = Math.abs(state.posterior - state.stimulus);
+            state.predictionError = state.posterior === null
+                ? null
+                : Math.abs(state.posterior - state.stimulus);
         }
 
         /**
-         * Compute variational free energy
-         * F = D_KL[Q||P] - ln P(o)
-         * 
-         * Simplified: F ≈ prediction_error² + complexity
-         * 
-         * CRR internal: coherence = -∫dF/dt
-         * As free energy decreases, coherence increases
+         * Compute the demo score from the squared mismatch and clamped KL term.
          */
-        function computeFreeEnergy() {
-            // Simplified free energy computation
-            // Includes prediction error and a complexity term
+        function computeHeuristic() {
+            if (state.predictionError === null) {
+                state.heuristic = null;
+                return;
+            }
             const predictionTerm = state.predictionError * state.predictionError;
             
             // Complexity: KL divergence between posterior and prior
@@ -1324,22 +1327,19 @@
             const q = Math.max(0.01, Math.min(0.99, state.prior));
             const klDiv = p * Math.log(p / q) + (1 - p) * Math.log((1 - p) / (1 - q));
             
-            state.freeEnergy = predictionTerm + 0.3 * Math.max(0, klDiv);
+            state.heuristic = predictionTerm + 0.3 * Math.max(0, klDiv);
             
-            // CRR: Update coherence (internal only)
-            // Coherence increases as free energy decreases
-            const dF = -state.freeEnergy;
-            state.coherence = Math.max(0, state.coherence + dF * 0.1);
+            state.coherence = Math.max(0, state.coherence - state.heuristic * 0.1);
         }
 
         // ========== UI UPDATES ==========
         function updateAll() {
             computePosterior();
             computePredictionError();
-            computeFreeEnergy();
+            computeHeuristic();
             updatePosteriorDisplay();
             updatePredictionErrorDisplay();
-            updateFreeEnergyDisplay();
+            updateHeuristicDisplay();
         }
 
         function updateStimulus() {
@@ -1366,6 +1366,14 @@
         }
 
         function updatePosteriorDisplay() {
+            elements.evidenceStatus.hidden = state.posterior !== null;
+            if (state.posterior === null) {
+                elements.posteriorAppleBar.style.width = '0%';
+                elements.posteriorFrogBar.style.width = '0%';
+                elements.posteriorAppleVal.textContent = '—';
+                elements.posteriorFrogVal.textContent = '—';
+                return;
+            }
             const applePercent = Math.round(state.posterior * 100);
             const frogPercent = 100 - applePercent;
             
@@ -1375,14 +1383,25 @@
             elements.posteriorFrogVal.textContent = `${frogPercent}%`;
         }
 
+        function formatMetric(value) {
+            return value === null ? 'Undefined' : value.toFixed(2);
+        }
+
         function updatePredictionErrorDisplay() {
             const pe = state.predictionError;
-            elements.peMagnitude.textContent = pe.toFixed(2);
+            elements.peMagnitude.textContent = formatMetric(pe);
+
+            if (pe === null) {
+                elements.peVisual.className = 'pe-visual';
+                elements.peIcon.textContent = '—';
+                elements.peStatus.textContent = 'Zero evidence under this prior';
+                return;
+            }
             
             if (pe < 0.2) {
                 elements.peVisual.className = 'pe-visual low';
                 elements.peIcon.textContent = '✓';
-                elements.peStatus.textContent = 'Predictions match observations';
+                elements.peStatus.textContent = 'Small mismatch';
             } else if (pe < 0.5) {
                 elements.peVisual.className = 'pe-visual medium';
                 elements.peIcon.textContent = '~';
@@ -1394,10 +1413,10 @@
             }
         }
 
-        function updateFreeEnergyDisplay() {
-            const fePercent = Math.min(100, state.freeEnergy * 100);
+        function updateHeuristicDisplay() {
+            const fePercent = state.heuristic === null ? 0 : Math.min(100, state.heuristic * 100);
             elements.feBar.style.height = `${fePercent}%`;
-            elements.feValue.textContent = state.freeEnergy.toFixed(2);
+            elements.feValue.textContent = formatMetric(state.heuristic);
         }
 
         // ========== ACTIONS ==========
@@ -1406,11 +1425,11 @@
          * PERCEPTION: Update belief to match world
          * "Change your mind to fit the world"
          * 
-         * Mechanism: Shift posterior toward the stimulus
+         * Mechanism: Shift the prior toward the stimulus
          */
         function performPerception() {
             const oldPrior = state.prior;
-            const oldPE = state.predictionError;
+            const before = { predictionError: state.predictionError, heuristic: state.heuristic };
             
             // Perceptual update: prior moves toward stimulus
             // This represents "changing your mind"
@@ -1421,13 +1440,12 @@
             updateAll();
             
             // Log action
-            const newPE = state.predictionError;
             addHistoryItem('perception', 
-                `Belief updated: ${Math.round(oldPrior * 100)}% → ${Math.round(state.prior * 100)}% apple`,
-                `Prediction error: ${oldPE.toFixed(2)} → ${newPE.toFixed(2)}`
+                `Prior adjusted: ${Math.round(oldPrior * 100)}% → ${Math.round(state.prior * 100)}% apple`,
+                before
             );
             
-            showToast('✓', 'Belief updated to match sensory evidence', 'var(--accent-blue)');
+            showToast('✓', 'Prior moved toward the stimulus', 'var(--accent-blue)');
         }
 
         /**
@@ -1438,7 +1456,7 @@
          */
         function performAction() {
             const oldStimulus = state.stimulus;
-            const oldPE = state.predictionError;
+            const before = { predictionError: state.predictionError, heuristic: state.heuristic };
             
             // Action: sample new stimulus that matches our belief
             // Add some noise to make it interesting
@@ -1453,18 +1471,17 @@
             updateAll();
             
             // Log action
-            const newPE = state.predictionError;
-            const foundWhat = state.stimulus > 0.5 ? 'apple' : 'frog';
             addHistoryItem('action',
-                `Looked elsewhere and found: ${foundWhat}`,
-                `Prediction error: ${oldPE.toFixed(2)} → ${newPE.toFixed(2)}`
+                `Stimulus sampled: ${Math.round(oldStimulus * 100)}% → ${Math.round(state.stimulus * 100)}% apple`,
+                before
             );
             
-            showToast('👁', 'Sampled new observation matching expectations', 'var(--accent-gold)');
+            showToast('👁', 'Sampled a new stimulus', 'var(--accent-gold)');
         }
 
-        function addHistoryItem(type, action, result) {
+        function addHistoryItem(type, action, before) {
             const log = elements.historyLog;
+            const result = `Prediction error ${formatMetric(before.predictionError)} → ${formatMetric(state.predictionError)}. Heuristic score ${formatMetric(before.heuristic)} → ${formatMetric(state.heuristic)}.`;
             
             // Clear "no actions" message if present
             if (state.history.length === 0) {
@@ -1476,7 +1493,7 @@
             const item = document.createElement('div');
             item.className = `history-item ${type}`;
             item.innerHTML = `
-                <div class="action-type">${type === 'perception' ? '🧠 Perception' : '🎯 Action'}</div>
+                <div class="action-type">${state.history.length}. ${type === 'perception' ? '🧠 Perception' : '🎯 Action'}</div>
                 <div class="result">${action}<br>${result}</div>
             `;
             
@@ -1544,7 +1561,7 @@
             state.stimulus = 0.5;
             state.posterior = 0.5;
             state.predictionError = 0;
-            state.freeEnergy = 0;
+            state.heuristic = 0;
             state.coherence = 0;
             state.history = [];
             
