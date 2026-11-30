@@ -14,8 +14,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 - [ ] G24-SIM-D2 — empirical dopamine result versus toy law, including catalogue.
 - [ ] G24-SIM-M2 — fixed-belief INFO-arrival explanation.
 - [ ] G24-SIM-CM2 — P(left), certainty and actual attractor-strength descriptions.
-- [ ] G24-SIM-Q1 — tree proxy/theory and Medium quiz cost/value signs.
-- [ ] G24-SIM-Q2 — Difficult bounded-rationality answer and feedback convention.
 - [ ] G24-SIM-C2 — Greenwood inverse coordinates and frequency sweep.
 - [ ] G24-SIM-E1 — precision readout and sensory-inversion overlay.
 - [ ] G24-SIM-E2 — truthful null-context and genuine shader-failure boundaries.
