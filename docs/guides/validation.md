@@ -44,9 +44,9 @@ it is the right source (see
 
 ## Continuous integration
 
-GitHub currently reports the hosted `Site check` workflow as manually disabled.
-While it is paused, run the local check from a clean checkout and record its
-output and the exact revision with the pull request.
+Check the `Site check` result in GitHub Actions. If the hosted result is
+unavailable, run the local check from a clean checkout and record its output
+and the exact revision with the pull request.
 
 [`ci.yml`](../../.github/workflows/ci.yml) defines the site check for pushes to
 `main` and pull requests targeting `main`:

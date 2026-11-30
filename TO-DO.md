@@ -4,13 +4,10 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 
 ## P1 / major — acceptance pending
 
-- [ ] G24-SIM-M1 — FEP T-maze pending-action custody and physical-arrival ordering.
-- [ ] G24-SIM-CM1 — independently qualify CRR T-maze custody and arrival ordering.
 - [ ] G24-SIM-C1 — microphone ownership, cancellation/failure/teardown, including separately authorized real capture.
 
 ## P2 / medium — acceptance pending
 
-- [ ] G24-WEB-1 — narrow-header geometry, aspect/DPR and project-prefix behavior.
 - [ ] G24-SIM-A1 — truthful non-monotonic heuristic explanation and action history.
 - [ ] G24-SIM-A2 — zero-evidence endpoints, undefined displays and recovery.
 - [ ] G24-SIM-T1 — coherent one-way Free Play transition.
@@ -31,7 +28,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 
 ## P3 / minor
 
-- [ ] G24-WEB-2 — responsive menu state and deferred-close ownership.
 - [ ] G24-SIM-I1 — hidden presentation gating with world evolution preserved.
 - [ ] G24-SIM-S1 — response-card synchronization for null and reset states.
 - [ ] G24-SIM-SC1 — reachable merging classification with threat precedence preserved.
