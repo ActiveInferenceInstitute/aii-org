@@ -95,6 +95,22 @@ canvas{display:block;width:100%;height:100%}
 
 #quiz-close{position:absolute;top:20px;right:24px;font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(40,30,15,.45);cursor:pointer;background:none;border:none;padding:4px 10px;transition:color .2s;z-index:51}
 #quiz-close:hover{color:rgba(35,25,10,.7)}
+
+@media (max-width: 700px) {
+  #eq { left: auto; right: 12px; font-size: 14px; padding-inline: 8px; }
+  #title { top: 105px; left: 12px; right: 12px; text-align: center; }
+  #info-btn, #quiz-btn { top: 63px; transform: none; padding-inline: 12px; }
+  #info-btn { left: 12px; }
+  #quiz-btn { left: auto; right: 12px; }
+  #hud { left: 12px; right: 12px; bottom: 105px; white-space: pre-wrap; font-size: 10px; line-height: 1.5; padding: 8px 10px; }
+  #fep-hud { display: none; }
+  #controls { left: 12px; right: 12px; bottom: 12px; transform: none; gap: 12px; padding: 10px; }
+  .ctrl-group { flex: 1; min-width: 0; }
+  .ctrl-group label { font-size: 9px; }
+  .ctrl-group input[type=range] { width: 100%; }
+  .diff-select { flex-wrap: wrap; gap: 8px; }
+  .diff-btn { padding-inline: 14px; }
+}
 </style>
 
 <style>
@@ -110,7 +126,7 @@ canvas{display:block;width:100%;height:100%}
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
-    z-index: 10000;
+    z-index: 20;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     transition: all 0.2s ease;
@@ -214,8 +230,11 @@ canvas{display:block;width:100%;height:100%}
 <p>The model generates <em>predictions</em> about what sensory data the tip should receive. When actual observations differ from predictions, the tip experiences <em>prediction error</em>.</p>
 
 <div class="eq-block">Prediction error: ε = observation − prediction
-Free energy:     F = complexity − accuracy
-                 F ≈ Π × ε  (precision-weighted prediction error)</div>
+Variational free energy: F = complexity − accuracy</div>
+
+<p>The display averages a <strong>growth proxy</strong> across active tips. Each tip stores the product of its growth accumulator and the precision setting when it updates. The branch threshold uses the growth accumulator itself. The separate prediction-error reading is the mean precision-weighted absolute mismatch from the prior preference.</p>
+
+<p>Formal variational free energy uses the KL divergence from the prior as its complexity term and the expected log likelihood as its accuracy term.</p>
 
 <p>The tip can resolve this error in two ways:</p>
 
@@ -245,15 +264,14 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <h3>EPISTEMIC VS PRAGMATIC VALUE</h3>
 
-<p>The <em>Epistemic ↔ Pragmatic</em> slider controls two components of Expected Free Energy (G):</p>
+<p>The <em>Epistemic ↔ Pragmatic</em> slider adjusts angular exploration in this tree. The formal policy cost G illustrates how information gain and preferences can both favour a policy.</p>
 
 <p><strong>Epistemic value</strong> (information gain) — branches explore to reduce uncertainty about their environment. "Where <em>might</em> light be? Let me grow sideways to find out."</p>
 
-<p><strong>Pragmatic value</strong> (expected utility) — branches exploit known resources. "I <em>know</em> light is above. Let me grow straight up."</p>
+<p><strong>Pragmatic value</strong> (expected log preference) — branches exploit known resources. "I <em>know</em> light is above. Let me grow straight up." Preference cost is the negative of this value.</p>
 
-<div class="eq-block">G = epistemic value + pragmatic value
-  = information gain + preferred observations
-  = "how much will I learn?" + "how close to my goals?"</div>
+<div class="eq-block">G = preference cost − information gain
+Minimise G across policies</div>
 
 <h3>THE MARKOV BLANKET</h3>
 
@@ -318,7 +336,7 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <div class="glossary-item">
 <div class="glossary-term">PREDICTION ERROR (ε)</div>
-<div class="glossary-def">The difference between predicted and actual observations. Under the Laplace approximation, minimising free energy reduces to minimising precision-weighted prediction errors. The glowing tips show prediction error accumulating before a branching decision.</div>
+<div class="glossary-def">The difference between predicted and actual observations. Under the Laplace approximation, minimising free energy reduces to minimising precision-weighted prediction errors. The glowing tips show the growth accumulator approaching its branching threshold.</div>
 </div>
 
 <div class="glossary-item">
@@ -333,7 +351,7 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <div class="glossary-item">
 <div class="glossary-term">EXPECTED FREE ENERGY (G)</div>
-<div class="glossary-def">Evaluates future policies by combining epistemic value (information gain — "how much will I learn?") and pragmatic value ("how close to my preferences?"). Low G = a policy that both informs and satisfies.</div>
+<div class="glossary-def">Evaluates future policies as preference cost minus expected information gain. Better predicted outcomes reduce preference cost, and greater information gain also reduces G.</div>
 </div>
 
 <div class="glossary-item">
@@ -471,7 +489,7 @@ document.getElementById('priorSlider').addEventListener('input', e => { userPrio
 document.getElementById('epistemicSlider').addEventListener('input', e => { userEpistemic = parseFloat(e.target.value); document.getElementById('epistemicVal').textContent = `ε = ${userEpistemic.toFixed(2)}`; });
 
 // ═══ SEGMENT ═══
-let segments = [], totalRuptures = 0, maxGenUp = 0, maxGenDown = 0, totalFreeEnergy = 0;
+let segments = [], totalRuptures = 0, maxGenUp = 0, maxGenDown = 0;
 
 function newSegment(x, y, angle, gen, isRoot, parentIdx) {
   const omega = getOmega(), lenRatio = getLenRatio(), widthDecay = getWidthDecay();
@@ -481,7 +499,7 @@ function newSegment(x, y, angle, gen, isRoot, parentIdx) {
   return {
     x, y, angle, gen, isRoot, parent: parentIdx, len, width,
     C: 0, omega, rate, ruptured: false, rupT: 0,
-    freeEnergy: 0, precision: userPrecision, predictionError: 0,
+    growthProxy: 0, precision: userPrecision, predictionError: 0,
     growth: 0, growRate: 1.6 + rnd() * 1.0,
     phase: rnd() * TAU, sway: 0,
     curve: (rnd() - 0.5) * CURVATURE * 2
@@ -516,7 +534,7 @@ function rupture(s, idx) {
 
 // ═══ SEED ═══
 function seed() {
-  segments = []; totalRuptures = 0; maxGenUp = 0; maxGenDown = 0; totalFreeEnergy = 0;
+  segments = []; totalRuptures = 0; maxGenUp = 0; maxGenDown = 0;
   for (let i = 0; i < FORK_N; i++) {
     const t = (i / (FORK_N - 1 || 1) - 0.5) * 2;
     segments.push(newSegment(0, 0, -PI/2 + t * getSpread() * 0.3 + (rnd()-.5)*.04, 0, false, -1));
@@ -536,7 +554,7 @@ const MAX_SEGMENTS = 8000;
 const narratives = [
   "Each tip holds a <em>generative model</em> — a prediction about where growth leads.",
   "Growth is <em>action</em>: changing the world to match the model's predictions.",
-  "When prediction error accumulates, the tip must <em>update its beliefs</em> — and branch.",
+  "When its growth accumulator crosses a threshold, the tip branches.",
   "Branching is <em>policy selection</em> — the agent chooses between future trajectories.",
   "The tree expects to grow, and acts accordingly. This is <em>self-evidencing</em>.",
   "High precision → rigid commitment. Low precision → flexible exploration.",
@@ -545,7 +563,7 @@ const narratives = [
   "The ground line is a <em>Markov blanket</em> — separating two inference domains.",
   "Epistemic value: how much will I learn by growing this way?",
   "Pragmatic value: how close to my preferences will this path take me?",
-  "Free energy = complexity − accuracy. The tree seeks simple, accurate models.",
+  "Free energy = complexity − accuracy. The tree displays a growth proxy based on its own accumulation rule.",
   "Each branch point is an <em>irreversible belief update</em>. The tip has committed.",
   "The trunk provides slow-timescale context. Twigs are fast-timescale inference.",
   "The simulation's limits are <em>variational inference</em> — bounded rationality in action.",
@@ -564,7 +582,6 @@ let t = 0;
 function update(dt) {
   t += dt;
   const curMaxGen = maxGenForZoom(), omega = getOmega();
-  let frameFE = 0;
 
   for (let i = 0; i < segments.length; i++) {
     const s = segments[i];
@@ -584,15 +601,13 @@ function update(dt) {
         s.C += L * dt;
         const envSignal = s.isRoot ? 0.5 : (1 - (s.angle + PI/2) / PI);
         s.predictionError = abs(envSignal - userPrior) * userPrecision;
-        s.freeEnergy = s.C * userPrecision;
-        frameFE += s.freeEnergy;
+        s.growthProxy = s.C * userPrecision;
         const threshold = C_STAR + (rnd() - 0.5) * 2 * CV * C_STAR;
         if (s.C >= threshold) rupture(s, i);
       }
     }
     if (s.ruptured) s.rupT += dt;
   }
-  totalFreeEnergy = frameFE;
 
   narTimer += dt;
   if (narVisible && narTimer > 6) { narrativeEl.classList.remove('visible'); narVisible = false; }
@@ -819,7 +834,7 @@ function draw() {
         const normC = min(1, s.C / C_STAR);
         const glR = max(1.5, (2 + normC * 5) * cam.zoom * pow(lenRatio, s.gen));
         ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 25), 0, TAU);
-        // Warm amber glow — free energy accumulating
+        // Warm amber glow shows the growth accumulator approaching its threshold.
         ctx.fillStyle = `rgba(200,170,60,${normC * 0.22 * fade})`; ctx.fill();
       }
       const mx = (s1.x + s2.x) / 2 + sin(s.angle + PI / 2) * pixLen * s.curve;
@@ -838,7 +853,7 @@ function draw() {
 
   // ═══ HUD ═══
   const tips = segments.filter(s => !s.ruptured);
-  const avgFE = tips.length ? tips.reduce((a, s) => a + s.freeEnergy, 0) / tips.length : 0;
+  const avgGrowthProxy = tips.length ? tips.reduce((a, s) => a + s.growthProxy, 0) / tips.length : 0;
   const avgPE = tips.length ? tips.reduce((a, s) => a + s.predictionError, 0) / tips.length : 0;
   const curMaxGen = maxGenForZoom();
 
@@ -846,7 +861,7 @@ function draw() {
     `agents ${segments.length}  active tips ${tips.length}  belief updates ${totalRuptures}\n` +
     `zoom ${cam.zoom < 10 ? cam.zoom.toFixed(2) : cam.zoom < 1000 ? cam.zoom.toFixed(0) : (cam.zoom/1000).toFixed(1)+'k'}`+
     `  hierarchy depth ${curMaxGen}  branches ↑${maxGenUp}  roots ↓${maxGenDown}\n` +
-    `avg free energy ${avgFE.toFixed(3)}  avg prediction error ${avgPE.toFixed(3)}`;
+    `avg growth proxy ${avgGrowthProxy.toFixed(3)}  avg prediction error ${avgPE.toFixed(3)}`;
 
   fepHudEl.textContent =
     `§ ACTIVE INFERENCE\n` +
@@ -908,7 +923,7 @@ const quizData = {
       ans: 1, explain: "Variational free energy F is an upper bound on surprise: F ≥ −ln P(o). Minimising F therefore minimises surprise (Ch. 2)." },
     { q: "In the tree, what does a branching event represent in Active Inference terms?",
       opts: ["A random mutation", "A belief update and policy selection — choosing between future trajectories", "The tree dying and regrowing", "Nothing — it is purely decorative"],
-      ans: 1, explain: "Each branching point is a belief update: prediction error has accumulated to a threshold, and the agent selects between competing growth policies (Ch. 7)." },
+      ans: 1, explain: "The simulation branches when its growth accumulator crosses a threshold. This illustrates a commitment to new growth directions (Ch. 7)." },
   ],
   medium: [
     { q: "Free energy decomposes into complexity minus accuracy. What does the complexity term penalise?",
@@ -917,9 +932,9 @@ const quizData = {
     { q: "Why does the tree grow finer structure only where you zoom in?",
       opts: ["It is a rendering bug", "It demonstrates precision-weighted resource allocation — like the brain devoting more computation to attended stimuli", "The simulation runs faster when zoomed in", "It is saving battery"],
       ans: 1, explain: "This is variational inference in action: limited computational resources are allocated where precision of observation is highest, analogous to attentional gain modulation (Ch. 2, 10)." },
-    { q: "Expected Free Energy (G) decomposes into two terms. What are they?",
-      opts: ["Energy and entropy", "Epistemic value (information gain) and pragmatic value (preferred observations)", "Complexity and accuracy", "Perception and action"],
-      ans: 1, explain: "G = epistemic value + pragmatic value. Epistemic value drives exploration (reducing uncertainty); pragmatic value drives exploitation (achieving preferences). Ch. 7." },
+    { q: "Lower expected free energy G is preferred. Policies A and B both have preference cost 2. Their expected information gains are 1 and 3, respectively. Which policy has lower G?",
+      opts: ["A, because its G is 1 and B’s G is 5", "B, because its G is −1 and A’s G is 1", "A, because its G is −1 and B’s G is 1", "The policies tie because their preference costs are equal"],
+      ans: 1, explain: "G = preference cost − information gain. A gives 2 − 1 = 1 and B gives 2 − 3 = −1, so B has lower G (Ch. 7)." },
     { q: "What does the explore–exploit trade-off correspond to in the Precision slider?",
       opts: ["High precision = explore, low precision = exploit", "High precision = exploit (rigid, committed), low precision = explore (flexible, uncertain)", "Precision has nothing to do with explore–exploit", "The slider only affects colour"],
       ans: 1, explain: "High precision sharpens policy selection toward exploitation of current beliefs. Low precision broadens it toward exploration of alternatives (Ch. 7)." },
@@ -958,9 +973,9 @@ const quizData = {
     { q: "Friston, Levin et al. (2015) proposed that morphogenesis can be understood through the FEP. What is the key insight?",
       opts: ["Cells grow randomly until they find the right shape", "Developing tissues maintain organisation by minimising variational free energy — cell fate decisions are belief updates under a generative model of target morphology", "Morphogenesis requires a central controller", "The FEP only applies to neural systems, not to morphogenesis"],
       ans: 1, explain: "Friston & Levin showed that cells can be modelled as Active Inference agents whose generative models encode target morphology — differentiation is belief updating, and tissue maintenance is self-evidencing." },
-    { q: "In what precise sense is the complexity cost in free energy related to bounded rationality?",
-      opts: ["Complexity is measured in dollars", "Decreasing the entropy of beliefs before a choice (gaining precision) is computationally costly — so a bounded agent must find a compromise between accuracy and the cost of deliberation, which is exactly F = accuracy − complexity", "Bounded rationality ignores complexity entirely", "Complexity only matters for artificial systems"],
-      ans: 1, explain: "The 'free energy theory of bounded rationality' (Ortega & Braun, 2013; Ch. 10) formalises the trade-off: more precise beliefs yield higher accuracy but incur greater complexity cost. F minimisation is the optimal compromise." },
+    { q: "A bounded agent can adopt an approximation that increases belief complexity by 2 and improves accuracy by 3. Under F = complexity − accuracy, how does this change F?",
+      opts: ["F increases by 1, so minimising F favours the current approximation", "F decreases by 1, so minimising F favours the new approximation", "F increases by 5, so minimising F favours the current approximation", "F stays the same because both terms increase"],
+      ans: 1, explain: "The change in F is 2 − 3 = −1. The accuracy gain outweighs the added belief complexity, so the new approximation has lower F (Ch. 10)." },
   ]
 };
 
