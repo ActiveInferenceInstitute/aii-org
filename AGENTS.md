@@ -26,16 +26,24 @@ The codebase is organized into strict functional modules:
 
 ## File Inventory
 
-| Category | Count | Directory | Description |
-|----------|-------|-----------|-------------|
-| Core layout | 1 | `/` | `index.html` landing page |
-| Shared logic | 2 | `/` | `site.css`, `site-components.js` |
-| Site Pages | 8 | `/pages/` | history, vision-mission, bod, sab, simulations, research, education, tools |
-| Simulations | 16 | `/simulations/` | Standalone HTML: 12 main + 3 supplemental + 1 unlisted discussion file |
-| Base Media | 18 | `/assets/` | 11 simulation thumbnails, 2 cover images, 4 site icons/social-preview assets, 1 PDF |
-| BOD headshots| 10 | `/assets/bod/` | Retained as a media archive; the roster page links the canonical registry |
-| SAB headshots| 29 | `/assets/sab/` | Retained as a media archive; the roster page links the canonical registry |
-| Documentation | 6 | `/docs/` | Cross-cutting guides (index, architecture, local development, validation) plus the research-bibliography source records |
+Counts are live, not copied into prose; they drift whenever a page, simulation or asset is added. Regenerate them with:
+
+```bash
+for d in pages simulations assets assets/bod assets/sab docs; do
+  printf '%-16s %s files\n' "$d/" "$(find "$d" -maxdepth 1 -type f | wc -l)"
+done
+```
+
+| Category | Directory | Description |
+|----------|-----------|-------------|
+| Core layout | `/` | `index.html` landing page (`index_original.html` is the previous home page) |
+| Shared logic | `/` | `site.css`, `site-components.js` |
+| Site pages | `/pages/` | history, vision-mission, bod, sab, simulations, research, education, tools |
+| Simulations | `/simulations/` | Standalone HTML: main, supplemental, `_v2` editions, arcade, walk-throughs and one unlisted discussion file; `kit/` and `tests/` hold shared rules and model tests |
+| Base media | `/assets/` | Simulation thumbnails, cover images, site icons, social-preview image, PDF payload |
+| BOD headshots | `/assets/bod/` | Retained as a media archive; the roster page links the canonical registry |
+| SAB headshots | `/assets/sab/` | Retained as a media archive; the roster page links the canonical registry |
+| Documentation | `/docs/` | Cross-cutting guides (index, architecture, local development, validation) plus the research-bibliography source records |
 
 ## Editing Notes
 
