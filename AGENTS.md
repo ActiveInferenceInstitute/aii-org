@@ -70,3 +70,10 @@ bun scripts/check-site.mjs
 
 It resolves local HTML and inline Markdown links, assets, fragment targets, and links
 injected by the shared header/footer. It does not establish runtime behavior. There is no build step.
+
+## Merge gate
+
+Merges are gated by this repository's local checks, run on the exact commit
+being merged. GitHub Actions workflows run only when started by hand
+(`workflow_dispatch`) and are never a merge requirement. Re-enabling an
+automatic trigger is a deliberate, per-workflow decision.
