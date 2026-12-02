@@ -609,7 +609,6 @@
             margin-bottom: 10px;
         }
         
-        .readout-row.total { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
         
         .readout-label {
             font-family: 'JetBrains Mono', monospace;
@@ -634,7 +633,6 @@
         
         .readout-fill.coherence { background: linear-gradient(90deg, #40a080, #6fc); }
         .readout-fill.regeneration { background: linear-gradient(90deg, #cc9050, #ffb870); }
-        .readout-fill.total { background: linear-gradient(90deg, #3080a0, #4af); }
         
         .readout-val {
             font-family: 'JetBrains Mono', monospace;
@@ -1079,14 +1077,15 @@
                     <h3>CRR Parameters</h3>
                     
                     <div class="phase-control">
-                        <label><strong>Initial Coherence</strong></label>
-                        <div class="control-desc">Current certainty about context (0 = incoherent, 1 = fully coherent)</div>
+                        <label for="phaseUnc"><strong>P(left)</strong></label>
+                        <div class="control-desc">Probability that the reward is on the left. Certainty is the distance from an even belief, scaled from 0% to 100%.</div>
                         <div class="slider-row">
-                            <span class="slider-end">LOW</span>
+                            <span class="slider-end">0%</span>
                             <input type="range" id="phaseUnc" min="0" max="1" step="0.05" value="0.2">
-                            <span class="slider-end">HIGH</span>
+                            <span class="slider-end">100%</span>
                         </div>
-                        <div class="slider-val" id="phaseUncVal">20%</div>
+                        <div class="slider-val" id="phaseUncVal">P(left) 20%</div>
+                        <div class="slider-val" id="phaseCertainty">Certainty 60%</div>
                     </div>
                     
                     <div class="phase-control">
@@ -1113,40 +1112,40 @@
                     
                     <div class="phase-control">
                         <label><strong>Ω (Omega)</strong></label>
-                        <div class="control-desc">Boundary flexibility: Low = peaked/decisive, High = broad/exploratory</div>
+                        <div class="control-desc">Higher Ω reduces the difference between regeneration weights, slows directed movement and adds more random motion.</div>
                         <div class="slider-row">
                             <span class="slider-end">RIGID</span>
-                            <input type="range" id="phasePrec" min="0.5" max="5" step="0.1" value="2">
+                            <input type="range" id="phasePrec" min="0.5" max="5" step="0.1" value="0.5">
                             <span class="slider-end">FLEXIBLE</span>
                         </div>
-                        <div class="slider-val" id="phasePrecVal">Ω = 2.0</div>
+                        <div class="slider-val" id="phasePrecVal">Ω = 0.5</div>
                     </div>
                     
                     <button class="phase-btn" id="phaseReset">Reset Agent Position</button>
                 </div>
                 
                 <div class="phase-readout">
-                    <h3>Live CRR Decomposition</h3>
+                    <h3>Attractor Strengths</h3>
                     <div class="readout-row">
-                        <span class="readout-label">Coherence pull:</span>
+                        <span class="readout-label">Coherence</span>
                         <div class="readout-bar"><div class="readout-fill coherence" id="readoutE"></div></div>
                         <span class="readout-val" id="readoutEVal">0.00</span>
                     </div>
                     <div class="readout-row">
-                        <span class="readout-label">Regen. pull:</span>
-                        <div class="readout-bar"><div class="readout-fill regeneration" id="readoutP"></div></div>
-                        <span class="readout-val" id="readoutPVal">0.00</span>
+                        <span class="readout-label">Left regeneration</span>
+                        <div class="readout-bar"><div class="readout-fill regeneration" id="readoutL"></div></div>
+                        <span class="readout-val" id="readoutLVal">0.00</span>
                     </div>
-                    <div class="readout-row total">
-                        <span class="readout-label">Combined R:</span>
-                        <div class="readout-bar"><div class="readout-fill total" id="readoutG"></div></div>
-                        <span class="readout-val" id="readoutGVal">0.00</span>
+                    <div class="readout-row">
+                        <span class="readout-label">Right regeneration</span>
+                        <div class="readout-bar"><div class="readout-fill regeneration" id="readoutR"></div></div>
+                        <span class="readout-val" id="readoutRVal">0.00</span>
                     </div>
                 </div>
                 
                 <div class="phase-insight">
                     <div class="insight-icon">🌀</div>
-                    <p id="phaseInsight">Low coherence → agent seeks information first (coherence attractor dominates).</p>
+                    <p>The coherence strength increases as certainty falls and scales with Coherence Weight. Positive regeneration scores, scaled by Preference Weight, set the left and right strengths. These strengths set the attractors’ glow and contribute to the forces on the agent.</p>
                 </div>
             </div>
         </div>
@@ -1781,7 +1780,7 @@ const phaseCanvas = $('phaseCanvas');
 let phaseCtx = null;
 
 const phase = {
-    coherence: 0.2,      // current coherence level (0-1)
+    pLeft: 0.2,          // probability that the reward is on the left
     cohWeight: 1.0,      // coherence building weight
     prefWeight: 1.0,     // preference/regeneration weight  
     omega: 0.5,          // boundary flexibility
@@ -1796,21 +1795,24 @@ const attractors = {
     regenRight: { x: 0.85, y: 0.25, label: 'RIGHT', color: '#ffb870', rgba: 'rgba(255,184,112,' }
 };
 
+function calcPhaseCertainty() {
+    return Math.abs(2 * phase.pLeft - 1);
+}
+
 function calcCRR() {
-    const c = phase.coherence;
+    const pLeft = phase.pLeft;
     const cW = phase.cohWeight;
     const pW = phase.prefWeight;
-    
-    // Coherence deficit: peaks when uncertain (c ≈ 0.5)
-    const deficit = 1 - Math.abs(2 * c - 1);
+
+    // Coherence deficit peaks at an even belief.
+    const deficit = 1 - calcPhaseCertainty();
     
     // Coherence building value (like epistemic value)
     const cohValue = deficit * cW * 2;
     
     // Memory-weighted regeneration toward each side
-    // Assume left is "correct" for visualization; coherence c represents P(left correct)
-    const expLeft = Math.exp(c / (phase.omega + 0.1));
-    const expRight = Math.exp((1-c) / (phase.omega + 0.1));
+    const expLeft = Math.exp(pLeft / (phase.omega + 0.1));
+    const expRight = Math.exp((1 - pLeft) / (phase.omega + 0.1));
     const normLeft = expLeft / (expLeft + expRight);
     const normRight = 1 - normLeft;
     
@@ -1818,7 +1820,11 @@ function calcCRR() {
     const regenLeft = (normLeft * 6 + normRight * -6) * pW / 6;
     const regenRight = (normRight * 6 + normLeft * -6) * pW / 6;
     
-    return { cohValue, regenLeft, regenRight };
+    return {
+        cohValue,
+        regenLeft: Math.max(0, regenLeft),
+        regenRight: Math.max(0, regenRight)
+    };
 }
 
 function getForces() {
@@ -1832,7 +1838,7 @@ function getForces() {
     const cDx = attractors.coherence.x - ax;
     const cDy = attractors.coherence.y - ay;
     const cDist = Math.sqrt(cDx*cDx + cDy*cDy) + 0.01;
-    const cForce = Math.max(0, crr.cohValue) * 0.8;
+    const cForce = crr.cohValue * 0.8;
     fx += (cDx / cDist) * cForce;
     fy += (cDy / cDist) * cForce;
     
@@ -1840,7 +1846,7 @@ function getForces() {
     const lDx = attractors.regenLeft.x - ax;
     const lDy = attractors.regenLeft.y - ay;
     const lDist = Math.sqrt(lDx*lDx + lDy*lDy) + 0.01;
-    const lForce = Math.max(0, crr.regenLeft) * 0.6;
+    const lForce = crr.regenLeft * 0.6;
     fx += (lDx / lDist) * lForce;
     fy += (lDy / lDist) * lForce;
     
@@ -1848,7 +1854,7 @@ function getForces() {
     const rDx = attractors.regenRight.x - ax;
     const rDy = attractors.regenRight.y - ay;
     const rDist = Math.sqrt(rDx*rDx + rDy*rDy) + 0.01;
-    const rForce = Math.max(0, crr.regenRight) * 0.6;
+    const rForce = crr.regenRight * 0.6;
     fx += (rDx / rDist) * rForce;
     fy += (rDy / rDist) * rForce;
     
@@ -1863,25 +1869,6 @@ function getForces() {
         regenLeft: crr.regenLeft,
         regenRight: crr.regenRight
     };
-}
-
-function updateInsight() {
-    const crr = calcCRR();
-    let text = '';
-    
-    if (phase.coherence < 0.3) {
-        text = 'Low coherence → agent seeks information first (coherence attractor dominates).';
-    } else if (phase.coherence > 0.7) {
-        text = 'High coherence → agent knows reward location, regenerates directly (memory-weighted preference dominates).';
-    } else if (phase.cohWeight < 0.3) {
-        text = 'Low coherence weight → agent ignores information, gambles on reward.';
-    } else if (phase.prefWeight < 0.3) {
-        text = 'Low preference weight → agent wanders, not driven by regeneration toward reward.';
-    } else {
-        text = 'Balanced weights → agent integrates coherence-building and memory-weighted preference.';
-    }
-    
-    $('phaseInsight').textContent = text;
 }
 
 function resizePhaseCanvas() {
@@ -1937,12 +1924,11 @@ function drawPhaseSpace() {
     }
     
     // Draw attractors
-    const drawAttractor = (att, strength, isCoherence) => {
+    const drawAttractor = (att, strength) => {
         const px = att.x * w;
         const py = att.y * h;
         const baseR = 25;
-        const clampedStrength = Math.max(0, strength);
-        const r = baseR + clampedStrength * 30;
+        const r = baseR + strength * 30;
         
         // Glow using rgba colors
         const grad = ctx.createRadialGradient(px, py, 0, px, py, r * 1.5);
@@ -1954,11 +1940,10 @@ function drawPhaseSpace() {
         ctx.arc(px, py, r * 1.5, 0, Math.PI * 2);
         ctx.fill();
         
-        // Core - ensure radius never goes negative
-        const coreRadius = Math.max(4, 8 + clampedStrength * 12);
+        const coreRadius = 8 + strength * 12;
         ctx.fillStyle = att.color;
         ctx.shadowColor = att.color;
-        ctx.shadowBlur = Math.max(5, 15 + clampedStrength * 10);
+        ctx.shadowBlur = 15 + strength * 10;
         ctx.beginPath();
         ctx.arc(px, py, coreRadius, 0, Math.PI * 2);
         ctx.fill();
@@ -1976,9 +1961,9 @@ function drawPhaseSpace() {
         ctx.fillText(strength.toFixed(2), px, py + r + 30);
     };
     
-    drawAttractor(attractors.coherence, forces.cohValue, true);
-    drawAttractor(attractors.regenLeft, forces.regenLeft, false);
-    drawAttractor(attractors.regenRight, forces.regenRight, false);
+    drawAttractor(attractors.coherence, forces.cohValue);
+    drawAttractor(attractors.regenLeft, forces.regenLeft);
+    drawAttractor(attractors.regenRight, forces.regenRight);
     
     // Draw agent trail
     if (phase.agent.trail.length > 1) {
@@ -2029,12 +2014,12 @@ function drawPhaseSpace() {
     }
     
     // Update readouts
-    $('readoutE').style.width = Math.min(100, Math.max(0, forces.cohValue) * 50) + '%';
-    $('readoutP').style.width = Math.min(100, Math.max(0, forces.regenLeft + 1) * 50) + '%';
-    $('readoutG').style.width = Math.min(100, Math.max(0, forces.cohValue + forces.regenLeft + 1) * 35) + '%';
+    $('readoutE').style.width = forces.cohValue * 25 + '%';
+    $('readoutL').style.width = forces.regenLeft * 50 + '%';
+    $('readoutR').style.width = forces.regenRight * 50 + '%';
     $('readoutEVal').textContent = forces.cohValue.toFixed(2);
-    $('readoutPVal').textContent = forces.regenLeft.toFixed(2);
-    $('readoutGVal').textContent = (forces.cohValue + forces.regenLeft).toFixed(2);
+    $('readoutLVal').textContent = forces.regenLeft.toFixed(2);
+    $('readoutRVal').textContent = forces.regenRight.toFixed(2);
 }
 
 function updatePhaseAgent() {
@@ -2074,21 +2059,19 @@ function phaseLoop() {
 
 // Slider handlers for phase space
 $('phaseUnc').oninput = e => {
-    phase.coherence = parseFloat(e.target.value);
-    $('phaseUncVal').textContent = Math.round(phase.coherence * 100) + '%';
-    updateInsight();
+    phase.pLeft = parseFloat(e.target.value);
+    $('phaseUncVal').textContent = 'P(left) ' + Math.round(phase.pLeft * 100) + '%';
+    $('phaseCertainty').textContent = 'Certainty ' + Math.round(calcPhaseCertainty() * 100) + '%';
 };
 
 $('phaseEpi').oninput = e => {
     phase.cohWeight = parseFloat(e.target.value);
     $('phaseEpiVal').textContent = phase.cohWeight.toFixed(1);
-    updateInsight();
 };
 
 $('phasePrag').oninput = e => {
     phase.prefWeight = parseFloat(e.target.value);
     $('phasePragVal').textContent = phase.prefWeight.toFixed(1);
-    updateInsight();
 };
 
 $('phasePrec').oninput = e => {
@@ -2110,7 +2093,6 @@ window.addEventListener('resize', () => {
 
 goToStep(0);
 setTimeout(resizePhaseCanvas, 100);
-updateInsight();
 requestAnimationFrame(loop);
 requestAnimationFrame(phaseLoop);
 </script>
