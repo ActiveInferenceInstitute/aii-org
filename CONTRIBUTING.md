@@ -46,7 +46,7 @@ From the repository root, run:
 
 ```bash
 git diff --check
-bun scripts/check-site.mjs
+bun scripts/check-local.mjs
 python3 -m http.server 8000
 ```
 
