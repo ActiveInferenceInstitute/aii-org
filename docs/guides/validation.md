@@ -72,7 +72,7 @@ python3 -m http.server 8000   # then preview the changed page
 ```
 
 The local gate uses Bun for the site check and the focused ant colony,
-Apple/Frog, cochlea and tree quiz regressions. It runs without package
+Apple/Frog, cochlea, T-maze and tree quiz regressions. It runs without package
 installation. Use the [preview workflow](local-development.md) and the
 simulation-specific checks below for the pages you change.
 
