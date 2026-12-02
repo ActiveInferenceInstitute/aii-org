@@ -1,0 +1,24 @@
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const tests = [
+  'simulations/tests/ant_colony.test.js',
+  'simulations/tests/apple_frog.test.js',
+  'simulations/tests/cochlea.test.js',
+  'simulations/tests/tree_quiz.test.js',
+];
+
+for (const file of tests) {
+  if (!(await Bun.file(join(root, file)).exists())) {
+    throw new Error(`Missing local regression ${file}`);
+  }
+}
+
+for (const args of [['scripts/check-site.mjs'], ['test', ...tests]]) {
+  const result = Bun.spawnSync([process.execPath, ...args], {
+    cwd: root,
+    stdio: ['ignore', 'inherit', 'inherit'],
+  });
+  if (!result.success) process.exit(result.exitCode || 1);
+}
