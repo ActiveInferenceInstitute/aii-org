@@ -4,10 +4,9 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const html = readFileSync(path.join(__dirname, '..', 'tree_with_quiz.html'), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-
-function loadPage() {
+function loadPage(page = 'tree_with_quiz.html') {
+  const html = readFileSync(path.join(__dirname, '..', page), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const element = {
     getContext: () => ({ setTransform() {} }),
     addEventListener() {},
@@ -24,7 +23,7 @@ function loadPage() {
     requestAnimationFrame() {},
     setTimeout() {},
   });
-  vm.runInContext(script, context, { filename: 'tree_with_quiz.html' });
+  vm.runInContext(script, context, { filename: page });
   return expression => vm.runInContext(expression, context);
 }
 
@@ -36,6 +35,24 @@ test('the stored growth proxy is independent of prediction error and the branch 
   run('userPrior = 0; update(0)');
   assert.notEqual(run('tip.predictionError'), originalMismatch);
   assert.equal(run('tip.growthProxy'), 0.625);
+
+  run('tip.C = C_STAR - 0.01; update(0)');
+  assert.ok(run('tip.growthProxy > C_STAR'));
+  assert.equal(run('tip.ruptured'), false);
+  run('tip.C = C_STAR + 0.01; update(0)');
+  assert.equal(run('tip.ruptured'), true);
+});
+
+test('the original tree stores the precision-weighted growth proxy through a growth step', () => {
+  const run = loadPage('self_evidencing_tree.html');
+  run('const tip = segments[0]; tip.growth = 1; tip.C = 0.25; userPrecision = 2.5; update(0.05)');
+  const accumulator = run('tip.C');
+  const originalMismatch = run('tip.predictionError');
+  assert.ok(accumulator > 0.25);
+  assert.equal(run('tip.growthProxy'), accumulator * 2.5);
+  run('userPrior = 0; update(0)');
+  assert.notEqual(run('tip.predictionError'), originalMismatch);
+  assert.equal(run('tip.growthProxy'), accumulator * 2.5);
 
   run('tip.C = C_STAR - 0.01; update(0)');
   assert.ok(run('tip.growthProxy > C_STAR'));
