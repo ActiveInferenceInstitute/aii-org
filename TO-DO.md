@@ -8,7 +8,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 
 ## P2 / medium — acceptance pending
 
-- [ ] G24-SIM-TR1 — stored growth proxy versus formal F, including catalogue consumer.
 - [ ] G24-SIM-AN2 — distinct role controllers and actual control consumers, including catalogue.
 - [ ] G24-SIM-N1 — visual culling versus complete dynamics and fixed endpoint, including catalogue.
 - [ ] G24-SIM-D2 — empirical dopamine result versus toy law, including catalogue.
