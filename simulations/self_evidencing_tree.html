@@ -58,6 +58,17 @@ canvas{display:block;width:100%;height:100%}
 #explainer .glossary-item{margin-bottom:18px}
 #explainer .glossary-term{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(35,25,10,.62);letter-spacing:.06em;font-weight:400}
 #explainer .glossary-def{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(30,22,8,.58);line-height:1.75;margin-top:4px;padding-left:14px;border-left:1px solid rgba(120,100,70,.10)}
+@media (max-width: 700px) {
+  #eq { left: auto; right: 12px; font-size: 14px; padding-inline: 8px; }
+  #title { top: 105px; left: 12px; right: 12px; text-align: center; }
+  #info-btn { top: 63px; left: 12px; transform: none; padding-inline: 12px; }
+  #hud { left: 12px; right: 12px; bottom: 105px; white-space: pre-wrap; font-size: 10px; line-height: 1.5; padding: 8px 10px; }
+  #fep-hud { display: none; }
+  #controls { left: 12px; right: 12px; bottom: 12px; transform: none; gap: 12px; padding: 10px; }
+  .ctrl-group { flex: 1; min-width: 0; }
+  .ctrl-group label { font-size: 9px; }
+  .ctrl-group input[type=range] { width: 100%; }
+}
 </style>
 
 <style>
@@ -73,7 +84,7 @@ canvas{display:block;width:100%;height:100%}
     font-size: 13px;
     font-weight: 500;
     text-decoration: none;
-    z-index: 10000;
+    z-index: 20;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     transition: all 0.2s ease;
@@ -126,7 +137,7 @@ canvas{display:block;width:100%;height:100%}
 
 <h2>THE SELF-EVIDENCING TREE</h2>
 
-<p>This is a pedagogical demonstration applying <em>Active Inference</em> to morphogenesis — the process by which biological form emerges from growth. Friston, Levin and colleagues (2015) showed that morphogenesis can be understood through the Free Energy Principle: developing tissues maintain their organisation by minimising variational free energy, just as brains do. Here, every branch tip is an agent that holds a generative model — a prediction about where it should grow — and acts to minimise the discrepancy between that prediction and the world.</p>
+<p>This is a pedagogical demonstration applying <em>Active Inference</em> to morphogenesis — the process by which biological form emerges from growth. Friston, Levin and colleagues (2015) showed that morphogenesis can be understood through the Free Energy Principle: developing tissues maintain their organisation by minimising variational free energy, just as brains do. The tree uses a growth accumulator and a branching threshold to illustrate how precision and growth preferences can shape a branching structure.</p>
 
 <p>The tree doesn't just grow. It <em>expects</em> to grow, and then fulfils that expectation. This is what Hohwy (2016) calls <em>self-evidencing</em>: a system that gathers evidence for its own existence by acting on the world. All concepts and equations presented here are drawn from the Active Inference textbook by Parr, Pezzulo &amp; Friston (2022).</p>
 
@@ -134,17 +145,20 @@ canvas{display:block;width:100%;height:100%}
 
 <h3>THE GENERATIVE MODEL</h3>
 
-<p>Each branch tip maintains a <em>generative model</em>: a probabilistic description of how its observations are generated from hidden causes. For an above-ground tip, the model says: "I am a branch. I grow toward light. My parent constrains my angle. I will receive brightness proportional to my orientation."</p>
+<p>A <em>generative model</em> describes how observations arise from hidden causes. The preferences in the simulation are simple rules for orienting branches and roots. For an above-ground tip, the model says: "I am a branch. I grow toward light. My parent constrains my angle. I will receive brightness proportional to my orientation."</p>
 
 <p>For a root tip, the model says: "I am a root. I grow toward moisture. The soil offers nutrients in a downward gradient."</p>
 
 <p>The model generates <em>predictions</em> about what sensory data the tip should receive. When actual observations differ from predictions, the tip experiences <em>prediction error</em>.</p>
 
 <div class="eq-block">Prediction error: ε = observation − prediction
-Free energy:     F = complexity − accuracy
-                 F ≈ Π × ε  (precision-weighted prediction error)</div>
+Variational free energy: F = complexity − accuracy</div>
 
-<p>The tip can resolve this error in two ways:</p>
+<p>Formal variational free energy uses the KL divergence from the prior as its complexity term and the expected log likelihood as its accuracy term.</p>
+
+<p>The tree display averages a <strong>growth proxy</strong> across active tips. Each tip stores its growth accumulator multiplied by the precision setting when it updates. The branching threshold uses the growth accumulator itself. The other readout averages the precision-weighted absolute mismatch from the prior preference.</p>
+
+<p>In Active Inference theory, perception and action can both reduce prediction error.</p>
 
 <p><strong>Perception</strong> — update beliefs about where it is and what's happening. Change your mind to fit the world. <strong>Action</strong> — grow in a direction that makes observations match predictions. Change the world to fit your mind.</p>
 
@@ -166,21 +180,20 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <p>In the POMDP formulation (Chapter 4), the <em>C-matrix</em> encodes prior preferences over observations — what the agent <em>wants</em> to observe. For branches: light from above. For roots: moisture from below.</p>
 
-<p>Move the slider: at high values, the tree grows strongly toward its preferred observations (phototropism above, hydrotropism below). At low values, preferences weaken and growth becomes isotropic.</p>
+<p>Higher values bias new branches upward and new roots downward. Lower values reduce this directional bias.</p>
 
 <p>Above ground, you can see the <em>sun</em> — the source of preferred observations. Below ground, <em>moisture gradients</em> are rendered as blue diffusion. The tree's prior preferences align with these environmental features because evolution has shaped its generative model to expect these regularities.</p>
 
 <h3>EPISTEMIC VS PRAGMATIC VALUE</h3>
 
-<p>The <em>Epistemic ↔ Pragmatic</em> slider controls two components of Expected Free Energy (G):</p>
+<p>The <em>Epistemic ↔ Pragmatic</em> slider adjusts the spread of new branches. The formal policy cost G illustrates how information gain and preferences can both favour a policy.</p>
 
 <p><strong>Epistemic value</strong> (information gain) — branches explore to reduce uncertainty about their environment. "Where <em>might</em> light be? Let me grow sideways to find out."</p>
 
-<p><strong>Pragmatic value</strong> (expected utility) — branches exploit known resources. "I <em>know</em> light is above. Let me grow straight up."</p>
+<p><strong>Pragmatic value</strong> (expected log preference) — branches exploit known resources. "I <em>know</em> light is above. Let me grow straight up." Preference cost is the negative of this value.</p>
 
-<div class="eq-block">G = epistemic value + pragmatic value
-  = information gain + preferred observations
-  = "how much will I learn?" + "how close to my goals?"</div>
+<div class="eq-block">G = preference cost − information gain
+Minimise G across policies</div>
 
 <h3>THE MARKOV BLANKET</h3>
 
@@ -205,19 +218,19 @@ Low Π  → vague predictions → wide branching (explore)</div>
   approximation gap         true surprise
   (goes to 0 as Q → P)     (fixed by world)</div>
 
-<p>In our tree, you can <em>see</em> this approximation at work:</p>
+<p>The tree illustrates how a finite computational budget constrains a model.</p>
 
 <p><strong>The 8,000 segment limit</strong> is the tree's finite computational budget — like a brain with a fixed number of neurons. It cannot represent every possible branch. It must allocate resources where they matter most.</p>
 
 <p><strong>Zoom-dependent depth</strong> is <em>precision-weighted resource allocation</em>. Just as the brain devotes more computational resources to attended stimuli (precision-weighting), the tree grows finer structure only where you observe it. Unattended regions remain coarse — like peripheral vision.</p>
 
-<p><strong>Off-screen pruning</strong> is <em>complexity minimisation</em>. The second line of the free energy equation tells us F = complexity − accuracy. Maintaining beliefs about regions that provide no observations is pure complexity cost with zero accuracy benefit. A good variational agent prunes these — exactly as the tree does.</p>
+<p><strong>Off-screen pruning</strong> helps keep the number of simulated segments within its computational budget. It illustrates the role of a resource constraint.</p>
 
 <p>This connects to the textbook's treatment of <em>bounded rationality</em> (Chapter 10): a bounded agent must balance the costs of deliberation against the value of more accurate inference. The "free energy theory of bounded rationality" formalises this trade-off — accuracy improves with more computation, but computation has a complexity cost. The optimum is not infinite precision but the <em>best approximation achievable with available resources</em>.</p>
 
 <div class="quote">"A bounded rational agent has to balance the costs, effort, and timeliness of computation — for example, the information-processing costs of deliberating the best plan."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 10</span></div>
 
-<p>So when you see the tree's limits — its finite depth, its attention-dependent detail, its pruning of the unseen — you are watching <em>variational inference in action</em>. The tree is not failing to be a perfect Bayesian. It is succeeding at being a bounded one.</p>
+<p>The finite depth, zoom-dependent detail and pruning of the unseen make that resource constraint visible.</p>
 
 <h3>HIERARCHICAL INFERENCE</h3>
 
@@ -245,7 +258,7 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <div class="glossary-item">
 <div class="glossary-term">PREDICTION ERROR (ε)</div>
-<div class="glossary-def">The difference between predicted and actual observations. Under the Laplace approximation, minimising free energy reduces to minimising precision-weighted prediction errors. The glowing tips show prediction error accumulating before a branching decision.</div>
+<div class="glossary-def">The difference between predicted and actual observations. Under the Laplace approximation, minimising free energy reduces to minimising precision-weighted prediction errors. The glowing tips show the growth accumulator approaching its branching threshold.</div>
 </div>
 
 <div class="glossary-item">
@@ -260,7 +273,7 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <div class="glossary-item">
 <div class="glossary-term">EXPECTED FREE ENERGY (G)</div>
-<div class="glossary-def">Evaluates future policies by combining epistemic value (information gain — "how much will I learn?") and pragmatic value ("how close to my preferences?"). Low G = a policy that both informs and satisfies.</div>
+<div class="glossary-def">Evaluates future policies as preference cost minus expected information gain. Better predicted outcomes reduce preference cost, and greater information gain also reduces G.</div>
 </div>
 
 <div class="glossary-item">
@@ -270,7 +283,7 @@ Low Π  → vague predictions → wide branching (explore)</div>
 
 <div class="glossary-item">
 <div class="glossary-term">VARIATIONAL APPROXIMATION</div>
-<div class="glossary-def">Since exact Bayesian inference is intractable, Active Inference uses an approximate posterior Q that can be computed efficiently. The simulation's finite segment budget and attention-dependent depth are visible demonstrations of this principle — the tree does the best inference it can with limited resources.</div>
+<div class="glossary-def">Since exact Bayesian inference is intractable, Active Inference uses an approximate posterior Q that can be computed efficiently. The tree's finite segment budget illustrates the resource constraints that motivate approximate inference.</div>
 </div>
 
 <div class="glossary-item">
@@ -398,7 +411,7 @@ document.getElementById('priorSlider').addEventListener('input', e => { userPrio
 document.getElementById('epistemicSlider').addEventListener('input', e => { userEpistemic = parseFloat(e.target.value); document.getElementById('epistemicVal').textContent = `ε = ${userEpistemic.toFixed(2)}`; });
 
 // ═══ SEGMENT ═══
-let segments = [], totalRuptures = 0, maxGenUp = 0, maxGenDown = 0, totalFreeEnergy = 0;
+let segments = [], totalRuptures = 0, maxGenUp = 0, maxGenDown = 0;
 
 function newSegment(x, y, angle, gen, isRoot, parentIdx) {
   const omega = getOmega(), lenRatio = getLenRatio(), widthDecay = getWidthDecay();
@@ -408,7 +421,7 @@ function newSegment(x, y, angle, gen, isRoot, parentIdx) {
   return {
     x, y, angle, gen, isRoot, parent: parentIdx, len, width,
     C: 0, omega, rate, ruptured: false, rupT: 0,
-    freeEnergy: 0, precision: userPrecision, predictionError: 0,
+    growthProxy: 0, precision: userPrecision, predictionError: 0,
     growth: 0, growRate: 1.6 + rnd() * 1.0,
     phase: rnd() * TAU, sway: 0,
     curve: (rnd() - 0.5) * CURVATURE * 2
@@ -443,7 +456,7 @@ function rupture(s, idx) {
 
 // ═══ SEED ═══
 function seed() {
-  segments = []; totalRuptures = 0; maxGenUp = 0; maxGenDown = 0; totalFreeEnergy = 0;
+  segments = []; totalRuptures = 0; maxGenUp = 0; maxGenDown = 0;
   for (let i = 0; i < FORK_N; i++) {
     const t = (i / (FORK_N - 1 || 1) - 0.5) * 2;
     segments.push(newSegment(0, 0, -PI/2 + t * getSpread() * 0.3 + (rnd()-.5)*.04, 0, false, -1));
@@ -461,10 +474,10 @@ const MAX_SEGMENTS = 8000;
 
 // ═══ NARRATIVE ═══
 const narratives = [
-  "Each tip holds a <em>generative model</em> — a prediction about where growth leads.",
+  "Each tip follows a growth rule shaped by its parent direction and the slider settings.",
   "Growth is <em>action</em>: changing the world to match the model's predictions.",
-  "When prediction error accumulates, the tip must <em>update its beliefs</em> — and branch.",
-  "Branching is <em>policy selection</em> — the agent chooses between future trajectories.",
+  "When its growth accumulator crosses a threshold, the tip branches.",
+  "Branching illustrates <em>policy selection</em> by committing to future growth trajectories.",
   "The tree expects to grow, and acts accordingly. This is <em>self-evidencing</em>.",
   "High precision → rigid commitment. Low precision → flexible exploration.",
   "Your zoom is <em>active inference</em> — sampling the world at higher precision.",
@@ -472,10 +485,10 @@ const narratives = [
   "The ground line is a <em>Markov blanket</em> — separating two inference domains.",
   "Epistemic value: how much will I learn by growing this way?",
   "Pragmatic value: how close to my preferences will this path take me?",
-  "Free energy = complexity − accuracy. The tree seeks simple, accurate models.",
-  "Each branch point is an <em>irreversible belief update</em>. The tip has committed.",
+  "Free energy = complexity − accuracy. The tree displays a growth proxy based on its own accumulation rule.",
+  "Each branch point commits the tip to new growth trajectories.",
   "The trunk provides slow-timescale context. Twigs are fast-timescale inference.",
-  "The simulation's limits are <em>variational inference</em> — bounded rationality in action.",
+  "The simulation's limits illustrate a finite computational budget.",
   "Wherever you look first grows deepest — your <em>attention</em> shapes the model.",
 ];
 let narIdx = 0, narTimer = 0, narVisible = false;
@@ -491,7 +504,6 @@ let t = 0;
 function update(dt) {
   t += dt;
   const curMaxGen = maxGenForZoom(), omega = getOmega();
-  let frameFE = 0;
 
   for (let i = 0; i < segments.length; i++) {
     const s = segments[i];
@@ -511,15 +523,13 @@ function update(dt) {
         s.C += L * dt;
         const envSignal = s.isRoot ? 0.5 : (1 - (s.angle + PI/2) / PI);
         s.predictionError = abs(envSignal - userPrior) * userPrecision;
-        s.freeEnergy = s.C * userPrecision;
-        frameFE += s.freeEnergy;
+        s.growthProxy = s.C * userPrecision;
         const threshold = C_STAR + (rnd() - 0.5) * 2 * CV * C_STAR;
         if (s.C >= threshold) rupture(s, i);
       }
     }
     if (s.ruptured) s.rupT += dt;
   }
-  totalFreeEnergy = frameFE;
 
   narTimer += dt;
   if (narVisible && narTimer > 6) { narrativeEl.classList.remove('visible'); narVisible = false; }
@@ -746,7 +756,7 @@ function draw() {
         const normC = min(1, s.C / C_STAR);
         const glR = max(1.5, (2 + normC * 5) * cam.zoom * pow(lenRatio, s.gen));
         ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 25), 0, TAU);
-        // Warm amber glow — free energy accumulating
+        // Warm amber glow shows the growth accumulator approaching its threshold.
         ctx.fillStyle = `rgba(200,170,60,${normC * 0.22 * fade})`; ctx.fill();
       }
       const mx = (s1.x + s2.x) / 2 + sin(s.angle + PI / 2) * pixLen * s.curve;
@@ -765,15 +775,15 @@ function draw() {
 
   // ═══ HUD ═══
   const tips = segments.filter(s => !s.ruptured);
-  const avgFE = tips.length ? tips.reduce((a, s) => a + s.freeEnergy, 0) / tips.length : 0;
+  const avgGrowthProxy = tips.length ? tips.reduce((a, s) => a + s.growthProxy, 0) / tips.length : 0;
   const avgPE = tips.length ? tips.reduce((a, s) => a + s.predictionError, 0) / tips.length : 0;
   const curMaxGen = maxGenForZoom();
 
   hudEl.textContent =
-    `agents ${segments.length}  active tips ${tips.length}  belief updates ${totalRuptures}\n` +
+    `agents ${segments.length}  active tips ${tips.length}  branch events ${totalRuptures}\n` +
     `zoom ${cam.zoom < 10 ? cam.zoom.toFixed(2) : cam.zoom < 1000 ? cam.zoom.toFixed(0) : (cam.zoom/1000).toFixed(1)+'k'}`+
     `  hierarchy depth ${curMaxGen}  branches ↑${maxGenUp}  roots ↓${maxGenDown}\n` +
-    `avg free energy ${avgFE.toFixed(3)}  avg prediction error ${avgPE.toFixed(3)}`;
+    `avg growth proxy ${avgGrowthProxy.toFixed(3)}  avg weighted mismatch ${avgPE.toFixed(3)}`;
 
   fepHudEl.textContent =
     `§ ACTIVE INFERENCE\n` +
@@ -781,7 +791,7 @@ function draw() {
     `Prior preference C = ${userPrior.toFixed(2)}\n` +
     `Epistemic balance ε = ${userEpistemic.toFixed(2)}\n` +
     `──────────────────────\n` +
-    `F = complexity − accuracy\n` +
+    `Theory · F = complexity − accuracy\n` +
     `Variational bound: F ≥ −ln P(o)\n` +
     `Computational budget: ${MAX_SEGMENTS} agents\n` +
     `(bounded rationality in action)`;
