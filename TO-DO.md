@@ -19,7 +19,6 @@ The completed 2026-11-11 documentation pass remains historical. The 2026-11-13 s
 ## P3 / minor
 
 - [ ] G24-SIM-I1 — hidden presentation gating with world evolution preserved.
-- [ ] G24-SIM-S1 — response-card synchronization for null and reset states.
 - [ ] G24-SIM-SC1 — reachable merging classification with threat precedence preserved.
 
 ## Owner decision
