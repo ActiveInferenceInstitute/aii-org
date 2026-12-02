@@ -199,6 +199,12 @@
             margin-bottom: 10px;
         }
         
+        .response-status {
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+        }
+
         .response-option {
             display: flex;
             align-items: center;
@@ -450,6 +456,23 @@
             color: rgba(15, 60, 55, 0.6);
             letter-spacing: 1px;
         }
+        @media (max-width: 620px) {
+            .model-panel, .stats-panel { width: calc(50% - 15px); padding: 12px; }
+            .model-panel { left: 10px; }
+            .stats-panel { right: 10px; }
+            .controls {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: calc(100% - 24px);
+                max-width: none;
+                bottom: 16px;
+                gap: 8px;
+            }
+            .btn { min-height: 44px; padding: 8px; font-size: 10px; }
+            .karl-container { left: 12px; right: 12px; bottom: 124px; gap: 8px; }
+            .karl-avatar { flex: 0 0 40px; height: 40px; font-size: 20px; }
+            .speech-bubble { padding: 9px 12px; }
+        }
     </style>
 
 <style>
@@ -532,6 +555,7 @@
         
         <div class="response-section">
             <div class="response-label">Two ways to minimize free energy</div>
+            <p class="response-status" id="responseStatus" role="status">No response selected.</p>
             
             <div class="response-option" id="perceptionResponse">
                 <div class="response-icon">🧠</div>
@@ -628,6 +652,11 @@
         // THE FISH — An Active Inference Agent
         // =====================================================
         
+        const responseCopy = {
+            perception: 'Perception selected. The fish can revise its predictions.',
+            action: 'Action selected. The fish can change where it swims.',
+        };
+
         const Fish = {
             x: window.innerWidth / 2,
             y: window.innerHeight / 2,
@@ -799,35 +828,26 @@
                 }
             },
             
+            setResponseMode: function(mode) {
+                if (this.responseMode === mode) return;
+                this.responseMode = mode;
+                document.getElementById('perceptionResponse').classList.toggle('active', mode === 'perception');
+                document.getElementById('actionResponse').classList.toggle('active', mode === 'action');
+                document.getElementById('responseStatus').textContent = responseCopy[mode] ?? 'No response selected.';
+            },
+
             decideResponse: function() {
                 if (this.surprise < 0.2) {
-                    this.responseMode = null;
-                    return;
-                }
-                
-                // High precision = prefer perception (trust data, update beliefs)
-                // Low precision = prefer action (trust priors, change world/flee)
-                
-                const perceptionBias = this.omega;
-                const actionBias = 1 - this.omega;
-                
-                // Also depends on type of surprise
-                if (this.beliefs.dangerActive) {
-                    // Danger always triggers action (flee)
-                    this.responseMode = 'action';
+                    this.setResponseMode(null);
+                } else if (this.beliefs.dangerActive) {
+                    this.setResponseMode('action');
                 } else if (this.surprise > 0.5) {
-                    // High surprise: weighted choice
-                    this.responseMode = Math.random() < perceptionBias ? 'perception' : 'action';
+                    this.setResponseMode(Math.random() < this.omega ? 'perception' : 'action');
                 } else {
-                    // Moderate surprise: usually update beliefs
-                    this.responseMode = 'perception';
+                    this.setResponseMode('perception');
                 }
-                
-                // Update UI
-                document.getElementById('perceptionResponse').classList.toggle('active', this.responseMode === 'perception');
-                document.getElementById('actionResponse').classList.toggle('active', this.responseMode === 'action');
             },
-            
+
             updateBehavior: function(worldObjects, w, h, margin) {
                 // Find relevant objects
                 const foods = worldObjects.filter(o => o.type === 'food' && !o.eaten);
@@ -1563,7 +1583,10 @@
             Fish.y = window.innerHeight / 2;
             Fish.beliefs.foodZone = { x: window.innerWidth / 2, y: 150, radius: 200 };
             Fish.beliefs.dangerActive = false;
+            Fish.beliefs.dangerLocation = null;
+            Fish.beliefs.dangerDecay = 0;
             Fish.surprise = 0;
+            Fish.setResponseMode(null);
             Fish.C = 0;
             Fish.C_arch = 0;
             Fish.predictionConfidence = 0.7;
