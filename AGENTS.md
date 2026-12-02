@@ -62,14 +62,15 @@ Then open `http://localhost:8000` to test. All navigation, asset paths, and `bas
 
 ## Validation
 
-Run the repository link and fragment check before committing:
+Run the local validation gate before committing:
 
 ```bash
-bun scripts/check-site.mjs
+bun scripts/check-local.mjs
 ```
 
-It resolves local HTML and inline Markdown links, assets, fragment targets, and links
-injected by the shared header/footer. It does not establish runtime behavior. There is no build step.
+It checks links, assets and fragments, then runs the focused simulation
+regressions with Bun. See the [validation guide](docs/guides/validation.md)
+for the browser and model checks relevant to your change.
 
 ## Merge gate
 

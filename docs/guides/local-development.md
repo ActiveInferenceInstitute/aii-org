@@ -21,14 +21,14 @@ console for errors. When you change relative paths, also preview under an
 1. Read [`../CONTRIBUTING.md`](../../CONTRIBUTING.md) and the directory guide for the
    area you are changing.
 2. Make the change, keeping the site dependency-free.
-3. Run the link and fragment check from the repository root:
+3. Run the local validation gate from the repository root:
 
    ```bash
    git diff --check
-   bun scripts/check-site.mjs
+   bun scripts/check-local.mjs
    ```
 
-   See [`validation.md`](validation.md) for what the check covers and its limits.
+   See the [validation guide](validation.md) for the checks and their scope.
 4. Preview the changed page locally as above.
 
 ## Adding a page

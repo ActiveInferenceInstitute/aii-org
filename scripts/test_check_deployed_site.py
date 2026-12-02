@@ -34,6 +34,7 @@ class ReadbackTest(unittest.TestCase):
                 "-c",
                 "user.email=fixture@example.invalid",
                 "commit",
+                "--no-gpg-sign",
                 "--quiet",
                 "-m",
                 "Reviewed site",

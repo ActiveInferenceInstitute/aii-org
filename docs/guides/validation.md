@@ -67,11 +67,14 @@ Before opening a pull request, from the repository root:
 
 ```bash
 git diff --check
-bun scripts/check-site.mjs
+bun scripts/check-local.mjs
 python3 -m http.server 8000   # then preview the changed page
 ```
 
-See [`local-development.md`](local-development.md) for the preview workflow.
+The local gate uses Bun for the site check and the focused ant colony,
+Apple/Frog, cochlea and tree quiz regressions. It runs without package
+installation. Use the [preview workflow](local-development.md) and the
+simulation-specific checks below for the pages you change.
 
 ## Simulation model checks
 
@@ -84,6 +87,13 @@ node simulations/tests/tree_quiz.test.js
 The [simulation guide](../../simulations/README.md) explains the available model checks and their recorded outputs. The GitHub Actions site check runs the Bun link and asset checks. Run the Node model checks locally.
 
 ## GitHub Pages publication
+
+Run the readback verifier's offline loopback tests with Python 3, Git and
+`curl`. Use your platform's Python 3 launcher if it differs from `python3`.
+
+```bash
+python3 -B -m unittest discover -s scripts -p test_check_deployed_site.py
+```
 
 GitHub Pages publishes the repository root from `main`. Verify the successful
 deployment's exact Git SHA in GitHub and compare the public site shell and
