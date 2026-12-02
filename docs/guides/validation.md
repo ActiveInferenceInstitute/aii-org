@@ -44,12 +44,12 @@ it is the right source (see
 
 ## Continuous integration
 
-Check the `Site check` result in GitHub Actions. If the hosted result is
-unavailable, run the local check from a clean checkout and record its output
-and the exact revision with the pull request.
+Run the local checks from a clean checkout of the exact commit being merged.
+Record the commit SHA and check results in the pull request. See the
+[merge gate](../../AGENTS.md#merge-gate) and the local sequence below.
 
-[`ci.yml`](../../.github/workflows/ci.yml) defines the site check for pushes to
-`main` and pull requests targeting `main`:
+The [`Site check` workflow](../../.github/workflows/ci.yml) is available as an
+optional manual run (`workflow_dispatch`). The job uses
 
 - `ubuntu-latest`, with a ten-minute job timeout;
 - a read-only checkout (`permissions: contents: read`, credentials not
