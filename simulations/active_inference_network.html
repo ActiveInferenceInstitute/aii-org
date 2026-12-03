@@ -230,18 +230,17 @@ canvas#network{width:100%;height:auto;display:block;border-radius:3px}
 <div class="tab-content" id="explainer-scale">
 <div class="explainer">
   <h2>What changes at scale</h2>
-  <p>Beyond ~20 agents, the network crosses a perceptual threshold. Individual blankets
-    become invisible; the canvas becomes a mesh. This is not a rendering limitation.
-    It is what actually happens to the agents: at K₅₀ there are 1,225 Markov blankets
-    and no agent can attend to each one. The system's free energy landscape is dominated
-    by the <em>collective</em>, not by any particular pairwise boundary.</p>
+  <p>Up to 15 agents, the canvas draws every link. At larger sizes it draws a faint
+    mesh and highlights links approaching an update or still flashing after one.
+    Every agent and every pairwise link continues to evolve in the model. With
+    coupling enabled, link updates can affect both agents they connect.</p>
 
   <h2>The quadratic wall</h2>
   <p>Blankets scale as <span class="m">n(n−1)/2</span>. At K₂₀ there are 190.
     At K₅₀ there are 1,225. At K₁₅₀ there are 11,175. The ratio of blankets
     to agents is <span class="m">(n−1)/2</span>, which means K₁₅₀ has 74.5 blankets
-    per agent. Each agent is embedded in 149 simultaneous statistical boundaries.
-    No generative model can track this. The ensemble manages itself.</p>
+    per agent. Each agent is connected to 149 others. That quadratic growth makes
+    individual links harder to distinguish on the canvas.</p>
   <p>This is why organisations develop norms, cultures, and institutions: they are
     <em>compression mechanisms</em> for a blanket space too complex for any agent
     to model. A shared language is a set of blanket states made portable across
@@ -250,18 +249,10 @@ canvas#network{width:100%;height:auto;display:block;border-radius:3px}
     the blanket space into tractable sub-networks.</p>
 
   <h2>Dunbar's number</h2>
-  <p>Robin Dunbar proposed ~150 as the cognitive limit for stable social relationships.
-    In this framework, at K₁₅₀, agent autonomy is
-    <span class="m">1/150 ≈ 0.7%</span>. The collective carries 99.3% of the system's
-    variance. Beyond this, the blankets are so dominant that adding more agents barely
-    changes the collective's dynamics; you need <em>hierarchical structure</em>
-    (sub-networks, departments, clans) to maintain any meaningful agent contribution.</p>
-  <p>Dunbar's limit, on this account, is not about memory capacity. It is about the
-    ratio of agent to blanket variance reaching a floor below which agents cannot
-    sustain meaningful individuality within the ensemble. This interpretation is
-    consistent with, but not derivable from, the free energy principle alone;
-    it requires the specific variance assignments that follow from the symmetry
-    classification of agent and blanket state spaces.</p>
+  <p>The slider's fixed endpoint of 150 agents illustrates Robin Dunbar's proposed
+    limit for maintaining stable social relationships. At K₁₅₀, the model reports
+    individual autonomy of <span class="m">1/150 ≈ 0.7%</span> and collective
+    autonomy of <span class="m">149/150 ≈ 99.3%</span>.</p>
 
   <h2>Phase transitions through coupling</h2>
   <p>With ε > 0 at large n, watch for <strong>synchronisation cascades</strong>.
