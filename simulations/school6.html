@@ -275,11 +275,12 @@ function getState(){
   if(threatActive&&t>threatEndTime){
     if(groupCount>prevGroupCount||groupCount>1)return'reuniting';
     threatActive=false}
-  if(groupCount===1&&prevGroupCount>1&&t<threatEndTime+6)return'reuniting';
+  if(groupCount===1&&prevGroupCount>1){
+    return threatEndTime>0&&t<threatEndTime+6?'reuniting':'merging';
+  }
   if(groupCount===1){threatActive=false;return'one'}
   if(groupCount===2&&groupSizes[0]>8&&groupSizes[1]>8)return'two';
   if(groupCount===2&&prevGroupCount===1)return'splitting';
-  if(groupCount===1&&prevGroupCount>1)return'merging';
   if(groupCount>2)return'scattered';
   return'one'}
 const stLabels={one:'one school · one blanket',two:'two schools · two blankets',

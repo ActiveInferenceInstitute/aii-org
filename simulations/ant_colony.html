@@ -238,7 +238,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   <div class="sec">
     <h3>The Colony as Inference</h3>
     <div style="color:rgba(50,35,20,.7);font-size:13px;line-height:1.5;margin-bottom:6px">
-      Each ant minimises <em style="color:rgba(170,90,10,.9)">expected free energy</em> — inspired by <em style="color:rgba(170,90,10,.9)">Active InferAnts</em> (Friedman et al. 2021).</div>
+      Foragers follow and lay pheromone trails. Soldiers patrol the nest perimeter. Inspired by <em style="color:rgba(170,90,10,.9)">Active InferAnts</em> (Friedman et al. 2021).</div>
   </div>
   <div class="sec">
     <h3>Layers</h3>
@@ -255,7 +255,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="lb">Π<sub>individual</sub> <span class="vl" id="v_pi">2.00</span></div>
       <input type="range" id="s_pi" min="0" max="100" value="50">
       <div class="en"><span>exploratory</span><span>trail-locked</span></div>
-      <div class="ds">How sharply each ant follows pheromone</div>
+      <div class="ds">How sharply a forager turns towards a pheromone trail</div>
       <span class="cite-tag">Parr et al. (2022) Ch.4</span>
     </div>
     <div class="sg">
@@ -269,7 +269,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="lb">Epistemic drive <span class="vl" id="v_epist">0.40</span></div>
       <input type="range" id="s_epist" min="0" max="100" value="40">
       <div class="en"><span>exploit only</span><span>explore widely</span></div>
-      <div class="ds">Information gain vs pragmatic value</div>
+      <div class="ds">How widely a forager turns when it has no trail to follow</div>
       <span class="cite-tag">Ch.7 Eq.7.4</span>
     </div>
   </div>
@@ -347,21 +347,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       </div>
       <div class="ex-section">
         <h4>Try This</h4>
-        <p>1. Set <strong>Π<sub>individual</sub></strong> to maximum. Watch each ant lock rigidly onto the nearest trail.</p>
-        <p>2. Now set <strong>epistemic drive</strong> to maximum. Ants begin exploring broadly, seeking information rather than reward.</p>
+        <p>1. Set <strong>Π<sub>individual</sub></strong> to maximum. Watch foragers turn more sharply towards a pheromone trail.</p>
+        <p>2. Now set <strong>epistemic drive</strong> to maximum. Off-trail foragers make wider exploratory turns.</p>
         <p>3. Click <strong>"Remove a food source"</strong> while trails are established. Watch the colony's belief update propagate through pheromone decay.</p>
         <p>4. Toggle the <strong>colony blanket</strong> layer to see the macro-scale boundary emerge.</p>
         <p>5. Toggle <strong>sensory fields</strong> — the heatmap shows the colony's collective perception. Amber regions contain pheromone (information!); teal regions are sensed but empty. Notice how the heatmap is <em>densest along trails</em> — that's where shared sensory niches form.</p>
         <p>6. Toggle <strong>collaboration network</strong> — amber links appear between ants that share the same trail, heading the same direction. This is <em>generalised synchrony</em>: the network shows where group-level Markov blankets are forming in real time.</p>
-        <p>7. Watch the <strong>soldiers</strong> (darker, larger ants) patrolling the nest perimeter. They use the same free energy minimisation — but their prior preferences encode "safety" instead of "food."</p>
-        <p>8. Check the <strong>nest webcam</strong> (bottom-right). The queen, larvae, food stores — these are the colony's <em>internal states</em> that all external foraging behaviour ultimately serves.</p>
+        <p>7. Watch the <strong>soldiers</strong> (darker, larger ants) patrolling the nest perimeter. They follow a circular patrol rule around the nest.</p>
+        <p>8. Check the <strong>animated nest view</strong> (bottom-right). The queen, larvae, food stores — these are the colony's <em>internal states</em> that all external foraging behaviour ultimately serves.</p>
       </div>
 
       <div class="ex-section">
-        <h4>Same Algorithm, Different Priors</h4>
-        <p>The soldiers demonstrate one of Active Inference's most powerful insights: <strong>the same inference algorithm produces completely different behaviour when the prior preferences change.</strong></p>
-        <p>A forager's C-vector encodes "I prefer to observe food at the nest." A soldier's C-vector encodes "I prefer to observe safety at the nest perimeter." Both minimise expected free energy — but the resulting policies are utterly different. One explores the world; the other guards the boundary.</p>
-        <p>This is how biological role differentiation works under the FEP: not by switching algorithms, but by switching <em>generative models</em>.</p>
+        <h4>Foraging and Perimeter Patrol</h4>
+        <p>Foragers use local pheromone gradients to find food and return to the nest. Individual precision scales their steering and speed on a trail. Epistemic drive sets the range of their off-trail turns, and trail persistence sets the decay of the shared pheromone fields.</p>
+        <p>Soldiers move towards a point on a patrol ring and face along its tangent. Their patrol controller uses its own angle and speed.</p>
       </div>
 
       <div class="ex-section">
@@ -467,7 +466,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="gl-item"><div class="gl-term">Generalised Synchrony</div>
         <div class="gl-def">When two dynamical systems are coupled, their internal states can converge onto a <em>synchronisation manifold</em>. In the colony: ants sharing the same trail and heading the same direction become mutually predictive — each ant's state is informative about the other's. Toggle "Collaboration network" to see this emerge. (Friston & Frith 2015)</div></div>
       <div class="gl-item"><div class="gl-term">Prior Preferences (C-vector)</div>
-        <div class="gl-def">Beliefs about desired observations, encoded in the generative model. Foragers prefer "food at nest." Soldiers prefer "safety at perimeter." The <em>same</em> free energy minimisation produces completely different behaviour depending on C — this is how biological role differentiation works under Active Inference. (Parr et al. 2022, Ch.7)</div></div>
+        <div class="gl-def">In active inference, prior preferences encode desired observations (Parr et al. 2022, Ch.7). Here, food delivery and perimeter defence illustrate different goals through separate movement rules.</div></div>
       <div class="gl-item"><div class="gl-term">Hierarchical Timescales</div>
         <div class="gl-def">The colony operates across nested timescales: fast (individual leg steps, milliseconds), medium (trail formation, minutes), slow (colony foraging strategy, hours), and slowest (queen's reproductive cycle, weeks). Higher levels change slowly and contextualise faster dynamics below. The queen is the <em>deepest prior</em>. (Parr et al. 2022, Ch.6)</div></div>
     </div>
@@ -718,8 +717,7 @@ function updateAnt(a,dt){
   const dx=a.x-nestX,dy=a.y-nestY;a.distFromNest=sqrt(dx*dx+dy*dy);
 
   // ═══ SOLDIER BEHAVIOR ═══
-  // Different prior preferences (C-vector): "I observe safety at perimeter"
-  // Same FEP minimisation, completely different emergent policy
+  // A separate patrol rule moves soldiers around the nest perimeter.
   if(a.role==='soldier'){
     a.state='patrolling';
     a.patrolAngle+=a.patrolSpeed*dt;
@@ -1522,7 +1520,7 @@ const narratives=[
   "Active Inference dissolves the exploration-exploitation dilemma. Epistemic and pragmatic value are <em>two components of the same quantity</em> — expected free energy.",
   "This simulation embodies what we call a <em>nested multiscale framework</em>: fast legs, medium trails, slow colony strategy. Hierarchical generative models all the way.",
   "Think of each pheromone trail as a <em>cached policy</em> — the colony learns that 'we are the sort of colony that forages here' through repeated success.",
-  "Notice the soldiers patrolling the nest perimeter — <em>same algorithm, different priors</em>. Their C-vector encodes 'I observe safety' instead of 'I observe food'. Same free energy, different behaviour!",
+  "Notice the soldiers following a ring around the nest. Foragers use a separate controller that follows pheromone or explores for food.",
   "The queen is the deepest prior — the <em>slowest timescale</em> in the hierarchical model. She doesn't forage; she <em>is</em> the colony's generative model of its own continuity.",
   "Check the nest webcam — the interior shows the colony's <em>internal states</em>. Food stores, larvae, attendants. These are the hidden variables that foraging behaviour serves.",
 ];
