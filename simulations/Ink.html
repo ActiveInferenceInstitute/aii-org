@@ -970,17 +970,20 @@
          *   - Movement = collective updating of preferred states
          */
         
+        const inkPanel = document.getElementById('tab1');
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
         
+        let needsResize = true;
+
         function resize() {
             const dpr = window.devicePixelRatio || 1;
             canvas.width = window.innerWidth * dpr;
             canvas.height = window.innerHeight * dpr;
             ctx.scale(dpr, dpr);
+            needsResize = false;
         }
-        resize();
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => { needsResize = true; });
         
         // =====================================================
         // FISH GENERATIVE MODEL
@@ -1325,6 +1328,8 @@
             
             currentQuoteIndex: 0,
             lastMode: null,
+            quote: null,
+            quoteVisibleAt: 0,
             
             passiveQuotes: [
                 "Think of a drop of ink in a glass of water. The ink molecules will <em>disperse</em> throughout the container...",
@@ -1380,47 +1385,42 @@
                     this.handleModeTransition(simState);
                     this.lastMode = simState.livingMode;
                 }
-                
-                this.updateVisual();
             },
             
             advanceNarrative: function(simState) {
                 const quotes = simState.livingMode ? this.activeQuotes : this.passiveQuotes;
                 this.currentQuoteIndex = (this.currentQuoteIndex + 1) % quotes.length;
-                this.showQuote(quotes[this.currentQuoteIndex]);
+                this.queueQuote(quotes[this.currentQuoteIndex]);
             },
             
             handleModeTransition: function(simState) {
                 const transitionQuotes = simState.livingMode ? 
                     this.transitionToActive : this.transitionToPassive;
                 const quote = transitionQuotes[Math.floor(Math.random() * transitionQuotes.length)];
-                this.showQuote(quote);
+                this.queueQuote(quote);
                 this.currentQuoteIndex = 0;
                 this.C_arch += 0.5;
             },
             
-            showQuote: function(text) {
+            queueQuote: function(text) {
+                this.quote = text;
+                this.quoteVisibleAt = Date.now() + 300;
+            },
+
+            updateVisual: function() {
                 const bubble = document.getElementById('speechBubble');
                 const quoteEl = document.getElementById('karlQuote');
-                bubble.classList.remove('visible');
-                setTimeout(() => {
-                    quoteEl.innerHTML = text;
-                    bubble.classList.add('visible');
-                }, 300);
-            },
-            
-            updateVisual: function() {
+                const visible = Date.now() >= this.quoteVisibleAt;
+                if (visible && this.quote !== null && quoteEl.innerHTML !== this.quote) {
+                    quoteEl.innerHTML = this.quote;
+                }
+                bubble.classList.toggle('visible', visible);
+
                 const glow = document.getElementById('karlGlow');
                 if (glow) {
                     const intensity = 0.3 + (this.R - 1) * 0.2;
                     glow.style.background = `radial-gradient(circle, rgba(100, 200, 255, ${intensity}) 0%, transparent 70%)`;
                 }
-            },
-            
-            init: function() {
-                setTimeout(() => {
-                    document.getElementById('speechBubble').classList.add('visible');
-                }, 1000);
             }
         };
         
@@ -1837,7 +1837,6 @@
             
             // Caustics - dancing light patterns on pool floor
             state.caustics.forEach(c => {
-                c.phase += c.speed;
                 const x = c.x + Math.sin(c.phase) * 50;
                 const y = c.y + Math.cos(c.phase * 0.7) * 30;
                 const intensity = (c.intensity * 2.5) * (0.6 + Math.sin(c.phase * 1.3) * 0.4);
@@ -1856,14 +1855,6 @@
             
             // Plankton / suspended particles
             state.plankton.forEach(p => {
-                p.drift += p.driftSpeed;
-                p.x += Math.sin(p.drift) * 0.3;
-                p.y += Math.cos(p.drift * 0.7) * 0.2 - 0.1;
-                
-                if (p.y < 0) p.y = h;
-                if (p.x < 0) p.x = w;
-                if (p.x > w) p.x = 0;
-                
                 ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.4})`;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -1872,19 +1863,6 @@
             
             // Water molecules - sparkling particles
             state.waterMolecules.forEach(m => {
-                m.vx += (Math.random() - 0.5) * 0.2 * ENV.fluctuationRate;
-                m.vy += (Math.random() - 0.5) * 0.2 * ENV.fluctuationRate;
-                m.vy -= 0.015;
-                m.vx *= 0.96;
-                m.vy *= 0.96;
-                m.x += m.vx;
-                m.y += m.vy;
-                
-                if (m.x < 0) m.x = w;
-                if (m.x > w) m.x = 0;
-                if (m.y < 0) m.y = h;
-                if (m.y > h) m.y = 0;
-                
                 const sparkle = 0.5 + Math.sin(state.time * 0.05 + m.x * 0.01) * 0.5;
                 const alpha = m.alpha * (1 + sparkle * 0.5);
                 
@@ -2018,6 +1996,38 @@
         // ANIMATION
         // =====================================================
         
+        function updateEnvironment() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            state.caustics.forEach(c => {
+                c.phase += c.speed;
+            });
+            state.plankton.forEach(p => {
+                p.drift += p.driftSpeed;
+                p.x += Math.sin(p.drift) * 0.3;
+                p.y += Math.cos(p.drift * 0.7) * 0.2 - 0.1;
+
+                if (p.y < 0) p.y = h;
+                if (p.x < 0) p.x = w;
+                if (p.x > w) p.x = 0;
+            });
+            state.waterMolecules.forEach(m => {
+                m.vx += (Math.random() - 0.5) * 0.2 * ENV.fluctuationRate;
+                m.vy += (Math.random() - 0.5) * 0.2 * ENV.fluctuationRate;
+                m.vy -= 0.015;
+                m.vx *= 0.96;
+                m.vy *= 0.96;
+                m.x += m.vx;
+                m.y += m.vy;
+
+                if (m.x < 0) m.x = w;
+                if (m.x > w) m.x = 0;
+                if (m.y < 0) m.y = h;
+                if (m.y > h) m.y = 0;
+            });
+        }
+
         function spawnFood() {
             // Spawn food periodically when in living mode
             if (state.livingMode && state.food.length < 5) {
@@ -2052,7 +2062,13 @@
             
             computeStatistics();
             Karl.update(state);
-            render();
+            updateEnvironment();
+
+            if (inkPanel.classList.contains('active')) {
+                if (needsResize) resize();
+                Karl.updateVisual();
+                render();
+            }
             requestAnimationFrame(animate);
         }
         
@@ -2149,7 +2165,6 @@
         });
         
         // Initialize
-        Karl.init();
         setTimeout(() => dropParticles(window.innerWidth / 2, window.innerHeight / 2), 500);
         animate();
     </script>
@@ -2380,8 +2395,6 @@
         // TAB NAVIGATION
         // =====================================================
         
-        let activeTab = 'tab1';
-        let tab1Running = true;
         let tab2Running = false;
         let fig33Initialized = false;
         
@@ -2395,8 +2408,6 @@
                 btn.classList.add('active');
                 document.getElementById(tabId).classList.add('active');
                 
-                activeTab = tabId;
-                tab1Running = (tabId === 'tab1');
                 tab2Running = (tabId === 'tab2');
                 
                 if (tab2Running && !fig33Initialized) {
