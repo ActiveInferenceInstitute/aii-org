@@ -46,7 +46,7 @@ The public catalogue in [`pages/simulations.html`](../pages/simulations.html) is
 
 ## New editions
 
-Each catalogue simulation also has a new edition, listed beside the original on [`pages/simulations.html`](../pages/simulations.html). The originals are unchanged. New editions are single self-contained files with no external requests; each keeps its calculations in a `<script id="model">` block that runs under Node, shows every equation with live values, and lists its sources and what it leaves out.
+Each catalogue simulation also has a new edition, listed beside the original on [`pages/simulations.html`](../pages/simulations.html). The original pages remain available alongside the new editions. New editions are single self-contained files with no external requests; each keeps its calculations in a `<script id="model">` block that runs under Node, shows every equation with live values, and lists its sources and what it leaves out.
 
 | Original | New edition | Title |
 |----------|-------------|-------|
