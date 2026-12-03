@@ -188,33 +188,33 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   <div class="sec">
     <h3>The Dopamine Dial</h3>
     <div style="color:rgba(40,28,12,.65);font-size:12.5px;line-height:1.5;margin-bottom:3px">
-      Watch one ant's brain chemistry<br>shape its foraging behaviour.</div>
+      A toy model of how simulated amine levels can affect foraging.</div>
     <div style="color:rgba(110,80,45,.35);font-size:8px;font-family:'JetBrains Mono',monospace">
-      Friedman et al. (2018) iScience</div>
+      Field study: Friedman et al. (2018), <em>iScience</em></div>
   </div>
 
   <div class="sec">
-    <h3>Biogenic Amines</h3>
+    <h3>Biogenic Amines (model units)</h3>
     <div class="sg">
-      <div class="lb"><span class="nt-da">Dopamine</span> <span class="vl nt-da" id="v_da">47</span><span style="font-size:8px;color:rgba(100,70,40,.3);font-family:'JetBrains Mono',monospace">pg</span></div>
+      <div class="lb"><span class="nt-da">Dopamine</span> <span class="vl nt-da" id="v_da">47</span></div>
       <input type="range" id="s_da" min="5" max="120" value="47">
       <div class="en"><span>hesitant</span><span>bold forager</span></div>
       <div class="ds">Policy precision — confidence in what to do</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-5ht">Serotonin</span> <span class="vl nt-5ht" id="v_5ht">20</span><span style="font-size:8px;color:rgba(100,70,40,.3);font-family:'JetBrains Mono',monospace">pg</span></div>
+      <div class="lb"><span class="nt-5ht">Serotonin</span> <span class="vl nt-5ht" id="v_5ht">20</span></div>
       <input type="range" id="s_5ht" min="2" max="60" value="20">
       <div class="en"><span>reckless</span><span>cautious</span></div>
       <div class="ds">Prior precision — homeostatic caution</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-oa">Octopamine</span> <span class="vl nt-oa" id="v_oa">36</span><span style="font-size:8px;color:rgba(100,70,40,.3);font-family:'JetBrains Mono',monospace">pg</span></div>
+      <div class="lb"><span class="nt-oa">Octopamine</span> <span class="vl nt-oa" id="v_oa">36</span></div>
       <input type="range" id="s_oa" min="5" max="80" value="36">
       <div class="en"><span>sluggish</span><span>aroused</span></div>
       <div class="ds">Motor precision — arousal & readiness</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-ta">Tyramine</span> <span class="vl nt-ta" id="v_ta">14</span><span style="font-size:8px;color:rgba(100,70,40,.3);font-family:'JetBrains Mono',monospace">pg</span></div>
+      <div class="lb"><span class="nt-ta">Tyramine</span> <span class="vl nt-ta" id="v_ta">14</span></div>
       <input type="range" id="s_ta" min="2" max="40" value="14">
       <div class="en"><span>low gain</span><span>high gain</span></div>
       <div class="ds">Baseline neural gain</div>
@@ -228,8 +228,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <input type="range" id="s_hum" min="5" max="95" value="60">
       <div class="en"><span>arid</span><span>humid</span></div>
     </div>
-    <button class="btn" onclick="boostDA()">Administer dopamine (+30pg)</button>
-    <button class="btn" onclick="inhibitDA()">Inhibit DA (3-iodo-tyrosine)</button>
+    <button class="btn" onclick="boostDA()">Boost simulated dopamine (+30)</button>
+    <button class="btn" onclick="inhibitDA()">Lower simulated dopamine (−25)</button>
     <button class="btn" onclick="resetBrain()">Reset to baseline</button>
   </div>
 
@@ -269,19 +269,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
       <div class="ex-title">The Dopamine Dial</div>
       <div class="ex-subtitle">Neuromodulation as Precision Control</div>
       <div class="ex-section"><h4>What You Are Seeing</h4>
-        <p>A single red harvester ant in its desert environment. The <strong>brain inset</strong> (bottom-right) shows its four neurotransmitter channels as a live neural network. Change the sliders and watch the ant's behaviour change in real time — the same animal, the same algorithm, but different <em>precision settings</em>.</p></div>
-      <div class="cite">"The increases in forager brain dopamine seemed to increase individual ant foraging."<span class="cite-src">— Daniel Friedman, Stanford University (2018)</span></div>
+        <p>This toy model follows a red harvester ant in a desert environment. The <strong>brain inset</strong> shows the simulated evidence and precision of four channels as you move the sliders.</p></div>
+      <div class="cite">Field experiments found that pharmacologically increasing forager brain dopamine increased foraging activity. Colonies that were naturally more sensitive to humidity responded more strongly.<span class="cite-src">— <a href="https://doi.org/10.1016/j.isci.2018.09.001">Friedman et al. (2018), <em>iScience</em></a></span></div>
       <div class="ex-section"><h4>Try This</h4>
-        <p>1. Set <strong>DA low (~15)</strong> and <strong>humidity low (~20%)</strong>. The ant huddles near the nest — low policy precision means no confident action plan.</p>
-        <p>2. Click <strong>"Administer dopamine"</strong>. Watch the ant surge outward — the precision spike gives it confidence to forage.</p>
-        <p>3. Set DA high (~90) and click the button again. The effect is <em>much smaller</em> — diminishing returns, exactly as Friedman et al. observed.</p>
-        <p>4. Raise <strong>serotonin</strong> — the ant becomes cautious, retreating in dry conditions. 5-HT weights homeostatic priors.</p>
-        <p>5. Drop <strong>octopamine</strong> to minimum. The ant knows what to do but can't initiate movement — motor precision too low.</p></div>
+        <p>1. Start with <strong>DA low (~15)</strong> and <strong>humidity low (~20%)</strong>. Note the current decision before changing dopamine.</p>
+        <p>2. Click <strong>"Boost simulated dopamine"</strong> and watch the policy precision and decision readouts.</p>
+        <p>3. Repeat from a higher simulated dopamine setting. Compare the response while keeping humidity and the other controls fixed.</p>
+        <p>4. Raise <strong>serotonin</strong> and compare the model’s water-risk and decision readouts.</p>
+        <p>5. Lower <strong>octopamine</strong> and watch motor precision. The model requires it to exceed 0.6 before the ant can forage.</p></div>
       <div class="cite">"Precision and attention are synonyms."<span class="cite-src">— Parr, Pezzulo & Friston (2022), Ch.5 p.95</span></div>
     </div>
     <div class="tab-content" id="tab-concepts">
       <div class="ex-title">Core Concepts</div><div class="ex-subtitle">From Molecules to Decisions</div>
-      <div class="ex-section"><h4>Neurotransmitters as Precision</h4>
+      <div class="ex-section"><h4>Precision Channels in the Toy Model</h4>
         <div class="eq-box"><div class="eq-main">Π = 1/σ² — Precision = Inverse Variance</div><div class="eq-note">Higher precision → sharper predictions → more influence on behaviour</div></div>
         <p><strong class="nt-da">Dopamine → Π<sub>policy</sub></strong> — confidence in <em>what to do</em>.</p>
         <p><strong class="nt-5ht">Serotonin → Π<sub>prior</sub></strong> — confidence in <em>homeostatic preferences</em>.</p>
@@ -289,19 +289,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
         <p><strong class="nt-ta">Tyramine → Π<sub>gain</sub></strong> — baseline <em>neural excitability</em>.</p></div>
       <div class="cite">"The dopaminergic system signals confidence in what to do."<span class="cite-src">— Parr, Pezzulo & Friston (2022), Ch.5 p.97</span></div>
       <div class="ex-section"><h4>The DA:5-HT Ratio</h4>
-        <div class="eq-box"><div class="eq-main">DA:5-HT ↑ → Explore (forage despite risk)</div><div class="eq-note">DA:5-HT ↓ → Exploit safety (stay home)</div></div>
-        <p>This ratio maps directly to the <em>explore-exploit balance</em> — epistemic value (DA) vs pragmatic value (5-HT) in expected free energy decomposition.</p></div>
-      <div class="ex-section"><h4>Why Low-DA Colonies Respond More</h4>
-        <p>Low baseline DA means low policy precision — the ant is uncertain what to do. Adding exogenous DA produces a <em>large</em> precision shift because the system was far from saturation. High baseline DA means the ant is already confident — additional DA produces diminishing returns. This is a natural consequence of precision being a nonlinear function of neuromodulator concentration.</p>
-        <div class="eq-box"><div class="eq-main">ΔΠ ∝ 1/DA² — marginal gain decreases with baseline</div><div class="eq-note">Friedman et al. (2018): low-DA colonies responded MORE to exogenous DA</div></div></div>
+        <div class="eq-box"><div class="eq-main">Ratio = DA / max(5-HT, 1)</div><div class="eq-note">A larger ratio lowers the model’s foraging score.</div></div>
+        <p>The heuristic also uses policy precision and water risk. The model compares its foraging score with a fixed stay-home score and requires motor precision above its threshold.</p></div>
+      <div class="ex-section"><h4>How the Toy Model Uses Dopamine</h4>
+        <p>The boost adds 30 model units up to a maximum of 120. The model uses the dopamine-to-serotonin ratio, policy precision and humidity to score foraging, with a separate motor threshold. The field study measured foraging activity under treatment.</p>
+        <div class="eq-box"><div class="eq-main">Π = exp(min(C/Ω, 6))/Ω, with Ω = 50/max(concentration, 1)</div><div class="eq-note">The simulation's channel rule. C is accumulated evidence and concentration is in model units.</div></div></div>
     </div>
     <div class="tab-content" id="tab-glossary">
       <div class="ex-title">Glossary</div><div class="ex-subtitle">Molecules to behaviour</div>
       <div class="gl-item"><div class="gl-term">Precision (Π)</div><div class="gl-def">Inverse variance. In neural terms: <em>synaptic gain</em>. Neuromodulators implement precision by controlling how strongly prediction errors influence belief updates. (Ch.4-5)</div></div>
-      <div class="gl-item"><div class="gl-term">Biogenic Amines</div><div class="gl-def">Dopamine, serotonin, octopamine, tyramine. Small-molecule neurotransmitters that control precision across different inference channels. Daniel measured all four in single ant brains. (Shin et al. 2020)</div></div>
-      <div class="gl-item"><div class="gl-term">DA:5-HT Ratio</div><div class="gl-def">The ratio between policy precision and prior precision. Controls explore-exploit balance. High ratio = explore. Low ratio = stay safe. Varies between colonies. (Friedman et al. 2020)</div></div>
+      <div class="gl-item"><div class="gl-term">Biogenic Amines</div><div class="gl-def">Dopamine, serotonin, octopamine and tyramine are biogenic amines measured in harvester ant brains (Shin et al. 2020). The simulation assigns each one an illustrative precision channel.</div></div>
+      <div class="gl-item"><div class="gl-term">DA:5-HT Ratio</div><div class="gl-def">The simulated dopamine level divided by the simulated serotonin level, with a lower bound of 1 on the denominator. The decision rule uses the ratio as one input to its foraging score.</div></div>
       <div class="gl-item"><div class="gl-term">Sensory Attenuation</div><div class="gl-def">Downweighting sensory errors to initiate movement. Without it, the belief "I am moving" is immediately corrected. OA (motor precision) enables this. (Ch.5, Ch.8 Box 8.1)</div></div>
-      <div class="gl-item"><div class="gl-term">Expected Free Energy (G)</div><div class="gl-def">Evaluates future policies. Decomposes into epistemic value (DA-weighted) and pragmatic value (5-HT-weighted). The ant picks the policy minimising G. (Ch.7)</div></div>
+      <div class="gl-item"><div class="gl-term">Expected Free Energy (G)</div><div class="gl-def">In active inference, expected free energy evaluates future policies (Parr et al. 2022, Ch.7). In this demo, a heuristic compares a foraging score with a fixed stay-home score.</div></div>
     </div>
     <div class="tab-content" id="tab-refs">
       <div class="ex-title">References</div><div class="ex-subtitle">Primary sources</div>
@@ -677,7 +677,7 @@ function renderBrain(t){
     cx.textAlign='center';cx.fillText(n.label,n.x,n.y+4);
     cx.fillStyle=`rgba(${n.col},.4)`;cx.font="9px 'JetBrains Mono',monospace";
     cx.fillText(n.sub,n.x,n.y+16);
-    cx.fillText(conc+'pg',n.x,n.y-nodeR-6);
+    cx.fillText(String(conc),n.x,n.y-nodeR-6);
   }
 
   // Central decision node
@@ -706,9 +706,9 @@ document.getElementById('s_oa').oninput=function(){nt.oa=+this.value;document.ge
 document.getElementById('s_ta').oninput=function(){nt.ta=+this.value;document.getElementById('v_ta').textContent=nt.ta};
 document.getElementById('s_hum').oninput=function(){humidity=+this.value;document.getElementById('v_hum').textContent=humidity+'%'};
 function boostDA(){nt.da=min(120,nt.da+30);document.getElementById('s_da').value=nt.da;document.getElementById('v_da').textContent=nt.da;
-  advanceNarrative("Dopamine boost! Watch the ant — if baseline was low, this is a <em>dramatic</em> precision shift. If it was already high, diminishing returns.")}
+  advanceNarrative("The simulation added up to 30 dopamine units. Watch how the current channel states affect the model’s foraging decision.")}
 function inhibitDA(){nt.da=max(5,nt.da-25);document.getElementById('s_da').value=nt.da;document.getElementById('v_da').textContent=nt.da;
-  advanceNarrative("DA inhibited — the ant loses policy confidence. In our field experiments, 3-iodo-tyrosine made ants forage <em>less</em>.")}
+  advanceNarrative("The simulated dopamine level fell by up to 25 units. Watch the model’s precision and decision readouts.")}
 function resetBrain(){nt={...BASE};
   ['s_da','s_5ht','s_oa','s_ta'].forEach((id,i)=>{const ks=['da','ht','oa','ta'];
     document.getElementById(id).value=nt[ks[i]];document.getElementById(['v_da','v_5ht','v_oa','v_ta'][i]).textContent=nt[ks[i]]});
@@ -730,12 +730,12 @@ const narTextEl=document.getElementById('nar-text');
 const narrativeEl=document.getElementById('narrative');
 const narratives=[
   "Welcome! You're watching a single forager in the Arizona desert. Its brain chemistry — shown in the inset — determines whether it ventures out or stays home.",
-  "Dopamine sets <em>policy precision</em>. Low DA = the ant huddles by the nest, uncertain what to do. High DA = confident foraging. Watch it happen live.",
-  "The DA:5-HT ratio is key. We found it varies between colonies and correlates with humidity sensitivity. It maps directly to <em>explore vs exploit</em>.",
-  "Serotonin weights <em>prior preferences</em> — the ant's belief that it should stay safe. In dry conditions, high 5-HT means 'water loss risk is too important to ignore.'",
-  "Octopamine is motor readiness. Drop it to zero — the ant KNOWS what to do (DA is fine) but CAN'T initiate movement. Motor precision too low for sensory attenuation.",
-  "Try the dopamine boost at different baselines. Low DA → huge effect. High DA → small effect. That's exactly what we found in the field. The math predicts it.",
-  "Each ring in the brain inset shows <em>evidence accumulation</em> in that channel. When it fills, a <em>belief update</em> fires — precision-weighted prediction error driving inference. That's Active Inference at the molecular scale.",
+  "In the toy model, simulated dopamine affects <em>policy precision</em>. The foraging decision also depends on water risk, the dopamine-to-serotonin ratio and the motor threshold.",
+  "The model uses the simulated dopamine-to-serotonin ratio as one input to its foraging score. The field study measured actual foraging activity after increasing dopamine.",
+  "The toy model uses serotonin precision to weight water risk. Lower humidity increases that risk term.",
+  "Lower the simulated octopamine and watch motor precision. The model requires motor precision above 0.6 for foraging.",
+  "Try the dopamine boost at different model settings. The field study found that boosting dopamine increased foraging activity, especially in colonies that were naturally more sensitive to humidity.",
+  "The rings in the brain inset show simulated <em>evidence accumulation</em>. Each channel displays a reset when it reaches its threshold.",
   "This is why I got into Active Inference from ant biology. One framework connects molecules, single neurons, individual behaviour, and colony decisions.",
 ];
 let narIdx=0,narTimer=0,narVisible=false;
