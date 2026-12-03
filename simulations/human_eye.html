@@ -85,7 +85,7 @@
 body{background:#f4f1eb;overflow:hidden;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block;width:100%;height:100%}
 #c{z-index:1}
-#ov{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+#eyeOverlay{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 #ctrl{position:fixed;left:14px;top:50%;transform:translateY(-50%);width:220px;padding:12px;
   background:rgba(244,241,235,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   border:1px solid rgba(120,110,90,.1);z-index:10;max-height:92vh;overflow-y:auto}
@@ -105,6 +105,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:rgba(40,35
 .tg.po{color:rgba(70,40,25,.6)}.tg.bl{color:rgba(120,35,25,.6)}
 #rd{font:300 9.5px/1.6 'JetBrains Mono',monospace;color:rgba(40,35,25,.45)}
 #rd .h{color:rgba(40,35,25,.65)}
+#renderStatus{margin-bottom:6px;color:#7a3023;font:400 11px/1.45 "JetBrains Mono",monospace}
 #at{position:fixed;left:14px;bottom:4px;font:300 7px/1 'JetBrains Mono',monospace;letter-spacing:.5px;color:rgba(40,35,25,.3);z-index:10}
 #at a{color:rgba(40,35,25,.4);text-decoration:none}
 @media(max-width:768px){#ctrl{left:3px;width:170px;padding:7px;top:auto;bottom:3px;transform:none;max-height:45vh}
@@ -136,9 +137,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:rgba(40,35
 </head>
 <body>
 <canvas id="c"></canvas>
-<canvas id="ov"></canvas>
+<canvas id="eyeOverlay"></canvas>
 <div id="ctrl">
 <h2>The Human Eye</h2>
+<p id="renderStatus" role="status" hidden></p>
 <div class="cg"><label>Melanin<span class="v" id="mv">0.04</span></label><input type="range" id="iM" min="0" max="1" step=".003" value="0.04"></div>
 <div class="cg"><label>Lipochrome<span class="v" id="yv">0.08</span></label><input type="range" id="iY" min="0" max=".8" step=".005" value="0.08"></div>
 <div class="cg"><label>Light<span class="v" id="lv">0.50</span></label><input type="range" id="iL" min=".05" max="1" step=".01" value="0.50"></div>
@@ -165,7 +167,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:rgba(40,35
 <label class="tg po"><input type="checkbox" id="tSacc"> Saccades</label>
 <label class="tg po"><input type="checkbox" id="tInvert"> Sensory inversion</label>
 <div class="sep"></div>
-<div id="rd">Precision <span class="h" id="ov">=.310</span> · Sensory <span class="h" id="rv">≈436nm</span><br><span class="h">scroll zoom · mouse = 3D gaze</span></div>
+<div id="rd">CRR scale Ω <span class="h" id="omegaValue">—</span> · Baseline precision 1/Ω <span class="h" id="precisionValue">—</span><br>
+Sensory inversion <span class="h" id="inversionStatus">—</span><br><span class="h">scroll zoom · mouse = 3D gaze</span></div>
 </div>
 <div id="at">Computational method: CRR temporal grammar (<a href="https://www.temporalgrammar.ai">temporalgrammar.ai</a>) · Active Inference Institute · Alexander Sabine</div>
 
@@ -222,9 +225,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:rgba(40,35
 </div>
 
 <script>
-const PI=Math.PI,cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
-const oc=document.getElementById('ov'),o2=oc.getContext('2d');
-let W,H;function rz(){W=cv.width=oc.width=innerWidth;H=cv.height=oc.height=innerHeight;gl.viewport(0,0,W,H);}rz();addEventListener('resize',rz);
+const PI=Math.PI,CRR_OMEGA=Math.fround(1/PI);
+
+function renderError(message,diagnostic){
+    const status=document.getElementById('renderStatus');
+    status.hidden=false;
+    status.textContent=message;
+    if(diagnostic)console.error(message,diagnostic);
+    else console.error(message);
+}
 
 const VS=`attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}`;
 const FS=`precision highp float;
@@ -258,7 +267,7 @@ float hippus(float t){return sin(t*3.1)*.003+sin(t*6.8+.7)*.0015+sin(t*.9+2.1)*.
 
 // §B: beauty function B(C) = exp(C/Ω)·(C*−C), normalised
 float beautyFn(float rN){
-    float C=PI*rN,om=1./PI,cs=PI;
+    float C=PI*rN,om=${CRR_OMEGA},cs=PI;
     float B=exp(C/om)*(cs-C);
     return clamp(B/(om*exp((cs-om)/om)),0.,1.);}
 
@@ -720,160 +729,193 @@ void main(){
 // diameter, via the CRR pathway: more photons → more Z₂ evidence →
 // faster coherence accumulation → iris sphincter contraction → smaller pupil.
 // ═══════════════════════════════════════════════════════════════
-function mk(s,tp){const sh=gl.createShader(tp);gl.shaderSource(sh,s);gl.compileShader(sh);
-if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))console.error('Shader:',gl.getShaderInfoLog(sh));return sh;}
-const pg=gl.createProgram();gl.attachShader(pg,mk(VS,gl.VERTEX_SHADER));gl.attachShader(pg,mk(FS,gl.FRAGMENT_SHADER));
-gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))console.error('Link:',gl.getProgramInfoLog(pg));
-gl.useProgram(pg);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);
-gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const al=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-const u={};['R','T','MEL','LIP','LIT','DEP','ZM','MX','MY','tSCAT','tBEAU','tGEN','tCOSM','tSACC','tBLOOD','tPULSE','tMOUSE','tINVERT'].forEach(k=>u[k]=gl.getUniformLocation(pg,k));
-let mel=.04,lip=.08,lit=.50,dep=.80,zm=.28,t=0,lt=0,mx=.5,my=.5,mxR=.5,myR=.5;
-let tog={tSCAT:1,tBEAU:1,tGEN:1,tCOSM:1,tSACC:0,tBLOOD:1,tPULSE:1,tMOUSE:1,tINVERT:0};
-addEventListener('mousemove',e=>{mxR=e.clientX/W;myR=e.clientY/H;});
-addEventListener('touchmove',e=>{if(e.touches.length===1){mxR=e.touches[0].clientX/W;myR=e.touches[0].clientY/H;}},{passive:true});
-// ═══ §Z₂ OVERLAY: CRR/Active Inference annotations ═══
-function drawZ2Overlay(){
-    o2.clearRect(0,0,W,H);
-    if(!tog.tINVERT)return;
-    const cx=W/2,cy=H/2,sc=Math.min(W,H)/2*zm,r=.55*sc;
-    // §Ω: spread factor — labels spread further at small zoom
-    const sp=Math.max(r,Math.min(W,H)*.22); // minimum spread = 22% of screen
-
-    function label(text,x,y,col,sz){
-        sz=sz||18;
-        o2.font='600 '+sz+'px "JetBrains Mono",monospace';
-        const m=o2.measureText(text),pad=10;
-        o2.fillStyle='rgba(244,241,235,.92)';
-        o2.fillRect(x-m.width/2-pad,y-sz*.6-pad,m.width+pad*2,sz*1.1+pad*2);
-        o2.strokeStyle=col.replace(/[\d.]+\)$/,'.25)');o2.lineWidth=1;
-        o2.strokeRect(x-m.width/2-pad,y-sz*.6-pad,m.width+pad*2,sz*1.1+pad*2);
-        o2.fillStyle=col;o2.textAlign='center';o2.fillText(text,x,y);
-    }
-    function sub(text,x,y,col,sz){
-        sz=sz||14;
-        o2.font=sz+'px "Cormorant Garamond",serif';
-        const m=o2.measureText(text),pad=6;
-        o2.fillStyle='rgba(244,241,235,.88)';
-        o2.fillRect(x-m.width/2-pad,y-sz*.5-pad,m.width+pad*2,sz+pad*2);
-        o2.fillStyle=col;o2.textAlign='center';o2.fillText(text,x,y);
-    }
-    // §Ω: connecting lines from labels to eye regions
-    function connectLine(x1,y1,x2,y2,col){
-        o2.strokeStyle=col;o2.lineWidth=1;o2.setLineDash([4,3]);
-        o2.beginPath();o2.moveTo(x1,y1);o2.lineTo(x2,y2);o2.stroke();o2.setLineDash([]);
-    }
-
-    // Animated data streams
-    for(let i=0;i<8;i++){const a=(i/8)*2*PI,phase=(t*.3+i*.12)%1;
-        for(let j=0;j<6;j++){const p2=((phase+j*.15)%1),rr=r*1.5+(r*.73-r*1.5)*p2;
-            o2.fillStyle='rgba(30,100,140,'+Math.sin(p2*PI)*.4+')';
-            o2.beginPath();o2.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,3-p2*2,0,2*PI);o2.fill();}}
-    for(let i=0;i<6;i++){const a=(i/6)*2*PI+.3,phase=(t*.2+i*.16)%1;
-        for(let j=0;j<4;j++){const p2=((phase+j*.2)%1),rr=r*.15+(r*.6-r*.15)*p2;
-            o2.fillStyle='rgba(180,100,30,'+Math.sin(p2*PI)*.3+')';
-            o2.beginPath();o2.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,2.5-p2*1.5,0,2*PI);o2.fill();}}
-
-    // Markov blanket
-    o2.strokeStyle='rgba(30,100,140,.35)';o2.lineWidth=2.5;o2.setLineDash([8,5]);
-    o2.beginPath();o2.arc(cx,cy,r*.73,0,2*PI);o2.stroke();o2.setLineDash([]);
-
-    // §Z₂ SENSORY — top (CRR engine label; GUI uses FEP terms)
-    const sY=cy-sp*1.3;
-    connectLine(cx,sY+30,cx,cy-r*.73,'rgba(30,100,140,.25)');
-    label('SENSORY STATES',cx,sY,'rgba(30,100,140,.85)',20);
-    sub('Cornea: spatial inversion at the blanket boundary',cx,sY+28,'rgba(30,100,140,.6)',15);
-    sub('Sensory precision \u03C0\u209B \u00B7 evidence enters here',cx,sY+50,'rgba(30,100,140,.45)',13);
-
-    // EXTERNAL — top left
-    const eX=cx-sp*1.6,eY=cy-sp*.5;
-    connectLine(eX+80,eY,cx-r*.73,cy,'rgba(140,120,30,.2)');
-    label('EXTERNAL STATES',eX,eY,'rgba(140,120,30,.75)',16);
-    sub('photons \u00B7 objects \u00B7 world',eX,eY+24,'rgba(140,120,30,.5)',14);
-
-    // PUPIL — right
-    const pX=cx+sp*1.2,pY=cy-sp*.35;
-    connectLine(pX-60,pY,cx+r*.2,cy,'rgba(180,100,30,.2)');
-    label('BLANKET BOUNDARY',pX,pY,'rgba(180,100,30,.8)',18);
-    sub('Pupil: aperture between outside & inside',pX,pY+26,'rgba(180,100,30,.55)',15);
-    sub('External states \u2194 Internal states',pX,pY+48,'rgba(180,100,30,.4)',13);
-
-    // IRIS — bottom left
-    const iX=cx-sp*.8,iY=cy+sp*1.15;
-    connectLine(iX,iY-20,cx-r*.4,cy+r*.4,'rgba(120,50,160,.2)');
-    label('PRECISION GATE (IRIS)',iX,iY,'rgba(120,50,160,.75)',16);
-    sub('Prior precision \u03C0\u209A \u00B7 circular musculature \u00B7 gates evidence',iX,iY+24,'rgba(120,50,160,.5)',14);
-
-    // GENERATIVE MODEL — bottom right
-    const gX=cx+sp*.8,gY=cy+sp*.9;
-    connectLine(gX-40,gY-20,cx+r*.15,cy+r*.2,'rgba(120,50,160,.2)');
-    label('GENERATIVE MODEL',gX,gY,'rgba(120,50,160,.7)',16);
-    sub('retina \u2192 V1 \u2192 cortex \u00B7 q(s) \u2248 p(s|o)',gX,gY+24,'rgba(120,50,160,.45)',14);
-
-    // ACTIVE STATES — far right
-    const aX=cx+sp*1.65,aY=cy+sp*.3;
-    connectLine(aX-50,aY,cx+r*.6,cy,'rgba(60,120,50,.2)');
-    label('ACTIVE STATES',aX,aY,'rgba(60,120,50,.7)',14);
-    sub('extraocular muscles \u00B7 saccades',aX,aY+22,'rgba(60,120,50,.45)',13);
-
-    // Data flow labels
-    sub('\u2190 sensory evidence',cx-sp*.4,cy-sp*.65,'rgba(30,100,140,.55)',13);
-    sub('predictions \u2192',cx+sp*.2,cy+sp*.45,'rgba(180,100,30,.45)',13);
-
-    // Free energy at centre
-    o2.font='bold italic 18px "Cormorant Garamond",serif';
-    o2.fillStyle='rgba(244,241,235,.92)';o2.fillRect(cx-60,cy-14,120,28);
-    o2.fillStyle='rgba(180,100,30,.75)';o2.textAlign='center';o2.fillText('F = min',cx,cy+6);
-
-    // Free energy equation — bottom
-    o2.font='italic 17px "Cormorant Garamond",serif';
-    const feq='F = D_KL[q(s) ‖ p(s|o)] − ln p(o)';
-    const fm=o2.measureText(feq);
-    const fY=cy+sp*1.5;
-    o2.fillStyle='rgba(244,241,235,.92)';o2.fillRect(cx-fm.width/2-10,fY-14,fm.width+20,30);
-    o2.strokeStyle='rgba(50,130,80,.3)';o2.strokeRect(cx-fm.width/2-10,fY-14,fm.width+20,30);
-    o2.fillStyle='rgba(50,130,80,.65)';o2.fillText(feq,cx,fY+6);
-
-    // Precision ratio — bottom left
-    label('\u03C0\u209A / \u03C0\u209B',cx-sp*1.4,cy+sp*.7,'rgba(50,130,80,.65)',15);
-
-    // Flow arrows
-    o2.strokeStyle='rgba(120,50,160,.25)';o2.lineWidth=2;
-    for(let i=0;i<12;i++){const a=((i/12)+t*.04)%1*2*PI,ir=r*.55;
-        o2.beginPath();o2.moveTo(cx+Math.cos(a)*ir,cy+Math.sin(a)*ir);
-        o2.lineTo(cx+Math.cos(a)*ir-Math.sin(a)*10,cy+Math.sin(a)*ir+Math.cos(a)*10);o2.stroke();}
+function compileEyeShader(gl,source,type,stage){
+    const shader=gl.createShader(type);
+    if(!shader){renderError(`${stage} shader could not be created.`);return null;}
+    gl.shaderSource(shader,source);
+    gl.compileShader(shader);
+    if(gl.getShaderParameter(shader,gl.COMPILE_STATUS))return shader;
+    renderError(`${stage} shader compilation failed.`,gl.getShaderInfoLog(shader));
+    gl.deleteShader(shader);
+    return null;
 }
 
-function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-(lt||ts))/1e3);lt=ts;t+=dt;
-    mx+=(mxR-mx)*Math.min(1,2.5*dt);my+=(myR-my)*Math.min(1,2.5*dt);
-    gl.uniform2f(u.R,W,H);gl.uniform1f(u.T,t);gl.uniform1f(u.MEL,mel);gl.uniform1f(u.LIP,lip);
-    gl.uniform1f(u.LIT,lit);gl.uniform1f(u.DEP,dep);gl.uniform1f(u.ZM,zm);gl.uniform1f(u.MX,mx);gl.uniform1f(u.MY,my);
-    for(const k in tog)gl.uniform1f(u[k],tog[k]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    drawZ2Overlay();}
-requestAnimationFrame(frame);
+function startEye(){
+    const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+    if(!gl){renderError('WebGL is unavailable.');return;}
+    const oc=document.getElementById('eyeOverlay'),o2=oc.getContext('2d');
+    if(!o2){renderError('The Canvas 2D overlay is unavailable.');return;}
+    const vertex=compileEyeShader(gl,VS,gl.VERTEX_SHADER,'Vertex');
+    if(!vertex)return;
+    const fragment=compileEyeShader(gl,FS,gl.FRAGMENT_SHADER,'Fragment');
+    if(!fragment){gl.deleteShader(vertex);return;}
+    const pg=gl.createProgram();
+    if(!pg){
+        renderError('The WebGL program could not be created.');
+        gl.deleteShader(vertex);gl.deleteShader(fragment);return;
+    }
+    gl.attachShader(pg,vertex);gl.attachShader(pg,fragment);gl.linkProgram(pg);
+    gl.deleteShader(vertex);gl.deleteShader(fragment);
+    if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){
+        renderError('WebGL program linking failed.',gl.getProgramInfoLog(pg));
+        gl.deleteProgram(pg);return;
+    }
+    let W,H;
+    function rz(){W=cv.width=oc.width=innerWidth;H=cv.height=oc.height=innerHeight;gl.viewport(0,0,W,H);}
+    rz();addEventListener('resize',rz);
+    document.getElementById('omegaValue').textContent=CRR_OMEGA.toFixed(3);
+    document.getElementById('precisionValue').textContent=(1/CRR_OMEGA).toFixed(3);
+    gl.useProgram(pg);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const al=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+    const u={};['R','T','MEL','LIP','LIT','DEP','ZM','MX','MY','tSCAT','tBEAU','tGEN','tCOSM','tSACC','tBLOOD','tPULSE','tMOUSE','tINVERT'].forEach(k=>u[k]=gl.getUniformLocation(pg,k));
+    let mel=.04,lip=.08,lit=.50,dep=.80,zm=.28,t=0,lt=0,mx=.5,my=.5,mxR=.5,myR=.5;
+    let tog={tSCAT:1,tBEAU:1,tGEN:1,tCOSM:1,tSACC:0,tBLOOD:1,tPULSE:1,tMOUSE:1,tINVERT:0};
+    addEventListener('mousemove',e=>{mxR=e.clientX/W;myR=e.clientY/H;});
+    addEventListener('touchmove',e=>{if(e.touches.length===1){mxR=e.touches[0].clientX/W;myR=e.touches[0].clientY/H;}},{passive:true});
+    // ═══ §Z₂ OVERLAY: CRR/Active Inference annotations ═══
+    function drawZ2Overlay(){
+        o2.clearRect(0,0,W,H);
+        document.getElementById('inversionStatus').textContent=tog.tINVERT?'On':'Off';
+        if(!tog.tINVERT)return;
+        const cx=W/2,cy=H/2,sc=Math.min(W,H)/2*zm,r=.55*sc;
+        // §Ω: spread factor — labels spread further at small zoom
+        const sp=Math.max(r,Math.min(W,H)*.22); // minimum spread = 22% of screen
 
-// ═══ CONTROLS ═══
-document.getElementById('iM').addEventListener('input',function(){mel=+this.value;document.getElementById('mv').textContent=mel.toFixed(2);updUI();});
-document.getElementById('iY').addEventListener('input',function(){lip=+this.value;document.getElementById('yv').textContent=lip.toFixed(2);updUI();});
-document.getElementById('iL').addEventListener('input',function(){lit=+this.value;document.getElementById('lv').textContent=lit.toFixed(2);});
-document.getElementById('iD').addEventListener('input',function(){dep=+this.value;document.getElementById('dv').textContent=dep.toFixed(2);updUI();});
-addEventListener('wheel',e=>{e.preventDefault();zm=Math.min(4,Math.max(.15,zm*(1+e.deltaY*.001)));},{passive:false});
-let pinchD=0;addEventListener('touchstart',e=>{if(e.touches.length===2)pinchD=Math.hypot(e.touches[1].pageX-e.touches[0].pageX,e.touches[1].pageY-e.touches[0].pageY);});
-addEventListener('touchmove',e=>{if(e.touches.length===2){let d=Math.hypot(e.touches[1].pageX-e.touches[0].pageX,e.touches[1].pageY-e.touches[0].pageY);if(pinchD>0)zm=Math.min(4,Math.max(.15,zm*(d/pinchD)));pinchD=d;}},{passive:true});
-document.querySelectorAll('.presets button').forEach(b=>{b.addEventListener('click',function(){
-    mel=parseFloat(this.dataset.m);lip=parseFloat(this.dataset.l);document.getElementById('iM').value=mel;document.getElementById('iY').value=lip;
-    document.getElementById('mv').textContent=mel.toFixed(2);document.getElementById('yv').textContent=lip.toFixed(2);updUI();});});
-const tM={tScat:'tSCAT',tBeau:'tBEAU',tGen:'tGEN',tCosm:'tCOSM',tSacc:'tSACC',tBlood:'tBLOOD',tPulse:'tPULSE',tMouse:'tMOUSE',tInvert:'tINVERT'};
-Object.keys(tM).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',function(){tog[tM[id]]=this.checked?1:0;});});
-function updUI(){const om=(1/PI)*(1-mel*.88);document.getElementById('ov').textContent='='+om.toFixed(3);
-    const rL=560/Math.pow(Math.max(1/(dep*om),.01),.25);document.getElementById('rv').textContent='≈'+Math.max(390,Math.min(700,rL)).toFixed(0)+'nm';
-    const m=mel,y=lip;let nm='';
-    if(m<.03)nm=y<.05?'Ice Blue':'Aquamarine';else if(m<.07)nm=y<.08?'Cerulean':y<.18?'Blue-Green':'Teal';
-    else if(m<.12)nm=y<.08?'Sky Blue':y<.20?'Sea Green':'Jade';else if(m<.18)nm=y<.06?'Steel Blue':y<.15?'Grey-Green':'Green';
-    else if(m<.25)nm=y<.06?'Blue-Grey':y<.15?'Sage':'Emerald';else if(m<.35)nm=y<.08?'Grey':y<.18?'Hazel-Green':y<.35?'Olive':'Hazel';
-    else if(m<.45)nm=y<.12?'Light Brown':y<.25?'Hazel':'Amber';else if(m<.55)nm=y<.15?'Chestnut':y<.35?'Golden Brown':'Copper';
-    else if(m<.70)nm='Warm Brown';else if(m<.85)nm='Dark Brown';else nm='Deep Brown';
-    document.getElementById('cn').textContent=nm;}updUI();
+        function label(text,x,y,col,sz){
+            sz=sz||18;
+            o2.font='600 '+sz+'px "JetBrains Mono",monospace';
+            const m=o2.measureText(text),pad=10;
+            o2.fillStyle='rgba(244,241,235,.92)';
+            o2.fillRect(x-m.width/2-pad,y-sz*.6-pad,m.width+pad*2,sz*1.1+pad*2);
+            o2.strokeStyle=col.replace(/[\d.]+\)$/,'.25)');o2.lineWidth=1;
+            o2.strokeRect(x-m.width/2-pad,y-sz*.6-pad,m.width+pad*2,sz*1.1+pad*2);
+            o2.fillStyle=col;o2.textAlign='center';o2.fillText(text,x,y);
+        }
+        function sub(text,x,y,col,sz){
+            sz=sz||14;
+            o2.font=sz+'px "Cormorant Garamond",serif';
+            const m=o2.measureText(text),pad=6;
+            o2.fillStyle='rgba(244,241,235,.88)';
+            o2.fillRect(x-m.width/2-pad,y-sz*.5-pad,m.width+pad*2,sz+pad*2);
+            o2.fillStyle=col;o2.textAlign='center';o2.fillText(text,x,y);
+        }
+        // §Ω: connecting lines from labels to eye regions
+        function connectLine(x1,y1,x2,y2,col){
+            o2.strokeStyle=col;o2.lineWidth=1;o2.setLineDash([4,3]);
+            o2.beginPath();o2.moveTo(x1,y1);o2.lineTo(x2,y2);o2.stroke();o2.setLineDash([]);
+        }
+
+        // Animated data streams
+        for(let i=0;i<8;i++){const a=(i/8)*2*PI,phase=(t*.3+i*.12)%1;
+            for(let j=0;j<6;j++){const p2=((phase+j*.15)%1),rr=r*1.5+(r*.73-r*1.5)*p2;
+                o2.fillStyle='rgba(30,100,140,'+Math.sin(p2*PI)*.4+')';
+                o2.beginPath();o2.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,3-p2*2,0,2*PI);o2.fill();}}
+        for(let i=0;i<6;i++){const a=(i/6)*2*PI+.3,phase=(t*.2+i*.16)%1;
+            for(let j=0;j<4;j++){const p2=((phase+j*.2)%1),rr=r*.15+(r*.6-r*.15)*p2;
+                o2.fillStyle='rgba(180,100,30,'+Math.sin(p2*PI)*.3+')';
+                o2.beginPath();o2.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,2.5-p2*1.5,0,2*PI);o2.fill();}}
+
+        // Markov blanket
+        o2.strokeStyle='rgba(30,100,140,.35)';o2.lineWidth=2.5;o2.setLineDash([8,5]);
+        o2.beginPath();o2.arc(cx,cy,r*.73,0,2*PI);o2.stroke();o2.setLineDash([]);
+
+        // §Z₂ SENSORY — top (CRR engine label; GUI uses FEP terms)
+        const sY=cy-sp*1.3;
+        connectLine(cx,sY+30,cx,cy-r*.73,'rgba(30,100,140,.25)');
+        label('SENSORY STATES',cx,sY,'rgba(30,100,140,.85)',20);
+        sub('Cornea: spatial inversion at the blanket boundary',cx,sY+28,'rgba(30,100,140,.6)',15);
+        sub('Sensory precision \u03C0\u209B \u00B7 evidence enters here',cx,sY+50,'rgba(30,100,140,.45)',13);
+
+        // EXTERNAL — top left
+        const eX=cx-sp*1.6,eY=cy-sp*.5;
+        connectLine(eX+80,eY,cx-r*.73,cy,'rgba(140,120,30,.2)');
+        label('EXTERNAL STATES',eX,eY,'rgba(140,120,30,.75)',16);
+        sub('photons \u00B7 objects \u00B7 world',eX,eY+24,'rgba(140,120,30,.5)',14);
+
+        // PUPIL — right
+        const pX=cx+sp*1.2,pY=cy-sp*.35;
+        connectLine(pX-60,pY,cx+r*.2,cy,'rgba(180,100,30,.2)');
+        label('BLANKET BOUNDARY',pX,pY,'rgba(180,100,30,.8)',18);
+        sub('Pupil: aperture between outside & inside',pX,pY+26,'rgba(180,100,30,.55)',15);
+        sub('External states \u2194 Internal states',pX,pY+48,'rgba(180,100,30,.4)',13);
+
+        // IRIS — bottom left
+        const iX=cx-sp*.8,iY=cy+sp*1.15;
+        connectLine(iX,iY-20,cx-r*.4,cy+r*.4,'rgba(120,50,160,.2)');
+        label('PRECISION GATE (IRIS)',iX,iY,'rgba(120,50,160,.75)',16);
+        sub('Prior precision \u03C0\u209A \u00B7 circular musculature \u00B7 gates evidence',iX,iY+24,'rgba(120,50,160,.5)',14);
+
+        // GENERATIVE MODEL — bottom right
+        const gX=cx+sp*.8,gY=cy+sp*.9;
+        connectLine(gX-40,gY-20,cx+r*.15,cy+r*.2,'rgba(120,50,160,.2)');
+        label('GENERATIVE MODEL',gX,gY,'rgba(120,50,160,.7)',16);
+        sub('retina \u2192 V1 \u2192 cortex \u00B7 q(s) \u2248 p(s|o)',gX,gY+24,'rgba(120,50,160,.45)',14);
+
+        // ACTIVE STATES — far right
+        const aX=cx+sp*1.65,aY=cy+sp*.3;
+        connectLine(aX-50,aY,cx+r*.6,cy,'rgba(60,120,50,.2)');
+        label('ACTIVE STATES',aX,aY,'rgba(60,120,50,.7)',14);
+        sub('extraocular muscles \u00B7 saccades',aX,aY+22,'rgba(60,120,50,.45)',13);
+
+        // Data flow labels
+        sub('\u2190 sensory evidence',cx-sp*.4,cy-sp*.65,'rgba(30,100,140,.55)',13);
+        sub('predictions \u2192',cx+sp*.2,cy+sp*.45,'rgba(180,100,30,.45)',13);
+
+        // Free energy at centre
+        o2.font='bold italic 18px "Cormorant Garamond",serif';
+        o2.fillStyle='rgba(244,241,235,.92)';o2.fillRect(cx-60,cy-14,120,28);
+        o2.fillStyle='rgba(180,100,30,.75)';o2.textAlign='center';o2.fillText('F = min',cx,cy+6);
+
+        // Free energy equation — bottom
+        o2.font='italic 17px "Cormorant Garamond",serif';
+        const feq='F = D_KL[q(s) ‖ p(s|o)] − ln p(o)';
+        const fm=o2.measureText(feq);
+        const fY=cy+sp*1.5;
+        o2.fillStyle='rgba(244,241,235,.92)';o2.fillRect(cx-fm.width/2-10,fY-14,fm.width+20,30);
+        o2.strokeStyle='rgba(50,130,80,.3)';o2.strokeRect(cx-fm.width/2-10,fY-14,fm.width+20,30);
+        o2.fillStyle='rgba(50,130,80,.65)';o2.fillText(feq,cx,fY+6);
+
+        // Precision ratio — bottom left
+        label('\u03C0\u209A / \u03C0\u209B',cx-sp*1.4,cy+sp*.7,'rgba(50,130,80,.65)',15);
+
+        // Flow arrows
+        o2.strokeStyle='rgba(120,50,160,.25)';o2.lineWidth=2;
+        for(let i=0;i<12;i++){const a=((i/12)+t*.04)%1*2*PI,ir=r*.55;
+            o2.beginPath();o2.moveTo(cx+Math.cos(a)*ir,cy+Math.sin(a)*ir);
+            o2.lineTo(cx+Math.cos(a)*ir-Math.sin(a)*10,cy+Math.sin(a)*ir+Math.cos(a)*10);o2.stroke();}
+    }
+
+    function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-(lt||ts))/1e3);lt=ts;t+=dt;
+        mx+=(mxR-mx)*Math.min(1,2.5*dt);my+=(myR-my)*Math.min(1,2.5*dt);
+        gl.uniform2f(u.R,W,H);gl.uniform1f(u.T,t);gl.uniform1f(u.MEL,mel);gl.uniform1f(u.LIP,lip);
+        gl.uniform1f(u.LIT,lit);gl.uniform1f(u.DEP,dep);gl.uniform1f(u.ZM,zm);gl.uniform1f(u.MX,mx);gl.uniform1f(u.MY,my);
+        for(const k in tog)gl.uniform1f(u[k],tog[k]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        drawZ2Overlay();}
+    requestAnimationFrame(frame);
+
+    // ═══ CONTROLS ═══
+    document.getElementById('iM').addEventListener('input',function(){mel=+this.value;document.getElementById('mv').textContent=mel.toFixed(2);updUI();});
+    document.getElementById('iY').addEventListener('input',function(){lip=+this.value;document.getElementById('yv').textContent=lip.toFixed(2);updUI();});
+    document.getElementById('iL').addEventListener('input',function(){lit=+this.value;document.getElementById('lv').textContent=lit.toFixed(2);});
+    document.getElementById('iD').addEventListener('input',function(){dep=+this.value;document.getElementById('dv').textContent=dep.toFixed(2);updUI();});
+    addEventListener('wheel',e=>{e.preventDefault();zm=Math.min(4,Math.max(.15,zm*(1+e.deltaY*.001)));},{passive:false});
+    let pinchD=0;addEventListener('touchstart',e=>{if(e.touches.length===2)pinchD=Math.hypot(e.touches[1].pageX-e.touches[0].pageX,e.touches[1].pageY-e.touches[0].pageY);});
+    addEventListener('touchmove',e=>{if(e.touches.length===2){let d=Math.hypot(e.touches[1].pageX-e.touches[0].pageX,e.touches[1].pageY-e.touches[0].pageY);if(pinchD>0)zm=Math.min(4,Math.max(.15,zm*(d/pinchD)));pinchD=d;}},{passive:true});
+    document.querySelectorAll('.presets button').forEach(b=>{b.addEventListener('click',function(){
+        mel=parseFloat(this.dataset.m);lip=parseFloat(this.dataset.l);document.getElementById('iM').value=mel;document.getElementById('iY').value=lip;
+        document.getElementById('mv').textContent=mel.toFixed(2);document.getElementById('yv').textContent=lip.toFixed(2);updUI();});});
+    const tM={tScat:'tSCAT',tBeau:'tBEAU',tGen:'tGEN',tCosm:'tCOSM',tSacc:'tSACC',tBlood:'tBLOOD',tPulse:'tPULSE',tMouse:'tMOUSE',tInvert:'tINVERT'};
+    Object.keys(tM).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',function(){tog[tM[id]]=this.checked?1:0;});});
+    function updUI(){const m=mel,y=lip;let nm='';
+        if(m<.03)nm=y<.05?'Ice Blue':'Aquamarine';else if(m<.07)nm=y<.08?'Cerulean':y<.18?'Blue-Green':'Teal';
+        else if(m<.12)nm=y<.08?'Sky Blue':y<.20?'Sea Green':'Jade';else if(m<.18)nm=y<.06?'Steel Blue':y<.15?'Grey-Green':'Green';
+        else if(m<.25)nm=y<.06?'Blue-Grey':y<.15?'Sage':'Emerald';else if(m<.35)nm=y<.08?'Grey':y<.18?'Hazel-Green':y<.35?'Olive':'Hazel';
+        else if(m<.45)nm=y<.12?'Light Brown':y<.25?'Hazel':'Amber';else if(m<.55)nm=y<.15?'Chestnut':y<.35?'Golden Brown':'Copper';
+        else if(m<.70)nm='Warm Brown';else if(m<.85)nm='Dark Brown';else nm='Deep Brown';
+        document.getElementById('cn').textContent=nm;}updUI();
+}
+startEye();
 </script>
 </body>
 </html>
