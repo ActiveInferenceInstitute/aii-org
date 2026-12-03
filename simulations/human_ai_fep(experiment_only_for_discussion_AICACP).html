@@ -159,23 +159,23 @@ canvas{width:100%;height:auto;display:block}
 
 <!-- PROVENANCE BARS -->
 <div class="provenance-wrap">
-  <div class="prov-title">Proximate causes &#x2014; what the agent <em>attributes</em> as the cause of its belief update</div>
+  <div class="prov-title">Proximate causes of completed agent updates <span id="provTotal">(undefined: no agent updates)</span></div>
   <div class="provenance-bar">
-    <div class="prov-seg" id="provSelf" style="background:#7a5a8a;width:100%">self-generated</div>
-    <div class="prov-seg" id="provHuman" style="background:#5a8a7a;width:0%">other agent</div>
-    <div class="prov-seg" id="provLLM" style="background:#4a8a9a;width:0%">LLM-driven</div>
+    <div class="prov-seg" id="provSelf" style="background:#7a5a8a;width:0%"></div>
+    <div class="prov-seg" id="provHuman" style="background:#5a8a7a;width:0%"></div>
+    <div class="prov-seg" id="provLLM" style="background:#4a8a9a;width:0%"></div>
   </div>
   <div class="prov-title" style="margin-top:.5rem">Hierarchical grounding &#x2014; embodied (interoceptive + intercorporeal) vs cognitive-abstract (disembodied)</div>
   <div class="provenance-bar">
-    <div class="prov-seg" id="embSelf" style="background:#7a5a8a;width:50%">self-embodied</div>
-    <div class="prov-seg" id="embInter" style="background:#5a8a7a;width:50%">intercorporeal</div>
-    <div class="prov-seg" id="embAbstract" style="background:#4a8a9a;width:0%">cognitive-abstract</div>
+    <div class="prov-seg" id="embSelf" style="background:#7a5a8a;width:0%"></div>
+    <div class="prov-seg" id="embInter" style="background:#5a8a7a;width:0%"></div>
+    <div class="prov-seg" id="embAbstract" style="background:#4a8a9a;width:0%"></div>
   </div>
-  <div class="prov-title" style="margin-top:.5rem">Total LLM influence &#x2014; proximate + distal causes combined <span id="hidExtPct" style="color:#6a6050"></span></div>
+  <div class="prov-title" style="margin-top:.5rem">Origins of currently credited evidence <span id="hidExtPct" style="color:#6a6050">(undefined: no eligible evidence)</span></div>
   <div class="provenance-bar">
-    <div class="prov-seg" id="hidSelf" style="background:#7a5a8a;width:100%">self (veridical)</div>
-    <div class="prov-seg" id="hidHuman" style="background:#5a8a7a;width:0%">other agent</div>
-    <div class="prov-seg" id="hidLLM" style="background:#4a8a9a;width:0%">LLM-origin</div>
+    <div class="prov-seg" id="hidSelf" style="background:#7a5a8a;width:0%"></div>
+    <div class="prov-seg" id="hidHuman" style="background:#5a8a7a;width:0%"></div>
+    <div class="prov-seg" id="hidLLM" style="background:#4a8a9a;width:0%"></div>
   </div>
 </div>
 
@@ -199,8 +199,8 @@ canvas{width:100%;height:auto;display:block}
   <div class="metric"><div class="mlabel">LLM update freq</div><div class="mval cyan" id="mFreqLLM">&#x2014;</div><div class="mref">no self-model</div></div>
   <div class="metric"><div class="mlabel">Freq ratio blanket/agent</div><div class="mval gold" id="mRatio">&#x2014;</div><div class="mref">&#x2248;2 uncoupled, &#x2248;1 coupled</div></div>
   <div class="metric"><div class="mlabel">Misattribution (peak)</div><div class="mval cyan" id="mIllusionPk">&#x2014;</div><div class="mref">&#x03A0;<sub>applied</sub> / &#x03A0;<sub>correct</sub></div></div>
-  <div class="metric"><div class="mlabel">Embodied grounding</div><div class="mval purple" id="mEmbodied">100%</div><div class="mref">self + intercorporeal</div></div>
-  <div class="metric"><div class="mlabel">Intercorporeal deficit</div><div class="mval red" id="mDeficit">0%</div><div class="mref">somatic lag behind cognitive</div></div>
+  <div class="metric"><div class="mlabel">Embodied grounding</div><div class="mval purple" id="mEmbodied">&#x2014;</div><div class="mref">self + intercorporeal</div></div>
+  <div class="metric"><div class="mlabel">Intercorporeal deficit</div><div class="mval red" id="mDeficit">&#x2014;</div><div class="mref">somatic lag behind cognitive</div></div>
 </div>
 
 <div class="legend">
@@ -228,7 +228,7 @@ canvas{width:100%;height:auto;display:block}
 
   <h2>What you are seeing</h2>
   <p>Each <strong>purple circle</strong> is an agent with a generative model that maintains beliefs about its environment <span class="tag tag-fep">FEP</span>. Evidence accumulates over time; when the accumulated prediction error reaches a precision-determined threshold, the agent updates its beliefs (a belief update event). Each <strong>teal edge</strong> is a Markov blanket: a statistical boundary separating internal from external states (Kirchhoff et al., 2018). Blankets update faster than agents because boundaries must be responsive to incoming evidence while internal models maintain stability <span class="tag tag-fep">FEP</span>.</p>
-  <p><strong>Click any agent</strong> to attach a <strong>cyan LLM node</strong>: a system that processes inputs and produces outputs but lacks a continuous generative self-model. It is all boundary, no internal model. Watch the <strong>provenance bar</strong> shift from purple (self-generated belief updates) to cyan (LLM-driven) as the machines take hold.</p>
+  <p><strong>Click any agent</strong> to attach a <strong>cyan LLM node</strong>: a system that processes inputs and produces outputs but lacks a continuous generative self-model. It is all boundary, no internal model. Watch how the model counts the causes of completed updates and credits evidence origins as you change the network.</p>
 
   <h2>Why LLMs lack a generative self-model</h2>
   <p>An agent with a generative self-model tracks a continuous internal state: a position on a manifold that accumulates evidence about <em>its own trajectory over time</em>. This requires a model of the self as a persisting entity <span class="tag tag-fep">FEP</span>. An LLM processes input and generates output but does not model its own continuity across conversations <span class="tag tag-ext">EXT</span>.</p>
@@ -240,11 +240,10 @@ canvas{width:100%;height:auto;display:block}
   <p><strong>Maximum coupling:</strong> Without LLMs, the frequency ratio collapses from ~2 to ~1 (collective synchrony). With LLMs, it collapses to ~2 (the blanket's natural ratio). The group synchronises, but to the machine's clock.</p>
 
   <h2>Proximate causes vs distal causes</h2>
-  <p>The simulation tracks two different views of what shapes beliefs.</p>
-  <p>The <strong>Proximate Causes</strong> bar shows what each agent would report if asked. It tracks the <em>proximate</em> trigger of each belief update: "self-generated" (reached threshold naturally), "other agent" (pushed over by a human cascade), or "LLM-driven" (an LLM signal was the final push). This is the subjective account <span class="tag tag-fep">FEP</span>.</p>
-  <p>The <strong>Total LLM Influence</strong> bar shows the objective composition of each agent's accumulated evidence. Where did the prediction errors <em>actually</em> originate? This introduces the <strong>veridical self</strong>: the objective fact of how much evidence was self-accumulated (rate x time, frame by frame) versus externally contributed <span class="tag tag-ext">EXT</span>.</p>
-  <p>A Markov blanket is not a wall between pre-existing agents. It comes into existence through the interaction of both agents. Both agents co-create the boundary (Kirchhoff et al., 2018). When a blanket updates, only 50% of the prediction error counts as external; the other 50% is the agent's own contribution to the boundary it co-created. Cascade effects (one agent's update pushing another) are fully external. LLM signals are fully external with no co-construction discount: the LLM is not co-creating a mutual boundary, it is reflecting <span class="tag tag-ext">EXT</span>.</p>
-  <p>In a dyad at maximum coupling with no LLMs, the Proximate bar shows ~50% self, ~50% other. The Total bar shows ~89% veridical self, ~11% other. Most of the evidence was self-accumulated; the other agent triggered the update but did not build the belief. Add LLMs and the veridical self shrinks: the self is diminished because LLM signals carry no co-construction.</p>
+  <p>The <strong>Proximate Causes</strong> bar counts completed agent updates since the topology changed. The model assigns an update to another agent or an LLM when that input carried the receiving agent into the near-threshold range. Other updates are counted as self-generated.</p>
+  <p>The <strong>Evidence Origins</strong> bar uses the evidence credited in the agents’ current accumulation cycles. Each share divides the credited amount from self, other agents or LLMs by the sum of all three. Direct and relayed LLM evidence share one category.</p>
+  <p>The model credits all self-accumulation, full incoming agent and LLM kicks, and the external half of a blanket kick. Initial evidence and the other half of a blanket kick carry no origin credit. Completed cycles clear their existing credit.</p>
+  <p>The measures can differ because one counts updates and the other measures current evidence. Each share is undefined when its own denominator is zero.</p>
 
   <h2>Hierarchical desynchronisation</h2>
   <p>Under Active Inference, the generative model is hierarchical (Parr, Pezzulo &amp; Friston, 2022, Ch. 4). Higher levels encode abstract, slowly-changing regularities; lower levels encode fast sensorimotor dynamics. Seth &amp; Friston (2016) showed that interoceptive inference operates through a parallel hierarchy of precision-weighted predictions, with emotion arising from cognitively contextualised bodily states <span class="tag tag-fep">FEP</span>.</p>
@@ -276,8 +275,7 @@ canvas{width:100%;height:auto;display:block}
   <p>Beyond ~20 agents, Markov blankets dominate. At 50 agents there are 1,225 blankets; at 150 there are 11,175. The ratio of blankets to agents is <span class="m">(n&#x2212;1)/2</span>: at Dunbar's number, each agent is embedded in 149 simultaneous statistical boundaries. No generative model can track this. The group manages itself <span class="tag tag-fep">FEP</span>.</p>
   <p>Now add LLMs to this picture. Each LLM adds one coupling edge, but its over-weighted signal propagates through <em>all</em> of the host's existing blankets via coupling. At 150 agents with even a few LLM-coupled agents, the cascade potential is enormous: one LLM-driven belief update propagates through 149 blankets to 149 neighbours, each of whom has 148 other blankets. The epistemic drift does not scale linearly; it scales with the network's connectivity <span class="tag tag-ext">EXT</span>.</p>
   <h2>Proximate and distal causes at scale</h2>
-  <p>At 50 or 100 agents, the gap between the two provenance bars becomes the story. The <strong>Proximate Causes</strong> bar (what agents experience) reads predominantly "other agent" at high coupling, because cascades launder the LLM signal through agent-to-agent channels. The <strong>Total Influence</strong> bar (the true causal structure) reveals the LLM penetration that no individual agent can detect.</p>
-  <p>This is the "one person with an LLM assistant" effect made precise: a single LLM-coupled agent's over-weighted signal enters the cascade, is relayed by dozens of agents, and arrives at distant agents as what appears to be collective consensus. The Proximate bar says "we all agreed." The Total bar says "you were all pushed by the same source."</p>
+  <p>At larger group sizes, compare the <strong>Proximate Causes</strong> and <strong>Evidence Origins</strong> bars. An agent can relay LLM-origin evidence while the model assigns the resulting update to another agent. The two bars report those contributions independently.</p>
   <h2>Dunbar's number and epistemic drift</h2>
   <p>At 150 agents, individual autonomy is <span class="m">1/150 &#x2248; 0.7%</span>. The group carries 99.3% of the variance. This is already a system where individual agency is marginal. Adding LLMs compresses effective autonomy further: the provenance shifts from "self-generated" to "LLM-driven" even for agents without their own LLM, because the signals arrive second-hand through the blanket network <span class="tag tag-ext">EXT</span>.</p>
   <p>Robin Dunbar's cognitive limit marks the point where hierarchical structure becomes necessary <span class="tag tag-fep">FEP</span>. Epistemic drift marks a second threshold: where the distinction between human-generated and machine-generated belief updates becomes invisible to the network itself.</p>
@@ -413,10 +411,18 @@ let W,H,dpr,TW,TH;
 let n=2,speed=1,entrainment=0,currentTab='intimate';
 let nodes=[],edges=[],updates=[],messages=[],llmNodes=[],llmEdges=[];
 const MAX_MESSAGES=400,TRACE_LEN=300;
-let traceData={agent:[],blk:[],llm:[],agentUpds:[],blkUpds:[],llmUpds:[]};
+let traceData={agent:[],blk:[],llm:[]};
+function resetTrace(){traceData={agent:[],blk:[],llm:[]};}
+function appendTrace(samples,value,updated){
+  samples.push({value,updated});
+  if(samples.length>TRACE_LEN)samples.shift();
+}
 let trackedNode=0,trackedEdge=0;
 let metrics={blkUpd:0,agentUpd:0,llmUpd:0,peakIllusion:1,cumIllusion:0,provSelf:0,provHuman:0,provLLM:0,start:0};
-function resetMetrics(){metrics={blkUpd:0,agentUpd:0,llmUpd:0,peakIllusion:1,cumIllusion:0,provSelf:0,provHuman:0,provLLM:0,start:performance.now()};}
+function resetMetrics(){
+  metrics={blkUpd:0,agentUpd:0,llmUpd:0,peakIllusion:1,cumIllusion:0,provSelf:0,provHuman:0,provLLM:0,start:performance.now()};
+  updateProvenance();
+}
 
 const SUB={'0':'\u2080','1':'\u2081','2':'\u2082','3':'\u2083','4':'\u2084','5':'\u2085','6':'\u2086','7':'\u2087','8':'\u2088','9':'\u2089'};
 function sub(num){return String(num).split('').map(c=>SUB[c]||c).join('');}
@@ -451,7 +457,7 @@ function buildNetwork(){nodes=[];edges=[];updates=[];messages=[];llmNodes=[];llm
     });}
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)edges.push({a:i,b:j,E:rnd()*THRESH_S,rate:max(.3,1+VAR_S*randn()),updating:0});
   trackedNode=0;trackedEdge=0;
-  traceData={agent:[],blk:[],llm:[],agentUpds:[],blkUpds:[],llmUpds:[]};
+  resetTrace();
   resetMetrics();updateReadouts();updateHint();}
 
 // LLM
@@ -472,8 +478,9 @@ function toggleLLM(idx){nodes[idx].hasLLM?detachLLM(idx):attachLLM(idx);}
 // Reset both global metrics AND per-agent hidden cause accumulators
 // so bars reflect current LLM topology, not historical accumulation
 function resetMetricsAndAccumulators(){
-  resetMetrics();
   for(const nd of nodes){nd.llmTaint=0;nd.kicksReceived=0;nd.llmKicksReceived=0;nd.hSelfE=0;nd.hHumanE=0;nd.hLlmE=0;nd.lastKick='self';}
+  resetTrace();
+  resetMetrics();
   // Words are NOT reset here: linguistic state persists independently
   // of the precision/evidence accumulators.
 }
@@ -482,7 +489,7 @@ function detachAll(){for(let i=0;i<n;i++){nodes[i].hasLLM=false;nodes[i].E=rnd()
   // Words are NOT reset: the network keeps its linguistic state.
   // LLM sources removed but their words persist in the population.
   llmNodes=[];llmEdges=[];for(const e of edges){e.E=rnd()*THRESH_S;e.rate=max(.3,1+VAR_S*randn());}
-  traceData.llm=[];traceData.llmUpds=[];resetMetricsAndAccumulators();updateReadouts();updateHint();
+  resetMetricsAndAccumulators();updateReadouts();updateHint();
   trustPopup.style.display='none';activePopupNode=-1;}
 
 // CLICK — attach/detach LLM, show trust popup for attached nodes
@@ -544,6 +551,7 @@ function updateHint(){const h=document.getElementById('hintBar'),nL=llmNodes.len
 
 // ── ACTIVE INFERENCE DYNAMICS ──
 function updateDynamics(dt){const sDt=dt*speed;
+  let agentUpdated=false,blanketUpdated=false,llmUpdated=false;
   // Agent evidence accumulation (prior precision class)
   for(const nd of nodes){const selfInc=nd.rate*sDt;nd.E+=selfInc;nd.hSelfE+=selfInc;nd.phase+=sDt*.5;
     if(nd.E>=THRESH_P){metrics.agentUpd++;
@@ -554,7 +562,7 @@ function updateDynamics(dt){const sDt=dt*speed;
       nd.kicksReceived=0;nd.llmKicksReceived=0;nd.hSelfE=0;nd.hHumanE=0;nd.hLlmE=0;
       nd.lastKick='self';nd.E=0;nd.updating=1;nd.rate=max(.3,1+VAR_P*randn());
       updates.push({x:nd.x,y:nd.y,t:1});
-      if(nd.index===trackedNode)traceData.agentUpds.push(traceData.agent.length);
+      if(nd.index===trackedNode)agentUpdated=true;
       if(messages.length<MAX_MESSAGES){const prob=n>20?min(1,20/n):1;
         for(const e of edges){if(e.a===nd.index||e.b===nd.index){if(rnd()>prob)continue;
           messages.push({from:nd.index,to:e.a===nd.index?e.b:e.a,progress:0,speed:.6+rnd()*.4,col:COL.purple});}}}
@@ -582,7 +590,7 @@ function updateDynamics(dt){const sDt=dt*speed;
   for(const e of edges){e.E+=e.rate*sDt;
     if(e.E>=THRESH_S){metrics.blkUpd++;e.E=0;e.updating=1;e.rate=max(.3,1+VAR_S*randn());
       const na=nodes[e.a],nb=nodes[e.b];updates.push({x:(na.x+nb.x)/2,y:(na.y+nb.y)/2,t:1});
-      if(edges.indexOf(e)===trackedEdge)traceData.blkUpds.push(traceData.blk.length);
+      if(e===edges[trackedEdge])blanketUpdated=true;
       if(messages.length<MAX_MESSAGES-1){messages.push({from:e.a,to:e.b,progress:0,speed:.8+rnd()*.4,col:COL.teal});
         messages.push({from:e.b,to:e.a,progress:0,speed:.8+rnd()*.4,col:COL.teal});}
       // Co-construction: blanket is co-created by both agents (Kirchhoff et al. 2018)
@@ -608,7 +616,7 @@ function updateDynamics(dt){const sDt=dt*speed;
     llm.x=host.x+(dx/dist)*d;llm.y=host.y+(dy/dist)*d;
     if(llm.E>=THRESH_S){metrics.llmUpd++;llm.E=0;llm.updating=1;llm.rate=max(.3,1+VAR_S*randn());
       updates.push({x:llm.x,y:llm.y,t:1});
-      if(llm.hostIndex===trackedNode)traceData.llmUpds.push(traceData.llm.length);
+      if(llm.hostIndex===trackedNode)llmUpdated=true;
       // Precision misattribution: host applies prior-class precision to sensory-class signal
       // Trust modulates the effective kick strength (precision weighting of LLM channel)
       const p=host.E/THRESH_P,s=1+3*p*p;
@@ -638,17 +646,52 @@ function updateDynamics(dt){const sDt=dt*speed;
   let sc=0,ss=0;for(const nd of nodes){const th=2*PI*nd.E/THRESH_P;sc+=cos(th);ss+=sin(th);}
   const phi=n>0?sqrt(sc*sc+ss*ss)/n:0;document.getElementById('rPhi').textContent=phi.toFixed(3);
 
-  if(nodes.length>0){traceData.agent.push(nodes[trackedNode].E);if(traceData.agent.length>TRACE_LEN)traceData.agent.shift();}
-  if(edges.length>0){traceData.blk.push(edges[trackedEdge].E);if(traceData.blk.length>TRACE_LEN)traceData.blk.shift();}
+  if(nodes[trackedNode])appendTrace(traceData.agent,nodes[trackedNode].E,agentUpdated);
+  if(edges[trackedEdge])appendTrace(traceData.blk,edges[trackedEdge].E,blanketUpdated);
   const tL=llmNodes.find(l=>l.hostIndex===trackedNode);
-  if(tL){traceData.llm.push(tL.E);if(traceData.llm.length>TRACE_LEN)traceData.llm.shift();}
-  while(traceData.agentUpds.length&&traceData.agentUpds[0]<traceData.agent.length-TRACE_LEN)traceData.agentUpds.shift();
-  while(traceData.blkUpds.length&&traceData.blkUpds[0]<traceData.blk.length-TRACE_LEN)traceData.blkUpds.shift();
-  while(traceData.llmUpds.length&&traceData.llmUpds[0]<traceData.llm.length-TRACE_LEN)traceData.llmUpds.shift();
+  if(tL)appendTrace(traceData.llm,tL.E,llmUpdated);
   for(let i=updates.length-1;i>=0;i--){updates[i].t-=sDt*1.5;if(updates[i].t<=0)updates.splice(i,1);}
   updateMetrics();}
 
-function updateMetrics(){const el=(performance.now()-metrics.start)/1000;if(el<1)return;
+function renderShares(ids,labels,shares){
+  for(let i=0;i<ids.length;i++){
+    const segment=document.getElementById(ids[i]);
+    const percent=shares[i]*100;
+    segment.style.width=percent+'%';
+    segment.textContent=percent>8?`${labels[i]} ${Math.floor(percent)}%`:'';
+  }
+}
+
+function updateProvenance(){
+  const causes=[metrics.provSelf,metrics.provHuman,metrics.provLLM];
+  const updates=causes.reduce((sum,value)=>sum+value,0);
+  const eventShares=causes.map(value=>updates>0?value/updates:0);
+  renderShares(['provSelf','provHuman','provLLM'],['self','other agent','LLM'],eventShares);
+  document.getElementById('provTotal').textContent=updates>0
+    ?`(${updates} ${updates===1?'update':'updates'})`:'(undefined: no agent updates)';
+  const autonomy=(1/n).toFixed(3);
+  document.getElementById('rIndAuto').textContent=updates>0
+    ?`${autonomy} (self updates: ${Math.floor(eventShares[0]*100)}%)`:autonomy;
+
+  const origins=[0,0,0];
+  for(const nd of nodes){origins[0]+=nd.hSelfE;origins[1]+=nd.hHumanE;origins[2]+=nd.hLlmE;}
+  const eligible=origins.reduce((sum,value)=>sum+value,0);
+  const evidenceShares=origins.map(value=>eligible>0?value/eligible:0);
+  renderShares(['hidSelf','hidHuman','hidLLM'],['self','other agent','LLM-origin'],evidenceShares);
+  renderShares(['embSelf','embInter','embAbstract'],['self-embodied','intercorporeal','cognitive-abstract'],evidenceShares);
+  document.getElementById('hidExtPct').textContent=eligible>0
+    ?`(${eligible.toPrecision(3)} model units)`:'(undefined: no eligible evidence)';
+  const embodied=document.getElementById('mEmbodied'),deficit=document.getElementById('mDeficit');
+  const embodiedPct=(evidenceShares[0]+evidenceShares[1])*100,deficitPct=evidenceShares[2]*100;
+  embodied.textContent=eligible>0?Math.floor(embodiedPct)+'%':'—';
+  deficit.textContent=eligible>0?Math.floor(deficitPct)+'%':'—';
+  embodied.className=eligible===0?'mval':embodiedPct>80?'mval purple':embodiedPct>50?'mval gold':'mval red';
+  deficit.className=eligible===0?'mval':deficitPct<10?'mval teal':deficitPct<30?'mval gold':'mval red';
+}
+
+function updateMetrics(){
+  updateProvenance();
+  const el=(performance.now()-metrics.start)/1000;if(el<1)return;
   const ne=n*(n-1)/2;
   const agentFreq=n>0?metrics.agentUpd/el/n:0;
   const blkFreq=ne>0?metrics.blkUpd/el/ne:0;
@@ -660,94 +703,6 @@ function updateMetrics(){const el=(performance.now()-metrics.start)/1000;if(el<1
     document.getElementById('rIllusion').textContent='\u00D7'+(tL?tL.lastOA:1).toFixed(1);
     document.getElementById('mIllusionPk').textContent='\u00D7'+metrics.peakIllusion.toFixed(1);
   }else{document.getElementById('rIllusion').textContent='\u2014';document.getElementById('mIllusionPk').textContent='\u2014';}
-  // cumIllusion tracked internally but displayed via intercorporeal deficit metric
-  const tot=metrics.provSelf+metrics.provHuman+metrics.provLLM;
-  let pL=0;
-  if(tot>0){const pS=metrics.provSelf/tot*100,pH=metrics.provHuman/tot*100;pL=metrics.provLLM/tot*100;
-    document.getElementById('provSelf').style.width=pS+'%';document.getElementById('provHuman').style.width=pH+'%';document.getElementById('provLLM').style.width=pL+'%';
-    document.getElementById('provSelf').textContent=pS>10?'self '+(pS|0)+'%':'';
-    document.getElementById('provHuman').textContent=pH>10?'other agent '+(pH|0)+'%':'';
-    document.getElementById('provLLM').textContent=pL>10?'LLM '+(pL|0)+'%':'';
-    document.getElementById('rIndAuto').textContent=(1/n).toFixed(3)+' (eff: '+(pS|0)+'%)';}
-
-  // Total LLM influence: distal relay + proximate (overt) LLM kicks combined
-  if(nodes.length>0){
-    let tS=0,tH=0,tL=0;
-    for(const nd of nodes){tS+=nd.hSelfE;tH+=nd.hHumanE;tL+=nd.hLlmE;}
-    const totAll=tS+tH+tL;
-    if(totAll>0&&tot>0){
-      const hS=tS/totAll*100,hH=tH/totAll*100,hL=tL/totAll*100;
-      const knownLLMpct=pL;
-      const combinedL=min(hL+knownLLMpct,100);
-      const combinedS=max(0,hS-(combinedL-hL));
-      const combinedH=100-combinedS-combinedL;
-      document.getElementById('hidSelf').style.width=max(0,combinedS)+'%';
-      document.getElementById('hidHuman').style.width=max(0,combinedH)+'%';
-      document.getElementById('hidLLM').style.width=max(0,combinedL)+'%';
-      document.getElementById('hidSelf').textContent=combinedS>8?'self '+(combinedS|0)+'%':'';
-      document.getElementById('hidHuman').textContent=combinedH>8?'other agent '+(combinedH|0)+'%':'';
-      document.getElementById('hidLLM').textContent=combinedL>8?'total LLM '+(combinedL|0)+'%':'';
-      document.getElementById('hidExtPct').textContent='(overt '+(pL|0)+'% + covert '+(hL|0)+'%)';
-
-      // ── HIERARCHICAL GROUNDING BAR ──
-      // Embodied grounding = self-accumulated (full prior cycle, all modalities)
-      //                    + intercorporeal (co-constructed human blanket kicks)
-      // These involve agents sharing somatic/interoceptive space.
-      //
-      // Cognitive-abstract = LLM-origin evidence (sensory-class, no somatic channel)
-      //                    + relayed LLM taint through human cascades
-      // Already tracked: hLlmE includes both direct and relayed LLM taint.
-      //
-      // The co-construction discount (50% on blanket kicks) is already applied
-      // in the dynamics — principled, not fitted.
-      //
-      // Self-accumulated evidence (hSelfE) is always embodied: the agent's
-      // own prior-class rate integrates all modalities including interoception.
-      //
-      // Human blanket kicks (hHumanE) are intercorporeal: they originated
-      // from agents sharing physical space, carrying somatic coupling.
-      //
-      // LLM evidence (hLlmE) is purely cognitive-abstract: no interoceptive
-      // channel, no proprioceptive feedback, no intercorporeal co-construction.
-      const embodiedSelf=tS;
-      const embodiedInter=tH;
-      const abstract=tL;
-      const embTotal=embodiedSelf+embodiedInter;
-      const embPct=embTotal/totAll*100;
-      const selfPct=embodiedSelf/totAll*100;
-      const interPct=embodiedInter/totAll*100;
-      const absPct=abstract/totAll*100;
-      document.getElementById('embSelf').style.width=selfPct+'%';
-      document.getElementById('embInter').style.width=interPct+'%';
-      document.getElementById('embAbstract').style.width=absPct+'%';
-      document.getElementById('embSelf').textContent=selfPct>8?'self-embodied '+(selfPct|0)+'%':'';
-      document.getElementById('embInter').textContent=interPct>8?'intercorporeal '+(interPct|0)+'%':'';
-      document.getElementById('embAbstract').textContent=absPct>5?'cognitive-abstract '+(absPct|0)+'%':'';
-
-      // Embodied grounding metric
-      document.getElementById('mEmbodied').textContent=(embPct|0)+'%';
-      // Colour: green when high, red when low
-      const embEl=document.getElementById('mEmbodied');
-      if(embPct>80)embEl.className='mval purple';
-      else if(embPct>50)embEl.className='mval gold';
-      else embEl.className='mval red';
-
-      // Intercorporeal deficit: how much somatic grounding is lost
-      // Baseline: without LLMs, embodied grounding ≈ 100%
-      // Deficit = abstract fraction, scaled by network density
-      // At K₂ with no LLMs: deficit ≈ 0%
-      // At K₁₅₀ with LLMs: deficit compounds through blanket cascades
-      // This is principled: the abstract fraction IS the deficit,
-      // because every % of abstract coherence is a % of evidence
-      // processed without interoceptive/proprioceptive grounding.
-      const deficit=absPct;
-      document.getElementById('mDeficit').textContent=(deficit|0)+'%';
-      const defEl=document.getElementById('mDeficit');
-      if(deficit<10)defEl.className='mval teal';
-      else if(deficit<30)defEl.className='mval gold';
-      else defEl.className='mval red';
-    }
-  }
   // Word propagation bar
   if(nodes.length>0){
     const wordCounts={};let llmWords=0,totalWords=0;
@@ -868,19 +823,27 @@ function drawTrace(){tctx.clearRect(0,0,TW,TH);const pad={l:35,r:10,t:8,b:18},pw
   tctx.fillStyle='rgba(90,138,122,.5)';tctx.fillText('\u03C0',pad.l-3,yPi+3);
   tctx.fillStyle='rgba(122,90,138,.5)';tctx.fillText('2\u03C0',pad.l-3,y2Pi+3);
 
-  if(traceData.blk.length>1){const off=max(0,traceData.blk.length-TRACE_LEN);tctx.strokeStyle=COL.teal;tctx.lineWidth=1.2;tctx.globalAlpha=.7;tctx.beginPath();
-    for(let i=0;i<min(traceData.blk.length,TRACE_LEN);i++){const x=toX(i),y=toY(traceData.blk[off+i]||0);i===0?tctx.moveTo(x,y):tctx.lineTo(x,y);}tctx.stroke();tctx.globalAlpha=1;}
-  if(traceData.agent.length>1){const off=max(0,traceData.agent.length-TRACE_LEN);tctx.strokeStyle=COL.purple;tctx.lineWidth=1.5;tctx.globalAlpha=.8;tctx.beginPath();
-    for(let i=0;i<min(traceData.agent.length,TRACE_LEN);i++){const x=toX(i),y=toY(traceData.agent[off+i]||0);i===0?tctx.moveTo(x,y):tctx.lineTo(x,y);}tctx.stroke();tctx.globalAlpha=1;}
-  if(traceData.llm.length>1){const off=max(0,traceData.llm.length-TRACE_LEN);tctx.strokeStyle=COL.cyan;tctx.lineWidth=1;tctx.globalAlpha=.7;tctx.setLineDash([3,2]);tctx.beginPath();
-    for(let i=0;i<min(traceData.llm.length,TRACE_LEN);i++){const x=toX(i),y=toY(traceData.llm[off+i]||0);i===0?tctx.moveTo(x,y):tctx.lineTo(x,y);}tctx.stroke();tctx.setLineDash([]);tctx.globalAlpha=1;}
-
-  const so2Off=max(0,traceData.agent.length-TRACE_LEN);
-  for(const ri of traceData.agentUpds){const idx=ri-so2Off;if(idx>=0&&idx<TRACE_LEN){tctx.strokeStyle='rgba(122,90,138,.3)';tctx.lineWidth=1;tctx.beginPath();tctx.moveTo(toX(idx),pad.t);tctx.lineTo(toX(idx),pad.t+ph);tctx.stroke();}}
-  const z2Off=max(0,traceData.blk.length-TRACE_LEN);
-  for(const ri of traceData.blkUpds){const idx=ri-z2Off;if(idx>=0&&idx<TRACE_LEN){tctx.strokeStyle='rgba(90,138,122,.15)';tctx.lineWidth=1;tctx.beginPath();tctx.moveTo(toX(idx),pad.t);tctx.lineTo(toX(idx),pad.t+ph);tctx.stroke();}}
-  const llmOff=max(0,traceData.llm.length-TRACE_LEN);
-  for(const ri of traceData.llmUpds){const idx=ri-llmOff;if(idx>=0&&idx<TRACE_LEN){tctx.strokeStyle='rgba(74,138,154,.2)';tctx.lineWidth=1;tctx.setLineDash([2,2]);tctx.beginPath();tctx.moveTo(toX(idx),pad.t);tctx.lineTo(toX(idx),pad.t+ph);tctx.stroke();tctx.setLineDash([]);}}}
+  const traces=[
+    {samples:traceData.blk,color:COL.teal,width:1.2,alpha:.7,dash:[],marker:'rgba(90,138,122,.15)',markerDash:[]},
+    {samples:traceData.agent,color:COL.purple,width:1.5,alpha:.8,dash:[],marker:'rgba(122,90,138,.3)',markerDash:[]},
+    {samples:traceData.llm,color:COL.cyan,width:1,alpha:.7,dash:[3,2],marker:'rgba(74,138,154,.2)',markerDash:[2,2]},
+  ];
+  for(const {samples,color,width,alpha,dash} of traces){
+    if(samples.length<2)continue;
+    tctx.strokeStyle=color;tctx.lineWidth=width;tctx.globalAlpha=alpha;tctx.setLineDash(dash);tctx.beginPath();
+    samples.forEach(({value},i)=>i===0?tctx.moveTo(toX(i),toY(value)):tctx.lineTo(toX(i),toY(value)));
+    tctx.stroke();
+  }
+  tctx.globalAlpha=1;
+  for(const {samples,marker,markerDash} of traces){
+    tctx.strokeStyle=marker;tctx.lineWidth=1;tctx.setLineDash(markerDash);
+    samples.forEach(({updated},i)=>{
+      if(!updated)return;
+      const x=toX(i);tctx.beginPath();tctx.moveTo(x,pad.t);tctx.lineTo(x,pad.t+ph);tctx.stroke();
+    });
+  }
+  tctx.setLineDash([]);
+}
 
 let lastTime=0;
 function animate(t){const dt=min((t-lastTime)/1000,.05);lastTime=t;updateDynamics(dt);draw();drawTrace();requestAnimationFrame(animate);}

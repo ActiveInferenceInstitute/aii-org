@@ -7,6 +7,8 @@ const tests = [
   'simulations/tests/apple_frog.test.js',
   'simulations/tests/cochlea.test.js',
   'simulations/tests/fep_surprise.test.js',
+  'simulations/tests/human_ai_fep.test.js',
+  'simulations/tests/ink_presentation.test.js',
   'simulations/tests/school6.test.js',
   'simulations/tests/t_maze_crr.test.js',
   'simulations/tests/t_maze_fep.test.js',
