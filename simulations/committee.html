@@ -108,6 +108,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 <style>
 /* piece-specific rules */
@@ -157,9 +206,9 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .ledger p{font:400 15px/1.5 var(--serif);margin:0 0 6px}
 .ledger p b{font:500 14px/1.5 var(--mono);color:var(--ink)}
 .tblwrap{overflow-x:auto;margin-top:8px}
-.ledger table{border-collapse:collapse;width:100%;min-width:430px;font:400 13.5px/1.35 var(--sans)}
-.ledger th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
-.ledger td{font:500 13.5px/1.35 var(--mono);font-variant-numeric:tabular-nums;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.ledger table{border-collapse:collapse;width:100%;font:400 13.5px/1.35 var(--sans)}
+.ledger th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:6px 5px;border-bottom:1px solid var(--line)}
+.ledger td{font:500 13px/1.35 var(--mono);font-variant-numeric:tabular-nums;text-align:right;padding:6px 5px;white-space:nowrap;border-bottom:1px solid var(--line);color:var(--ink)}
 .ledger th:first-child,.ledger td:first-child{text-align:left;font-family:var(--sans)}
 .ledger tr.wait td{color:var(--faint)}
 .ledger td.w{color:var(--violet)}
@@ -178,6 +227,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -242,12 +292,56 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <p id="ledKit"></p>
         <p id="ledPriv"></p>
         <div class="tblwrap"><table aria-label="Each report this member hears, and what it does to the member’s belief">
-          <thead><tr><th scope="col">Hears</th><th scope="col">Report</th><th scope="col">Gap d</th><th scope="col">Weight w</th><th scope="col">Belief after</th></tr></thead>
+          <thead><tr><th scope="col">Hears</th><th scope="col">Report</th><th scope="col">Gap d</th><th scope="col">Weight w</th><th scope="col">After</th></tr></thead>
           <tbody id="ledRows"></tbody>
         </table></div>
         <p id="ledEnd" style="margin-top:10px"></p>
       </div>
     </aside>
+  </section>
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Two short clips, two things to try</h2>
+    <div class="prose"><p>These two passages come from the Institute’s study groups, where members read the textbooks aloud and talk them through. Each is about two minutes. Watch one, then press its button and look for the same thing at the table above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="QPohWDAGuKo" data-start="1846" data-end="1991" data-art="10" data-title="Sharing what each can see, from Fundamentals of Active Inference, Ch. 13">
+            <button class="poster" type="button" aria-label="Play the clip: Sharing what each can see. Starts at 30:46 and runs for 2 min 25 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The committee · clip 1 of 2</span><span class="ttl">Sharing what each can see</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 13 · from 30:46</span><span class="len">2:25</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 30:46. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/QPohWDAGuKo?t=1846" target="_blank" rel="noopener">Open on YouTube at 30:46</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Sharing what each can see</h3>
+          <p class="plain">Several children are hiding in a garden. Each can see only part of it. If each tells the others what it has worked out, all of them know more than any one could alone. The speaker is describing an example from the paper on federated inference by Friston and colleagues.</p>
+          <div class="row"><span>Listen for</span><div><q>They’re able to share information. So, you know, this person here, they can look out, they can palpate the scene, they can do inference, and then they can actually share that information with their other siblings as well.</q> <a href="https://youtu.be/QPohWDAGuKo?t=1908" target="_blank" rel="noopener" aria-label="Open on YouTube at 31:48"><time>31:48</time></a></div></div>
+          <div class="row"><span>Then try</span><div>At the table each member has seen only its own test results. Say where you think the five gauges will end up once everyone has spoken. Then let the same meeting run again with sharing.<br><button class="btn" data-step="2">Same meeting, with sharing</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 2</small></summary><div><p>On this page a report is a member’s private belief <i>q<sub>j</sub></i>, and a listener adds its logarithm to its own with weight <i>w<sub>ij</sub></i>&nbsp;=&nbsp;1. With a flat prior that sum is the exact posterior on all fifteen results, and nobody hears itself, so nothing is counted twice.</p><p>The paper’s example differs from the page. There the agents each watch part of a scene and choose where to look, and they must also learn a shared language for their reports. Here the members cannot act to gather evidence, they report exact numbers, and the hidden state is simply which of two wells is clean.</p><p><a href="#eq-share">Equation 2, sharing</a> · <a href="#eq-twice">Equation 5, why each report is given once</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="T_ZKO_f_OBI" data-start="1404" data-end="1526" data-art="11" data-title="How camps form, from Textbook Group, Cohort 8">
+            <button class="poster" type="button" aria-label="Play the clip: How camps form. Starts at 23:24 and runs for 2 min 02 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The committee · clip 2 of 2</span><span class="ttl">How camps form</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 8 · from 23:24</span><span class="len">2:02</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 23:24. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/T_ZKO_f_OBI?t=1404" target="_blank" rel="noopener">Open on YouTube at 23:24</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>Afterwards</p>
+          <h3>How camps form</h3>
+          <p class="plain">People tend to seek out information that agrees with what they already think. When a whole group does this, it can split into camps that each grow surer of themselves. The speaker points to a paper that built this into a simulation of many agents.</p>
+          <div class="row"><span>Listen for</span><div><q>They construct a model that essentially looks at confirmation bias, conformity, ties together a lot of otherwise what might be potentially loose threads in psychology.</q> <a href="https://youtu.be/T_ZKO_f_OBI?t=1446" target="_blank" rel="noopener" aria-label="Open on YouTube at 24:06"><time>24:06</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Say what you expect when each member gives full weight only to reports on its own side. Then press the button and watch which lines of light reach across the table and which die out.<br><button class="btn" data-step="4">Find a meeting that splits</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>The term that carries the idea here is the precision <i>w<sub>ij</sub></i> a listener gives to a report. It is 1 for a report on the listener’s own side and exp(−(<i>d</i>/λ)²) for a report on the other side, where <i>d</i> is the gap between the two beliefs and λ&nbsp;=&nbsp;0.2 is a setting.</p><p>The paper the speaker mentions, Albarracin and colleagues (2022), is much larger. Its agents sit in a network, choose whom to attend to, form habits, and have no true answer to find. This page has five members, one round of reports, and one well that really is clean, which is why it can count how often each way of meeting is right.</p><p><a href="#eq-select">Equation 3, listening only to those who agree</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are describing published papers, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
   </section>
 
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
@@ -323,6 +417,8 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 13: Active Inference Robotics, Session 64. Recording. <a href="https://www.youtube.com/watch?v=QPohWDAGuKo">youtube.com/watch?v=QPohWDAGuKo</a></li>
+      <li data-clipsrc>Active Inference Institute (2025). ActInf Textbook Group, Cohort 8, Session 6 (Chapter 3). Recording. <a href="https://www.youtube.com/watch?v=T_ZKO_f_OBI">youtube.com/watch?v=T_ZKO_f_OBI</a></li>
       <li>Friston, K. J., Parr, T., Heins, C., Constant, A., Friedman, D., Isomura, T., Fields, C., Verbelen, T., Ramstead, M., Clippinger, J. &amp; Frith, C. D. (2024). Federated inference and belief sharing. <i>Neuroscience &amp; Biobehavioral Reviews</i>, 156, 105500. <a href="https://doi.org/10.1016/j.neubiorev.2023.105500">doi:10.1016/j.neubiorev.2023.105500</a></li>
       <li>Albarracin, M., Demekas, D., Ramstead, M. J. D. &amp; Heins, C. (2022). Epistemic communities under active inference. <i>Entropy</i>, 24(4), 476. <a href="https://doi.org/10.3390/e24040476">doi:10.3390/e24040476</a></li>
       <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 2, 4 and 7. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
@@ -685,7 +781,7 @@ if (typeof module !== 'undefined') module.exports = COMMITTEE;
       const S = Q(0.03, sd * 0.215, 1.19), E = Q(0.27, sd * 0.29, 0.86), Wr = Q(0.52, sd * 0.19, 0.8), Hn = Q(0.6, sd * 0.17, 0.782);
       if (fore) soft(g, sc, 12, 0.55, 6, () => { capsule(g, E, Wr, 0.05 * E[2], 0.045 * Wr[2], '#000000'); });
       if (upper) capsule(g, S, E, 0.08 * S[2], 0.062 * E[2], F.top);
-      if (fore) { capsule(g, E, Wr, 0.058 * E[2], 0.044 * Wr[2], F.top); const cf = [lerp(E[0], Wr[0], 0.9), lerp(E[1], Wr[1], 0.9)]; capsule(g, cf, [Wr[0] + (Wr[0] - E[0]) * 0.04, Wr[1] + (Wr[1] - E[1]) * 0.04], 0.043 * Wr[2], 0.041 * Wr[2], '#c9c4b8');
+      if (fore) { capsule(g, E, Wr, 0.058 * E[2], 0.044 * Wr[2], F.top); const cf = [lerp(E[0], Wr[0], 0.97), lerp(E[1], Wr[1], 0.97)]; capsule(g, cf, [Wr[0] + (Wr[0] - E[0]) * 0.03, Wr[1] + (Wr[1] - E[1]) * 0.03], 0.04 * Wr[2], 0.038 * Wr[2], '#8f8b82');
         const r = 0.046 * Hn[2]; g.fillStyle = shade(g, Hn[0], Hn[1], r * 1.3, F.skin, 0.7); g.beginPath(); g.ellipse(Hn[0], Hn[1], r * 1.3, r * 0.8, Math.atan2(Hn[1] - Wr[1], Hn[0] - Wr[0]), 0, 6.2832); g.fill(); }
     };
     const chair = () => {
@@ -795,7 +891,7 @@ if (typeof module !== 'undefined') module.exports = COMMITTEE;
     // the windows reflected in the polish
     g.globalCompositeOperation = 'screen';
     for (const [x1, x2] of wins) for (let pass = 0; pass < 3; pass++) { const e = pass * 0.05; const rq = Qd([x1 - e, 2 * TY - 0.98, WZ], [x2 + e, 2 * TY - 0.98, WZ], [x2 + e, 2 * TY - WH, WZ], [x1 - e, 2 * TY - WH, WZ]);
-      gr = g.createLinearGradient(0, TQ[2][1], 0, 800); gr.addColorStop(0, 'rgba(226,234,228,.5)'); gr.addColorStop(0.4, 'rgba(226,234,228,.22)'); gr.addColorStop(1, 'rgba(226,234,228,.05)'); g.fillStyle = gr; poly(g, rq); g.fill(); }
+      gr = g.createLinearGradient(0, TQ[2][1], 0, 800); gr.addColorStop(0, 'rgba(226,234,228,.3)'); gr.addColorStop(0.4, 'rgba(226,234,228,.13)'); gr.addColorStop(1, 'rgba(226,234,228,.03)'); g.fillStyle = gr; poly(g, rq); g.fill(); }
     gr = g.createLinearGradient(0, TQ[2][1], 0, TQ[2][1] + 150); gr.addColorStop(0, 'rgba(240,236,220,.26)'); gr.addColorStop(1, 'rgba(240,236,220,0)'); g.fillStyle = gr; g.fillRect(0, TQ[2][1], 1280, 150);
     g.globalCompositeOperation = 'source-over';
     gr = g.createLinearGradient(0, 560, 0, 800); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = gr; g.fillRect(0, 560, 1280, 240);
@@ -945,9 +1041,9 @@ if (typeof module !== 'undefined') module.exports = COMMITTEE;
     $('ledKit').innerHTML = 'Member ' + (follow + 1) + ' holds a <b>' + (x.careful ? 'careful' : P.pCareful === 0 ? 'standard' : 'rough') + '</b> kit, right <b>' + Math.round(x.r * 100) + '</b> times in 100. Its ' + (n === 1 ? 'result points' : n + ' results point') + ' to: <b>' + x.clues.map(o => WELL[o]).join(' ') + '</b>.';
     $('ledPriv').innerHTML = 'Belief from its own papers: <b>' + pct(x.q) + '</b> (log odds for A <b>' + num(M.logOdds(x.q), 3) + '</b>).';
     const body = $('ledRows'); let h = '';
-    if (!share) h = '<tr class="wait"><td colspan="5">Sharing is off. Nobody reports, so this member votes on its own papers.</td></tr>';
+    if (!share) h = '<tr class="wait"><td colspan="5" style="white-space:normal">Sharing is off. Nobody reports, so this member votes on its own papers.</td></tr>';
     else { const key = phaseKey, doneTurn = key === 'deal' ? -1 : key.startsWith('talk') && key !== 'talked' ? (+key[4] - (key.endsWith('b') ? 0 : 1)) : P.N - 1;
-      for (const s of cur.steps) if (s.listener === follow) h += '<tr' + (s.turn > doneTurn ? ' class="wait"' : '') + '><td>member ' + (s.speaker + 1) + '</td><td>' + pct(s.report) + '</td><td>' + num(s.d, 2) + '</td><td class="w">' + num(s.w, 2) + '</td><td>' + pct(s.after) + '</td></tr>'; }
+      for (const s of cur.steps) if (s.listener === follow) h += '<tr' + (s.turn > doneTurn ? ' class="wait"' : '') + '><td>' + (s.speaker + 1) + '</td><td>' + pct(s.report) + '</td><td>' + num(s.d, 2) + '</td><td class="w">' + num(s.w, 2) + '</td><td>' + pct(s.after) + '</td></tr>'; }
     if (body.innerHTML !== h) body.innerHTML = h;
     const ex = M.pooledExact(m); $('ledEnd').innerHTML = 'Bayes’ rule on all ' + (n * P.N) + ' results at once gives <b>' + pct(ex) + '</b>. After ' + (share ? (selective ? 'selective listening' : 'open sharing') : 'no sharing') + ' this member holds <b>' + pct(cur.beliefs[follow]) + '</b> and votes <b>' + WELL[cur.votes[follow]] + '</b>.';
   }
@@ -1041,6 +1137,56 @@ if (typeof module !== 'undefined') module.exports = COMMITTEE;
   if (reduce) t = TT().tRev + 0.01;                // with reduced motion: start paused on a finished vote
   sync(); setPlaying(playing); if (!playing) redrawOnce();
   window.COMMITTEE_VIEW = { state: () => ({ k, share, selective, preset, playing, t, phase: phaseKey, picked, follow, tally: T, long: LONG, mode: modeName(), disp: disp.slice() }), meeting: () => m, outcome: () => cur, seek(x) { t = x; phaseKey = ''; onPhase(true); settle(0, true); draw(); }, times: TT, setPlaying, redraw: redrawOnce };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
