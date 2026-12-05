@@ -192,6 +192,55 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
 .person-role{font:500 13.5px/1.4 var(--sans);letter-spacing:.03em;color:var(--accent-deep);margin-bottom:12px}
 .person figcaption p{max-width:58ch;margin-bottom:.8em}
 @media (max-width:640px){.person{grid-template-columns:1fr}.person-frame{max-width:260px}}
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -200,6 +249,7 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
   <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -323,6 +373,67 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
 
   <p class="disclose">This page is an educational illustration made by the Active Inference Institute. It presents field research from Deborah M. Gordon's laboratory at Stanford University, including the doctoral research of Daniel Ari Friedman, now at the Institute. It has not been reviewed by the authors of the studies it draws on. Where it reports their findings it gives their numbers and a source. Where it goes beyond them it says so.</p>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from two of the Institute’s livestreams on a paper about ant colonies and active inference. Each is one to two and a half minutes. Watch one, then press its button and look for the same thing at the nest above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="SNbfAkOokAI" data-start="1983" data-end="2127" data-art="10" data-title="No one in charge, from ActInf Livestream 029.0">
+            <button class="poster" type="button" aria-label="Play the clip: No one in charge. Starts at 33:03 and runs for 2 min 24 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">When to go out · clip 1 of 3</span><span class="ttl">No one in charge</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.0 · from 33:03</span><span class="len">2:24</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 33:03. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/SNbfAkOokAI?t=1983" target="_blank" rel="noopener">Open on YouTube at 33:03</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>No one in charge</h3>
+          <p class="plain">An ant colony has no leader, and its ants cannot signal over long distances. Each ant decides for itself, using only what it has just met. If it meets something often, it becomes more likely to act on it.</p>
+          <div class="row"><span>Listen for</span><div><q>The way it works is that individual ants make probabilistic decisions about behaviour based upon the rate and type of interactions they receive.</q> <a href="https://youtu.be/SNbfAkOokAI?t=2041" target="_blank" rel="noopener" aria-label="Open on YouTube at 34:01"><time>34:01</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The page will pick one waiting ant and draw the count it keeps. Say what you expect the line to do at each meeting, and what you expect it to do between meetings. Then watch the trace.<br><button class="btn" type="button" data-try="quiet">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>the count s</small></summary><div><p>The speaker’s worked example is refuse work, not foraging: an ant that meets rubbish at a high rate becomes more likely to pick some up. This page applies a rule of the same kind to a different decision, whether a forager waiting in the entrance leaves the nest.</p><p>The speaker says such rules can be written as a drift diffusion model or a response threshold model. The page uses one published drift diffusion model. The decision state <i>s</i> rises by <i>k</i> at each contact, falls at the bias rate <i>d</i> between contacts, and the ant leaves when <i>s</i> reaches the upper line θ. The button sets the noise σ to zero so that the two movements are easy to see.</p><p><a href="#eq-count">The count inside one ant</a> · <a href="#eq-passage">Mean time to decide</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="Z0fpX5Lpp0Y" data-start="4634" data-end="4730" data-art="11" data-title="Returns set the outgoing rate, from ActInf Livestream 029.1">
+            <button class="poster" type="button" aria-label="Play the clip: Returns set the outgoing rate. Starts at 77:14 and runs for 1 min 36 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">When to go out · clip 2 of 3</span><span class="ttl">Returns set the outgoing rate</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.1 · from 77:14</span><span class="len">1:36</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 77:14. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/Z0fpX5Lpp0Y?t=4634" target="_blank" rel="noopener">Open on YouTube at 77:14</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Returns set the outgoing rate</h3>
+          <p class="plain">Ants waiting inside the nest meet foragers coming home with food. When many come home, more go out. When few come home, the stream going out dries up. The colony adjusts itself, and no ant needs to know why.</p>
+          <div class="row"><span>Listen for</span><div><q>If you block incoming foragers from coming in, there’s a lag followed by a drop-off in foragers leaving. And if you have an excess of foragers coming in, it leads to an excess going out.</q> <a href="https://youtu.be/Z0fpX5Lpp0Y?t=4645" target="_blank" rel="noopener" aria-label="Open on YouTube at 77:25"><time>77:25</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Returning foragers are about to be held back for two minutes of model time. Say how long you expect the outgoing line to hold up, and what you expect when the ants are let go. Then read the chart.<br><button class="btn" type="button" data-try="remove">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>the rate r</small></summary><div><p>On the page the feedback runs through the contact rate <i>r</i>. The mean drift of an ant’s count is <i>d</i> + <i>k</i>·<i>r</i>. Above the rate <i>r</i>* = −<i>d</i>/<i>k</i> the count climbs on average and ants leave; below it the count falls and they go back down. In this model the outgoing line drops within about one minute of a removal, which is quicker than the two to three minutes reported from the field.</p><p>The passage ends with a hypothesis about dopamine: that it changes how sensitive an ant is to its interactions. The page does something different. Its treatment multiplies the policy precision γ, which moves the upper line θ (down when γ is raised), and leaves the interaction sensitivity <i>k</i> alone. Both would send more ants out; the page does not decide between them.</p><p><a href="#eq-passage">Mean time to decide, and the chance of leaving</a> · <a href="#eq-policy">Policy precision and the upper line</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="SNbfAkOokAI" data-start="3188" data-end="3256" data-art="12" data-title="A forager has no dashboard, from ActInf Livestream 029.0">
+            <button class="poster" type="button" aria-label="Play the clip: A forager has no dashboard. Starts at 53:08 and runs for 1 min 08 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">When to go out · clip 3 of 3</span><span class="ttl">A forager has no dashboard</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.0 · from 53:08</span><span class="len">1:08</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 53:08. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/SNbfAkOokAI?t=3188" target="_blank" rel="noopener">Open on YouTube at 53:08</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>A forager has no dashboard</h3>
+          <p class="plain">A forager cannot see how many seeds are stored, how many mouths there are to feed, or how much food is outside. It still has to choose: stay in, or go out. That is a decision made without knowing the facts for certain.</p>
+          <div class="row"><span>Listen for</span><div><q>It is faced with this go/no-go decision, stay home or forage, which is influenced by environmental features that it may not have total awareness of.</q> <a href="https://youtu.be/SNbfAkOokAI?t=3196" target="_blank" rel="noopener" aria-label="Open on YouTube at 53:16"><time>53:16</time></a></div></div>
+          <div class="row"><span>Then try</span><div>On a dry day a trip costs more water. The ants are not told this is a dry day. Say whether you think the colony will forage at all at a humidity of 0.15. Then look at the upper line and the water balance.<br><button class="btn" type="button" data-try="dry">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>G(go) and G(wait)</small></summary><div><p>The page turns “to forage or not to forage” into a comparison of two policies. The ant holds a belief about whether food is rich or poor, kept as log-odds. Going has two outcomes, ahead or behind in water; waiting has one. The ant goes when “go” is the more probable policy, and that condition is a bound on the log-odds: the upper line θ(<i>h</i>, γ). Lower the humidity and the line rises.</p><p>The speaker compares the choice to an investor’s and gives no equations in this passage. The expected free energy reading is this page’s own. It is minimal: two hypotheses about food, one step of planning, fixed preferences, and a water cost whose numbers are settings.</p><p><a href="#eq-efe">Expected free energy of go and wait</a> · <a href="#eq-policy">The bound and the upper line</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing ants in general and a different model, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Starve the tunnel.</b> Predict how long the outgoing stream lasts once returners stop arriving. Then remove them for two minutes at four times real speed and read the outgoing line.<br><button class="btn" type="button" data-try="remove">Set it up for me</button></div></li>
@@ -338,12 +449,12 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
       <p>The model has two layers, and they are kept apart. <b>Layer 1</b> is published ethology: the decision model of a single forager, the feedback between returning and outgoing foragers, and the water cost of a trip. <b>Layer 2</b> is an active inference reading of the same decision, made for this page. It supplies one thing to the running model: where the upper line sits as humidity and policy precision change.</p>
 
       <h3 class="label">Layer 1 · the count inside one ant</h3>
-      <div class="eq"><span class="name">Davidson et al. (2016), equation 2</span>
+      <div id="eq-count" class="eq"><span class="name">Davidson et al. (2016), equation 2</span>
         <math display="block"><mrow><mi>d</mi><mi>s</mi><mo>=</mo><mrow><mo>(</mo><mi>d</mi><mo>+</mo><mi>k</mi><munder><mo>∑</mo><mi>j</mi></munder><mi>δ</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mspace width=".2em"/><mi>d</mi><mi>η</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math>
         <span class="live" id="eq1"></span></div>
       <p><i>s</i> is the decision state of a waiting ant. Each contact, at time <i>t<sub>j</sub></i>, adds <i>k</i>, the interaction sensitivity. Between contacts <i>s</i> moves at the constant bias rate, which the paper writes γ and this page writes <i>d</i>, because γ is needed below for precision. η is a Wiener process (accumulating random noise) of amplitude σ. The ant leaves to forage when <i>s</i> reaches the upper line θ and returns to the deeper nest when <i>s</i> reaches −1. In the paper the upper line is fixed at 1. The bias here is constant; it is not a leak proportional to <i>s</i>. The authors note that a model with a leak might fit as well.</p>
 
-      <div class="eq"><span class="name">Mean time to decide, and the chance of leaving (first passage)</span>
+      <div id="eq-passage" class="eq"><span class="name">Mean time to decide, and the chance of leaving (first passage)</span>
         <math display="block"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>T</mi><mo>″</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>d</mi><mspace width=".15em"/><msup><mi>T</mi><mo>′</mo></msup><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>r</mi><mo>[</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>+</mo><mi>k</mi><mo>)</mo><mo>−</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>T</mi><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mi>T</mi><mo>(</mo><mi>s</mi><mo>≥</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>
         <span class="live" id="eq2"></span></div>
       <p>If contacts arrive as a Poisson process of rate <i>r</i>, the mean time <i>T</i>(<i>s</i>) until an ant starting at <i>s</i> reaches either line obeys this equation. The same equation with 0 on the right and <i>u</i>(<i>s</i> ≥ θ) = 1 gives <i>u</i>, the probability of leaving. The page solves both on a grid and prints them beside what the colony on the stage has just done. An ant that gives up rests in the deeper nest for a mean of <i>T</i><sub>deep</sub> and tries again, so the mean time from first arriving to leaving is (<i>T</i> + (1 − <i>u</i>)·<i>T</i><sub>deep</sub>)/<i>u</i>. The mean drift of <i>s</i> is <i>d</i> + <i>k</i>·<i>r</i>: above the rate <i>r</i>* = −<i>d</i>/<i>k</i> the count climbs on average, below it the count falls.</p>
@@ -361,12 +472,12 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
       <p>Suppose the ant entertains two hypotheses: food is rich and contacts come at rate λ<sub>1</sub>, or food is poor and they come at the lower rate λ<sub>0</sub>. After <i>n</i> contacts in a time <i>t</i>, the probability of what it has experienced is proportional to λ<sup><i>n</i></sup>e<sup>−λ<i>t</i></sup> under either rate. Dividing one by the other and taking logarithms gives the line above. Each contact adds ln(λ<sub>1</sub>/λ<sub>0</sub>). Each second without a contact subtracts λ<sub>1</sub> − λ<sub>0</sub>: silence is evidence too. This is the published equation without its noise term, with <i>L</i> = <i>L</i><sub>0</sub> + <i>B</i><sub>u</sub>·<i>s</i>, <i>k</i> = ln(λ<sub>1</sub>/λ<sub>0</sub>)/<i>B</i><sub>u</sub> and <i>d</i> = −(λ<sub>1</sub> − λ<sub>0</sub>)/<i>B</i><sub>u</sub>, where <i>B</i><sub>u</sub> is the number of nats in one unit of <i>s</i>. The exact Bayesian drift is constant, as the published bias is. A leaky integrator, whose decay is proportional to its level, would not be exact for this problem. Davidson and colleagues did not present their model as Bayesian and wrote that they did not attempt to define an optimal response for a single ant; the reading is this page's.</p>
 
       <h3 class="label">Layer 2 · go or wait</h3>
-      <div class="eq"><span class="name">Expected free energy of a policy, one step ahead (textbook eq. 2.6 form: risk + ambiguity)</span>
+      <div id="eq-efe" class="eq"><span class="name">Expected free energy of a policy, one step ahead (textbook eq. 2.6 form: risk + ambiguity)</span>
         <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo><mo>+</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>∣</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi mathvariant="normal">H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow></math>
         <span class="live" id="eq4"></span></div>
       <p>A <b>policy</b> π is a course of action: here, go or wait. The outcomes <i>o</i> of going are <i>ahead</i> (the trip repays its water) or <i>behind</i> (it does not); the outcome of waiting is <i>none</i>. <i>Q</i>(<i>o</i> | π) is what the ant expects to observe under each policy, given its belief about food. <i>P</i>(<i>o</i>) holds its preferences: it prefers ahead to none, and none to behind. The first term, <b>risk</b>, is how far the expected outcomes are from the preferred ones. The second, <b>ambiguity</b>, is how uncertain the outcome remains even if the state were known. The probabilities of ahead and behind come from the water equation above, so humidity enters here. Lower <i>G</i> is better.</p>
 
-      <div class="eq"><span class="name">Policy posterior, precision, and the bound it implies</span>
+      <div id="eq-policy" class="eq"><span class="name">Policy posterior, precision, and the bound it implies</span>
         <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi>E</mi><mo>−</mo><mi>γ</mi><mspace width=".1em"/><mi>G</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mtext>go when</mtext><mspace width=".4em"/><mi>G</mi><mo>(</mo><mtext>wait</mtext><mo>)</mo><mo>−</mo><mi>G</mi><mo>(</mo><mtext>go</mtext><mo>)</mo><mo>&gt;</mo><mfrac><mi>e</mi><mi>γ</mi></mfrac></mrow></math>
         <span class="live" id="eq5"></span></div>
       <p>σ here is the softmax function. <i>E</i> is a prior over policies, a habit: it favours waiting by <i>e</i> nats. γ is the <b>precision</b> of beliefs about policies, the quantity that active inference associates with dopamine (Schwartenbeck et al. 2015; Friston et al. 2017). The ant goes when "go" is the more probable policy. Because <i>G</i>(wait) − <i>G</i>(go) rises with the belief that food is rich, this is a bound on the log-odds, <i>B</i>(<i>h</i>, γ), and so an upper line for the count: θ(<i>h</i>, γ) = (<i>B</i>(<i>h</i>, γ) − <i>L</i><sub>0</sub>)/<i>B</i><sub>u</sub>, scaled so that θ = 1 at humidity 0.5 and γ = 1. Raising γ shrinks <i>e</i>/γ, so less evidence is needed. When no belief is enough, θ is infinite and no ant leaves.</p>
@@ -409,6 +520,8 @@ table.t td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-spa
       </figcaption>
     </figure>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2021). ActInf Livestream #029.0 ~ “Active Inferants: An Active Inference Framework for Ant Colony Behavior”. Recording. <a href="https://www.youtube.com/watch?v=SNbfAkOokAI">youtube.com/watch?v=SNbfAkOokAI</a></li>
+      <li data-clipsrc>Active Inference Institute (2021). ActInf Livestream #029.1 ~ “Active Inferants: An Active Inference Framework for Ant Colony Behavior”. Recording. <a href="https://www.youtube.com/watch?v=Z0fpX5Lpp0Y">youtube.com/watch?v=Z0fpX5Lpp0Y</a></li>
       <li>Davidson, J. D., Arauco-Aliaga, R. P., Crow, S., Gordon, D. M., &amp; Goldman, M. S. (2016). Effect of interactions between harvester ants on forager decisions. <i>Frontiers in Ecology and Evolution</i>, 4, 115. <a href="https://doi.org/10.3389/fevo.2016.00115">doi:10.3389/fevo.2016.00115</a></li>
       <li>Friedman, D. A., Pilko, A., Skowronska-Krawczyk, D., Krasinska, K., Parker, J. W., Hirsh, J., &amp; Gordon, D. M. (2018). The role of dopamine in the collective regulation of foraging in harvester ants. <i>iScience</i>, 8, 283–294. <a href="https://doi.org/10.1016/j.isci.2018.09.001">doi:10.1016/j.isci.2018.09.001</a></li>
       <li>Friedman, D. A. (2019). <i>Behavioral, physiological, and transcriptomic variation among colonies of the red harvester ant (Pogonomyrmex barbatus)</i>. PhD thesis, Stanford University. <a href="https://purl.stanford.edu/pb813wm1484">purl.stanford.edu/pb813wm1484</a></li>
@@ -1337,6 +1450,56 @@ if (typeof module !== 'undefined') module.exports = MODEL;
   if (reduce) { $('run').setAttribute('aria-pressed', 'false'); $('run').textContent = 'Play'; }
   pickAnt(); setStep(1); draw(); kick();
   window.HARVESTER = { get col() { return col; }, ui, L };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
