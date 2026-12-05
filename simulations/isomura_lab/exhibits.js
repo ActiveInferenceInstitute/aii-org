@@ -266,5 +266,5 @@
         for (let i = 0; i < 5; i++) { g.fillStyle = i === k ? P.ai : P.rule; g.fillRect(40 + i * 180, 478, 164, 8); T((i + 1) + ' · ' + CH[i][1], 40 + i * 180, 516, 20, i === k ? ink : soft); } },
       pointer(x, y, kind) { if (kind !== 'down') return; if (y > 450) k = Math.max(0, Math.min(4, Math.floor((x - 40) / 180))); else k = (k + 1) % 5; },
       controls: [{ t: 'choice', options: ['1', '2', '3', '4', '5'], get: () => k, set: v => { k = v; } }],
-      readout: () => 'Chapter ' + (k + 1) + ' of 5, starting at ' + CH[k][1] + ' in the video. A storyboard drawn by this lab from the talk; the video itself opens on YouTube.' }; };
+      readout: () => 'Chapter ' + (k + 1) + ' of 5, starting at ' + CH[k][1] + ' in the video. A storyboard drawn by this lab from the talk, not the film itself.' }; };
 })();

@@ -167,9 +167,9 @@ window.LAB_STOPS = [
     { h: 'Take it home', p: ['The recordings and the analysis code are public: <a href="https://github.com/takuyaisomura/reverse_engineering" target="_blank" rel="noopener">github.com/takuyaisomura/reverse_engineering</a>. Everything plotted in the recording and theory rooms comes from the six files in its <b>invitro</b> folder.'] } ] },
 
 { id: 'talk', room: 'view', short: 'Talk', min: 1, title: 'In his own words',
-  when: 'A twelve-minute talk by Takuya Isomura, on RIKEN’s channel', facts: ['“Takuya Isomura introduces his research at RIKEN CBS Brain Intelligence Theory Unit”.', 'The talk predates the 2023 paper: in it he says the next step is to test the theory by experiment. You have just walked through that test.'],
+  when: 'Two films of Takuya Isomura explaining this work, on the screen in this room', facts: ['“Takuya Isomura introduces his research at RIKEN CBS Brain Intelligence Theory Unit”.', 'The talk predates the 2023 paper: in it he says the next step is to test the theory by experiment. You have just walked through that test.'],
   sections: [
-    { h: 'Watch', p: ['<a class="watch" href="https://www.youtube.com/watch?v=YTajc1yReqU" target="_blank" rel="noopener">Open the talk on YouTube ↗</a>', 'YouTube cannot play inside this page, so the link opens it beside the lab. The screen in this room is a storyboard of the talk, drawn by this lab: his five chapters, each with one picture and a few lines.'] },
+    { h: 'Watch', p: ['Two recordings of Isomura explaining this work in his own words: a short introduction made at RIKEN, and three passages from a longer guest stream at the Active Inference Institute.'], custom: 'cinema' },
     { h: 'Storyboard', try: 'talk', alt: 'A storyboard of the talk in five chapters' },
     { h: 'The five chapters', kit: [
       ['1 · Neural dynamics models <a href="https://www.youtube.com/watch?v=YTajc1yReqU&t=0s" target="_blank" rel="noopener">0:00 ↗</a>', '', 'One way to understand the brain is from its parts. A neuron can be written as an electrical circuit, and there is a cost function whose minimisation gives the neuron’s activity.'],
@@ -205,7 +205,7 @@ window.LAB_ABOUT = `
 <h3>The setting</h3>
 <p>Slippers at the door, a tea corner, bilingual signs, a courtyard of cherry trees in blossom, under a sky that keeps your local time: details of Japanese research buildings, used with care and without claiming to reproduce a particular one. The cherry is a nod to RIKEN’s Wako campus, which opens for blossom viewing each spring. The line by the door is Terada Torahiko’s.</p>
 <h3>The talk</h3>
-<p>The viewing room links to RIKEN’s video of Isomura introducing his research. The storyboard on its screen and the chapter summaries are this lab’s paraphrase, not his slides or his words, and the corridor explainers borrow his examples (the apple behind the wall, the dog and the person) with that acknowledged.</p>
+<p>The viewing room plays two recordings from YouTube on its screen: RIKEN’s video of Isomura introducing his research, and passages from his guest stream at the Active Inference Institute. Nothing is requested from YouTube until you press play, and each film has a plain link as well. The storyboard on the idle screen and the chapter summaries are this lab’s paraphrase, not his slides or his words, and the corridor explainers borrow his examples (the apple behind the wall, the dog and the person) with that acknowledged.</p>
 <h3>The garden, and you</h3>
 <p>The courtyard sky follows the clock on your device: sun by day, moon and stars by night, with the light changing to match. The Sky button steps through dawn, noon, dusk and night. The trees are always in blossom, which real ones are not. The mirrored sphere reflects the garden as it is at that moment, and the visitor too: a fish that walks, after the cleaner wrasse in the fish room and its mirror. The sun is placed where it can be seen from the corridor, not where astronomy would put it.</p>
 <h3>Before public use</h3>

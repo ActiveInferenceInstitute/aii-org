@@ -81,7 +81,7 @@
   hall.title = 'Whose shoulders'; hall.when = '図書室 · the names on the wall, and their papers beside them';
   const tab = hall.sections.findIndex(s => s.h === 'The tablet'); if (tab >= 0 && mix) { const t = hall.sections.splice(tab, 1)[0]; t.p = (t.p || []).map(s => s.replace('The tablet in this hall', 'The tablet on the wall by this gallery’s door')); t.h = 'The wooden tablet by the door'; mix.sections = mix.sections.concat([t]); }
   library.room = 'hall'; library.when = '図書室 · every paper the building draws on'; library.nut = 'Each cover on the rack is a real paper. Select its title here to open it. The names on the next wall are the people those papers stand on.';
-  library.sections.forEach(s => { if (s.p) s.p = s.p.map(t => t.replace('The viewing room next to the entrance has a storyboard of it.', 'The viewing room, the last stop of the loop, has a storyboard of it.')); });
+  library.sections.forEach(s => { if (s.p) s.p = s.p.map(t => t.replace('The viewing room next to the entrance has a storyboard of it.', 'The viewing room, the last stop of the loop, plays it on its screen.')); });
   book.when = '芳名帳 · on the stand in the library';
   infer.when = 'Now the inside view: inference'; infer.nut = infer.nut || 'So far you have watched the fish from outside. From here on the question is what goes on inside: a brain cannot see the world, only guess at it.';
 
