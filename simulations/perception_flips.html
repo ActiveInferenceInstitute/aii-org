@@ -173,6 +173,55 @@ h3.label{margin-top:4px}
   .panel .controls{margin-bottom:6px}
 }
 @media (max-width:900px) and (min-height:700px){ .viewer{position:sticky;top:0;z-index:10} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -181,6 +230,7 @@ h3.label{margin-top:4px}
   <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -303,6 +353,50 @@ h3.label{margin-top:4px}
     </aside>
   </section>
 
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Two short clips, two things to try</h2>
+    <div class="prose"><p>These two passages come from the Institute’s study sessions on the first chapter of <i>Fundamentals of Active Inference</i>, where the idea of the brain as a tester of hypotheses is introduced. One is under two minutes, the other under four. Watch one, then press its button and look for the same idea in the cube above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="7XrONg4dBrI" data-start="814" data-end="912" data-art="10" data-title="Perceptions are hypotheses, from Fundamentals of Active Inference, Ch. 1">
+            <button class="poster" type="button" aria-label="Play the clip: Perceptions are hypotheses. Starts at 13:34 and runs for 1 min 38 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The cube that flips · clip 1 of 2</span><span class="ttl">Perceptions are hypotheses</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 1 · from 13:34</span><span class="len">1:38</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 13:34. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/7XrONg4dBrI?t=814" target="_blank" rel="noopener">Open on YouTube at 13:34</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Perceptions are hypotheses</h3>
+          <p class="plain">An old view says the world prints itself on a blank mind. The view taken here is the reverse. The mind proposes an explanation of what is out there, and the senses are used to check it.</p>
+          <div class="row"><span>Listen for</span><div><q>The mind is actively coming up with explanations as to what might be out there on the basis of the sensory data.</q> <a href="https://youtu.be/7XrONg4dBrI?t=875" target="_blank" rel="noopener" aria-label="Open on YouTube at 14:35"><time>14:35</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Guess how many seconds the cube will stay one way before it turns. Then report your own flips for a minute and a half. The drawing never changes, so whatever changes at a flip is not on the screen.<br><button class="btn" type="button" data-try="you">Take me to step 1</button></div></div>
+          <details class="deeper"><summary>In the model <small>free energy of a hypothesis</small></summary><div><p>The page takes the phrase literally. There are two hypotheses, “from above” and “from below”. Each has a free energy <i>F</i><sub>h</sub>, its improbability beforehand plus its failure to predict the image, and the percept is the one with the lower <i>F</i>.</p><p>The speaker is setting out three views of what a model is, and names Helmholtz and Richard Gregory for this one. The Necker cube is not mentioned, and nothing is said about why a percept should switch. The page’s account of switching, an error that accumulates and wears down the prior, comes from the papers under Sources and not from this passage.</p><p><a href="#eq-percept">The percept is the hypothesis with the lower free energy</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="dU2AEEsBLw4" data-start="713" data-end="929" data-art="11" data-title="Duck or rabbit, from Fundamentals of Active Inference, Ch. 1">
+            <button class="poster" type="button" aria-label="Play the clip: Duck or rabbit. Starts at 11:53 and runs for 3 min 36 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The cube that flips · clip 2 of 2</span><span class="ttl">Duck or rabbit</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 1 · from 11:53</span><span class="len">3:36</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 11:53. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/dU2AEEsBLw4?t=713" target="_blank" rel="noopener">Open on YouTube at 11:53</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Duck or rabbit</h3>
+          <p class="plain">One picture can have two possible causes. The picture alone cannot say which, so what you believed beforehand has to help decide. A belief brought from before also keeps your view steady when the evidence wobbles for a moment.</p>
+          <div class="row"><span>Listen for</span><div><q>Given this one piece of sensory information that we received, which is this one picture, why does it look like that? Is it because it’s a duck, or is it because it’s a rabbit?</q> <a href="https://youtu.be/dU2AEEsBLw4?t=756" target="_blank" rel="noopener" aria-label="Open on YouTube at 12:36"><time>12:36</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The model’s prior is that the scene is what it was a moment ago. Predict what happens to the time between flips when that prior is made a little stronger: slightly longer, or much longer. Then set it up and read the dwell times.<br><button class="btn" type="button" data-try="stable">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>stability prior w₀</small></summary><div><p>Step 2 of the walk-through is the speaker’s point in numbers. Both solids cast exactly the same image, so the likelihoods are equal, ℓ = 0, and the posterior is the prior. What is left to decide the percept is the stability prior <i>w</i><sub>0</sub> in <i>z</i> = (<i>w</i><sub>0</sub> − <i>e</i>) + ℓ<sub>c</sub>. The button raises <i>w</i><sub>0</sub> from 3 to 4 nats.</p><p>The speaker’s figure is the duck-rabbit, not the Necker cube, and the passage does not discuss a percept changing over time. Its prior is knowledge brought to the picture, as with the person who has never seen a rabbit. The page’s <i>w</i><sub>0</sub> is narrower: a prior that the scene has not changed since a moment ago. The example of a passing cloud, near the end, is the closer match. The accumulated error <i>e</i> that makes the model flip is not in the passage.</p><p><a href="#eq-belief">The belief: prior log-odds plus evidence</a> · <a href="#eq-accumulate">Accumulating the unexplained evidence</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. Neither speaker mentions the Necker cube; the notes say how each passage differs from this page. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Time your own flips.</b> Before you start, guess how long the cube will stay one way: two seconds, five, ten? Then report for a minute and a half and read your mean.<br><button class="btn" type="button" data-try="you">Take me to step 1</button></div></li>
@@ -317,19 +411,19 @@ h3.label{margin-top:4px}
     <div class="prose">
       <p>There are two hidden states s: the cube is seen from above, or seen from below. There is one outcome o: the image. Write c for the percept in force and r for its rival. Logarithms are natural, so quantities are in nats.</p>
 
-      <div class="eq"><span class="name">The belief: prior log-odds plus evidence</span>
+      <div id="eq-belief" class="eq"><span class="name">The belief: prior log-odds plus evidence</span>
         <math display="block"><mrow><mi>z</mi><mo>=</mo><mi>ln</mi><mo>&#8289;</mo><mfrac><mrow><mi>Q</mi><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mrow><mi>Q</mi><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mfrac><mo>=</mo><munder><munder><mrow><mo>(</mo><msub><mi>w</mi><mn>0</mn></msub><mo>−</mo><mi>e</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>stability prior</mtext></munder><mo>+</mo><munder><munder><msub><mi>ℓ</mi><mi>c</mi></msub><mo>⏟</mo></munder><mtext>evidence</mtext></munder><mo>,</mo><mspace width="1em"/><mi>ε</mi><mo>=</mo><mi>Q</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>z</mi></msup></mrow></mfrac></mrow></math>
         <span class="live" id="eqZ"></span>
       </div>
       <p>This is Bayes' rule for two hypotheses, written as log-odds, which add. w₀ is the strength of the stability prior; e is the accumulated error, which is subtracted from it; ℓ<sub>c</sub> is the log-likelihood ratio of the image in favour of the current percept (zero for the plain cube). ε, the posterior probability of the rival, is the part of the evidence the current percept does not account for: the prediction error of Weilnhammer et al. (2017). Code: <code>FLIP.infer</code>.</p>
 
-      <div class="eq"><span class="name">Accumulating the unexplained evidence</span>
+      <div id="eq-accumulate" class="eq"><span class="name">Accumulating the unexplained evidence</span>
         <math display="block"><mrow><mi>d</mi><mi>e</mi><mo>=</mo><mo>(</mo><mi>α</mi><mi>ε</mi><mo>−</mo><mi>λ</mi><mi>e</mi><mo>)</mo><mi>d</mi><mi>t</mi><mo>+</mo><mi>σ</mi><mi>d</mi><mi>W</mi><mo>,</mo><mspace width="1em"/><mi>e</mi><mo>≥</mo><mn>0</mn><mo>;</mo><mspace width="1em"/><mtext>when&#160;</mtext><mi>z</mi><mo>&lt;</mo><mn>0</mn><mtext>:&#160;</mtext><mi>c</mi><mo>↔</mo><mi>r</mi><mo>,</mo><mi>e</mi><mo>←</mo><mn>0</mn></mrow></math>
         <span class="live" id="eqE"></span>
       </div>
       <p>α is the rate at which the error is added up, λ the leak, σ the size of the noise and dW a random step with variance dt. The model takes steps of 0.01 s. The switch rule z &lt; 0 is the same as Q(r) &gt; ½, and the same as e &gt; θ with θ = w₀ + ℓ<sub>c</sub>. Code: <code>sim.step</code>.</p>
 
-      <div class="eq"><span class="name">The percept is the hypothesis with the lower free energy</span>
+      <div id="eq-percept" class="eq"><span class="name">The percept is the hypothesis with the lower free energy</span>
         <math display="block"><mrow><msub><mi>F</mi><mi>h</mi></msub><mo>=</mo><munder><munder><mrow><mo>−</mo><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>=</mo><mi>h</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>complexity</mtext></munder><mo>−</mo><munder><munder><mrow><mi>ln</mi><mo>&#8289;</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>=</mo><mi>h</mi><mo>)</mo></mrow><mo>⏟</mo></munder><mtext>accuracy</mtext></munder><mo>,</mo><mspace width="1em"/><msub><mi>F</mi><mi>r</mi></msub><mo>−</mo><msub><mi>F</mi><mi>c</mi></msub><mo>=</mo><mi>z</mi><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>F</mi><mi>h</mi></msub></mrow></msup><mrow><msub><mo>∑</mo><mi>k</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>F</mi><mi>k</mi></msub></mrow></msup></mrow></mfrac></mrow></math>
         <span class="live" id="eqF"></span>
       </div>
@@ -367,6 +461,8 @@ h3.label{margin-top:4px}
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 1 and Appendix A: Hypothesis-Testing Brain, Session 6. Recording. <a href="https://www.youtube.com/watch?v=7XrONg4dBrI">youtube.com/watch?v=7XrONg4dBrI</a></li>
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 1 and Appendix A: Hypothesis-Testing Brain, Session 5. Recording. <a href="https://www.youtube.com/watch?v=dU2AEEsBLw4">youtube.com/watch?v=dU2AEEsBLw4</a></li>
       <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 2 and 4. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
       <li>Hohwy, J., Roepstorff, A., &amp; Friston, K. (2008). Predictive coding explains binocular rivalry: an epistemological review. <i>Cognition</i>, 108(3), 687–701. <a href="https://doi.org/10.1016/j.cognition.2008.05.010">doi:10.1016/j.cognition.2008.05.010</a></li>
       <li>Weilnhammer, V., Stuke, H., Hesselmann, G., Sterzer, P., &amp; Schmack, K. (2017). A predictive coding account of bistable perception – a model-based fMRI study. <i>PLoS Computational Biology</i>, 13(5), e1005536. <a href="https://doi.org/10.1371/journal.pcbi.1005536">doi:10.1371/journal.pcbi.1005536</a></li>
@@ -1242,6 +1338,56 @@ readColours(); resizeStage(); drawIcons();
 if (reduce) { for (let i = 0; i < 2400; i++) { sim.step(); onStep(); } }      /* reduced motion: a meaningful still, 24 s of model time, then paused */
 sync(); setLoop(); if (reduce) drawStage();
 window.VIEW = { sim, ui, you, tr, drawn, goStep, report, sync, setParam, setFix, setFigure, setRunning, doFit, batch, yourDwells, get desc() { return desc; }, get L() { return L; }, imgVerts, corners };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
