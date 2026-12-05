@@ -1254,7 +1254,7 @@ if (typeof window !== 'undefined') window.MODEL = MODEL;
     const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
     const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
-    /* the Institute's π mark, same outline as the site header (site-components.js) */
+    /* the Institute's π mark, same outline as the site header */
     const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
     x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
     x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
