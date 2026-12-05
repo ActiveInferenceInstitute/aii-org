@@ -4,6 +4,8 @@
 // reliabilities 0.9 and 0.55, one kit in four careful, three results each, λ = 0.2, and the form of the selective
 // weight). The exploratory rates were about 0.80 (no sharing), 0.90 (sharing) and 0.78 (selective). The bets in
 // sections 8 to 11 were set with those numbers in view; every exact identity (sections 1 to 7, 12, 13) was bet blind.
+// Change after the first run (1 failure): 13d FAILED because of a fault in the test, not the model: the second piece
+// of the tally was started at meeting 300 instead of meeting 100. The call was corrected; the bet is unchanged.
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'committee.html'), 'utf8');
 const src = html.match(/<script id="model">([\s\S]*?)<\/script>/)[1];
@@ -126,6 +128,6 @@ const N = 40000, T = M.tally({}, N), X = M.exactRates(), rate = k => T[k] / T.n,
   ok('13b the same seed and meeting number replay exactly', JSON.stringify(M.meeting(17)) === JSON.stringify(M.meeting(17)) && JSON.stringify(M.outcome(M.meeting(17), 'selective')) === JSON.stringify(M.outcome(M.meeting(17), 'selective')));
   let heads = 0, truthA = 0, careful = 0; for (let k = 0; k < 20000; k++) { const mm = M.meeting(k); truthA += mm.truth === 0; for (const x of mm.members) { heads += x.coin; careful += x.careful; } }
   ok('13c the clean well is A in half of meetings, and one kit in four is careful (bet: within 0.01)', Math.abs(truthA / 20000 - 0.5) < 0.012 && Math.abs(careful / 100000 - 0.25) < 0.01, `${f(truthA / 20000, 3)}  ${f(careful / 100000, 3)}`);
-  const a = M.tally({}, 300, 0), b = M.tally({}, 200, 300, M.tally({}, 100, 0)); ok('13d the tally can be built in pieces (bet: identical counts)', a.private === M.tally({}, 300, 0).private && b.n === 300 && b.open === a.open && b.selective === a.selective); }
+  const a = M.tally({}, 300, 0), b = M.tally({}, 200, 100, M.tally({}, 100, 0)); ok('13d the tally can be built in pieces (bet: identical counts)', a.private === M.tally({}, 300, 0).private && b.n === 300 && b.open === a.open && b.selective === a.selective); }
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed'); process.exit(fail ? 1 : 0);
