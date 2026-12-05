@@ -6,6 +6,12 @@
 // sections 8 to 11 were set with those numbers in view; every exact identity (sections 1 to 7, 12, 13) was bet blind.
 // Change after the first run (1 failure): 13d FAILED because of a fault in the test, not the model: the second piece
 // of the tally was started at meeting 300 instead of meeting 100. The call was corrected; the bet is unchanged.
+// Speech-bubble rework: section 14 was added for the sentences shown on the stage and in "Who moved whom". The model's
+// mathematics is unchanged. Bet 11b was tightened to match the meeting the "Try this" button now looks for (it must also
+// contain a listener that is not listening to a strong report). Bets 14i to 14k were set after exploring the model by
+// hand (largest move by a listener described as "not listening": about 0.029; other-side report at most about 0.087).
+// First run of section 14 (2 failures): 14b and 14c FAILED because of a fault in the test, not the model: they compared
+// arrays from two separate calls of talk() by identity. They now compare the numbers; the bets are unchanged.
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'committee.html'), 'utf8');
 const src = html.match(/<script id="model">([\s\S]*?)<\/script>/)[1];
@@ -112,9 +118,13 @@ const N = 40000, T = M.tally({}, N), X = M.exactRates(), rate = k => T[k] / T.n,
   ok('10h page text: selective "about 78 in 100" (bet: within 0.015)', Math.abs(rate('selective') - 0.78) < 0.015); }
 
 // 11. the meetings that the "Try this" buttons look for exist, early
-{ const P = {}; const k3 = M.find(P, 0, (a, b) => !a.correct && b.correct && a.forA !== 0 && a.forB !== 0), k4 = M.find(P, 0, (a, b, c) => b.correct && !c.correct && c.split);
+{ const P = {}; const k3 = M.find(P, 0, (a, b) => !a.correct && b.correct && a.forA !== 0 && a.forB !== 0), k4 = M.find(P, 0, (a, b, c) => b.correct && !c.correct && c.split && c.steps.some(x => !x.agrees && x.w < M.DEAF && Math.max(x.report[0], x.report[1]) > 0.85));
   ok('11a a meeting where the vote is wrong without sharing and right with it (bet: found within the first 50)', k3 >= 0 && k3 < 50, `meeting ${k3 + 1}`);
-  ok('11b a meeting where selective listening splits the room and loses, while open sharing wins (bet: within the first 50)', k4 >= 0 && k4 < 50, `meeting ${k4 + 1}`); }
+  ok('11b a meeting where selective listening splits the room and loses, open sharing wins, and someone is not listening to a report that is at least 85% sure (bet: within the first 50)', k4 >= 0 && k4 < 50, `meeting ${k4 + 1}`);
+  const k0 = M.find(P, 0, (a, b, c, mm) => !a.correct && b.correct && mm.members.filter(x => x.careful).length === 1);
+  ok('11c the opening meeting exists: one careful kit, wrong without sharing, right with it (bet: within the first 50)', k0 >= 0 && k0 < 50, `meeting ${k0 + 1}`);
+  const big = Math.max(...M.script(M.meeting(k0), 'open').turns.map(T => Math.max(...T.listeners.map(l => Math.abs(l.after[0] - l.before[0])))));
+  ok('11d in the opening meeting one report moves a listener by at least 20 points (bet: ≥ 0.20)', big >= 0.20, f(big, 3)); }
 
 // 12. where sharing does not help: one equally reliable result each
 { const P = M.params(M.PRESETS.equal); let diff = 0; for (let k = 0; k < 5000; k++) { const m = M.meeting(k, P); if (M.outcome(m, 'private', P).decision !== M.outcome(m, 'open', P).decision) diff++; }
@@ -129,5 +139,65 @@ const N = 40000, T = M.tally({}, N), X = M.exactRates(), rate = k => T[k] / T.n,
   let heads = 0, truthA = 0, careful = 0; for (let k = 0; k < 20000; k++) { const mm = M.meeting(k); truthA += mm.truth === 0; for (const x of mm.members) { heads += x.coin; careful += x.careful; } }
   ok('13c the clean well is A in half of meetings, and one kit in four is careful (bet: within 0.01)', Math.abs(truthA / 20000 - 0.5) < 0.012 && Math.abs(careful / 100000 - 0.25) < 0.01, `${f(truthA / 20000, 3)}  ${f(careful / 100000, 3)}`);
   const a = M.tally({}, 300, 0), b = M.tally({}, 200, 100, M.tally({}, 100, 0)); ok('13d the tally can be built in pieces (bet: identical counts)', a.private === M.tally({}, 300, 0).private && b.n === 300 && b.open === a.open && b.selective === a.selective); }
+
+// 14. the words on the stage and in "Who moved whom": every sentence is built from model values and reports them exactly
+{ const pc = q => { const p = Math.max(q[0], q[1]); return p > 0.995 ? 'more than 99%' : Math.round(p * 100) + '%'; };      // independent of M.stance
+  const well = q => q[0] > q[1] ? 'A' : 'B', even = q => Math.abs(q[0] - q[1]) < 1e-9;
+  let order = true, same = true, chain = true, upd = true, final = true, bubble = true, lineNum = true, wNum = true, tagOk = true, voteOk = true, thought = true, words = true, lead = true;
+  let openDeaf = 0, maxDeaf = 0, maxOther = 0, surer = true, nDeaf = 0, strongDeaf = 0, n = 0;
+  const NM = 3000;
+  for (let k = 0; k < NM; k++) for (const preset of ['mixed', 'equal']) { const P = M.params(M.PRESETS[preset]), m = M.meeting(k, P);
+    for (const mode of ['private', 'open', 'selective']) { const S = M.script(m, mode, P), o = M.outcome(m, mode, P), sel = mode === 'selective';
+      if (mode === 'private') { if (S.turns.length !== 0) order = false; }
+      else { const ref = M.talk(m, P, sel); if (S.turns.length !== P.N) order = false; const held = m.members.map(x => x.q); let idx = 0;
+        S.turns.forEach((T, t) => { const j = (m.start + t) % P.N; if (T.speaker !== j || T.turn !== t || T.listeners.length !== P.N - 1) order = false; if (T.report !== m.members[j].q) same = false;
+          // the bubble: the well and the percentage are the speaker's private belief
+          const want = even(T.report) ? 'I cannot tell which well it is. I am undecided.' : 'I think it is well ' + well(T.report) + '. I am ' + pc(T.report) + ' sure.'; if (T.say.join(' ') !== want) bubble = false;
+          if (T.say.join(' ').split(' ').length > 12) words = false;
+          if (!even(T.report) && T.lead !== 'Member ' + (j + 1) + ' said: well ' + well(T.report) + ', ' + pc(T.report) + ' sure.') lead = false;
+          for (const l of T.listeners) { n++; const r = ref.steps[idx++], i = l.listener;
+            if (r.listener !== i || r.speaker !== j || l.before[0] !== r.before[0] || l.after[0] !== r.after[0] || l.w !== r.w || l.d !== r.d) same = false;
+            if (l.before[0] !== held[i][0]) chain = false; held[i] = l.after;
+            const h = M.hear(l.before, T.report, l.w); if (Math.abs(h[0] - l.after[0]) > 1e-12) upd = false;
+            const wRef = M.weight(l.before, T.report, P, sel).w; if (Math.abs(wRef - l.w) > 1e-15) upd = false;
+            // the sentence: pull out every percentage and the weight, and compare with the model's numbers
+            const nums = (l.line.match(/more than 99%|\d+%/g) || []), mv = Math.abs(l.after[0] - l.before[0]);
+            const expect = [pc(T.report)]; const bS = pc(l.before) + '|' + well(l.before) + even(l.before), aS = pc(l.after) + '|' + well(l.after) + even(l.after);
+            if (bS === aS) { if (!even(l.after)) expect.push(pc(l.after)); } else { if (!even(l.before)) expect.push(pc(l.before)); if (!even(l.after)) expect.push(pc(l.after)); }
+            if (nums.join(',') !== expect.join(',')) lineNum = false;
+            if (!even(l.after) && !l.line.endsWith(' for ' + well(l.after) + '.')) lineNum = false;
+            if (!l.line.startsWith('Member ' + (i + 1) + ' heard member ' + (j + 1) + ' say ')) lineNum = false;
+            const wm = l.line.match(/\(weight (\d\.\d\d)\)/); if (l.kind === 'heard' ? wm : !wm || wm[1] !== l.w.toFixed(2)) wNum = false;
+            const kind = sel && !l.agrees ? (l.w < M.DEAF ? 'deaf' : 'half') : 'heard'; if (l.kind !== kind) tagOk = false;
+            const tagWant = kind === 'deaf' ? 'Not listening' : kind === 'half' ? 'Half listening' : bS === aS ? 'Barely moved' : even(l.after) ? 'Now undecided' : 'Now ' + (Math.max(...l.after) > 0.995 ? '>99%' : pc(l.after)) + ' for ' + well(l.after); if (l.tag !== tagWant) tagOk = false;
+            if (l.tag.split(' ').length > 4) words = false;
+            if (mode === 'open' && (l.kind !== 'heard' || l.w !== 1)) openDeaf++;
+            if (l.kind === 'deaf') { nDeaf++; maxDeaf = Math.max(maxDeaf, mv); if (Math.max(...T.report) > 0.85) strongDeaf++; }
+            if (sel && !l.agrees) maxOther = Math.max(maxOther, mv);
+            if (sel && l.agrees && !(Math.max(...l.after) > Math.max(...l.before) && well(l.after) === well(l.before))) surer = false; } });
+        for (let i = 0; i < P.N; i++) if (held[i][0] !== o.beliefs[i][0]) final = false; }
+      const d = M.decide(o.beliefs, m); if (S.vote.join(' ') !== 'Vote: ' + d.forA + ' for A, ' + d.forB + ' for B. The committee picks well ' + 'AB'[d.decision] + '.') voteOk = false;
+      if (S.verdict.join(' ') !== 'Well ' + 'AB'[m.truth] + ' is the clean one. The committee was ' + (d.decision === m.truth ? 'right' : 'wrong') + '.') voteOk = false;
+      if (d.forA + d.forB !== P.N || S.outcome.correct !== d.correct) voteOk = false;
+      m.members.forEach((x, i) => { const p = Math.max(...x.q); if (S.thoughts[i] !== (p > 0.995 ? '>99' : Math.round(p * 100)) + '% ' + well(x.q)) thought = false; }); } }
+  ok('14a turns: one per member, in seat order from the first speaker; none without sharing', order);
+  ok('14b each turn carries the speaker\'s private belief and the very steps of talk(): before, after, weight, gap (bet: identical numbers)', same, `${n} listener steps`);
+  ok('14c a listener\'s "before" is its private belief or its "after" from the last report it heard', chain);
+  ok('14d "after" = hear(before, report, weight), and the weight = weight(before, report) (bet: < 1e-12)', upd);
+  ok('14e the beliefs after the last turn are the beliefs the vote is taken on', final);
+  ok('14f the speech bubble says the well the speaker favours and its belief as a whole percentage (bet: exact text)', bubble);
+  ok('14g "Who moved whom": the percentages in each sentence are the report, the belief before and the belief after, rounded (bet: all equal)', lineNum && lead);
+  ok('14h the weight is printed, to two places, exactly when the listener did not take the report in full', wNum);
+  ok('14i the tag on the stage follows the model: "Not listening" only for an other-side report with weight < 0.2; "Now N% for X" is the belief after', tagOk);
+  ok('14j with open sharing nobody is "not listening" and every weight is 1 (bet: 0 exceptions)', openDeaf === 0, `${openDeaf}`);
+  ok('14k page text: a listener that is "not listening" hardly moves (bet: largest move < 0.04 of probability)', nDeaf > 0 && maxDeaf < 0.04, `${f(maxDeaf)} over ${nDeaf} such steps`);
+  ok('14l selective: no report from the other side moves a listener by more than 0.10 (bet: < 0.10)', maxOther < 0.10, f(maxOther));
+  ok('14m selective: a report from the listener\'s own side always leaves it surer, on the same side', surer);
+  ok('14n "not listening" to a report that is at least 85% sure does happen (bet: > 0 steps)', strongDeaf > 0, `${strongDeaf}`);
+  ok('14o the vote line and the result line state the counts, the choice and whether it was right, as decide() gives them', voteOk);
+  ok('14p a thought bubble (sharing off) is the member\'s private belief, rounded', thought);
+  ok('14q a speech bubble has at most 12 words and a tag at most 4', words);
+  const s1 = M.stance([0.9951, 0.0049]), s2 = M.stance([0.5, 0.5]), s3 = M.stance([0.3, 0.7]);
+  ok('14r stance: above 99.5% is "more than 99%"; an exact tie is "undecided"; 0.3/0.7 is "70% for B"', s1.sure === 'more than 99%' && s1.long === 'more than 99% for A' && s2.long === 'undecided' && s2.even && s3.long === '70% for B' && s3.short === '70% B'); }
 
 console.log(fail ? `\n${fail} FAILED` : '\nall passed'); process.exit(fail ? 1 : 0);
