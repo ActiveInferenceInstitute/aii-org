@@ -1,0 +1,66 @@
+PASS 0a aif-core.js is pasted into the model block unchanged (all but its export line)
+PASS 0b the model block has no DOM access (bet: no "document", no "getElementById")
+PASS 1a private log odds = (2k − n)·ln(r/(1−r)) (bet: < 1e-10)  1.78e-15
+PASS 1b summed surprise of the results = −ln P(all of that member's results) (bet: < 1e-10)  1.78e-15
+PASS 2 F = surprise at each member's private belief (bet: < 1e-10)  1.11e-16
+PASS 3a every member's belief after open sharing = brute-force posterior on all results (bet: < 1e-9)  5.55e-16
+PASS 3b pooledExact (shown on the page as the benchmark) = the same brute force (bet: < 1e-12)  0.00e+0
+PASS 3c after open sharing all five beliefs are equal (bet: < 1e-9)  3.89e-16
+PASS 4 P(s | reports) by enumeration of all 128 worlds = pooled belief from the reports (bet: < 1e-12)  1.11e-16 over 27 distinct report sets
+PASS 5a open sharing: beliefs do not depend on who speaks first (bet: < 1e-9)  3.33e-16
+PASS 5b selective listening: the order changes the result in some meetings (bet: > 0 of 400)  351 of 400
+PASS 6a weights lie in [0, 1]; open sharing gives weight 1 to every report
+PASS 6b selective: a report on the listener's own side gets weight 1
+PASS 6c selective: for a report on the other side, the weight falls as the report moves further away
+PASS 6d selective listening with a very large λ is open sharing (bet: < 1e-9)  3.57e-13
+PASS 6e trust ½ counts each report at half its log odds; trust 2 counts it twice (bet: < 1e-9)
+PASS 7a sharing a second time gives log odds 5 × the exact value (bet: relative error < 1e-9)  3.70e-15
+PASS 7b the second round changes confidence but never the option favoured
+PASS 8a exact rate with sharing exceeds the exact rate without by at least 0.08 (bet: open − private ≥ 0.08)  private 0.8010  open 0.9048
+PASS 8b tally over 40,000 seeded meetings agrees with the exact rates (bet: within 4 standard errors)  private 0.7997  open 0.9037  one member 0.6738
+PASS 8c page text: "about 80 in 100" without sharing, "about 90 in 100" with (bet: each within 0.015)
+PASS 8d page text: one member alone is right "about 67 times in 100" (bet: within 0.015)  0.6741
+PASS 8e a vote beats one member, and sharing beats a vote (bet: individual < private < open)
+PASS 8f sharing rescues far more meetings than it spoils (bet: rescued ≥ 5 × spoiled)  rescued 4874, spoiled 716 of 40000
+PASS 8g whenever the sharing committee is wrong, the pooled evidence itself favoured the wrong well (bet: 0 exceptions in 3,000)  0
+PASS 9a majority(p, 5) equals the sum over all 32 voting patterns (bet: < 1e-12)  0.800957
+PASS 9b a member's chance of voting right = ¼·P(2 or 3 of 3 right | 0.9) + ¾·P(… | 0.55) (bet: < 1e-12)  0.674063
+PASS 9c with worthless kits (r = ½) every rate is ½ (bet: < 1e-12)
+PASS 10a open sharing always ends in a unanimous vote (bet: 0 split votes in 40,000)  0
+PASS 10b selective listening leaves the vote split in a large share of meetings (bet: between 0.35 and 0.65; page says "about half")  0.4987
+PASS 10c in those meetings the two sides end further apart than they began (bet: gap grows by ≥ 0.10)  0.355 → 0.557
+PASS 10d and members are surer than before, on the same evidence (bet: mean confidence up by ≥ 0.05)  0.684 → 0.807
+PASS 10e page text: confidence "from about 68 to about 81 in 100" (bet: each within 0.02)
+PASS 10f selective listening is right less often than open sharing (bet: open − selective ≥ 0.08)  selective 0.7789
+PASS 10g page text: selective listening does "no better than not talking at all" (bet: selective ≤ private + 0.01)  selective 0.7789  private 0.7997
+PASS 10h page text: selective "about 78 in 100" (bet: within 0.015)
+PASS 11a a meeting where the vote is wrong without sharing and right with it (bet: found within the first 50)  meeting 3
+PASS 11b a meeting where selective listening splits the room and loses, open sharing wins, and someone is not listening to a report that is at least 85% sure (bet: within the first 50)  meeting 4
+PASS 11c the opening meeting exists: one careful kit, wrong without sharing, right with it (bet: within the first 50)  meeting 4
+PASS 11d in the opening meeting one report moves a listener by at least 20 points (bet: ≥ 0.20)  0.492
+PASS 12a one equal result each: the vote without sharing equals the vote with sharing in every meeting (bet: 0 differences in 5,000)  0
+PASS 12b and the exact rates are equal (bet: < 1e-12)  0.7648
+PASS 13a a tie is settled by the member's own coin; otherwise the more probable option
+PASS 13b the same seed and meeting number replay exactly
+PASS 13c the clean well is A in half of meetings, and one kit in four is careful (bet: within 0.01)  0.501  0.250
+PASS 13d the tally can be built in pieces (bet: identical counts)
+PASS 14a turns: one per member, in seat order from the first speaker; none without sharing
+PASS 14b each turn carries the speaker's private belief and the very steps of talk(): before, after, weight, gap (bet: identical numbers)  240000 listener steps
+PASS 14c a listener's "before" is its private belief or its "after" from the last report it heard
+PASS 14d "after" = hear(before, report, weight), and the weight = weight(before, report) (bet: < 1e-12)
+PASS 14e the beliefs after the last turn are the beliefs the vote is taken on
+PASS 14f the speech bubble says the well the speaker favours and its belief as a whole percentage (bet: exact text)
+PASS 14g "Who moved whom": the percentages in each sentence are the report, the belief before and the belief after, rounded (bet: all equal)
+PASS 14h the weight is printed, to two places, exactly when the listener did not take the report in full
+PASS 14i the tag on the stage follows the model: "Not listening" only for an other-side report with weight < 0.2; "Now N% for X" is the belief after
+PASS 14j with open sharing nobody is "not listening" and every weight is 1 (bet: 0 exceptions)  0
+PASS 14k page text: a listener that is "not listening" hardly moves (bet: largest move < 0.04 of probability)  0.0289 over 40998 such steps
+PASS 14l selective: no report from the other side moves a listener by more than 0.10 (bet: < 0.10)  0.0873
+PASS 14m selective: a report from the listener's own side always leaves it surer, on the same side
+PASS 14n "not listening" to a report that is at least 85% sure does happen (bet: > 0 steps)  4819
+PASS 14o the vote line and the result line state the counts, the choice and whether it was right, as decide() gives them
+PASS 14p a thought bubble (sharing off) is the member's private belief, rounded
+PASS 14q a speech bubble has at most 12 words and a tag at most 4
+PASS 14r stance: above 99.5% is "more than 99%"; an exact tie is "undecided"; 0.3/0.7 is "70% for B"
+
+all passed

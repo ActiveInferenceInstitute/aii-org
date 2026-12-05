@@ -145,6 +145,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .steps .btn+.btn{margin-left:8px}
 @media (max-width:700px){ .hero-stage .cap{position:static;padding:10px 12px 12px;color:rgba(241,238,233,.7)} .hero-stage .zoomer{position:static;padding:10px 12px 0;justify-content:flex-start} }
 @media (max-width:520px){ .play-row .seg{display:grid;grid-template-columns:1fr 1fr;width:100%} .play-row .seg .btn{border-bottom:1px solid var(--ink)} .play-row>.btn{flex:1 1 46%} .steps .btn+.btn{margin-left:0} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -154,6 +203,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="cochlea.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -241,6 +291,66 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     </div>
   </section>
 
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from the Institute’s book and model streams, where members talk through a textbook chapter and a published tutorial. Each is between one and a half and three minutes. They are about the listener in this model, the part that predicts the next tone, and not about the mechanics of the inner ear. Watch one, then press its button and look for the same thing on the stage.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="OmjS3Rhy7KY" data-start="162" data-end="251" data-art="10" data-title="Predicting the next note, from BookStream 002.02, Chapter 7">
+            <button class="poster" type="button" aria-label="Play the clip: Predicting the next note. Starts at 2:42 and runs for 1 min 29 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The cochlea listens · clip 1 of 3</span><span class="ttl">Predicting the next note</span><span class="go" aria-hidden="true"></span><span class="from">BookStream 002.02, Chapter 7 · from 2:42</span><span class="len">1:29</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 2:42. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/OmjS3Rhy7KY?t=162" target="_blank" rel="noopener">Open on YouTube at 2:42</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Predicting the next note</h3>
+          <p class="plain">When you listen to a tune you are already guessing the next note. What stands out is the gap between the note you expected and the note that was played. A listener can be modelled as something that makes these guesses and then compares them with what arrives.</p>
+          <div class="row"><span>Listen for</span><div><q>the predictions we get from our anticipation of the following notes, as opposed to the actual notes that’s being played</q> <a href="https://youtu.be/OmjS3Rhy7KY?t=182" target="_blank" rel="noopener" aria-label="Open on YouTube at 3:02"><time>3:02</time></a></div></div>
+          <div class="row"><span>Then try</span><div>One tone is about to repeat, with a higher one now and then. Before each tone, say which you expect. Then watch the red flashes, which show how surprised the listener is, and see what happens to them as the sequence goes on.<br><button class="btn" data-try="oddball">Start a fresh sequence</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>The passage introduces the first example in chapter 7 of the textbook: a person listening to an amateur musician. That model has a likelihood matrix <b>A</b>, from the true note to the note heard, and a transition matrix <b>B</b>, which gives the probability of going from one note to the next.</p><p>The listener on this page is simpler. It has no transitions. It keeps a count of the tones heard in each of eight bands, and its prediction for the next tone is each band’s share of the counts. Surprise is the negative log of the probability it gave to the tone that came. It can learn which tones are common and cannot learn a melody.</p><p><a href="#eq-listener">Equation 4, the listener’s prediction</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="vacR2gYgOxk" data-start="6350" data-end="6454" data-art="11" data-title="Beep, beep, beep, boop, from Step-by-Step Tutorial, part 3">
+            <button class="poster" type="button" aria-label="Play the clip: Beep, beep, beep, boop. Starts at 105:50 and runs for 1 min 44 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The cochlea listens · clip 2 of 3</span><span class="ttl">Beep, beep, beep, boop</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 3 · from 105:50</span><span class="len">1:44</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 105:50. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/vacR2gYgOxk?t=6350" target="_blank" rel="noopener">Open on YouTube at 105:50</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Beep, beep, beep, boop</h3>
+          <p class="plain">Play the same beep several times and a listener comes to expect it. A different sound, a boop, then breaks that expectation. There can also be a slower pattern in how often the boops come, and a listener who has learned that pattern can be surprised when it is broken.</p>
+          <div class="row"><span>Listen for</span><div><q>At the fast time scale you could be surprised that there’s a boop at the end of four beeps.</q> <a href="https://youtu.be/vacR2gYgOxk?t=6368" target="_blank" rel="noopener" aria-label="Open on YouTube at 106:08"><time>106:08</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Run the sequence again and count the standard tones before each deviant. Predict which deviant will flash brighter: one that comes early, or one that comes after a long run of standards. Then check the surprise trace below the stage.<br><button class="btn" data-try="oddball">Start a fresh sequence</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>In the task described, tones come in groups of five. A listener can be surprised at two time scales: by the last tone of a group, or by a group that breaks the pattern of the groups before it. The tutorial’s model has two levels for that reason, and it goes on to simulate brain responses measured at the scalp.</p><p>This page has one level. Its tones are not grouped: each tone is the 1,000&nbsp;Hz standard or, with probability 0.15, the 2,000&nbsp;Hz deviant. The listener keeps a single count for each band over the whole sequence, so it registers the fast kind of surprise and has nothing with which to learn a slower pattern. The trace shows its surprise in nats. The page does not claim that this is a brain response.</p><p><a href="#eq-listener">Equation 4, the listener’s prediction</a></p><p>Further viewing: <a href="https://youtu.be/vacR2gYgOxk?t=6187" target="_blank" rel="noopener">the same task introduced, with the two brain responses it is used to separate, 103:07</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="vacR2gYgOxk" data-start="2587" data-end="2739" data-art="12" data-title="Attention as precision, from Step-by-Step Tutorial, part 3">
+            <button class="poster" type="button" aria-label="Play the clip: Attention as precision. Starts at 43:07 and runs for 2 min 32 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The cochlea listens · clip 3 of 3</span><span class="ttl">Attention as precision</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 3 · from 43:07</span><span class="len">2:32</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 43:07. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/vacR2gYgOxk?t=2587" target="_blank" rel="noopener">Open on YouTube at 43:07</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Attention as precision</h3>
+          <p class="plain">Attention can be described as a setting of confidence. To attend to something is to treat the signal from it as more reliable, so that it changes your beliefs more. The example in this clip is visual, not auditory: a square on a screen that people often miss while they are busy watching something else.</p>
+          <div class="row"><span>Listen for</span><div><q>We just manipulated attention, where attention corresponds to basically how precise the model’s A matrix was.</q> <a href="https://youtu.be/vacR2gYgOxk?t=2686" target="_blank" rel="noopener" aria-label="Open on YouTube at 44:46"><time>44:46</time></a></div></div>
+          <div class="row"><span>Then try</span><div>On this page attention is given to a band of pitch, not to a place on a screen. Predict what the glow will do when a deviant arrives in the attended band. Then watch a few deviants and read the gain of that band.<br><button class="btn" data-try="attend">Attend to 1.7–3.2 kHz</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 5</small></summary><div><p>In the tutorial, attention is the precision of the likelihood matrix <b>A</b>: how sharply an outcome points to one hidden state. The task is a visual one, inattentional blindness, and what the model is asked to reproduce is a late brain response, the P3, together with whether the square is reported.</p><p>Here precision is a number for each band, Π<sub><i>b</i></sub>. Attention multiplies the attended band’s precision by 2, and the amplifier’s small-signal gain in that band rises in proportion. That step from precision to the gain of the inner ear is this page’s own illustration, as the notes under “What this model leaves out” say. The listener’s likelihood is not made sharper, and no brain response is simulated.</p><p><a href="#eq-precision">Equation 5, precision sets the gain</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing a textbook example and a tutorial model, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Play a quiet tone, then a loud one.</b> Before you press, guess which gets more help from the amplifier. Watch how bright and how narrow the glow is each time. In the measurements below the stage, the pale dashed outline on the ribbon is the same ear with its amplifier off. Compare the two, and read “Gain from the amplifier”.<br><button class="btn" data-try="quiet">Quiet tone, 20 dB</button><button class="btn" data-try="loud">Loud tone, 80 dB</button></div></li>
@@ -272,13 +382,13 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <p class="say">This is equation 2 for a tone exactly at the place’s best frequency (<i>d</i> = 0). At the bifurcation, μ = 0, it gives <i>R</i> = <i>F</i><sup>1/3</sup>: the response grows by only one third of a decibel per decibel, and the gain <i>R</i>/<i>F</i> = <i>F</i><sup>−2/3</sup> is largest for the faintest sounds. Far from the bifurcation the response is <i>F</i>/|μ|: one decibel per decibel, and no gain.</p>
         <span class="live" id="eq3"></span></div>
 
-      <div class="eq"><span class="name">4 · The listener’s prediction and its two surprises</span>
+      <div id="eq-listener" class="eq"><span class="name">4 · The listener’s prediction and its two surprises</span>
         <math display="block"><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo><mo>=</mo><mfrac><msub><mi>α</mi><mi>b</mi></msub><msub><mi>α</mi><mn>0</mn></msub></mfrac><mo>,</mo><mspace width="1em"/><mtext>surprise</mtext><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo></math>
         <math display="block"><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mtext>posterior</mtext><mo>‖</mo><mtext>prior</mtext><mo>]</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mtext>past</mtext><mo>)</mo><mo>+</mo><mi>ψ</mi><mo>(</mo><msub><mi>α</mi><mi>b</mi></msub><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mi>ψ</mi><mo>(</mo><msub><mi>α</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>)</mo></math>
         <p class="say">The listener divides the membrane into eight bands of equal length and keeps a count α<sub><i>b</i></sub> of the tones heard in each band, starting from one in each (a Dirichlet distribution). α₀ is the sum of the counts. Its prediction for the next tone is the share of counts in each band. Surprise is the negative log of the probability it gave to the tone that came. Bayesian surprise is how far that one tone moved its beliefs: the Kullback–Leibler divergence from the beliefs before to the beliefs after; ψ is the digamma function. Both are exact here.</p>
         <span class="live" id="eq4"></span></div>
 
-      <div class="eq"><span class="name">5 · Precision sets the gain</span>
+      <div id="eq-precision" class="eq"><span class="name">5 · Precision sets the gain</span>
         <math display="block"><mi>ln</mi><msub><mi>Π</mi><mi>b</mi></msub><mo>=</mo><mi>κ</mi><mo>(</mo><mo>−</mo><mi>ln</mi><msub><mi>P</mi><mi>b</mi></msub><mo>−</mo><mi>ln</mi><mi>B</mi><mo>)</mo><mo>+</mo><mi>ln</mi><msub><mi>a</mi><mi>b</mi></msub><mo>−</mo><mfrac><mrow><mi>E</mi><mi>ln</mi><mn>10</mn></mrow><mn>20</mn></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>μ</mi><mi>b</mi></msub><mo>=</mo><mfrac><msub><mi>μ</mi><mtext>on</mtext></msub><msub><mi>Π</mi><mi>b</mi></msub></mfrac><mo>,</mo><mspace width="1em"/><mi>ξ</mi><mo>=</mo><msub><mi>Π</mi><mi>b</mi></msub><mi>ε</mi></math>
         <p class="say">Π<sub><i>b</i></sub> is the precision the listener affords band <i>b</i>: the weight it gives to what arrives there. A band predicted more strongly than chance (<i>P<sub>b</sub></i> above 1/<i>B</i>, with <i>B</i> = 8 bands) is turned down; a band where a tone would be surprising is turned up; κ = 0.5. Attention multiplies the attended band’s precision by <i>a<sub>b</sub></i> = 2. The first two terms together are kept within a factor of four either way. <i>E</i> is the efferent attenuation in decibels. Because the small-signal gain of the oscillator is 1/|μ|, dividing μ by Π makes gain proportional to precision. ε = 1 − <i>P</i> is the prediction error for the band that sounded, and ξ is that error weighted by precision. Where outer hair cells are lost, μ stays at μ<sub>off</sub> whatever Π is.</p>
         <span class="live" id="eq5"></span></div>
@@ -301,6 +411,8 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. Active Inference ~ Parr, Pezzulo, Friston ~ Chapter 7 ~ BookStream #002.02. Recording. <a href="https://www.youtube.com/watch?v=OmjS3Rhy7KY">youtube.com/watch?v=OmjS3Rhy7KY</a></li>
+      <li data-clipsrc>Active Inference Institute. ActInf ModelStream #001.3: “A Step-by-Step Tutorial on Active Inference”. Recording. <a href="https://www.youtube.com/watch?v=vacR2gYgOxk">youtube.com/watch?v=vacR2gYgOxk</a></li>
       <li>Greenwood, D. D. (1990). A cochlear frequency-position function for several species—29 years later. <i>Journal of the Acoustical Society of America</i> 87, 2592–2605. <a href="https://doi.org/10.1121/1.399052">doi:10.1121/1.399052</a></li>
       <li>Eguíluz, V. M., Ospeck, M., Choe, Y., Hudspeth, A. J. &amp; Magnasco, M. O. (2000). Essential nonlinearities in hearing. <i>Physical Review Letters</i> 84, 5232–5235. <a href="https://doi.org/10.1103/PhysRevLett.84.5232">doi:10.1103/PhysRevLett.84.5232</a></li>
       <li>Hudspeth, A. J. (2008). Making an effort to listen: mechanical amplification in the ear. <i>Neuron</i> 59, 530–545. <a href="https://doi.org/10.1016/j.neuron.2008.07.012">doi:10.1016/j.neuron.2008.07.012</a></li>
@@ -1598,6 +1710,56 @@ $('cap').textContent = matchMedia('(pointer: coarse)').matches ? 'Pinch or use +
 sim.setStimulus({ kind: 'oddball', L: 30, f: 1000 }); for (let k = 0; k < 53; k++) sim.advance(0.15);
 layout(); markKind(); outputs(); micUI(''); setRunning(running); readouts(); draw();
 window.__view = { sim, mic, cam, camT, particles, flashes, setQuality(q) { quality = q; slowN = 9; layout(true); redraw(); }, zoomAt, flyTo, zoomWhole, get state() { return { running, soundOn, selX, W, H, scale, kind: S.spec.kind, z: cam.z }; } };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

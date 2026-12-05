@@ -87,7 +87,7 @@ New-edition thumbnails are in `assets/v2/`.
 
 ### Research in focus
 
-`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site.
+`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site. Its viewing room plays two YouTube recordings of Isomura on its screen, requested only when the visitor presses play. Add `?q=low`, `?q=mid` or `?q=high` to the address to fix the level of lighting detail; otherwise the page lowers it by itself on slow machines.
 
 ### New walk-throughs
 
@@ -97,3 +97,10 @@ New-edition thumbnails are in `assets/v2/`.
 | `tickle.html` | Why you can’t tickle yourself | Sensory attenuation: precision turned down for self-made sensations; force matching and the tickle |
 | `harvester_ants.html` | When to go out | Collective regulation of foraging in red harvester ants; evidence accumulation, water and restraint; an active inference reading labelled as interpretation |
 | `woodlice.html` | Of woodlice and shade | Orthokinesis: speed depends on place, density follows 1/v; surprisal, entropy, and a game of protecting the animals by shaping their world |
+| `thermostat.html` | The thermostat that plans | Reacting against planning: a one-step and a multi-step agent on the same seeded weather, scored by minutes outside the comfort band; expected free energy over policies |
+| `hide_and_seek.html` | Hide and seek | Belief sharing among three children who each see three of nine places in a meadow: each broadcasts what it expects and hears the other two, gaze chosen by expected information gain alone, with a replay of the paper's eight-step walk; after Friston et al. 2024, Section 3 |
+| `committee.html` | A committee decides | Belief sharing among five members with private evidence, shown as speech bubbles: one member speaks and the others’ beliefs move; exact pooling, majority vote, and selective listening that splits the room |
+
+### Video clips (AII: EduActive)
+
+Most pages carry a section with id `watch` (`clips` on `apple_frog_v2.html`): short passages from the Institute's recordings, each with a plain statement of the idea, one quoted line, a button that sets the simulation up, and notes on the model. Each cover is drawn on the page; the YouTube frame is created only when the visitor presses play, so nothing external loads with the page. `isomura_lab/` plays its two films on the screen of its viewing room (`cinema.js`): the YouTube frame is laid over the 3D screen and created only on play, with a programme of chapters in the label and a plain timed link for each; opened from a file, or with `window.LAB_NO_EMBED` set, it offers the links alone.

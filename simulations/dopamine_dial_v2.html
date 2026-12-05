@@ -152,6 +152,55 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
 .hero h1{max-width:none}
 .hero .lede{max-width:74ch}
 .hero{padding-top:clamp(22px,3.4vw,40px)}
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -161,6 +210,7 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="dopamine_daniel.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -214,6 +264,68 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
       <div class="panel"><h2>Now</h2><p id="say" class="say" aria-live="polite"></p>
         <p class="note" id="tally"></p></div>
     </aside>
+  </section>
+
+
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from the Institute’s courses, where members work through the textbooks and a published tutorial. Each is about three minutes. Watch one, then press its button and look for the same thing in the mouse and the cell above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="GQYh03SoJ88" data-start="3680" data-end="3883" data-art="10" data-title="Precision as a control knob, from Fundamentals of Active Inference, Ch. 10">
+            <button class="poster" type="button" aria-label="Play the clip: Precision as a control knob. Starts at 61:20 and runs for 3 min 23 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The dopamine dial · clip 1 of 3</span><span class="ttl">Precision as a control knob</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 10 · from 61:20</span><span class="len">3:23</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 61:20. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/GQYh03SoJ88?t=3680" target="_blank" rel="noopener">Open on YouTube at 61:20</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Precision as a control knob</h3>
+          <p class="plain">Having a plan is one thing. Trusting it is another. In this model a single number, called precision, sets how much the animal’s planning counts when it chooses what to do. The speaker writes G for the score that planning gives each plan. Turn precision down and G counts for less.</p>
+          <div class="row"><span>Listen for</span><div><q>It’s kind of like a control knob. It’s kind of like, let me turn down the volume here. Let me just turn down the actual influence of G here.</q> <a href="https://youtu.be/GQYh03SoJ88?t=3842" target="_blank" rel="noopener" aria-label="Open on YouTube at 64:02"><time>64:02</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Predict how the mouse will move when the knob is turned right down. Press the button, then watch how long it hesitates and which port it takes.<br><button class="btn" data-step="4a">Dial down to 0.25</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 2</small></summary><div><p>The knob is γ in equation 2: beliefs about policies are a softmax of −γ<i>G</i> − <i>F</i>, so γ scales how much expected free energy <i>G</i> counts against the evidence <i>F</i>. On this page the dial does not set γ itself. It sets γ₀, the level each trial starts from, and the mouse then infers γ at every event.</p><p>The speaker’s equation also has a habit term <b>E</b>, and says that with no confidence the agent falls back on habit. Here habits are flat and left out, so a mouse with low precision does not become habitual. Its choices become close to random.</p><p><a href="#eq-policies">Equation 2, beliefs about policies</a></p><p>Further viewing: <a href="https://youtu.be/DVJKXtCx2Wo?t=1946" target="_blank" rel="noopener">γ as a trade between habit and planning, with a two-policy example, 32:26</a> · <a href="https://youtu.be/DVJKXtCx2Wo?t=2877" target="_blank" rel="noopener">what is left when precision goes to zero, and the link to dopamine, 47:57</a> · <a href="https://youtu.be/vacR2gYgOxk?t=3336" target="_blank" rel="noopener">the update equation for β, term by term, 55:36</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="vacR2gYgOxk" data-start="3619" data-end="3781" data-art="11" data-title="A worked example: the dial goes up, from Step-by-Step Tutorial, part 3">
+            <button class="poster" type="button" aria-label="Play the clip: A worked example: the dial goes up. Starts at 60:19 and runs for 2 min 42 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The dopamine dial · clip 2 of 3</span><span class="ttl">A worked example: the dial goes up</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 3 · from 60:19</span><span class="len">2:42</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 60:19. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/vacR2gYgOxk?t=3619" target="_blank" rel="noopener">Open on YouTube at 60:19</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>A worked example: the dial goes up</h3>
+          <p class="plain">The mouse’s confidence is not fixed. Each time something happens, it compares how things are going with how it expected them to go. If the news supports the plan it already favoured, confidence rises. The speaker works one such case through with numbers.</p>
+          <div class="row"><span>Listen for</span><div><q>Gamma ends up equalling 1.28, which went up from one, which means that you’d have a predicted positive phasic dopamine response.</q> <a href="https://youtu.be/vacR2gYgOxk?t=3741" target="_blank" rel="noopener" aria-label="Open on YouTube at 62:21"><time>62:21</time></a></div></div>
+          <div class="row"><span>Then try</span><div>After 50 trials the mouse knows what the lamp’s colours mean. Predict the sign of the change in precision when it reaches the lamp. Press the button, then read “Change at this event” in the panel.<br><button class="btn" data-step="2">Run 50 trials</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>This is equation 3. The term (π − π₀)·<i>G</i> compares the policies the evidence supports with the policies the mouse favoured beforehand. In the speaker’s example the new evidence <i>F</i> agrees with <i>G</i>, so β falls and γ rises above 1. The page uses the same rule and repeats the step until γ settles.</p><p>The example has two policies and numbers chosen by hand, with <i>G</i> = (10, 9) and <i>F</i> = (20, 1). The mouse has four policies, and its <i>G</i> and <i>F</i> are computed from its model of the lamp and the ports at each event. Its γ also starts from the dial’s setting, not always from 1.</p><p><a href="#eq-precision">Equation 3, expected precision</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="vacR2gYgOxk" data-start="4165" data-end="4345" data-art="12" data-title="Not a reward prediction error, from Step-by-Step Tutorial, part 3">
+            <button class="poster" type="button" aria-label="Play the clip: Not a reward prediction error. Starts at 69:25 and runs for 3 min 00 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The dopamine dial · clip 3 of 3</span><span class="ttl">Not a reward prediction error</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 3 · from 69:25</span><span class="len">3:00</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 69:25. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/vacR2gYgOxk?t=4165" target="_blank" rel="noopener">Open on YouTube at 69:25</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Not a reward prediction error</h3>
+          <p class="plain">The standard reading of these bursts is that the cell reports a reward that was better than predicted. The reading on this page is different. A cue makes the animal more sure of what to do, and the cell reports that rise in confidence. The two readings predict much the same recording.</p>
+          <div class="row"><span>Listen for</span><div><q>Instead of it being a reward prediction error, what would be happening is the cue is actually unexpectedly making the rat a lot more confident in what to do.</q> <a href="https://youtu.be/vacR2gYgOxk?t=4245" target="_blank" rel="noopener" aria-label="Open on YouTube at 70:45"><time>70:45</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Now take the opposite case. The mouse follows a lamp it trusts and finds the port dry. Predict what happens to its confidence, and to the cell, at that moment. Then press the button.<br><button class="btn" data-step="3">Withhold water on the next lamp trial</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 3 and 6</small></summary><div><p>On this page the burst and the pause are both changes in γ from equation 3, passed through the read-out of equation 6: a resting rate plus a gain times the rate of change of γ. The cell is an illustration added to the model. Its resting rate, gain and timing are settings.</p><p>The speaker’s animal is a rat that sees a light and presses a lever; here it is a mouse that visits a lamp and picks a port. The speaker also says this is not offered as a complete account of dopamine. The page agrees: both readings predict the burst that moves to the cue and the pause at a withheld reward, and a recording like this one cannot tell them apart.</p><p><a href="#eq-precision">Equation 3, expected precision</a> · <a href="#eq-cell">Equation 6, the model cell</a> · <a href="#across">Behaviour across the dial</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing the general equations and their own examples, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
   </section>
 
   <section class="sec" id="howto"><p class="kicker">Reading the picture</p><h2>A mouse, a lamp and two ports</h2>
@@ -275,12 +387,12 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
         <span class="live" id="eqG">–</span></div>
       <p>G is a cost: lower is better. <em>Risk</em> is how far the outcomes a policy is expected to bring differ from the preferred ones. <em>Ambiguity</em> is how uncertain outcomes would be even if the state were known. <em>Novelty</em> is the information the mouse expects to gain about <b>A</b> itself, here about what the lamp's colours mean (textbook, section 7.5). The sum runs over the present step τ and those still to come, using each policy's own beliefs.</p>
 
-      <div class="eq"><span class="name">2 · Beliefs about policies, before and after the evidence (<code>AIF.precision</code>)</span>
+      <div id="eq-policies" class="eq"><span class="name">2 · Beliefs about policies, before and after the evidence (<code>AIF.precision</code>)</span>
         <math display="block"><mrow><msub><mi>π</mi><mn>0</mn></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mi>G</mi><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mi>π</mi><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mi>G</mi><mo>−</mo><mi>F</mi><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mi>F</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></math>
         <span class="live" id="eqPi">–</span></div>
       <p>σ is the softmax function, which turns a list of numbers into probabilities. F(π) is the variational free energy of the outcomes so far under policy π; with exact inference, as here, it equals the surprise of those outcomes under that policy. A policy the mouse did not follow predicts the wrong place, so its F is about 16 nats higher and it drops out of π, though not out of π₀. Habits (the prior <b>E</b> over policies) are flat in this model and are omitted.</p>
 
-      <div class="eq"><span class="name">3 · Expected precision (<code>AIF.precision</code>; Friston et al. 2017)</span>
+      <div id="eq-precision" class="eq"><span class="name">3 · Expected precision (<code>AIF.precision</code>; Friston et al. 2017)</span>
         <math display="block"><mrow><mi>β</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mi>π</mi><mo>−</mo><msub><mi>π</mi><mn>0</mn></msub><mo>)</mo><mo>·</mo><mi>G</mi><mo>,</mo><mspace width="1.2em"/><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><mi>β</mi></mfrac></mrow></math>
         <span class="live" id="eqB">–</span></div>
       <p>This is the centre of the page. (π − π₀)·G is the expected free energy of the policies the evidence supports, minus the expected free energy the mouse anticipated before the evidence. If the mouse finds itself on a better course than it anticipated, the term is negative, β falls and precision γ rises. If things have gone worse than anticipated, γ falls. Because π and π₀ themselves depend on γ, the equation is solved by iteration to its fixed point. The dial sets β₀ = 1/γ₀. In the start box nothing yet separates the policies, so π = π₀ and γ = γ₀ exactly.</p>
@@ -295,7 +407,7 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
         <span class="live" id="eqZ">–</span></div>
       <p>Each column of the matrix is raised to a power and rescaled to sum to one. Below 1 the distribution is flattened: the mouse trusts it less. Above 1 it is sharpened. Zeros stay zero, so the mouse never doubts which place it is in.</p>
 
-      <div class="eq"><span class="name">6 · The model cell: an illustrative read-out (<code>rateAt</code>, <code>spikes</code>)</span>
+      <div id="eq-cell" class="eq"><span class="name">6 · The model cell: an illustrative read-out (<code>rateAt</code>, <code>spikes</code>)</span>
         <math display="block"><mrow><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mi>g</mi><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>)</mo><mo>,</mo><mspace width="1.2em"/><mfrac><mrow><mi>d</mi><mi>γ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><mi>Δ</mi><msub><mi>γ</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mi>r</mi></msub></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mi>k</mi></msub><mo>)</mo><mo>/</mo><msub><mi>T</mi><mi>r</mi></msub></mrow></msup></mrow></math>
         <span class="live" id="eqR">–</span></div>
       <p>After each event at time t<sub>k</sub>, γ is taken to relax to its new value with time constant T<sub>r</sub>; the sum runs over the events that have already happened. Spikes are drawn at random (a Poisson process) from the rate r(t). A cell cannot fire at less than zero, so a pause can only be as deep as the resting rate allows. Friston and colleagues (2017) plot the rate of change of precision in the same way; the resting rate r₀, the gain g, the time constant and the one-second spacing of events are settings chosen so that the picture is legible.</p>
@@ -324,6 +436,8 @@ table.num td.txt{font:400 14px/1.45 var(--sans);white-space:normal;text-align:le
       </ul>
     </div></div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 10: Learning in Discrete Models, Session 47. Recording. <a href="https://www.youtube.com/watch?v=GQYh03SoJ88">youtube.com/watch?v=GQYh03SoJ88</a></li>
+      <li data-clipsrc>Active Inference Institute. ActInf ModelStream #001.3: “A Step-by-Step Tutorial on Active Inference”. Recording. <a href="https://www.youtube.com/watch?v=vacR2gYgOxk">youtube.com/watch?v=vacR2gYgOxk</a></li>
       <li>Schultz, W., Dayan, P. &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <i>Science</i> 275, 1593–1599. <a href="https://doi.org/10.1126/science.275.5306.1593">doi:10.1126/science.275.5306.1593</a></li>
       <li>Friston, K. J., Shiner, T., FitzGerald, T., Galea, J. M., Adams, R., Brown, H., Dolan, R. J., Moran, R., Stephan, K. E. &amp; Bestmann, S. (2012). Dopamine, affordance and active inference. <i>PLoS Computational Biology</i> 8, e1002327. <a href="https://doi.org/10.1371/journal.pcbi.1002327">doi:10.1371/journal.pcbi.1002327</a></li>
       <li>Friston, K., Schwartenbeck, P., FitzGerald, T., Moutoussis, M., Behrens, T. &amp; Dolan, R. J. (2014). The anatomy of choice: dopamine and decision-making. <i>Philosophical Transactions of the Royal Society B</i> 369, 20130481. <a href="https://doi.org/10.1098/rstb.2013.0481">doi:10.1098/rstb.2013.0481</a></li>
@@ -1299,6 +1413,56 @@ if (typeof module !== 'undefined') module.exports = MODEL;
   $('cap').textContent = L.portrait ? 'Above: the task. Below: spikes of a model dopamine cell.' : 'Left: the task, seen from above. Right: spikes of a model dopamine cell, lined up on the events of each trial. Sixteen trials were run before the page opened.';
   setPlaying(!reduced);
   window.VIEW = S;
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

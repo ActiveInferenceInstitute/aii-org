@@ -1,0 +1,67 @@
+PASS 0 aif-core.js is pasted into the model block unchanged
+PASS 1a physics() equals Runge-Kutta integration of the heat balance over 5 min (bet: < 1e-9 °C)  1.53e-13
+PASS 1b two minutes then three equals five (bet: < 1e-12 °C)  1.42e-14
+PASS 1c the equilibrium Tout + Q/U is a fixed point (bet: < 1e-12 °C)  0.00e+0
+PASS 1d page table: heat lost at 21 °C is 900 W (mild) and 4,350 W (front)  900, 4350
+PASS 1e the radiator at full heat can hold 21 °C in a front (bet: Qmax > loss; equilibrium at full heat > 22 °C)  24.00
+PASS 1f page settings: 1,000 kJ/K, 4,800 W, 60 W/K and 6 °C, 150 W/K and −8 °C, 0.4 and 0.1 °C, band 20 to 22, γ = 4
+PASS 2a default radiator: K = 6 steps of 5 min from cold to full heat, and 6 back (page: "half an hour")
+PASS 2b K = 1: full heat in the same step the valve opens (no lag)
+PASS 2c the level never leaves 0..K
+PASS 3a every column of A sums to 1 (bet: < 1e-9)  0.00e+0
+PASS 3b every column of every B sums to 1 (bet: < 1e-12)  2.22e-16
+PASS 3c 29 temperature bins from 14 to 28 °C, half a degree apart (page text)
+PASS 3d A equals the thermometer noise integrated over each half-degree bin (bet: < 1e-6)  1.31e-7
+PASS 3e C sums to 1, peaks at 21 °C and is e^-2 of its peak at the band edges (page: "14 % of its peak")  0.1353
+PASS 4a mean of each B column equals the physics applied to the bin centre (bet: < 1e-9 °C, 366 columns away from the ends of the scale)  7.11e-15
+PASS 4b variance of each B column = f(1−f)·bin² + σ_p² (bet: < 1e-9)  2.78e-17
+PASS 4c a spread-out belief is carried to the physically correct mean (bet: < 1e-6 °C)  0.00e+0
+PASS 5a tree evaluation equals the roll-out with AIF.efe for all 32 policies of length 5 (bet: < 1e-9 nats)  7.11e-15
+PASS 5b policyOf(k) is the k-th policy in binary order
+PASS 5c at every imagined step, risk + ambiguity = −epistemic − pragmatic (bet: < 1e-9)  1.42e-14
+PASS 5d mild weather: G equals AIF.evaluatePolicies on the joint (temperature × heater) model (bet: < 1e-9 nats)  7.11e-15
+PASS 5d front weather: G equals AIF.evaluatePolicies on the joint (temperature × heater) model (bet: < 1e-9 nats)  2.84e-14
+PASS 5e with a changing forecast: G equals AIF.evaluatePolicies on a joint model that carries the forecast as a clock (bet: < 1e-9 nats)  7.11e-15
+PASS 5f Q(π) = softmax(−γG) and sums to 1 (bet: < 1e-12)  0.00e+0
+PASS 5g P(open now) is the sum of Q over plans that open first, and the valve opens when it exceeds one half  1.0000
+PASS 5h the plan followed is the best plan among those that start with the chosen move
+PASS 5i ambiguity is almost the same for every plan; risk decides (bet: spread of ambiguity < 2 % of spread of risk)  ambiguity 1.57e-2, risk 120.19
+PASS 5j H = 6 gives 64 plans, H = 1 gives 2 (page text)
+PASS 6a the belief after each reading equals Bayes’ rule worked out by hand, over 60 steps (bet: < 1e-12)  0.00e+0
+PASS 6b free energy of the belief equals surprise; divergence is zero (bet: < 1e-9 nats)  4.44e-16
+PASS 6c the surprise shown is −ln P(o) (bet: < 1e-12)  0.00e+0
+PASS 7a the same seed replays exactly (bet: identical temperature paths in both rooms)
+PASS 7b a different seed gives different weather or noise
+PASS 7c both rooms get the same weather and the same thermometer error at every step (bet: < 1e-12 °C)  3.55e-15
+PASS 7d react: minutes outside = minutes below + minutes above, counted from the minute-by-minute path  161 = 75 + 86
+PASS 7d plan: minutes outside = minutes below + minutes above, counted from the minute-by-minute path  0 = 0 + 0
+PASS 7e one evening is 96 steps of 5 min, 16:00 to 24:00
+PASS 7f React is the same agent with a horizon of one step; Plan has H = 6
+PASS 8a over 8 evenings the belief is closer to the truth than the reading is (bet: RMS error of belief < RMS error of reading)  belief 0.217 °C, reading 0.428 °C
+PASS 8b the stated uncertainty is honest (bet: truth within 2 sd of the belief at least 90 % of the time)  98.4 %
+PASS 9a default radiator (30 min) and lookahead (30 min): Plan is outside the band for fewer minutes than React in every one of 20 evenings (bet: 20 of 20)  20 of 20
+PASS 9b mean minutes outside per evening: React at least 60, Plan at most 10 (bets set after exploration on other seeds)  React 160.4, Plan 1.9
+PASS 9c Plan has the valve open for about as long as React (bet: within 10 %; page: "within a tenth")  React 247 min, Plan 255 min
+PASS 10a when a front arrives, Plan’s radiator is already hotter than React’s (bet: mean level at least 1 higher, over 60 fronts)  React 1.12, Plan 2.68 of 6
+PASS 10b Plan opened the valve in at least 3 of the 6 steps before the front, in most fronts (bet: > 75 %)  60 of 60
+PASS 10c lowest temperature in the 30 min after a front arrives: React below the band on average, Plan inside it (bet: mean React < 20 °C, mean Plan ≥ 20 °C)  React 19.34 °C, Plan 20.60 °C
+PASS 10d the opening evening (seed 7): at its first front React drops below 20 °C and Plan does not (page steps 1 and 2)  React 18.09, Plan 20.24; totals 161 and 0 min
+PASS 10e seed 7: Plan has the valve open before the front arrives, while the evening is still mild (page step 2)  valve open at step 9, front at step 12
+PASS 11a radiator with no lag: mean minutes outside differ by at most 3 between the modes (bet: |React − Plan| ≤ 3)  React 4.0, Plan 4.0
+PASS 11b radiator with no lag: both modes stay in the band almost all evening (bet: each mean ≤ 15 of 480 min)
+PASS 11c radiator with no lag: neither mode wins consistently (bet: Plan better in at most 12 of 20 evenings)  Plan better in 8, React better in 4, equal in 8
+PASS 11d seed 7 with no lag (page step 5): the two counts are within 5 minutes of each other  React 0, Plan 2
+PASS 12a 10-minute lookahead, 30-minute radiator: Plan is far worse than with a 30-minute lookahead (bet: mean at least 30 min more outside)  H=2: 80.0, H=6: 1.9
+PASS 12b but still better than React on average (bet: mean lower)  React 160.4
+PASS 12c seed 7 (page step 4): Plan with a 10-minute lookahead is outside for longer than Plan with 30, and for less time than React  H=2: 40, H=6: 0, React: 161
+PASS 13 React’s minutes outside grow with the warm-up time (bet: K=2 < K=4 < K=6, over 10 evenings)  1.8 < 57.5 < 145.7
+PASS 14a the set-up of step 3 is a mild stretch with no front in the next 30 min  000000
+PASS 14b a sent front arrives 20 min later and lasts 45 min  00001111111110
+PASS 14c seed 7: as soon as the forecast changes, the plan being followed gains open squares (bet: more after than before)  3 → 4 of 6
+PASS 14d React’s two plans score exactly as before, because the front is more than 5 min away
+PASS 14e Plan opens the valve before the sent front arrives (bet: within the 20 min of warning)  after 5 min
+PASS 14f seed 7: through the sent front Plan stays at or above 20 °C and React does not (bet)  Plan 20.33, React 18.48
+PASS 14g the same on 10 other evenings (bets: plan gains open squares in at least 9; Plan stays ≥ 20 °C in at least 8; React dips below in at least 8)  10, 10, 10 of 10
+PASS 15 the plans table lists the five lowest G in order, with risk + ambiguity = G (bet: < 1e-9)
+
+all passed

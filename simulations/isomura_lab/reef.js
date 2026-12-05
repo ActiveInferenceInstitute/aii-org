@@ -626,7 +626,7 @@
     box(0.05, 0.02, 0.03, XM - 0.07, sandY(XM - 0.07, -ZM + 0.09) + 0.006, -ZM + 0.09, new THREE.MeshBasicMaterial({ color: lin(0x1b2a44) }), tank);
 
     // ── light + pick plane ──
-    var light = new THREE.PointLight(0x4f9dff, 1.0, 7, 2);
+    var light = new THREE.PointLight(0x4f9dff, 4.4, 7, 2); // candela: three's physically based falloff is on
     light.position.set(0, base + H * 0.55, ZM + 0.45); group.add(light);
     var pick = new THREE.Mesh(new THREE.PlaneGeometry(L, H), new THREE.MeshBasicMaterial({ visible: false }));
     pick.position.set(0, base + H / 2, ZM + 0.006); pick.name = 'reefPick'; group.add(pick);
