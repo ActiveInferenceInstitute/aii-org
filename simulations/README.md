@@ -97,3 +97,9 @@ New-edition thumbnails are in `assets/v2/`.
 | `tickle.html` | Why you can’t tickle yourself | Sensory attenuation: precision turned down for self-made sensations; force matching and the tickle |
 | `harvester_ants.html` | When to go out | Collective regulation of foraging in red harvester ants; evidence accumulation, water and restraint; an active inference reading labelled as interpretation |
 | `woodlice.html` | Of woodlice and shade | Orthokinesis: speed depends on place, density follows 1/v; surprisal, entropy, and a game of protecting the animals by shaping their world |
+| `thermostat.html` | The thermostat that plans | Reacting against planning: a one-step and a multi-step agent on the same seeded weather, scored by minutes outside the comfort band; expected free energy over policies |
+| `committee.html` | A committee decides | Belief sharing among five members with private evidence; exact pooling, majority vote, and selective listening that splits the room |
+
+### Video clips (AII: EduActive)
+
+Most pages carry a section with id `watch` (`clips` on `apple_frog_v2.html`): short passages from the Institute's recordings, each with a plain statement of the idea, one quoted line, a button that sets the simulation up, and notes on the model. Each cover is drawn on the page; the YouTube frame is created only when the visitor presses play, so nothing external loads with the page. `isomura_lab/` lists its passages as timed links in the viewing room.

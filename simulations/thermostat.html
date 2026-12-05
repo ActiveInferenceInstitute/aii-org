@@ -108,6 +108,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 <style>
 /* piece-specific rules */
@@ -162,6 +211,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -235,6 +285,50 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     </aside>
   </section>
 
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Two short clips, two things to try</h2>
+    <div class="prose"><p>These two passages come from the Institute’s study groups, where members read the textbooks together and talk them through. Each is under two minutes. Watch one, then press its button and look for the same thing in the room above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="eZX2_UARjaY" data-start="2087" data-end="2168" data-art="10" data-title="The thermostat loop, from Fundamentals of Active Inference, Ch. 1">
+            <button class="poster" type="button" aria-label="Play the clip: The thermostat loop. Starts at 34:47 and runs for 1 min 21 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The thermostat · clip 1 of 2</span><span class="ttl">The thermostat loop</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 1 · from 34:47</span><span class="len">1:21</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 34:47. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/eZX2_UARjaY?t=2087" target="_blank" rel="noopener">Open on YouTube at 34:47</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>The thermostat loop</h3>
+          <p class="plain">A thermostat is one small loop. The room has a real temperature, which nothing sees directly. The thermostat takes a reading that may be wrong, works something out, and switches the heater. That changes the room, and the loop goes round again.</p>
+          <div class="row"><span>Listen for</span><div><q>You have a thermostat agent. So it’s going to make some kind of observations of temperature. It could be a noisy thermometer.</q> <a href="https://youtu.be/eZX2_UARjaY?t=2128" target="_blank" rel="noopener" aria-label="Open on YouTube at 35:28"><time>35:28</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Three things are easy to mix up: the true temperature, the reading, and the belief. Say which of the last two you expect to stay closer to the truth. Then press, and compare the white line, the green dots and the blue line in the chart.<br><button class="btn" data-step="1">React, from the start of the evening</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 1 and 2</small></summary><div><p>The passage separates the generative process, which is the room, from the agent’s model of it. On this page the process is equation 1, a heat balance in continuous time. The model is two matrices: <b>A</b> for the thermometer, and <b>B</b>, a copy of the same physics in half-degree steps.</p><p>The speaker lists a threshold, a moving average or a Kalman filter as parts that could be swapped in to process the readings. This page uses exact Bayesian updating over 29 temperature bins, a discrete relative of the Kalman filter. In the tests the belief’s typical error was 0.22&nbsp;°C, against 0.43&nbsp;°C for a single reading.</p><p><a href="#eq-room">Equation 1, the room</a> · <a href="#eq-belief">Equation 2, the belief</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="ICz2aYq3O4o" data-start="3139" data-end="3250" data-art="11" data-title="Reacting against planning, from Textbook Group, Cohort 9">
+            <button class="poster" type="button" aria-label="Play the clip: Reacting against planning. Starts at 52:19 and runs for 1 min 51 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The thermostat · clip 2 of 2</span><span class="ttl">Reacting against planning</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 9 · from 52:19</span><span class="len">1:51</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 52:19. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/ICz2aYq3O4o?t=3139" target="_blank" rel="noopener">Open on YouTube at 52:19</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>Afterwards</p>
+          <h3>Reacting against planning</h3>
+          <p class="plain">A plain thermostat reacts. When the reading falls below its set point it heats, moment by moment, with no view of what comes next. Give it whole sequences of actions to compare, each scored against the state it is drawn to, and it begins to plan.</p>
+          <div class="row"><span>Listen for</span><div><q>That’s a particular sequence of actions defining a policy, and each one of them can get scored relative to some kind of attracting state.</q> <a href="https://youtu.be/ICz2aYq3O4o?t=3220" target="_blank" rel="noopener" aria-label="Open on YouTube at 53:40"><time>53:40</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Planning is only as good as its reach. Here Plan compares 4 sequences over ten minutes, where before it compared 64 over thirty, and the radiator still needs thirty to warm up. Predict where its count will fall between the other two. Then press.<br><button class="btn" data-step="4">Plan with a 10-minute lookahead</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 3 and 4</small></summary><div><p>The “attracting state” of the passage is this page’s preference distribution <i>P</i>(<i>o</i>), a bell curve over readings centred on 21&nbsp;°C. Each policy is scored by its expected free energy <i>G</i>, summed over the horizon <i>H</i>, and the scores become probabilities through a softmax.</p><p>Two differences. The speaker imagines moves an hour apart; here a move is the valve open or shut for five minutes, and the horizon is at most forty minutes. And the speaker’s reactive thermostat is a bare set point. React on this page is the same agent with <i>H</i>&nbsp;=&nbsp;1, so it still holds a belief and still scores its two options.</p><p><a href="#eq-G">Equation 3, scoring a plan</a> · <a href="#eq-pi">Equation 4, choosing</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are talking about thermostats in general, not about this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <div class="prose"><p>Before each step, say what you think will happen. Then press the button and watch the room, the chart beneath it and the two counts.</p></div>
     <ol class="steps">
@@ -252,7 +346,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 
       <div class="eq" id="eq-room"><span class="name">1 · The room</span>
         <math display="block"><mrow><msub><mi>C</mi><mtext>room</mtext></msub><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>Q</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>−</mo><msub><mi>U</mi><mi>w</mi></msub><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mrow><mtext>out</mtext><mo>,</mo><mi>w</mi></mrow></msub><mo>)</mo></mrow></math>
-        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><msub><mi>Q</mi><mtext>max</mtext></msub><mfrac><mi>h</mi><mi>K</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>h</mi><mo>←</mo><mi>h</mi><mo>±</mo><mn>1</mn><mtext> per step</mtext></mrow></math>
+        <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><msub><mi>Q</mi><mtext>max</mtext></msub><mfrac><mi>h</mi><mi>K</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>h</mi><mo>←</mo><mi>h</mi><mo>±</mo><mn>1</mn><mspace width="0.4em"></mspace><mtext>per step</mtext></mrow></math>
         <span class="live" id="e1"></span></div>
       <p><i>T</i> is the air temperature in the room. The radiator puts heat in at a rate <i>Q</i>, in watts. The window and walls let heat out at a rate that grows with the difference between inside and outside. <i>C</i><sub>room</sub> is the heat the room stores for each degree, and <i>U<sub>w</sub></i> is the heat lost per second for each degree of difference, in weather <i>w</i>. The radiator level <i>h</i> runs from 0 (cold) to <i>K</i> (full heat). While the valve is open it rises by one level every step, and while the valve is shut it falls by one. That is the lag: <i>K</i> steps from cold to full heat.</p>
       <table class="settings" aria-label="Settings of the room">
@@ -305,6 +399,8 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 1 and Appendix A: Hypothesis-Testing Brain, Session 4. Recording. <a href="https://www.youtube.com/watch?v=eZX2_UARjaY">youtube.com/watch?v=eZX2_UARjaY</a></li>
+      <li data-clipsrc>Active Inference Institute (2025). ActInf Textbook Group, Cohort 9, Session 3 (Chapters 2 and 3). Recording. <a href="https://www.youtube.com/watch?v=ICz2aYq3O4o">youtube.com/watch?v=ICz2aYq3O4o</a></li>
       <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4, 7 and 10. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
       <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i>, 29, 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
       <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
@@ -664,10 +760,10 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     const U = phone ? { W: 800, H: 1000, sh: 540 } : { W: 1280, H: 800, sh: 560 };
     cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssW * U.H / U.W * dpr);
     const k = cv.width / U.W, ss = U.sh / 560;
-    G = { phone, k, W: U.W, H: U.H, sh: U.sh, ss, sox: phone ? -(1280 * ss - 800) / 2 : 0, fs: phone ? 1.22 : 1 };
+    G = { phone, k, W: U.W, H: U.H, sh: U.sh, ss, sox: phone ? -(1280 * ss - 800) / 2 : 0, fs: phone ? 1.5 : 1.12 };
     const stH = U.H - U.sh, y0 = U.sh;
-    G.strip = phone ? { y: y0, h: stH, x0: 62, x1: 776, leg: [y0 + 36, y0 + 68], wxLab: y0 + 100, rib: y0 + 106, top: y0 + 116, bot: y0 + 344, heat: [y0 + 354, y0 + 384], tl: y0 + 418, past: 60, fut: 45 }
-      : { y: y0, h: stH, x0: 64, x1: 1256, leg: [y0 + 27], wxLab: y0 + 51, rib: y0 + 55, top: y0 + 63, bot: y0 + 187, heat: [y0 + 193, y0 + 213], tl: y0 + 233, past: 120, fut: 50 };
+    G.strip = phone ? { y: y0, h: stH, x0: 66, x1: 778, leg: [y0 + 42, y0 + 78], wxLab: y0 + 114, rib: y0 + 120, top: y0 + 130, bot: y0 + 344, heat: [y0 + 356, y0 + 386], tl: y0 + 424, past: 60, fut: 45 }
+      : { y: y0, h: stH, x0: 66, x1: 1256, leg: [y0 + 28], wxLab: y0 + 52, rib: y0 + 56, top: y0 + 64, bot: y0 + 187, heat: [y0 + 193, y0 + 213], tl: y0 + 234, past: 120, fut: 50 };
     const pw = Math.round(U.W * k), ph = Math.round(U.sh * k);
     base = mk(pw, ph); lit = mk(pw, ph); lightMap = mk(160, 70); fogC = mk(GL.w * k * ss * 0.5, GL.h * k * ss * 0.5);
     if (!grain) { grain = mk(160, 160); const g = grain.getContext('2d'), im = g.createImageData(160, 160); for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (dr() - 0.5) * 90; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
@@ -858,7 +954,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     c.strokeStyle = COL.gold; c.lineWidth = 3; c.beginPath(); c.arc(TH.x, TH.y, R - 4, ang(P.bandLo), ang(P.bandHi)); c.stroke();
     if (S2.y !== null) { const a = ang(S2.y); c.strokeStyle = COL.green; c.lineWidth = 2.4; c.beginPath(); c.moveTo(TH.x + Math.cos(a) * (R - 9), TH.y + Math.sin(a) * (R - 9)); c.lineTo(TH.x + Math.cos(a) * (R - 0.5), TH.y + Math.sin(a) * (R - 0.5)); c.stroke(); }
     { const a = ang(S2.mu); c.fillStyle = COL.blue; c.beginPath(); c.arc(TH.x + Math.cos(a) * (R - 4), TH.y + Math.sin(a) * (R - 4), 2.4, 0, 7); c.fill(); }
-    c.fillStyle = COL.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 ' + (G.phone ? 17 : 16) + 'px ' + MONO; c.fillText(S2.y === null ? '–' : fmt(S2.y, 1), TH.x, TH.y - 1);
+    c.fillStyle = COL.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 ' + (G.phone ? 18 : 16.5) + 'px ' + MONO; c.fillText(S2.y === null ? '–' : fmt(S2.y, 1), TH.x, TH.y - 1);
     c.fillStyle = vis.valve > 0.5 ? '#ffb060' : 'rgba(241,238,233,.25)'; c.beginPath(); c.arc(TH.x, TH.y + 15, 2.2, 0, 7); c.fill();
     if (vis.valve > 0.5) { g = c.createRadialGradient(TH.x, TH.y + 15, 0, TH.x, TH.y + 15, 9); g.addColorStop(0, 'rgba(255,170,80,.5)'); g.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = g; c.fillRect(TH.x - 9, TH.y + 6, 18, 18); }
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
@@ -871,7 +967,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     const X = min => nowX + (min - nowMin) * ppm, Y = T => lerp(L.bot, L.top, (clamp(T, 16.6, 25.4) - 17) / 8);
     c.fillStyle = '#0b0d10'; c.fillRect(0, L.y, G.W, L.h); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(0, L.y, G.W, 1);
     // legend
-    const items = [['line', COL.ink, 'true temperature'], ['band', COL.blue, 'belief, with its uncertainty'], ['dot', COL.green, 'thermometer reading'], ['dash', COL.faint, (other === 'plan' ? 'Plan' : 'React') + ', true temperature']];
+    const items = [['line', COL.ink, 'true temperature'], ['band', COL.blue, 'belief and its uncertainty'], ['dot', COL.green, 'thermometer reading'], ['dash', COL.faint, (other === 'plan' ? 'Plan' : 'React') + ' (not shown)']];
     let lx = L.x0, row = 0; for (const [kind, col, label] of items) { ctx.font = '500 ' + 17 * G.fs + 'px ' + SANS; const wdt = ctx.measureText(label).width + 44; if (lx + wdt > L.x1 + 20 && row < L.leg.length - 1) { row++; lx = L.x0; } const y = L.leg[row] - 6 * G.fs;
       c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2.4; c.setLineDash(kind === 'dash' ? [5, 4] : []);
       if (kind === 'dot') { c.beginPath(); c.arc(lx + 11, y, 3.6, 0, 7); c.fill(); } else { if (kind === 'band') { c.globalAlpha = 0.25; c.fillRect(lx, y - 6, 22, 12); c.globalAlpha = 1; } c.beginPath(); c.moveTo(lx, y); c.lineTo(lx + 22, y); c.stroke(); }
@@ -939,17 +1035,17 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     // vignette and grain
     unitT(c); let g = c.createRadialGradient(G.W / 2, G.sh * 0.5, G.sh * 0.45, G.W / 2, G.sh * 0.5, G.W * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = g; c.fillRect(0, 0, G.W, G.sh);
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.07; c.fillStyle = c.createPattern(grain, 'repeat'); c.fillRect(0, 0, cv.width, G.sh * G.k); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    unitT(c); g = c.createLinearGradient(0, 0, 0, 92 * G.fs); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, G.W, 92 * G.fs);
+    unitT(c); g = c.createLinearGradient(0, 0, 0, 96 * G.fs); g.addColorStop(0, 'rgba(0,0,0,.66)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, G.W, 96 * G.fs);
     g = c.createLinearGradient(0, G.sh - 40, 0, G.sh); g.addColorStop(0, 'rgba(11,13,16,0)'); g.addColorStop(1, 'rgba(11,13,16,.85)'); c.fillStyle = g; c.fillRect(0, G.sh - 40, G.W, 40);
     // clock, weather, score
     const wNow = S.wx[Math.min(Math.floor(nowMin / P.dt + 1e-9), P.steps - 1)] || 0, W = P[M.WX[wNow]];
-    text(clock(nowMin), 22, 40 * G.fs, 30, COL.ink, { mono: true, w: 500 });
-    text((wNow ? 'Cold front' : 'Mild evening') + ', ' + fmt(W.Tout, 0) + ' °C outside', 22, 66 * G.fs, 17, COL.dim);
+    text(clock(nowMin), 22, 38 * G.fs, 28, COL.ink, { mono: true, w: 500 });
+    text((wNow ? 'Cold front' : 'Mild evening') + ', ' + fmt(W.Tout, 0) + ' °C outside', 22, 64 * G.fs, 16, COL.dim);
     const oR = outAt('react', nowMin), oP = outAt('plan', nowMin), rx = G.W - 22;
-    text('MINUTES OUTSIDE THE COMFORT BAND', rx, 26 * G.fs, 12.5, COL.dim, { align: 'right', w: 600 });
-    ctx.font = '500 ' + 24 * G.fs + 'px ' + MONO; const wP = ctx.measureText('Plan ' + oP).width;
-    text('Plan ' + oP, rx, 56 * G.fs, 24, mode === 'plan' ? COL.ink : COL.dim, { align: 'right', mono: true }); text('React ' + oR, rx - wP - 26 * G.fs, 56 * G.fs, 24, mode === 'react' ? COL.ink : COL.dim, { align: 'right', mono: true });
-    { ctx.font = '500 ' + 24 * G.fs + 'px ' + MONO; const wSel = ctx.measureText(mode === 'plan' ? 'Plan ' + oP : 'React ' + oR).width, xe = mode === 'plan' ? rx : rx - wP - 26 * G.fs; c.fillStyle = '#e06a48'; c.fillRect(xe - wSel, 63 * G.fs, wSel, 2.5); }
+    text('MINUTES OUTSIDE THE COMFORT BAND', rx, 25 * G.fs, 14, COL.dim, { align: 'right', w: 600 });
+    ctx.font = '500 ' + 22 * G.fs + 'px ' + MONO; const wP = ctx.measureText('Plan ' + oP).width;
+    text('Plan ' + oP, rx, 55 * G.fs, 22, mode === 'plan' ? COL.ink : COL.dim, { align: 'right', mono: true }); text('React ' + oR, rx - wP - 26 * G.fs, 55 * G.fs, 22, mode === 'react' ? COL.ink : COL.dim, { align: 'right', mono: true });
+    { ctx.font = '500 ' + 22 * G.fs + 'px ' + MONO; const wSel = ctx.measureText(mode === 'plan' ? 'Plan ' + oP : 'React ' + oR).width, xe = mode === 'plan' ? rx : rx - wP - 26 * G.fs; c.fillStyle = '#e06a48'; c.fillRect(xe - wSel, 62 * G.fs, wSel, 2.5); }
     c.restore(); unitT(c);
     drawStrip(sn, nowMin);
   }
@@ -1038,6 +1134,56 @@ if (typeof module !== 'undefined') module.exports = THERMO;
   if (reduce) { preRoll(firstFront() + 5); playing = false; } else preRoll(Math.max(0, firstFront() - 7));
   syncSliders(); setPlayLabel(); setMode(mode); kick();
   window.__thermo = { roll(n) { preRoll(n); still(); }, get sim() { return sim; }, get mode() { return mode; }, get playing() { return playing; }, get frac() { return frac; }, cfg, vis, dispMin, outAt };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
