@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hide and seek — Active Inference Institute</title>
-<meta name="description" content="Three children in long grass each see a third of the meadow. Switch whispering on and watch three patchy guesses about where Mum is become one sharp one.">
+<meta name="description" content="Three children in long grass each see a third of the meadow. Switch whispering on and watch three patchy guesses about where the walker is become one sharp one.">
 <link rel="icon" href="../assets/favicon-32.png">
 <style>
 /* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
@@ -173,7 +173,9 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .stage .cap{font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .stage .cap.top{bottom:auto;top:12px;right:auto;max-width:15em;color:rgba(241,238,233,.7)}
 .kids{list-style:none;display:grid;gap:9px}
-.kids li{display:grid;grid-template-columns:64px minmax(0,1fr) 86px;gap:10px;align-items:center;min-height:26px}
+.kids li{display:grid;grid-template-columns:60px minmax(0,1fr) 80px 50px;gap:9px;align-items:center;min-height:26px}
+.kids .id{font:600 12px/1 var(--sans);color:var(--soft);text-align:center;border:1px solid var(--line);padding:5px 0;white-space:nowrap}
+.kids .id.known{color:var(--ink);border-color:var(--ink)}
 .kids .who{font:600 12.5px/1.2 var(--sans);color:var(--ink);display:flex;align-items:center;gap:7px}
 .kids .who i{width:10px;height:10px;border-radius:50%;flex:none}
 .kids .bar{position:relative;height:12px;background:var(--wash)}
@@ -208,7 +210,21 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .eq .live b{font-weight:500;color:var(--ink)}
 .prose h3.label{margin-top:4px}
 .prose ul{margin:0 0 .9em 1.1em} .prose li{margin-bottom:.4em}
-@media (max-width:520px){ .btn{padding:0 14px} .btn.big{padding:0 16px;width:100%} .stage .cap{font-size:12px;line-height:1.35;left:10px;right:10px;bottom:8px} .stage .cap.top{display:none} .kids li{grid-template-columns:60px minmax(0,1fr) 86px} }
+.replay .controls{margin-top:8px}
+.strips{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:14px;max-width:640px}
+.strips .hd{font:600 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.strips .nm{font:600 12.5px/1.2 var(--sans);color:var(--ink);display:flex;align-items:center;gap:6px}
+.strips .nm i{width:9px;height:9px;border-radius:50%;flex:none}
+.strips svg{display:block;width:100%;height:auto;background:var(--wash)}
+.strips .ax{font:400 11.5px/1.3 var(--sans);color:var(--soft)}
+.strips svg .cell{fill:var(--ink)}
+.strips svg .true{fill:none;stroke:var(--accent);stroke-width:1.6}
+.strips svg .gaze{fill:var(--green)}
+.strips svg .now{fill:none;stroke:var(--ink);stroke-width:1.2}
+.strips svg .first{fill:var(--accent)}
+.replay .res{font:400 15.5px/1.5 var(--serif);color:var(--ink);margin-top:12px;max-width:64ch}
+.replay .res b{font-weight:600}
+@media (max-width:520px){ .btn{padding:0 14px} .btn.big{padding:0 16px;width:100%} .stage .cap{font-size:12px;line-height:1.35;left:10px;right:10px;bottom:8px} .stage .cap.top{display:none} .kids li{grid-template-columns:52px minmax(0,1fr) 76px 46px;gap:7px} .strips{gap:6px 8px} }
 </style>
 </head>
 <body>
@@ -226,12 +242,12 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <section class="hero">
     <p class="eyebrow"><span>Chapters 4 and 7</span><span>Beginner</span><span>Simulation</span></p>
     <h1>Hide and <em>seek</em></h1>
-    <p class="lede">Three children are hiding in long grass while Mum walks round the meadow. They crouch back to back, so each can see only a third of it. A belief is a child’s best guess about where Mum is, together with how sure it is. Sharing beliefs means telling the others what you have just worked out. Switch whispering on, and three patchy guesses become one sharp one.</p>
+    <p class="lede">Three children are hiding in long grass at dusk. They crouch back to back, so each can watch only a third of the meadow at a time. Someone is walking round them with a lantern. It may be Mum, who is seeking them, or Gran, who is only out for a walk. A belief is a child’s best guess about where the walker is and who it is, together with how sure the child is. Sharing beliefs means telling the others what you have worked out. Switch whispering on, and three patchy guesses become one sharp one.</p>
   </section>
 
   <section class="bench" aria-label="Simulation">
     <div>
-      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A meadow of long grass at dusk, seen from above and to one side. Three children crouch back to back in the middle. Mum walks round them with a lantern. Three glowing rings on the grass show where each child thinks she is."></canvas><p class="cap top" id="capTop">Each glowing ring is one child’s belief about where Mum is.</p><p class="cap" id="cap"></p></div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A meadow of long grass at dusk, seen from above and to one side. Three children crouch back to back in the middle. Someone walks round them with a lantern. Three glowing rings on the grass show where each child thinks the walker is."></canvas><p class="cap top" id="capTop">Each glowing ring is one child’s belief about where the walker is.</p><p class="cap" id="cap"></p></div>
 
       <div class="ctl" role="group" aria-labelledby="l-main">
         <p class="label" id="l-main">The switch</p>
@@ -247,25 +263,33 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
           <button class="btn" id="bStep">Step</button>
           <button class="btn" id="bNew">New game</button>
         </div>
-        <p class="note">Mum takes one step at a time round a clock face of twelve places. Each child owns four of them, lit in its colour, and looks hard at two of the four. Its head turns to show which two. Click a child, or its part of the meadow, to follow it. The switch does not start a new game: it shows the same walk, at the same moment, with the children whispering or not.</p>
+        <p class="note">The meadow has nine places, numbered round the children like a clock face. The walker stands still, or walks one place at a time, clockwise or anticlockwise, on the near track or the far one. Each child faces three of the nine places and lights them in its colour. It looks left, straight ahead or right. It sees the place it looks at sharply, and the place on either side only roughly. A game lasts eight steps. Click a child, or its part of the meadow, to follow it. The switch does not start a new game: it shows the same walk, at the same moment, with the children whispering or not.</p>
+      </div>
+      <div class="ctl replay" role="group" aria-labelledby="l-replay">
+        <p class="label" id="l-replay">The demonstration in the paper, replayed</p>
+        <p class="note">The paper behind this page shows one walk of eight steps, twice. The walker starts at place 1 and goes clockwise. First nobody whispers, then everybody does. Each small picture below is one child’s belief about the place over those eight steps. The darker a square, the more the child believes the walker is there.</p>
+        <div class="controls"><button class="btn" data-step="4">Replay the paper’s walk</button></div>
+        <div class="strips" id="strips" aria-hidden="true"></div>
+        <p class="key" id="stripsKey">Red outline: where the walker really is. Green dot: where the child is looking. Red bar underneath: the first step at which the child puts at least <span id="rLevel">90</span> in 100 on the true place.</p>
+        <p class="res">On this page Violet, the third child, first knows the place at step <b id="rsA">7</b> without whispering and at step <b id="rsW">2</b> with it. In the paper’s own figure the third agent forms precise beliefs at time step five without communication and by the third with it.</p>
       </div>
     </div>
     <aside>
-      <div class="panel"><h2>How sure each child is of where Mum really is</h2>
-        <p class="truth">Mum is at <b id="truth">–</b></p>
+      <div class="panel"><h2>How sure each child is of where the walker really is</h2>
+        <p class="truth"><b id="truth">–</b></p>
         <ol class="kids" id="kids">
-          <li data-kid="0"><span class="who"><i class="c0"></i>Blue</span><span class="bar"><i class="c0"></i><u></u></span><span class="pct">–</span></li>
-          <li data-kid="1"><span class="who"><i class="c1"></i>Gold</span><span class="bar"><i class="c1"></i><u></u></span><span class="pct">–</span></li>
-          <li data-kid="2"><span class="who"><i class="c2"></i>Violet</span><span class="bar"><i class="c2"></i><u></u></span><span class="pct">–</span></li>
+          <li data-kid="0"><span class="who"><i class="c0"></i>Blue</span><span class="bar"><i class="c0"></i><u></u></span><span class="pct">–</span><span class="id">–</span></li>
+          <li data-kid="1"><span class="who"><i class="c1"></i>Gold</span><span class="bar"><i class="c1"></i><u></u></span><span class="pct">–</span><span class="id">–</span></li>
+          <li data-kid="2"><span class="who"><i class="c2"></i>Violet</span><span class="bar"><i class="c2"></i><u></u></span><span class="pct">–</span><span class="id">–</span></li>
         </ol>
         <p class="key" id="kidsKey"></p>
       </div>
       <div class="panel"><h2>The same games, played both ways</h2>
         <div class="tally" id="tally">
-          <h3>How sure a child is of Mum’s true place, on average</h3>
+          <h3>How sure a child is of the walker’s true place, on average</h3>
           <dl class="pair"><div class="a" id="tSureA"><dt>Alone</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div><div class="w" id="tSureW"><dt>Whispering</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div></dl>
-          <h3>Already looking the right way when she walks into view</h3>
-          <dl class="pair"><div class="a" id="tReadyA"><dt>Alone</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div><div class="w" id="tReadyW"><dt>Whispering</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div></dl>
+          <h3>How sure a child is of who it is, on average</h3>
+          <dl class="pair"><div class="a" id="tWhoA"><dt>Alone</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div><div class="w" id="tWhoW"><dt>Whispering</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div></dl>
         </div>
         <p class="key" id="tallyKey"></p>
       </div>
@@ -276,12 +300,13 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <p id="say"></p>
         <p class="sr" id="sayLive" aria-live="polite"></p>
         <button class="btn" id="bCover" aria-pressed="false">Cover Blue’s eyes: off</button>
+        <p class="key">Covering a child’s eyes is this page’s own addition. It is not in the paper.</p>
       </div>
     </aside>
   </section>
 
   <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>One short clip, one thing to try</h2>
-    <div class="prose"><p>This passage comes from the Institute’s course on the fundamentals of active inference. The speaker has a paper open and describes its example: children hiding from their mother in a grassy scene. That example is the picture above. It runs for about two and a half minutes. Watch it, then press the button and look for the same thing on the grass.</p></div>
+    <div class="prose"><p>This passage comes from the Institute’s course on the fundamentals of active inference. The speaker has a paper open and tells its example in their own words: little children hiding from their mother in a grassy scene. The paper itself speaks of birds on watch for a predator, or sisters hiding from their mother in the garden. The picture above follows the paper’s example and borrows the speaker’s grass. The passage runs for about two and a half minutes. Watch it, then press the button and look for the same thing on the stage.</p></div>
     <ul class="layers" aria-label="How each clip is laid out">
       <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
       <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
@@ -298,10 +323,10 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <div class="clip-body">
           <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
           <h3>Sharing what we see</h3>
-          <p class="plain">Children are hiding from their mother in long grass. Each can look over only a part of the scene at any one time. One of them looks out, works out where she is, and tells its brothers and sisters, so that all of them know. The speaker calls looking a scene over, a part at a time, palpating it.</p>
+          <p class="plain">The speaker describes the example in a paper: several agents who each see only part of a scene and tell one another what they have worked out. The paper pictures them as birds on watch for a predator, or as sisters hiding from their mother in the garden. The speaker tells it as children hiding from their mother in a grassy scene. One of them looks out, works out what is there, and tells its brothers and sisters, so that all of them know. The speaker calls looking a scene over, a part at a time, palpating it.</p>
           <div class="row"><span>Listen for</span><div><q>They’re able to share information. So, you know, this person here, they can look out, they can palpate the scene, they can do inference, and then they can actually share that information with their other siblings as well.</q> <a href="https://youtu.be/QPohWDAGuKo?t=1908" target="_blank" rel="noopener" aria-label="Open on YouTube at 31:48"><time>31:48</time></a></div></div>
-          <div class="row"><span>Then try</span><div>On the stage, each child lights up the part of the meadow it can see, and its ring shows where it thinks Mum is. Say what you think the three rings will look like once each child tells the others what it sees. Then play the same game with whispering.<br><button class="btn" data-step="2">Same game, with whispering</button></div></div>
-          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>“Palpating the scene” is the choice of gaze <i>u</i> in equation 2: each child looks at the pair of places with the larger expected information gain. “Doing inference” is the filter in equation 1. “Sharing” is equation 3: a child whispers the likelihood of its own sighting, <i>m<sub>j</sub></i>, and each listener multiplies the three whispers into the shared prediction.</p><p>The page is smaller than the paper the speaker has open, Friston and colleagues (2024). There the agents broadcast their posterior beliefs, they must first learn a common language for doing so, and they also judge whether the subject is near or far and friend or foe. Here the whispers are exact, and the only question is where Mum is and which way she is walking. The speaker goes on to say that people cannot hand over beliefs directly and have to use words and gestures; this page leaves that out.</p><p><a href="#eq-look">Equation 2, where to look</a> · <a href="#eq-share">Equation 3, whispering</a> · <a href="#eq-once">Equation 4, why the whisper is not the whole belief</a></p></div></details>
+          <div class="row"><span>Then try</span><div>On the stage, each child lights up the part of the meadow it can see, and its ring shows where it thinks the walker is. Say what you think the three rings will look like once each child tells the others what it expects. Then play the same game with whispering.<br><button class="btn" data-step="2">Same game, with whispering</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>“Palpating the scene” is the choice of gaze <i>u</i> in equation 2: each child looks left, straight ahead or right, whichever has the largest expected information gain. “Doing inference” is the filter in equation 1. “Sharing” is equation 3: each child broadcasts its predicted beliefs about the place, the distance and who it is, and each listener multiplies what it hears from the other two into its own prediction, as one more likelihood.</p><p>The speaker tells the example more loosely than the paper, Friston and colleagues (2024), states it. The grassy scene is the speaker’s. The paper says birds on watch for a predator, “or sisters hiding from their mother in the garden”, and its subject may be a friend or a foe. This page follows section 3 of the paper: nine places, a walker who is close or far off, gaze chosen by information gain alone, and beliefs broadcast through a mapping the agents already share. It differs in keeping one exact joint belief for each child, and in the other ways listed under “What this model leaves out or changes”. The speaker goes on to distinguish sharing a belief directly from acting on it by talking or gesturing. The paper makes the same distinction and models the second. How the words come to be learned is a later part of the paper and is not on this page.</p><p><a href="#eq-look">Equation 2, where to look</a> · <a href="#eq-share">Equation 3, whispering</a> · <a href="#eq-self">Equation 4, why nobody hears itself</a></p></div></details>
         </div>
       </li>
     </ol>
@@ -311,73 +336,84 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <div class="prose"><p>Before each step, say what you think will happen. Then press the button and watch the rings on the grass and the bars beside the picture.</p></div>
     <ol class="steps">
-      <li><div><b>Watch one child on its own.</b> Whispering is off. Blue sees Mum well while she is in front of it. Then she walks out of its part of the meadow. From that moment Blue has only its memory of where she was and which way she was going. Nobody ever sees which way she is going: each child has to work it out from where she was a moment ago and where she is now.<span class="pred">Predict: what will happen to Blue’s ring once Mum is behind it?</span><button class="btn" data-step="1">Follow Blue, alone</button></div></li>
-      <li><div><b>Play the same moment again, with whispering.</b> This is the same walk, step for step. The only change is that each child now tells the other two what its own eyes say, every step. A child that sees nothing says so, and that is useful too.<span class="pred">Predict: how will the three rings compare with each other, and where will Blue be looking when Mum comes back round?</span><button class="btn" data-step="2">Same game, with whispering</button></div></li>
-      <li><div><b>Cover one child’s eyes.</b> Blue now sees nothing at all, so on its own it can never do better than a blind guess: one chance in twelve. With whispering it still hears the other two. Use the switch to compare, and press the cover button again to give Blue its eyes back.<span class="pred">Predict: with whispering on, how sure will Blue be while Mum walks through its own part of the meadow, where nobody can see her?</span><button class="btn" data-step="3">Cover Blue’s eyes</button></div></li>
+      <li><div><b>Watch one child on its own.</b> Whispering is off. At the first step the walker is in front of one child only. The other two see empty grass. Each of them knows only that the walker is somewhere in the six places it cannot see. Blue is one of those two here. It turns its head left and right to search the places it can reach.<span class="pred">Predict: what will Blue’s ring look like while the walker is on the far side of the meadow?</span><button class="btn" data-step="1">Follow Blue, alone</button></div></li>
+      <li><div><b>Play the same game again, with whispering.</b> This is the same walk, step for step. The only change is that every child now says aloud what it expects: where the walker is, whether it is close, and who it is. A speech bubble shows a child that has something definite to say, and at most two are shown at once. The whisper is a forecast. It rests on what the child saw one step ago, so it is only good if the child has worked out which way the walker is going.<span class="pred">Predict: at which step will all three rings agree, and where will Blue be looking when the walker comes round?</span><button class="btn" data-step="2">Same game, with whispering</button></div></li>
+      <li><div><b>Mum or Gran.</b> A child can tell who the walker is only when two things are true at once: the walker is on the near track, and the child is looking straight at it. From the side, or far off, it sees only that someone is there. Watch the small tag under each child’s name. It reads “who?” until that child knows.<span class="pred">Predict: with whispering on, how many children have to see the walker’s face before all three know who it is?</span><button class="btn" data-step="3">A walker who comes close</button></div></li>
+      <li><div><b>Replay the walk in the paper.</b> The walker starts at place 1 and goes clockwise for eight steps. The stage plays it without whispering and then again with it. Violet is the third child, and it starts by looking the other way, so follow Violet. The small pictures under the stage show the whole of both runs at once.<span class="pred">Predict: at which step does Violet first know where the walker is, alone and with whispering?</span><button class="btn" data-step="4">Replay the paper’s walk</button></div></li>
+      <li><div><b>Cover one child’s eyes.</b> This step is this page’s own addition. Blue now sees nothing at all, so on its own it can never do better than a blind guess: one chance in nine. With whispering it still hears the other two. Use the switch to compare, and press the cover button again to give Blue its eyes back.<span class="pred">Predict: with whispering on, how sure will Blue be of the walker’s place by the third step?</span><button class="btn" data-step="5">Cover Blue’s eyes</button></div></li>
     </ol>
   </section>
 
   <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
     <div class="prose">
-      <p>Mum’s place and her direction together are the <b>hidden state</b> <i>s</i>: one of twelve places round the clock, and clockwise or anticlockwise, which makes 24 states. Nobody is told the state. What a child sees at a step is its <b>outcome</b> <i>o</i>: “I see her at this place in my part of the meadow”, or “I see nothing”. Where the child chooses to look is its <b>action</b> <i>u</i>. The live numbers below are for the child you are following, at the step on the stage.</p>
+      <p>Four things about the walker are hidden from the children. Together they are the <b>hidden state</b> <i>s</i>: the place <i>p</i> (one of nine), the distance <i>d</i> (close or far off), who it is <i>w</i> (Mum or Gran), and the path <i>m</i> (standing still, walking clockwise, or walking anticlockwise). That makes 9 × 2 × 2 × 3 = 108 states. Where a child chooses to look is its <b>action</b> <i>u</i>: left, straight ahead or right. What it then sees is its <b>outcome</b> <i>o</i>. The live numbers below are for the child you are following, at the step on the stage.</p>
 
       <div class="eq" id="eq-filter"><span class="name">1 · Keeping track: predict, then correct</span>
         <math display="block"><mrow><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>∣</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
         <math display="block"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
         <span class="live" id="e1"></span></div>
-      <p>A child’s belief <i>q</i> is a probability for each of the 24 states. The first line is the <b>prediction</b>: the belief from the last step, moved on by what the child knows about how Mum walks. That knowledge is the matrix <b>B</b> = <i>P</i>(<i>s</i>′ | <i>s</i>). At each step she takes one place in her direction with probability <span id="pMove">0.8</span>, stays where she is with probability <span id="pPause">0.12</span>, and turns round with probability <span id="pTurn">0.08</span>. The second line is the correction. The <b>likelihood</b> <b>A</b> = <i>P</i>(<i>o</i> | <i>s</i>, <i>u</i>) says how likely each sighting is for each state. In the pair of places a child is looking at, it sees her <span id="pSeeNear">9</span> times in 10. In the other pair of its four, long grass hides her and it sees her only <span id="pSeeFar">3</span> times in 10. A sighting can also be one place out. Outside its four places a child sees nothing. The likelihood says nothing about direction. A belief about direction builds up only because a walker who was at five o’clock and is now at six is probably going clockwise.</p>
+      <p>A child’s belief <i>q</i> is a probability for each of the 108 states. The first line is the <b>prediction</b>: the belief from the last step, moved on by what the child knows about how walkers behave. That knowledge is the matrix <b>B</b> = <i>P</i>(<i>s</i>′ | <i>s</i>). The place moves by the path, and the path does not change during a game. The distance stays as it was <span id="pStay">5</span> times in 6 and switches <span id="pFlip">1</span> time in 6. Who it is never changes. The second line is the correction. The <b>likelihood</b> <b>A</b> = <i>P</i>(<i>o</i> | <i>s</i>, <i>u</i>) says what a child sees in each state. Sight has four channels. The sharp one covers the place the child looks at and reports one of four things: Mum close, Gran close, someone far off, or nothing. Three coarse ones cover the place to the left, the looked-at place and the place to the right, and each reports something close, something far off, or nothing. So a child can tell who it is only when the walker is close and at the place it is looking at. Sight is exact here: within its view a child never misses the walker and never misplaces it. Nothing a child sees depends on the path. A belief about the path builds up only because someone who was at place 4 and is now at place 5 must be walking clockwise.</p>
 
-      <div class="eq" id="eq-look"><span class="name">2 · Where to look: the gaze that is expected to teach more</span>
+      <div class="eq" id="eq-look"><span class="name">2 · Where to look: the gaze that is expected to teach most</span>
         <math display="block"><mrow><mi>I</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>−</mo><munder><mo>∑</mo><mi>s</mi></munder><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>]</mo></mrow></math>
-        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mn>5</mn><mo>−</mo><mi>I</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>,</mo><mspace width="0.8em"></mspace><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><munder><mi>arg min</mi><mi>u</mi></munder><mspace width="0.2em"></mspace><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mn>8</mn><mo>−</mo><mi>I</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>,</mo><mspace width="0.8em"></mspace><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><munder><mi>arg min</mi><mi>u</mi></munder><mspace width="0.2em"></mspace><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math>
         <span class="live" id="e2"></span></div>
-      <p>Looking is something a child does, so it has to choose. For each of its two gazes it works out the <b>expected information gain</b> <i>I</i>: how much, on average, the sighting it expects would change its belief. <i>H</i> is entropy, a measure of uncertainty in nats. The first term is how uncertain the child is about what it will see. The second is how much of that uncertainty would remain even if it knew where Mum was, because the grass makes seeing unreliable. The <b>expected free energy</b> <i>G</i> of an action is the quantity active inference uses to choose. The children here want nothing except to know where Mum is, so <i>G</i> is just a constant minus <i>I</i>, and the gaze with the smaller <i>G</i> is the gaze that is expected to teach more. A child that expects Mum to arrive from one side turns that way before she gets there.</p>
+      <p>Looking is something a child does, so it has to choose. For each of its three gazes it works out the <b>expected information gain</b> <i>I</i>: how much, on average, what it expects to see would change its belief. <i>H</i> is entropy, a measure of uncertainty in nats. The first term is how uncertain the child is about what it will see. The second is the uncertainty that would remain even if it knew the state, and it is zero here because sight is exact. The <b>expected free energy</b> <i>G</i> of an action is the quantity active inference uses to choose. The children prefer no outcome over any other, so <i>G</i> is a constant minus <i>I</i>. The constant is ln 8 because the four channels can show eight different things between them. The gaze with the smallest <i>G</i> is the gaze expected to teach most. This is how the paper’s agents choose too: their looking is driven by expected information gain alone. A child that expects the walker from one side turns that way before it arrives. A child that knows where a close walker is looks straight at it, because only that can settle who it is.</p>
 
-      <div class="eq" id="eq-share"><span class="name">3 · Whispering: say what your own eyes add, and multiply</span>
-        <math display="block"><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msubsup><mi>q</mi><mi>j</mi><mo>′</mo></msubsup><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>∝</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>j</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>j</mi></msub><mo>)</mo></mrow></math>
-        <math display="block"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>3</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+      <div class="eq" id="eq-share"><span class="name">3 · Whispering: say what you expect, and hear the other two</span>
+        <math display="block"><mrow><msubsup><mi>b</mi><mi>k</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>:</mo><mspace width="0.2em"></mspace><mi>p</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>x</mi></mrow></munder><msub><mover><mi>q</mi><mo>¯</mo></mover><mrow><mi>k</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>,</mo><mspace width="0.8em"></mspace><msubsup><mi>h</mi><mi>j</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mo>∝</mo><munder><mo>∏</mo><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow></munder><msubsup><mi>b</mi><mi>k</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>q</mi><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msubsup><mi>h</mi><mi>j</mi><mi>p</mi></msubsup><mo>(</mo><mi>p</mi><mo>)</mo><mspace width="0.2em"></mspace><msubsup><mi>h</mi><mi>j</mi><mi>d</mi></msubsup><mo>(</mo><mi>d</mi><mo>)</mo><mspace width="0.2em"></mspace><msubsup><mi>h</mi><mi>j</mi><mi>w</mi></msubsup><mo>(</mo><mi>w</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mrow><mi>j</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
         <span class="live" id="e3"></span></div>
-      <p>With whispering on, all three children begin each step with the same belief, so they share one prediction <i>q̄</i>. Child <i>j</i> corrects that prediction with its own sighting, which gives <i>q</i>′<sub><i>j</i></sub>, as in equation 1. Its whisper <i>m<sub>j</sub></i> is that corrected belief divided by the prediction. What is left is exactly what its own eyes added at this step: the likelihood of its sighting. Each listener multiplies the three whispers into the prediction. Because the three sightings are independent once Mum’s state is given, the result is the belief that one child would hold if it had all three pairs of eyes. The tests check this against a direct sum over every possible walk.</p>
+      <p>With whispering on, child <i>k</i> says three things aloud at every step: its predicted belief about the place, <i>b<sub>k</sub><sup>p</sup></i>, about the distance, <i>b<sub>k</sub><sup>d</sup></i>, and about who it is, <i>b<sub>k</sub><sup>w</sup></i>. The first line shows the one for place. Each is a whole set of probabilities, not a single word, so it carries how sure the child is as well as what it thinks. A child that is unsure speaks faintly and changes nothing. It does not say which way it thinks the walker is going, and it does not say where it is looking. Child <i>j</i> hears the other two together: for each of the three, the two broadcasts multiplied and rescaled to sum to one. That is <i>h<sub>j</sub></i>. The second line is the update. What was heard is treated exactly like something seen: as one more likelihood, multiplied into the child’s own prediction. The words are understood perfectly, which is what the paper calls an identity mapping from belief to sound.</p>
+      <p>The timing matters. Seeing and whispering happen at the same moment, so what a child says at step <i>t</i> cannot include what it sees at step <i>t</i>. It is a forecast made from everything up to step <i>t</i> − 1. A forecast of place is only as good as the speaker’s belief about the path, which is why a child that has seen the walker once says “near place 4” and a child that has seen it twice says “at place 5”.</p>
 
-      <div class="eq" id="eq-once"><span class="name">4 · Why the whisper is not the whole belief</span>
-        <math display="block"><mrow><munder><mo>∏</mo><mi>j</mi></munder><msubsup><mi>q</mi><mi>j</mi><mo>′</mo></msubsup><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><msup><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mn>3</mn></msup><mspace width="0.2em"></mspace><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+      <div class="eq" id="eq-self"><span class="name">4 · Nobody hears itself, and this is still not exact</span>
+        <math display="block"><mrow><munder><mo>∏</mo><mi>k</mi></munder><msubsup><mi>b</mi><mi>k</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msubsup><mi>b</mi><mi>j</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="0.2em"></mspace><munder><mo>∏</mo><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow></munder><msubsup><mi>b</mi><mi>k</mi><mi>p</mi></msubsup><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>
         <span class="live" id="e4"></span></div>
-      <p>Suppose each child whispered its whole corrected belief instead, and the listeners multiplied those. Every one of the three beliefs already contains the shared prediction, so the prediction would be counted three times. The children would become surer than the evidence allows, and all three would share the same mistake. This is <b>double counting</b>. Dividing the prediction out before whispering avoids it. The live line shows what the mistake would do at the step on the stage.</p>
+      <p>If child <i>j</i> also heard itself, the product would run over all three children, as on the left. Its own forecast <i>b<sub>j</sub></i> is already in its prediction <i>q̄<sub>j</sub></i>, so it would be counted twice, and the child’s belief would be pulled further towards what it already expected, with no new evidence. Leaving its own voice out prevents that. The paper makes the same point: agents do not hear themselves, which “precludes double-counting” of an agent’s own belief.</p>
+      <p>Even so, this update is not ordinary Bayesian updating, and the paper says so: belief sharing is “formally distinct from Bayesian belief updating”. A heard belief contains the speaker’s prior as well as what the speaker saw, and part of that prior came from the listener one step before. For comparison, the tests compute what a single observer with all three pairs of eyes would believe by exact Bayes. Over <span id="nRef">2,000</span> games that observer always knows the place, and a whispering child puts <span id="xRefW">89</span> in 100 on it. Nearly all of that gap is the one-step delay. Against an exact observer with the same delay, the whispered belief about place differs by <span id="xGapPlace">0.01</span> on average (total variation distance) and the belief about who it is does not differ at all. The belief about distance differs by <span id="xGapDist">0.06</span>, and it errs towards being too sure: when a whispering child is at least 90 in 100 sure of the distance, without being certain, it is right <span id="xCalib">83</span> times in 100.</p>
 
       <div class="eq" id="eq-surprise"><span class="name">5 · Surprise, and free energy</span>
-        <math display="block"><mrow><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
-        <math display="block"><mrow><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><mi>ln</mi><mfrac><mrow><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>≥</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><mi>ln</mi><mfrac><mrow><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>L</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>≥</mo><mo>−</mo><mi>ln</mi><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>L</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
         <span class="live" id="e5"></span></div>
-      <p><b>Surprise</b> is how unexpected a sighting was, given what the child predicted: the less probable the sighting, the larger the number. The <b>variational free energy</b> <i>F</i> of a belief is never less than the surprise, and it equals the surprise when the belief is the exact corrected one. The children’s beliefs are exact, so for them the two numbers agree. A child on its own is most surprised when Mum walks into view from a side it did not expect. A child that has been listening has usually been told she is coming, so the same moment surprises it less. The live line gives the average over those moments in the game on the stage, both ways.</p>
+      <p><b>Surprise</b> is how unexpected a child’s outcomes were, given what it predicted: the less probable they were, the larger the number. The <b>variational free energy</b> <i>F</i> of a belief is never less than the surprise, and it equals the surprise when the belief is the exact result of the update. That is the case for every child here, so the two numbers agree. <i>L<sub>j</sub></i> is the likelihood of what child <i>j</i> heard. With whispering on it is the product <i>h<sub>j</sub><sup>p</sup> h<sub>j</sub><sup>d</sup> h<sub>j</sub><sup>w</sup></i> from equation 3. With whispering off the child treats anything it might hear as equally likely in every state, so <i>L<sub>j</sub></i> is 1/36 throughout, which is 1/9 × 1/2 × 1/2. This puts the two cases on the same footing. Over the <span id="nF">2,000</span> games described below, the average free energy for each child at each step is <span id="xFA">4.27</span> nats on its own and <span id="xFW">2.18</span> nats with whispering.</p>
     </div>
   </section>
 
   <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
     <div class="cols">
       <div class="prose"><h3 class="label">What is established</h3>
-        <p>Active inference treats perception as Bayesian belief updating under a generative model: a likelihood <b>A</b> that says how hidden states cause outcomes, and transitions <b>B</b> that say how states change (Parr, Pezzulo and Friston 2022, chapter 4). It treats looking as an action, chosen because it is expected to reduce uncertainty. That expected information gain is the epistemic part of expected free energy (chapter 7).</p>
-        <p>Friston and colleagues (2024) extend this to several agents who share a world and a model of it. Their example is the one drawn here. Three agents sit back to back, and the authors suggest thinking of them as birds on the lookout for a predator, or as sisters hiding from their mother in the garden. Each agent sees about a third of the horizon and can turn its gaze. A subject walks round them, clockwise or anticlockwise. The agents cannot see motion, so they have to infer it from one inferred location after another, and that inferred motion is what lets them predict where the subject will be next. Each agent broadcasts its beliefs and hears the other two. The authors call the result federated inference.</p>
-        <p>In their simulation, agents that cannot communicate stay uncertain about the subject until she walks into their own field of view. Agents that can communicate take up what the first agent to see her reports, and act on it before they see her themselves.</p>
-        <p>The count on this page behaves in the same way. Over <span id="nLong">2,000</span> seeded games, each played both ways, a child on its own puts about <span id="xSureA">46</span> in 100 on the place where Mum really is, and a child that whispers puts about <span id="xSureW">83</span> in 100. When Mum walks into a child’s part of the meadow, a child on its own is already looking at the right pair of places about <span id="xReadyA">72</span> times in 100, and a whispering child about <span id="xReadyW">99</span> times in 100. Its surprise at that moment falls from about <span id="xShockA">2.0</span> nats to about <span id="xShockW">1.1</span>. A child with its eyes covered is right 1 time in 12 on its own, whatever happens. With whispering it puts about <span id="xCover">70</span> in 100 on her true place.</p>
+        <p>Active inference treats perception as belief updating under a generative model: a likelihood <b>A</b> that says how hidden states cause outcomes, and transitions <b>B</b> that say how states change (Parr, Pezzulo and Friston 2022, chapter 4). It treats looking as an action, chosen because it is expected to reduce uncertainty. That expected information gain is the epistemic part of expected free energy (chapter 7).</p>
+        <p>Friston and colleagues (2024) extend this to several agents who share a world and a model of it. The example in section 3 of their paper is the one drawn here. Three agents sit back to back. The authors suggest thinking of them as birds on watch for a predator, “or sisters hiding from their mother in the garden”. The long grass comes from a lecture about the paper, shown in the clip on this page, and the game of hide and seek is this page’s way of telling the story. Each agent sees about a third of the horizon and can look straight ahead, left or right. A subject stands still or walks round them, to the left or to the right, at one of nine locations, close or further off. The agents cannot see motion, so they infer it from one inferred location after another. They can tell where the subject is and how near it is from any part of their view, but they can tell friend from foe only when the subject is close. Where they look is driven by expected information gain alone.</p>
+        <p>The authors distinguish two ways of pooling what agents know. One is to pass beliefs directly from one agent to another. The other is to communicate them through something that can be heard. They model the second, and call the result federated inference. Each agent broadcasts its beliefs about location, proximity, and friend or foe, with its confidence, and hears the other two but not itself. Because agents see and speak at the same moment, what is broadcast is a prediction based on the observations of the previous time step. In section 3 the agents already share the mapping from beliefs to sounds. How a child could learn that mapping, and how a shared language could emerge among agents that start without one, are separate experiments later in the paper, in sections 4 and 5.</p>
+        <p>The paper’s Fig. 5 shows one episode of eight time steps, with the subject moving clockwise from the first location, played with and without communication on the same sequence of hidden states. Without communication the third agent forms precise beliefs about location only at time step five, after seeing the subject. With communication it has resolved its uncertainty by the third. The paper also reports that, with one exception, the communicating agents have a lower free energy.</p>
+        <p>On this page the same walk gives the following. Without whispering Violet, the third child, first puts at least <span id="rLevel2">90</span> in 100 on the true place at step <span id="rVioletA">7</span>. With whispering it does so at step <span id="rVioletW">2</span>. Gold does so at step <span id="rGoldA">4</span> and step <span id="rGoldW">3</span>. Of the <span id="rFn">21</span> comparisons of free energy after the first step, one for each child at each step, <span id="rFlower">18</span> are lower with whispering and <span id="rFhigher">3</span> are higher. Averaged over all three children and all eight steps, whispering lowers the free energy by <span id="rFmean">1.9</span> nats. These are this page’s numbers. They are not the paper’s, and the two models differ in the ways listed opposite.</p>
+        <p>Over <span id="nLong">2,000</span> seeded games, each played both ways, a child on its own puts about <span id="xSureA">73</span> in 100 on the place where the walker really is, and a child that whispers puts about <span id="xSureW">89</span> in 100. From the third step of every one of those games, all three whispering children know the place. On their own, all three know it by the last step in about <span id="xAllEndA">66</span> games in 100. A child on its own puts about <span id="xWhoA">64</span> in 100 on who the walker really is, where 50 means it cannot tell, and a whispering child about <span id="xWhoW">77</span>. A child with its eyes covered is right 1 time in 9 on its own, whatever happens. With whispering it puts about <span id="xCover">77</span> in 100 on the true place.</p>
         <p>This page illustrates a modelling framework. It is not evidence about real children, and it is not evidence for the framework.</p>
       </div>
-      <div class="prose"><h3 class="label">What this model leaves out</h3>
+      <div class="prose"><h3 class="label">What this model leaves out or changes</h3>
+        <p>The states, the outcomes, the choice of gaze and the whispering follow section 3 of the paper. Where the paper’s text does not give a number, this page takes it from DEM_federation.m, the demonstration routine for this example in the SPM software: the chance that the distance changes, exact sight, flat starting beliefs, a path that stays the same through an episode, and one-step planning. The points below are where this page differs from the paper, or makes a choice of its own.</p>
         <ul>
-          <li>The whispers here are exact, and they are likelihoods. In Friston and colleagues (2024) the agents broadcast their posterior beliefs, and each listener takes in the other agents’ beliefs, priors included. The authors point out that this is formally distinct from Bayesian belief updating, and that agents do not hear themselves, which keeps an agent from counting its own belief twice. On this page the shared prediction is divided out instead, so that the result is the exact Bayesian answer and can be checked.</li>
-          <li>The children already share a language. In the paper the mapping from a belief to a word has to be learned, and much of the paper is about how such a language is acquired and how it can emerge. None of that is modelled here.</li>
-          <li>In the paper the beliefs that are broadcast are predictions, heard a step later. Here a whisper is heard at once.</li>
-          <li>The only question here is where Mum is and which way she is walking. In the paper the subject can also be near or far, and friend or foe, which the agents can tell only when the subject is close.</li>
-          <li>Seeing is simpler here. The paper’s agents have a central view and coarser views to either side, nine locations and three directions of gaze. Here there are twelve places, two gazes, and one kind of sighting.</li>
-          <li>The children look one step ahead. They do not plan a sequence of gazes, and they have no preferences, so the expected free energy has no pragmatic part.</li>
-          <li>Whispering cannot beat the evidence. When Mum is in the pair of places a child is not looking at, she is often missed by everyone. The three children then share the same doubt, and sometimes the same mistake.</li>
-          <li>The children are honest, hear perfectly and hold the same model of how Mum walks, and that model is the true one. The chances of moving, pausing, turning and being seen are settings chosen to make the effect easy to see. They are not measurements.</li>
-          <li>The figures are drawn from the model: where Mum is, where each head is turned, and the glow on the rings. The meadow is scenery.</li>
+          <li>Each child here keeps one joint belief over all 108 states and updates it exactly. The paper’s routine keeps a separate belief for each factor and for the path, and passes messages between them. The same goes for the choice of gaze: here the information gain is worked out for the four channels of sight together, and there channel by channel.</li>
+          <li>The three children face places 2, 5 and 8, evenly spaced, so that the picture is a true circle. The routine puts the three lines of sight at locations 3, 5 and 7. One result is that place 1, where the replay starts, is just beyond the edge of Violet’s three places here, while in the routine it is out of the third agent’s reach altogether.</li>
+          <li>A child here always takes the gaze with the most expected information gain. If the gaze it holds is among the best it keeps it, and any other tie is settled by a seeded number. Every child starts by looking straight ahead. These are this page’s choices.</li>
+          <li>In the replay, the paper does not say who the walker was or how near. Here it is Mum, far off for four steps and close for four. Which way each child turns on a tie is also this page’s choice. So the replay follows the paper’s walk but not every detail of its run.</li>
+          <li>Free energy with whispering off is scored by giving anything heard the same probability in every state. The paper suppresses communication by making the mapping from beliefs to sounds very imprecise. The two are meant to be the same thing, but the numbers here are this page’s own.</li>
+          <li>A time step in the paper stands for about 250 milliseconds. Here a step takes about a second so that it can be watched.</li>
+          <li>The averages over thousands of games are this page’s own. The paper shows single episodes.</li>
+          <li>The paper also simulates the neuronal responses that would go with the belief updating. They are left out.</li>
+          <li>The paper’s agents sense where their own eyes are pointing through a further channel. Here a child simply knows where it is looking.</li>
+          <li>Learning the language, passing it from parent to child, and the emergence of a shared language (sections 4 and 5 of the paper) are not modelled. The children here already understand one another perfectly, as the agents do in section 3.</li>
+          <li>The names are this page’s. Mum stands for the paper’s foe and Gran for its friend. Covering a child’s eyes is this page’s addition.</li>
+          <li>The children are honest and hold the same model of the walker, and that model is the true one. The chance of the distance changing is a setting. It is not a measurement.</li>
+          <li>The figures are drawn from the model: where the walker is, how near, who it is, where each head is turned, the glow on the rings, and the words in the speech bubbles. The meadow is scenery.</li>
         </ul>
       </div>
     </div>
     <ul class="sources">
       <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 13: Active Inference Robotics, Session 64. Recording. <a href="https://www.youtube.com/watch?v=QPohWDAGuKo">youtube.com/watch?v=QPohWDAGuKo</a></li>
       <li>Friston, K. J., Parr, T., Heins, C., Constant, A., Friedman, D., Isomura, T., Fields, C., Verbelen, T., Ramstead, M., Clippinger, J. &amp; Frith, C. D. (2024). Federated inference and belief sharing. <i>Neuroscience &amp; Biobehavioral Reviews</i>, 156, 105500. <a href="https://doi.org/10.1016/j.neubiorev.2023.105500">doi:10.1016/j.neubiorev.2023.105500</a></li>
+      <li>Friston, K. J. DEM_federation.m. Demonstration routine in the SPM software, Wellcome Centre for Human Neuroimaging. <a href="https://github.com/spm/spm/blob/main/toolbox/DEM/DEM_federation.m">github.com/spm/spm, toolbox/DEM/DEM_federation.m</a></li>
       <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4 and 7. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
     </ul>
   </section>
@@ -509,148 +545,243 @@ const AIF = (() => {
 
   return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
 })();
-/* ── HIDE: three children in long grass keep track of Mum as she walks round them. ────────────────────────────
-   After the set-up of Friston et al. 2024, "Federated inference and belief sharing", section 3 and Fig. 3: three
-   agents sit back to back, each sees about a third of the horizon, a subject walks round them, and "the agents
-   cannot see motion", so "any movement of the subject has to be inferred from successive inferences about their
-   location". This model is much smaller than theirs; the differences are listed at the end of this comment.
+/* ── HIDE: three children in long grass keep track of someone walking round them. ─────────────────────────────
+   This follows the worked example in section 3 of Friston et al. 2024, "Federated inference and belief sharing"
+   (Figs. 3 to 5). Where the text of the paper leaves a number open, the value is taken from DEM_federation.m, the
+   demonstration routine for this example in the SPM software, and is marked [code] below. Choices made for this
+   page alone are marked [page]. The differences from the paper are listed at the end of this comment.
 
-   Hidden state s = (p, d): bearing p ∈ 0..11 round the children (30° each) and direction d ∈ {0: clockwise, 1:
-   anticlockwise}. 24 states, index s = p + 12·d. Nobody observes d. D is flat.
-   Transition B = P(s′ | s), the same for every child and not under anyone's control:
-       with pMove  she takes one bearing in her direction,
-       with pPause she stays where she is,
-       with pTurn  she stays where she is and turns round.
-   Child j ∈ {0, 1, 2} owns the four bearings 4j..4j+3 (its sector). Its action u ∈ {0, 1} is where it looks closely:
-   the first or the second pair of bearings in its sector. Its outcome o ∈ {0, 1, 2, 3: "I see her at that bearing of
-   my sector", 4: "I see nothing"}. Likelihood A_j(u) = P(o | s, u):
-       she is outside the sector, or the child's eyes are covered:  nothing, with certainty;
-       she is in the pair the child is looking at:   seen with seeNear, and then misplaced by one bearing with slipNear;
-       she is in the other pair of the sector:        seen with seeFar,  and then misplaced by one bearing with slipFar.
-   A misplaced sighting falls on a neighbouring bearing inside the sector (shared equally if there are two).
-   The likelihood does not depend on d: direction is never seen.
+   HIDDEN STATE s = (p, d, w, m), 9 × 2 × 2 × 3 = 108 states, index s = p + 9·(d + 2·(w + 2·m)).
+     p  place     0..8, shown as places 1 to 9, clockwise. The paper's "location".
+     d  distance  0 close, 1 far off. The paper's "proximity".
+     w  who       0 Mum (who is seeking), 1 Gran (who is only out for a walk). The paper's "pose": foe or friend.
+     m  path      0 stands still, 1 walks clockwise (p + 1), 2 walks anticlockwise (p − 1).
+   A fourth factor in the paper, the child's own gaze, is under the child's control and known to it, so here it is the
+   action u and not part of s.
+   D is flat over all 108 states [code: the routine leaves the priors over initial states and paths flat].
+   TRANSITION B = P(s′ | s), the same for every child, not under anyone's control:
+     the place moves by the path, with certainty; the path never changes within a game [code];
+     the distance stays as it is with 5/6 and switches with 1/6 [code: an identity matrix plus 1/4, normalised];
+     who it is never changes.
+   Nobody observes the path. A belief about it forms only through B, from successive beliefs about the place.
 
-   Each step t, for each child, in this order:
-     1 predict     q̄_t = B q_{t−1}                       (q̄_0 = D)
-     2 look        u_t = arg max_u I(u),   I(u) = H[Q(o | u)] − E_{q̄}[H[P(o | s, u)]]
-                   the expected information gain, i.e. the epistemic value in the expected free energy. With no
-                   preferred outcome (C flat over the five outcomes) G(u) = ln 5 − I(u), so the gaze with the larger
-                   I is the gaze with the smaller G. An exact tie keeps the previous gaze.
-     3 see         o_t is drawn from A_j(u_t) at the true state
-     4 update      q′_t(s) ∝ P(o_t | s, u_t) q̄_t(s)      (AIF.bayes; surprise = −ln Σ_s P(o_t | s, u_t) q̄_t(s))
-   Alone: q_t = q′_t. Each child runs this filter on its own outcomes and nothing else.
+   CHILDREN j ∈ {0, 1, 2} sit back to back. Child j faces place CENTRE[j] = 1, 4, 7 (places 2, 5 and 8) [page: evenly
+   spaced; the routine uses lines of sight 3, 5 and 7]. Its ACTION u ∈ {0 left, 1 straight ahead, 2 right} puts its
+   line of sight on place g = CENTRE[j] + u − 1. It sees g sharply and the places g − 1 and g + 1 coarsely.
+   OUTCOME, four visual modalities as in Fig. 3 of the paper, each a fixed function of (s, u) [code: all four
+   likelihood tensors are 0 or 1]:
+     what    (the looked-at place, sharp)  0 Mum close, 1 Gran close, 2 someone far off, 3 nothing
+     left, centre, right  (coarse)         0 something close, 1 something far off, 2 nothing
+   So who it is can be told only when the walker is close and at the looked-at place. The four values together take
+   one of eight forms, OUT[0..7], and A[o][s] = P(o | s, u) is the joint likelihood over those eight (0 or 1).
+   A child with covered eyes [page] sees "nothing" in every state.
 
-   Whispering: every child starts the step from the same shared belief, so all three hold the same prediction q̄_t.
-   Child j whispers what its own eyes say this moment, with the shared prediction divided out:
-       m_j(s) = q′_j(s) / q̄_t(s)  ∝  P(o_j | s, u_j)        (wherever q̄_t(s) > 0; set to 0 elsewhere, where it cannot matter)
-   and each listener multiplies the three messages into its prediction:
-       q_t(s) ∝ q̄_t(s) · m_0(s) · m_1(s) · m_2(s).
-   Derivation: the three outcomes are independent given s and the gazes, and each gaze is a fixed function of the
-   shared past. So P(s_t | everything all three have seen) ∝ q̄_t(s) Π_j P(o_j | s, u_j), which is the line above. By
-   induction every child holds the exact posterior on all outcomes so far, and the prediction enters once, not three
-   times. (Tested by brute force over every path of the walk.) tripleCount() gives the mistaken alternative in which
-   the children multiply their three posteriors q′_j, so that the shared prediction is counted three times.
+   EACH STEP t, for each child:
+     1 predict     q̄_t = B q_{t−1}                        (q̄_1 = D)
+     2 look        u_t = arg max_u I(u),  I(u) = H[Q(o | u)] − E_{q̄}[H[P(o | s, u)]]
+                   the expected information gain. Nothing is preferred (C flat over the eight outcomes), so
+                   G(u) = ln 8 − I(u) and the gaze with the largest I has the smallest G. If the gaze held now is
+                   among the best it is kept; otherwise a tie is settled by a seeded number [page].
+     3 see         o_t = the outcome fixed by the true state and u_t
+     4 whisper     child j broadcasts the marginals of its PREDICTION q̄_t over place, distance and who:
+                   b_j = (b_j^p, b_j^d, b_j^w). These rest on what it saw and heard up to step t − 1.
+     5 hear        child j hears the other two, never itself. For each of the three factors f:
+                   h_j^f(x) ∝ Π_{k ≠ j} b_k^f(x)            (the paper's eq. 8 with an identity mapping)
+     6 update      alone:       q_t(s) ∝ P(o_t | s, u_t) q̄_t(s)
+                   whispering:  q_t(s) ∝ P(o_t | s, u_t) · h_j^p(p) h_j^d(d) h_j^w(w) · q̄_t(s)
+   The heard beliefs enter as one more likelihood. This is not exact Bayes: a heard belief already contains the
+   speaker's prior, and part of that prior came from the listener a step earlier. The paper says so ("formally
+   distinct from Bayesian belief updating"). pooled() gives the exact answer for comparison: the belief of a single
+   observer who has all three children's gazes and outcomes. The tests measure the gap.
 
-   The same game both ways: one seed fixes Mum's walk and one uniform number per child per step. A child's outcome is
-   read off its likelihood with that number, so the two runs differ only through what the children believe and
-   therefore where they look.
+   FREE ENERGY. Each child's belief is the exact posterior of its own update, so F equals the surprise:
+     F_t = −ln Σ_s P(o_t | s, u_t) L_j(s) q̄_t(s)
+   with L_j(s) = h_j^p h_j^d h_j^w when it listens and L_j(s) = 1/36 when it does not: a child that is not listening
+   gives every heard message the same probability whatever the state, 1/9 × 1/2 × 1/2 [page; the paper suppresses
+   communication by making the auditory likelihood imprecise]. `surprise` is the part from sight alone.
 
-   Differences from Friston et al. 2024: there the agents exchange posterior (predictive) beliefs through a learned
-   likelihood mapping (a shared language), hear one another a step late and do not hear themselves; the subject can
-   also stand close or far and be friend or foe; there are nine locations, three gaze directions and four visual
-   modalities. Here there are twelve bearings, two gazes, one visual modality, and the messages are exact. */
+   THE SAME GAME BOTH WAYS: one seed fixes who walks, where, which way, how the distance changes, and one number per
+   child per step for ties. The two runs differ only through what the children believe and so where they look.
+
+   DIFFERENCES FROM THE PAPER: (1) each child keeps one joint belief over the 108 states and updates it exactly; the
+   paper's routine keeps a separate belief for each factor and for the path. (2) I(u) is computed for the four visual
+   modalities jointly; the routine adds the terms of each modality. (3) Lines of sight at 2, 5, 8 instead of 3, 5, 7.
+   (4) The gaze with the largest I is always taken; the routine samples from a very sharp softmax. (5) No proprioceptive
+   modality (the gaze is simply known), no learning, no simulated neuronal responses. (6) Covered eyes are an addition. */
 const HIDE = (() => {
-  const NB = 12, NS = 24, NC = 3, SECT = 4, NOTHING = 4, NO = 5;
-  const DEFAULTS = { pMove: 0.8, pPause: 0.12, pTurn: 0.08, seeNear: 0.9, slipNear: 0.1, seeFar: 0.3, slipFar: 0.3, steps: 60, seed: 2026, covered: [false, false, false] };
+  const NP = 9, ND = 2, NW = 2, NM = 3, NS = NP * ND * NW * NM, NC = 3, NO = 8, NU = 3;
+  const CENTRE = [1, 4, 7], DIR = [0, 1, -1];
+  const CLOSE = 0, FAR = 1, MUM = 0, GRAN = 1, STILL = 0, CW = 1, ACW = 2;
+  const WHAT_MUM = 0, WHAT_GRAN = 1, WHAT_FAR = 2, WHAT_NOTHING = 3, C_CLOSE = 0, C_FAR = 1, C_NONE = 2;
+  /* The eight forms the four visual modalities can take together: [what, left, centre, right]. */
+  const OUT = [[3, 2, 2, 2], [3, 0, 2, 2], [3, 1, 2, 2], [3, 2, 2, 0], [3, 2, 2, 1], [0, 2, 0, 2], [1, 2, 0, 2], [2, 2, 1, 2]];
+  const NOTHING = 0;
+  const DEFAULTS = { pFlip: 1 / 6, steps: 8, seed: 2026, covered: [false, false, false], sure: 0.9 };
   const params = over => Object.assign({}, DEFAULTS, over || {});
-  const pos = s => s % NB, dir = s => (s / NB) | 0;
-  const owner = b => (b / SECT) | 0;              // which child's sector holds bearing b
-  const halfOf = b => ((b % SECT) / 2) | 0;       // which pair of that sector: 0 or 1
+  const idx = (p, d, w, m) => p + NP * (d + ND * (w + NW * m));
+  const place = s => s % NP, dist = s => ((s / NP) | 0) % ND, who = s => ((s / (NP * ND)) | 0) % NW, path = s => (s / (NP * ND * NW)) | 0;
+  const wrap = p => ((p % NP) + NP) % NP;
+  const owner = p => (p / 3) | 0;                    // whose third of the meadow holds place p
+  const lookedAt = (j, u) => wrap(CENTRE[j] + u - 1);
   const D = Array.from({ length: NS }, () => 1 / NS);
   const FLAT = Array.from({ length: NO }, () => 1 / NO);
+  const DEAF = 1 / (NP * ND * NW);                    // probability a child that is not listening gives to anything heard
 
-  /* B[s2][s] = P(s2 | s). */
+  /* The four visual modalities for child j with gaze u in state s: [what, left, centre, right]. */
+  function modalities(j, u, s, covered) {
+    if (covered) return [WHAT_NOTHING, C_NONE, C_NONE, C_NONE];
+    const g = lookedAt(j, u), p = place(s), c = dist(s) === CLOSE ? C_CLOSE : C_FAR;
+    const what = p !== g ? WHAT_NOTHING : dist(s) === FAR ? WHAT_FAR : who(s) === MUM ? WHAT_MUM : WHAT_GRAN;
+    return [what, p === wrap(g - 1) ? c : C_NONE, p === g ? c : C_NONE, p === wrap(g + 1) ? c : C_NONE];
+  }
+  const outcomeIndex = v => OUT.findIndex(o => o[0] === v[0] && o[1] === v[1] && o[2] === v[2] && o[3] === v[3]);
+  const outcome = (j, u, s, P) => outcomeIndex(modalities(j, u, s, P.covered[j]));
+
+  /* B[s2][s] = P(s2 | s), as a full matrix. predict() below does the same sum without building it. */
   function transition(P) {
     const B = Array.from({ length: NS }, () => new Array(NS).fill(0));
-    for (let s = 0; s < NS; s++) { const p = pos(s), d = dir(s), step = d === 0 ? 1 : NB - 1;
-      B[(p + step) % NB + NB * d][s] += P.pMove; B[s][s] += P.pPause; B[p + NB * (1 - d)][s] += P.pTurn; }
+    for (let s = 0; s < NS; s++) { const p2 = wrap(place(s) + DIR[path(s)]);
+      for (let d2 = 0; d2 < ND; d2++) B[idx(p2, d2, who(s), path(s))][s] += d2 === dist(s) ? 1 - P.pFlip : P.pFlip; }
     return B;
   }
+  function predict(q, P) {
+    const out = new Array(NS).fill(0);
+    for (let s = 0; s < NS; s++) { const x = q[s]; if (x === 0) continue; const p2 = wrap(place(s) + DIR[path(s)]), w = who(s), m = path(s), d = dist(s);
+      out[idx(p2, d, w, m)] += x * (1 - P.pFlip); out[idx(p2, 1 - d, w, m)] += x * P.pFlip; }
+    return out;
+  }
 
-  /* A[o][s] = P(o | s, u) for child j looking at pair u of its sector. */
-  function makeLikelihood(j, u, P) {
-    const A = Array.from({ length: NO }, () => new Array(NS).fill(0));
-    for (let s = 0; s < NS; s++) { const p = pos(s);
-      if (owner(p) !== j || P.covered[j]) { A[NOTHING][s] = 1; continue; }
-      const i = p % SECT, near = halfOf(p) === u, see = near ? P.seeNear : P.seeFar, slip = near ? P.slipNear : P.slipFar;
-      const nb = [i - 1, i + 1].filter(x => x >= 0 && x < SECT);
-      A[NOTHING][s] = 1 - see; A[i][s] = see * (1 - slip); for (const x of nb) A[x][s] += see * slip / nb.length; }
+  /* A[o][s] = P(o | s, u) for child j with gaze u, over the eight joint outcomes. Built once and kept. */
+  const kept = new Map();
+  function likelihood(j, u, P) {
+    const key = j + '|' + u + '|' + (P.covered[j] ? 1 : 0);
+    if (!kept.has(key)) { const A = Array.from({ length: NO }, () => new Array(NS).fill(0));
+      for (let s = 0; s < NS; s++) A[outcomeIndex(modalities(j, u, s, P.covered[j]))][s] = 1;
+      kept.set(key, { A, H: A[0].map((_, s) => AIF.entropy(AIF.col(A, s))) }); }
+    return kept.get(key).A;
+  }
+  const ambiguity = (j, u, P) => { likelihood(j, u, P); return kept.get(j + '|' + u + '|' + (P.covered[j] ? 1 : 0)).H; };
+  /* The same likelihood, one modality at a time: Ag[o_g][s] for g = 0 what, 1 left, 2 centre, 3 right. */
+  function modalityLikelihood(j, u, g, P) {
+    const n = g === 0 ? 4 : 3, A = Array.from({ length: n }, () => new Array(NS).fill(0));
+    for (let s = 0; s < NS; s++) A[modalities(j, u, s, P.covered[j])[g]][s] = 1;
     return A;
   }
 
-  /* The matrices for one setting, built once and kept. */
-  const kept = new Map();
-  function matrices(P) {
-    const key = [P.pMove, P.pPause, P.pTurn, P.seeNear, P.slipNear, P.seeFar, P.slipFar, P.covered.map(Number).join('')].join('|');
-    if (!kept.has(key)) { const A = [0, 1, 2].map(j => [0, 1].map(u => makeLikelihood(j, u, P)));
-      kept.set(key, { B: transition(P), A, H: A.map(x => x.map(a => a[0].map((_, s) => AIF.entropy(AIF.col(a, s))))) }); }
-    return kept.get(key);
-  }
-  const likelihood = (j, u, P) => matrices(P).A[j][u];
-
-  /* Expected information gain of each gaze, from a predicted belief: I(u) = H[Q(o | u)] − Σ_s q̄(s) H[P(o | s, u)].
-     The entropy of each column of A is kept with the matrices. This is the epistemic term of AIF.efe, and with a flat
-     C the expected free energy is G(u) = ln 5 − I(u). (Both tested against AIF.efe and against a direct sum.) */
-  function look(pred, j, P, prev = 0) {
-    const m = matrices(P), gain = [0, 1].map(u => AIF.entropy(AIF.matVec(m.A[j][u], pred)) - AIF.dot(pred, m.H[j][u]));
-    const diff = gain[1] - gain[0], tie = Math.abs(diff) <= 1e-12;
-    return { u: tie ? prev : diff > 0 ? 1 : 0, gain, G: gain.map(x => Math.log(NO) - x), tie };
+  /* Where to look. I(u) = H[Q(o | u)] − Σ_s q̄(s) H[P(o | s, u)], for each of the three gazes. */
+  function look(pred, j, P, prev = 1, coin = 0) {
+    const gain = [0, 1, 2].map(u => AIF.entropy(AIF.matVec(likelihood(j, u, P), pred)) - AIF.dot(pred, ambiguity(j, u, P)));
+    const top = Math.max(...gain), best = [0, 1, 2].filter(u => top - gain[u] <= 1e-12);
+    const u = best.includes(prev) ? prev : best[Math.min(best.length - 1, Math.floor(coin * best.length))];
+    return { u, gain, G: gain.map(x => Math.log(NO) - x), tie: best.length > 1 };
   }
 
-  /* Belief about the bearing alone (direction summed out), and about the direction alone. */
-  const bearings = q => Array.from({ length: NB }, (_, p) => q[p] + q[p + NB]);
-  const clockwise = q => { let c = 0; for (let p = 0; p < NB; p++) c += q[p]; return c; };
+  /* Beliefs about one thing at a time. */
+  function marginals(q) {
+    const pl = new Array(NP).fill(0), di = [0, 0], wh = [0, 0], pa = [0, 0, 0];
+    for (let s = 0; s < NS; s++) { const x = q[s]; pl[place(s)] += x; di[dist(s)] += x; wh[who(s)] += x; pa[path(s)] += x; }
+    return { place: pl, dist: di, who: wh, path: pa };
+  }
+  /* What a child broadcasts: its prediction about place, distance and who. Not the path, and not its gaze. */
+  const broadcast = pred => { const m = marginals(pred); return { place: m.place, dist: m.dist, who: m.who }; };
+  /* What child j hears: the other two broadcasts multiplied together, factor by factor. Never its own. */
+  function hear(j, casts) {
+    const out = { silent: false };
+    for (const f of ['place', 'dist', 'who']) { let v = casts[0][f].map(() => 1);
+      for (let k = 0; k < casts.length; k++) if (k !== j) v = v.map((x, i) => x * casts[k][f][i]);
+      const z = AIF.sum(v); if (!(z > 0)) { out.silent = true; v = v.map(() => 1); } out[f] = AIF.normalise(v); }
+    return out;
+  }
+  /* The heard beliefs as a likelihood over the 108 states (an identity mapping from each factor to what is heard). */
+  const heardLikelihood = h => Array.from({ length: NS }, (_, s) => h.place[place(s)] * h.dist[dist(s)] * h.who[who(s)]);
 
-  /* One game: Mum's walk and the numbers that settle what each child sees. Fixed by the seed. */
+  /* One game: who walks, where, which way, how the distance changes, and the numbers that settle ties. */
   function world(seed, P) {
-    P = params(P); const rnd = AIF.rng(seed), B = matrices(P).B, states = [], eps = [];
+    P = params(P); const rnd = AIF.rng(seed), states = [], eps = [];
     let s = AIF.sample(D, rnd);
-    for (let t = 0; t < P.steps; t++) { if (t > 0) s = AIF.sample(AIF.col(B, s), rnd); states.push(s); eps.push([rnd(), rnd(), rnd()]); }
+    for (let t = 0; t < P.steps; t++) {
+      if (t > 0) { const flip = rnd() < P.pFlip; s = idx(wrap(place(s) + DIR[path(s)]), flip ? 1 - dist(s) : dist(s), who(s), path(s)); }
+      states.push(s); eps.push([rnd(), rnd(), rnd()]); }
     return { seed, states, eps };
   }
-  const draw = (A, s, e) => { let c = 0; for (let o = 0; o < NO; o++) { c += A[o][s]; if (e < c) return o; } return NO - 1; };
-
-  /* What child j whispers: its own posterior with the shared prediction divided out. */
-  function message(posterior, pred) { return posterior.map((x, s) => pred[s] > 0 ? x / pred[s] : 0); }
-  function pool(pred, msgs) { return AIF.normalise(pred.map((x, s) => msgs.reduce((a, m) => a * m[s], x))); }
-  /* The mistake that whispering avoids: multiply the three posteriors, so the prediction counts three times. */
-  function tripleCount(step) { const q = step.own[0].map((_, s) => step.own.reduce((a, o) => a * o[s], 1)); return AIF.normalise(q); }
+  /* The paper's demonstration (Fig. 5): the walker starts at place 1 and walks clockwise for eight steps. The paper
+     does not say who it was or how far off; here it is Mum, far off for four steps and close for four [page]. */
+  const REPLAY_SEED = 5;
+  function replayWorld(P) {
+    P = params(P); const rnd = AIF.rng(REPLAY_SEED), states = [], eps = [];
+    for (let t = 0; t < 8; t++) { states.push(idx(t, t < 4 ? FAR : CLOSE, MUM, CW)); eps.push([rnd(), rnd(), rnd()]); }
+    return { seed: 'replay', states, eps, replay: true };
+  }
 
   /* Play one world through. mode: 'alone' or 'whisper'. Returns one record per step. */
   function run(w, mode, P) {
-    P = params(P); const B = matrices(P).B, out = [];
-    let q = [D, D, D], gaze = [0, 0, 0];
+    P = params(P); const out = [], listen = mode === 'whisper';
+    let q = [D, D, D], gaze = [1, 1, 1];
     for (let t = 0; t < w.states.length; t++) {
-      const s = w.states[t], pred = q.map(x => t === 0 ? D.slice() : AIF.matVec(B, x));
-      const lk = pred.map((x, j) => look(x, j, P, gaze[j])); gaze = lk.map(x => x.u);
-      const A = gaze.map((u, j) => likelihood(j, u, P)), o = A.map((a, j) => draw(a, s, w.eps[t][j]));
-      const b = pred.map((x, j) => AIF.bayes(x, A[j], o[j])), own = b.map(x => x.posterior);
-      let msgs = null;
-      if (mode === 'whisper') { msgs = own.map((x, j) => message(x, pred[j])); q = pred.map(x => pool(x, msgs)); } else q = own;
-      out.push({ t, s, pred, gaze: gaze.slice(), gain: lk.map(x => x.gain), G: lk.map(x => x.G), o, own, msgs, q, surprise: b.map(x => x.surprise) });
+      const s = w.states[t], pred = q.map(x => t === 0 ? D.slice() : predict(x, P));
+      const lk = pred.map((x, j) => look(x, j, P, gaze[j], w.eps[t][j])); gaze = lk.map(x => x.u);
+      const o = gaze.map((u, j) => outcome(j, u, s, P)), casts = pred.map(broadcast);
+      const seen = pred.map((x, j) => AIF.bayes(x, likelihood(j, gaze[j], P), o[j]));
+      const heard = [0, 1, 2].map(j => listen ? hear(j, casts) : null), F = [], own = seen.map(x => x.posterior);
+      q = own.map((x, j) => { if (!listen) { F.push(seen[j].surprise - Math.log(DEAF)); return x; }
+        const L = heardLikelihood(heard[j]), joint = x.map((v, k) => v * L[k]), z = AIF.sum(joint);
+        F.push(seen[j].surprise - Math.log(z)); return joint.map(v => v / z); });
+      out.push({ t, s, pred, gaze: gaze.slice(), gain: lk.map(x => x.gain), G: lk.map(x => x.G), tie: lk.map(x => x.tie), o, casts, heard, own, q, surprise: seen.map(x => x.surprise), F });
     }
     return out;
   }
-  function game(seed, P) { P = params(P); const w = world(seed, P); return { seed, P, world: w, alone: run(w, 'alone', P), whisper: run(w, 'whisper', P) }; }
+  /* For comparison only: the exact belief of one observer who has all three children's gazes and outcomes from run r. */
+  function pooled(w, r, P) {
+    P = params(P); const out = []; let q = D;
+    for (let t = 0; t < r.length; t++) { let x = t === 0 ? D.slice() : predict(q, P);
+      for (let j = 0; j < NC; j++) { const A = likelihood(j, r[t].gaze[j], P)[r[t].o[j]]; x = x.map((v, s) => v * A[s]); }
+      q = AIF.normalise(x); out.push(q); }
+    return out;
+  }
+  /* Also for comparison: what child j would believe by exact Bayes if, each step, it were handed everything all three
+     had seen up to the step before, and then used its own eyes. This has the same one-step delay as a whisper, so the
+     difference between it and the whispering belief is what the broadcast scheme itself adds or loses. */
+  function delayed(w, r, P) {
+    P = params(P); const pool = pooled(w, r, P);
+    return r.map((rec, t) => [0, 1, 2].map(j => { const x = t === 0 ? D.slice() : predict(pool[t - 1], P), A = likelihood(j, rec.gaze[j], P)[rec.o[j]]; return AIF.normalise(x.map((v, s) => v * A[s])); }));
+  }
+  function game(seed, P) { P = params(P); const w = seed === 'replay' ? replayWorld(P) : world(seed, P); return { seed, P, world: w, alone: run(w, 'alone', P), whisper: run(w, 'whisper', P) }; }
+  const replay = P => game('replay', P);
 
-  /* The two scores. sure: probability a child puts on Mum's true bearing. ready: of the times she walks into a
-     child's sector, the share in which that child was already looking at the pair she walks into. Also the surprise
-     of the child at what it sees on those steps. All summed over children and steps, so they can be built in pieces. */
-  const zero = () => ({ sure: 0, n: 0, ready: 0, entries: 0, shock: 0, perChild: [0, 0, 0] });
+  /* How sure child c is of the walker's true place, and of who it truly is, in one record. */
+  const sureOf = (rec, c) => { const p = place(rec.s); let x = 0; for (let k = p; k < NS; k += NP) x += rec.q[c][k]; return x; };
+  const whoOf = (rec, c) => marginals(rec.q[c]).who[who(rec.s)];
+  /* The first step (counting from 1) at which child c puts at least `level` on the true place; 0 if it never does. */
+  function firstSure(r, c, level) { for (let t = 0; t < r.length; t++) if (sureOf(r[t], c) >= level) return t + 1; return 0; }
+
+  /* What a child says aloud, from its broadcast. "at place k" if one place holds at least 0.9 of its belief; "near
+     place k" if three places in a row, centred on k, hold at least 0.9; otherwise it has nothing definite to say and
+     the result is null. It adds the distance if it gives one at least 0.75, and who it is if at least 0.9. */
+  function phrase(cast) {
+    let k = 0; for (let p = 1; p < NP; p++) if (cast.place[p] > cast.place[k]) k = p;
+    let top = cast.place[k], near = false;
+    if (top < 0.9) { let c = -1, best = 0;
+      for (let p = 0; p < NP; p++) { const x = cast.place[wrap(p - 1)] + cast.place[p] + cast.place[wrap(p + 1)]; if (x > best + 1e-12 || (Math.abs(x - best) <= 1e-12 && c >= 0 && cast.place[p] > cast.place[c] + 1e-12)) { best = x; c = p; } }
+      if (best < 0.9) return null; k = c; top = best; near = true; }
+    const whoWord = cast.who[MUM] >= 0.9 ? 'Mum' : cast.who[GRAN] >= 0.9 ? 'Gran' : null;
+    const distWord = cast.dist[CLOSE] >= 0.75 ? 'close' : cast.dist[FAR] >= 0.75 ? 'far off' : null;
+    const where = (near ? 'near place ' : 'at place ') + (k + 1);
+    const text = whoWord ? 'It is ' + whoWord + (distWord ? ', ' + distWord + ',' : '') + ' ' + where : 'Someone ' + where + (distWord ? ', ' + distWord : '');
+    return { text, place: k, top, near, who: whoWord, dist: distWord };
+  }
+  /* Which children speak up at step record rec (whispering): those who saw the walker themselves a step ago come
+     first, then the surest; at most two. */
+  function speakers(r, t) {
+    if (t === 0) return [];
+    const list = [0, 1, 2].map(j => ({ j, say: phrase(r[t].casts[j]), saw: r[t - 1].o[j] !== NOTHING })).filter(x => x.say);
+    list.sort((a, b) => (b.saw - a.saw) || (a.say.near - b.say.near) || (b.say.top - a.say.top) || (a.j - b.j));
+    return list.slice(0, list.some(x => x.saw) ? Math.max(1, Math.min(2, list.filter(x => x.saw).length)) : 1);
+  }
+
+  /* The scores, summed over children and steps so they can be built in pieces. */
+  const zero = () => ({ sure: 0, who: 0, n: 0, F: 0, perChild: [0, 0, 0] });
   function addRun(acc, w, r, upto = r.length) {
-    for (let t = 0; t < upto; t++) { const p = pos(w.states[t]), j = owner(p);
-      for (let c = 0; c < NC; c++) { const x = r[t].q[c][p] + r[t].q[c][p + NB]; acc.sure += x; acc.perChild[c] += x; acc.n++; }
-      if (t > 0 && owner(pos(w.states[t - 1])) !== j) { acc.entries++; if (r[t].gaze[j] === halfOf(p)) acc.ready++; acc.shock += r[t].surprise[j]; } }
+    for (let t = 0; t < upto; t++) for (let c = 0; c < NC; c++) { const x = sureOf(r[t], c); acc.sure += x; acc.perChild[c] += x; acc.who += whoOf(r[t], c); acc.F += r[t].F[c]; acc.n++; }
     return acc;
   }
   function score(P, n, from = 0, acc) {
@@ -658,23 +789,23 @@ const HIDE = (() => {
     for (let k = from; k < from + n; k++) { const g = game(P.seed + k, P); addRun(acc.alone, g.world, g.alone); addRun(acc.whisper, g.world, g.whisper); acc.games++; }
     return acc;
   }
+  const rates = a => ({ sure: a.n ? a.sure / a.n : 0, who: a.n ? a.who / a.n : 0, F: a.n ? a.F / a.n : 0, perChild: a.perChild.map(x => a.n ? x / (a.n / NC) : 0) });
   /* The first moment, in games seed, seed+1, …, that satisfies a test on (game, step). Used to open on a clear case. */
   function find(P, test, from = 0, limit = 200) {
     P = params(P);
     for (let k = from; k < from + limit; k++) { const g = game(P.seed + k, P); for (let t = 1; t < P.steps; t++) if (test(g, t)) return { k, t }; }
     return null;
   }
-  /* A clear case for child j at step i: Mum left its sector between 5 and 9 steps ago, alone it has lost her
-     (under 0.15 on her true place) and with whispering it has not (over 0.85). */
+  /* A clear case for child j at step i: the walker is outside every place j can reach, alone j has under 0.35 on the
+     true place and with whispering over 0.9. */
   function clearCase(g, i, j) {
-    const st = g.world.states; if (i < 9 || i > 34) return false; let last = -1;
-    for (let b = 0; b <= 9; b++) if (owner(pos(st[i - b])) === j) { last = b; break; }
-    return last >= 5 && sureOf(g.alone[i], j) < 0.15 && sureOf(g.whisper[i], j) > 0.85;
+    const p = place(g.world.states[i]), off = Math.min(wrap(p - CENTRE[j]), wrap(CENTRE[j] - p));
+    return off > 2 && sureOf(g.alone[i], j) < 0.35 && sureOf(g.whisper[i], j) > 0.9;
   }
-  const sureOf = (rec, c) => { const p = pos(rec.s); return rec.q[c][p] + rec.q[c][p + NB]; };
-  const rates = a => ({ sure: a.n ? a.sure / a.n : 0, ready: a.entries ? a.ready / a.entries : 0, shock: a.entries ? a.shock / a.entries : 0, perChild: a.perChild.map(x => a.n ? x / (a.n / NC) : 0) });
 
-  return { NB, NS, NC, SECT, NOTHING, NO, DEFAULTS, D, FLAT, params, pos, dir, owner, halfOf, transition, makeLikelihood, matrices, likelihood, look, bearings, clockwise, world, draw, message, pool, tripleCount, run, game, zero, addRun, score, find, clearCase, sureOf, rates, rng: AIF.rng, AIF };
+  return { NP, ND, NW, NM, NS, NC, NO, NU, CENTRE, DIR, OUT, NOTHING, CLOSE, FAR, MUM, GRAN, STILL, CW, ACW, DEAF, DEFAULTS, D, FLAT, params, idx, place, dist, who, path, wrap, owner, lookedAt,
+    modalities, outcomeIndex, outcome, transition, predict, likelihood, ambiguity, modalityLikelihood, look, marginals, broadcast, hear, heardLikelihood, world, replayWorld, run, pooled, delayed, game, replay,
+    sureOf, whoOf, firstSure, phrase, speakers, zero, addRun, score, rates, find, clearCase, rng: AIF.rng, AIF };
 })();
 if (typeof window !== 'undefined') window.HIDE = HIDE;
 if (typeof module !== 'undefined') module.exports = HIDE;
@@ -691,7 +822,7 @@ if (typeof module !== 'undefined') module.exports = HIDE;
   const ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
   const put = (id, s) => { const e = typeof id === 'string' ? $(id) : id; if (e.textContent !== s) e.textContent = s; };
-  const num = (v, d) => v.toFixed(d).replace('-', '−');
+  const num = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace('-', '−');
   const in100 = x => (x > 0.995 ? 'over 99' : x < 0.005 ? 'under 1' : String(Math.round(x * 100))) + ' in 100';
   const short = x => (x > 0.995 ? '>99' : x < 0.005 ? '<1' : String(Math.round(x * 100))) + ' in 100';
   const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
@@ -701,25 +832,28 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     { name: 'Gold', glow: [240, 196, 96], jumper: [196, 146, 44], hair: [26, 22, 22] },
     { name: 'Violet', glow: [200, 164, 244], jumper: [128, 98, 180], hair: [96, 52, 30] }];
   const SKIN = [214, 170, 140], COAT = [226, 220, 206], WARM = [255, 196, 120];
-  const hour = p => (p + 3) % 12 + 1;                       // place p ↔ hour on the clock face: Blue owns 4 to 7
-  const oclock = p => hour(p) + ' o’clock';
-  const ang = p => hour(p) * 30 * RAD;                      // clock angle of place p (may be fractional)
-  const R = { kid: 0.5, in: 2.3, band: 0.52, gap: 0.16, mum: 4.95, num: 5.72, wedge0: 1.05, wedge1: 5.35 };
+  const NP = M.NP, SEG = 40 * RAD;
+  const GRAN_COAT = [156, 172, 160], GRAN_HAIR = [206, 204, 198], MUM_HAIR = [70, 48, 34];
+  const ang = p => (165 + (p - 1) * 40) * RAD;              // angle of place p on the grass, clockwise from the far side (p may be fractional)
+  const placeName = p => 'place ' + (M.wrap(p) + 1);
+  const R = { kid: 0.5, in: 2.3, band: 0.4, gap: 0.1, close: 4.4, far: 5.55, num: 6.25, wedge0: 1.05, wedge1: 5.95 };
+  const RING1 = R.in + 3 * R.band + 2 * R.gap;
   const STEP = 1.15, REVEAL = 0.58;                         // seconds per step; the part of a step after which beliefs update
+  const WHO = ['Mum', 'Gran'], GAZE = ['left', 'straight ahead', 'right'], PATH = ['standing still', 'walking clockwise', 'walking anticlockwise'];
 
   /* ── state ── */
-  let P = M.params(), gi = 0, G = null, whisper = false, follow = 0, t = 1, u = 1, endWait = 0;
+  let P = M.params(), gi = 0, G = null, whisper = false, follow = 0, t = 1, u = 1, endWait = 0, phase = null;   // phase: which pass of the replay is on stage
   let playing = !reduce, visible = true, onScreen = true, wall = 0, animUntil = 0, shown = -1, mark1 = null;
   let done = null, LONG = null, longJob = 0;
-  const disp = [0, 1, 2].map(() => new Array(12).fill(1 / 12)), gazeD = [0.5, 0.5, 0.5], sightD = [0, 0, 0], coverD = [0, 0, 0];
-  let cwD = 0.5, mumA = 0, mumFace = 1, walk = 0, pulse = 0;
+  const disp = [0, 1, 2].map(() => new Array(NP).fill(1 / NP)), gazeD = [1, 1, 1], sightD = [0, 0, 0], coverD = [0, 0, 0], whoD = [0.5, 0.5, 0.5], sayD = [0, 0, 0], sayText = ['', '', ''];
+  let pathD = 0, mumA = 0, mumR = R.far, mumFace = 1, granD = 0, walk = 0;
   const run = () => whisper ? G.whisper : G.alone, other = () => whisper ? G.alone : G.whisper;
   const shownIndex = () => clamp(u >= REVEAL ? t : t - 1, 0, G.alone.length - 1);
 
   /* ── camera: a pinhole above and in front of the meadow ── */
   let W = 1280, H = 800, K = 1, U = 1, tall = false, cam = null, bg = null;
   function setCamera() {
-    const c = tall ? { h: 21.2, d: 21.0, tz: 0.2, fl: 2250, cx: 450, cy: 428 } : { h: 19.3, d: 22.7, tz: 0.3, fl: 2100, cx: 640, cy: 348 };
+    const c = tall ? { h: 21.2, d: 21.0, tz: 0.2, fl: 1940, cx: 450, cy: 438 } : { h: 19.3, d: 22.7, tz: 0.3, fl: 1960, cx: 640, cy: 352 };
     const L = Math.hypot(c.h, c.d + c.tz); c.fy = -c.h / L; c.fz = (c.d + c.tz) / L; cam = c;
   }
   function pr(x, y, z) { const dy = y - cam.h, dz = z + cam.d, zc = dy * cam.fy + dz * cam.fz, yc = dy * cam.fz - dz * cam.fy, s = cam.fl / zc; return [cam.cx + x * s, cam.cy - yc * s, s]; }
@@ -754,7 +888,7 @@ if (typeof module !== 'undefined') module.exports = HIDE;
       const pg = g.createRadialGradient(x, y, 0, x, y, r); pg.addColorStop(0, dark ? 'rgba(4,10,8,.26)' : 'rgba(74,104,84,.13)'); pg.addColorStop(1, 'rgba(0,0,0,0)');
       g.save(); g.translate(0, y * 0.6); g.scale(1, 0.4); g.fillStyle = pg; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
     }
-    arcPath(g, R.mum - 0.36, R.mum + 0.36, 0, TAU); g.fillStyle = 'rgba(3,8,6,.3)'; g.fill();          // the track she has trodden
+    for (const rt of [R.close, R.far]) { arcPath(g, rt - 0.3, rt + 0.3, 0, TAU); g.fillStyle = 'rgba(3,8,6,.3)'; g.fill(); }   // the two trodden tracks: near and far
     { const c = pr(0, 0, 0), pg = g.createRadialGradient(0, 0, 0, 0, 0, 1.45 * c[2]); pg.addColorStop(0, 'rgba(3,8,6,.5)'); pg.addColorStop(1, 'rgba(3,8,6,0)');
       g.save(); g.translate(c[0], c[1]); g.scale(1, -cam.fy); g.fillStyle = pg; g.fillRect(-200, -200, 400, 400); g.restore(); }
     blades = []; front = [];
@@ -762,13 +896,13 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     for (let i = 0; i < n; i++) {
       const sx = rr(-20, W + 20), sy = rr(-10, H + 40), q = ground(sx, sy); if (!q) continue;
       const s = cam.fl / (-cam.h * cam.fy + (q[1] + cam.d) * cam.fz), r = Math.hypot(q[0], q[1]);
-      const trodden = Math.abs(r - R.mum) < 0.34 ? 0.5 : r < 1.0 ? 0.42 : 1, seed = rnd() < 0.07;
+      const trodden = Math.abs(r - R.close) < 0.28 || Math.abs(r - R.far) < 0.28 ? 0.5 : r < 1.0 ? 0.42 : 1, seed = rnd() < 0.07;
       const far = clamp((q[2] - 27) / 14, 0, 1), v = rr(0.72, 1.18), hm = rr(0.26, 0.62) * (seed ? 1.25 : 1) * trodden;
       let c = seed ? [150 * v, 146 * v, 104 * v] : [46 * v + rr(-8, 10), 82 * v + rr(-10, 12), 58 * v + rr(-8, 8)];
       c = [lerp(c[0], 58, far * 0.8) | 0, lerp(c[1], 84, far * 0.8) | 0, lerp(c[2], 92, far * 0.8) | 0];
       const b = { x: sx, y: sy, h: hm * s * cam.fz, l: rr(-0.16, 0.16) * s, w: Math.max(0.7, rr(0.014, 0.026) * s), c: 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')', gx: q[0], gz: q[1], r };
       blades.push(b);
-      if (r < 1.5 || Math.abs(r - R.mum) < 1.0) front.push(b);
+      if (r < 1.5 || (r > R.close - 1 && r < R.far + 1)) front.push(b);
     }
     blades.sort((a, b) => a.y - b.y); front.sort((a, b) => a.y - b.y);
     for (const b of blades) blade(g, b, 1);
@@ -779,10 +913,10 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     for (let j = 0; j < 3; j++) { const r0 = R.in + j * (R.band + R.gap);                             // one track for each child, in its colour
       g.globalCompositeOperation = 'screen'; arcPath(g, r0, r0 + R.band, 0, TAU); g.fillStyle = rgba(KIDS[j].glow, 0.085); g.fill('evenodd'); g.globalCompositeOperation = 'source-over';
       g.strokeStyle = rgba(KIDS[j].glow, 0.34); ringPath(g, r0); g.stroke(); ringPath(g, r0 + R.band); g.stroke(); }
-    for (let h = 0; h < 12; h++) { const a = (h + 0.5) * 30 * RAD, edge = h % 4 === 3, a0 = polar(edge ? R.wedge0 : R.in - 0.08, a), a1 = polar(edge ? R.wedge1 + 0.2 : R.in + 3 * R.band + 2 * R.gap + 0.08, a);
+    for (let p = 0; p < NP; p++) { const a = ang(p + 0.5), edge = p % 3 === 2, a0 = polar(edge ? R.wedge0 : R.in - 0.08, a), a1 = polar(edge ? R.wedge1 : R.far + 0.3, a);
       g.strokeStyle = edge ? 'rgba(241,238,233,.26)' : 'rgba(241,238,233,.12)'; g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke(); }
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    for (let h = 1; h <= 12; h++) { const q = polar(R.num, h * 30 * RAD); g.font = '500 ' + (12.5 * U) + 'px ' + SANS; g.fillStyle = 'rgba(241,238,233,.6)'; g.fillText(String(h), q[0], q[1]); }
+    for (let p = 0; p < NP; p++) { const q = polar(R.num, ang(p)); g.font = '600 ' + (13.5 * U) + 'px ' + SANS; g.fillStyle = 'rgba(241,238,233,.72)'; g.fillText(String(p + 1), q[0], q[1]); }
   }
   function layout() {
     const cssW = stageEl.clientWidth || 800, wasTall = tall; tall = cssW < 560; W = tall ? 900 : 1280; H = tall ? 960 : 800;
@@ -815,8 +949,8 @@ if (typeof module !== 'undefined') module.exports = HIDE;
   }
 
   /* ── the figures ── */
-  const kidAngle = j => (5.5 + 4 * j) * 30 * RAD;            // the middle of each child's four places
-  const kidLook = j => kidAngle(j) + (gazeD[j] - 0.5) * 60 * RAD;
+  const kidAngle = j => ang(M.CENTRE[j]);                     // the middle of each child's three places
+  const kidLook = j => kidAngle(j) + (gazeD[j] - 1) * SEG;
   function kidPos(j) { const a = kidAngle(j); return [R.kid * Math.sin(a), R.kid * Math.cos(a)]; }
   function drawKid(j, mum) {
     const k = KIDS[j], p = kidPos(j), a = kidAngle(j), la = kidLook(j), fx = Math.sin(la), fz = Math.cos(la), bx = Math.sin(a), bz = Math.cos(a);
@@ -832,17 +966,17 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     return hq;
   }
   function drawMum(m, flick) {
-    const a = mumA, tx = Math.cos(a) * mumFace, tz = -Math.sin(a) * mumFace, bob = Math.sin(walk * TAU) * 0.022, sway = Math.sin(walk * TAU * 0.5) * 0.02;
+    const a = mumA, coat = [0, 1, 2].map(i => lerp(COAT[i], GRAN_COAT[i], granD)), hair = [0, 1, 2].map(i => lerp(MUM_HAIR[i], GRAN_HAIR[i], granD)), tallness = 1 - 0.07 * granD, tx = Math.cos(a) * mumFace, tz = -Math.sin(a) * mumFace, bob = Math.sin(walk * TAU) * 0.022, sway = Math.sin(walk * TAU * 0.5) * 0.02;
     const f = pr(m[0], 0, m[1]), s = f[2], lant = [m[0] + tx * 0.5, m[1] + tz * 0.5], lq = pr(lant[0], 0.82 + bob * 0.5, lant[1]);
     ctx.fillStyle = 'rgba(2,6,5,.5)'; ctx.beginPath(); ctx.ellipse(f[0], f[1] + 0.02 * s, 0.33 * s, 0.15 * s, 0, 0, TAU); ctx.fill();
-    const hem = pr(m[0] - tx * sway, 0.1, m[1] - tz * sway), sh = pr(m[0] + tx * 0.03, 1.36 + bob, m[1] + tz * 0.03), side = lq[0] >= f[0] ? 1 : -1;
+    const hem = pr(m[0] - tx * sway, 0.1, m[1] - tz * sway), sh = pr(m[0] + tx * 0.03, 1.36 * tallness + bob, m[1] + tz * 0.03), side = lq[0] >= f[0] ? 1 : -1;
     const cg = ctx.createLinearGradient(hem[0] - side * 0.27 * s, 0, hem[0] + side * 0.27 * s, 0);
-    cg.addColorStop(0, rgba(tone(COAT, 0.4), 1)); cg.addColorStop(0.6, rgba(tone(COAT, 0.74), 1)); cg.addColorStop(1, rgba([246, 226, 190], 1));
+    cg.addColorStop(0, rgba(tone(coat, 0.4), 1)); cg.addColorStop(0.6, rgba(tone(coat, 0.74), 1)); cg.addColorStop(1, rgba(tone(coat, 1.08), 1));
     ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(hem[0] - 0.27 * s, hem[1]); ctx.quadraticCurveTo(hem[0], hem[1] + 0.12 * s, hem[0] + 0.27 * s, hem[1]);
     ctx.lineTo(sh[0] + 0.2 * s, sh[1] + 0.05 * s); ctx.quadraticCurveTo(sh[0] + 0.19 * s, sh[1] - 0.1 * s, sh[0], sh[1] - 0.11 * s); ctx.quadraticCurveTo(sh[0] - 0.19 * s, sh[1] - 0.1 * s, sh[0] - 0.2 * s, sh[1] + 0.05 * s); ctx.closePath(); ctx.fill();
-    const el = pr(m[0] + tx * 0.2, 1.02 + bob, m[1] + tz * 0.2), hand = [lq[0], lq[1] - 0.2 * s];
-    ctx.lineCap = 'round'; ctx.strokeStyle = rgba(tone(COAT, 0.66), 1); ctx.lineWidth = 0.1 * s; ctx.beginPath(); ctx.moveTo(sh[0] + side * 0.13 * s, sh[1] + 0.06 * s); ctx.lineTo(el[0], el[1]); ctx.lineTo(hand[0], hand[1]); ctx.stroke();
-    const hq = pr(m[0] + tx * 0.05, 1.55 + bob, m[1] + tz * 0.05); head(hq[0], hq[1], 0.118 * hq[2], tx, tz, [70, 48, 34], side * 0.7, 0.3, 0.8, 0);
+    const el = pr(m[0] + tx * 0.2, 1.02 * tallness + bob, m[1] + tz * 0.2), hand = [lq[0], lq[1] - 0.2 * s];
+    ctx.lineCap = 'round'; ctx.strokeStyle = rgba(tone(coat, 0.66), 1); ctx.lineWidth = 0.1 * s; ctx.beginPath(); ctx.moveTo(sh[0] + side * 0.13 * s, sh[1] + 0.06 * s); ctx.lineTo(el[0], el[1]); ctx.lineTo(hand[0], hand[1]); ctx.stroke();
+    const hq = pr(m[0] + tx * 0.05, 1.55 * tallness + bob, m[1] + tz * 0.05); head(hq[0], hq[1], 0.118 * hq[2], tx, tz, hair, side * 0.7, 0.3, 0.8, 0);
     ctx.strokeStyle = 'rgba(20,18,14,.9)'; ctx.lineWidth = 0.014 * s; ctx.beginPath(); ctx.arc(lq[0], lq[1] - 0.12 * s, 0.07 * s, Math.PI, TAU); ctx.stroke();
     ctx.fillStyle = 'rgba(24,20,14,.95)'; ctx.fillRect(lq[0] - 0.065 * s, lq[1] - 0.125 * s, 0.13 * s, 0.03 * s); ctx.fillRect(lq[0] - 0.065 * s, lq[1] + 0.09 * s, 0.13 * s, 0.03 * s);
     ctx.fillStyle = 'rgba(255,238,188,1)'; ctx.fillRect(lq[0] - 0.05 * s, lq[1] - 0.095 * s, 0.1 * s, 0.185 * s);
@@ -850,38 +984,65 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     bl.addColorStop(0, rgba([255, 214, 150], 0.62 * flick)); bl.addColorStop(0.25, rgba([255, 190, 120], 0.2 * flick)); bl.addColorStop(1, 'rgba(255,180,110,0)');
     ctx.fillStyle = bl; ctx.fillRect(lq[0] - s, lq[1] - s, 2 * s, 2 * s); ctx.globalCompositeOperation = 'source-over';
     tufts(f[0] - 0.75 * s, f[0] + 0.75 * s, f[1] + 0.03 * s, f[1] + 0.4 * s, 0.85);
-    label('Mum', hq[0], hq[1] - 0.3 * s - 6 * U, [246, 240, 228], 0.9, 12.5);
+    label(WHO[M.who(run()[t].s)], hq[0], hq[1] - 0.3 * s - 6 * U, [246, 240, 228], 0.95, 13);
+    return hq;
   }
 
   /* ── one frame ── */
   const fireflies = Array.from({ length: 16 }, (_, i) => { const r = M.rng(99 + i); return { x: r() * 16 - 8, z: r() * 16 - 6, y: 0.5 + r() * 0.9, p: r() * TAU, f: 0.25 + r() * 0.4 }; });
+  /* a speech bubble for a whispering child: fixed places on the stage, with a tail to the child's head */
+  function wrapTwo(text) {                                    // split at the comma or space nearest the middle
+    if (!tall || text.length < 20) return [text]; let best = -1;
+    for (let i = 0; i < text.length; i++) if (text[i] === ' ' && (best < 0 || Math.abs(i - text.length / 2) < Math.abs(best - text.length / 2))) best = i;
+    return best < 0 ? [text] : [text.slice(0, best), text.slice(best + 1)];
+  }
+  function bubble(j, text, headPt, al) {
+    const slot = tall ? [[0.7, 0.8], [0.25, 0.085], [0.75, 0.085]][j] : [[0.79, 0.81], [0.15, 0.25], [0.86, 0.085]][j];
+    const lines = wrapTwo(text), fs = 13 * U, lh = fs * 1.3; ctx.font = '600 ' + fs + 'px ' + SANS;
+    const tw = Math.max(...lines.map(x => ctx.measureText(x).width)), bw = tw + 22 * U, bh = lines.length * lh + 13 * U;
+    const cx = clamp(slot[0] * W, bw / 2 + 8 * U, W - bw / 2 - 8 * U), cy = slot[1] * H, x0 = cx - bw / 2, y0 = cy - bh / 2, rad = 8 * U;
+    const dx = headPt[0] - cx, dy = headPt[1] - cy, dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl, tip = [headPt[0] - dx / dl * 16 * U, headPt[1] - dy / dl * 16 * U];
+    ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = 'rgba(247,243,234,.95)'; ctx.strokeStyle = rgba(KIDS[j].jumper, 1); ctx.lineWidth = 1.6 * U; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + nx * 7 * U, cy + ny * 7 * U); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(cx - nx * 7 * U, cy - ny * 7 * U); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0 + rad, y0); ctx.arcTo(x0 + bw, y0, x0 + bw, y0 + bh, rad); ctx.arcTo(x0 + bw, y0 + bh, x0, y0 + bh, rad); ctx.arcTo(x0, y0 + bh, x0, y0, rad); ctx.arcTo(x0, y0, x0 + bw, y0, rad); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#17150f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((ln, i) => ctx.fillText(ln, cx, cy + (i - (lines.length - 1) / 2) * lh + 0.5 * U));
+    ctx.restore();
+  }
+  /* the small tag under a child's name: who it thinks the walker is */
+  const whoWord = x => x >= 0.9 ? 'Mum' : x <= 0.1 ? 'Gran' : 'who?';
+  function whoTag(j, x, y, al) {
+    const text = whoWord(whoD[j]), known = text !== 'who?', fs = 11.5 * U; ctx.font = '600 ' + fs + 'px ' + SANS; const tw = ctx.measureText(text).width, bw = tw + 12 * U, bh = fs + 7 * U;
+    ctx.fillStyle = known ? rgba(KIDS[j].glow, 0.92 * al) : 'rgba(8,14,12,' + 0.6 * al + ')'; ctx.strokeStyle = rgba(KIDS[j].glow, 0.85 * al); ctx.lineWidth = 1 * U;
+    ctx.beginPath(); ctx.rect(x - bw / 2, y - bh / 2, bw, bh); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = known ? 'rgba(14,16,14,' + al + ')' : rgba(KIDS[j].glow, al); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + 0.5 * U);
+  }
+
   function draw() {
     const r = run(), cur = r[t], flick = 1 + 0.05 * Math.sin(wall * 9.1) + 0.035 * Math.sin(wall * 23.7);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0); ctx.setTransform(K, 0, 0, K, 0, 0);
-    const m = [R.mum * Math.sin(mumA), R.mum * Math.cos(mumA)], c0 = pr(0, 0, 0), ky = -cam.fy;
-    /* what each child can see: its third of the meadow, and brighter where it is looking */
+    const m = [mumR * Math.sin(mumA), mumR * Math.cos(mumA)], c0 = pr(0, 0, 0), ky = -cam.fy;
+    /* what each child can see: its three places dimly, the three it has in view now more brightly, the one it looks at most */
     ctx.globalCompositeOperation = 'screen';
-    for (let j = 0; j < 3; j++) { const k = KIDS[j], a0 = (3.5 + 4 * j) * 30 * RAD, open = 1 - coverD[j], la = kidLook(j);
+    for (let j = 0; j < 3; j++) { const k = KIDS[j], ka = kidAngle(j), open = 1 - coverD[j], la = kidLook(j);
       const fill = (aa, ab, al) => { arcPath(ctx, R.wedge0, R.wedge1, aa, ab); ctx.save(); ctx.translate(c0[0], c0[1]); ctx.scale(1, ky);
         const g = ctx.createRadialGradient(0, 0, R.wedge0 * c0[2], 0, 0, R.wedge1 * c0[2] * 1.12); g.addColorStop(0, rgba(k.glow, al)); g.addColorStop(0.75, rgba(k.glow, al * 0.72)); g.addColorStop(1, rgba(k.glow, 0)); ctx.fillStyle = g; ctx.fill(); ctx.restore(); };
-      fill(a0 + 0.012, a0 + 120 * RAD - 0.012, (j === follow ? 0.13 : 0.095) * (0.25 + 0.75 * open));
-      for (const [wd, al] of [[31, 0.09], [26, 0.08], [20, 0.07]]) fill(Math.max(a0, la - wd * RAD), Math.min(a0 + 120 * RAD, la + wd * RAD), al * open);
+      fill(ka - 1.5 * SEG + 0.012, ka + 1.5 * SEG - 0.012, (j === follow ? 0.1 : 0.07) * (0.25 + 0.75 * open));
+      fill(la - 1.5 * SEG + 0.012, la + 1.5 * SEG - 0.012, 0.085 * open);
+      fill(la - 0.5 * SEG + 0.012, la + 0.5 * SEG - 0.012, 0.12 * open);
     }
     /* the three belief rings */
     for (let j = 0; j < 3; j++) { const k = KIDS[j], r0 = R.in + j * (R.band + R.gap), r1 = r0 + R.band;
-      for (let p = 0; p < 12; p++) { const x = disp[j][p], al = 0.02 + 0.93 * Math.pow(x, 0.72), a = ang(p);
-        arcPath(ctx, r0, r1, a - 14.2 * RAD, a + 14.2 * RAD);
+      for (let p = 0; p < NP; p++) { const x = disp[j][p], al = 0.02 + 0.94 * Math.pow(x, 0.6), a = ang(p);
+        arcPath(ctx, r0, r1, a - 19 * RAD, a + 19 * RAD);
         if (x > 0.45) { ctx.shadowColor = rgba(k.glow, 0.9 * x); ctx.shadowBlur = 16 * K * U; }
         ctx.fillStyle = rgba(k.glow, al); ctx.fill(); ctx.shadowBlur = 0; } }
     ctx.globalCompositeOperation = 'source-over';
     { const k = KIDS[follow], r0 = R.in + follow * (R.band + R.gap); ctx.lineWidth = 1.5 * U; ctx.strokeStyle = rgba(k.glow, 0.7); ringPath(ctx, r0 - 0.03); ctx.stroke(); ringPath(ctx, r0 + R.band + 0.03); ctx.stroke();
-      /* which way the followed child thinks she is walking: chevrons beside the brightest place on its ring */
-      const sure = Math.abs(cwD * 2 - 1); if (sure > 0.3) { let best = 0; for (let p = 1; p < 12; p++) if (disp[follow][p] > disp[follow][best]) best = p;
-        const sgn = cwD > 0.5 ? 1 : -1, rm = r0 + R.band / 2; ctx.strokeStyle = rgba([255, 255, 255], 0.2 + 0.7 * sure); ctx.lineWidth = 1.8 * U; ctx.lineJoin = 'round';
-        for (const off of [19, 25]) { const a = ang(best) + sgn * off * RAD, tip = polar(rm, a + sgn * 3.2 * RAD), b1 = polar(rm - 0.17, a), b2 = polar(rm + 0.17, a); ctx.beginPath(); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke(); } } }
-    /* a whisper: the sighting runs across all three rings */
-    if (whisper && pulse > 0.01) for (let j = 0; j < 3; j++) if (cur.o[j] !== M.NOTHING) { const a = ang(4 * j + cur.o[j]), q0 = polar(R.in - 0.05, a), q1 = polar(R.in + 3 * R.band + 2 * R.gap + 0.05, a);
-      ctx.strokeStyle = rgba([255, 255, 255], 0.75 * pulse); ctx.lineWidth = 2.2 * U; ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.stroke(); }
+      /* which way the followed child thinks the walker is going: chevrons beside the brightest place on its ring */
+      const sure = Math.abs(pathD); if (sure > 0.3) { let best = 0; for (let p = 1; p < NP; p++) if (disp[follow][p] > disp[follow][best]) best = p;
+        const sgn = pathD > 0 ? 1 : -1, rm = r0 + R.band / 2; ctx.strokeStyle = rgba([255, 255, 255], 0.2 + 0.7 * sure); ctx.lineWidth = 1.8 * U; ctx.lineJoin = 'round';
+        for (const off of [24, 30]) { const a = ang(best) + sgn * off * RAD, tip = polar(rm, a + sgn * 3.2 * RAD), b1 = polar(rm - 0.14, a), b2 = polar(rm + 0.14, a); ctx.beginPath(); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke(); } } }
     /* lantern light on the grass */
     { const lx = m[0] + Math.cos(mumA) * mumFace * 0.5, lz = m[1] - Math.sin(mumA) * mumFace * 0.5, q = pr(lx, 0, lz), rad = 3.1 * q[2];
       ctx.globalCompositeOperation = 'lighter'; ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1, ky * 1.05);
@@ -891,92 +1052,131 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     const order = [0, 1, 2].sort((a, b) => kidPos(b)[1] - kidPos(a)[1]), heads = [];
     if (m[1] > 0) drawMum(m, flick);
     for (const j of order) heads[j] = drawKid(j, m);
-    /* a line of sight when a child sees her, to the place where it thinks it saw her */
-    for (let j = 0; j < 3; j++) if (sightD[j] > 0.02 && cur.o[j] !== M.NOTHING) { const q = polar(R.mum - 0.5, ang(4 * j + cur.o[j]), 0.9);
-      ctx.strokeStyle = rgba(KIDS[j].glow, 0.75 * sightD[j]); ctx.lineWidth = 1.4 * U; ctx.setLineDash([5 * U, 5 * U]); ctx.beginPath(); ctx.moveTo(heads[j][0], heads[j][1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.setLineDash([]); }
+    /* a line of sight when a child sees the walker: solid when it is looking straight at it, dashed from the corner of its eye */
+    for (let j = 0; j < 3; j++) if (sightD[j] > 0.02 && cur.o[j] !== M.NOTHING) { const q = pr(m[0], 0.95, m[1]), sharp = M.OUT[cur.o[j]][0] !== 3;
+      ctx.strokeStyle = rgba(KIDS[j].glow, (sharp ? 0.9 : 0.7) * sightD[j]); ctx.lineWidth = (sharp ? 1.8 : 1.3) * U; ctx.setLineDash(sharp ? [] : [5 * U, 5 * U]); ctx.beginPath(); ctx.moveTo(heads[j][0], heads[j][1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.setLineDash([]); }
     if (m[1] <= 0) drawMum(m, flick);
-    for (let j = 0; j < 3; j++) { const q = polar(1.66, kidAngle(j)); label(KIDS[j].name + (P.covered[j] ? ', eyes covered' : ''), q[0], q[1], KIDS[j].glow, j === follow ? 1 : 0.8, 12.5, j === follow ? 700 : 600);
-      if (j === follow) { const wd = (KIDS[j].name.length * 4 + (P.covered[j] ? 46 : 0)) * U; ctx.strokeStyle = rgba(KIDS[j].glow, 0.9); ctx.lineWidth = 1.2 * U; ctx.beginPath(); ctx.moveTo(q[0] - wd, q[1] + 10 * U); ctx.lineTo(q[0] + wd, q[1] + 10 * U); ctx.stroke(); } }
+    for (let j = 0; j < 3; j++) { const q = polar(1.6, kidAngle(j)), dy = q[1] < c0[1] ? -9 * U : 0; label(KIDS[j].name + (P.covered[j] ? ', eyes covered' : ''), q[0], q[1] + dy, KIDS[j].glow, j === follow ? 1 : 0.85, 12.5, j === follow ? 700 : 600);
+      whoTag(j, q[0], q[1] + dy + 19 * U, j === follow ? 1 : 0.9); }
     ctx.globalCompositeOperation = 'lighter';
     for (const f of fireflies) { const q = pr(f.x + Math.sin(wall * f.f + f.p) * 0.7, f.y + Math.sin(wall * f.f * 1.7 + f.p) * 0.25, f.z + Math.cos(wall * f.f * 0.8 + f.p) * 0.7), on = Math.max(0, Math.sin(wall * f.f * 2.3 + f.p * 3));
       if (on < 0.05) continue; const rr = 0.09 * q[2], g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr); g.addColorStop(0, 'rgba(226,246,150,' + 0.8 * on + ')'); g.addColorStop(0.3, 'rgba(190,230,110,' + 0.22 * on + ')'); g.addColorStop(1, 'rgba(190,230,110,0)'); ctx.fillStyle = g; ctx.fillRect(q[0] - rr, q[1] - rr, 2 * rr, 2 * rr); }
     ctx.globalCompositeOperation = 'source-over';
     const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.42, W / 2, H * 0.52, H * (tall ? 0.78 : 0.98)); vg.addColorStop(0, 'rgba(4,8,10,0)'); vg.addColorStop(1, 'rgba(4,8,10,.62)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    for (let j = 0; j < 3; j++) if (sayD[j] > 0.03 && sayText[j]) bubble(j, sayText[j], heads[j], sayD[j]);
   }
 
   /* ── from the model's records to what is on the stage ── */
-  function mumTarget() {                                      // her clock angle, moving between the last step and this one
-    const r = run(), a1 = ang(M.pos(r[t].s)); if (t === 0) return a1; let a0 = ang(M.pos(r[t - 1].s)), d = a1 - a0; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
-    return a0 + d * ease(u / 0.9);
+  function mumTarget() {                                      // angle and distance, moving between the last step and this one
+    const r = run(), a1 = ang(M.place(r[t].s)), r1 = M.dist(r[t].s) === M.CLOSE ? R.close : R.far; if (t === 0) return [a1, r1];
+    let a0 = ang(M.place(r[t - 1].s)), d = a1 - a0; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+    const e = ease(u / 0.9); return [a0 + d * e, lerp(M.dist(r[t - 1].s) === M.CLOSE ? R.close : R.far, r1, e)];
   }
+  const speaking = () => whisper ? M.speakers(run(), t) : [];
   function settle(dt, snap) {
-    const r = run(), cur = r[t], bel = r[shownIndex()], k = snap ? 1 : 1 - Math.exp(-dt * 9), kg = snap ? 1 : 1 - Math.exp(-dt * 7);
-    for (let j = 0; j < 3; j++) { const b = M.bearings(bel.q[j]); for (let p = 0; p < 12; p++) disp[j][p] += (b[p] - disp[j][p]) * k;
+    const r = run(), cur = r[t], bel = r[shownIndex()], k = snap ? 1 : 1 - Math.exp(-dt * 9), kg = snap ? 1 : 1 - Math.exp(-dt * 7), sp = speaking();
+    for (let j = 0; j < 3; j++) { const b = M.marginals(bel.q[j]); for (let p = 0; p < NP; p++) disp[j][p] += (b.place[p] - disp[j][p]) * k;
+      whoD[j] += (b.who[M.MUM] - whoD[j]) * k; if (j === follow) pathD += (b.path[M.CW] - b.path[M.ACW] - pathD) * k;
       gazeD[j] += (cur.gaze[j] - gazeD[j]) * kg; coverD[j] += ((P.covered[j] ? 1 : 0) - coverD[j]) * kg;
+      const s = sp.find(x => x.j === j); if (s) sayText[j] = s.say.text; sayD[j] += ((s ? 1 : 0) - sayD[j]) * (snap ? 1 : 1 - Math.exp(-dt * 10));
       sightD[j] += ((u >= REVEAL * 0.8 && cur.o[j] !== M.NOTHING ? 1 : 0) - sightD[j]) * (snap ? 1 : 1 - Math.exp(-dt * 12)); }
-    cwD += (M.clockwise(bel.q[follow]) - cwD) * k;
-    const a = mumTarget(), moving = Math.abs(a - mumA) > 1e-4; mumA = a; if (moving && !snap) walk += dt * 1.7;
-    mumFace += ((M.dir(cur.s) === 0 ? 1 : -1) - mumFace) * (snap ? 1 : 1 - Math.exp(-dt * 6));
-    pulse = u >= REVEAL ? clamp(1 - (u - REVEAL) / (1 - REVEAL), 0, 1) * (playing || animUntil > wall ? 1 : 0.6) : 0;
+    const a = mumTarget(), moving = Math.abs(a[0] - mumA) > 1e-4; mumA = a[0]; mumR = a[1]; if (moving && !snap) walk += dt * 1.7;
+    const pth = M.path(cur.s); if (pth !== M.STILL) mumFace += ((pth === M.CW ? 1 : -1) - mumFace) * (snap ? 1 : 1 - Math.exp(-dt * 6));
+    granD += ((M.who(cur.s) === M.GRAN ? 1 : 0) - granD) * (snap ? 1 : 1 - Math.exp(-dt * 8));
   }
 
   /* ── words and read-outs ── */
-  const pair = (j, g) => { const p = 4 * j + 2 * g; return hour(p) + ' and ' + oclock(p + 1); };
-  const dirWord = s => M.dir(s) === 0 ? 'clockwise' : 'anticlockwise';
-  function best(q) { const b = M.bearings(q); let i = 0; for (let p = 1; p < 12; p++) if (b[p] > b[i]) i = p; return i; }
-  function sentence(j, rec, mode) {
-    const k = KIDS[j], truth = M.pos(rec.s), sure = M.sureOf(rec, j), cw = M.clockwise(rec.q[j]), out = [];
+  const distWord = d => d === M.CLOSE ? 'close' : 'far off';
+  const truthWords = s => WHO[M.who(s)] + ' is at ' + placeName(M.place(s)) + ', ' + distWord(M.dist(s)) + ', ' + PATH[M.path(s)];
+  function best(q) { const b = M.marginals(q).place; let i = 0; for (let p = 1; p < NP; p++) if (b[p] > b[i]) i = p; return i; }
+  function seeWords(j, rec) {
+    const g = M.lookedAt(j, rec.gaze[j]), o = M.OUT[rec.o[j]];
+    if (rec.o[j] === M.NOTHING) return 'It sees nothing at places ' + (M.wrap(g - 1) + 1) + ', ' + (g + 1) + ' and ' + (M.wrap(g + 1) + 1) + '.';
+    if (o[0] === 0 || o[0] === 1) return 'It sees ' + WHO[o[0]] + ', close, at ' + placeName(g) + '.';
+    if (o[0] === 2) return 'It sees someone far off at ' + placeName(g) + ', too far to tell who.';
+    const left = o[1] !== 2, c = left ? o[1] : o[3];
+    return 'Out of the corner of its eye it sees someone ' + (c === 0 ? 'close' : 'far off') + ' at ' + placeName(g + (left ? -1 : 1)) + '. From the side it cannot tell who.';
+  }
+  function sentence(j, rec, mode, r) {
+    const k = KIDS[j], truth = M.place(rec.s), sure = M.sureOf(rec, j), mg = M.marginals(rec.q[j]), out = [];
     if (P.covered[j]) out.push(k.name + '’s eyes are covered, so it sees nothing.');
-    else { out.push(k.name + ' is watching ' + pair(j, rec.gaze[j]) + '.'); out.push(rec.o[j] === M.NOTHING ? (M.owner(truth) === j ? 'Mum is in its part of the meadow, but it does not see her.' : 'It sees nothing.') : 'It sees Mum at about ' + oclock(4 * j + rec.o[j]) + '.'); }
-    if (mode === 'alone') out.push('Whispering is off, so it has heard nothing.');
-    else { const seers = [0, 1, 2].filter(c => c !== j && rec.o[c] !== M.NOTHING);
-      out.push(seers.length ? seers.map(c => KIDS[c].name + ' whispers that it sees her at about ' + oclock(4 * c + rec.o[c]) + '.').join(' ') : 'The other two whisper that they see nothing, which rules some places out.'); }
+    else { out.push(k.name + ' is looking ' + GAZE[rec.gaze[j]] + ', at ' + placeName(M.lookedAt(j, rec.gaze[j])) + '.'); out.push(seeWords(j, rec)); }
+    if (mode === 'alone') out.push('Whispering is off, so it hears nothing.');
+    else if (rec.t === 0) out.push('It is the first step, so nobody has anything to say yet.');
+    else { const said = [0, 1, 2].filter(c => c !== j).map(c => ({ c, say: M.phrase(rec.casts[c]) })).filter(x => x.say);
+      out.push(said.length ? said.map(x => KIDS[x.c].name + ' whispers: “' + x.say.text + '”.').join(' ') : 'The other two have nothing definite to say.'); }
     const g = best(rec.q[j]);
-    out.push(k.name + ' puts ' + in100(sure) + ' on the place where Mum really is, ' + oclock(truth) + '.' + (g !== truth ? ' Its best guess is ' + oclock(g) + '.' : ''));
-    out.push(Math.abs(cw - 0.5) < 0.2 ? 'It cannot tell which way she is walking.' : 'It thinks she is walking ' + (cw > 0.5 ? 'clockwise' : 'anticlockwise') + ' (' + in100(Math.max(cw, 1 - cw)) + ').');
+    out.push(k.name + ' puts ' + in100(sure) + ' on the true place, ' + placeName(truth) + '.' + (mg.place[g] > mg.place[truth] + 1e-9 ? ' Its best guess is ' + placeName(g) + '.' : ''));
+    const dm = Math.max(mg.dist[0], mg.dist[1]); out.push(dm >= 0.75 ? 'It thinks the walker is ' + distWord(mg.dist[0] >= mg.dist[1] ? 0 : 1) + ' (' + in100(dm) + ').' : 'It cannot tell how far off the walker is.');
+    out.push(mg.who[0] >= 0.9 ? 'It knows it is Mum.' : mg.who[1] >= 0.9 ? 'It knows it is Gran.' : 'It cannot tell yet who it is.');
+    const pm = Math.max(...mg.path); out.push(pm >= 0.9 ? 'It has worked out that the walker is ' + PATH[mg.path.indexOf(pm)] + '.' : 'It cannot tell yet which way the walker is going.');
     return out.join(' ');
   }
+  const counted = () => !G.world.replay;
   function tallyNow() {                                       // finished games, plus this game up to the step on the stage
     const acc = { alone: Object.assign({}, done.alone, { perChild: done.alone.perChild.slice() }), whisper: Object.assign({}, done.whisper, { perChild: done.whisper.perChild.slice() }) }, n = shownIndex() + 1;
-    M.addRun(acc.alone, G.world, G.alone, n); M.addRun(acc.whisper, G.world, G.whisper, n); return { alone: M.rates(acc.alone), whisper: M.rates(acc.whisper), entries: acc.alone.entries };
+    if (counted()) { M.addRun(acc.alone, G.world, G.alone, n); M.addRun(acc.whisper, G.world, G.whisper, n); }
+    return { alone: M.rates(acc.alone), whisper: M.rates(acc.whisper), n: acc.alone.n };
   }
   function meter(id, x, mark, text) { const e = $(id); e.querySelector('i').style.width = (100 * x).toFixed(1) + '%'; const m = e.querySelector('u'); m.style.display = mark == null ? 'none' : 'block'; if (mark != null) m.style.left = (100 * mark).toFixed(1) + '%'; put(e.querySelector('dd'), text); }
   function renderPanels() {
-    const i = shownIndex(), rec = run()[i], alt = other()[i], truth = M.pos(rec.s);
-    put('truth', oclock(truth) + ', walking ' + dirWord(rec.s));
-    document.querySelectorAll('#kids li').forEach((li, j) => { const x = M.sureOf(rec, j), y = M.sureOf(alt, j); li.classList.toggle('on', j === follow);
-      li.querySelector('.bar i').style.width = (100 * x).toFixed(1) + '%'; li.querySelector('.bar u').style.left = (100 * y).toFixed(1) + '%'; put(li.querySelector('.pct'), short(x)); });
-    put('kidsKey', 'Bar: now. Mark: the same moment with whispering ' + (whisper ? 'off' : 'on') + '.');
-    const T = tallyNow(), L = LONG ? { a: M.rates(LONG.alone), w: M.rates(LONG.whisper) } : null;
-    meter('tSureA', T.alone.sure, L && L.a.sure, short(T.alone.sure)); meter('tSureW', T.whisper.sure, L && L.w.sure, short(T.whisper.sure));
-    const none = T.entries === 0;
-    meter('tReadyA', none ? 0 : T.alone.ready, L && L.a.ready, none ? 'not yet' : short(T.alone.ready)); meter('tReadyW', none ? 0 : T.whisper.ready, L && L.w.ready, none ? 'not yet' : short(T.whisper.ready));
+    const i = shownIndex(), rec = run()[i], alt = other()[i], truth = M.place(rec.s);
+    put('truth', truthWords(rec.s));
+    document.querySelectorAll('#kids li').forEach((li, j) => { const x = M.sureOf(rec, j), y = M.sureOf(alt, j), w = whoWord(M.marginals(rec.q[j]).who[M.MUM]), id = li.querySelector('.id'); li.classList.toggle('on', j === follow);
+      li.querySelector('.bar i').style.width = (100 * x).toFixed(1) + '%'; li.querySelector('.bar u').style.left = (100 * y).toFixed(1) + '%'; put(li.querySelector('.pct'), short(x)); put(id, w); id.classList.toggle('known', w !== 'who?'); });
+    put('kidsKey', 'Bar: how sure of the place, now. Mark: the same moment with whispering ' + (whisper ? 'off' : 'on') + '. Tag: who the child thinks it is.');
+    const T = tallyNow(), L = LONG ? { a: M.rates(LONG.alone), w: M.rates(LONG.whisper) } : null, none = T.n === 0;
+    meter('tSureA', T.alone.sure, L && L.a.sure, none ? 'not yet' : short(T.alone.sure)); meter('tSureW', T.whisper.sure, L && L.w.sure, none ? 'not yet' : short(T.whisper.sure));
+    meter('tWhoA', T.alone.who, L && L.a.who, none ? 'not yet' : short(T.alone.who)); meter('tWhoW', T.whisper.who, L && L.w.who, none ? 'not yet' : short(T.whisper.who));
     document.querySelectorAll('#tally .a').forEach(e => e.classList.toggle('cur', !whisper)); document.querySelectorAll('#tally .w').forEach(e => e.classList.toggle('cur', whisper));
-    const games = done.games + 1;
-    put('tallyKey', (games === 1 ? 'This game so far' : games + ' games so far') + ', each played both ways' + (P.covered.some(Boolean) ? ', with ' + KIDS[P.covered.indexOf(true)].name + '’s eyes covered' : '') + '.' + (LONG ? ' Marks: the long run over ' + LONG.games + ' further games.' : ''));
+    const games = done.games + (counted() ? 1 : 0);
+    put('tallyKey', (games === 0 ? 'The replay is not counted' : games === 1 ? 'This game so far' : games + ' games so far') + (games ? ', each played both ways' : '') + (P.covered.some(Boolean) ? ', with ' + KIDS[P.covered.indexOf(true)].name + '’s eyes covered' : '') + '. For who it is, 50 in 100 means a child cannot tell.' + (LONG ? ' Marks: the long run over ' + LONG.games + ' further games.' : ''));
     put('say', sentence(follow, rec, whisper ? 'whisper' : 'alone'));
-    const s = [0, 1, 2].map(j => KIDS[j].name + ' ' + in100(M.sureOf(rec, j))).join(', ');
-    cv.setAttribute('aria-label', 'A meadow of long grass at dusk. Three children crouch back to back in the middle and Mum walks round them with a lantern. Whispering is ' + (whisper ? 'on' : 'off') + '. Mum is at ' + oclock(truth) + ', walking ' + dirWord(rec.s) + '. How sure each child is of her true place: ' + s + '.');
-    const away = M.owner(truth) !== follow, f = KIDS[follow].name;
-    put('cap', whisper ? 'Whispering is on. Each child tells the others what it sees, so the three rings agree' + (away ? ', and ' + f + ' knows where Mum is without seeing her.' : '.')
-      : 'Whispering is off. Each child knows only what its own eyes have told it.' + (away ? ' Mum is behind ' + f + ', and its ring has spread. Switch whispering on.' : ' Mum is in front of ' + f + ' now.'));
-    renderMaths(i);
+    const s = [0, 1, 2].map(j => KIDS[j].name + ' ' + in100(M.sureOf(rec, j))).join(', '), sp = whisper ? M.speakers(run(), i) : [];
+    cv.setAttribute('aria-label', 'A meadow of long grass at dusk. Three children crouch back to back in the middle and someone walks round them with a lantern. Whispering is ' + (whisper ? 'on' : 'off') + '. ' + truthWords(rec.s) + '. How sure each child is of the true place: ' + s + '.' + (sp.length ? ' ' + sp.map(x => KIDS[x.j].name + ' whispers: ' + x.say.text + '.').join(' ') : ''));
+    const away = rec.o[follow] === M.NOTHING, f = KIDS[follow].name, agree = [0, 1, 2].every(c => M.sureOf(rec, c) > 0.9);
+    const unsure = M.sureOf(rec, follow) < 0.5;
+    put('cap', phase ? 'The paper’s walk, step ' + (i + 1) + ' of 8, ' + (whisper ? 'with' : 'without') + ' whispering. ' + (whisper ? (agree ? 'All three rings agree' + (away ? ', and ' + f + ' knows where the walker is without seeing it.' : '.') : 'The children have had little to tell each other yet.') : away && unsure ? f + ' cannot see the walker, and its ring is spread.' : away ? '' : f + ' can see the walker now.')
+      : whisper ? (agree ? 'Whispering is on. Each child says what it expects and hears the other two, so the three rings agree' + (away ? ', and ' + f + ' knows where the walker is without seeing it.' : '.') : 'Whispering is on, but it is early in the game. The children have had little to tell each other yet.')
+      : away && unsure ? 'Whispering is off. ' + f + ' cannot see the walker, so its ring is spread over the places it has not ruled out. Switch whispering on.' : 'Whispering is off. Each child knows only what its own eyes have told it.' + (away ? '' : ' ' + f + ' can see the walker now.'));
+    renderMaths(i); markStrips(i);
   }
+  const refOf = g => g.ref || (g.ref = M.delayed(g.world, g.whisper, P));
   function renderMaths(i) {
-    const j = follow, k = KIDS[j], rec = run()[i], w = G.whisper[i], a = G.alone[i], truth = M.pos(rec.s), b = x => M.bearings(x)[truth];
-    $('e1').innerHTML = k.name + ', step ' + (i + 1) + ' of ' + run().length + ', whispering ' + (whisper ? 'on' : 'off') + '. On Mum’s true place, ' + oclock(truth) + ': predicted <b>' + num(b(rec.pred[j]), 3) + '</b>, after its own sighting <b>' + num(b(rec.own[j]), 3) + '</b>' + (whisper ? ', after the whispers <b>' + num(b(rec.q[j]), 3) + '</b>' : '') + '. Belief that she is walking clockwise: <b>' + num(M.clockwise(rec.q[j]), 3) + '</b>; she is walking ' + dirWord(rec.s) + '.';
-    $('e2').innerHTML = P.covered[j] ? k.name + '’s eyes are covered: both gazes have <i>I</i> = <b>0</b> nats, so <i>G</i> = ln 5 = <b>' + num(Math.log(5), 3) + '</b> for both, and the head stays where it was.'
-      : 'Watching ' + pair(j, 0) + ': <i>I</i> = <b>' + num(rec.gain[j][0], 3) + '</b> nats, <i>G</i> = <b>' + num(rec.G[j][0], 3) + '</b>. Watching ' + pair(j, 1) + ': <i>I</i> = <b>' + num(rec.gain[j][1], 3) + '</b> nats, <i>G</i> = <b>' + num(rec.G[j][1], 3) + '</b>. ' + k.name + ' watches <b>' + pair(j, rec.gaze[j]) + '</b>.';
-    const direct = M.AIF.normalise(w.pred[j].map((x, s) => [0, 1, 2].reduce((acc, c) => acc * M.likelihood(c, w.gaze[c], P)[w.o[c]][s], x)));
-    $('e3').innerHTML = 'With whispering on, at this step, on Mum’s true place: the shared prediction <b>' + num(b(w.pred[j]), 3) + '</b>; with ' + k.name + '’s own sighting only <b>' + num(b(w.own[j]), 3) + '</b>; after all three whispers <b>' + num(b(w.q[j]), 3) + '</b>. Straight from the three likelihoods, without whispers: <b>' + num(b(direct), 3) + '</b>. On its own, ' + k.name + ' has <b>' + num(b(a.q[j]), 3) + '</b>.';
-    const tc = M.tripleCount(w), g = best(w.q[j]);
-    $('e4').innerHTML = 'With whispering on, the children’s best guess is ' + oclock(g) + ', with probability <b>' + num(M.bearings(w.q[j])[g], 3) + '</b>. If they multiplied whole beliefs instead, they would give it <b>' + num(M.bearings(tc)[g], 3) + '</b>. Mum is at ' + oclock(truth) + '.';
-    const v = M.AIF.vfe(rec.own[j], rec.pred[j], M.likelihood(j, rec.gaze[j], P), rec.o[j]), sa = M.rates(M.addRun(M.zero(), G.world, G.alone)), sw = M.rates(M.addRun(M.zero(), G.world, G.whisper));
-    $('e5').innerHTML = k.name + '’s surprise at what it sees now: <b>' + num(rec.surprise[j], 3) + '</b> nats; <i>F</i> at its corrected belief: <b>' + num(v.F, 3) + '</b> nats. At the same step with whispering ' + (whisper ? 'off' : 'on') + ' its surprise is <b>' + num(other()[i].surprise[j], 3) + '</b>. Average surprise in this game at the moments Mum walks into a child’s view: alone <b>' + num(sa.shock, 2) + '</b> nats, whispering <b>' + num(sw.shock, 2) + '</b> nats.';
+    const j = follow, k = KIDS[j], rec = run()[i], w = G.whisper[i], a = G.alone[i], truth = M.place(rec.s), b = x => M.marginals(x).place[truth], pn = placeName(truth), mg = M.marginals(rec.q[j]);
+    $('e1').innerHTML = k.name + ', step ' + (i + 1) + ' of ' + run().length + ', whispering ' + (whisper ? 'on' : 'off') + '. On the walker’s true place, ' + pn + ': predicted <b>' + num(b(rec.pred[j]), 3) + '</b>, after seeing <b>' + num(b(rec.own[j]), 3) + '</b>' + (whisper ? ', after hearing <b>' + num(b(rec.q[j]), 3) + '</b>' : '') + '. Belief about the path: standing still <b>' + num(mg.path[0], 3) + '</b>, clockwise <b>' + num(mg.path[1], 3) + '</b>, anticlockwise <b>' + num(mg.path[2], 3) + '</b>. The walker is ' + PATH[M.path(rec.s)] + '.';
+    $('e2').innerHTML = P.covered[j] ? k.name + '’s eyes are covered: all three gazes have <i>I</i> = <b>0</b> nats, so <i>G</i> = ln 8 = <b>' + num(Math.log(8), 3) + '</b> for each, and the head stays where it was.'
+      : [0, 1, 2].map(g => 'Looking ' + GAZE[g] + ', at ' + placeName(M.lookedAt(j, g)) + ': <i>I</i> = <b>' + num(rec.gain[j][g], 3) + '</b> nats, <i>G</i> = <b>' + num(rec.G[j][g], 3) + '</b>.').join(' ') + ' ' + k.name + ' looks <b>' + GAZE[rec.gaze[j]] + '</b>' + (rec.tie[j] ? ' (a tie)' : '') + '.';
+    const others = [0, 1, 2].filter(c => c !== j);
+    $('e3').innerHTML = 'With whispering on, at this step, for ' + pn + ', where the walker is: ' + others.map(c => KIDS[c].name + ' broadcasts <b>' + num(w.casts[c].place[truth], 3) + '</b>').join(', ') + '. ' + k.name + ' hears the two multiplied and rescaled: <b>' + num(w.heard[j].place[truth], 3) + '</b>. ' + k.name + '’s own prediction <b>' + num(b(w.pred[j]), 3) + '</b>, after seeing <b>' + num(b(w.own[j]), 3) + '</b>, after hearing <b>' + num(b(w.q[j]), 3) + '</b>. On its own, ' + k.name + ' has <b>' + num(b(a.q[j]), 3) + '</b>.';
+    const all = M.heardLikelihood(M.hear(-1, w.casts)), self = M.AIF.normalise(w.own[j].map((x, s) => x * all[s])), ref = refOf(G)[i][j], cl = x => M.marginals(x).dist[M.CLOSE];
+    $('e4').innerHTML = k.name + '’s belief that the walker is close, with whispering on: by the rule in equation 3 <b>' + num(cl(w.q[j]), 3) + '</b>; if it also heard itself <b>' + num(cl(self), 3) + '</b>; an exact observer with the same one-step delay <b>' + num(cl(ref), 3) + '</b>. The walker is ' + distWord(M.dist(rec.s)) + '. On the true place the three numbers are <b>' + num(b(w.q[j]), 3) + '</b>, <b>' + num(b(self), 3) + '</b> and <b>' + num(b(ref), 3) + '</b>.';
+    const A = M.likelihood(j, rec.gaze[j], P)[rec.o[j]], L = whisper ? M.heardLikelihood(rec.heard[j]) : A.map(() => M.DEAF), v = M.AIF.vfe(rec.q[j], rec.pred[j], [A.map((x, s) => x * L[s])], 0), mean = r => r.reduce((acc, x) => acc + x.F[0] + x.F[1] + x.F[2], 0) / (3 * r.length);
+    $('e5').innerHTML = k.name + '’s surprise at what it sees now: <b>' + num(rec.surprise[j], 3) + '</b> nats. With what it ' + (whisper ? 'hears' : 'would hear, at 1/36') + ': surprise <b>' + num(rec.F[j], 3) + '</b> nats, and <i>F</i> at its belief <b>' + num(v.F, 3) + '</b> nats. At the same step with whispering ' + (whisper ? 'off' : 'on') + ', <i>F</i> = <b>' + num(other()[i].F[j], 3) + '</b>. In this game, averaged over the three children and all its steps: alone <b>' + num(mean(G.alone), 2) + '</b> nats, whispering <b>' + num(mean(G.whisper), 2) + '</b> nats.';
   }
+  /* ── the replay strips: one small picture per child and condition, built once from the model ── */
+  const RP = M.replay(), CW = 22, CH = 10;
+  function buildStrips() {
+    const el = $('strips'), level = M.DEFAULTS.sure; let h = '<span></span><span class="hd">Without whispering</span><span class="hd">With whispering</span>';
+    for (let j = 0; j < 3; j++) { h += '<span class="nm"><i class="c' + j + '"></i>' + KIDS[j].name + '</span>';
+      for (const mode of ['alone', 'whisper']) { const r = RP[mode], first = M.firstSure(r, j, level); let g = '';
+        for (let tt = 0; tt < r.length; tt++) { const pl = M.marginals(r[tt].q[j]).place;
+          for (let p = 0; p < NP; p++) if (pl[p] > 0.004) g += '<rect class="cell" x="' + (tt * CW + 1) + '" y="' + (p * CH + 1) + '" width="' + (CW - 2) + '" height="' + (CH - 2) + '" fill-opacity="' + Math.pow(pl[p], 0.8).toFixed(3) + '"/>';
+          g += '<rect class="true" x="' + (tt * CW + 1.5) + '" y="' + (M.place(r[tt].s) * CH + 1.5) + '" width="' + (CW - 3) + '" height="' + (CH - 3) + '"/>';
+          g += '<circle class="gaze" cx="' + (tt * CW + 4.5) + '" cy="' + (M.lookedAt(j, r[tt].gaze[j]) * CH + CH / 2) + '" r="1.9"/>'; }
+        if (first) g += '<rect class="first" x="' + ((first - 1) * CW + 1) + '" y="' + (NP * CH + 2) + '" width="' + (CW - 2) + '" height="3"/>';
+        g += '<rect class="now" data-mode="' + mode + '" x="0.6" y="0.6" width="' + (CW - 1.2) + '" height="' + (NP * CH - 1.2) + '" style="display:none"/>';
+        h += '<svg viewBox="0 0 ' + (8 * CW) + ' ' + (NP * CH + 6) + '" role="img" aria-label="' + KIDS[j].name + ', ' + (mode === 'alone' ? 'without' : 'with') + ' whispering">' + g + '</svg>'; } }
+    h += '<span></span><span class="ax">Across: steps 1 to 8. Down: places 1 to 9.</span><span class="ax"></span>';
+    el.innerHTML = h;
+    const set = (id, v) => { const e = $(id); if (e) put(e, String(v)); };
+    set('rsA', M.firstSure(RP.alone, 2, level)); set('rsW', M.firstSure(RP.whisper, 2, level));
+  }
+  function markStrips(i) { document.querySelectorAll('#strips .now').forEach(e => { const on = !!phase && (e.getAttribute('data-mode') === 'whisper') === whisper; e.style.display = on ? 'block' : 'none'; if (on) e.setAttribute('x', String(i * CW + 0.6)); }); }
+
   function sync() {
     const b = $('bWhisper'); b.setAttribute('aria-pressed', String(whisper)); put(b, 'Whisper to each other: ' + (whisper ? 'on' : 'off'));
-    put('modeNote', whisper ? 'On: every step, each child tells the other two what its own eyes say. All three end up with the same belief.' : 'Off: each child keeps track of Mum on its own, from what it alone has seen.');
+    put('modeNote', whisper ? 'On: every step, each child says what it expects and hears the other two. A speech bubble marks a child with something definite to say.' : 'Off: each child keeps track of the walker on its own, from what it alone has seen.');
     put('bPlay', playing ? 'Pause' : 'Play');
     document.querySelectorAll('[data-follow]').forEach(e => e.setAttribute('aria-pressed', String(+e.getAttribute('data-follow') === follow)));
     const c = $('bCover'); c.setAttribute('aria-pressed', String(!!P.covered[follow])); put(c, 'Cover ' + KIDS[follow].name + '’s eyes: ' + (P.covered[follow] ? 'on' : 'off'));
@@ -985,21 +1185,24 @@ if (typeof module !== 'undefined') module.exports = HIDE;
   const announce = () => put('sayLive', $('say').textContent);
 
   /* ── the game ── */
-  function newGame(index, at) { gi = index; G = M.game(P.seed + gi, P); t = at == null ? 0 : at; u = 1; endWait = 0; shown = -1; }
-  function finishGame() { const n = shownIndex() + 1; M.addRun(done.alone, G.world, G.alone, n); M.addRun(done.whisper, G.world, G.whisper, n); done.games++; }
-  function nextGame() { finishGame(); newGame(gi + 1, 0); }
+  function newGame(index, at) { gi = index; phase = null; G = M.game(P.seed + gi, P); t = at == null ? 0 : at; u = 1; endWait = 0; shown = -1; }
+  function finishGame() { if (!counted()) return; const n = shownIndex() + 1; M.addRun(done.alone, G.world, G.alone, n); M.addRun(done.whisper, G.world, G.whisper, n); done.games++; }
+  function nextGame() { const rp = !counted(); finishGame(); newGame(rp ? gi : gi + 1, 0); }
+  function startReplay() { finishGame(); G = M.replay(P); phase = 'alone'; whisper = false; t = 0; u = 1; endWait = 0; shown = -1; }
   function setCovered(j, on) {                                // a different condition: the same walk is played again, and the count starts again
     const c = [false, false, false]; if (on) c[j] = true; if (c.join() === P.covered.join()) return;
-    P = M.params({ covered: c }); done = { alone: M.zero(), whisper: M.zero(), games: 0 }; LONG = null; G = M.game(P.seed + gi, P); shown = -1; background();
+    P = M.params({ covered: c }); done = { alone: M.zero(), whisper: M.zero(), games: 0 }; LONG = null; G = M.game(counted() ? P.seed + gi : 'replay', P); shown = -1; background();
   }
   function background() {                                     // many further seeded games, in small pieces, for the long-run marks
     const job = ++longJob, PP = P; let acc = null, from = 100000;
     const piece = () => { if (job !== longJob) return; acc = M.score(PP, 4, from, acc); from += 4; if (acc.games >= 240) { LONG = acc; shown = -1; if (!playing) redrawOnce(); } else setTimeout(piece, 40); };
     setTimeout(piece, 600);
   }
-  /* a clear moment to open on, or to show in a step: Mum has left the child's part of the meadow some steps ago */
-  function clearMoment(j, from) {
-    return M.find(P, (g, i) => M.clearCase(g, i, j) && hour(M.pos(g.world.states[i])) >= 9, from, 60);
+  /* a clear moment to open on, or to show in a step: the walker is where the child cannot see, and only whispering tells it */
+  function clearMoment(j, from) { return M.find(P, (g, i) => i >= 2 && i <= 5 && M.clearCase(g, i, j), from, 60); }
+  /* a game for "Mum or Gran": the walker starts far off; by the last step every whispering child knows who it is, and at most one child does on its own */
+  function whoGame(from) {
+    return M.find(P, (g, i) => i === 7 && M.dist(g.world.states[0]) === M.FAR && [0, 1, 2].every(c => M.whoOf(g.whisper[7], c) > 0.9 && M.whoOf(g.whisper[2], c) < 0.9) && [0, 1, 2].filter(c => M.whoOf(g.alone[7], c) > 0.9).length <= 1, from, 200);
   }
 
   /* ── loop ── */
@@ -1007,7 +1210,10 @@ if (typeof module !== 'undefined') module.exports = HIDE;
   function advance(dt) {
     if (u < 1) { u = Math.min(1, u + dt / STEP); return; }
     if (t < run().length - 1) { t++; u = Math.min(1, dt / STEP); return; }
-    endWait += dt; if (endWait > 1.6) nextGame();
+    endWait += dt; if (endWait <= 1.6) return;
+    if (phase === 'alone') { phase = 'whisper'; whisper = true; t = 0; u = 1; endWait = 0; sync(); }
+    else if (phase === 'whisper') { playing = false; put('bPlay', 'Play'); endWait = 0; }
+    else nextGame();
   }
   function frame(now) {
     raf = 0; if (!visible || !onScreen) return; const dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 0.016); lastT = now; wall += dt;
@@ -1021,10 +1227,10 @@ if (typeof module !== 'undefined') module.exports = HIDE;
   function refresh() { sync(); if (playing) kick(); else glide(); }
   function toStage() { const r = stageEl.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
 
-  $('bWhisper').onclick = () => { whisper = !whisper; refresh(); if (!playing) redrawOnceSoon(); announceSoon(); };
-  $('bPlay').onclick = () => { setPlaying(!playing); announceSoon(); };
-  $('bStep').onclick = () => { playing = false; if (u < 1) u = 1; else if (t < run().length - 1) { t++; u = 1; } else nextGame(); refresh(); announceSoon(); };
-  $('bNew').onclick = () => { nextGame(); mark1 = null; if (!playing) { t = 1; u = 1; } refresh(); announceSoon(); };
+  $('bWhisper').onclick = () => { whisper = !whisper; if (phase) phase = whisper ? 'whisper' : 'alone'; refresh(); if (!playing) redrawOnceSoon(); announceSoon(); };
+  $('bPlay').onclick = () => { if (!playing && phase === 'whisper' && t === run().length - 1 && u >= 1) nextGame(); setPlaying(!playing); announceSoon(); };
+  $('bStep').onclick = () => { playing = false; if (u < 1) u = 1; else if (t < run().length - 1) { t++; u = 1; } else if (phase === 'alone') { phase = 'whisper'; whisper = true; t = 0; u = 1; } else nextGame(); refresh(); announceSoon(); };
+  $('bNew').onclick = () => { nextGame(); if (!playing) { t = 1; u = 1; } refresh(); announceSoon(); };
   $('bCover').onclick = () => { setCovered(follow, !P.covered[follow]); refresh(); announceSoon(); };
   function pick(j) { follow = j; refresh(); announceSoon(); }
   document.querySelectorAll('[data-follow]').forEach(e => e.addEventListener('click', () => pick(+e.getAttribute('data-follow'))));
@@ -1032,24 +1238,27 @@ if (typeof module !== 'undefined') module.exports = HIDE;
     let a = Math.atan2(q[0], q[1]) / RAD; a = ((a - 105) % 360 + 360) % 360; pick(Math.min(2, Math.floor(a / 120))); });
   function redrawOnceSoon() { setTimeout(() => { if (!playing && wall >= animUntil) redrawOnce(); }, 1000); }
   function announceSoon() { setTimeout(() => { shown = shownIndex(); renderPanels(); announce(); }, 60); }
+  function goTo(k) { if (k !== gi || !counted()) { finishGame(); newGame(k, 0); } else phase = null; t = 0; u = 1; }
   document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
-    const s = +btn.getAttribute('data-step');
-    if (s === 1) { setCovered(0, false); follow = 0; whisper = false; const f = clearMoment(0, gi) || { k: gi, t: 12 }; if (f.k !== gi) { finishGame(); newGame(f.k, 0); } mark1 = { k: f.k, t: Math.max(1, f.t - 7) }; t = mark1.t; u = 1; }
-    if (s === 2) { setCovered(0, false); follow = 0; whisper = true; if (!mark1) { const f = clearMoment(0, gi) || { k: gi, t: 12 }; mark1 = { k: f.k, t: Math.max(1, f.t - 7) }; } if (mark1.k !== gi) { finishGame(); newGame(mark1.k, 0); } t = mark1.t; u = 1; }
-    if (s === 3) { follow = 0; whisper = true; setCovered(0, true); }
-    endWait = 0; toStage(); sync(); if (reduce) { playing = false; redrawOnce(); } else setPlaying(true); announceSoon();
+    const s = +btn.getAttribute('data-step'); let still = false;
+    if (s === 1 || s === 2) { setCovered(0, false); follow = 0; whisper = s === 2; goTo(mark1.k); }
+    if (s === 3) { setCovered(0, false); whisper = true; const f = whoGame(counted() ? gi + 1 : 0) || whoGame(0) || { k: gi }; goTo(f.k); const c = [0, 1, 2].filter(x => M.whoOf(G.alone[7], x) < 0.9); follow = c.length ? c[0] : 0; }
+    if (s === 4) { setCovered(0, false); follow = 2; startReplay(); }
+    if (s === 5) { follow = 0; whisper = true; if (phase) phase = 'whisper'; setCovered(0, true); still = true; }
+    if (!still) { t = 0; u = 1; } endWait = 0; toStage(); sync(); if (reduce) { playing = false; redrawOnce(); } else setPlaying(true); announceSoon();
   }));
 
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && playing) kick(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && (playing || wall < animUntil)) kick(); }, { threshold: 0.02 }).observe(stageEl);
   let rz = 0, lastW = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = stageEl.clientWidth; if (w === lastW) return; lastW = w; layout(); if (!playing) redrawOnce(); }, 140); });
 
-  /* open on a clear case: whispering off, Mum on the far side, behind Blue, whose ring has spread */
+  /* open on a clear case: whispering off, the walker on the far side from Blue, whose ring is spread over what it has not seen */
   done = { alone: M.zero(), whisper: M.zero(), games: 0 };
-  { const f = clearMoment(0, 0) || { k: 0, t: 12 }; newGame(f.k, f.t); }
-  lastW = stageEl.clientWidth; layout(); background(); sync(); settle(0, true); mumA = mumTarget();
+  { const f = clearMoment(0, 0) || { k: 0, t: 2 }; newGame(f.k, f.t); mark1 = { k: f.k }; }
+  buildStrips();
+  lastW = stageEl.clientWidth; layout(); background(); sync(); settle(0, true);
   setPlaying(playing); if (!playing) redrawOnce();
-  window.HIDE_VIEW = { state: () => ({ game: gi, seed: P.seed + gi, t, u, shown: shownIndex(), whisper, follow, playing, covered: P.covered.slice(), tall, long: LONG, done, disp: disp.map(x => x.slice()), gaze: gazeD.slice() }),
+  window.HIDE_VIEW = { state: () => ({ game: gi, seed: counted() ? P.seed + gi : 'replay', t, u, shown: shownIndex(), whisper, follow, playing, phase, covered: P.covered.slice(), tall, long: LONG, done, disp: disp.map(x => x.slice()), gaze: gazeD.slice(), who: whoD.slice(), saying: sayText.map((x, j) => sayD[j] > 0.5 ? x : '') }),
     game: () => G, record: () => run()[shownIndex()], tally: tallyNow, seek(i, uu) { t = clamp(i, 0, run().length - 1); u = uu == null ? 1 : uu; redrawOnce(); }, setPlaying, redraw: redrawOnce, project: (r, a, y) => polar(r, a, y).map(x => x / U), kidAngle };
 })();
 </script>

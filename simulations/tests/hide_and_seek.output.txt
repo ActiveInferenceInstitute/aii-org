@@ -1,62 +1,117 @@
 PASS 0a aif-core.js is pasted into the model block unchanged (all but its export line)
 PASS 0b the model block has no DOM access (bet: no "document", no "getElementById")
+PASS 0c page text: 9 × 2 × 2 × 3 = 108 states, eight joint outcomes, 1/36 for anything heard by a child that is not listening
 PASS 1a every column of B sums to 1 (bet: < 1e-12)  0.00e+0
-PASS 1b every column of every A sums to 1 (bet: < 1e-12)  0.00e+0
-PASS 1c the likelihood is the same for both directions: direction is never seen (bet: exactly 0)
-PASS 1d outside its own four places a child sees nothing, with certainty (bet: 0 exceptions)
-PASS 1e from every state: one place on in her direction, or stay, or stay and turn (bet: all 24 states)
-PASS 1f page text: the chances of moving, pausing and turning are the settings in the model  0.8 0.12 0.08
-PASS 1g page text: seen "9 times in 10" where it is looking and "3 times in 10" in the other pair  0.9 0.3
-PASS 1h she is missed with 1 − see, and a sighting is one place out with the slip probability (bet: < 1e-12)
-PASS 1i a child with covered eyes sees nothing in every state
-PASS 2a I(u) from look() = the epistemic term of AIF.efe (bet: < 1e-12)  0.00e+0
-PASS 2b I(u) = Σ q(s) P(o|s) ln[P(o|s)/Q(o)], summed term by term (bet: < 1e-12)  4.44e-16
-PASS 2c I(u) = the expected KL from prediction to corrected belief, over the sightings expected (bet: < 1e-12)  3.33e-16
-PASS 2d with a flat C, G(u) = ln 5 − I(u) equals G from AIF.efe (bet: < 1e-12)  8.88e-16
-PASS 2e I(u) is never negative, and the gaze chosen has the larger I, so the smaller G (bet: 600 of 600)  600
-PASS 2f in a game, every gaze on record is the one look() chooses from the prediction on record (bet: 0 exceptions)
-PASS 2g an exact tie keeps the previous gaze (flat belief: the two gazes are equal)
-PASS 2h a child with covered eyes gains nothing from either gaze: I = 0, G = ln 5 (bet: < 1e-12)
-PASS 3 alone: each child's belief = P(state | its own sightings) by brute force over every walk, 8 steps, 12 games (bet: < 1e-10)  1.33e-15
-PASS 4a whispering: every child's belief = P(state | all sightings of all three) by brute force over every walk (bet: < 1e-10)  6.66e-16 over 6912 numbers
-PASS 4b whispering: the three children hold the same belief at every step (bet: < 1e-12 over 40 games)  0.00e+0
-PASS 5a m_j(s) = q′_j(s)/q̄(s) is proportional to P(o_j | s, u_j) wherever the prediction is not zero (bet: relative error < 1e-9)  5.26e-16
-PASS 5b the pooled belief = prediction × the three likelihoods, normalised (bet: < 1e-12)  3.33e-16
-PASS 6a tripleCount = q̄³ Π m, normalised (bet: < 1e-12)  2.22e-16
-PASS 6b page text: the children "would become surer than the evidence allows" (bet: entropy lower in ≥ 90% of the steps where it changes at all)  lower or equal in 2366 of 2400, changed in 1934
-PASS 7a F at a child's corrected belief = its surprise (bet: < 1e-10)  1.33e-15
-PASS 7b the surprise on record = −ln Σ_s P(o | s, u) q̄(s), computed directly (bet: < 1e-12)  0.00e+0
-PASS 7c F of any other belief is never below the surprise (bet: 0 exceptions)  9000 beliefs tried
-PASS 8a the same seed replays exactly
-PASS 8b alone and whispering are played on the same walk, step for step
-PASS 8c when a child looks the same way in both, it sees the same thing in both (bet: 0 exceptions in 40 games)
-PASS 8d Mum's walk follows B: she moves, pauses and turns at the stated rates (bet: each within 0.01)  0.795 0.123 0.082
-PASS 9a page text: the long run is over 2,000 games  2000
-PASS 9b page text: alone, a child puts "about 46 in 100" on Mum's true place (bet: within 0.015 of the page)  0.4610
-PASS 9c page text: whispering, "about 83 in 100" (bet: within 0.015 of the page)  0.8310
-PASS 9d page text: alone, already looking the right way "about 72 times in 100" (bet: within 0.02 of the page)  0.7215 of 23540 entries
-PASS 9e page text: whispering, "about 99 times in 100" (bet: within 0.01 of the page)  0.9913
-PASS 9f page text: surprise as she walks into view falls "from about 2.0 nats to about 1.1" (bet: each within 0.08 of the page)  2.045 → 1.097
-PASS 9g whispering is better on every count (bet: sure +0.25, ready +0.15, surprise −0.5 nats at least)
-PASS 9h game by game, the whispering children are surer than the same children alone (bet: in ≥ 99% of 300 games)  300 of 300
-PASS 9i the three children score alike when alone: no seat is favoured (bet: spread < 0.02)  0.460 0.461 0.462
-PASS 9j the score can be built in pieces (bet: identical sums)
-PASS 10a with whispering the children put most of their belief on the true direction, though no sighting carries it (bet: mean > 0.8)  0.856
-PASS 10b a child alone knows the direction less well (bet: lower by ≥ 0.1)  0.711
-PASS 10c page text: seen at one place and then at the next one clockwise, she "is probably going clockwise" (bet: belief > 0.9 from an even start)  0.952
-PASS 10d a pause leaves room for a turn: seen again where she was, belief in the old direction falls to the value worked out by hand from B and A (bet: < 1e-12, and below 0.75)  0.673
-PASS 11a page text: with covered eyes and no whispering a child is right "1 time in 12", at every step (bet: < 1e-12)  6.94e-17
-PASS 11b page text: with whispering it puts "about 70 in 100" on her true place (bet: within 0.02 of the page, 1,000 games)  0.7066
-PASS 11c the other two, alone, are unaffected by the cover (bet: within 0.02 of the uncovered rate)  0.460 0.460
-PASS 11d try-this step 3: while Mum is in the covered child's own places, where nobody sees her, whispering still beats a blind guess (bet: mean > 3 × 1/12)  0.510
-PASS 12a the page opens on the first game: a moment when Mum is on the far side, behind Blue (bet: found in game 0)  {"k":0,"t":16}
-PASS 12b at that moment Blue alone has lost her and Blue whispering has not (bet: < 0.15 and > 0.85)  0.078 against 0.985
-PASS 12c and its ring is spread alone and tight with whispering (bet: entropy over places > 1.5 nats against < 0.5)  1.66 against 0.08
-PASS 12d such moments are common enough for the step buttons to find one (bet: in ≥ 10 of the first 60 games)  21
-PASS 12e page text: when she is in the pair a child is not watching, she "is often missed by everyone" (bet: missed in 60% to 80% of such steps)  0.700 of 3862 steps; shared belief under one half in 0.219
-PASS 12f page text: they then "share the same doubt, and sometimes the same mistake" (bet: shared belief on her true place under one half in 10% to 40% of those steps)  0.219
-PASS 13a bearings() sums out direction and clockwise() sums out place (bet: < 1e-12)
-PASS 13b each child owns four places and each pair two
-PASS 13c addRun counts three children for every step it is given
+PASS 1b predict() is the full matrix product B q (bet: < 1e-13 on 200 random beliefs)  0.00e+0
+PASS 1c the place moves by the path; path and who never change; the distance stays with 5/6 and switches with 1/6 (bet: all 108 × 108 entries)  bad 0
+PASS 1d page text: "5 times in 6" and "1 time in 6" are the setting in the model  5 1
+PASS 1e every column of every A sums to 1, and sight is exact: every entry is 0 or 1 (bet: 0 exceptions)
+PASS 1f the joint likelihood over eight outcomes is the product of the four modality likelihoods (what, left, centre, right) (bet: exactly, everywhere)
+PASS 1g the four modalities take exactly the eight forms listed in OUT (bet: same set)  0202 3220 3222 3022 2212 3221 3122 1202
+PASS 1h the likelihood is the same for all three paths: motion is never seen (bet: exactly)
+PASS 1i friend or foe: Mum and Gran give different outcomes if and only if the walker is close AND at the looked-at place (bet: all cases)  27/27 0
+PASS 1j while the walker is far off, no outcome changes the odds of Mum against Gran (bet: < 1e-12 on 200 random cases)  2.22e-16
+PASS 1k within its view (the looked-at place and one either side) a child always sees the place and the distance; outside it sees nothing (bet: all cases)  324/324 0
+PASS 1l page text: the children face places 2, 5 and 8, and looking straight ahead the three views cover all nine places once
+PASS 1m left, straight ahead and right look at the place before, at, and after the one faced (clockwise is to the right)
+PASS 1n a child with covered eyes sees nothing in every state, whichever way it looks
+PASS 1o D is flat over the 108 states
+PASS 2a look() gives the epistemic term of AIF.efe (bet: < 1e-12)  0.00e+0
+PASS 2b and equals the direct sum Σ q(s) P(o|s) ln[P(o|s)/Q(o)] (bet: < 1e-10)  8.88e-16
+PASS 2c and equals the expected KL from prediction to posterior (bet: < 1e-10)  6.66e-16
+PASS 2d G(u) = ln 8 − I(u) is the expected free energy of AIF.efe with a flat C over the eight outcomes (bet: < 1e-12)  2.11e-15
+PASS 2e the gain is never negative, and the ambiguity term is zero because sight is exact (bet: 0 and exactly 0)
+PASS 2f the gaze chosen always has the largest gain: looking is driven by expected information gain alone (bet: 600 of 600)
+PASS 2g with a flat belief all three gazes tie, and the gaze held now is kept  1.2723 1.2723 1.2723
+PASS 2h a tie between left and right, with straight ahead worse, is settled by the seeded number  1.0397 0.0000 1.0397
+PASS 2i page text: a child sure of the place of a close walker, and unsure who it is, looks straight at it (bet: 27 of 27 cases, no tie)  27/27
+PASS 2j page text: Gold (facing place 5) turns left for a walker expected at place 3 and right for one expected at place 7
+PASS 3a alone: each child's belief is the exact posterior on its own outcomes, by a sum over every history (bet: < 1e-12, 144 cases of 1 to 5 steps)  1.11e-16
+PASS 3b alone: the surprises add up to −ln P(o_1 … o_T) from the same sum (bet: < 1e-10)  1.78e-15
+PASS 3c the first prediction is D, and later ones are B applied to the last belief (bet: exactly, and < 1e-13)
+PASS 4a whispering: each child's belief equals the scheme written again from its definition (bet: < 1e-12, 300 cases of 1 to 8 steps)  2.78e-16
+PASS 4b what a child broadcasts is its prediction about place, distance and who: the marginals of q̄_t, which rest on steps up to t − 1 (bet: < 1e-13)  0.00e+0
+PASS 4c what a child hears is the other two broadcasts multiplied and rescaled to sum to one, factor by factor (bet: < 1e-13)  0.00e+0
+PASS 4d the update is prediction × likelihood of what was seen × what was heard, once each (bet: < 1e-13)  5.55e-17
+PASS 4e nobody hears itself: changing a child's own broadcast leaves what it hears exactly unchanged (bet: 0)
+PASS 4f and changing another child's broadcast does change it (bet: > 0.1)  1.1895
+PASS 4g page text: a child that also heard itself would count its own forecast twice: its belief would be the rule's belief times its own broadcast again (bet: < 1e-12)  2.22e-16
+     of 1907 child-steps where the distance is neither certain nor 50:50, hearing itself too would leave the child surer in 1404, less sure in 188, unchanged in 315
+PASS 4h at the first step every broadcast is flat, so the two runs agree there (bet: < 1e-15)
+PASS 5a F of each child's belief (AIF.vfe, complexity − accuracy) equals the surprise −ln Σ P(o|s) L(s) q̄(s) (bet: < 1e-9, 2880 child-steps)  1.20e-14 1.78e-15
+PASS 5b the divergence term is zero: each belief is the exact result of its update (bet: < 1e-9)  1.78e-15
+PASS 5c with whispering off, F is the surprise at what was seen plus ln 36 (bet: < 1e-12)  4.44e-16
+PASS 6a the two runs of a game share one walk and one set of tie-breaking numbers (bet: identical in 100 games)
+PASS 6b in every game the walker moves by its path, and who it is and the path never change (bet: 2,000 games)
+PASS 6c the distance switches about 1 step in 6 (bet: within 0.01 of 1/6 over 14000 steps)  0.1694
+PASS 6d starting states are drawn evenly: each place within 0.03 of 1/9, Mum and Gran within 0.03 of 1/2, each path within 0.03 of 1/3  0.338 0.318 0.344
+PASS 6e a game lasts eight steps, as the page says
+PASS 7a pooled() is the exact posterior on all three children's outcomes, by a sum over every history (bet: < 1e-12, 32 cases)  0.00e+0
+PASS 7b delayed() is B applied to that posterior from the step before, corrected by the child's own outcome (bet: < 1e-13)  0.00e+0
+PASS 8a page text: alone, a child puts about 73 in 100 on the true place (bet: within 0.005 of the page)  0.7279
+PASS 8b page text: whispering, about 89 in 100 (bet: within 0.005)  0.8892
+PASS 8c page text: on who it is, alone about 64 and whispering about 77 in 100 (bet: within 0.005 each)  0.6435 0.7681
+PASS 8d page text: from the third step of every game all three whispering children know the place (bet: over 0.999 on it, every child, steps 3 to 8, all 2000 games)  2000/2000
+PASS 8e page text: alone, all three know the place by the last step in about 66 games in 100 (bet: within 0.005)  0.6620
+PASS 8f Try this 1: at the first step exactly one child has the walker in view (bet: every game)  2000/2000
+PASS 8g Try this 1: each of the other two then knows only that the walker is in one of the six places it cannot see (bet: 1/6 on each of six places, every case)  4000/4000
+PASS 8h Try this 3: once one whispering child knows who it is, all three know by the next step (bet: every case)  8020/8020
+PASS 8i page text: average free energy per child per step, alone 4.27 and whispering 2.18 nats (bet: within 0.005 each)  4.2661 2.1794
+PASS 8j whispering never contradicts itself and never rules out the truth: no empty product of broadcasts, and the true state keeps some probability in every belief (bet: 0 and 0 in 48000 child-steps)  0 0
+     by step, alone:      0.44 0.54 0.68 0.74 0.79 0.85 0.89 0.89
+     by step, whispering: 0.44 0.67 1.00 1.00 1.00 1.00 1.00 1.00
+     alone, all three know the place by step 3 in 0 of 2000 games
+PASS 8k page text: a child with covered eyes is right 1 time in 9 on its own, whatever happens (bet: |mean − 1/9| < 1e-12)  0.111111
+PASS 8l page text: with whispering it puts about 77 in 100 on the true place (bet: within 0.005)  0.7678
+     covered child, whispering, steps 3 to 8: over 0.999 on the true place in 1655 of 1800 child-steps
+PASS 9a page text: over 2000 games the observer with all three pairs of eyes always knows the place (bet: mean on the true place > 1 − 1e-9)  1.000000000
+PASS 9b page text: a whispering child puts 89 in 100 on it (bet: within 0.005)  0.8892
+PASS 9c page text: nearly all of that gap is the one-step delay: the exact observer with the same delay has the same average to within 0.005  0.8888 against 0.8892
+PASS 9d page text: against that delayed observer the belief about place differs by 0.01 on average, total variation (bet: within 0.005)  0.0092
+PASS 9e page text: the belief about who it is does not differ at all (bet: mean difference < 1e-12)  5.96e-17
+PASS 9f page text: the belief about distance differs by 0.06 on average (bet: within 0.005)  0.0551
+PASS 9g page text: too sure of the distance: when at least 90 in 100 sure without being certain, right 83 times in 100 (bet: within 0.005, and below 0.9)  0.8345 of 13288
+PASS 10a the replay: place 1 to place 8, clockwise, eight steps, Mum, far off for four steps and close for four
+PASS 10b the same sequence of hidden states with and without whispering (bet: identical)
+PASS 10c the threshold for "knows the place" is 90 in 100, in the model and in both places on the page
+PASS 10d page text: Violet first knows the place at step 7 without whispering and step 2 with it  7 2
+PASS 10e page text: Gold at step 4 and step 3  4 3
+PASS 10f Blue has the walker in view at the first step and knows the place at once, both ways
+PASS 10g once a child knows the place in the replay it goes on knowing it (bet: no later step under the threshold)
+PASS 10h page text: of 21 comparisons of free energy after the first step, 18 are lower with whispering and 3 higher; at the first step there is no difference  21 18 3
+PASS 10i page text: averaged over three children and eight steps, whispering lowers F by 1.9 nats (bet: within 0.05)  1.9223
+PASS 10j Try this 4: Violet starts by looking straight ahead, at place 8, and place 1 is outside that view
+PASS 10k the replay is not one of the counted games: its seed is separate
+     F with whispering minus F without, by step (Blue Gold Violet):
+       step 1:   0.00   0.00   0.00
+       step 2:  -0.96  -0.59   0.51
+       step 3:  -1.21  -1.01  -1.73
+       step 4:  -2.85  -5.75  -2.86
+       step 5:  -2.68   0.33  -2.92
+       step 6:  -2.18   0.29  -0.79
+       step 7:  -2.39  -3.18  -5.99
+       step 8:  -3.30  -3.36  -3.53
+     whispers in the replay:
+       step 1: nobody
+       step 2: Blue “Someone near place 1, far off”
+       step 3: Blue “Someone at place 3, far off”
+       step 4: Blue “Someone at place 4, far off”; Gold “Someone at place 4, far off”
+       step 5: Blue “Someone at place 5, far off”; Gold “Someone at place 5, far off”
+       step 6: Gold “It is Mum, close, at place 6”
+       step 7: Gold “It is Mum, close, at place 7”; Violet “It is Mum, close, at place 7”
+       step 8: Gold “It is Mum, close, at place 8”; Violet “It is Mum, close, at place 8”
+PASS 11a never more than two children speak at once, and nobody speaks at the first step (bet: 0 and 0 in 2000 games)
+PASS 11b every bubble has one of the two forms on the page: "Someone at/near place k[, close|far off]" or "It is Mum|Gran[, close|far off,] at/near place k" (bet: all 21314)
+PASS 11c page text: a child that has seen the walker once says "near place k", with k where it saw it (bet: every case)  2000/2000
+PASS 11d page text: a child that has seen it twice says "at place k", and k is where the walker then is (bet: every case)  2000/2000
+PASS 11e the two examples: "It is Mum, close, at place 3" and "Someone at place 2, far off"; a flat belief says nothing
+PASS 12a the page opens on a clear case for Blue: the walker out of its reach, under 0.35 on the true place alone and over 0.9 with whispering  game 0, step 3: 0.27 against 1.00
+PASS 12b Try this 1, in that game: Blue does not have the walker in view at the first step, and turns its head both left and right while searching alone  10202001
+PASS 12c Try this 3: there is a game in which the walker starts far off, nobody knows who it is at step 3, every whispering child knows by the end, and at most one does alone  game 1
+PASS 12d Try this 5: with Blue's eyes covered and whispering on, Blue still knows the place from the third step of that game (bet: over 0.999, steps 3 to 8)
+PASS 12e the words: no exclamation marks, and no dashes used as asides (bet: none of "!", "—", " – ")
+PASS 12f the only question marks are in the "Predict:" prompts, the "who?" tag and a web address (bet: no others)
+PASS 12g the paper is described as it is: the mapping is shared in section 3, learning and emergence are sections 4 and 5, gaze is by information gain alone, and whispering is "formally distinct from Bayesian belief updating"
+PASS 12h the three quotations on the page are in the paper's text, character for character
 
-all passed
+All checks passed.
