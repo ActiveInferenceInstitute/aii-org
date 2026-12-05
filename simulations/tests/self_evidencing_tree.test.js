@@ -124,8 +124,11 @@ test('it cannot unlook: twigs let go for want of room leave their forks spent', 
   assert.equal(run('path()[1] === A'), true);
 });
 
-test('the page says plainly what it does not compute', () => {
+test('the page says what kind of picture it is, and quotes its sources word for word', () => {
   const html = readFileSync(path.join(__dirname, '..', 'self_evidencing_tree.html'), 'utf8');
-  assert.match(html, /Nothing on this page computes a free energy, a belief or a probability/);
-  assert.match(html, /It is not botany/);
+  assert.match(html, /It is a picture of an idea/);
+  assert.match(html, /The mathematics of belief and free energy is in the textbook/);
+  assert.match(html, /The quotations are his, and the tree is ours/);
+  assert.match(html, /If perception corresponds to hypothesis testing \(Gregory, 1980\); then visual searches might be construed as experiments that generate sensory data\./);
+  assert.match(html, /Frontiers in Psychology<\/i>, 3, 151/);
 });
