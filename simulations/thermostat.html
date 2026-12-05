@@ -240,7 +240,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     <ol class="steps">
       <li><div><b>Watch React meet a cold front.</b> The chart shows a front on its way, but React looks only five minutes ahead. It opens the valve when the cold arrives. The radiator then needs half an hour to reach full heat, and the room drops below the gold band while it waits.<span class="pred">Predict: how cold will the room get before the radiator catches up?</span><button class="btn" data-step="1">React, from the start of the evening</button></div></li>
       <li><div><b>Run the same evening with Plan.</b> The weather and the thermometer errors are exactly the same. Plan imagines the next half hour under every sequence of valve moves it could make. It opens the valve while the evening is still mild, so the radiator is hot when the front arrives.<span class="pred">Predict: when will Plan first open the valve, and will the room leave the band?</span><button class="btn" data-step="2">Plan, same evening</button></div></li>
-      <li><div><b>Send a front yourself and watch the plans change.</b> Your front arrives 30 minutes after you send it. Look at the table called Plans compared. Before the forecast changes, the best plans wait. Afterwards, the best plans heat now.<span class="pred">Predict: how soon after you press will the valve open?</span><button class="btn" data-step="3">Plan, then send a cold front</button></div></li>
+      <li><div><b>Send a front yourself and watch the plans change.</b> Your front arrives 20 minutes after you send it. Look at the table called Plans compared. As soon as the forecast changes, the best plan gains filled squares: the thermostat now means to have the radiator hot in time.<span class="pred">Predict: is 20 minutes of warning enough for a radiator that needs 30?</span><button class="btn" data-step="3">Plan, then send a cold front</button></div></li>
       <li><div><b>Shorten the lookahead to ten minutes.</b> The radiator still takes thirty minutes to warm up. A plan that sees only ten minutes ahead learns about the front too late to use the warning in full.<span class="pred">Predict: will Plan still beat React, and by how much?</span><button class="btn" data-step="4">Plan with a 10-minute lookahead</button></div></li>
       <li><div><b>Take the lag away.</b> Now the radiator reaches full heat within one step. Heating at the last moment is soon enough, so looking further ahead gains nothing. The two counts come out about the same.<span class="pred">Predict: which mode will have the lower count?</span><button class="btn" data-step="5">A radiator with no lag</button></div></li>
     </ol>
@@ -297,7 +297,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <ul>
           <li>The forecast is certain and the thermostat is given it. A real forecast is uncertain, and an agent would have to hold beliefs about the weather too. Because nothing is hidden except the temperature, and the thermometer is equally noisy everywhere, there is nothing here for the thermostat to find out by acting. The curiosity that expected free energy also describes plays no part.</li>
           <li>The thermostat’s model of the room is correct. It knows the heat capacity, the losses and the lag. Nothing is learned. Its only approximations are the half-degree steps of its temperature scale, which make its predictions slightly more spread out than the room really is.</li>
-          <li>React is not a bare switch with a set point. It is the same agent with a horizon of one step, so it knows what the weather is doing in the next five minutes. A simple switch would do no better.</li>
+          <li>React is not a bare switch with a set point. It is the same agent with a horizon of one step, so it knows what the weather is doing in the next five minutes.</li>
           <li>The room is one store of heat at one temperature. Real rooms have warm and cold corners, walls that store heat slowly, and sunshine. The radiator rises and falls in equal steps; a real one warms and cools along curves. The front arrives all at once.</li>
           <li>The valve is either open or shut and is set every five minutes. Cost of fuel is not counted. In the tests Plan had the valve open for about as long as React, within a tenth.</li>
           <li>The picture is drawn from the model’s numbers: the glow of the radiator follows its level, and the colour of the light follows the true temperature. The mist on the window is drawn from a rough estimate of how cold the glass is. The snow, the tree and the sky are scenery.</li>
@@ -487,7 +487,7 @@ const THERMO = (() => {
     K: 6,                  // warm-up steps: cold to full heat in K·dt minutes
     H: 6,                  // planning horizon in steps
     steps: 96,             // one evening: 16:00 to 24:00
-    startMin: 16 * 60, T0: 21, seed: 7, lead: 6, sentLen: 9
+    startMin: 16 * 60, T0: 21, seed: 7, lead: 4, sentLen: 9       // a front sent by the visitor arrives 4 steps later and lasts 9
   };
   const erf = x => { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
     return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
@@ -655,7 +655,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     for (let i = 0; i < 46; i++) DECO.stars.push({ x: rr(GL.x, GL.x + GL.w), y: rr(GL.y, GL.y + 150), a: rr(0.25, 0.9), r: rr(0.5, 1.15), ph: rr(0, 6.28) });
     DECO.houses = [{ x: 512, w: 36, h: 20, win: [[8, 8], [22, 8]] }, { x: 596, w: 44, h: 26, win: [[10, 11]] }, { x: 676, w: 30, h: 17, win: [[17, 7]] }];
     for (let i = 0; i < 420; i++) DECO.blot.push({ x: rr(0, 1280), y: rr(0, 470), r: rr(20, 90), a: rr(0.012, 0.035), d: dr() < 0.5 });
-    for (let i = 0; i < 26; i++) DECO.drops.push({ p: Math.floor(rr(0, 6)), x: rr(0.08, 0.92), y0: rr(0.15, 0.6), len: rr(0.2, 0.55), w: rr(1.2, 2.6), th: rr(0.45, 0.95) });
+    for (let i = 0; i < 15; i++) DECO.drops.push({ p: Math.floor(rr(0, 6)), x: rr(0.08, 0.92), y0: rr(0.12, 0.7), len: rr(0.08, 0.34), w: rr(0.7, 1.5), th: rr(0.5, 0.95) });
   })();
 
   function resize() {
@@ -744,11 +744,11 @@ if (typeof module !== 'undefined') module.exports = THERMO;
       c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.ellipse(955, 322, 2.6, 9, 0.15, 0, 7); c.fill(); c.fillStyle = '#8d7440'; c.fillRect(962.5, 281, 7, 10); }
     // armchair on the right, half out of the picture
     c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(1210, FLOOR + 8, 140, 10, 0, 0, 7); c.fill();
-    { let g = c.createRadialGradient(1150, 320, 10, 1230, 400, 230); g.addColorStop(0, '#a3a892'); g.addColorStop(0.5, '#6f7563'); g.addColorStop(1, '#3d4238'); c.fillStyle = g; rrect(c, 1118, 280, 240, 196, 52); c.fill();
+    { let g = c.createRadialGradient(1150, 320, 10, 1230, 400, 230); g.addColorStop(0, '#8a8f7c'); g.addColorStop(0.5, '#5c6153'); g.addColorStop(1, '#32362e'); c.fillStyle = g; rrect(c, 1118, 280, 240, 196, 52); c.fill();
       c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(1150, 296); c.quadraticCurveTo(1142, 360, 1150, 398); c.stroke();
       g = c.createLinearGradient(0, 392, 0, 440); g.addColorStop(0, '#8a907c'); g.addColorStop(1, '#4a4f43'); c.fillStyle = g; rrect(c, 1140, 394, 220, 44, 16); c.fill(); shade(c, 1140, 430, 220, 30, 0.3, true, true);
-      g = c.createLinearGradient(1150, 330, 1250, 410); g.addColorStop(0, '#a8705c'); g.addColorStop(1, '#6a3f33'); c.fillStyle = g; c.save(); c.translate(1212, 362); c.rotate(-0.16); rrect(c, -38, -34, 76, 68, 16); c.fill(); c.strokeStyle = 'rgba(40,15,10,.3)'; c.lineWidth = 1; rrect(c, -31, -27, 62, 54, 11); c.stroke(); c.restore();
-      g = c.createLinearGradient(1090, 360, 1160, 470); g.addColorStop(0, '#b0b59f'); g.addColorStop(0.35, '#7c826f'); g.addColorStop(1, '#474c40'); c.fillStyle = g; rrect(c, 1090, 362, 72, 106, 26); c.fill();
+      g = c.createLinearGradient(1150, 330, 1250, 410); g.addColorStop(0, '#93604e'); g.addColorStop(1, '#6a3f33'); c.fillStyle = g; c.save(); c.translate(1212, 362); c.rotate(-0.16); rrect(c, -38, -34, 76, 68, 16); c.fill(); c.strokeStyle = 'rgba(40,15,10,.3)'; c.lineWidth = 1; rrect(c, -31, -27, 62, 54, 11); c.stroke(); c.restore();
+      g = c.createLinearGradient(1090, 360, 1160, 470); g.addColorStop(0, '#989d89'); g.addColorStop(0.35, '#676c5c'); g.addColorStop(1, '#474c40'); c.fillStyle = g; rrect(c, 1090, 362, 72, 106, 26); c.fill();
       c.fillStyle = 'rgba(255,255,255,.10)'; rrect(c, 1096, 364, 58, 10, 5); c.fill();
       c.fillStyle = '#2a211a'; c.fillRect(1102, 466, 8, 8); }
     // glass over the picture catches the window
@@ -764,9 +764,9 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     c.fillStyle = rgb([sky[0] + 24, sky[1] + 17, sky[2] + 11]); c.fillRect(0, 0, 160, 70); c.setTransform(0.125, 0, 0, 0.125, 0, 0); c.globalCompositeOperation = 'lighter';
     // lamp: a pool on the wall and cones above and below the shade
     let g = c.createRadialGradient(LAMP.x, LAMP.y, 8, LAMP.x, LAMP.y, 520); g.addColorStop(0, 'rgba(255,205,140,.9)'); g.addColorStop(0.22, 'rgba(250,180,110,.5)'); g.addColorStop(0.55, 'rgba(210,130,70,.16)'); g.addColorStop(1, 'rgba(120,60,20,0)'); c.fillStyle = g; c.fillRect(0, 0, 1280, 560);
-    for (let i = 0; i < 7; i++) { const sp = i * 26, a = 0.075;      // nested cones give the light a soft edge
-      g = c.createLinearGradient(0, 205, 0, -40); g.addColorStop(0, 'rgba(255,200,130,' + a + ')'); g.addColorStop(1, 'rgba(255,200,130,' + a * 0.25 + ')'); c.fillStyle = g; c.beginPath(); c.moveTo(936 - sp * 0.3, 212); c.lineTo(996 + sp * 0.3, 212); c.lineTo(1090 + sp, -40); c.lineTo(842 - sp, -40); c.fill();
-      g = c.createLinearGradient(0, 282, 0, 600); g.addColorStop(0, 'rgba(255,200,130,' + a * 1.2 + ')'); g.addColorStop(1, 'rgba(255,200,130,' + a * 0.4 + ')'); c.fillStyle = g; c.beginPath(); c.moveTo(918 - sp * 0.3, 278); c.lineTo(1014 + sp * 0.3, 278); c.lineTo(1150 + sp * 1.3, 600); c.lineTo(782 - sp * 1.3, 600); c.fill(); }
+    for (let i = 0; i < 6; i++) { const sp = i * 22, a = 0.085;       // the shade cuts the light into two soft scallops on the wall
+      g = c.createLinearGradient(0, 200, 0, -40); g.addColorStop(0, 'rgba(255,200,130,' + a + ')'); g.addColorStop(1, 'rgba(255,200,130,' + a * 0.3 + ')'); c.fillStyle = g; c.beginPath(); c.moveTo(LAMP.x - 250 - sp, -40); c.quadraticCurveTo(LAMP.x, 440 + sp * 1.2, LAMP.x + 250 + sp, -40); c.fill();
+      g = c.createLinearGradient(0, 290, 0, 600); g.addColorStop(0, 'rgba(255,200,130,' + a * 1.15 + ')'); g.addColorStop(1, 'rgba(255,200,130,' + a * 0.45 + ')'); c.fillStyle = g; c.beginPath(); c.moveTo(LAMP.x - 330 - sp * 1.4, 600); c.quadraticCurveTo(LAMP.x, -20 - sp * 1.4, LAMP.x + 330 + sp * 1.4, 600); c.fill(); }
     // window: cool light on the floor and the sill
     const wl = mix(mix([120, 140, 190], [16, 22, 40], night), mix([96, 112, 140], [26, 34, 52], night), cloud), wa = 0.75;
     g = c.createLinearGradient(0, FLOOR, 0, 560); g.addColorStop(0, rgb(wl, wa)); g.addColorStop(1, rgb(wl, wa * 0.45)); c.fillStyle = g; c.beginPath(); c.moveTo(330, FLOOR); c.lineTo(720, FLOOR); c.lineTo(850, 560); c.lineTo(200, 560); c.fill();
@@ -785,16 +785,16 @@ if (typeof module !== 'undefined') module.exports = THERMO;
   }
 
   /* ── what is outside, and the glass ── */
-  let fogDrawn = -1;
-  function paintFog() {
-    const c = fogC.getContext('2d'), s = fogC.width / GL.w; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, fogC.width, fogC.height); c.setTransform(s, 0, 0, s, -GL.x * s, -GL.y * s); const f = vis.fog;
+  let fogDrawn = -1, fogNight = 0;
+  function paintFog(night) {
+    const c = fogC.getContext('2d'), s = fogC.width / GL.w; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, fogC.width, fogC.height); c.setTransform(s, 0, 0, s, -GL.x * s, -GL.y * s); const f = vis.fog, fc = mix([214, 224, 236], [112, 118, 132], night || 0), F = a => 'rgba(' + Math.round(fc[0]) + ',' + Math.round(fc[1]) + ',' + Math.round(fc[2]) + ',' + a + ')';
     panes.forEach((p, i) => { const cx = p.x + p.w / 2, cy = p.y + p.h * 0.42, g = c.createRadialGradient(cx, cy, p.w * 0.12 * (1 - f), cx, cy, p.w * 0.95);
-      g.addColorStop(0, 'rgba(214,224,236,' + 0.5 * f * f + ')'); g.addColorStop(0.55, 'rgba(214,224,236,' + 0.66 * f + ')'); g.addColorStop(1, 'rgba(226,234,244,' + Math.min(0.92, 1.05 * f) + ')'); c.fillStyle = g; c.fillRect(p.x, p.y, p.w, p.h);
-      const g2 = c.createLinearGradient(0, p.y + p.h * 0.5, 0, p.y + p.h); g2.addColorStop(0, 'rgba(226,234,244,0)'); g2.addColorStop(1, 'rgba(232,238,246,' + 0.5 * f + ')'); c.fillStyle = g2; c.fillRect(p.x, p.y, p.w, p.h); });
+      g.addColorStop(0, F(0.42 * f * f)); g.addColorStop(0.55, F(0.6 * f)); g.addColorStop(1, F(Math.min(0.86, f))); c.fillStyle = g; c.fillRect(p.x, p.y, p.w, p.h);
+      const g2 = c.createLinearGradient(0, p.y + p.h * 0.5, 0, p.y + p.h); g2.addColorStop(0, F(0)); g2.addColorStop(1, F(0.45 * f)); c.fillStyle = g2; c.fillRect(p.x, p.y, p.w, p.h); });
     c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round';
     for (const d of DECO.drops) if (f > d.th) { const p = panes[d.p], x = p.x + d.x * p.w, y0 = p.y + d.y0 * p.h, len = d.len * p.h * smooth((f - d.th) / 0.25), y1 = Math.min(y0 + len, p.y + p.h - 1);
-      c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = d.w; c.beginPath(); c.moveTo(x, y0); c.bezierCurveTo(x + 1.2, y0 + len * 0.3, x - 1.2, y0 + len * 0.6, x + 0.4, y1); c.stroke();
-      c.fillStyle = 'rgba(0,0,0,.75)'; c.beginPath(); c.arc(x + 0.4, y1, d.w * 0.95, 0, 7); c.fill(); }
+      c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = d.w; c.beginPath(); c.moveTo(x, y0); c.bezierCurveTo(x + 1.2, y0 + len * 0.3, x - 1.2, y0 + len * 0.6, x + 0.4, y1); c.stroke();
+      c.fillStyle = 'rgba(0,0,0,.6)'; c.beginPath(); c.arc(x + 0.4, y1, d.w * 1.1, 0, 7); c.fill(); }
     c.globalCompositeOperation = 'source-over'; fogDrawn = f;
   }
   function drawOutside(night, cloud) {
@@ -826,7 +826,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     if (vis.snow > 0.03) { c.fillStyle = rgb(mix([225, 232, 244], [120, 132, 156], night * 0.75)); const d = 7 * vis.snow;
       for (const p of panes) { c.beginPath(); c.moveTo(p.x, p.y + p.h); for (let x = 0; x <= p.w; x += p.w / 8) c.lineTo(p.x + x, p.y + p.h - d * (0.7 + 0.3 * Math.sin(x * 0.21 + p.x))); c.lineTo(p.x + p.w, p.y + p.h); c.fill(); } }
     // the glass itself: mist, the lamp reflected, the shadow of the reveal
-    if (vis.fog > 0.004) { if (Math.abs(vis.fog - fogDrawn) > 0.012) paintFog(); c.globalAlpha = 1; c.drawImage(fogC, GL.x, GL.y, GL.w, GL.h); }
+    if (vis.fog > 0.004) { if (Math.abs(vis.fog - fogDrawn) > 0.012 || Math.abs(night - fogNight) > 0.05) { paintFog(night); fogNight = night; } c.globalAlpha = 1; c.drawImage(fogC, GL.x, GL.y, GL.w, GL.h); }
     const ra = 0.05 + 0.13 * night; g = c.createRadialGradient(690, 196, 4, 690, 196, 120); g.addColorStop(0, 'rgba(255,214,150,' + ra * 1.6 + ')'); g.addColorStop(0.2, 'rgba(255,196,128,' + ra + ')'); g.addColorStop(1, 'rgba(255,190,120,0)'); c.fillStyle = g; c.fillRect(GL.x, GL.y, GL.w, GL.h);
     g = c.createLinearGradient(GL.x, GL.y, GL.x + GL.w * 0.7, GL.y + GL.h); g.addColorStop(0.3, 'rgba(255,255,255,0)'); g.addColorStop(0.42, 'rgba(255,255,255,.035)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(GL.x, GL.y, GL.w, GL.h);
     for (const p of panes) { shade(c, p.x, p.y, p.w, 12, 0.5, true); shade(c, p.x, p.y, 7, p.h, 0.35, false); shade(c, p.x + p.w - 5, p.y, 5, p.h, 0.2, false, true); }
@@ -848,10 +848,8 @@ if (typeof module !== 'undefined') module.exports = THERMO;
       for (let i = 0; i < RAD.n - 1; i++) { const x = RAD.x + i * RAD.pitch + RAD.sw; g = c.createLinearGradient(0, RAD.y + 26, 0, RAD.b - 26); const fl = 0.92 + 0.08 * Math.sin(anim * 2.3 + i * 1.7);
         g.addColorStop(0, 'rgba(255,120,40,' + 0.25 * lv + ')'); g.addColorStop(0.5, 'rgba(255,' + Math.round(140 + 60 * lv) + ',' + Math.round(50 + 70 * lv) + ',' + 0.95 * lv * fl + ')'); g.addColorStop(1, 'rgba(255,110,40,' + 0.3 * lv + ')'); c.fillStyle = g; c.fillRect(x - 0.4, RAD.y + 30, RAD.pitch - RAD.sw + 0.8, RAD.b - RAD.y - 60); }
       g = c.createRadialGradient(525, 392, 10, 525, 392, 230); g.addColorStop(0, 'rgba(255,120,50,' + 0.2 * lv + ')'); g.addColorStop(1, 'rgba(255,100,40,0)'); c.fillStyle = g; c.fillRect(280, 180, 500, 380);
-      g = c.createLinearGradient(0, FLOOR, 0, 540); g.addColorStop(0, 'rgba(255,120,50,' + 0.16 * lv + ')'); g.addColorStop(1, 'rgba(255,120,50,0)'); c.fillStyle = g; c.fillRect(350, FLOOR, 350, 70);
-      // warm air rising
-      c.globalCompositeOperation = 'screen'; c.lineCap = 'round'; for (let i = 0; i < 7; i++) { const x0 = RAD.x + 20 + i * 44, ph = anim * 0.5 + i * 0.37, tt = ph % 1, y0 = RAD.y - 4 - tt * 120; c.strokeStyle = 'rgba(255,200,150,' + 0.10 * lv * Math.sin(tt * Math.PI) + ')'; c.lineWidth = 5;
-        c.beginPath(); c.moveTo(x0 + 6 * Math.sin(ph * 6.3), y0); c.bezierCurveTo(x0 + 9, y0 - 12, x0 - 9, y0 - 24, x0 + 5 * Math.sin(ph * 6.3 + 1), y0 - 38); c.stroke(); } }
+      c.save(); c.translate(525, FLOOR + 4); c.scale(1, 0.3); g = c.createRadialGradient(0, 0, 10, 0, 0, 230); g.addColorStop(0, 'rgba(255,120,50,' + 0.2 * lv + ')'); g.addColorStop(1, 'rgba(255,120,50,0)'); c.fillStyle = g; c.fillRect(-230, 0, 460, 230); c.restore();
+}
     c.globalCompositeOperation = 'source-over';
     // thermostat face
     const R = TH.r - 6; g = c.createRadialGradient(TH.x - 6, TH.y - 8, 2, TH.x, TH.y, R); g.addColorStop(0, '#2a2f38'); g.addColorStop(1, '#0c0e12'); c.fillStyle = g; c.beginPath(); c.arc(TH.x, TH.y, R, 0, 7); c.fill();
@@ -980,7 +978,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     // the sentence
     let s; const lagMin = P.K * P.dt, me = mode === 'react' ? 'React' : 'Plan';
     if (S.done && frac >= 1) s = 'The evening is over. On the same weather, React spent ' + oR + ' minutes outside the comfort band and Plan spent ' + oP + '.';
-    else if (event === 'sent') s = 'You sent a cold front. It will arrive at ' + clock(sentAt * P.dt) + '. ' + (R.dec.u ? me + ' has the valve open: P(open now) is ' + fmt(R.dec.pOn, 2) + '.' : me + ' keeps the valve shut for now: P(open now) is ' + fmt(R.dec.pOn, 2) + '.');
+    else if (event === 'sent') s = 'You sent a cold front. It will arrive at ' + clock(sentAt * P.dt) + ', ' + P.lead * P.dt + ' minutes from now. ' + (mode === 'plan' ? (sentAt - sn.t < H ? 'Plan can see it. The plan it now follows has the valve open for ' + R.pol.reduce((x, y) => x + y, 0) * P.dt + ' of the next ' + H * P.dt + ' minutes.' : 'That is beyond the ' + H * P.dt + ' minutes Plan looks ahead, so its plans have not changed yet.') : 'React looks only 5 minutes ahead, so its two plans score exactly as before.');
     else if (T < P.bandLo) s = 'The room is at ' + fmt(T, 1) + ' °C, below the comfort band. The radiator is at level ' + hNow + ' of ' + P.K + (hNow < P.K && R.dec.u ? ' and still warming up.' : hNow === P.K ? ', which is full heat.' : '.') + (w ? ' The room is losing ' + thou(loss) + ' W through the window and walls.' : '');
     else if (T > P.bandHi) s = 'The room is at ' + fmt(T, 1) + ' °C, above the comfort band. ' + (R.dec.u ? 'The valve is open.' : 'The valve is shut, but the radiator is at level ' + hNow + ' of ' + P.K + ' and takes time to cool.');
     else if (!w && nc && nc.to && nc.inSteps <= 9) s = 'A cold front is due in ' + nc.inSteps * P.dt + ' minutes. ' + (R.dec.u ? (mode === 'plan' ? 'Plan has opened the valve already, because the radiator needs ' + lagMin + ' minutes to reach full heat.' : 'React has the valve open, but only because the room feels cool now.')
@@ -1027,7 +1025,7 @@ if (typeof module !== 'undefined') module.exports = THERMO;
     const k = +btn.getAttribute('data-step'); cfg.seed = 7; cfg.K = 6; cfg.H = 6;
     if (k === 1) mode = 'react'; else mode = 'plan';
     if (k === 4) cfg.H = 2; if (k === 5) cfg.K = 1;
-    if (k === 3) { newSim(); let e = firstFront(); while (S.wx[e]) e++; preRoll(e + 5); sentAt = sim.sendFront(); cur = makeSnap(); snap = cur; playing = true; syncSliders(); setPlayLabel(); setMode(mode); readouts('sent'); }
+    if (k === 3) { newSim(); let e = firstFront(); while (S.wx[e]) e++; preRoll(e + 2); sentAt = sim.sendFront(); cur = makeSnap(); snap = cur; playing = true; syncSliders(); setPlayLabel(); setMode(mode); readouts('sent'); }
     else restart(undefined, true);
     stageEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); kick();
   }));
