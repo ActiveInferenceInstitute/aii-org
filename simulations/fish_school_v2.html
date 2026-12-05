@@ -136,6 +136,55 @@ table.insp tr.empty td{color:var(--faint)}
 .read dd.yes{color:var(--accent-deep)}
 kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;background:var(--card);color:var(--ink)}
 @media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1 1 auto;padding:0 10px} #pPred .read{grid-template-columns:1fr;gap:2px} #pPred .read dd{text-align:left;margin-bottom:9px} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -145,6 +194,7 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="school6.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -234,6 +284,67 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from an Institute interview and an Institute lecture. Both discuss the paper whose model this page follows in reduced form, Heins et al. (2024). Each is one to two and a half minutes. Watch one, then press its button and look for the same thing in the water above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="nf57wi3qLjk" data-start="1120" data-end="1186" data-art="10" data-title="Roles in a school keep changing, from Active Inference Insights 019">
+            <button class="poster" type="button" aria-label="Play the clip: Roles in a school keep changing. Starts at 18:40 and runs for 1 min 06 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A school with no leader · clip 1 of 3</span><span class="ttl">Roles in a school keep changing</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference Insights 019 · from 18:40</span><span class="len">1:06</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 18:40. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/nf57wi3qLjk?t=1120" target="_blank" rel="noopener">Open on YouTube at 18:40</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Roles in a school keep changing</h3>
+          <p class="plain">In a school of fish nobody holds a fixed job. A fish at the edge sees danger first. A moment later it may be in the middle and another fish is at the edge. What a fish does depends on where it happens to be.</p>
+          <div class="row"><span>Listen for</span><div><q>The position and the role that individuals play within the school are not fixed. So fish can go to different sides of the school. Some fish can kind of act as the eyes and ears of the school.</q> <a href="https://youtu.be/nf57wi3qLjk?t=1136" target="_blank" rel="noopener" aria-label="Open on YouTube at 18:56"><time>18:56</time></a></div></div>
+          <div class="row"><span>Then try</span><div>One fish will be marked, with the distances it senses on each side. Say which fish you expect to carry the largest errors, those in the middle or those at the edge. Then press Another fish a few times and compare.<br><button class="btn" data-step="2">Show me one fish</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 1 and 2</small></summary><div><p>On this page every fish runs the same model with the same numbers. Differences between fish come only from position: which of the four sectors hold neighbours, and how far the sensed distances <i>y</i> are from the preferred distance η. A fish at the edge may have sectors with no neighbour in them, and those sectors drop out of its free energy. When it moves inward that changes.</p><p>The speaker’s wider point is about where to draw the boundary of a group treated as one agent, when its members keep changing places. The page does not attempt this. The outline round each group is a convex hull, and no statistical boundary (Markov blanket) is computed.</p><p><a href="#eq-errors">Equation 1, prediction errors</a> · <a href="#eq-free">Equation 2, free energy of one fish</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="nf57wi3qLjk" data-start="2856" data-end="2984" data-art="11" data-title="Each fish reduces its own error, from Active Inference Insights 019">
+            <button class="poster" type="button" aria-label="Play the clip: Each fish reduces its own error. Starts at 47:36 and runs for 2 min 08 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A school with no leader · clip 2 of 3</span><span class="ttl">Each fish reduces its own error</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference Insights 019 · from 47:36</span><span class="len">2:08</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 47:36. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/nf57wi3qLjk?t=2856" target="_blank" rel="noopener">Open on YouTube at 47:36</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Each fish reduces its own error</h3>
+          <p class="plain">A fish in this kind of model does not need to know where it is, or to think about itself at all. It expects its neighbours to be a certain distance away. When they are not, it changes its own speed and direction until the mismatch shrinks.</p>
+          <div class="row"><span>Listen for</span><div><q>All they do is they have some velocity vector, and that induces prediction errors, and what they can do is they can just change that velocity to basically reduce prediction errors.</q> <a href="https://youtu.be/nf57wi3qLjk?t=2877" target="_blank" rel="noopener" aria-label="Open on YouTube at 47:57"><time>47:57</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Take that one ability away. With action off, the fish still sense and still update their beliefs, but cannot turn or change speed in response. Say whether you think the school will hold together. Then watch the free energy per fish.<br><button class="btn" data-step="4">Action off</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>In equation 4 the heading θ and speed <i>s</i> of a fish descend its own free energy <i>F</i>. Action enters only through its effect on what the fish senses: turning or changing speed alters how fast each sector’s distance is changing. No fish has access to another’s errors, and none holds a belief about its own position.</p><p>The page departs from the published model in ways that touch this passage. It adds a prior on the fish’s own cruising speed, limits on turning and speed, and random noise on heading, so behaviour here is not quite a fixed function of what is sensed. The small memory the speaker mentions is the belief μ carried from one step to the next.</p><p><a href="#eq-act">Equation 4, action</a> · <a href="#leftout1">What this model leaves out</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="ran1M2UmD80" data-start="1849" data-end="2002" data-art="12" data-title="The paper’s summary, read aloud, from ActInf for the Social Sciences 2023">
+            <button class="poster" type="button" aria-label="Play the clip: The paper’s summary, read aloud. Starts at 30:49 and runs for 2 min 33 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A school with no leader · clip 3 of 3</span><span class="ttl">The paper’s summary, read aloud</span><span class="go" aria-hidden="true"></span><span class="from">ActInf for the Social Sciences 2023 · from 30:49</span><span class="len">2:33</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 30:49. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/ran1M2UmD80?t=1849" target="_blank" rel="noopener">Open on YouTube at 30:49</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>The paper’s summary, read aloud</h3>
+          <p class="plain">Older models of schooling give each fish rules: move away from close neighbours, move towards distant ones, line up. The paper behind this page writes in no such rules. Each fish only tries to keep its surprise low, and the familiar group patterns appear.</p>
+          <div class="row"><span>Listen for</span><div><q>We demonstrate that many empirically observed collective phenomena, including cohesion, milling and directed motion, emerge naturally when considering behaviour as driven by active Bayesian inference, without explicitly building behavioural rules or goals into individual agents.</q> <a href="https://youtu.be/ran1M2UmD80?t=1963" target="_blank" rel="noopener" aria-label="Open on YouTube at 32:43"><time>32:43</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The fish will start scattered, each heading its own way, with no predator. Say which of the three you expect to see: a group that holds together, a group that circles, a group that travels one way. Then watch polarisation and rotation.<br><button class="btn" data-step="1">Scatter and watch</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 4 and 6</small></summary><div><p>The speaker is reading the summary of the preprint that became Heins et al. (2024). The “social forces” it mentions are not written into equation 4. They appear in the gradient of <i>F</i>: a neighbour that is too far or receding produces an error that turns the fish towards it, and one that is too close or approaching turns it away. Cohesion, milling and directed motion are read off the group with polarisation <i>P</i> and rotation <i>M</i>, which the fish do not compute.</p><p>This page is a reduced form of that model. Beliefs are kept to two orders, each fish attends to at most eight neighbours per sector, and the fish do not learn while swimming. The predator and the looming term are additions made for this page.</p><p><a href="#eq-act">Equation 4, action</a> · <a href="#eq-group">Equation 6, polarisation and rotation</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing the published model, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Watch a school form.</b> The fish start scattered, each heading its own way, with no predator. Nothing in the model mentions a school. Predict whether they will stay scattered. Then watch the groups merge, the spacing tighten and polarisation rise. Sometimes the group circles as a mill on the way, and now and then it stays one.<br><button class="btn" data-step="1">Scatter and watch</button></div></li>
@@ -250,13 +361,13 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
     <div class="prose">
       <p>Every fish runs the same small model, a reduced form of the one in Heins et al. (2024). The numbers under each equation are those of one fish at this moment: <span id="mWho"></span>. Choose another with “Inspect one fish”.</p>
 
-      <div class="eq"><span class="name">1 · What a fish expects, and its prediction errors</span>
+      <div id="eq-errors" class="eq"><span class="name">1 · What a fish expects, and its prediction errors</span>
         <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>ε</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mi>μ</mi><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>=</mo><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mi>ω</mi></msub><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><mi>α</mi><mo>(</mo><mi>μ</mi><mo>−</mo><mi>η</mi><mo>)</mo></mtd></mtr></mtable></math>
         <span class="live" id="live1"></span>
       </div>
       <p>In each sector, <i>y</i> is the sensed mean distance to the nearest neighbours and <i>y′</i> its sensed rate of change. <i>μ</i> and <i>μ′</i> are the fish's beliefs about that distance and its rate of change. The fish expects any distance to relax towards its preferred value <i>η</i> at rate <i>α</i>. A prediction error is the gap between what is sensed and what is believed (the first two), or between a belief and what the fish's own model expects of it (the third).</p>
 
-      <div class="eq"><span class="name">2 · Free energy of one fish</span>
+      <div id="eq-free" class="eq"><span class="name">2 · Free energy of one fish</span>
         <math display="block"><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mi>l</mi></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>ω</mi></msub><msubsup><mi>ε</mi><mi>ω</mi><mn>2</mn></msubsup><mo>]</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Π</mi><mi>s</mi></msub><msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo></mrow><mn>2</mn></msup></math>
         <span class="live" id="live2"></span>
       </div>
@@ -268,7 +379,7 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
       </div>
       <p>This is generalised filtering: each belief moves down the gradient of <i>F</i>, and the belief about distance is also carried along by the belief about its rate of change.</p>
 
-      <div class="eq"><span class="name">4 · Action: heading and speed descend the same F</span>
+      <div id="eq-act" class="eq"><span class="name">4 · Action: heading and speed descend the same F</span>
         <math display="block"><mtable columnalign="left"><mtr><mtd><mover><mi>θ</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>θ</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>θ</mi></mrow></mfrac><mo>=</mo><msub><mi>κ</mi><mi>θ</mi></msub><mi>s</mi><munder><mo>∑</mo><mi>l</mi></munder><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>(</mo><msub><mover><mi>r</mi><mo>^</mo></mover><mi>l</mi></msub><mo>·</mo><mover><mi>n</mi><mo>^</mo></mover><mo>)</mo></mtd></mtr><mtr><mtd><mover><mi>s</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>s</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>s</mi></mrow></mfrac><mo>=</mo><msub><mi>κ</mi><mi>s</mi></msub><mo>[</mo><munder><mo>∑</mo><mi>l</mi></munder><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>(</mo><msub><mover><mi>r</mi><mo>^</mo></mover><mi>l</mi></msub><mo>·</mo><mover><mi>t</mi><mo>^</mo></mover><mo>)</mo><mo>−</mo><msub><mi>Π</mi><mi>s</mi></msub><mo>(</mo><mi>s</mi><mo>−</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo><mo>]</mo></mtd></mtr></mtable></math>
         <span class="live" id="live4"></span>
       </div>
@@ -280,7 +391,7 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
       </div>
       <p>The predator is a fifth channel, treated like a sector: a sensed distance <span style="white-space:nowrap"><i>y</i><sub><i>p</i></sub></span> to the nearest part of its body, with its own large preferred distance. On top of that the fish senses how fast the predator is closing relative to how far away it is. This ratio <i>λ</i> is the rate at which the predator's image grows, and it equals one over the time to collision <i>τ</i> at the present closing speed (Lee 1976). The fish's model of calm water predicts <i>λ</i> = 0, with precision <span style="white-space:nowrap"><i>Π</i><sub><i>λ</i></sub></span>, so <i>λ</i> itself is the prediction error. It is small for a predator cruising at a distance and grows steeply in the last moments of a lunge. It moves the fish by the same rule as equation 4: turning or speeding up changes <span style="white-space:nowrap"><i>y</i><sub><i>p</i></sub>′</span>, and so changes <i>λ</i>. A fish answering it may swim far above cruising speed for a moment, a fast start, until a reserve that takes three seconds to refill is spent. That reserve is a limit on the body, not a rule of behaviour. This term and that limit are ours; they are not in Heins et al. (2024).</p>
 
-      <div class="eq"><span class="name">6 · What is measured of the group</span>
+      <div id="eq-group" class="eq"><span class="name">6 · What is measured of the group</span>
         <math display="block"><mi>P</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo><mo>,</mo><mspace width="1.4em"/><mi>M</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>r</mi><mo>^</mo></mover><mrow><mi>i</mi><mi>c</mi></mrow></msub><mo>×</mo><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo></math>
         <span class="live" id="live5"></span>
       </div>
@@ -307,6 +418,8 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. Conor Heins ~ Active Inference Insights 019 ~ Collective Behaviour, Attention, Intelligence. Recording. <a href="https://www.youtube.com/watch?v=nf57wi3qLjk">youtube.com/watch?v=nf57wi3qLjk</a></li>
+      <li data-clipsrc>Active Inference Institute (2023). Collective Behavior (Lecture) ~ Daniel Friedman ~ Active Inference for the Social Sciences 2023. Recording. <a href="https://www.youtube.com/watch?v=ran1M2UmD80">youtube.com/watch?v=ran1M2UmD80</a></li>
       <li>Heins, C., Millidge, B., Da Costa, L., Mann, R. P., Friston, K. J. &amp; Couzin, I. D. (2024). Collective behavior from surprise minimization. <i>Proceedings of the National Academy of Sciences</i> 121(17), e2320239121. <a href="https://doi.org/10.1073/pnas.2320239121">doi:10.1073/pnas.2320239121</a></li>
       <li>Couzin, I. D., Krause, J., James, R., Ruxton, G. D. &amp; Franks, N. R. (2002). Collective memory and spatial sorting in animal groups. <i>Journal of Theoretical Biology</i> 218, 1–11. <a href="https://doi.org/10.1006/jtbi.2002.3065">doi:10.1006/jtbi.2002.3065</a></li>
       <li>Tunstrøm, K., Katz, Y., Ioannou, C. C., Huepe, C., Lutz, M. J. &amp; Couzin, I. D. (2013). Collective states, multistability and transitional behavior in schooling fish. <i>PLoS Computational Biology</i> 9(2), e1002915. <a href="https://doi.org/10.1371/journal.pcbi.1002915">doi:10.1371/journal.pcbi.1002915</a></li>
@@ -1865,6 +1978,56 @@ if (typeof window !== 'undefined') window.SCHOOL = SCHOOL;
   window.VIEW = { atlas, predSprites, draw: () => draw(0), refresh: () => { computeHulls(); draw(0); refreshUI(true); drawPlane(); say(); }, cam, setPlaying, setMode, strike: strikeNow, labels, bubbles,
     get mode() { return mode; }, get sel() { return sel; }, set sel(v) { sel = v; }, get timeScale() { return timeScale; }, set slow(v) { slowT = v; }, fx, fy, view: () => ({ Vw, Vh, sc, W, H }) };
   if (playing) requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

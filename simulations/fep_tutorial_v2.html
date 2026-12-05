@@ -162,6 +162,55 @@ table.mx td.z{color:var(--faint)}
   .stage .cap{position:static;padding:7px 12px 8px;background:#0d0f12}
 }
 @media (max-width:900px) and (min-height:640px){ .stage{position:sticky;top:0;z-index:10} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -171,6 +220,7 @@ table.mx td.z{color:var(--faint)}
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="fep_tutorial.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -298,6 +348,67 @@ table.mx td.z{color:var(--faint)}
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from a recorded tutorial and from the Institute’s study group on the textbook. Each is two to three minutes. Watch one, then press its button and look for the same tables in the pond above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="bDJbEofbvyk" data-start="1426" data-end="1566" data-art="10" data-title="The whole model in one pass, from Step-by-Step Tutorial, part 2">
+            <button class="poster" type="button" aria-label="Play the clip: The whole model in one pass. Starts at 23:46 and runs for 2 min 20 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The complete loop · clip 1 of 3</span><span class="ttl">The whole model in one pass</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 2 · from 23:46</span><span class="len">2:20</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 23:46. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/bDJbEofbvyk?t=1426" target="_blank" rel="noopener">Open on YouTube at 23:46</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>The whole model in one pass</h3>
+          <p class="plain">A model of this kind is a short list of parts. There are hidden states and the outcomes they produce. There are beliefs about where things start and how they change. There are preferences, and plans that are scored against them.</p>
+          <div class="row"><span>Listen for</span><div><q>You’re trying to find the policy which corresponds to a set of state transitions that will generate the observations over time that are going to be as consistent as possible with your preferences.</q> <a href="https://youtu.be/bDJbEofbvyk?t=1506" target="_blank" rel="noopener" aria-label="Open on YouTube at 25:06"><time>25:06</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Each letter the speaker names has a table on this page. Predict which table the fish needs first when an outcome arrives. Then press the button and walk the eight steps, finding each letter as it comes.<br><button class="btn" type="button" data-try="walk">Start at step 1</button></div></div>
+          <details class="deeper"><summary>In the model <small>A, B, C, D and G</small></summary><div><p>The page has the same parts: A for outcomes given states, B with one table for each action, C for preferred outcomes, D for the first belief, and G for scoring policies. The speaker also names a habit prior E and a precision. Here E is flat, and the precision γ is a slider that is not updated by the model.</p><p>The tutorial this passage belongs to works through a different task: two slot machines and a hint that can be taken at a cost. This page uses a fish, three food patches and scent. The speaker describes the best policy as the one whose outcomes best match the preferences. On the page G also counts expected information, so a policy can score well by finding out.</p><p><a href="#eq-G">Expected free energy of a policy</a> · <a href="#eq-pi">Policy selection</a></p><p>Further viewing: <a href="https://youtu.be/H5AolqFl2Nw?t=3135" target="_blank" rel="noopener">the model as a partially observable Markov decision process, 52:15</a> · <a href="https://youtu.be/H5AolqFl2Nw?t=3845" target="_blank" rel="noopener">the stages of policy selection, and what a softmax does, 64:05</a> · <a href="https://youtu.be/wAd-ARzquj8?t=4023" target="_blank" rel="noopener">habit, present free energy and expected free energy in one policy equation, 67:03</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="TLAQxiO9whQ" data-start="794" data-end="916" data-art="11" data-title="States, A, B and D, step by step, from Textbook Group, Cohort 8">
+            <button class="poster" type="button" aria-label="Play the clip: States, A, B and D, step by step. Starts at 13:14 and runs for 2 min 02 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The complete loop · clip 2 of 3</span><span class="ttl">States, A, B and D, step by step</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 8 · from 13:14</span><span class="len">2:02</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 13:14. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/TLAQxiO9whQ?t=794" target="_blank" rel="noopener">Open on YouTube at 13:14</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>States, A, B and D, step by step</h3>
+          <p class="plain">Some things cannot be seen directly, such as the true temperature of a room. They are called hidden, or latent, states. At each moment a hidden state gives off something that can be seen, such as a thermometer reading. The state itself moves on from one moment to the next.</p>
+          <div class="row"><span>Listen for</span><div><q>Every time step an observation is emitted, like a thermometer reading is emitted from the latent state. And then we have D, which is the initial prior on the latent state, just to kick the chain off.</q> <a href="https://youtu.be/TLAQxiO9whQ?t=832" target="_blank" rel="noopener" aria-label="Open on YouTube at 13:52"><time>13:52</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The fish’s thermometer is scent. The button makes scent say nothing about where the food is. Predict what the fish can still learn from. Then press it, and use the step markers to return to step 1 and read the scent rows of table A.<br><button class="btn" type="button" data-try="scent">Set scent information to 0 and run</button></div></div>
+          <details class="deeper"><summary>In the model <small>tables A, B and D</small></summary><div><p>On this page a hidden state is a pair: the zone the fish is in and the patch where the food lies, 18 states in all. A gives the probability of each outcome in each state. D is used once, at the first moment. After that the prior is B applied to the previous posterior, as the speaker says.</p><p>The speaker’s example is a room and a thermometer, with no action yet, so there is a single B. The pond has one B for each action from the start. With scent information at 0 a scent no longer depends on how far away the food is, so away from the patches it leaves the belief where it was. Eating, or failing to eat at a patch, still moves it.</p><p><a href="#eq-bayes">Perception: Bayes’ rule</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="TLAQxiO9whQ" data-start="1140" data-end="1304" data-art="12" data-title="Actions as index cards, from Textbook Group, Cohort 8">
+            <button class="poster" type="button" aria-label="Play the clip: Actions as index cards. Starts at 19:00 and runs for 2 min 44 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The complete loop · clip 3 of 3</span><span class="ttl">Actions as index cards</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 8 · from 19:00</span><span class="len">2:44</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 19:00. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/TLAQxiO9whQ?t=1140" target="_blank" rel="noopener">Open on YouTube at 19:00</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Actions as index cards</h3>
+          <p class="plain">Each action has its own table that says how the world changes if that action is taken. Think of the tables as index cards of the same shape. Choosing an action is choosing which card to play next. A score called expected free energy guides the choice.</p>
+          <div class="row"><span>Listen for</span><div><q>What action selection is, it’s like rifling through the index card file cabinet and saying, which index card am I going to play to transition the latent state?</q> <a href="https://youtu.be/TLAQxiO9whQ?t=1219" target="_blank" rel="noopener" aria-label="Open on YouTube at 20:19"><time>20:19</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The fish has three cards: stay, clockwise and anticlockwise. The button lets it plan only one card ahead. Predict whether it will set off from the Reeds. Then press it, and afterwards raise the planning horizon H to 2.<br><button class="btn" type="button" data-try="h1">Set H = 1 and run</button></div></div>
+          <details class="deeper"><summary>In the model <small>table B and policies</small></summary><div><p>B on this page is three tables, one each for stay, clockwise and anticlockwise; step 1 shows them one at a time. A policy is a sequence of H actions, so there are 3<sup>H</sup> policies. Each is rolled forward through its B tables and then through A, and scored by G.</p><p>The speaker’s examples are the weather and a two-card file. The speaker also mentions a prior over policies that G then updates. Here that prior is flat, so Q(π) is a softmax of −γG alone, and the probability of an action is the sum of Q(π) over the policies that begin with it.</p><p><a href="#eq-G">Expected free energy of a policy</a> · <a href="#eq-pi">Policy selection</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers use their own examples, not this pond; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <p class="prose">The eight steps above are the main exercise. When you have walked them, these four experiments use free play. Each button sets the pond up; the settings it changes are listed.</p>
     <ol class="steps">
@@ -313,7 +424,7 @@ table.mx td.z{color:var(--faint)}
     <div class="prose">
       <p>Hidden states are written <i>s</i>, outcomes <i>o</i>, actions <i>u</i> and policies <i>π</i>. P is the fish's generative model; Q is its current belief. Logarithms are natural, so quantities are in nats. The values under each equation are those of the moment now on the stage.</p>
 
-      <div class="eq"><span class="name">Perception: Bayes' rule (step 2)</span>
+      <div id="eq-bayes" class="eq"><span class="name">Perception: Bayes' rule (step 2)</span>
         <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"/><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"/><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
         <span class="live" id="eqBayes"></span></div>
       <p>P(o | s) is a row of A. P(s) is D at the first moment and afterwards B(u) applied to the previous posterior. Code: <code>AIF.bayes</code>.</p>
@@ -323,13 +434,13 @@ table.mx td.z{color:var(--faint)}
         <span class="live" id="eqF"></span></div>
       <p>D<sub>KL</sub> is the Kullback–Leibler divergence, a measure of how far one distribution is from another; it is never negative. So F ≥ −ln P(o), with equality when Q is the exact posterior. Code: <code>AIF.vfe</code>.</p>
 
-      <div class="eq"><span class="name">Expected free energy of a policy (steps 5 to 7)</span>
+      <div id="eq-G" class="eq"><span class="name">Expected free energy of a policy (steps 5 to 7)</span>
         <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mspace width="0.2em"/><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>risk</mtext></munder><mo>+</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>ambiguity</mtext></munder></mrow></math>
         <math display="block"><mrow><mo>=</mo><munder><mo>∑</mo><mi>τ</mi></munder><mspace width="0.2em"/><mo>−</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>,</mo><mi>π</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mtext>epistemic value</mtext></munder><mo>−</mo><munder><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>|</mo><mi>π</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>ln</mi><mspace width="0.15em"/><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>τ</mi></msub><mo>)</mo><mo>]</mo></mrow><mtext>pragmatic value</mtext></munder></mrow></math>
         <span class="live" id="eqG"></span></div>
       <p>τ runs over the future steps of the policy. Q(s<sub>τ</sub> | π) comes from applying B for each action in turn; Q(o<sub>τ</sub> | π) = A · Q(s<sub>τ</sub> | π); P(o<sub>τ</sub>) is C; H is Shannon entropy. Code: <code>AIF.efe</code>, summed in <code>AIF.evaluatePolicies</code>.</p>
 
-      <div class="eq"><span class="name">Policy selection (step 8)</span>
+      <div id="eq-pi" class="eq"><span class="name">Policy selection (step 8)</span>
         <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mspace width="0.15em"/><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>π</mi><mo>:</mo><msub><mi>π</mi><mn>1</mn></msub><mo>=</mo><mi>u</mi></mrow></munder><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo></mrow></math>
         <span class="live" id="eqPi"></span></div>
       <p>σ is the softmax. The textbook's general form is Q(π) = σ(ln E − γG − F), with E a prior over policies (habit) and F the free energy of past outcomes under each policy. Here E is flat, and every policy is re-evaluated from the current posterior at every step, so the F term is the same for all policies and drops out. Code: <code>AIF.policyPosterior</code> and <code>sim.plan</code>.</p>
@@ -351,6 +462,8 @@ table.mx td.z{color:var(--faint)}
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. ActInf ModelStream #001.2: “A Step-by-Step Tutorial on Active Inference”. Recording. <a href="https://www.youtube.com/watch?v=bDJbEofbvyk">youtube.com/watch?v=bDJbEofbvyk</a></li>
+      <li data-clipsrc>Active Inference Institute (2025). ActInf Textbook Group, Cohort 8, Session 14 (Chapter 7). Recording. <a href="https://www.youtube.com/watch?v=TLAQxiO9whQ">youtube.com/watch?v=TLAQxiO9whQ</a></li>
       <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
       <li>Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., &amp; Friston, K. (2020). Active inference on discrete state-spaces: a synthesis. <i>Journal of Mathematical Psychology</i>, 99, 102447. <a href="https://doi.org/10.1016/j.jmp.2020.102447">doi:10.1016/j.jmp.2020.102447</a></li>
       <li>Smith, R., Friston, K. J., &amp; Whyte, C. J. (2022). A step-by-step tutorial on active inference and its application to empirical data. <i>Journal of Mathematical Psychology</i>, 107, 102632. <a href="https://doi.org/10.1016/j.jmp.2021.102632">doi:10.1016/j.jmp.2021.102632</a></li>
@@ -1324,6 +1437,56 @@ caust = makeCaustics(); readColours(); resizeStage();
 ui.running = !reduce;                     /* opening state: the loop already running at step 1 */
 sync(); setLoop(); if (reduce) drawStage(0);
 window.VIEW = { sim, ui, drawn, goStep, doAct, setRunning, sync, f3, f2 };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

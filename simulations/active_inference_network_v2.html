@@ -129,6 +129,55 @@ aside.readouts .panel+.panel{margin-top:0}
 .prose h3{margin-top:4px}
 .eq p{font:400 15px/1.5 var(--serif);color:var(--soft);margin-top:8px;max-width:70ch}
 .eq math{display:block;margin:4px 0}
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -138,6 +187,7 @@ aside.readouts .panel+.panel{margin-top:0}
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="active_inference_network.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -198,6 +248,67 @@ aside.readouts .panel+.panel{margin-top:0}
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from two of the Institute’s livestreams and one of its lectures. Each is between one and one and a half minutes. Watch one, then press its button and look for the same thing among the agents above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="q3qBepJf3vA" data-start="6496" data-end="6575" data-art="10" data-title="Two clocks on a table, from ActInf Livestream 020.2">
+            <button class="poster" type="button" aria-label="Play the clip: Two clocks on a table. Starts at 108:16 and runs for 1 min 19 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Agents fall into step · clip 1 of 3</span><span class="ttl">Two clocks on a table</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 020.2 · from 108:16</span><span class="len">1:19</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 108:16. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/q3qBepJf3vA?t=6496" target="_blank" rel="noopener">Open on YouTube at 108:16</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Two clocks on a table</h3>
+          <p class="plain">Put two pendulum clocks on the same table and after a while they tick together. The table carries a little of each clock’s movement to the other. Hold the table perfectly still and they stay apart.</p>
+          <div class="row"><span>Listen for</span><div><q>If you would fix the table perfectly, the things would not synchronise, and if you would let it slide a little bit and wobble a little bit, then they do synchronise.</q> <a href="https://youtu.be/q3qBepJf3vA?t=6545" target="_blank" rel="noopener" aria-label="Open on YouTube at 109:05"><time>109:05</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Two agents will start with too little coupling to lock, like clocks on a table that hardly moves. Say how far you expect to raise K before they keep a steady gap. Then raise K and watch the red arcs.<br><button class="btn" data-step="3">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>On this page the part of the table is played by the coupling <i>K</i>. Each agent gives a precision of <i>K</i>/2 to what it senses of the other, and the pair locks once <i>K</i> is at least the difference between their natural frequencies. At <i>K</i> = 0 each keeps its own rhythm, as the clocks do on a fixed table.</p><p>The clocks are coupled through a physical medium. The agents here sense each other’s phase directly and without noise. The speaker also doubts that calling the table a Markov blanket adds anything to the plain causal story. The page takes no side on that; it treats the general question as open.</p><p><a href="#eq-two">Equation 4, two agents</a> · <a href="#eq-descend">Equation 2, descent on free energy</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="ran1M2UmD80" data-start="2807" data-end="2895" data-art="11" data-title="Turn-taking as synchrony, from ActInf for the Social Sciences 2023">
+            <button class="poster" type="button" aria-label="Play the clip: Turn-taking as synchrony. Starts at 46:47 and runs for 1 min 28 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Agents fall into step · clip 2 of 3</span><span class="ttl">Turn-taking as synchrony</span><span class="go" aria-hidden="true"></span><span class="from">ActInf for the Social Sciences 2023 · from 46:47</span><span class="len">1:28</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 46:47. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/ran1M2UmD80?t=2807" target="_blank" rel="noopener">Open on YouTube at 46:47</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Turn-taking as synchrony</h3>
+          <p class="plain">Being in synchrony does not have to mean doing the same thing at the same moment. Two people taking turns in a conversation are closely coordinated, although one is silent whenever the other speaks. What matters is that knowing what one is doing tells you about the other.</p>
+          <div class="row"><span>Listen for</span><div><q>Turn-taking is generalised synchrony, because these two agents, the time that they’re talking has very high mutual information on the other, even though the correlation with their speaking might be negative.</q> <a href="https://youtu.be/ran1M2UmD80?t=2821" target="_blank" rel="noopener" aria-label="Open on YouTube at 47:01"><time>47:01</time></a></div></div>
+          <div class="row"><span>Then try</span><div>A locked pair is waiting. Agent 1 is about to stop listening. Say who you expect to follow whom, and whether the two will still be in step. Then press Deafen agent 1 and watch the gap between them.<br><button class="btn" data-step="4">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>With agent 1 deaf, κ<sub>12</sub> = 0. Agent 1 runs at its own frequency and agent 2 follows at a constant lag, given under equation 4. The phases are no longer equal, yet the pair is still locked: the difference between them is steady. A phase-locking value measures how steady that difference is, not how small. One phase still tells you the other.</p><p>The page has no turn-taking. Both agents emit their phase all the time, and precisions are fixed. In the duet papers the birds take turns by lowering the precision of their own sensations while they sing. Mutual information is estimated on this page only for the two-community graph.</p><p><a href="#eq-two">Equation 4, two agents</a> · <a href="#eq-info">Equation 5, information between communities</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="7_JLMK3agpA" data-start="4727" data-end="4799" data-art="12" data-title="The technical statement, from ActInf Livestream 032.0">
+            <button class="poster" type="button" aria-label="Play the clip: The technical statement. Starts at 78:47 and runs for 1 min 12 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Agents fall into step · clip 3 of 3</span><span class="ttl">The technical statement</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 032.0 · from 78:47</span><span class="len">1:12</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 78:47. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/7_JLMK3agpA?t=4727" target="_blank" rel="noopener">Open on YouTube at 78:47</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>The technical statement</h3>
+          <p class="plain">This passage is read from a technical paper and is hard going. What it amounts to is this. When the parts of a system are only thinly connected, you can separate an inside from an outside, and the inside can come to move in step with the outside. The paper’s example shows that this can happen. It does not show that it always does.</p>
+          <div class="row"><span>Listen for</span><div><q>One way of understanding the ensuing coupling between internal and external states is in terms of generalised synchrony.</q> <a href="https://youtu.be/7_JLMK3agpA?t=4768" target="_blank" rel="noopener" aria-label="Open on YouTube at 79:28"><time>79:28</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Two communities are joined only by a few bridges. Say what you expect each read-out to do when the bridges are cut, and when they are restored. Then press Cut the bridges, wait, and restore them.<br><button class="btn" data-step="6">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 5</small></summary><div><p>The page’s version of sparse coupling is the two-community graph. The agents that hold the bridges stand between the two interiors. Equation 5 estimates what one interior tells you about the other, first outright and then once the linking agents are known. Near a locked state, with symmetric precisions and noise, the second should be close to zero.</p><p>The paper’s worked example is a pair of sparsely coupled Lorenz systems, which are chaotic, treated with a Gaussian approximation. This page has phase oscillators, point beliefs and no chaos, and its estimates come from short windows. Like the passage, it offers one case in which the structure appears, not a general result.</p><p><a href="#eq-info">Equation 5, what one community tells you about the other</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing clocks, conversation and a technical paper, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Find the threshold.</b> The agents start with almost no precision for one another, and each keeps its own rhythm. Before you touch K, move the gold marker to the coupling at which you expect a shared rhythm to appear, and commit. Then raise K slowly and watch the green point on the chart. The theory curve appears once you have committed.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
@@ -218,7 +329,7 @@ aside.readouts .panel+.panel{margin-top:0}
       <math display="block"><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>[</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow></math>
       <p>Agent <i>i</i> expects the signal from <i>j</i> to share its own phase, with a von Mises density (the circular counterpart of a Gaussian) of precision κ<sub>ij</sub>. Precision is the confidence placed in a prediction. With a point belief at θ<sub>i</sub>, the free energy F<sub>i</sub> is the negative log probability of what the agent senses. It is written here in nats above its minimum, so it is zero when every neighbour is exactly in phase.</p>
       <span class="live" id="live1"></span></div>
-    <div class="eq"><span class="name">2 · Each agent descends its own free energy</span>
+    <div id="eq-descend" class="eq"><span class="name">2 · Each agent descends its own free energy</span>
       <math display="block"><mrow><msub><mover><mi>θ</mi><mo>˙</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mo>∂</mo><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><mo>∂</mo><msub><mi>θ</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>sin</mi><mo>(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo></mrow></math>
       <p>ω<sub>i</sub> is the agent's natural frequency: its prior belief about how fast its own phase advances. The second term is a sum of prediction errors, sin(θ<sub>j</sub> − θ<sub>i</sub>), each weighted by its precision. This is the textbook's gradient flow for continuous states, with the expected motion ω<sub>i</sub> in place of Dμ.</p>
       <span class="live" id="live2"></span></div>
@@ -227,12 +338,12 @@ aside.readouts .panel+.panel{margin-top:0}
       <math display="block"><mrow><msub><mi>K</mi><mi>c</mi></msub><mo>=</mo><mn>2</mn><mi>Δ</mi><mo>,</mo><mspace width="0.8em"/><mi>r</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mi>K</mi><mi>c</mi></msub><mo>/</mo><mi>K</mi></mrow></msqrt><mspace width="0.6em"/><mtext>for </mtext><mi>K</mi><mo>&gt;</mo><msub><mi>K</mi><mi>c</mi></msub></mrow></math>
       <p>The order parameter r, between 0 and 1, measures how closely the phases agree, and ψ is their mean phase. Each agent is pulled towards ψ with a strength that grows with r, so agreement breeds agreement. For natural frequencies drawn from a Cauchy distribution of half-width Δ and very many agents, Kuramoto's result is exact: no shared rhythm below K<sub>c</sub>, and the curve above it. The white vector in the polar plot is r e<sup>iψ</sup>.</p>
       <span class="live" id="live3"></span></div>
-    <div class="eq"><span class="name">4 · Two agents</span>
+    <div id="eq-two" class="eq"><span class="name">4 · Two agents</span>
       <math display="block"><mrow><mi>φ</mi><mo>=</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>θ</mi><mn>2</mn></msub><mo>:</mo><mspace width="0.6em"/><mover><mi>φ</mi><mo>˙</mo></mover><mo>=</mo><mo>(</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>)</mo><mo>−</mo><mo>(</mo><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub><mo>)</mo><mi>sin</mi><mi>φ</mi></mrow></math>
       <math display="block"><mrow><mtext>locked when </mtext><mo>|</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>|</mo><mo>≤</mo><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub><mo>,</mo><mspace width="0.6em"/><mi>sin</mi><msup><mi>φ</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>ω</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>2</mn></msub></mrow><mrow><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub></mrow></mfrac><mo>,</mo><mspace width="0.6em"/><mi>Ω</mi><mo>=</mo><mfrac><mrow><msub><mi>κ</mi><mn>21</mn></msub><msub><mi>ω</mi><mn>1</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>12</mn></msub><msub><mi>ω</mi><mn>2</mn></msub></mrow><mrow><msub><mi>κ</mi><mn>12</mn></msub><mo>+</mo><msub><mi>κ</mi><mn>21</mn></msub></mrow></mfrac></mrow></math>
       <p>κ<sub>12</sub> is the precision agent 1 gives to what it hears from agent 2. With κ<sub>12</sub> = κ<sub>21</sub> = K/2 the pair locks when K ≥ |ω<sub>1</sub> − ω<sub>2</sub>|, at the mean of the two frequencies. Deafening agent 1 sets κ<sub>12</sub> = 0: the shared frequency Ω becomes ω<sub>1</sub>, so agent 1 leads, and the lag grows to asin(2(ω<sub>1</sub> − ω<sub>2</sub>)/K).</p>
       <span class="live" id="live4"></span></div>
-    <div class="eq"><span class="name">5 · What one community tells you about the other</span>
+    <div id="eq-info" class="eq"><span class="name">5 · What one community tells you about the other</span>
       <math display="block"><mrow><mi>I</mi><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mn>2</mn><mi>π</mi><mo>−</mo><mi>H</mi><mo>[</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>]</mo><mo>,</mo><mspace width="0.8em"/><mi>I</mi><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>|</mo><mi>z</mi><mo>)</mo><mo>≈</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo>)</mo></mrow></math>
       <p>a and b are the mean phases of the interior agents of communities A and B: those with no link to the other side. z stands for the phases of the linking agents. The first quantity is the mutual information between the interiors, estimated from a histogram of a − b; H is differential entropy. The second is the information that remains once the linking agents are known, a Gaussian estimate from the partial correlation ρ of a and b after regression on z. It is meaningful while each community is coherent. Both are in nats, over the most recent samples.</p>
       <span class="live" id="live5"></span></div>
@@ -255,6 +366,9 @@ aside.readouts .panel+.panel{margin-top:0}
         <p>The free energy principle is a modelling framework. This page illustrates it; it is not evidence for it, and it makes no claim about how brains or birds synchronise.</p></div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. ActInf Livestream #020.2 ~ The Emperor’s New Markov Blankets. Recording. <a href="https://www.youtube.com/watch?v=q3qBepJf3vA">youtube.com/watch?v=q3qBepJf3vA</a></li>
+      <li data-clipsrc>Active Inference Institute (2023). Collective Behavior (Lecture) ~ Daniel Friedman ~ Active Inference for the Social Sciences 2023. Recording. <a href="https://www.youtube.com/watch?v=ran1M2UmD80">youtube.com/watch?v=ran1M2UmD80</a></li>
+      <li data-clipsrc>Active Inference Institute. ActInf Livestream #032.0 ~ “Stochastic Chaos and Markov Blankets”. Recording. <a href="https://www.youtube.com/watch?v=7_JLMK3agpA">youtube.com/watch?v=7_JLMK3agpA</a></li>
       <li>Friston, K. &amp; Frith, C. (2015). A Duet for one. <i>Consciousness and Cognition</i> 36, 390–405. <a href="https://doi.org/10.1016/j.concog.2014.12.003">doi:10.1016/j.concog.2014.12.003</a></li>
       <li>Friston, K. J. &amp; Frith, C. D. (2015). Active inference, communication and hermeneutics. <i>Cortex</i> 68, 129–143. <a href="https://doi.org/10.1016/j.cortex.2015.03.025">doi:10.1016/j.cortex.2015.03.025</a></li>
       <li>Palacios, E. R., Isomura, T., Parr, T. &amp; Friston, K. (2019). The emergence of synchrony in networks of mutually inferring neurons. <i>Scientific Reports</i> 9, 6412. <a href="https://doi.org/10.1038/s41598-019-42821-7">doi:10.1038/s41598-019-42821-7</a></li>
@@ -922,6 +1036,56 @@ if (typeof module !== 'undefined') module.exports = MODEL;
   build(false);
   if (reduced) { M.run(S, 15); for (let k = 0; k < 150; k++) { M.run(S, 0.1); sample(); } V.paused = true; }
   syncControls(); announce(); readouts(); draw(); kick();
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

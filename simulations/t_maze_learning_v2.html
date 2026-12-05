@@ -122,6 +122,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .eq .live{white-space:pre-wrap}
 .steps .btn{margin-right:8px}
 @media (max-width:700px){ .btn{padding:0 13px;letter-spacing:.05em} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -131,6 +180,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="t_maze_crr.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -189,6 +239,67 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from the Institute’s study group on a textbook and from a recorded tutorial. Each is one to three minutes. Watch one, then press its button and look for the same thing on the timeline above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="MJ30RKyTyMw" data-start="1648" data-end="1790" data-art="10" data-title="Counting experience, from Fundamentals of Active Inference, Ch. 10">
+            <button class="poster" type="button" aria-label="Play the clip: Counting experience. Starts at 27:28 and runs for 2 min 22 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">T-maze: learning · clip 1 of 3</span><span class="ttl">Counting experience</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 10 · from 27:28</span><span class="len">2:22</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 27:28. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/MJ30RKyTyMw?t=1648" target="_blank" rel="noopener">Open on YouTube at 27:28</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Counting experience</h3>
+          <p class="plain">The agent starts each trial with a guess about how things stand. Learning here is counting. At the end of a trial it adds what it has just concluded to a running tally, and the tally, turned into proportions, is its guess for the next trial.</p>
+          <div class="row"><span>Listen for</span><div><q>We’re just accumulating more inferences from the past in order to inform the present or the next time step. And whenever we do that, then we just renormalise it and that’s our new D vector.</q> <a href="https://youtu.be/MJ30RKyTyMw?t=1716" target="_blank" rel="noopener" aria-label="Open on YouTube at 28:36"><time>28:36</time></a></div></div>
+          <div class="row"><span>Then try</span><div>A new agent has a tally of one for each side, so it has no idea where the reward is. Guess how many times it will check the cue before it trusts its tally. Then press the button and watch the counts d grow.<br><button class="btn" data-setup="1">Start from the first trial, slowly</button></div></div>
+          <details class="deeper"><summary>In the model <small>counts d</small></summary><div><p>On this page the tally is <b>d</b>, one count for each context, starting at (1, 1). After each trial the posterior belief about the context is added to it, and the normalised counts <b>D</b> are the belief carried to the next trial. Large counts move slowly.</p><p>The speaker’s example is rain or no rain, and the counts there only grow. This page adds a forgetting rate <i>f</i>, 0.05 at the opening settings, which decays the counts towards their starting values. Set <i>f</i> to zero for the plain counting the speaker describes.</p><p><a href="#eq-learn">Learning the context: counts d</a></p><p>Further viewing: <a href="https://youtu.be/bDJbEofbvyk?t=3329" target="_blank" rel="noopener">starting counts, and why small counts mean low confidence, 55:29</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="i5iMnVG17QU" data-start="3300" data-end="3457" data-art="11" data-title="The mouse learns to skip the cue, from Fundamentals of Active Inference, Ch. 10">
+            <button class="poster" type="button" aria-label="Play the clip: The mouse learns to skip the cue. Starts at 55:00 and runs for 2 min 37 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">T-maze: learning · clip 2 of 3</span><span class="ttl">The mouse learns to skip the cue</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 10 · from 55:00</span><span class="len">2:37</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 55:00. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/i5iMnVG17QU?t=3300" target="_blank" rel="noopener">Open on YouTube at 55:00</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>The mouse learns to skip the cue</h3>
+          <p class="plain">A trial has room for two moves. A mouse that is unsure spends the first on the cue and the second on the reward. Once it has learned where the reward is, it skips the cue and has longer with the cheese. Then the experimenter swaps the sides.</p>
+          <div class="row"><span>Listen for</span><div><q>That mouse might become so confident about where the reward is that in the later trials it will skip the cue, so that it can get that extra time step with the cheese.</q> <a href="https://youtu.be/i5iMnVG17QU?t=3358" target="_blank" rel="noopener" aria-label="Open on YouTube at 55:58"><time>55:58</time></a></div></div>
+          <div class="row"><span>Then try</span><div>After sixty trials this agent goes straight to the left arm. Say what will happen to its first move when the reward changes sides, and how many shocks it will take. Then press the button, and press Reverse now on the stage.<br><button class="btn" data-setup="2">Run sixty trials and wait</button></div></div>
+          <details class="deeper"><summary>In the model <small>the cue threshold</small></summary><div><p>The page compares G for “cue, then arm” with G for “arm, arm”. The cue is preferred while the information it adds over an arm exceeds the expected utility of going straight there. The belief at which the two are equal is the edge of the shaded band on the belief plot. After a reversal, each shock adds to the count for the other side and moves the belief back towards the band.</p><p>The speaker describes a mouse, cheese and a swap after ten trials, as a thought experiment. This page uses preferences of +2 and −8 nats, an arm that pays with probability 0.98, and a forgetting rate. The page illustrates how the equations behave. It is not a report of how mice behave.</p><p><a href="#eq-threshold">When the cue stops being worth the step</a> · <a href="#eq-learn">Learning the context</a></p><p>Further viewing: <a href="https://youtu.be/bDJbEofbvyk?t=8140" target="_blank" rel="noopener">a simulated run that takes the hint, grows confident, and goes back to the hint after a reversal, 135:40</a> · <a href="https://youtu.be/wAd-ARzquj8?t=4509" target="_blank" rel="noopener">another agent that settles on one choice before its world is reversed, 75:09</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="bDJbEofbvyk" data-start="6410" data-end="6479" data-art="12" data-title="How a habit forms, from Step-by-Step Tutorial, part 2">
+            <button class="poster" type="button" aria-label="Play the clip: How a habit forms. Starts at 106:50 and runs for 1 min 09 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">T-maze: learning · clip 3 of 3</span><span class="ttl">How a habit forms</span><span class="go" aria-hidden="true"></span><span class="from">Step-by-Step Tutorial, part 2 · from 106:50</span><span class="len">1:09</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 106:50. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/bDJbEofbvyk?t=6410" target="_blank" rel="noopener">Open on YouTube at 106:50</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>How a habit forms</h3>
+          <p class="plain">A habit can be learned by counting too. Each time the agent follows a plan, the count for that plan goes up by one. A plan that has been chosen many times starts the next trial with a head start, whatever the agent believes at that moment.</p>
+          <div class="row"><span>Listen for</span><div><q>That just means that you’d start out with a strong bias now for choosing policy three, because you’ve chosen it a bunch of times before.</q> <a href="https://youtu.be/bDJbEofbvyk?t=6430" target="_blank" rel="noopener" aria-label="Open on YouTube at 107:10"><time>107:10</time></a></div></div>
+          <div class="row"><span>Then try</span><div>This agent has learned to go left and has then spent 70 trials building a habit of it. Predict whether it will take more shocks after a reversal than the agent without a habit did. Then press the button, and press Reverse now on the stage.<br><button class="btn" data-setup="5">Build a habit of going left and wait</button></div></div>
+          <details class="deeper"><summary>In the model <small>habit counts e</small></summary><div><p>On this page the habit is <b>E</b>, the prior over the six policies. Its counts <b>e</b> go up by one for the policy pursued, when “Habit learning” is on. The policy is chosen from σ(ln <b>E</b> − γ<b>G</b>), so a large count favours a policy even when its G is no longer the lowest.</p><p>The tutorial this passage belongs to uses a different task: two slot machines and a hint, with a made-up count of 20 as the example. The speaker calls the bias optimal provided the favoured policy keeps the lowest expected free energy. A reversal breaks that proviso. On this page, if habit learning is on from the first trial, the habit that forms is consulting the cue; the button therefore switches it on only after the agent has begun to go straight to the arm.</p><p><a href="#eq-habit">Choosing: habit and expected free energy together</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers use their own examples, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Find the trial where it stops checking.</b> The agent begins knowing nothing about where the reward is. Each visit to the cue adds a count to d. Before you start, guess how many times it will check before it trusts its belief; the shaded band on the belief plot marks where the cue is still worth the extra step.<br><button class="btn" data-setup="1">Start from the first trial, slowly</button></div></li>
@@ -210,7 +321,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     <div class="prose">
       <p>The agent has a generative model of one trial: a hidden <i>context</i> (reward left or reward right), its own location, and the outcomes each would produce. Within a trial it infers the context by exact Bayesian updating. Between trials it <i>learns</i>: it keeps Dirichlet counts, which are simply tallies of how often something has been inferred. The numbers below are those of the inspected trial.</p>
 
-      <div class="eq"><span class="name">Learning the context: counts d, with forgetting</span>
+      <div id="eq-learn" class="eq"><span class="name">Learning the context: counts d, with forgetting</span>
         <math display="block"><mrow><mi mathvariant="bold">d</mi><mo>←</mo><msub><mi mathvariant="bold">d</mi><mn>0</mn></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo>)</mo><mo>(</mo><mi mathvariant="bold">d</mi><mo>−</mo><msub><mi mathvariant="bold">d</mi><mn>0</mn></msub><mo>)</mo><mo>+</mo><mi>Q</mi><mo>(</mo><msub><mi>s</mi><mn>1</mn></msub><mo>∣</mo><mi>o</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi mathvariant="bold">D</mi><mo>=</mo><mfrac><mi mathvariant="bold">d</mi><mrow><mo>∑</mo><mi mathvariant="bold">d</mi></mrow></mfrac></mrow></math>
         <span class="live" id="lvLearn"></span></div>
       <p><b>d</b> holds one count for each context; <b>d</b><sub>0</sub> is its starting value; Q(s<sub>1</sub> | o) is the posterior belief about the context after the trial's outcomes; f is the forgetting rate. <b>D</b>, the normalised counts, is the belief the agent brings to the next trial. Large counts move slowly: one more observation changes <b>D</b> very little.</p>
@@ -220,12 +331,12 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <span class="live" id="lvG"></span></div>
       <p>A policy π is a sequence of two moves. For each future step τ, epistemic value is the information the outcome is expected to give about the hidden state; novelty is the information it is expected to give about the likelihood counts <b>a</b> (zero unless the arm likelihood is being learned); pragmatic value is the expected log-preference ln P(o). G is a cost: lower is better.</p>
 
-      <div class="eq"><span class="name">Choosing: habit and expected free energy together</span>
+      <div id="eq-habit" class="eq"><span class="name">Choosing: habit and expected free energy together</span>
         <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>ln</mi><mi mathvariant="bold">E</mi><mo>−</mo><mi>γ</mi><mi>G</mi><mo>(</mo><mi>π</mi><mo>)</mo><mo>)</mo><mo>,</mo><mspace width="1em"/><mi mathvariant="bold">E</mi><mo>=</mo><mfrac><mi mathvariant="bold">e</mi><mrow><mo>∑</mo><mi mathvariant="bold">e</mi></mrow></mfrac></mrow></math>
         <span class="live" id="lvPi"></span></div>
       <p>σ is the softmax function. <b>E</b> is the prior over policies, the habit: its counts <b>e</b> go up by one for the policy actually pursued, by the same rule as <b>d</b>. γ is the precision of beliefs about policies; at the moment of choice it is 1/β<sub>0</sub> = 1. By default the agent takes the most probable policy; <i>Sample policies</i> draws from Q(π) instead.</p>
 
-      <div class="eq"><span class="name">When the cue stops being worth the step</span>
+      <div id="eq-threshold" class="eq"><span class="name">When the cue stops being worth the step</span>
         <math display="block"><mrow><mi>H</mi><mo>[</mo><mi>δ</mi><mo>]</mo><mo>−</mo><mi>H</mi><mo>[</mo><mi>q</mi><mo>]</mo><mo>+</mo><mi>H</mi><mo>[</mo><mi>a</mi><mo>]</mo><mo>=</mo><msub><mi>c</mi><mi>r</mi></msub><mi>q</mi><mo>−</mo><msub><mi>c</mi><mi>s</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>q</mi><mo>=</mo><mi>δ</mi><mi>a</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo></mrow></math>
         <span class="live" id="lvThr"></span></div>
       <p>δ is the belief that the reward is on the favoured side, H[·] is the entropy of a two-way choice, a = 0.98 is the chance that the correct arm pays, and q is the chance of reward on going straight there. The left side is what the cue adds in information over an arm; the right side is the expected utility of the arm. The cue is preferred while the left side is larger. The belief δ* at which the two are equal is derived in the model code by comparing G for "cue, then arm" with G for "arm, arm". It holds when the likelihood is known and the habit prior is flat; otherwise the band on the plot is found numerically from the same scores.</p>
@@ -250,6 +361,9 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <p>With habit learning on from the first trial, the habit that forms is the one practised first, which is consulting the cue. Step 5 therefore switches habit learning on only after the agent has begun to exploit. Devaluation here means setting the preference for reward to zero. The result comes from these equations and settings and is not a reproduction of the published figure: in this page's tests the agent without habit went to an arm on none of the next ten trials, and the habitual agent on 87% of them. Bayesian model reduction (Friston, Lin et al. 2017), which would let the agent prune its counts, is left out. Inference within a trial is exact, so free energy equals surprise.</p></div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference (Ch. 10: Learning in Discrete Models, Session 45). Recording. <a href="https://www.youtube.com/watch?v=MJ30RKyTyMw">youtube.com/watch?v=MJ30RKyTyMw</a></li>
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference (Ch. 10: Learning in Discrete Models, Session 46). Recording. <a href="https://www.youtube.com/watch?v=i5iMnVG17QU">youtube.com/watch?v=i5iMnVG17QU</a></li>
+      <li data-clipsrc>Active Inference Institute. ActInf ModelStream #001.2: “A Step-by-Step Tutorial on Active Inference”. Recording. <a href="https://www.youtube.com/watch?v=bDJbEofbvyk">youtube.com/watch?v=bDJbEofbvyk</a></li>
       <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P., O'Doherty, J. &amp; Pezzulo, G. (2016). Active inference and learning. <i>Neuroscience &amp; Biobehavioral Reviews</i> 68, 862–879. <a href="https://doi.org/10.1016/j.neubiorev.2016.06.022">doi:10.1016/j.neubiorev.2016.06.022</a></li>
       <li>Friston, K., FitzGerald, T., Rigoli, F., Schwartenbeck, P. &amp; Pezzulo, G. (2017). Active inference: a process theory. <i>Neural Computation</i> 29(1), 1–49. <a href="https://doi.org/10.1162/NECO_a_00912">doi:10.1162/NECO_a_00912</a></li>
       <li>Schwartenbeck, P., Passecker, J., Hauser, T. U., FitzGerald, T. H. B., Kronbichler, M. &amp; Friston, K. J. (2019). Computational mechanisms of curiosity and goal-directed exploration. <i>eLife</i> 8, e41703. <a href="https://doi.org/10.7554/eLife.41703">doi:10.7554/eLife.41703</a></li>
@@ -913,6 +1027,56 @@ if (typeof module !== 'undefined') module.exports = MODEL;
   /* opening state: the first exploration and the settling into exploitation are already on the timeline */
   fresh(reduce ? 96 : 46); syncUI(); resize(); refresh(true); kick();
   window.VIEW = { get state() { return st; }, get opts() { return opts; }, inspected, lastShown, setup, get playing() { return playing; } };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
