@@ -98,7 +98,7 @@ New-edition thumbnails are in `assets/v2/`.
 | `harvester_ants.html` | When to go out | Collective regulation of foraging in red harvester ants; evidence accumulation, water and restraint; an active inference reading labelled as interpretation |
 | `woodlice.html` | Of woodlice and shade | Orthokinesis: speed depends on place, density follows 1/v; surprisal, entropy, and a game of protecting the animals by shaping their world |
 | `thermostat.html` | The thermostat that plans | Reacting against planning: a one-step and a multi-step agent on the same seeded weather, scored by minutes outside the comfort band; expected free energy over policies |
-| `committee.html` | A committee decides | Belief sharing among five members with private evidence; exact pooling, majority vote, and selective listening that splits the room |
+| `hide_and_seek.html` | Hide and seek | Belief sharing among three children who each see a third of a meadow: exact filtering alone against whispered likelihoods, gaze chosen by expected information gain; after Friston et al. 2024 |
 
 ### Video clips (AII: EduActive)
 

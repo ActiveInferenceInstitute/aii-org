@@ -1,0 +1,62 @@
+PASS 0a aif-core.js is pasted into the model block unchanged (all but its export line)
+PASS 0b the model block has no DOM access (bet: no "document", no "getElementById")
+PASS 1a every column of B sums to 1 (bet: < 1e-12)  0.00e+0
+PASS 1b every column of every A sums to 1 (bet: < 1e-12)  0.00e+0
+PASS 1c the likelihood is the same for both directions: direction is never seen (bet: exactly 0)
+PASS 1d outside its own four places a child sees nothing, with certainty (bet: 0 exceptions)
+PASS 1e from every state: one place on in her direction, or stay, or stay and turn (bet: all 24 states)
+PASS 1f page text: the chances of moving, pausing and turning are the settings in the model  0.8 0.12 0.08
+PASS 1g page text: seen "9 times in 10" where it is looking and "3 times in 10" in the other pair  0.9 0.3
+PASS 1h she is missed with 1 − see, and a sighting is one place out with the slip probability (bet: < 1e-12)
+PASS 1i a child with covered eyes sees nothing in every state
+PASS 2a I(u) from look() = the epistemic term of AIF.efe (bet: < 1e-12)  0.00e+0
+PASS 2b I(u) = Σ q(s) P(o|s) ln[P(o|s)/Q(o)], summed term by term (bet: < 1e-12)  4.44e-16
+PASS 2c I(u) = the expected KL from prediction to corrected belief, over the sightings expected (bet: < 1e-12)  3.33e-16
+PASS 2d with a flat C, G(u) = ln 5 − I(u) equals G from AIF.efe (bet: < 1e-12)  8.88e-16
+PASS 2e I(u) is never negative, and the gaze chosen has the larger I, so the smaller G (bet: 600 of 600)  600
+PASS 2f in a game, every gaze on record is the one look() chooses from the prediction on record (bet: 0 exceptions)
+PASS 2g an exact tie keeps the previous gaze (flat belief: the two gazes are equal)
+PASS 2h a child with covered eyes gains nothing from either gaze: I = 0, G = ln 5 (bet: < 1e-12)
+PASS 3 alone: each child's belief = P(state | its own sightings) by brute force over every walk, 8 steps, 12 games (bet: < 1e-10)  1.33e-15
+PASS 4a whispering: every child's belief = P(state | all sightings of all three) by brute force over every walk (bet: < 1e-10)  6.66e-16 over 6912 numbers
+PASS 4b whispering: the three children hold the same belief at every step (bet: < 1e-12 over 40 games)  0.00e+0
+PASS 5a m_j(s) = q′_j(s)/q̄(s) is proportional to P(o_j | s, u_j) wherever the prediction is not zero (bet: relative error < 1e-9)  5.26e-16
+PASS 5b the pooled belief = prediction × the three likelihoods, normalised (bet: < 1e-12)  3.33e-16
+PASS 6a tripleCount = q̄³ Π m, normalised (bet: < 1e-12)  2.22e-16
+PASS 6b page text: the children "would become surer than the evidence allows" (bet: entropy lower in ≥ 90% of the steps where it changes at all)  lower or equal in 2366 of 2400, changed in 1934
+PASS 7a F at a child's corrected belief = its surprise (bet: < 1e-10)  1.33e-15
+PASS 7b the surprise on record = −ln Σ_s P(o | s, u) q̄(s), computed directly (bet: < 1e-12)  0.00e+0
+PASS 7c F of any other belief is never below the surprise (bet: 0 exceptions)  9000 beliefs tried
+PASS 8a the same seed replays exactly
+PASS 8b alone and whispering are played on the same walk, step for step
+PASS 8c when a child looks the same way in both, it sees the same thing in both (bet: 0 exceptions in 40 games)
+PASS 8d Mum's walk follows B: she moves, pauses and turns at the stated rates (bet: each within 0.01)  0.795 0.123 0.082
+PASS 9a page text: the long run is over 2,000 games  2000
+PASS 9b page text: alone, a child puts "about 46 in 100" on Mum's true place (bet: within 0.015 of the page)  0.4610
+PASS 9c page text: whispering, "about 83 in 100" (bet: within 0.015 of the page)  0.8310
+PASS 9d page text: alone, already looking the right way "about 72 times in 100" (bet: within 0.02 of the page)  0.7215 of 23540 entries
+PASS 9e page text: whispering, "about 99 times in 100" (bet: within 0.01 of the page)  0.9913
+PASS 9f page text: surprise as she walks into view falls "from about 2.0 nats to about 1.1" (bet: each within 0.08 of the page)  2.045 → 1.097
+PASS 9g whispering is better on every count (bet: sure +0.25, ready +0.15, surprise −0.5 nats at least)
+PASS 9h game by game, the whispering children are surer than the same children alone (bet: in ≥ 99% of 300 games)  300 of 300
+PASS 9i the three children score alike when alone: no seat is favoured (bet: spread < 0.02)  0.460 0.461 0.462
+PASS 9j the score can be built in pieces (bet: identical sums)
+PASS 10a with whispering the children put most of their belief on the true direction, though no sighting carries it (bet: mean > 0.8)  0.856
+PASS 10b a child alone knows the direction less well (bet: lower by ≥ 0.1)  0.711
+PASS 10c page text: seen at one place and then at the next one clockwise, she "is probably going clockwise" (bet: belief > 0.9 from an even start)  0.952
+PASS 10d a pause leaves room for a turn: seen again where she was, belief in the old direction falls to the value worked out by hand from B and A (bet: < 1e-12, and below 0.75)  0.673
+PASS 11a page text: with covered eyes and no whispering a child is right "1 time in 12", at every step (bet: < 1e-12)  6.94e-17
+PASS 11b page text: with whispering it puts "about 70 in 100" on her true place (bet: within 0.02 of the page, 1,000 games)  0.7066
+PASS 11c the other two, alone, are unaffected by the cover (bet: within 0.02 of the uncovered rate)  0.460 0.460
+PASS 11d try-this step 3: while Mum is in the covered child's own places, where nobody sees her, whispering still beats a blind guess (bet: mean > 3 × 1/12)  0.510
+PASS 12a the page opens on the first game: a moment when Mum is on the far side, behind Blue (bet: found in game 0)  {"k":0,"t":16}
+PASS 12b at that moment Blue alone has lost her and Blue whispering has not (bet: < 0.15 and > 0.85)  0.078 against 0.985
+PASS 12c and its ring is spread alone and tight with whispering (bet: entropy over places > 1.5 nats against < 0.5)  1.66 against 0.08
+PASS 12d such moments are common enough for the step buttons to find one (bet: in ≥ 10 of the first 60 games)  21
+PASS 12e page text: when she is in the pair a child is not watching, she "is often missed by everyone" (bet: missed in 60% to 80% of such steps)  0.700 of 3862 steps; shared belief under one half in 0.219
+PASS 12f page text: they then "share the same doubt, and sometimes the same mistake" (bet: shared belief on her true place under one half in 10% to 40% of those steps)  0.219
+PASS 13a bearings() sums out direction and clockwise() sums out place (bet: < 1e-12)
+PASS 13b each child owns four places and each pair two
+PASS 13c addRun counts three children for every step it is given
+
+all passed

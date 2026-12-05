@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hide and seek — Active Inference Institute</title>
+<meta name="description" content="Three children in long grass each see a third of the meadow. Switch whispering on and watch three patchy guesses about where Mum is become one sharp one.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
+</style>
+<style>
+/* piece-specific rules */
+.ctl{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl .label{margin-bottom:0}
+.ctl .controls{margin-top:8px}
+.ctl .note{margin-top:8px;max-width:64ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.big{min-height:52px;font-size:13.5px;padding:0 22px}
+.btn.primary[aria-pressed="true"]{background:#a83a1e;border-color:#a83a1e;color:#fff}
+.bench>div,.bench>aside{min-width:0}
+.stage canvas{cursor:pointer;touch-action:manipulation}
+.stage .cap{font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.stage .cap.top{bottom:auto;top:12px;right:auto;max-width:15em;color:rgba(241,238,233,.7)}
+.kids{list-style:none;display:grid;gap:9px}
+.kids li{display:grid;grid-template-columns:64px minmax(0,1fr) 86px;gap:10px;align-items:center;min-height:26px}
+.kids .who{font:600 12.5px/1.2 var(--sans);color:var(--ink);display:flex;align-items:center;gap:7px}
+.kids .who i{width:10px;height:10px;border-radius:50%;flex:none}
+.kids .bar{position:relative;height:12px;background:var(--wash)}
+.kids .bar i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .3s}
+.kids .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);transition:left .3s}
+.kids .pct{font:500 13.5px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
+.kids li.on .who{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.c0{background:var(--blue)} .c1{background:var(--gold)} .c2{background:var(--violet)}
+.key{font:400 12.5px/1.45 var(--sans);color:var(--soft);margin-top:10px}
+.key u{display:inline-block;width:2px;height:11px;vertical-align:-2px;margin-right:5px;background:var(--ink)}
+.truth{font:400 14.5px/1.4 var(--sans);color:var(--soft);margin:0 0 10px}
+.truth b{font:600 14.5px/1.4 var(--sans);color:var(--ink)}
+.tally h3{font:400 15px/1.35 var(--serif);color:var(--ink);margin:0 0 6px}
+.tally h3+div{margin-top:0}
+.tally .pair{display:grid;gap:6px;margin-bottom:14px}
+.tally .pair div{display:grid;grid-template-columns:82px minmax(0,1fr) 86px;gap:10px;align-items:center}
+.tally dt{font:500 13px/1.2 var(--sans);color:var(--soft)}
+.tally dd{font:500 13.5px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
+.tally .meter{height:10px;margin:0}
+.tally .meter>i{background:var(--faint);transition:width .3s}
+.tally .w .meter>i{background:var(--green)}
+.tally .meter>u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.tally div.cur dt{color:var(--ink);font-weight:700}
+#say{font:400 16.5px/1.5 var(--serif);color:var(--ink);min-height:9em}
+.follow .controls{margin:0 0 12px}
+.follow .seg .btn{min-width:44px;padding:0 14px}
+.follow .seg .btn i{width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
+.follow #bCover{margin-top:12px}
+.steps li>div{min-width:0}
+.steps .pred{display:block;font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.eq math{display:block;padding:3px 0;text-align:left}
+.eq .live b{font-weight:500;color:var(--ink)}
+.prose h3.label{margin-top:4px}
+.prose ul{margin:0 0 .9em 1.1em} .prose li{margin-bottom:.4em}
+@media (max-width:520px){ .btn{padding:0 14px} .btn.big{padding:0 16px;width:100%} .stage .cap{font-size:12px;line-height:1.35;left:10px;right:10px;bottom:8px} .stage .cap.top{display:none} .kids li{grid-template-columns:60px minmax(0,1fr) 86px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 4 and 7</span><span>Beginner</span><span>Simulation</span></p>
+    <h1>Hide and <em>seek</em></h1>
+    <p class="lede">Three children are hiding in long grass while Mum walks round the meadow. They crouch back to back, so each can see only a third of it. A belief is a child’s best guess about where Mum is, together with how sure it is. Sharing beliefs means telling the others what you have just worked out. Switch whispering on, and three patchy guesses become one sharp one.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1280" height="800" role="img" aria-label="A meadow of long grass at dusk, seen from above and to one side. Three children crouch back to back in the middle. Mum walks round them with a lantern. Three glowing rings on the grass show where each child thinks she is."></canvas><p class="cap top" id="capTop">Each glowing ring is one child’s belief about where Mum is.</p><p class="cap" id="cap"></p></div>
+
+      <div class="ctl" role="group" aria-labelledby="l-main">
+        <p class="label" id="l-main">The switch</p>
+        <div class="controls">
+          <button class="btn primary big" id="bWhisper" aria-pressed="false">Whisper to each other: off</button>
+        </div>
+        <p class="note" id="modeNote"></p>
+      </div>
+      <div class="ctl" role="group" aria-labelledby="l-run">
+        <p class="label" id="l-run">The game</p>
+        <div class="controls">
+          <button class="btn" id="bPlay">Pause</button>
+          <button class="btn" id="bStep">Step</button>
+          <button class="btn" id="bNew">New game</button>
+        </div>
+        <p class="note">Mum takes one step at a time round a clock face of twelve places. Each child owns four of them, lit in its colour, and looks hard at two of the four. Its head turns to show which two. Click a child, or its part of the meadow, to follow it. The switch does not start a new game: it shows the same walk, at the same moment, with the children whispering or not.</p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>How sure each child is of where Mum really is</h2>
+        <p class="truth">Mum is at <b id="truth">–</b></p>
+        <ol class="kids" id="kids">
+          <li data-kid="0"><span class="who"><i class="c0"></i>Blue</span><span class="bar"><i class="c0"></i><u></u></span><span class="pct">–</span></li>
+          <li data-kid="1"><span class="who"><i class="c1"></i>Gold</span><span class="bar"><i class="c1"></i><u></u></span><span class="pct">–</span></li>
+          <li data-kid="2"><span class="who"><i class="c2"></i>Violet</span><span class="bar"><i class="c2"></i><u></u></span><span class="pct">–</span></li>
+        </ol>
+        <p class="key" id="kidsKey"></p>
+      </div>
+      <div class="panel"><h2>The same games, played both ways</h2>
+        <div class="tally" id="tally">
+          <h3>How sure a child is of Mum’s true place, on average</h3>
+          <dl class="pair"><div class="a" id="tSureA"><dt>Alone</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div><div class="w" id="tSureW"><dt>Whispering</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div></dl>
+          <h3>Already looking the right way when she walks into view</h3>
+          <dl class="pair"><div class="a" id="tReadyA"><dt>Alone</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div><div class="w" id="tReadyW"><dt>Whispering</dt><p class="meter"><i></i><u></u></p><dd>–</dd></div></dl>
+        </div>
+        <p class="key" id="tallyKey"></p>
+      </div>
+      <div class="panel follow"><h2>Follow one child</h2>
+        <div class="controls"><div class="seg" role="group" aria-label="Which child to follow">
+          <button class="btn" data-follow="0" aria-pressed="true"><i class="c0"></i>Blue</button><button class="btn" data-follow="1" aria-pressed="false"><i class="c1"></i>Gold</button><button class="btn" data-follow="2" aria-pressed="false"><i class="c2"></i>Violet</button>
+        </div></div>
+        <p id="say"></p>
+        <p class="sr" id="sayLive" aria-live="polite"></p>
+        <button class="btn" id="bCover" aria-pressed="false">Cover Blue’s eyes: off</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>One short clip, one thing to try</h2>
+    <div class="prose"><p>This passage comes from the Institute’s course on the fundamentals of active inference. The speaker has a paper open and describes its example: children hiding from their mother in a grassy scene. That example is the picture above. It runs for about two and a half minutes. Watch it, then press the button and look for the same thing on the grass.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="QPohWDAGuKo" data-start="1846" data-end="1991" data-art="10" data-title="Sharing what we see, from Fundamentals of Active Inference, Ch. 13">
+            <button class="poster" type="button" aria-label="Play the clip: Sharing what we see. Starts at 30:46 and runs for 2 min 25 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Hide and seek · clip 1 of 1</span><span class="ttl">Sharing what we see</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 13 · from 30:46</span><span class="len">2:25</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 30:46. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/QPohWDAGuKo?t=1846" target="_blank" rel="noopener">Open on YouTube at 30:46</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Sharing what we see</h3>
+          <p class="plain">Children are hiding from their mother in long grass. Each can look over only a part of the scene at any one time. One of them looks out, works out where she is, and tells its brothers and sisters, so that all of them know. The speaker calls looking a scene over, a part at a time, palpating it.</p>
+          <div class="row"><span>Listen for</span><div><q>They’re able to share information. So, you know, this person here, they can look out, they can palpate the scene, they can do inference, and then they can actually share that information with their other siblings as well.</q> <a href="https://youtu.be/QPohWDAGuKo?t=1908" target="_blank" rel="noopener" aria-label="Open on YouTube at 31:48"><time>31:48</time></a></div></div>
+          <div class="row"><span>Then try</span><div>On the stage, each child lights up the part of the meadow it can see, and its ring shows where it thinks Mum is. Say what you think the three rings will look like once each child tells the others what it sees. Then play the same game with whispering.<br><button class="btn" data-step="2">Same game, with whispering</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>“Palpating the scene” is the choice of gaze <i>u</i> in equation 2: each child looks at the pair of places with the larger expected information gain. “Doing inference” is the filter in equation 1. “Sharing” is equation 3: a child whispers the likelihood of its own sighting, <i>m<sub>j</sub></i>, and each listener multiplies the three whispers into the shared prediction.</p><p>The page is smaller than the paper the speaker has open, Friston and colleagues (2024). There the agents broadcast their posterior beliefs, they must first learn a common language for doing so, and they also judge whether the subject is near or far and friend or foe. Here the whispers are exact, and the only question is where Mum is and which way she is walking. The speaker goes on to say that people cannot hand over beliefs directly and have to use words and gestures; this page leaves that out.</p><p><a href="#eq-look">Equation 2, where to look</a> · <a href="#eq-share">Equation 3, whispering</a> · <a href="#eq-once">Equation 4, why the whisper is not the whole belief</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speaker is describing a published paper, not this page; where the two differ, the notes say so. The clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <div class="prose"><p>Before each step, say what you think will happen. Then press the button and watch the rings on the grass and the bars beside the picture.</p></div>
+    <ol class="steps">
+      <li><div><b>Watch one child on its own.</b> Whispering is off. Blue sees Mum well while she is in front of it. Then she walks out of its part of the meadow. From that moment Blue has only its memory of where she was and which way she was going. Nobody ever sees which way she is going: each child has to work it out from where she was a moment ago and where she is now.<span class="pred">Predict: what will happen to Blue’s ring once Mum is behind it?</span><button class="btn" data-step="1">Follow Blue, alone</button></div></li>
+      <li><div><b>Play the same moment again, with whispering.</b> This is the same walk, step for step. The only change is that each child now tells the other two what its own eyes say, every step. A child that sees nothing says so, and that is useful too.<span class="pred">Predict: how will the three rings compare with each other, and where will Blue be looking when Mum comes back round?</span><button class="btn" data-step="2">Same game, with whispering</button></div></li>
+      <li><div><b>Cover one child’s eyes.</b> Blue now sees nothing at all, so on its own it can never do better than a blind guess: one chance in twelve. With whispering it still hears the other two. Use the switch to compare, and press the cover button again to give Blue its eyes back.<span class="pred">Predict: with whispering on, how sure will Blue be while Mum walks through its own part of the meadow, where nobody can see her?</span><button class="btn" data-step="3">Cover Blue’s eyes</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>Mum’s place and her direction together are the <b>hidden state</b> <i>s</i>: one of twelve places round the clock, and clockwise or anticlockwise, which makes 24 states. Nobody is told the state. What a child sees at a step is its <b>outcome</b> <i>o</i>: “I see her at this place in my part of the meadow”, or “I see nothing”. Where the child chooses to look is its <b>action</b> <i>u</i>. The live numbers below are for the child you are following, at the step on the stage.</p>
+
+      <div class="eq" id="eq-filter"><span class="name">1 · Keeping track: predict, then correct</span>
+        <math display="block"><mrow><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>∣</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <span class="live" id="e1"></span></div>
+      <p>A child’s belief <i>q</i> is a probability for each of the 24 states. The first line is the <b>prediction</b>: the belief from the last step, moved on by what the child knows about how Mum walks. That knowledge is the matrix <b>B</b> = <i>P</i>(<i>s</i>′ | <i>s</i>). At each step she takes one place in her direction with probability <span id="pMove">0.8</span>, stays where she is with probability <span id="pPause">0.12</span>, and turns round with probability <span id="pTurn">0.08</span>. The second line is the correction. The <b>likelihood</b> <b>A</b> = <i>P</i>(<i>o</i> | <i>s</i>, <i>u</i>) says how likely each sighting is for each state. In the pair of places a child is looking at, it sees her <span id="pSeeNear">9</span> times in 10. In the other pair of its four, long grass hides her and it sees her only <span id="pSeeFar">3</span> times in 10. A sighting can also be one place out. Outside its four places a child sees nothing. The likelihood says nothing about direction. A belief about direction builds up only because a walker who was at five o’clock and is now at six is probably going clockwise.</p>
+
+      <div class="eq" id="eq-look"><span class="name">2 · Where to look: the gaze that is expected to teach more</span>
+        <math display="block"><mrow><mi>I</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>−</mo><munder><mo>∑</mo><mi>s</mi></munder><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>]</mo></mrow></math>
+        <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>ln</mi><mn>5</mn><mo>−</mo><mi>I</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>,</mo><mspace width="0.8em"></mspace><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><munder><mi>arg min</mi><mi>u</mi></munder><mspace width="0.2em"></mspace><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math>
+        <span class="live" id="e2"></span></div>
+      <p>Looking is something a child does, so it has to choose. For each of its two gazes it works out the <b>expected information gain</b> <i>I</i>: how much, on average, the sighting it expects would change its belief. <i>H</i> is entropy, a measure of uncertainty in nats. The first term is how uncertain the child is about what it will see. The second is how much of that uncertainty would remain even if it knew where Mum was, because the grass makes seeing unreliable. The <b>expected free energy</b> <i>G</i> of an action is the quantity active inference uses to choose. The children here want nothing except to know where Mum is, so <i>G</i> is just a constant minus <i>I</i>, and the gaze with the smaller <i>G</i> is the gaze that is expected to teach more. A child that expects Mum to arrive from one side turns that way before she gets there.</p>
+
+      <div class="eq" id="eq-share"><span class="name">3 · Whispering: say what your own eyes add, and multiply</span>
+        <math display="block"><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msubsup><mi>q</mi><mi>j</mi><mo>′</mo></msubsup><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>∝</mo><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>j</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>j</mi></msub><mo>)</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>1</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>2</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><msub><mi>m</mi><mn>3</mn></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <span class="live" id="e3"></span></div>
+      <p>With whispering on, all three children begin each step with the same belief, so they share one prediction <i>q̄</i>. Child <i>j</i> corrects that prediction with its own sighting, which gives <i>q</i>′<sub><i>j</i></sub>, as in equation 1. Its whisper <i>m<sub>j</sub></i> is that corrected belief divided by the prediction. What is left is exactly what its own eyes added at this step: the likelihood of its sighting. Each listener multiplies the three whispers into the prediction. Because the three sightings are independent once Mum’s state is given, the result is the belief that one child would hold if it had all three pairs of eyes. The tests check this against a direct sum over every possible walk.</p>
+
+      <div class="eq" id="eq-once"><span class="name">4 · Why the whisper is not the whole belief</span>
+        <math display="block"><mrow><munder><mo>∏</mo><mi>j</mi></munder><msubsup><mi>q</mi><mi>j</mi><mo>′</mo></msubsup><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><msup><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mn>3</mn></msup><mspace width="0.2em"></mspace><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>m</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <span class="live" id="e4"></span></div>
+      <p>Suppose each child whispered its whole corrected belief instead, and the listeners multiplied those. Every one of the three beliefs already contains the shared prediction, so the prediction would be counted three times. The children would become surer than the evidence allows, and all three would share the same mistake. This is <b>double counting</b>. Dividing the prediction out before whispering avoids it. The live line shows what the mistake would do at the step on the stage.</p>
+
+      <div class="eq" id="eq-surprise"><span class="name">5 · Surprise, and free energy</span>
+        <math display="block"><mrow><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo><mo>=</mo><mo>−</mo><mi>ln</mi><munder><mo>∑</mo><mi>s</mi></munder><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>F</mi><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mspace width="0.2em"></mspace><mi>ln</mi><mfrac><mrow><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>s</mi><mo>,</mo><msub><mi>u</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><msub><mover><mi>q</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mfrac><mo>≥</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>)</mo></mrow></math>
+        <span class="live" id="e5"></span></div>
+      <p><b>Surprise</b> is how unexpected a sighting was, given what the child predicted: the less probable the sighting, the larger the number. The <b>variational free energy</b> <i>F</i> of a belief is never less than the surprise, and it equals the surprise when the belief is the exact corrected one. The children’s beliefs are exact, so for them the two numbers agree. A child on its own is most surprised when Mum walks into view from a side it did not expect. A child that has been listening has usually been told she is coming, so the same moment surprises it less. The live line gives the average over those moments in the game on the stage, both ways.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Active inference treats perception as Bayesian belief updating under a generative model: a likelihood <b>A</b> that says how hidden states cause outcomes, and transitions <b>B</b> that say how states change (Parr, Pezzulo and Friston 2022, chapter 4). It treats looking as an action, chosen because it is expected to reduce uncertainty. That expected information gain is the epistemic part of expected free energy (chapter 7).</p>
+        <p>Friston and colleagues (2024) extend this to several agents who share a world and a model of it. Their example is the one drawn here. Three agents sit back to back, and the authors suggest thinking of them as birds on the lookout for a predator, or as sisters hiding from their mother in the garden. Each agent sees about a third of the horizon and can turn its gaze. A subject walks round them, clockwise or anticlockwise. The agents cannot see motion, so they have to infer it from one inferred location after another, and that inferred motion is what lets them predict where the subject will be next. Each agent broadcasts its beliefs and hears the other two. The authors call the result federated inference.</p>
+        <p>In their simulation, agents that cannot communicate stay uncertain about the subject until she walks into their own field of view. Agents that can communicate take up what the first agent to see her reports, and act on it before they see her themselves.</p>
+        <p>The count on this page behaves in the same way. Over <span id="nLong">2,000</span> seeded games, each played both ways, a child on its own puts about <span id="xSureA">46</span> in 100 on the place where Mum really is, and a child that whispers puts about <span id="xSureW">83</span> in 100. When Mum walks into a child’s part of the meadow, a child on its own is already looking at the right pair of places about <span id="xReadyA">72</span> times in 100, and a whispering child about <span id="xReadyW">99</span> times in 100. Its surprise at that moment falls from about <span id="xShockA">2.0</span> nats to about <span id="xShockW">1.1</span>. A child with its eyes covered is right 1 time in 12 on its own, whatever happens. With whispering it puts about <span id="xCover">70</span> in 100 on her true place.</p>
+        <p>This page illustrates a modelling framework. It is not evidence about real children, and it is not evidence for the framework.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>The whispers here are exact, and they are likelihoods. In Friston and colleagues (2024) the agents broadcast their posterior beliefs, and each listener takes in the other agents’ beliefs, priors included. The authors point out that this is formally distinct from Bayesian belief updating, and that agents do not hear themselves, which keeps an agent from counting its own belief twice. On this page the shared prediction is divided out instead, so that the result is the exact Bayesian answer and can be checked.</li>
+          <li>The children already share a language. In the paper the mapping from a belief to a word has to be learned, and much of the paper is about how such a language is acquired and how it can emerge. None of that is modelled here.</li>
+          <li>In the paper the beliefs that are broadcast are predictions, heard a step later. Here a whisper is heard at once.</li>
+          <li>The only question here is where Mum is and which way she is walking. In the paper the subject can also be near or far, and friend or foe, which the agents can tell only when the subject is close.</li>
+          <li>Seeing is simpler here. The paper’s agents have a central view and coarser views to either side, nine locations and three directions of gaze. Here there are twelve places, two gazes, and one kind of sighting.</li>
+          <li>The children look one step ahead. They do not plan a sequence of gazes, and they have no preferences, so the expected free energy has no pragmatic part.</li>
+          <li>Whispering cannot beat the evidence. When Mum is in the pair of places a child is not looking at, she is often missed by everyone. The three children then share the same doubt, and sometimes the same mistake.</li>
+          <li>The children are honest, hear perfectly and hold the same model of how Mum walks, and that model is the true one. The chances of moving, pausing, turning and being seen are settings chosen to make the effect easy to see. They are not measurements.</li>
+          <li>The figures are drawn from the model: where Mum is, where each head is turned, and the glow on the rings. The meadow is scenery.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 13: Active Inference Robotics, Session 64. Recording. <a href="https://www.youtube.com/watch?v=QPohWDAGuKo">youtube.com/watch?v=QPohWDAGuKo</a></li>
+      <li>Friston, K. J., Parr, T., Heins, C., Constant, A., Friedman, D., Isomura, T., Fields, C., Verbelen, T., Ramstead, M., Clippinger, J. &amp; Frith, C. D. (2024). Federated inference and belief sharing. <i>Neuroscience &amp; Biobehavioral Reviews</i>, 156, 105500. <a href="https://doi.org/10.1016/j.neubiorev.2023.105500">doi:10.1016/j.neubiorev.2023.105500</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4 and 7. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+/* ── HIDE: three children in long grass keep track of Mum as she walks round them. ────────────────────────────
+   After the set-up of Friston et al. 2024, "Federated inference and belief sharing", section 3 and Fig. 3: three
+   agents sit back to back, each sees about a third of the horizon, a subject walks round them, and "the agents
+   cannot see motion", so "any movement of the subject has to be inferred from successive inferences about their
+   location". This model is much smaller than theirs; the differences are listed at the end of this comment.
+
+   Hidden state s = (p, d): bearing p ∈ 0..11 round the children (30° each) and direction d ∈ {0: clockwise, 1:
+   anticlockwise}. 24 states, index s = p + 12·d. Nobody observes d. D is flat.
+   Transition B = P(s′ | s), the same for every child and not under anyone's control:
+       with pMove  she takes one bearing in her direction,
+       with pPause she stays where she is,
+       with pTurn  she stays where she is and turns round.
+   Child j ∈ {0, 1, 2} owns the four bearings 4j..4j+3 (its sector). Its action u ∈ {0, 1} is where it looks closely:
+   the first or the second pair of bearings in its sector. Its outcome o ∈ {0, 1, 2, 3: "I see her at that bearing of
+   my sector", 4: "I see nothing"}. Likelihood A_j(u) = P(o | s, u):
+       she is outside the sector, or the child's eyes are covered:  nothing, with certainty;
+       she is in the pair the child is looking at:   seen with seeNear, and then misplaced by one bearing with slipNear;
+       she is in the other pair of the sector:        seen with seeFar,  and then misplaced by one bearing with slipFar.
+   A misplaced sighting falls on a neighbouring bearing inside the sector (shared equally if there are two).
+   The likelihood does not depend on d: direction is never seen.
+
+   Each step t, for each child, in this order:
+     1 predict     q̄_t = B q_{t−1}                       (q̄_0 = D)
+     2 look        u_t = arg max_u I(u),   I(u) = H[Q(o | u)] − E_{q̄}[H[P(o | s, u)]]
+                   the expected information gain, i.e. the epistemic value in the expected free energy. With no
+                   preferred outcome (C flat over the five outcomes) G(u) = ln 5 − I(u), so the gaze with the larger
+                   I is the gaze with the smaller G. An exact tie keeps the previous gaze.
+     3 see         o_t is drawn from A_j(u_t) at the true state
+     4 update      q′_t(s) ∝ P(o_t | s, u_t) q̄_t(s)      (AIF.bayes; surprise = −ln Σ_s P(o_t | s, u_t) q̄_t(s))
+   Alone: q_t = q′_t. Each child runs this filter on its own outcomes and nothing else.
+
+   Whispering: every child starts the step from the same shared belief, so all three hold the same prediction q̄_t.
+   Child j whispers what its own eyes say this moment, with the shared prediction divided out:
+       m_j(s) = q′_j(s) / q̄_t(s)  ∝  P(o_j | s, u_j)        (wherever q̄_t(s) > 0; set to 0 elsewhere, where it cannot matter)
+   and each listener multiplies the three messages into its prediction:
+       q_t(s) ∝ q̄_t(s) · m_0(s) · m_1(s) · m_2(s).
+   Derivation: the three outcomes are independent given s and the gazes, and each gaze is a fixed function of the
+   shared past. So P(s_t | everything all three have seen) ∝ q̄_t(s) Π_j P(o_j | s, u_j), which is the line above. By
+   induction every child holds the exact posterior on all outcomes so far, and the prediction enters once, not three
+   times. (Tested by brute force over every path of the walk.) tripleCount() gives the mistaken alternative in which
+   the children multiply their three posteriors q′_j, so that the shared prediction is counted three times.
+
+   The same game both ways: one seed fixes Mum's walk and one uniform number per child per step. A child's outcome is
+   read off its likelihood with that number, so the two runs differ only through what the children believe and
+   therefore where they look.
+
+   Differences from Friston et al. 2024: there the agents exchange posterior (predictive) beliefs through a learned
+   likelihood mapping (a shared language), hear one another a step late and do not hear themselves; the subject can
+   also stand close or far and be friend or foe; there are nine locations, three gaze directions and four visual
+   modalities. Here there are twelve bearings, two gazes, one visual modality, and the messages are exact. */
+const HIDE = (() => {
+  const NB = 12, NS = 24, NC = 3, SECT = 4, NOTHING = 4, NO = 5;
+  const DEFAULTS = { pMove: 0.8, pPause: 0.12, pTurn: 0.08, seeNear: 0.9, slipNear: 0.1, seeFar: 0.3, slipFar: 0.3, steps: 60, seed: 2026, covered: [false, false, false] };
+  const params = over => Object.assign({}, DEFAULTS, over || {});
+  const pos = s => s % NB, dir = s => (s / NB) | 0;
+  const owner = b => (b / SECT) | 0;              // which child's sector holds bearing b
+  const halfOf = b => ((b % SECT) / 2) | 0;       // which pair of that sector: 0 or 1
+  const D = Array.from({ length: NS }, () => 1 / NS);
+  const FLAT = Array.from({ length: NO }, () => 1 / NO);
+
+  /* B[s2][s] = P(s2 | s). */
+  function transition(P) {
+    const B = Array.from({ length: NS }, () => new Array(NS).fill(0));
+    for (let s = 0; s < NS; s++) { const p = pos(s), d = dir(s), step = d === 0 ? 1 : NB - 1;
+      B[(p + step) % NB + NB * d][s] += P.pMove; B[s][s] += P.pPause; B[p + NB * (1 - d)][s] += P.pTurn; }
+    return B;
+  }
+
+  /* A[o][s] = P(o | s, u) for child j looking at pair u of its sector. */
+  function makeLikelihood(j, u, P) {
+    const A = Array.from({ length: NO }, () => new Array(NS).fill(0));
+    for (let s = 0; s < NS; s++) { const p = pos(s);
+      if (owner(p) !== j || P.covered[j]) { A[NOTHING][s] = 1; continue; }
+      const i = p % SECT, near = halfOf(p) === u, see = near ? P.seeNear : P.seeFar, slip = near ? P.slipNear : P.slipFar;
+      const nb = [i - 1, i + 1].filter(x => x >= 0 && x < SECT);
+      A[NOTHING][s] = 1 - see; A[i][s] = see * (1 - slip); for (const x of nb) A[x][s] += see * slip / nb.length; }
+    return A;
+  }
+
+  /* The matrices for one setting, built once and kept. */
+  const kept = new Map();
+  function matrices(P) {
+    const key = [P.pMove, P.pPause, P.pTurn, P.seeNear, P.slipNear, P.seeFar, P.slipFar, P.covered.map(Number).join('')].join('|');
+    if (!kept.has(key)) { const A = [0, 1, 2].map(j => [0, 1].map(u => makeLikelihood(j, u, P)));
+      kept.set(key, { B: transition(P), A, H: A.map(x => x.map(a => a[0].map((_, s) => AIF.entropy(AIF.col(a, s))))) }); }
+    return kept.get(key);
+  }
+  const likelihood = (j, u, P) => matrices(P).A[j][u];
+
+  /* Expected information gain of each gaze, from a predicted belief: I(u) = H[Q(o | u)] − Σ_s q̄(s) H[P(o | s, u)].
+     The entropy of each column of A is kept with the matrices. This is the epistemic term of AIF.efe, and with a flat
+     C the expected free energy is G(u) = ln 5 − I(u). (Both tested against AIF.efe and against a direct sum.) */
+  function look(pred, j, P, prev = 0) {
+    const m = matrices(P), gain = [0, 1].map(u => AIF.entropy(AIF.matVec(m.A[j][u], pred)) - AIF.dot(pred, m.H[j][u]));
+    const diff = gain[1] - gain[0], tie = Math.abs(diff) <= 1e-12;
+    return { u: tie ? prev : diff > 0 ? 1 : 0, gain, G: gain.map(x => Math.log(NO) - x), tie };
+  }
+
+  /* Belief about the bearing alone (direction summed out), and about the direction alone. */
+  const bearings = q => Array.from({ length: NB }, (_, p) => q[p] + q[p + NB]);
+  const clockwise = q => { let c = 0; for (let p = 0; p < NB; p++) c += q[p]; return c; };
+
+  /* One game: Mum's walk and the numbers that settle what each child sees. Fixed by the seed. */
+  function world(seed, P) {
+    P = params(P); const rnd = AIF.rng(seed), B = matrices(P).B, states = [], eps = [];
+    let s = AIF.sample(D, rnd);
+    for (let t = 0; t < P.steps; t++) { if (t > 0) s = AIF.sample(AIF.col(B, s), rnd); states.push(s); eps.push([rnd(), rnd(), rnd()]); }
+    return { seed, states, eps };
+  }
+  const draw = (A, s, e) => { let c = 0; for (let o = 0; o < NO; o++) { c += A[o][s]; if (e < c) return o; } return NO - 1; };
+
+  /* What child j whispers: its own posterior with the shared prediction divided out. */
+  function message(posterior, pred) { return posterior.map((x, s) => pred[s] > 0 ? x / pred[s] : 0); }
+  function pool(pred, msgs) { return AIF.normalise(pred.map((x, s) => msgs.reduce((a, m) => a * m[s], x))); }
+  /* The mistake that whispering avoids: multiply the three posteriors, so the prediction counts three times. */
+  function tripleCount(step) { const q = step.own[0].map((_, s) => step.own.reduce((a, o) => a * o[s], 1)); return AIF.normalise(q); }
+
+  /* Play one world through. mode: 'alone' or 'whisper'. Returns one record per step. */
+  function run(w, mode, P) {
+    P = params(P); const B = matrices(P).B, out = [];
+    let q = [D, D, D], gaze = [0, 0, 0];
+    for (let t = 0; t < w.states.length; t++) {
+      const s = w.states[t], pred = q.map(x => t === 0 ? D.slice() : AIF.matVec(B, x));
+      const lk = pred.map((x, j) => look(x, j, P, gaze[j])); gaze = lk.map(x => x.u);
+      const A = gaze.map((u, j) => likelihood(j, u, P)), o = A.map((a, j) => draw(a, s, w.eps[t][j]));
+      const b = pred.map((x, j) => AIF.bayes(x, A[j], o[j])), own = b.map(x => x.posterior);
+      let msgs = null;
+      if (mode === 'whisper') { msgs = own.map((x, j) => message(x, pred[j])); q = pred.map(x => pool(x, msgs)); } else q = own;
+      out.push({ t, s, pred, gaze: gaze.slice(), gain: lk.map(x => x.gain), G: lk.map(x => x.G), o, own, msgs, q, surprise: b.map(x => x.surprise) });
+    }
+    return out;
+  }
+  function game(seed, P) { P = params(P); const w = world(seed, P); return { seed, P, world: w, alone: run(w, 'alone', P), whisper: run(w, 'whisper', P) }; }
+
+  /* The two scores. sure: probability a child puts on Mum's true bearing. ready: of the times she walks into a
+     child's sector, the share in which that child was already looking at the pair she walks into. Also the surprise
+     of the child at what it sees on those steps. All summed over children and steps, so they can be built in pieces. */
+  const zero = () => ({ sure: 0, n: 0, ready: 0, entries: 0, shock: 0, perChild: [0, 0, 0] });
+  function addRun(acc, w, r, upto = r.length) {
+    for (let t = 0; t < upto; t++) { const p = pos(w.states[t]), j = owner(p);
+      for (let c = 0; c < NC; c++) { const x = r[t].q[c][p] + r[t].q[c][p + NB]; acc.sure += x; acc.perChild[c] += x; acc.n++; }
+      if (t > 0 && owner(pos(w.states[t - 1])) !== j) { acc.entries++; if (r[t].gaze[j] === halfOf(p)) acc.ready++; acc.shock += r[t].surprise[j]; } }
+    return acc;
+  }
+  function score(P, n, from = 0, acc) {
+    P = params(P); acc = acc || { alone: zero(), whisper: zero(), games: 0 };
+    for (let k = from; k < from + n; k++) { const g = game(P.seed + k, P); addRun(acc.alone, g.world, g.alone); addRun(acc.whisper, g.world, g.whisper); acc.games++; }
+    return acc;
+  }
+  /* The first moment, in games seed, seed+1, …, that satisfies a test on (game, step). Used to open on a clear case. */
+  function find(P, test, from = 0, limit = 200) {
+    P = params(P);
+    for (let k = from; k < from + limit; k++) { const g = game(P.seed + k, P); for (let t = 1; t < P.steps; t++) if (test(g, t)) return { k, t }; }
+    return null;
+  }
+  /* A clear case for child j at step i: Mum left its sector between 5 and 9 steps ago, alone it has lost her
+     (under 0.15 on her true place) and with whispering it has not (over 0.85). */
+  function clearCase(g, i, j) {
+    const st = g.world.states; if (i < 9 || i > 34) return false; let last = -1;
+    for (let b = 0; b <= 9; b++) if (owner(pos(st[i - b])) === j) { last = b; break; }
+    return last >= 5 && sureOf(g.alone[i], j) < 0.15 && sureOf(g.whisper[i], j) > 0.85;
+  }
+  const sureOf = (rec, c) => { const p = pos(rec.s); return rec.q[c][p] + rec.q[c][p + NB]; };
+  const rates = a => ({ sure: a.n ? a.sure / a.n : 0, ready: a.entries ? a.ready / a.entries : 0, shock: a.entries ? a.shock / a.entries : 0, perChild: a.perChild.map(x => a.n ? x / (a.n / NC) : 0) });
+
+  return { NB, NS, NC, SECT, NOTHING, NO, DEFAULTS, D, FLAT, params, pos, dir, owner, halfOf, transition, makeLikelihood, matrices, likelihood, look, bearings, clockwise, world, draw, message, pool, tripleCount, run, game, zero, addRun, score, find, clearCase, sureOf, rates, rng: AIF.rng, AIF };
+})();
+if (typeof window !== 'undefined') window.HIDE = HIDE;
+if (typeof module !== 'undefined') module.exports = HIDE;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. Every number shown comes from HIDE (the model block). */
+(function () {
+  'use strict';
+  const M = window.HIDE, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), stageEl = $('stage');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const put = (id, s) => { const e = typeof id === 'string' ? $(id) : id; if (e.textContent !== s) e.textContent = s; };
+  const num = (v, d) => v.toFixed(d).replace('-', '−');
+  const in100 = x => (x > 0.995 ? 'over 99' : x < 0.005 ? 'under 1' : String(Math.round(x * 100))) + ' in 100';
+  const short = x => (x > 0.995 ? '>99' : x < 0.005 ? '<1' : String(Math.round(x * 100))) + ' in 100';
+  const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  const tone = (c, k) => [Math.min(255, c[0] * k) | 0, Math.min(255, c[1] * k) | 0, Math.min(255, c[2] * k) | 0];
+  const KIDS = [
+    { name: 'Blue', glow: [128, 190, 246], jumper: [62, 116, 176], hair: [52, 36, 26] },
+    { name: 'Gold', glow: [240, 196, 96], jumper: [196, 146, 44], hair: [26, 22, 22] },
+    { name: 'Violet', glow: [200, 164, 244], jumper: [128, 98, 180], hair: [96, 52, 30] }];
+  const SKIN = [214, 170, 140], COAT = [226, 220, 206], WARM = [255, 196, 120];
+  const hour = p => (p + 3) % 12 + 1;                       // place p ↔ hour on the clock face: Blue owns 4 to 7
+  const oclock = p => hour(p) + ' o’clock';
+  const ang = p => hour(p) * 30 * RAD;                      // clock angle of place p (may be fractional)
+  const R = { kid: 0.5, in: 2.3, band: 0.52, gap: 0.16, mum: 4.95, num: 5.72, wedge0: 1.05, wedge1: 5.35 };
+  const STEP = 1.15, REVEAL = 0.58;                         // seconds per step; the part of a step after which beliefs update
+
+  /* ── state ── */
+  let P = M.params(), gi = 0, G = null, whisper = false, follow = 0, t = 1, u = 1, endWait = 0;
+  let playing = !reduce, visible = true, onScreen = true, wall = 0, animUntil = 0, shown = -1, mark1 = null;
+  let done = null, LONG = null, longJob = 0;
+  const disp = [0, 1, 2].map(() => new Array(12).fill(1 / 12)), gazeD = [0.5, 0.5, 0.5], sightD = [0, 0, 0], coverD = [0, 0, 0];
+  let cwD = 0.5, mumA = 0, mumFace = 1, walk = 0, pulse = 0;
+  const run = () => whisper ? G.whisper : G.alone, other = () => whisper ? G.alone : G.whisper;
+  const shownIndex = () => clamp(u >= REVEAL ? t : t - 1, 0, G.alone.length - 1);
+
+  /* ── camera: a pinhole above and in front of the meadow ── */
+  let W = 1280, H = 800, K = 1, U = 1, tall = false, cam = null, bg = null;
+  function setCamera() {
+    const c = tall ? { h: 21.2, d: 21.0, tz: 0.2, fl: 2250, cx: 450, cy: 428 } : { h: 19.3, d: 22.7, tz: 0.3, fl: 2100, cx: 640, cy: 348 };
+    const L = Math.hypot(c.h, c.d + c.tz); c.fy = -c.h / L; c.fz = (c.d + c.tz) / L; cam = c;
+  }
+  function pr(x, y, z) { const dy = y - cam.h, dz = z + cam.d, zc = dy * cam.fy + dz * cam.fz, yc = dy * cam.fz - dz * cam.fy, s = cam.fl / zc; return [cam.cx + x * s, cam.cy - yc * s, s]; }
+  function ground(sx, sy) {                                   // screen point → point on the grass
+    const a = (sx - cam.cx) / cam.fl, b = (cam.cy - sy) / cam.fl, dy = cam.fy + b * cam.fz, dz = cam.fz - b * cam.fy;
+    if (dy >= -1e-4) return null; const k = -cam.h / dy; return [a * k, dz * k - cam.d, k];
+  }
+  const polar = (r, a, y) => pr(r * Math.sin(a), y || 0, r * Math.cos(a));
+  function arcPath(g, r0, r1, a0, a1) {                       // a piece of a ring lying on the grass
+    const n = Math.max(2, Math.ceil(Math.abs(a1 - a0) / (5 * RAD))); g.beginPath();
+    for (let i = 0; i <= n; i++) { const q = polar(r1, lerp(a0, a1, i / n)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+    for (let i = n; i >= 0; i--) { const q = polar(r0, lerp(a0, a1, i / n)); g.lineTo(q[0], q[1]); }
+    g.closePath();
+  }
+  function ringPath(g, r) { g.beginPath(); for (let i = 0; i <= 72; i++) { const q = polar(r, i * 5 * RAD); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.closePath(); }
+
+  /* ── the meadow, drawn once per layout: ground, grass, mist, the clock marks ── */
+  let blades = [], front = [];
+  function blade(g, b, k) {
+    g.strokeStyle = b.c; g.lineWidth = b.w; g.beginPath(); g.moveTo(b.x, b.y);
+    g.quadraticCurveTo(b.x + b.l * 0.25, b.y - b.h * 0.6 * k, b.x + b.l, b.y - b.h * k); g.stroke();
+  }
+  function buildMeadow() {
+    const rnd = M.rng(7717 + (tall ? 1 : 0)), rr = (a, b) => a + (b - a) * rnd();
+    bg = document.createElement('canvas'); bg.width = Math.round(W * K); bg.height = Math.round(H * K);
+    const g = bg.getContext('2d'); g.setTransform(K, 0, 0, K, 0, 0); g.lineCap = 'round';
+    let grd = g.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, '#1d2c33'); grd.addColorStop(0.3, '#18282a'); grd.addColorStop(0.7, '#122019'); grd.addColorStop(1, '#0c1711');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 46; i++) {                           // broad patches of lighter and darker growth
+      const x = rr(0, W), y = rr(0, H), r = rr(90, 260) * (0.5 + y / H), dark = rnd() < 0.5;
+      const pg = g.createRadialGradient(x, y, 0, x, y, r); pg.addColorStop(0, dark ? 'rgba(4,10,8,.26)' : 'rgba(74,104,84,.13)'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.save(); g.translate(0, y * 0.6); g.scale(1, 0.4); g.fillStyle = pg; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
+    }
+    arcPath(g, R.mum - 0.36, R.mum + 0.36, 0, TAU); g.fillStyle = 'rgba(3,8,6,.3)'; g.fill();          // the track she has trodden
+    { const c = pr(0, 0, 0), pg = g.createRadialGradient(0, 0, 0, 0, 0, 1.45 * c[2]); pg.addColorStop(0, 'rgba(3,8,6,.5)'); pg.addColorStop(1, 'rgba(3,8,6,0)');
+      g.save(); g.translate(c[0], c[1]); g.scale(1, -cam.fy); g.fillStyle = pg; g.fillRect(-200, -200, 400, 400); g.restore(); }
+    blades = []; front = [];
+    const n = tall ? 30000 : 36000;
+    for (let i = 0; i < n; i++) {
+      const sx = rr(-20, W + 20), sy = rr(-10, H + 40), q = ground(sx, sy); if (!q) continue;
+      const s = cam.fl / (-cam.h * cam.fy + (q[1] + cam.d) * cam.fz), r = Math.hypot(q[0], q[1]);
+      const trodden = Math.abs(r - R.mum) < 0.34 ? 0.5 : r < 1.0 ? 0.42 : 1, seed = rnd() < 0.07;
+      const far = clamp((q[2] - 27) / 14, 0, 1), v = rr(0.72, 1.18), hm = rr(0.26, 0.62) * (seed ? 1.25 : 1) * trodden;
+      let c = seed ? [150 * v, 146 * v, 104 * v] : [46 * v + rr(-8, 10), 82 * v + rr(-10, 12), 58 * v + rr(-8, 8)];
+      c = [lerp(c[0], 58, far * 0.8) | 0, lerp(c[1], 84, far * 0.8) | 0, lerp(c[2], 92, far * 0.8) | 0];
+      const b = { x: sx, y: sy, h: hm * s * cam.fz, l: rr(-0.16, 0.16) * s, w: Math.max(0.7, rr(0.014, 0.026) * s), c: 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')', gx: q[0], gz: q[1], r };
+      blades.push(b);
+      if (r < 1.5 || Math.abs(r - R.mum) < 1.0) front.push(b);
+    }
+    blades.sort((a, b) => a.y - b.y); front.sort((a, b) => a.y - b.y);
+    for (const b of blades) blade(g, b, 1);
+    grd = g.createLinearGradient(0, 0, 0, H * 0.5); grd.addColorStop(0, 'rgba(118,146,170,.34)'); grd.addColorStop(0.45, 'rgba(110,138,160,.12)'); grd.addColorStop(1, 'rgba(110,138,160,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H * 0.5);                                                    // evening mist over the far grass
+    /* the clock on the grass: hairlines for the three rings, a tick between places, the hours */
+    g.lineWidth = 1 * U;
+    for (let j = 0; j < 3; j++) { const r0 = R.in + j * (R.band + R.gap);                             // one track for each child, in its colour
+      g.globalCompositeOperation = 'screen'; arcPath(g, r0, r0 + R.band, 0, TAU); g.fillStyle = rgba(KIDS[j].glow, 0.085); g.fill('evenodd'); g.globalCompositeOperation = 'source-over';
+      g.strokeStyle = rgba(KIDS[j].glow, 0.34); ringPath(g, r0); g.stroke(); ringPath(g, r0 + R.band); g.stroke(); }
+    for (let h = 0; h < 12; h++) { const a = (h + 0.5) * 30 * RAD, edge = h % 4 === 3, a0 = polar(edge ? R.wedge0 : R.in - 0.08, a), a1 = polar(edge ? R.wedge1 + 0.2 : R.in + 3 * R.band + 2 * R.gap + 0.08, a);
+      g.strokeStyle = edge ? 'rgba(241,238,233,.26)' : 'rgba(241,238,233,.12)'; g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let h = 1; h <= 12; h++) { const q = polar(R.num, h * 30 * RAD); g.font = '500 ' + (12.5 * U) + 'px ' + SANS; g.fillStyle = 'rgba(241,238,233,.6)'; g.fillText(String(h), q[0], q[1]); }
+  }
+  function layout() {
+    const cssW = stageEl.clientWidth || 800, wasTall = tall; tall = cssW < 560; W = tall ? 900 : 1280; H = tall ? 960 : 800;
+    const dpr = Math.min(window.devicePixelRatio || 1, cssW < 700 ? 1.5 : 2); K = cssW * dpr / W; U = W / cssW;
+    cv.width = Math.round(W * K); cv.height = Math.round(H * K); setCamera(); buildMeadow();
+    return wasTall !== tall;
+  }
+
+  /* ── small pieces of drawing ── */
+  function ball(x, y, rx, ry, c, lx, ly, warm) {
+    const g = ctx.createRadialGradient(x - rx * 0.3, y - ry * 0.5, rx * 0.08, x, y, Math.max(rx, ry) * 1.08);
+    g.addColorStop(0, rgba(tone(c, 0.98), 1)); g.addColorStop(0.55, rgba(tone(c, 0.62), 1)); g.addColorStop(1, rgba(tone(c, 0.3), 1));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fill();
+    if (warm > 0.01) { const w = ctx.createRadialGradient(x + lx * rx, y + ly * ry, 0, x + lx * rx, y + ly * ry, Math.max(rx, ry) * 1.25);
+      w.addColorStop(0, rgba(WARM, 0.5 * warm)); w.addColorStop(1, rgba(WARM, 0)); ctx.fillStyle = w; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fill(); }
+  }
+  function head(x, y, r, fx, fz, hair, lx, ly, warm, covered) {  // hair, with the face as a patch on the side the head is turned to
+    ball(x, y, r, r, hair, lx, ly, warm * 0.7);
+    const seen = clamp(0.5 - fz * 0.75, 0, 1); if (seen < 0.03) return;
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip();
+    const px = x + fx * r * 0.62, py = y - fz * r * 0.3 + r * 0.42, pr2 = r * (0.5 + 0.34 * seen);
+    ball(px, py, pr2, pr2, SKIN, lx, ly, warm);
+    if (covered > 0.02) { ctx.fillStyle = rgba([236, 232, 222], covered); ctx.fillRect(x - r, py - pr2 * 0.42, 2 * r, pr2 * 0.62); }
+    ctx.restore();
+  }
+  function tufts(x0, x1, y0, y1, k) { ctx.lineCap = 'round'; for (const b of front) { if (b.y < y0) continue; if (b.y > y1) break; if (b.x > x0 && b.x < x1) blade(ctx, b, k); } }
+  function label(text, x, y, c, a, size, weight) {
+    ctx.font = (weight || 600) + ' ' + size * U + 'px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3 * U; ctx.strokeStyle = 'rgba(8,14,12,' + 0.55 * a + ')'; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y); ctx.fillStyle = rgba(c, a); ctx.fillText(text, x, y);
+  }
+
+  /* ── the figures ── */
+  const kidAngle = j => (5.5 + 4 * j) * 30 * RAD;            // the middle of each child's four places
+  const kidLook = j => kidAngle(j) + (gazeD[j] - 0.5) * 60 * RAD;
+  function kidPos(j) { const a = kidAngle(j); return [R.kid * Math.sin(a), R.kid * Math.cos(a)]; }
+  function drawKid(j, mum) {
+    const k = KIDS[j], p = kidPos(j), a = kidAngle(j), la = kidLook(j), fx = Math.sin(la), fz = Math.cos(la), bx = Math.sin(a), bz = Math.cos(a);
+    const f = pr(p[0], 0, p[1]), s = f[2], dx = mum[0] - p[0], dz = mum[1] - p[1], dl = Math.hypot(dx, dz), lx = dx / dl * 0.8, ly = -dz / dl * 0.5 - 0.1, warm = clamp(1.5 - dl / 5, 0.25, 1);
+    ctx.fillStyle = 'rgba(2,6,5,.5)'; ctx.beginPath(); ctx.ellipse(f[0], f[1] + 0.02 * s, 0.44 * s, 0.22 * s, 0, 0, TAU); ctx.fill();
+    const knees = () => { for (const sd of [-1, 1]) { const q = pr(p[0] + bx * 0.27 + bz * 0.17 * sd, 0.25, p[1] + bz * 0.27 - bx * 0.17 * sd); ball(q[0], q[1], 0.145 * q[2], 0.155 * q[2], [58, 66, 84], lx, ly, warm * 0.6); } };
+    if (bz > 0) knees();
+    const tq = pr(p[0], 0.43, p[1]); ball(tq[0], tq[1], 0.33 * s, 0.4 * s, k.jumper, lx, ly, warm);
+    if (bz <= 0) knees();
+    const cov = coverD[j], hq = pr(p[0] + fx * 0.09, 0.97 - 0.06 * cov, p[1] + fz * 0.09);
+    head(hq[0], hq[1], 0.178 * hq[2], fx, fz, k.hair, lx, ly, warm, cov);
+    tufts(f[0] - 0.6 * s, f[0] + 0.6 * s, f[1] + 0.04 * s, f[1] + 0.4 * s, 0.8);
+    return hq;
+  }
+  function drawMum(m, flick) {
+    const a = mumA, tx = Math.cos(a) * mumFace, tz = -Math.sin(a) * mumFace, bob = Math.sin(walk * TAU) * 0.022, sway = Math.sin(walk * TAU * 0.5) * 0.02;
+    const f = pr(m[0], 0, m[1]), s = f[2], lant = [m[0] + tx * 0.5, m[1] + tz * 0.5], lq = pr(lant[0], 0.82 + bob * 0.5, lant[1]);
+    ctx.fillStyle = 'rgba(2,6,5,.5)'; ctx.beginPath(); ctx.ellipse(f[0], f[1] + 0.02 * s, 0.33 * s, 0.15 * s, 0, 0, TAU); ctx.fill();
+    const hem = pr(m[0] - tx * sway, 0.1, m[1] - tz * sway), sh = pr(m[0] + tx * 0.03, 1.36 + bob, m[1] + tz * 0.03), side = lq[0] >= f[0] ? 1 : -1;
+    const cg = ctx.createLinearGradient(hem[0] - side * 0.27 * s, 0, hem[0] + side * 0.27 * s, 0);
+    cg.addColorStop(0, rgba(tone(COAT, 0.4), 1)); cg.addColorStop(0.6, rgba(tone(COAT, 0.74), 1)); cg.addColorStop(1, rgba([246, 226, 190], 1));
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(hem[0] - 0.27 * s, hem[1]); ctx.quadraticCurveTo(hem[0], hem[1] + 0.12 * s, hem[0] + 0.27 * s, hem[1]);
+    ctx.lineTo(sh[0] + 0.2 * s, sh[1] + 0.05 * s); ctx.quadraticCurveTo(sh[0] + 0.19 * s, sh[1] - 0.1 * s, sh[0], sh[1] - 0.11 * s); ctx.quadraticCurveTo(sh[0] - 0.19 * s, sh[1] - 0.1 * s, sh[0] - 0.2 * s, sh[1] + 0.05 * s); ctx.closePath(); ctx.fill();
+    const el = pr(m[0] + tx * 0.2, 1.02 + bob, m[1] + tz * 0.2), hand = [lq[0], lq[1] - 0.2 * s];
+    ctx.lineCap = 'round'; ctx.strokeStyle = rgba(tone(COAT, 0.66), 1); ctx.lineWidth = 0.1 * s; ctx.beginPath(); ctx.moveTo(sh[0] + side * 0.13 * s, sh[1] + 0.06 * s); ctx.lineTo(el[0], el[1]); ctx.lineTo(hand[0], hand[1]); ctx.stroke();
+    const hq = pr(m[0] + tx * 0.05, 1.55 + bob, m[1] + tz * 0.05); head(hq[0], hq[1], 0.118 * hq[2], tx, tz, [70, 48, 34], side * 0.7, 0.3, 0.8, 0);
+    ctx.strokeStyle = 'rgba(20,18,14,.9)'; ctx.lineWidth = 0.014 * s; ctx.beginPath(); ctx.arc(lq[0], lq[1] - 0.12 * s, 0.07 * s, Math.PI, TAU); ctx.stroke();
+    ctx.fillStyle = 'rgba(24,20,14,.95)'; ctx.fillRect(lq[0] - 0.065 * s, lq[1] - 0.125 * s, 0.13 * s, 0.03 * s); ctx.fillRect(lq[0] - 0.065 * s, lq[1] + 0.09 * s, 0.13 * s, 0.03 * s);
+    ctx.fillStyle = 'rgba(255,238,188,1)'; ctx.fillRect(lq[0] - 0.05 * s, lq[1] - 0.095 * s, 0.1 * s, 0.185 * s);
+    ctx.globalCompositeOperation = 'lighter'; const bl = ctx.createRadialGradient(lq[0], lq[1], 0, lq[0], lq[1], 0.95 * s);
+    bl.addColorStop(0, rgba([255, 214, 150], 0.62 * flick)); bl.addColorStop(0.25, rgba([255, 190, 120], 0.2 * flick)); bl.addColorStop(1, 'rgba(255,180,110,0)');
+    ctx.fillStyle = bl; ctx.fillRect(lq[0] - s, lq[1] - s, 2 * s, 2 * s); ctx.globalCompositeOperation = 'source-over';
+    tufts(f[0] - 0.75 * s, f[0] + 0.75 * s, f[1] + 0.03 * s, f[1] + 0.4 * s, 0.85);
+    label('Mum', hq[0], hq[1] - 0.3 * s - 6 * U, [246, 240, 228], 0.9, 12.5);
+  }
+
+  /* ── one frame ── */
+  const fireflies = Array.from({ length: 16 }, (_, i) => { const r = M.rng(99 + i); return { x: r() * 16 - 8, z: r() * 16 - 6, y: 0.5 + r() * 0.9, p: r() * TAU, f: 0.25 + r() * 0.4 }; });
+  function draw() {
+    const r = run(), cur = r[t], flick = 1 + 0.05 * Math.sin(wall * 9.1) + 0.035 * Math.sin(wall * 23.7);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0); ctx.setTransform(K, 0, 0, K, 0, 0);
+    const m = [R.mum * Math.sin(mumA), R.mum * Math.cos(mumA)], c0 = pr(0, 0, 0), ky = -cam.fy;
+    /* what each child can see: its third of the meadow, and brighter where it is looking */
+    ctx.globalCompositeOperation = 'screen';
+    for (let j = 0; j < 3; j++) { const k = KIDS[j], a0 = (3.5 + 4 * j) * 30 * RAD, open = 1 - coverD[j], la = kidLook(j);
+      const fill = (aa, ab, al) => { arcPath(ctx, R.wedge0, R.wedge1, aa, ab); ctx.save(); ctx.translate(c0[0], c0[1]); ctx.scale(1, ky);
+        const g = ctx.createRadialGradient(0, 0, R.wedge0 * c0[2], 0, 0, R.wedge1 * c0[2] * 1.12); g.addColorStop(0, rgba(k.glow, al)); g.addColorStop(0.75, rgba(k.glow, al * 0.72)); g.addColorStop(1, rgba(k.glow, 0)); ctx.fillStyle = g; ctx.fill(); ctx.restore(); };
+      fill(a0 + 0.012, a0 + 120 * RAD - 0.012, (j === follow ? 0.13 : 0.095) * (0.25 + 0.75 * open));
+      for (const [wd, al] of [[31, 0.09], [26, 0.08], [20, 0.07]]) fill(Math.max(a0, la - wd * RAD), Math.min(a0 + 120 * RAD, la + wd * RAD), al * open);
+    }
+    /* the three belief rings */
+    for (let j = 0; j < 3; j++) { const k = KIDS[j], r0 = R.in + j * (R.band + R.gap), r1 = r0 + R.band;
+      for (let p = 0; p < 12; p++) { const x = disp[j][p], al = 0.02 + 0.93 * Math.pow(x, 0.72), a = ang(p);
+        arcPath(ctx, r0, r1, a - 14.2 * RAD, a + 14.2 * RAD);
+        if (x > 0.45) { ctx.shadowColor = rgba(k.glow, 0.9 * x); ctx.shadowBlur = 16 * K * U; }
+        ctx.fillStyle = rgba(k.glow, al); ctx.fill(); ctx.shadowBlur = 0; } }
+    ctx.globalCompositeOperation = 'source-over';
+    { const k = KIDS[follow], r0 = R.in + follow * (R.band + R.gap); ctx.lineWidth = 1.5 * U; ctx.strokeStyle = rgba(k.glow, 0.7); ringPath(ctx, r0 - 0.03); ctx.stroke(); ringPath(ctx, r0 + R.band + 0.03); ctx.stroke();
+      /* which way the followed child thinks she is walking: chevrons beside the brightest place on its ring */
+      const sure = Math.abs(cwD * 2 - 1); if (sure > 0.3) { let best = 0; for (let p = 1; p < 12; p++) if (disp[follow][p] > disp[follow][best]) best = p;
+        const sgn = cwD > 0.5 ? 1 : -1, rm = r0 + R.band / 2; ctx.strokeStyle = rgba([255, 255, 255], 0.2 + 0.7 * sure); ctx.lineWidth = 1.8 * U; ctx.lineJoin = 'round';
+        for (const off of [19, 25]) { const a = ang(best) + sgn * off * RAD, tip = polar(rm, a + sgn * 3.2 * RAD), b1 = polar(rm - 0.17, a), b2 = polar(rm + 0.17, a); ctx.beginPath(); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke(); } } }
+    /* a whisper: the sighting runs across all three rings */
+    if (whisper && pulse > 0.01) for (let j = 0; j < 3; j++) if (cur.o[j] !== M.NOTHING) { const a = ang(4 * j + cur.o[j]), q0 = polar(R.in - 0.05, a), q1 = polar(R.in + 3 * R.band + 2 * R.gap + 0.05, a);
+      ctx.strokeStyle = rgba([255, 255, 255], 0.75 * pulse); ctx.lineWidth = 2.2 * U; ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.stroke(); }
+    /* lantern light on the grass */
+    { const lx = m[0] + Math.cos(mumA) * mumFace * 0.5, lz = m[1] - Math.sin(mumA) * mumFace * 0.5, q = pr(lx, 0, lz), rad = 3.1 * q[2];
+      ctx.globalCompositeOperation = 'lighter'; ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1, ky * 1.05);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rad); g.addColorStop(0, rgba([255, 186, 108], 0.4 * flick)); g.addColorStop(0.35, rgba([255, 170, 96], 0.16 * flick)); g.addColorStop(1, 'rgba(255,160,90,0)');
+      ctx.fillStyle = g; ctx.fillRect(-rad, -rad, 2 * rad, 2 * rad); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; }
+    /* figures, far to near */
+    const order = [0, 1, 2].sort((a, b) => kidPos(b)[1] - kidPos(a)[1]), heads = [];
+    if (m[1] > 0) drawMum(m, flick);
+    for (const j of order) heads[j] = drawKid(j, m);
+    /* a line of sight when a child sees her, to the place where it thinks it saw her */
+    for (let j = 0; j < 3; j++) if (sightD[j] > 0.02 && cur.o[j] !== M.NOTHING) { const q = polar(R.mum - 0.5, ang(4 * j + cur.o[j]), 0.9);
+      ctx.strokeStyle = rgba(KIDS[j].glow, 0.75 * sightD[j]); ctx.lineWidth = 1.4 * U; ctx.setLineDash([5 * U, 5 * U]); ctx.beginPath(); ctx.moveTo(heads[j][0], heads[j][1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.setLineDash([]); }
+    if (m[1] <= 0) drawMum(m, flick);
+    for (let j = 0; j < 3; j++) { const q = polar(1.66, kidAngle(j)); label(KIDS[j].name + (P.covered[j] ? ', eyes covered' : ''), q[0], q[1], KIDS[j].glow, j === follow ? 1 : 0.8, 12.5, j === follow ? 700 : 600);
+      if (j === follow) { const wd = (KIDS[j].name.length * 4 + (P.covered[j] ? 46 : 0)) * U; ctx.strokeStyle = rgba(KIDS[j].glow, 0.9); ctx.lineWidth = 1.2 * U; ctx.beginPath(); ctx.moveTo(q[0] - wd, q[1] + 10 * U); ctx.lineTo(q[0] + wd, q[1] + 10 * U); ctx.stroke(); } }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const f of fireflies) { const q = pr(f.x + Math.sin(wall * f.f + f.p) * 0.7, f.y + Math.sin(wall * f.f * 1.7 + f.p) * 0.25, f.z + Math.cos(wall * f.f * 0.8 + f.p) * 0.7), on = Math.max(0, Math.sin(wall * f.f * 2.3 + f.p * 3));
+      if (on < 0.05) continue; const rr = 0.09 * q[2], g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr); g.addColorStop(0, 'rgba(226,246,150,' + 0.8 * on + ')'); g.addColorStop(0.3, 'rgba(190,230,110,' + 0.22 * on + ')'); g.addColorStop(1, 'rgba(190,230,110,0)'); ctx.fillStyle = g; ctx.fillRect(q[0] - rr, q[1] - rr, 2 * rr, 2 * rr); }
+    ctx.globalCompositeOperation = 'source-over';
+    const vg = ctx.createRadialGradient(W / 2, H * 0.52, H * 0.42, W / 2, H * 0.52, H * (tall ? 0.78 : 0.98)); vg.addColorStop(0, 'rgba(4,8,10,0)'); vg.addColorStop(1, 'rgba(4,8,10,.62)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ── from the model's records to what is on the stage ── */
+  function mumTarget() {                                      // her clock angle, moving between the last step and this one
+    const r = run(), a1 = ang(M.pos(r[t].s)); if (t === 0) return a1; let a0 = ang(M.pos(r[t - 1].s)), d = a1 - a0; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+    return a0 + d * ease(u / 0.9);
+  }
+  function settle(dt, snap) {
+    const r = run(), cur = r[t], bel = r[shownIndex()], k = snap ? 1 : 1 - Math.exp(-dt * 9), kg = snap ? 1 : 1 - Math.exp(-dt * 7);
+    for (let j = 0; j < 3; j++) { const b = M.bearings(bel.q[j]); for (let p = 0; p < 12; p++) disp[j][p] += (b[p] - disp[j][p]) * k;
+      gazeD[j] += (cur.gaze[j] - gazeD[j]) * kg; coverD[j] += ((P.covered[j] ? 1 : 0) - coverD[j]) * kg;
+      sightD[j] += ((u >= REVEAL * 0.8 && cur.o[j] !== M.NOTHING ? 1 : 0) - sightD[j]) * (snap ? 1 : 1 - Math.exp(-dt * 12)); }
+    cwD += (M.clockwise(bel.q[follow]) - cwD) * k;
+    const a = mumTarget(), moving = Math.abs(a - mumA) > 1e-4; mumA = a; if (moving && !snap) walk += dt * 1.7;
+    mumFace += ((M.dir(cur.s) === 0 ? 1 : -1) - mumFace) * (snap ? 1 : 1 - Math.exp(-dt * 6));
+    pulse = u >= REVEAL ? clamp(1 - (u - REVEAL) / (1 - REVEAL), 0, 1) * (playing || animUntil > wall ? 1 : 0.6) : 0;
+  }
+
+  /* ── words and read-outs ── */
+  const pair = (j, g) => { const p = 4 * j + 2 * g; return hour(p) + ' and ' + oclock(p + 1); };
+  const dirWord = s => M.dir(s) === 0 ? 'clockwise' : 'anticlockwise';
+  function best(q) { const b = M.bearings(q); let i = 0; for (let p = 1; p < 12; p++) if (b[p] > b[i]) i = p; return i; }
+  function sentence(j, rec, mode) {
+    const k = KIDS[j], truth = M.pos(rec.s), sure = M.sureOf(rec, j), cw = M.clockwise(rec.q[j]), out = [];
+    if (P.covered[j]) out.push(k.name + '’s eyes are covered, so it sees nothing.');
+    else { out.push(k.name + ' is watching ' + pair(j, rec.gaze[j]) + '.'); out.push(rec.o[j] === M.NOTHING ? (M.owner(truth) === j ? 'Mum is in its part of the meadow, but it does not see her.' : 'It sees nothing.') : 'It sees Mum at about ' + oclock(4 * j + rec.o[j]) + '.'); }
+    if (mode === 'alone') out.push('Whispering is off, so it has heard nothing.');
+    else { const seers = [0, 1, 2].filter(c => c !== j && rec.o[c] !== M.NOTHING);
+      out.push(seers.length ? seers.map(c => KIDS[c].name + ' whispers that it sees her at about ' + oclock(4 * c + rec.o[c]) + '.').join(' ') : 'The other two whisper that they see nothing, which rules some places out.'); }
+    const g = best(rec.q[j]);
+    out.push(k.name + ' puts ' + in100(sure) + ' on the place where Mum really is, ' + oclock(truth) + '.' + (g !== truth ? ' Its best guess is ' + oclock(g) + '.' : ''));
+    out.push(Math.abs(cw - 0.5) < 0.2 ? 'It cannot tell which way she is walking.' : 'It thinks she is walking ' + (cw > 0.5 ? 'clockwise' : 'anticlockwise') + ' (' + in100(Math.max(cw, 1 - cw)) + ').');
+    return out.join(' ');
+  }
+  function tallyNow() {                                       // finished games, plus this game up to the step on the stage
+    const acc = { alone: Object.assign({}, done.alone, { perChild: done.alone.perChild.slice() }), whisper: Object.assign({}, done.whisper, { perChild: done.whisper.perChild.slice() }) }, n = shownIndex() + 1;
+    M.addRun(acc.alone, G.world, G.alone, n); M.addRun(acc.whisper, G.world, G.whisper, n); return { alone: M.rates(acc.alone), whisper: M.rates(acc.whisper), entries: acc.alone.entries };
+  }
+  function meter(id, x, mark, text) { const e = $(id); e.querySelector('i').style.width = (100 * x).toFixed(1) + '%'; const m = e.querySelector('u'); m.style.display = mark == null ? 'none' : 'block'; if (mark != null) m.style.left = (100 * mark).toFixed(1) + '%'; put(e.querySelector('dd'), text); }
+  function renderPanels() {
+    const i = shownIndex(), rec = run()[i], alt = other()[i], truth = M.pos(rec.s);
+    put('truth', oclock(truth) + ', walking ' + dirWord(rec.s));
+    document.querySelectorAll('#kids li').forEach((li, j) => { const x = M.sureOf(rec, j), y = M.sureOf(alt, j); li.classList.toggle('on', j === follow);
+      li.querySelector('.bar i').style.width = (100 * x).toFixed(1) + '%'; li.querySelector('.bar u').style.left = (100 * y).toFixed(1) + '%'; put(li.querySelector('.pct'), short(x)); });
+    put('kidsKey', 'Bar: now. Mark: the same moment with whispering ' + (whisper ? 'off' : 'on') + '.');
+    const T = tallyNow(), L = LONG ? { a: M.rates(LONG.alone), w: M.rates(LONG.whisper) } : null;
+    meter('tSureA', T.alone.sure, L && L.a.sure, short(T.alone.sure)); meter('tSureW', T.whisper.sure, L && L.w.sure, short(T.whisper.sure));
+    const none = T.entries === 0;
+    meter('tReadyA', none ? 0 : T.alone.ready, L && L.a.ready, none ? 'not yet' : short(T.alone.ready)); meter('tReadyW', none ? 0 : T.whisper.ready, L && L.w.ready, none ? 'not yet' : short(T.whisper.ready));
+    document.querySelectorAll('#tally .a').forEach(e => e.classList.toggle('cur', !whisper)); document.querySelectorAll('#tally .w').forEach(e => e.classList.toggle('cur', whisper));
+    const games = done.games + 1;
+    put('tallyKey', (games === 1 ? 'This game so far' : games + ' games so far') + ', each played both ways' + (P.covered.some(Boolean) ? ', with ' + KIDS[P.covered.indexOf(true)].name + '’s eyes covered' : '') + '.' + (LONG ? ' Marks: the long run over ' + LONG.games + ' further games.' : ''));
+    put('say', sentence(follow, rec, whisper ? 'whisper' : 'alone'));
+    const s = [0, 1, 2].map(j => KIDS[j].name + ' ' + in100(M.sureOf(rec, j))).join(', ');
+    cv.setAttribute('aria-label', 'A meadow of long grass at dusk. Three children crouch back to back in the middle and Mum walks round them with a lantern. Whispering is ' + (whisper ? 'on' : 'off') + '. Mum is at ' + oclock(truth) + ', walking ' + dirWord(rec.s) + '. How sure each child is of her true place: ' + s + '.');
+    const away = M.owner(truth) !== follow, f = KIDS[follow].name;
+    put('cap', whisper ? 'Whispering is on. Each child tells the others what it sees, so the three rings agree' + (away ? ', and ' + f + ' knows where Mum is without seeing her.' : '.')
+      : 'Whispering is off. Each child knows only what its own eyes have told it.' + (away ? ' Mum is behind ' + f + ', and its ring has spread. Switch whispering on.' : ' Mum is in front of ' + f + ' now.'));
+    renderMaths(i);
+  }
+  function renderMaths(i) {
+    const j = follow, k = KIDS[j], rec = run()[i], w = G.whisper[i], a = G.alone[i], truth = M.pos(rec.s), b = x => M.bearings(x)[truth];
+    $('e1').innerHTML = k.name + ', step ' + (i + 1) + ' of ' + run().length + ', whispering ' + (whisper ? 'on' : 'off') + '. On Mum’s true place, ' + oclock(truth) + ': predicted <b>' + num(b(rec.pred[j]), 3) + '</b>, after its own sighting <b>' + num(b(rec.own[j]), 3) + '</b>' + (whisper ? ', after the whispers <b>' + num(b(rec.q[j]), 3) + '</b>' : '') + '. Belief that she is walking clockwise: <b>' + num(M.clockwise(rec.q[j]), 3) + '</b>; she is walking ' + dirWord(rec.s) + '.';
+    $('e2').innerHTML = P.covered[j] ? k.name + '’s eyes are covered: both gazes have <i>I</i> = <b>0</b> nats, so <i>G</i> = ln 5 = <b>' + num(Math.log(5), 3) + '</b> for both, and the head stays where it was.'
+      : 'Watching ' + pair(j, 0) + ': <i>I</i> = <b>' + num(rec.gain[j][0], 3) + '</b> nats, <i>G</i> = <b>' + num(rec.G[j][0], 3) + '</b>. Watching ' + pair(j, 1) + ': <i>I</i> = <b>' + num(rec.gain[j][1], 3) + '</b> nats, <i>G</i> = <b>' + num(rec.G[j][1], 3) + '</b>. ' + k.name + ' watches <b>' + pair(j, rec.gaze[j]) + '</b>.';
+    const direct = M.AIF.normalise(w.pred[j].map((x, s) => [0, 1, 2].reduce((acc, c) => acc * M.likelihood(c, w.gaze[c], P)[w.o[c]][s], x)));
+    $('e3').innerHTML = 'With whispering on, at this step, on Mum’s true place: the shared prediction <b>' + num(b(w.pred[j]), 3) + '</b>; with ' + k.name + '’s own sighting only <b>' + num(b(w.own[j]), 3) + '</b>; after all three whispers <b>' + num(b(w.q[j]), 3) + '</b>. Straight from the three likelihoods, without whispers: <b>' + num(b(direct), 3) + '</b>. On its own, ' + k.name + ' has <b>' + num(b(a.q[j]), 3) + '</b>.';
+    const tc = M.tripleCount(w), g = best(w.q[j]);
+    $('e4').innerHTML = 'With whispering on, the children’s best guess is ' + oclock(g) + ', with probability <b>' + num(M.bearings(w.q[j])[g], 3) + '</b>. If they multiplied whole beliefs instead, they would give it <b>' + num(M.bearings(tc)[g], 3) + '</b>. Mum is at ' + oclock(truth) + '.';
+    const v = M.AIF.vfe(rec.own[j], rec.pred[j], M.likelihood(j, rec.gaze[j], P), rec.o[j]), sa = M.rates(M.addRun(M.zero(), G.world, G.alone)), sw = M.rates(M.addRun(M.zero(), G.world, G.whisper));
+    $('e5').innerHTML = k.name + '’s surprise at what it sees now: <b>' + num(rec.surprise[j], 3) + '</b> nats; <i>F</i> at its corrected belief: <b>' + num(v.F, 3) + '</b> nats. At the same step with whispering ' + (whisper ? 'off' : 'on') + ' its surprise is <b>' + num(other()[i].surprise[j], 3) + '</b>. Average surprise in this game at the moments Mum walks into a child’s view: alone <b>' + num(sa.shock, 2) + '</b> nats, whispering <b>' + num(sw.shock, 2) + '</b> nats.';
+  }
+  function sync() {
+    const b = $('bWhisper'); b.setAttribute('aria-pressed', String(whisper)); put(b, 'Whisper to each other: ' + (whisper ? 'on' : 'off'));
+    put('modeNote', whisper ? 'On: every step, each child tells the other two what its own eyes say. All three end up with the same belief.' : 'Off: each child keeps track of Mum on its own, from what it alone has seen.');
+    put('bPlay', playing ? 'Pause' : 'Play');
+    document.querySelectorAll('[data-follow]').forEach(e => e.setAttribute('aria-pressed', String(+e.getAttribute('data-follow') === follow)));
+    const c = $('bCover'); c.setAttribute('aria-pressed', String(!!P.covered[follow])); put(c, 'Cover ' + KIDS[follow].name + '’s eyes: ' + (P.covered[follow] ? 'on' : 'off'));
+    shown = -1;
+  }
+  const announce = () => put('sayLive', $('say').textContent);
+
+  /* ── the game ── */
+  function newGame(index, at) { gi = index; G = M.game(P.seed + gi, P); t = at == null ? 0 : at; u = 1; endWait = 0; shown = -1; }
+  function finishGame() { const n = shownIndex() + 1; M.addRun(done.alone, G.world, G.alone, n); M.addRun(done.whisper, G.world, G.whisper, n); done.games++; }
+  function nextGame() { finishGame(); newGame(gi + 1, 0); }
+  function setCovered(j, on) {                                // a different condition: the same walk is played again, and the count starts again
+    const c = [false, false, false]; if (on) c[j] = true; if (c.join() === P.covered.join()) return;
+    P = M.params({ covered: c }); done = { alone: M.zero(), whisper: M.zero(), games: 0 }; LONG = null; G = M.game(P.seed + gi, P); shown = -1; background();
+  }
+  function background() {                                     // many further seeded games, in small pieces, for the long-run marks
+    const job = ++longJob, PP = P; let acc = null, from = 100000;
+    const piece = () => { if (job !== longJob) return; acc = M.score(PP, 4, from, acc); from += 4; if (acc.games >= 240) { LONG = acc; shown = -1; if (!playing) redrawOnce(); } else setTimeout(piece, 40); };
+    setTimeout(piece, 600);
+  }
+  /* a clear moment to open on, or to show in a step: Mum has left the child's part of the meadow some steps ago */
+  function clearMoment(j, from) {
+    return M.find(P, (g, i) => M.clearCase(g, i, j) && hour(M.pos(g.world.states[i])) >= 9, from, 60);
+  }
+
+  /* ── loop ── */
+  let raf = 0, lastT = 0;
+  function advance(dt) {
+    if (u < 1) { u = Math.min(1, u + dt / STEP); return; }
+    if (t < run().length - 1) { t++; u = Math.min(1, dt / STEP); return; }
+    endWait += dt; if (endWait > 1.6) nextGame();
+  }
+  function frame(now) {
+    raf = 0; if (!visible || !onScreen) return; const dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 0.016); lastT = now; wall += dt;
+    if (playing) advance(dt); settle(dt, false); if (shownIndex() !== shown) { shown = shownIndex(); renderPanels(); } draw();
+    if (playing || wall < animUntil) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && visible && onScreen) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function redrawOnce() { settle(0, true); shown = shownIndex(); renderPanels(); draw(); }
+  function glide() { if (reduce) { redrawOnce(); return; } animUntil = wall + 0.9; kick(); }      // let the rings and heads move to a new state
+  function setPlaying(p) { playing = p; put('bPlay', p ? 'Pause' : 'Play'); if (p) kick(); else { u = 1; glide(); } }
+  function refresh() { sync(); if (playing) kick(); else glide(); }
+  function toStage() { const r = stageEl.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+
+  $('bWhisper').onclick = () => { whisper = !whisper; refresh(); if (!playing) redrawOnceSoon(); announceSoon(); };
+  $('bPlay').onclick = () => { setPlaying(!playing); announceSoon(); };
+  $('bStep').onclick = () => { playing = false; if (u < 1) u = 1; else if (t < run().length - 1) { t++; u = 1; } else nextGame(); refresh(); announceSoon(); };
+  $('bNew').onclick = () => { nextGame(); mark1 = null; if (!playing) { t = 1; u = 1; } refresh(); announceSoon(); };
+  $('bCover').onclick = () => { setCovered(follow, !P.covered[follow]); refresh(); announceSoon(); };
+  function pick(j) { follow = j; refresh(); announceSoon(); }
+  document.querySelectorAll('[data-follow]').forEach(e => e.addEventListener('click', () => pick(+e.getAttribute('data-follow'))));
+  cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), q = ground((ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H); if (!q) return;
+    let a = Math.atan2(q[0], q[1]) / RAD; a = ((a - 105) % 360 + 360) % 360; pick(Math.min(2, Math.floor(a / 120))); });
+  function redrawOnceSoon() { setTimeout(() => { if (!playing && wall >= animUntil) redrawOnce(); }, 1000); }
+  function announceSoon() { setTimeout(() => { shown = shownIndex(); renderPanels(); announce(); }, 60); }
+  document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+    const s = +btn.getAttribute('data-step');
+    if (s === 1) { setCovered(0, false); follow = 0; whisper = false; const f = clearMoment(0, gi) || { k: gi, t: 12 }; if (f.k !== gi) { finishGame(); newGame(f.k, 0); } mark1 = { k: f.k, t: Math.max(1, f.t - 7) }; t = mark1.t; u = 1; }
+    if (s === 2) { setCovered(0, false); follow = 0; whisper = true; if (!mark1) { const f = clearMoment(0, gi) || { k: gi, t: 12 }; mark1 = { k: f.k, t: Math.max(1, f.t - 7) }; } if (mark1.k !== gi) { finishGame(); newGame(mark1.k, 0); } t = mark1.t; u = 1; }
+    if (s === 3) { follow = 0; whisper = true; setCovered(0, true); }
+    endWait = 0; toStage(); sync(); if (reduce) { playing = false; redrawOnce(); } else setPlaying(true); announceSoon();
+  }));
+
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && playing) kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && (playing || wall < animUntil)) kick(); }, { threshold: 0.02 }).observe(stageEl);
+  let rz = 0, lastW = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = stageEl.clientWidth; if (w === lastW) return; lastW = w; layout(); if (!playing) redrawOnce(); }, 140); });
+
+  /* open on a clear case: whispering off, Mum on the far side, behind Blue, whose ring has spread */
+  done = { alone: M.zero(), whisper: M.zero(), games: 0 };
+  { const f = clearMoment(0, 0) || { k: 0, t: 12 }; newGame(f.k, f.t); }
+  lastW = stageEl.clientWidth; layout(); background(); sync(); settle(0, true); mumA = mumTarget();
+  setPlaying(playing); if (!playing) redrawOnce();
+  window.HIDE_VIEW = { state: () => ({ game: gi, seed: P.seed + gi, t, u, shown: shownIndex(), whisper, follow, playing, covered: P.covered.slice(), tall, long: LONG, done, disp: disp.map(x => x.slice()), gaze: gazeD.slice() }),
+    game: () => G, record: () => run()[shownIndex()], tally: tallyNow, seek(i, uu) { t = clamp(i, 0, run().length - 1); u = uu == null ? 1 : uu; redrawOnce(); }, setPlaying, redraw: redrawOnce, project: (r, a, y) => polar(r, a, y).map(x => x / U), kidAngle };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
