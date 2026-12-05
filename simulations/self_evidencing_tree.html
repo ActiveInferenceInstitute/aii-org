@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>The Self-Evidencing Tree — Active Inference &amp; Morphogenesis</title>
-<meta name="description" content="A tree that grows by forking, and one light climbing it. At every fork there is a choice, and the ways not taken go on growing. An illustration of path selection, made beside the Active Inference textbook.">
+<meta name="description" content="A tree that grows finer only where you look at it. Forks made by looking cannot be unmade, and the gold line through them is the path your attention drew. An illustration of path selection, made beside the Active Inference textbook.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap');
 :root{--ink:#231c0f;--soft:rgba(35,28,15,.7);--paper:rgba(248,245,238,.94);--line:rgba(120,100,70,.32);--gold:#b98619;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
@@ -66,17 +66,17 @@ button.go:hover{background:#40341d}
   button,a.btn{font-size:15px;padding:6px 10px;min-height:38px}
   #read{font-size:9.5px}#read b{font-size:13px}#read div{padding:5px 6px}
   #say{padding:7px 10px 8px}
-  #zoomer{top:auto;bottom:calc(210px + env(safe-area-inset-bottom,0px));transform:none;right:8px}
+  #zoomer{top:auto;bottom:calc(262px + env(safe-area-inset-bottom,0px));transform:none;right:8px}
   #set{right:8px;top:calc(96px + env(safe-area-inset-top,0px))}
 }
 @media (max-height:520px){#read{display:none}#mast p{display:none}}
 </style>
 </head>
 <body>
-<canvas id="cv" tabindex="0" aria-label="A tree growing by forking, above ground and below. A gold light climbs it and stops at each fork until a way is chosen."></canvas>
+<canvas id="cv" tabindex="0" aria-label="A tree growing by forking, above ground and below. It grows finer only in the part being looked at. A gold line runs from the seed through the forks that looking has made."></canvas>
 
 <div id="top">
-  <header id="mast" class="chip"><h1>The Self-Evidencing Tree</h1><p>Original version · one path through many forks</p></header>
+  <header id="mast" class="chip"><h1>The Self-Evidencing Tree</h1><p>Original version · the path grows where you look</p></header>
   <nav id="nav" aria-label="Page"><a class="btn" href="../pages/simulations.html">&#8592; Catalog</a><button id="setBtn" type="button" aria-expanded="false">Settings</button><button id="aboutBtn" type="button">What is this tree?</button></nav>
 </div>
 
@@ -84,23 +84,23 @@ button.go:hover{background:#40341d}
 
 <section id="set" class="chip" hidden aria-label="Settings">
   <h2>How the tree grows</h2>
-  <label for="sInt">Intention <span id="vInt"></span><small>How strongly new growth leans toward light above and water below.</small></label>
+  <label for="sInt">Lean <span id="vInt"></span><small>How strongly new growth is pulled toward light above and water below.</small></label>
   <input id="sInt" type="range" min="0" max="1" step="0.01" value="0.5">
   <label for="sOpen">Openness <span id="vOpen"></span><small>How far apart the ways at a fork lie, and how often there are three.</small></label>
   <input id="sOpen" type="range" min="0" max="1" step="0.01" value="0.5">
   <label for="sSteady">Steadiness <span id="vSteady"></span><small>How closely a branch keeps to the line it was given.</small></label>
   <input id="sSteady" type="range" min="0" max="1" step="0.01" value="0.6">
-  <div class="row"><button id="autoBtn" type="button" aria-pressed="true">Choose for me if I wait</button><button id="newBtn" type="button">Plant a new tree</button></div>
+  <div class="row"><button id="newBtn" type="button">Plant a new tree</button></div>
 </section>
 
 <div id="dock">
   <p id="say" class="chip" role="status" aria-live="polite"></p>
   <div id="acts"></div>
   <div id="read" class="chip" aria-label="Counts">
-    <div><b id="rForks">0</b>forks passed</div>
+    <div><b id="rForks">0</b>forks on your path</div>
     <div><b id="rWays">1</b>ways through them</div>
     <div><b id="rBits">0.0</b>bits to name yours</div>
-    <div><b id="rTips">1</b>growing ends</div>
+    <div><b id="rTips">0</b>forks made by looking</div>
   </div>
 </div>
 
@@ -111,40 +111,50 @@ button.go:hover{background:#40341d}
     <p class="by">The original version, redrawn. An illustration of path selection, made beside the Active Inference textbook.</p>
 
     <h2>What you are looking at</h2>
-    <p>A tree grows upward toward light and downward toward water. Each branch grows in one line for as long as it can, and then it forks. A gold light starts at the seed and climbs. At every fork it stops, because there are now two or three ways on and it can take only one.</p>
-    <p>You choose by touching a branch, or by pressing Left or Right. If you wait, the tree&rsquo;s own leaning chooses. The ways you did not take are not removed. They go on growing without you, and you can see them for the rest of the climb.</p>
+    <p>A tree grows upward toward light and downward toward water. Each branch grows in one line for as long as it can, and then it forks. Left alone it grows a plain crown, the same for anyone, and stops.</p>
+    <p>Everything finer than that grows only in the part of the tree you are looking at. Move closer to a bough and its ends begin to fork again, and leaves come. Move away and they stop. The gold line runs from the seed to the place where your looking has made the most forks. Nobody presses a button to choose it. It is a record of where you have been paying attention.</p>
+
+    <h2>Three rules, and what comes out of them</h2>
+    <ul>
+      <li><b>An end grows only while it is on the screen.</b> The closer you look, the more generations of fork are allowed.</li>
+      <li><b>A fork happens once.</b> When an end has gathered all one line can hold, it stops and divides. It never goes back to being a single end.</li>
+      <li><b>The page can hold only so many twigs.</b> When it is full, the finest twigs you are no longer looking at are let go. The forks that bore them stay forked.</li>
+    </ul>
+    <p>Put together, these give the tree a property that none of them states. It remembers where you looked, and it cannot unlook. The first place you attend to has the whole of the tree&rsquo;s capacity to grow into. Places you come to later have what is left. If you return to a place whose twigs were let go, you find a bare fork: that possibility was spent the first time. The order of your attention is written into the wood.</p>
 
     <h2>Four ideas it is built to show</h2>
     <ul>
-      <li><b>Distinguishable states.</b> Before a fork there is one branch. After it there are two or three, and they can be told apart. Every fork adds to the number of different places the light could end.</li>
-      <li><b>Choice.</b> The light cannot be on two branches. Taking one way is the same act as leaving the others.</li>
-      <li><b>Attention.</b> The tree only grows finer where it is being looked at. Follow the light closely and that part of the crown deepens. The parts you leave stay coarse.</li>
-      <li><b>Intention.</b> The lean toward light is set before any fork is met. It does not pick the path for you, but it tilts every choice the tree makes on your behalf.</li>
+      <li><b>Distinguishable states.</b> Before a fork there is one branch. After it there are two or three, and they can be told apart. Every fork adds to the number of different places a path could end.</li>
+      <li><b>Attention.</b> What is on the screen grows, and what is off it waits. There is no other way to feed this tree.</li>
+      <li><b>Intention.</b> You move toward a part of the crown before its twigs exist. The aim comes first, and the detail arrives because you went there.</li>
+      <li><b>Choice.</b> There is no moment of choosing here. A way becomes yours by being attended to more than the others, and the others are not taken away. They stay coarse.</li>
     </ul>
 
     <h2>The rule that grows it</h2>
-    <p>The engine is small. Each growing end keeps a running total, C, of what it has gathered while growing. When the total reaches a fixed threshold the line can hold no more: the end stops and forks. Each new branch starts its own total from nothing, and takes its direction from its parent, bent by the three settings. Alexander Sabine calls this pattern coherence, rupture and regeneration. It is his way of describing the tree, and it is not part of the textbook.</p>
-    <div class="eq">C grows with time while the branch lengthens
+    <p>The engine is small. Each growing end keeps a running total, C, of what it has gathered while it was attended to. When the total reaches a fixed threshold the line can hold no more: the end stops and forks. Each new branch starts its own total from nothing, and takes its direction from its parent, bent by the three settings. Alexander Sabine calls this pattern coherence, rupture and regeneration, and first drew this tree to show it. It is his way of describing the tree, and it is not part of the textbook.</p>
+    <div class="eq">C grows with time, only while the end is on the screen
 fork when C &ge; C* = &pi;   (the value is a convention of this page)
+depth allowed = 7 generations + about 1.5 for each doubling of zoom
 new direction = parent&rsquo;s line &plusmn; spread (openness)
-              + lean toward light or water (intention)
+              + pull toward light or water (lean)
               + a random part that shrinks with steadiness</div>
+    <p>The gold line is a way of reading the tree, and it has a rule too. At each fork it follows the side where more forks have been made by looking, and it does not change sides unless another side clearly overtakes. The seven generations that grow for anyone are not counted.</p>
 
     <h2>The numbers at the foot</h2>
-    <p>They are counts, and nothing more is claimed for them. <b>Forks passed</b> is how many times the light has had to choose. <b>Ways through them</b> multiplies the number of branches at each of those forks: two, then two, then three makes twelve. <b>Bits</b> is the base-two logarithm of that product, which is how many yes-or-no answers it would take to tell someone which way you came. <b>Growing ends</b> is how many tips above ground are still open.</p>
+    <p>They are counts, and nothing more is claimed for them. <b>Forks on your path</b> is how many forks the gold line passes. <b>Ways through them</b> multiplies the number of branches at each of those forks: two, then two, then three makes twelve. <b>Bits</b> is the base-two logarithm of that product, which is how many yes-or-no answers it would take to tell someone which way you came. <b>Forks made by looking</b> is how many forks exist only because you came close enough.</p>
 
     <h2>How it sits beside active inference</h2>
-    <p>In the textbook an agent chooses among policies, which are sequences of actions, and the choice is scored by expected free energy: how much a path is expected to teach, and how close it is expected to bring the agent to what it prefers. Precision says how much weight a prediction is given. Those ideas are the reason this page has a fork, a lean and a steadiness.</p>
+    <p>In the textbook an agent chooses among policies, which are sequences of actions, and the choice is scored by expected free energy: how much a path is expected to teach, and how close it is expected to bring the agent to what it prefers. Looking is itself an action. An agent samples the world where it expects to learn something, and what it has already sampled shapes what it can come to believe next. Precision says how much weight a signal is given, and attention is usually described as turning that weight up. Those ideas are the reason this tree grows where it is looked at, and the reason the order of looking matters.</p>
     <p>The likeness stops there. Nothing on this page computes a free energy, a belief or a probability. The tree does not model its world, and the settings are not the textbook&rsquo;s quantities under other names. Friston, Levin and colleagues did treat the growth of form as inference, in a formal model of cells finding their places. This page borrows the image of that work and none of its mathematics.</p>
 
     <h2>What it is not</h2>
-    <p>It is not botany. Real trees fork by hormone, light, damage and chance, and they shed far more branches than they keep. It is not a model of a life either. A life has no drawing in which the ways not taken stay visible, and that is exactly what the picture is for.</p>
+    <p>It is not botany. Real trees fork by hormone, light, damage and chance, and they do not wait to be watched. It is not a model of a life either. A life has no drawing in which the ways not taken stay visible, and that is exactly what the picture is for. The limit on twigs is partly a fact about computers. It is kept in view, and not hidden, because a finite budget for detail is what makes the order of looking matter.</p>
 
     <h2>Using it</h2>
     <ul>
-      <li>Drag to move. Pinch, scroll or use + and &minus; to look closer or step back.</li>
-      <li>Touch a branch at a fork to take it. Follow keeps the light in view.</li>
-      <li>Walk again starts a new climb on the same tree. Your earlier paths stay marked in blue.</li>
+      <li>Touch or click a place to move closer to it. Pinch, scroll or use + and &minus; as well.</li>
+      <li>Drag to move across the tree. The arrow keys do the same.</li>
+      <li>Plant a new tree, in Settings, starts again with different wood.</li>
     </ul>
 
     <h2 class="refs">Sources</h2>
@@ -160,49 +170,56 @@ new direction = parent&rsquo;s line &plusmn; spread (openness)
 <script>
 'use strict';
 /* ═══ THE MODEL: no drawing in this part ═══ */
-const C_STAR = Math.PI, MAX_NODES = 5200, HARD_GEN = 13, TRUNK = 150, UP = -Math.PI / 2, DOWN = Math.PI / 2;
-const P = { intention: 0.5, openness: 0.5, steadiness: 0.6, auto: true };
+const C_STAR = Math.PI, HARD_GEN = 13, BASE_GEN = 7, TRUNK = 150, UP = -Math.PI / 2, DOWN = Math.PI / 2;
+const P = { lean: 0.5, openness: 0.5, steadiness: 0.6 };
+let MAX_NODES = 5200;
 let seedN = 20260404, rs = seedN;
 function rnd() { rs |= 0; rs = rs + 0x6D2B79F5 | 0; let t = Math.imul(rs ^ rs >>> 15, 1 | rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u;
 const angDiff = (a, b) => { let d = (a - b) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 
-let nodes = [], walker = null, past = [], forksMade = 0;
-function newNode(parent, abs, len, gen, root) { const n = { i: nodes.length, p: parent, kids: [], abs, len, gen, root, C: 0, forked: false, w: 15 * Math.pow(root ? 0.7 : 0.72, gen) * (root ? 0.75 : 1), ph: rnd() * 6.283, hue: rnd(), x: 0, y: 0, ex: 0, ey: 0, a: abs }; nodes.push(n); if (parent) parent.kids.push(n); return n; }
-function plant(seed) { if (seed != null) seedN = seed; rs = seedN; nodes = []; past = []; forksMade = 0; walker = null; newNode(null, UP, TRUNK, 0, false); newNode(null, DOWN, TRUNK * 0.62, 0, true); startWalk(); }
-function startWalk() { if (walker && walker.path.length > 1) { past.push(walker.path.slice()); if (past.length > 5) past.shift(); } walker = { node: nodes[0], u: 0, path: [nodes[0]], ks: [], waiting: false, waitT: 0, done: false, stalled: false }; }
-/* a fork: the end stops, and two or three new ends begin from it */
+let nodes = [], forksMade = 0, looked = 0, spentN = 0;
+function newNode(parent, abs, len, gen, root) { const n = { i: nodes.length, p: parent, kids: [], abs, len, gen, root, C: 0, forked: false, k: 0, made: 0, spent: false, pick: null, w: 15 * Math.pow(root ? 0.7 : 0.72, gen) * (root ? 0.75 : 1), ph: rnd() * 6.283, hue: rnd(), x: 0, y: 0, ex: 0, ey: 0, a: abs }; nodes.push(n); if (parent) parent.kids.push(n); return n; }
+function plant(seed) { if (seed != null) seedN = seed; rs = seedN; nodes = []; forksMade = 0; looked = 0; spentN = 0; newNode(null, UP, TRUNK, 0, false); newNode(null, DOWN, TRUNK * 0.62, 0, true); }
+/* a fork: the end stops, and two or three new ends begin from it. It happens once.
+   Forks at BASE_GEN or deeper can only fire when someone has come closer, so they are counted,
+   on the fork and on every branch below it back to the seed, as forks made by looking. */
 function fork(n) { if (n.forked || nodes.length >= MAX_NODES) return false; n.forked = true; forksMade++;
   const three = n.gen >= 1 && n.gen < 6 && rnd() < 0.34 * P.openness, k = three ? 3 : 2, spread = lerp(0.26, 0.92, P.openness), target = n.root ? DOWN : UP;
   for (let j = 0; j < k; j++) { const side = k === 2 ? (j ? 1 : -1) : j - 1, off = side * spread * (0.62 + 0.38 * rnd()) + (side === 0 ? (rnd() - 0.5) * 0.24 : 0);
-    let a = n.abs + off + (rnd() - 0.5) * 0.7 * (1 - P.steadiness); a += angDiff(target, a) * 0.5 * P.intention;
+    let a = n.abs + off + (rnd() - 0.5) * 0.7 * (1 - P.steadiness); a += angDiff(target, a) * 0.5 * P.lean;
     if (!n.root) a = clamp(angDiff(a, UP), -1.75, 1.75) + UP; else a = clamp(angDiff(a, DOWN), -1.45, 1.45) + DOWN;
     newNode(n, a, n.len * lerp(0.66, 0.8, rnd()) * (side === 0 ? 1.06 : 1), n.gen + 1, n.root); }
+  n.k = k; if (n.gen >= BASE_GEN) { looked++; for (let a = n; a; a = a.p) a.made++; }
   return true; }
 /* growth: every end that is being attended to gathers C; at C* it forks */
 function grow(dt, attended, maxGen) { for (let i = 0, L = nodes.length; i < L; i++) { const n = nodes[i]; if (n.forked) continue;
     if (n.C < C_STAR) { if (n.gen > 3 && !attended(n)) continue; n.C = Math.min(C_STAR, n.C + dt * C_STAR / (1.5 + 0.9 * Math.pow(0.86, n.gen))); }
     if (n.C >= C_STAR && n.gen < Math.min(maxGen, n.root ? 9 : HARD_GEN) && (n.gen <= 3 || attended(n))) fork(n); } }
 const grown = n => n.C / C_STAR;
-/* the tree's own leaning, used when nobody chooses: toward the light, loosened by openness */
-function lean(kids) { const T = 0.18 + 0.9 * P.openness, s = kids.map(k => Math.exp((-Math.sin(k.abs)) * (0.4 + 2.2 * P.intention) / T)), tot = s.reduce((a, b) => a + b, 0); let r = rnd() * tot; for (let j = 0; j < kids.length; j++) { r -= s[j]; if (r <= 0) return j; } return kids.length - 1; }
-function choose(j, by) { const w = walker; if (!w || !w.waiting) return false; const k = w.node.kids[j]; if (!k) return false; w.ks.push(w.node.kids.length); w.node = k; w.u = 0; w.path.push(k); w.waiting = false; w.waitT = 0; w.lastBy = by || 'you'; return true; }
-function stepWalker(dt, maxGen) { const w = walker; if (!w || w.done) return; w.stalled = false;
-  if (w.waiting) { w.waitT += dt; if (P.auto && w.waitT > 6) choose(lean(w.node.kids), 'tree'); return; }
-  const n = w.node, lim = grown(n); w.u = Math.min(lim, w.u + dt * 0.62);
-  if (w.u >= 1) { if (n.forked) { w.waiting = true; w.waitT = 0; } else if (n.gen >= HARD_GEN || nodes.length >= MAX_NODES) w.done = true; else w.stalled = n.gen >= maxGen; } }
-const ways = () => walker.ks.reduce((a, b) => a * b, 1), bits = () => walker.ks.reduce((a, b) => a + Math.log2(b), 0);
-const openEnds = () => { let c = 0; for (const n of nodes) if (!n.root && !n.forked) c++; return c; };
+/* finite room: when the page is nearly full, the finest twigs that are out of sight are let go.
+   The fork that bore them stays forked and keeps its count. It is spent, and will not fork again. */
+function prune(off) { if (nodes.length < MAX_NODES * 0.94) return 0; const target = MAX_NODES * 0.8; let gone = 0;
+  for (let g = HARD_GEN; g > BASE_GEN && nodes.length - gone > target; g--) for (let i = nodes.length - 1; i >= 0 && nodes.length - gone > target; i--) { const n = nodes[i]; if (n.dead || n.gen !== g || n.kids.length || !off(n)) continue;
+      n.dead = true; gone++; const p = n.p; p.kids.splice(p.kids.indexOf(n), 1); if (p.pick === n) p.pick = null; if (!p.spent) { p.spent = true; spentN++; } }
+  if (gone) { nodes = nodes.filter(n => !n.dead); nodes.forEach((n, i) => { n.i = i; }); } return gone; }
+/* the path is read off the tree, never stored: at each fork, the side where looking has made more forks.
+   A side once taken is kept unless another clearly overtakes it, so the first place attended to tends to hold. */
+function pathFrom(root) { const p = [root]; let n = root; while (n.forked && n.kids.length) { let best = null; for (const k of n.kids) if (k.made > 0 && (!best || k.made > best.made)) best = k;
+    if (!best) break; const was = n.pick; if (was && was !== best && was.made > 0 && best.made < was.made * 1.15 + 1) best = was; n.pick = best; p.push(best); n = best; } return p; }
+const path = () => pathFrom(nodes[0]);
+const ways = () => path().slice(0, -1).reduce((a, n) => a * n.k, 1), bits = () => path().slice(0, -1).reduce((a, n) => a + Math.log2(n.k), 0);
 
 /* ═══ THE PICTURE ═══ */
 const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
 const REDUCED = !!(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 let W = 1, H = 1, DPR = 1, z0 = 1, t = 0, lastT = 0;
-const cam = { x: 0, y: -170, z: 1 }, view = { follow: true, sun: { x: 0, y: 0 } };
+const cam = { x: 0, y: -170, z: 1 }, view = { to: null, sun: { x: 0, y: 0 } };
 function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth || window.innerWidth || 1; H = cv.clientHeight || window.innerHeight || 1; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); const old = z0; z0 = Math.min(W / 600, H / 960); if (!old || cam.z === old || cam.z === 1) cam.z = z0; else cam.z *= z0 / old; }
 const sx = x => (x - cam.x) * cam.z + W * 0.5, sy = y => (y - cam.y) * cam.z + H * 0.5;
-const maxGenForZoom = () => Math.min(HARD_GEN, Math.floor(7 + Math.log2(Math.max(1, cam.z / z0)) * 1.55));
+const maxGenForZoom = () => Math.min(HARD_GEN, Math.floor(BASE_GEN + Math.log2(Math.max(1, cam.z / z0)) * 1.55));
 const attended = n => { const X = sx(n.x), Y = sy(n.y), m = 60; return X > -m && X < W + m && Y > -m && Y < H + m; };
+const outOfSight = n => { const X = sx(n.x), Y = sy(n.y), m = 260; return X < -m || X > W + m || Y < -m || Y > H + m; };
 
 /* where everything is, this frame: a little wind above ground, none below */
 function layout() { const wind = REDUCED ? 0 : 1; for (let i = 0, L = nodes.length; i < L; i++) { const n = nodes[i], p = n.p;
@@ -212,14 +229,14 @@ const along = (n, u) => ({ x: n.x + Math.cos(n.a) * n.len * u, y: n.y + Math.sin
 
 function drawWorld() { const gy = sy(0), g = ctx;
   const sky = g.createLinearGradient(0, 0, 0, Math.max(1, gy)); sky.addColorStop(0, '#e9eef0'); sky.addColorStop(0.55, '#f6efe0'); sky.addColorStop(1, '#fbe6c0'); g.fillStyle = sky; g.fillRect(0, 0, W, Math.max(0, gy));
-  const sunX = W * 0.78, sunY = Math.min(H * 0.16, Math.max(40, gy * 0.22)), sr = (70 + 60 * P.intention) * Math.max(0.8, Math.min(1.5, W / 700)); view.sun.x = sunX; view.sun.y = sunY;
-  const halo = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, sr * 5); halo.addColorStop(0, 'rgba(255,236,170,' + (0.5 + 0.3 * P.intention) + ')'); halo.addColorStop(0.25, 'rgba(255,226,150,' + (0.16 + 0.14 * P.intention) + ')'); halo.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, Math.max(0, gy));
+  const sunX = W * 0.78, sunY = Math.min(H * 0.16, Math.max(40, gy * 0.22)), sr = (70 + 60 * P.lean) * Math.max(0.8, Math.min(1.5, W / 700)); view.sun.x = sunX; view.sun.y = sunY;
+  const halo = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, sr * 5); halo.addColorStop(0, 'rgba(255,236,170,' + (0.5 + 0.3 * P.lean) + ')'); halo.addColorStop(0.25, 'rgba(255,226,150,' + (0.16 + 0.14 * P.lean) + ')'); halo.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, Math.max(0, gy));
   const disc = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, sr * 0.5); disc.addColorStop(0, 'rgba(255,250,225,.98)'); disc.addColorStop(0.7, 'rgba(255,238,180,.75)'); disc.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = disc; g.beginPath(); g.arc(sunX, sunY, sr * 0.5, 0, 7); g.fill();
   /* far hills, anchored to the ground line */
   [[0.33, 46, '#dcd9c6', 0.004], [0.6, 30, '#c9cdb0', 0.007], [1, 16, '#b3bd93', 0.011]].forEach(([par, hgt, col, f], k) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, gy + 2); for (let X = 0; X <= W + 12; X += 12) { const wx = (X - W * 0.5) / (cam.z / z0) * par + cam.x * par * z0; g.lineTo(X, gy - (hgt + Math.sin(wx * f + k * 2.1) * hgt * 0.5 + Math.sin(wx * f * 2.7 + k) * hgt * 0.22) * Math.min(2.2, Math.max(0.5, cam.z / z0)) * (H / 900)); } g.lineTo(W, gy + 2); g.closePath(); g.fill(); });
   /* the ground and what is under it */
   if (gy < H) { const soil = g.createLinearGradient(0, gy, 0, gy + 900 * cam.z); soil.addColorStop(0, '#7b5a3a'); soil.addColorStop(0.05, '#5d4129'); soil.addColorStop(0.5, '#3b281a'); soil.addColorStop(1, '#22323c'); g.fillStyle = soil; g.fillRect(0, gy, W, H - gy);
-    const wet = g.createLinearGradient(0, sy(150), 0, sy(650)); wet.addColorStop(0, 'rgba(70,130,180,0)'); wet.addColorStop(1, 'rgba(70,130,180,' + (0.2 + 0.25 * P.intention) + ')'); g.fillStyle = wet; g.fillRect(0, Math.max(gy, sy(150)), W, H);
+    const wet = g.createLinearGradient(0, sy(150), 0, sy(650)); wet.addColorStop(0, 'rgba(70,130,180,0)'); wet.addColorStop(1, 'rgba(70,130,180,' + (0.2 + 0.25 * P.lean) + ')'); g.fillStyle = wet; g.fillRect(0, Math.max(gy, sy(150)), W, H);
     const cell = 70, x0 = Math.floor((cam.x - W * 0.5 / cam.z) / cell) - 1, x1 = Math.ceil((cam.x + W * 0.5 / cam.z) / cell) + 1, y1 = Math.min(14, Math.ceil((cam.y + H * 0.5 / cam.z) / cell));
     if ((x1 - x0) * y1 < 1500) for (let cx = x0; cx <= x1; cx++) for (let cy = 0; cy <= y1; cy++) { const h = Math.sin(cx * 127.1 + cy * 311.7) * 43758.5453, r = h - Math.floor(h), r2 = (r * 7.13) % 1, r3 = (r * 13.7) % 1; if (r > 0.42) continue; const X = sx((cx + r2) * cell), Y = sy((cy + r3) * cell + 14), s = (3 + r3 * 9) * cam.z; if (s < 0.7) continue; g.fillStyle = r2 > 0.5 ? 'rgba(170,150,125,.5)' : 'rgba(40,28,18,.45)'; g.beginPath(); g.ellipse(X, Y, s * 1.3, s * 0.8, r * 6, 0, 7); g.fill(); }
     g.fillStyle = 'rgba(60,84,40,.9)'; g.fillRect(0, gy - Math.max(1, 2.2 * cam.z), W, Math.max(2, 4.4 * cam.z));
@@ -237,60 +254,62 @@ function drawTree() { const g = ctx, z = cam.z; g.lineCap = 'round'; g.lineJoin 
   const A = byGen[0]; for (let gen = 5; gen < A.length; gen++) { const L = A[gen]; if (!L) continue; for (let k = 0; k < L.length; k += 5) { const n = L[k], gr = grown(n); if (gr < 0.35) continue; const s = n.len * 0.3 * z * Math.min(1, (gr - 0.35) * 2.5) * (n.forked ? 0.8 : 1.1); if (s < 0.5) continue; const X = L[k + 3], Y = L[k + 4], hue = 74 + n.hue * 40, lit = 30 + n.hue * 17;
       g.fillStyle = 'hsla(' + hue + ',' + (26 + n.hue * 20) + '%,' + lit + '%,.84)'; if (s < 2.2) { g.fillRect(X - s, Y - s, s * 2, s * 2); continue; }
       for (let q = 0; q < 2; q++) { const a = n.a + (q ? 0.9 : -0.9) + Math.sin(t * 1.7 + n.ph + q) * (REDUCED ? 0 : 0.12); g.beginPath(); g.ellipse(X + Math.cos(a) * s * 0.9, Y + Math.sin(a) * s * 0.9, s, s * 0.46, a, 0, 7); g.fill(); } } }
-  g.fillStyle = 'rgba(255,244,200,.95)'; for (let i = 0; i < nodes.length; i++) { const n = nodes[i]; if (n.forked || n.C >= C_STAR || n.C <= 0) continue; const X = sx(n.ex), Y = sy(n.ey); if (X < 0 || X > W || Y < 0 || Y > H) continue; g.beginPath(); g.arc(X, Y, Math.max(1.2, n.w * z * 0.7), 0, 7); g.fill(); } }
+  const mg = maxGenForZoom(); for (let i = 0; i < nodes.length; i++) { const n = nodes[i]; if (n.C <= 0 || (n.forked && !(n.spent && !n.kids.length))) continue; const X = sx(n.ex), Y = sy(n.ey); if (X < 0 || X > W || Y < 0 || Y > H) continue;
+    if (n.forked) { g.fillStyle = 'rgba(48,32,20,.9)'; g.beginPath(); g.arc(X, Y, Math.max(1.6, n.w * z * 1.1), 0, 7); g.fill(); continue; }
+    const live = n.C < C_STAR, waits = !live && n.gen >= mg && n.gen < (n.root ? 9 : HARD_GEN); if (!live && !waits) continue;
+    g.fillStyle = live ? 'rgba(255,244,200,.95)' : 'rgba(255,240,200,' + (0.45 + 0.25 * Math.sin(t * 1.6 + n.ph)) + ')'; g.beginPath(); g.arc(X, Y, Math.max(1.2, n.w * z * (live ? 0.7 : 0.55)), 0, 7); g.fill(); } }
 
 function strokePath(path, uLast, col, wMul, glow) { const g = ctx; g.strokeStyle = col; g.shadowColor = glow || 'transparent'; g.shadowBlur = glow ? 14 : 0; g.lineWidth = Math.max(1.6, Math.min(9, path[path.length - 1].w * cam.z * wMul + 1.4)); g.beginPath(); g.moveTo(sx(path[0].x), sy(path[0].y)); for (let i = 0; i < path.length; i++) { const n = path[i], u = i === path.length - 1 ? uLast : 1, p = along(n, Math.min(u, grown(n))); g.lineTo(sx(p.x), sy(p.y)); } g.stroke(); g.shadowBlur = 0; }
-function drawWalk() { const g = ctx, w = walker; past.forEach((p, i) => strokePath(p, 1, 'rgba(70,120,170,' + (0.3 + 0.1 * i) + ')', 0.3));
-  if (!w) return; strokePath(w.path, w.u, 'rgba(232,180,48,.95)', 0.5, 'rgba(255,214,110,.9)');
-  if (w.waiting) { const pulse = 0.5 + 0.5 * Math.sin(t * 4); w.node.kids.forEach(k => { const e = along(k, Math.max(0.5, grown(k))), X = sx(e.x), Y = sy(e.y); g.strokeStyle = 'rgba(232,180,48,' + (0.5 + 0.5 * pulse) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 13 + pulse * 6, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,240,190,.5)'; g.beginPath(); g.arc(X, Y, 6, 0, 7); g.fill(); }); }
-  const p = along(w.node, Math.min(w.u, grown(w.node))), X = sx(p.x), Y = sy(p.y), R = 20 + 3 * Math.sin(t * 3); const gl = g.createRadialGradient(X, Y, 0, X, Y, R); gl.addColorStop(0, 'rgba(255,252,235,1)'); gl.addColorStop(0.25, 'rgba(255,224,130,.85)'); gl.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = gl; g.beginPath(); g.arc(X, Y, R, 0, 7); g.fill(); }
+function drawPath() { const g = ctx; for (const root of [nodes[1], nodes[0]]) { const p = pathFrom(root); if (p.length < 2) continue; const end = p[p.length - 1];
+    strokePath(p, 1, root.root ? 'rgba(240,214,150,.9)' : 'rgba(232,180,48,.95)', 0.5, 'rgba(255,214,110,.9)');
+    /* a small light travels the line from the seed outward, and one rests at its end */
+    if (!REDUCED) { let total = 0; for (const n of p) total += n.len * grown(n); let d = ((t * 0.16) % 1) * total; for (const n of p) { const l = n.len * grown(n); if (d <= l || n === end) { const q = along(n, l ? Math.min(1, d / l) * grown(n) : 0); g.fillStyle = 'rgba(255,250,225,.95)'; g.beginPath(); g.arc(sx(q.x), sy(q.y), 3.2, 0, 7); g.fill(); break; } d -= l; } }
+    const X = sx(end.ex), Y = sy(end.ey), R = 15 + 2.5 * Math.sin(t * 3); if (X < -R || X > W + R || Y < -R || Y > H + R) continue; const gl = g.createRadialGradient(X, Y, 0, X, Y, R); gl.addColorStop(0, 'rgba(255,252,235,1)'); gl.addColorStop(0.25, 'rgba(255,224,130,.85)'); gl.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = gl; g.beginPath(); g.arc(X, Y, R, 0, 7); g.fill(); } }
 
 /* ═══ WORDS AND BUTTONS ═══ */
 let said = '', actsKey = '';
 const say = txt => { if (txt !== said) { said = txt; $('say').textContent = txt; } };
 function setActs(key, list) { if (key === actsKey) return; actsKey = key; const el = $('acts'); el.textContent = ''; list.forEach(([label, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); el.appendChild(b); }); }
-const sides = kids => kids.map((k, j) => ({ j, x: Math.cos(k.a) * (k.root ? -1 : 1) })).sort((a, b) => a.x - b.x);
-function narrate() { const w = walker, f = w.ks.length;
-  $('rForks').textContent = f; const wy = ways(); $('rWays').textContent = wy < 1e6 ? wy.toLocaleString('en-GB') : wy.toExponential(1); $('rBits').textContent = bits().toFixed(1); $('rTips').textContent = openEnds().toLocaleString('en-GB');
-  const followBtn = ['Follow', () => { view.follow = true; }, ''];
-  if (w.done) { say('The outermost twig. One path, out of ' + (wy < 1e6 ? wy.toLocaleString('en-GB') : 'about ' + wy.toExponential(1)) + ' ways through the forks you met. The others are still there.'); setActs('done', [['Walk again', () => { startWalk(); view.follow = true; }, 'go'], ['See the whole tree', whole, '']]); return; }
-  if (w.waiting) { const s = sides(w.node.kids), names = s.length === 3 ? ['Left', 'Middle', 'Right'] : ['Left', 'Right'];
-    say(f === 0 ? 'A fork. The trunk has gathered all one line can hold, and now there are ' + (s.length === 3 ? 'three' : 'two') + ' ways on. Touch a branch to take it.' : (s.length === 3 ? 'Three ways on.' : 'Two ways on.') + (P.auto ? ' Choose, or wait and the tree’s own leaning will.' : ' The light waits for you.'));
-    setActs('fork' + w.node.i + (view.follow ? 'f' : 'n'), s.map((o, q) => [names[q], () => choose(o.j, 'you'), 'go']).concat(view.follow ? [] : [followBtn])); return; }
-  if (w.stalled) { say('The tree grows finer only where it is looked at. Look closer and this branch will go on.'); setActs('stall' + (view.follow ? 'f' : 'n'), [['Look closer', () => zoomBy(1.7), 'go']].concat(view.follow ? [] : [followBtn])); return; }
-  say(f === 0 ? 'A seed, and one way up. The gold light is yours.' : w.lastBy === 'tree' ? 'Nobody chose, so the lean toward the light did. The ways not taken go on growing.' : 'Chosen. The ways you did not take are still there, growing without you.');
-  setActs('walk' + (view.follow ? 'f' : 'n'), view.follow ? [['See the whole tree', whole, '']] : [followBtn, ['See the whole tree', whole, '']]); }
-function whole() { view.follow = false; view.to = { x: 0, y: -170, z: z0 }; }
-function zoomBy(f, px, py) { const X = px == null ? W * 0.5 : px, Y = py == null ? H * 0.5 : py, wx = (X - W * 0.5) / cam.z + cam.x, wy = (Y - H * 0.5) / cam.z + cam.y; cam.z = clamp(cam.z * f, z0 * 0.45, z0 * 260); cam.x = wx - (X - W * 0.5) / cam.z; cam.y = wy - (Y - H * 0.5) / cam.z; view.to = null; if (view.follow) view.zHold = cam.z; }
+const fmt = v => v < 1e6 ? v.toLocaleString('en-GB') : 'about ' + v.toExponential(1);
+let seenSpent = false, tick = 0;
+function narrate() { const p = path(), f = p.length - 1, wy = ways(), mg = maxGenForZoom(), near = cam.z > z0 * 1.3;
+  $('rForks').textContent = f; $('rWays').textContent = wy < 1e6 ? wy.toLocaleString('en-GB') : wy.toExponential(1); $('rBits').textContent = bits().toFixed(1); $('rTips').textContent = looked.toLocaleString('en-GB');
+  if (tick++ % 20 === 0) { seenSpent = false; let plain = true; for (const n of nodes) { if (n.spent && !n.kids.length && attended(n)) seenSpent = true; if (!n.root && !n.forked && (n.gen < BASE_GEN || n.C < C_STAR)) plain = false; } view.plain = plain; }
+  const whole = ['Whole tree', home, ''], end = ['End of my path', toEnd, ''], closer = ['Look closer', () => zoomBy(1.7), 'go'];
+  if (!looked) { if (!view.plain) say('A seed, and one way up. This much grows for anyone.'); else say(near ? 'Stay here a moment. The ends in front of you are beginning to fork.' : 'This is as far as it grows unwatched. The rest grows only where you look. Touch a bough to go closer.'); setActs('start' + (near ? 'n' : ''), near ? [whole] : [closer]); return; }
+  if (near && seenSpent) say('You have looked here before. These forks were made then, and their twigs have since been let go. A fork does not happen twice.');
+  else if (near && mg >= HARD_GEN) say('The outermost twigs. This is as fine as this tree grows.');
+  else if (near) say('Where you look, the ends fork and leaves come. Those forks cannot be unmade.');
+  else say('The gold line is the way your looking has made: one path out of ' + fmt(wy) + ' through the forks it passes. The rest of the crown is still there, and coarser.');
+  setActs('look' + (near ? 'n' : 'f'), near ? [closer, end, whole] : [closer, end]); }
+function home() { view.to = { x: 0, y: -170, z: z0 }; }
+function toEnd() { const p = path(), n = p[p.length - 1]; view.to = { x: n.ex, y: n.ey, z: clamp(z0 * 150 / n.len, z0, z0 * 40) }; }
+function lookAt(X, Y) { const z = clamp(cam.z * 1.9, z0, z0 * 60); view.to = { x: (X - W * 0.5) / cam.z + cam.x, y: (Y - H * 0.5) / cam.z + cam.y, z }; }
+function zoomBy(f, px, py) { const X = px == null ? W * 0.5 : px, Y = py == null ? H * 0.5 : py, wx = (X - W * 0.5) / cam.z + cam.x, wy = (Y - H * 0.5) / cam.z + cam.y; cam.z = clamp(cam.z * f, z0 * 0.45, z0 * 60); cam.x = wx - (X - W * 0.5) / cam.z; cam.y = wy - (Y - H * 0.5) / cam.z; view.to = null; }
 
 /* ═══ HANDS ═══ */
 const ptrs = new Map(); let pinch = 0, moved = 0;
 cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) {} document.body.classList.add('dragging'); if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); } });
 cv.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (ptrs.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved > 8) { cam.x -= dx / cam.z; cam.y -= dy / cam.z; view.follow = false; view.to = null; } }
+  if (ptrs.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved > 8) { cam.x -= dx / cam.z; cam.y -= dy / cam.z; view.to = null; } }
   else if (ptrs.size === 2) { const a = [...ptrs.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); if (pinch > 0) zoomBy(d / pinch, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch = d; moved = 99; } });
-const lift = e => { const had = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; if (!ptrs.size) document.body.classList.remove('dragging'); if (had && moved <= 8 && e.type === 'pointerup') tap(e.clientX, e.clientY); };
+const lift = e => { const had = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; if (!ptrs.size) document.body.classList.remove('dragging'); if (had && moved <= 8 && e.type === 'pointerup') lookAt(e.clientX, e.clientY); };
 cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
 cv.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX, e.clientY); }, { passive: false });
-function tap(X, Y) { const w = walker; if (!w || !w.waiting) return; let best = -1, bd = 1e9; w.node.kids.forEach((k, j) => { const e = along(k, Math.max(0.5, grown(k))), m = along(k, 0.25), d = Math.min(Math.hypot(sx(e.x) - X, sy(e.y) - Y), Math.hypot(sx(m.x) - X, sy(m.y) - Y)); if (d < bd) { bd = d; best = j; } }); if (best >= 0 && bd < 90) choose(best, 'you'); }
-cv.addEventListener('keydown', e => { const w = walker, k = e.key; if (k === '+' || k === '=') zoomBy(1.3); else if (k === '-') zoomBy(1 / 1.3); else if (w && w.waiting && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp')) { const s = sides(w.node.kids); choose((k === 'ArrowLeft' ? s[0] : k === 'ArrowRight' ? s[s.length - 1] : s[Math.floor(s.length / 2)]).j, 'you'); } else return; e.preventDefault(); });
+cv.addEventListener('keydown', e => { const k = e.key, s = 70 / cam.z; if (k === '+' || k === '=') zoomBy(1.3); else if (k === '-') zoomBy(1 / 1.3); else if (k === 'ArrowLeft') cam.x -= s; else if (k === 'ArrowRight') cam.x += s; else if (k === 'ArrowUp') cam.y -= s; else if (k === 'ArrowDown') cam.y += s; else return; if (k.startsWith('Arrow')) view.to = null; e.preventDefault(); });
 $('zin').addEventListener('click', () => zoomBy(1.5)); $('zout').addEventListener('click', () => zoomBy(1 / 1.5));
 const bind = (id, key, out) => { const el = $(id), show = () => { $(out).textContent = (+el.value).toFixed(2); }; el.addEventListener('input', () => { P[key] = +el.value; show(); }); show(); };
 bind('sInt', 'intention', 'vInt'); bind('sOpen', 'openness', 'vOpen'); bind('sSteady', 'steadiness', 'vSteady');
 $('setBtn').addEventListener('click', () => { const s = $('set'); s.hidden = !s.hidden; $('setBtn').setAttribute('aria-expanded', s.hidden ? 'false' : 'true'); });
-$('autoBtn').addEventListener('click', () => { P.auto = !P.auto; $('autoBtn').setAttribute('aria-pressed', P.auto ? 'true' : 'false'); actsKey = ''; });
-$('newBtn').addEventListener('click', () => { plant((seedN * 1103515245 + 12345) & 0x7fffffff); view.follow = true; actsKey = ''; cam.x = 0; cam.y = -170; cam.z = z0; view.zHold = 0; });
+$('newBtn').addEventListener('click', () => { plant((seedN * 1103515245 + 12345) & 0x7fffffff); actsKey = ''; view.to = null; cam.x = 0; cam.y = -170; cam.z = z0; });
 const about = $('about'); $('aboutBtn').addEventListener('click', () => { about.hidden = false; $('aboutClose').focus(); }); $('aboutClose').addEventListener('click', () => { about.hidden = true; $('aboutBtn').focus(); }); about.addEventListener('click', e => { if (e.target === about) about.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!about.hidden) about.hidden = true; else $('set').hidden = true; } });
 window.addEventListener('resize', resize);
 
 /* ═══ THE FRAME ═══ */
-function update(dt) { t += dt; layout(); const mg = maxGenForZoom(); grow(dt, attended, mg); stepWalker(dt, mg); }
-function follow(dt) { const w = walker, k = REDUCED ? 1 : 1 - Math.pow(0.02, dt);
-  if (view.follow && w) { const p = along(w.node, Math.min(w.u, grown(w.node))), want = clamp(z0 * 105 / w.node.len, z0, z0 * 200), zt = Math.max(want, view.zHold || 0); const lead = w.waiting ? 0.07 : 0.03;
-    cam.x += (p.x - cam.x) * k * 0.9; cam.y += (p.y - H * lead / cam.z - cam.y) * k * 0.9; cam.z *= Math.pow(zt / cam.z, k * 0.5); }
-  else if (view.to) { cam.x += (view.to.x - cam.x) * k; cam.y += (view.to.y - cam.y) * k; cam.z *= Math.pow(view.to.z / cam.z, k); if (Math.abs(cam.z / view.to.z - 1) < 0.01) view.to = null; } }
-function draw() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawWorld(); drawTree(); drawWalk(); }
+function update(dt) { t += dt; layout(); grow(dt, attended, maxGenForZoom()); if (prune(outOfSight)) layout(); }
+function follow(dt) { const k = REDUCED ? 1 : 1 - Math.pow(0.02, dt); if (!view.to) return; cam.x += (view.to.x - cam.x) * k; cam.y += (view.to.y - cam.y) * k; cam.z *= Math.pow(view.to.z / cam.z, k); if (Math.abs(cam.z / view.to.z - 1) < 0.01) view.to = null; }
+function draw() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawWorld(); drawTree(); drawPath(); }
 function frame(ts) { const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts; if (!document.hidden) { update(dt); follow(dt); layout(); draw(); narrate(); } requestAnimationFrame(frame); }
 resize(); plant(); layout(); requestAnimationFrame(frame);
 </script>

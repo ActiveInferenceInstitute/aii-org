@@ -16,7 +16,7 @@ This directory contains 16 standalone educational simulation HTML files. The pub
 | File | Name | Key Concepts |
 |------|------|--------------|
 | `fep_tutorial.html` | From Beliefs to Action | Generative Model, VFE, EFE |
-| `self_evidencing_tree.html` | The Self-Evidencing Tree | Path selection at forks, Prior Preferences |
+| `self_evidencing_tree.html` | The Self-Evidencing Tree | Path selection by attention, irreversible forks |
 | `ant_colony.html` | Active InferAnts | Stigmergy, Niche Construction |
 | `active_inference_network.html` | Active Inference Network | Markov Blankets, Collective Autonomy |
 

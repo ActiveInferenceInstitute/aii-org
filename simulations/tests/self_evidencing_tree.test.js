@@ -51,39 +51,77 @@ test('growth stops at the depth that is being attended to', () => {
   assert.ok(run('nodes.length') > before);
 });
 
-test('the light waits at a fork, takes exactly one way, and the others remain', () => {
+/* helpers written inside the page's own context */
+const helpers = `
+  const under = (n, a) => { for (let p = n; p; p = p.p) if (p === a) return true; return false; };
+  const plain = () => { for (let i = 0; i < 1200; i++) grow(0.05, () => true, BASE_GEN); };
+  const watch = (a, steps, depth) => { for (let i = 0; i < steps; i++) grow(0.05, n => under(n, a), depth); };
+`;
+
+test('with nobody looking closer there is a plain crown, no path, and no forks made by looking', () => {
   const run = loadPage();
-  run(`plant(5); P.auto = false; for (let i = 0; i < 600; i++) { grow(0.05, ${all}, 6); stepWalker(0.05, 6); }`);
-  assert.equal(run('walker.waiting'), true);
-  assert.equal(run('walker.node.i'), 0);
-  const kids = run('walker.node.kids.length');
-  const total = run('nodes.length');
-  assert.equal(run('choose(0, "you")'), true);
-  assert.equal(run('walker.node.p.i'), 0);
-  assert.equal(run('walker.path.length'), 2);
-  assert.equal(run('nodes.length'), total);
-  assert.equal(run('ways()'), kids);
-  assert.equal(run('bits()'), Math.log2(kids));
-  assert.equal(run('choose(0, "you")'), false);
+  run(helpers + 'plant(5); plain()');
+  assert.equal(run('Math.max(...nodes.map(n => n.gen))'), 7);
+  assert.equal(run('looked'), 0);
+  assert.equal(run('path().length'), 1);
+  assert.equal(run('ways()'), 1);
+  assert.equal(run('bits()'), 0);
 });
 
-test('the counts multiply the branches at each fork passed, and bits are their base-two logarithm', () => {
+test('the path runs to wherever looking has made forks, and nobody chooses it', () => {
   const run = loadPage();
-  run(`plant(9); P.auto = false; for (let s = 0; s < 4; s++) { for (let i = 0; i < 600; i++) { grow(0.05, ${all}, 8); stepWalker(0.05, 8); } choose(walker.node.kids.length - 1, "you"); }`);
-  const ks = JSON.parse(run('JSON.stringify(walker.ks)'));
-  assert.equal(ks.length, 4);
+  run(helpers + 'plant(5); plain(); const A = nodes[0].kids[0], B = nodes[0].kids[nodes[0].kids.length - 1]; watch(B, 400, 10)');
+  assert.ok(run('looked') > 0);
+  assert.equal(run('A.made'), 0);
+  assert.equal(run('B.made'), run('looked'));
+  assert.equal(run('path()[1] === B'), true);
+  assert.ok(run('path().length') > 7);
+  assert.equal(run('path().every((n, i, p) => i === 0 || n.p === p[i - 1])'), true);
+});
+
+test('the first place attended to holds the path until another clearly overtakes it', () => {
+  const run = loadPage();
+  run(helpers + 'plant(5); plain(); const A = nodes[0].kids[0], B = nodes[0].kids[nodes[0].kids.length - 1]; const a1 = A.kids[0]; watch(a1, 400, 9)');
+  assert.equal(run('path()[1] === A'), true);
+  /* the other side draws level, and a little ahead: the line stays where it was */
+  run('B.made = A.made + 1');
+  assert.equal(run('path()[1] === A'), true);
+  /* the other side is looked at far more: now it moves */
+  run('B.made = 0; watch(B, 900, 11)');
+  assert.ok(run('B.made') > run('A.made * 1.15 + 1'));
+  assert.equal(run('path()[1] === B'), true);
+});
+
+test('the counts multiply the branches at each fork on the path, and bits are their base-two logarithm', () => {
+  const run = loadPage();
+  run(helpers + 'plant(9); plain(); watch(nodes[0].kids[0], 400, 10)');
+  const ks = JSON.parse(run('JSON.stringify(path().slice(0, -1).map(n => n.k))'));
+  assert.ok(ks.length >= 7 && ks.every(k => k === 2 || k === 3));
   const product = ks.reduce((a, b) => a * b, 1);
   assert.equal(run('ways()'), product);
   assert.ok(Math.abs(run('bits()') - Math.log2(product)) < 1e-12);
 });
 
-test('left to itself the tree leans toward the light more often when intention is high', () => {
+test('it cannot unlook: twigs let go for want of room leave their forks spent', () => {
   const run = loadPage();
-  run('plant(2)');
-  const up = intention => run(`P.intention = ${intention}; P.openness = 0.5; (() => { let c = 0; const kids = [{ abs: UP }, { abs: UP + 1.2 }]; for (let i = 0; i < 4000; i++) if (lean(kids) === 0) c++; return c / 4000; })()`);
-  const low = up(0), high = up(1);
-  assert.ok(high > low);
-  assert.ok(high > 0.6);
+  run(helpers + 'plant(5); plain(); const A = nodes[0].kids[0], B = nodes[0].kids[nodes[0].kids.length - 1]; watch(A, 500, 10)');
+  const made = run('A.made'), before = run('nodes.length');
+  assert.equal(run('prune(() => true)'), 0, 'nothing is let go while there is room');
+  run('MAX_NODES = nodes.length');
+  const gone = run('prune(n => under(n, A))');
+  assert.ok(gone > 0);
+  assert.equal(run('nodes.length'), before - gone);
+  assert.equal(run('nodes.every((n, i) => n.i === i && (!n.p || nodes[n.p.i] === n.p))'), true);
+  assert.equal(run('A.made'), made, 'the record of looking is kept');
+  assert.ok(run('spentN') > 0);
+  assert.equal(run('nodes.filter(n => n.spent).every(n => n.forked && n.gen >= BASE_GEN)'), true);
+  assert.equal(run('nodes.some(n => under(n, B) && n.spent)'), false);
+  /* come back and look again: a spent fork with no twigs left does not fork a second time */
+  const bare = run('nodes.filter(n => n.spent && !n.kids.length).length');
+  assert.ok(bare > 0);
+  run('MAX_NODES = 99999; watch(A, 300, 10)');
+  assert.equal(run('nodes.filter(n => n.spent && !n.kids.length).length'), bare);
+  assert.equal(run('path()[1] === A'), true);
 });
 
 test('the page says plainly what it does not compute', () => {
