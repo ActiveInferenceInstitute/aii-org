@@ -136,6 +136,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 code{font:500 .88em var(--mono)}
 .eq .live{white-space:pre-wrap}
 @media (max-width:520px){ .seg .btn{padding:0 10px;letter-spacing:.03em;font-size:11.5px} #levels .btn{padding:0 12px} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -145,6 +194,7 @@ code{font:500 .88em var(--mono)}
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="arcade.html">Arcade</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -210,6 +260,68 @@ code{font:500 .88em var(--mono)}
     </aside>
   </section>
 
+
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from one Institute livestream, in which the same problem is set up and run with a different piece of software. Each is one to three minutes. Watch one, then press its button and look for the same thing on the hill above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="cmPPvfElkCE" data-start="352" data-end="392" data-art="10" data-title="The mountain car problem, from Active InferAnt Stream 009.1">
+            <button class="poster" type="button" aria-label="Play the clip: The mountain car problem. Starts at 5:52 and runs for 0 min 40 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Hill · clip 1 of 3</span><span class="ttl">The mountain car problem</span><span class="go" aria-hidden="true"></span><span class="from">Active InferAnt Stream 009.1 · from 5:52</span><span class="len">0:40</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 5:52. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/cmPPvfElkCE?t=352" target="_blank" rel="noopener">Open on YouTube at 5:52</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>The mountain car problem</h3>
+          <p class="plain">A car sits in a valley. Its engine is too weak to drive straight up the hill to the goal. The only way up is to go the wrong way first, up the opposite slope, and use the roll back down to gain speed.</p>
+          <div class="row"><span>Listen for</span><div><q>They are in the middle of a valley and don’t have enough power to reach the camping site.</q> <a href="https://youtu.be/cmPPvfElkCE?t=352" target="_blank" rel="noopener" aria-label="Open on YouTube at 5:52"><time>5:52</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Try the direct path yourself before you believe it fails. Predict how far up the slope full power will take the car. Then hold the right arrow and watch the height it reaches.<br><button class="btn" type="button" data-step="1">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>motion and energy</small></summary><div><p>In this short passage the speaker reads the problem aloud from the documentation of the RxInfer.jl software, where it is told as a story about a car with a nearly flat battery. On this page the goal is not a reward function. It is the prior over outcomes <b>C</b>, with half of it on the summit.</p><p>Why the direct path fails can be read from the energy. With the engine held on, the quantity <i>g</i><i>h</i>(<i>p</i>) − <i>k</i><i>a</i><i>p</i> + ½<i>v</i>² is conserved, and from rest at the bottom of level 1 that is not enough to reach the crest. The page reports the height reached under the energy equation.</p><p><a href="#eq-motion">Motion along the track</a> · <a href="#eq-energy">Energy bookkeeping</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="cmPPvfElkCE" data-start="578" data-end="756" data-art="11" data-title="The naive car stalls, from Active InferAnt Stream 009.1">
+            <button class="poster" type="button" aria-label="Play the clip: The naive car stalls. Starts at 9:38 and runs for 2 min 58 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Hill · clip 2 of 3</span><span class="ttl">The naive car stalls</span><span class="go" aria-hidden="true"></span><span class="from">Active InferAnt Stream 009.1 · from 9:38</span><span class="len">2:58</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 9:38. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/cmPPvfElkCE?t=578" target="_blank" rel="noopener">Open on YouTube at 9:38</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>The naive car stalls</h3>
+          <p class="plain">Two cars start in the same place with the same engine. One always pushes towards the goal, and it gets stuck part of the way up. The other looks ahead, sees that it can get higher by going left first, and swings its way to the top.</p>
+          <div class="row"><span>Listen for</span><div><q>Naive control is red, and it drives right, and it oscillates a little bit, but reaches a fixed point where the friction and the gravity are equivalent to the engine’s limiting force.</q> <a href="https://youtu.be/cmPPvfElkCE?t=660" target="_blank" rel="noopener" aria-label="Open on YouTube at 11:00"><time>11:00</time></a></div></div>
+          <div class="row"><span>Then try</span><div>This button gives the agent a horizon of one step, which makes it short-sighted in the same way. Predict what the car will do. Then raise the horizon slider slowly and find the point at which it first rolls back.<br><button class="btn" type="button" data-step="4">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>expected free energy</small></summary><div><p>The stream compares a controller that always pushes right with an agent that plans over a look-ahead period. On this page the short-sighted car is the same agent with horizon <i>T</i> = 1: its expected free energy is then the risk of the next step alone, and almost everywhere that is lowest for a push towards the flag. Raising <i>T</i> lets the cost of rolling back now be set against being at the summit later.</p><p>Two differences. In the stream there is friction, so the naive car settles at a fixed point. Level 1 here has no drag, so the short-sighted car keeps rocking in the valley until its time runs out. It does not settle, and it does not arrive. The stream’s agent works with continuous variables in RxInfer.jl, and this page plans on a grid of positions and velocities, so the numbers in the two are not comparable.</p><p><a href="#eq-efe">Expected free energy, looking T steps ahead</a> · <a href="#eq-choice">The choice now</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="cmPPvfElkCE" data-start="850" data-end="913" data-art="12" data-title="Position and velocity plots, from Active InferAnt Stream 009.1">
+            <button class="poster" type="button" aria-label="Play the clip: Position and velocity plots. Starts at 14:10 and runs for 1 min 03 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Hill · clip 3 of 3</span><span class="ttl">Position and velocity plots</span><span class="go" aria-hidden="true"></span><span class="from">Active InferAnt Stream 009.1 · from 14:10</span><span class="len">1:03</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 14:10. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/cmPPvfElkCE?t=850" target="_blank" rel="noopener">Open on YouTube at 14:10</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Position and velocity plots</h3>
+          <p class="plain">Plot where the car is against how fast it is moving, and each run becomes a line on a map. The car that only pushes right draws a spiral that winds in to a stop. The car that plans draws a widening loop, gaining speed on each swing until it is over the hill.</p>
+          <div class="row"><span>Listen for</span><div><q>The naive control follows this blue spiral to its fixed point attractor. The active inference agent has this oscillatory behavior reflected with a loop, not just a spiral.</q> <a href="https://youtu.be/cmPPvfElkCE?t=883" target="_blank" rel="noopener" aria-label="Open on YouTube at 14:43"><time>14:43</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The lower panel on this page is the same kind of plot. The bright loop marks the energy needed to crest the hill. Predict how many swings the agent’s path will make before it gets outside the loop, then watch it.<br><button class="btn" type="button" data-step="3">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>the lower panel</small></summary><div><p>The lower panel plots position <i>p</i> against velocity <i>v</i>. The bright loop is the separatrix: the path of a car with exactly enough energy to crest the hill. A car inside it stays in the valley. The colours are the agent’s most probable action at every node of its grid, and the brightness is the expected free energy <i>G</i><sub><i>T</i></sub> there.</p><p>The spiral in the stream comes from friction, which removes energy on every swing. Level 1 here has no drag, so a car that pushes one way all the time traces a closed curve and not a spiral. The stream’s plots show the two runs after the event. The map here shows the plan for every state at once, before the car has moved.</p><p><a href="#eq-energy">Energy bookkeeping</a> · <a href="#eq-choice">The choice now</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The stream uses its own program and its own settings, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Hold right and see what happens.</b> Before you press: will full power get the car to the flag? Hold the right arrow and watch the height it reaches. The page works out the answer from the energy alone: the engine can add only so much on the way up.<br><button class="btn" type="button" data-step="1">Set it up for me</button></div></li>
@@ -225,23 +337,23 @@ code{font:500 .88em var(--mono)}
     <div class="prose">
       <p>Positions are distances along the track, <i>p</i>, and <i>h</i>(<i>p</i>) is the height of the track there. Velocity is <i>v</i>. The driver chooses an action <i>a</i>: push left (−1), coast (0) or push right (+1). All numbers below are the model's own, for the car as it is now.</p>
 
-      <div class="eq"><span class="name">Motion along the track (function <code>step</code>)</span>
+      <div id="eq-motion" class="eq"><span class="name">Motion along the track (function <code>step</code>)</span>
         <math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>a</mi><mo>−</mo><mi>g</mi><mspace width=".2em"/><msup><mi>h</mi><mo>′</mo></msup><mo>(</mo><mi>p</mi><mo>)</mo><mo>+</mo><mi>w</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>−</mo><mi>c</mi><mi>v</mi><mo>,</mo><mspace width="1em"/><mfrac><mrow><mi>d</mi><mi>p</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>v</mi></mrow></math>
         <span class="live" id="eq1"></span></div>
       <p><i>k</i> is the engine's thrust, <i>g</i> gravity, <i>w</i> the wind and <i>c</i> a drag coefficient. Because <i>p</i> is measured along the track, <i>h</i>′ is the rise per unit of track and this is the exact motion of a unit mass on the curve. On level 1 the profile is <i>h</i> = sin(3<i>p</i>)/3 with <i>g</i> = 0.0025 and <i>k</i> = 0.001, which gives the standard mountain-car equation <i>v</i> ← <i>v</i> + 0.001<i>a</i> − 0.0025 cos(3<i>p</i>), <i>p</i> ← <i>p</i> + <i>v</i>. Updating the velocity first and then moving with the new velocity is the symplectic Euler method, with a fixed step.</p>
 
-      <div class="eq"><span class="name">Energy bookkeeping (functions <code>energy</code>, <code>residual</code>)</span>
+      <div id="eq-energy" class="eq"><span class="name">Energy bookkeeping (functions <code>energy</code>, <code>residual</code>)</span>
         <math display="block"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>g</mi><mi>h</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><msub><mi>W</mi><mtext>engine</mtext></msub><mo>+</mo><msub><mi>W</mi><mtext>wind</mtext></msub><mo>−</mo><mi>L</mi><mo>+</mo><mi>ε</mi></mrow></math>
         <span class="live" id="eq2"></span></div>
       <p>Kinetic plus potential energy equals the starting energy, plus the work done by the engine and the wind, minus what drag, the speed limit and the wall have removed (<i>L</i>). The remainder ε is the error of the integrator, which is of first order in the time step. For a car rolling freely it stays bounded and does not drift. With the engine in use it wanders: in the tests it stayed under 15% of the climb over whole attempts of random thrust, and under 5% in the agent's own runs. With the engine held on, the quantity <i>g</i><i>h</i>(<i>p</i>) − <i>k</i><i>a</i><i>p</i> + ½<i>v</i>² is conserved, and that settles step 1 of "Try this": from rest at the bottom of level 1, full power to the right stops at <span id="eqClimb">–</span> of the height.</p>
 
-      <div class="eq"><span class="name">Expected free energy, looking T steps ahead (functions <code>setPrefs</code>, <code>evalActions</code>)</span>
+      <div id="eq-efe" class="eq"><span class="name">Expected free energy, looking T steps ahead (functions <code>setPrefs</code>, <code>evalActions</code>)</span>
         <math display="block"><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>=</mo><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi mathvariant="bold">B</mi><mo>(</mo><mo>·</mo><mo>|</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi mathvariant="bold">C</mi><mo>]</mo><mo>+</mo><munder><mo>∑</mo><msup><mi>s</mi><mo>′</mo></msup></munder><mi mathvariant="bold">B</mi><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>|</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mspace width=".2em"/><munder><mi>min</mi><msup><mi>u</mi><mo>′</mo></msup></munder><msub><mi>G</mi><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><msup><mi>s</mi><mo>′</mo></msup><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo>)</mo><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>
         <span class="live" id="eq3"></span></div>
       <p>Hidden states <i>s</i> are the nodes of a grid of positions and velocities, plus one more state, "at the summit". <b>B</b>(<i>u</i>) says where each node goes in one decision step (three steps of the physics) under action <i>u</i>; the result is shared between the sixteen nearest nodes, which is the model's small process noise. <b>C</b> is the agent's prior over outcomes: half of it sits on the summit and the rest falls away along the track with width σ. There is no reward. The first term is <em>risk</em>: the divergence between the outcomes an action leads to and the outcomes the agent expects. On these levels the state is observed, so the second term of expected free energy, <em>ambiguity</em>, is zero. The recursion is the one used in sophisticated inference, and because beliefs here are single states it can be solved exactly for every node by working backwards from the horizon. This is planning as inference; in this fully observed limit it is the same computation as KL control, and for a noiseless <b>B</b> it is a shortest-path problem.</p>
       <blockquote>If one removes ambiguity, the resulting scheme corresponds to risk-sensitive or KL control in control theory.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 2, p. 36</cite></blockquote>
 
-      <div class="eq"><span class="name">The choice now (function <code>evalActions</code>, with the library's <code>policyPosterior</code>)</span>
+      <div id="eq-choice" class="eq"><span class="name">The choice now (function <code>evalActions</code>, with the library's <code>policyPosterior</code>)</span>
         <math display="block"><mrow><mi>Q</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mo>−</mo><mi>γ</mi><mspace width=".2em"/><msub><mi>G</mi><mi>T</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>)</mo></mrow></math>
         <span class="live" id="eq4"></span></div>
       <p>σ is the softmax function and γ is the precision of beliefs about what to do (set to 1 here). The agent takes the most probable action, then plans again at the next step. The coloured map in the lower panel is the most probable action at every node; its brightness is <i>G</i><sub><i>T</i></sub>, brighter where less free energy is expected.</p>
@@ -267,6 +379,7 @@ code{font:500 .88em var(--mono)}
         <p>The picture draws height against distance along the track, with the vertical scale chosen to fit the screen, so drawn slopes are not the true angles. Medal times are multiples of the agent's best time, chosen as settings.</p></div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. Active InferAnt Stream 009.1 ~ How to Accelerate? Active Inference Mountain Car in RxInfer.jl. Recording. <a href="https://www.youtube.com/watch?v=cmPPvfElkCE">youtube.com/watch?v=cmPPvfElkCE</a></li>
       <li>Friston, K. J., Daunizeau, J., &amp; Kiebel, S. J. (2009). Reinforcement learning or active inference? <i>PLoS ONE</i>, 4(7), e6421. <a href="https://doi.org/10.1371/journal.pone.0006421">doi:10.1371/journal.pone.0006421</a></li>
       <li>Friston, K. J., Daunizeau, J., Kilner, J., &amp; Kiebel, S. J. (2010). Action and behavior: a free-energy formulation. <i>Biological Cybernetics</i>, 102, 227–260. <a href="https://doi.org/10.1007/s00422-010-0364-z">doi:10.1007/s00422-010-0364-z</a></li>
       <li>Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
@@ -1207,6 +1320,56 @@ if (typeof module !== 'undefined') module.exports = HILL;
   if (reduced) { const g = S.game; for (let i = 0; i < 42 && !g.done; i++) H.tick(g, 0); }       // a meaningful still frame: the agent part-way through rolling back
   refreshRead(true); refreshMaths(); draw(); schedule(); queuePars();
   queue(() => { const lv = H.levels[4], F = H.makeFog(lv, { sigma: DEFAULT_SIGMA }), g = H.createGame({ level: 4, fog: F, seed: SEED }), e = H.fogEvaluate(F, g.q, g.hp, g.hv, FOG_T), b = e.policies[e.best]; S.fogStart = { n: e.policies.length, T: e.T, risk: b.risk, amb: b.ambiguity, G: b.G, H: g.bel.H }; setText('eqM', String(F.M)); });
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

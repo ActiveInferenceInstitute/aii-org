@@ -137,6 +137,55 @@ table.g tr.best td:first-child::after{content:" ◂";}
 .eq .live b{color:var(--ink);font-weight:600}
 .small{font:400 13px/1.45 var(--sans);color:var(--soft);margin-top:8px}
 @media (max-width:520px){ .bar nav a{padding:12px 8px} .btn{padding:0 11px;letter-spacing:.05em} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -146,6 +195,7 @@ table.g tr.best td:first-child::after{content:" ◂";}
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="human_eye.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -231,6 +281,51 @@ table.g tr.best td:first-child::after{content:" ◂";}
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Two short clips, two things to try</h2>
+    <div class="prose"><p>These two passages come from the Institute’s livestreams and interviews. Neither is about this page, but each describes what the eye above is doing. Each is two to three minutes. Watch one, then press its button and look for the same thing on the stage.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="SNbfAkOokAI" data-start="3561" data-end="3722" data-art="10" data-title="Scanning as foraging, from ActInf Livestream 029.0">
+            <button class="poster" type="button" aria-label="Play the clip: Scanning as foraging. Starts at 59:21 and runs for 2 min 41 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The eye asks questions · clip 1 of 2</span><span class="ttl">Scanning as foraging</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.0 · from 59:21</span><span class="len">2:41</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 59:21. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/SNbfAkOokAI?t=3561" target="_blank" rel="noopener">Open on YouTube at 59:21</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Scanning as foraging</h3>
+          <p class="plain">An animal searching for food moves its body to where food is likely to be. An eye searching a picture does much the same, except that what it gathers is information. Looking costs little and leaves the picture unchanged, so the eye can scan, go back and scan again.</p>
+          <div class="row"><span>Listen for</span><div><q>Foraging is kind of this concept that links all these different pieces, from an animal physically moving on a landscape, to our sensory modalities, like vision scanning a landscape, to informational landscapes.</q> <a href="https://youtu.be/SNbfAkOokAI?t=3684" target="_blank" rel="noopener" aria-label="Open on YouTube at 61:24"><time>61:24</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Think of the blue discs as the food. Each one shows how much the eye expects to learn by looking there. Predict which quadrant the eye will visit first, and what happens to a disc once its quadrant has been seen.<br><button class="btn" data-try="2">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>What the eye forages for here is epistemic value: the mutual information between the view a saccade would deliver and the scene that is out there. It is one of the two terms of the expected free energy <i>G</i>, and the blue discs draw it for each quadrant. A quadrant that is already known is worth nothing, so the eye does not go back to it.</p><p>The speaker is describing a different study, in which an eye scans patterns on pottery, and is comparing it with ants that forage on foot. The task on this page is the scene-construction task of Mirza et al. (2016): four quadrants, twelve possible scenes and a report at the end. The two share the main point. Looking does not change the scene, so nothing here corresponds to an ant’s pheromone trail.</p><p><a href="#eq-epistemic">Equation 3, epistemic value</a> · <a href="#eq-efe">Equation 2, expected free energy</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="nf57wi3qLjk" data-start="3261" data-end="3392" data-art="11" data-title="Until the scene snaps into place, from Active Inference Insights 019">
+            <button class="poster" type="button" aria-label="Play the clip: Until the scene snaps into place. Starts at 54:21 and runs for 2 min 11 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The eye asks questions · clip 2 of 2</span><span class="ttl">Until the scene snaps into place</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference Insights 019 · from 54:21</span><span class="len">2:11</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 54:21. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/nf57wi3qLjk?t=3261" target="_blank" rel="noopener">Open on YouTube at 54:21</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Until the scene snaps into place</h3>
+          <p class="plain">You never take in a whole scene at once. You collect a few small samples, one glimpse at a time, and each one shifts your belief about what you are looking at. At some point one explanation fits all the samples together, and the scene seems to snap into place.</p>
+          <div class="row"><span>Listen for</span><div><q>I have a bunch of sparsely sampled data points, and then, given that sequence of data points, like little sensory samples, I suddenly kind of infer something that’s explaining all of them at once.</q> <a href="https://youtu.be/nf57wi3qLjk?t=3261" target="_blank" rel="noopener" aria-label="Open on YouTube at 54:21"><time>54:21</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Now you do the sampling. Guess how many glimpses you will need before you are sure. Look at one quadrant at a time and watch the belief bars beside the stage. Notice the glimpse at which one bar takes over.<br><button class="btn" data-try="3">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 1</small></summary><div><p>The “latent explanation” is the hidden state <i>s</i>: which of twelve scenes is out there. Each glimpse is an outcome <i>o</i>, and the belief <i>Q</i>(<i>s</i>) is updated by Bayes’ rule after every one. The bars show that belief, and the readout H[<i>Q</i>(<i>s</i>)] is the uncertainty left in it. When you look for yourself, the bars show what an ideal observer of your glimpses would believe.</p><p>The speaker’s examples are reading a sentence and looking at an abstract painting, and the snap is described as it feels to a person. On this page the snap is only arithmetic: the glimpses so far leave one scene far more probable than the rest, and the entropy falls towards zero. The model uses the exact posterior, and it has no account of how recognition feels.</p><p><a href="#eq-belief">Equation 1, perception</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are describing other studies and other examples, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Predict the next glimpse.</b> The scene holds a bird and either a cat or some seeds. The eye must decide: flee, feed or wait. Before each saccade, say which quadrant it will go to and why. Then watch. After an empty quadrant, notice where it does not bother to look.<br><button class="btn" data-try="1">Set it up for me</button></div></li>
@@ -246,17 +341,17 @@ table.g tr.best td:first-child::after{content:" ◂";}
     <div class="prose">
       <p>The agent has a generative model: a description of how its sensations are caused. The hidden state <i>s</i> is which of twelve scenes is out there, together with where the eye is. An outcome <i>o</i> is what one fixation delivers: a view of each quadrant, reliable at the fovea and poor elsewhere. A move <i>u</i> is a saccade to a quadrant or to a report location. All logarithms are natural, so information is in nats.</p>
 
-      <div class="eq"><span class="name">1 · Perception: updating beliefs after a glimpse</span>
+      <div id="eq-belief" class="eq"><span class="name">1 · Perception: updating beliefs after a glimpse</span>
         <math display="block"><mrow><mi>F</mi><mo>=</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mi>Q</mi></msub><mo>[</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>≥</mo><mo>−</mo><mi>ln</mi><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow></math>
         <span class="live" id="lv1"></span></div>
       <p>The variational free energy <i>F</i> of a belief <i>Q</i>(<i>s</i>) is complexity (how far the belief has moved from the prior <i>P</i>(<i>s</i>)) minus accuracy (how well it explains the glimpse). It can never be less than the surprise, −ln <i>P</i>(<i>o</i>). This model is small enough to use the exact posterior, where the two are equal. Code: <code>observe</code>, using <code>AIF.bayes</code> and <code>AIF.vfe</code>.</p>
 
-      <div class="eq"><span class="name">2 · Choosing where to look: expected free energy of a move</span>
+      <div id="eq-efe" class="eq"><span class="name">2 · Choosing where to look: expected free energy of a move</span>
         <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><munder><mrow><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>risk</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>ambiguity</mtext></munder><mo>=</mo><mo>−</mo><mtext>epistemic value</mtext><mo>−</mo><mtext>pragmatic value</mtext></mrow></math>
         <span class="live" id="lv2"></span></div>
       <p><i>G</i> is a cost: the move with the lowest <i>G</i> is taken. <i>P</i>(<i>o</i>) holds the agent's preferences, <b>C</b>: ln <i>P</i>(<i>o</i>) is <i>c</i> for the feedback “right”, −2<i>c</i> for “wrong” and 0 for any view of the scene, less a constant ln <i>Z</i> that makes the probabilities sum to one. Here <i>c</i> = 2, as in the published model. Pragmatic value is the expected log preference. The table beside the stage adds ln <i>Z</i> back so that a look reads as 0. Code: <code>evaluate</code>, checked against <code>AIF.efe</code>.</p>
 
-      <div class="eq"><span class="name">3 · Epistemic value: the information a glimpse is expected to bring</span>
+      <div id="eq-epistemic" class="eq"><span class="name">3 · Epistemic value: the information a glimpse is expected to bring</span>
         <math display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><msub><mi>D</mi><mi>KL</mi></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>o</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>]</mo><mo>=</mo><mi>H</mi><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>]</mo><mo>−</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow></math>
         <span class="live" id="lv3"></span></div>
       <p>This is the mutual information between what the eye would see and what is out there: how uncertain the agent is about the view, less the part of that uncertainty which no state of the world would explain. It is what the blue discs show. A quadrant whose contents are already known, or which could only be seen badly, is worth nothing. Code: the <code>epistemic</code> term of <code>evaluate</code>; <code>mutualInformation</code> recomputes it by brute force.</p>
@@ -286,6 +381,8 @@ table.g tr.best td:first-child::after{content:" ◂";}
         <p>The agent plans one move ahead. The question changes when it stops, and so which parts are fixated, but not which glimpse is most informative about the whole scene. Deeper planning would be needed for the question to redirect the first saccade, as it does in people. The objects are drawn larger than life, with the sharp window and the blur scaled to match. Vergence, pursuit, microsaccades, blinks and the pupil's dynamics are not modelled, and the eye is slowed so that its movements can be seen.</p></div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute. ActInf Livestream #029.0 ~ “Active Inferants: An Active Inference Framework for Ant Colony Behavior”. Recording. <a href="https://www.youtube.com/watch?v=SNbfAkOokAI">youtube.com/watch?v=SNbfAkOokAI</a></li>
+      <li data-clipsrc>Active Inference Institute. Conor Heins ~ Active Inference Insights 019 ~ Collective Behaviour, Attention, Intelligence. Recording. <a href="https://www.youtube.com/watch?v=nf57wi3qLjk">youtube.com/watch?v=nf57wi3qLjk</a></li>
       <li>Mirza, M. B., Adams, R. A., Mathys, C. D. &amp; Friston, K. J. (2016). Scene construction, visual foraging, and active inference. <i>Frontiers in Computational Neuroscience</i> 10:56. <a href="https://doi.org/10.3389/fncom.2016.00056">doi:10.3389/fncom.2016.00056</a></li>
       <li>Friston, K., Adams, R. A., Perrinet, L. &amp; Breakspear, M. (2012). Perceptions as hypotheses: saccades as experiments. <i>Frontiers in Psychology</i> 3:151. <a href="https://doi.org/10.3389/fpsyg.2012.00151">doi:10.3389/fpsyg.2012.00151</a></li>
       <li>Parr, T. &amp; Friston, K. J. (2017). The active construction of the visual world. <i>Neuropsychologia</i> 104:92–101. <a href="https://doi.org/10.1016/j.neuropsychologia.2017.08.003">doi:10.1016/j.neuropsychologia.2017.08.003</a></li>
@@ -1090,6 +1187,56 @@ V.pupil = EYE.pupil(V.lum); layout(); setCap(); batchTable(null); startTrial(fal
 if (reduce) { stepOnce(); stepOnce(); V.playing = false; syncControls(); }      // a meaningful still frame: two glimpses in
 draw(); kick();
 window.VIEW = V;
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>
