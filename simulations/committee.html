@@ -682,7 +682,7 @@ if (typeof module !== 'undefined') module.exports = COMMITTEE;
     const F = FIG[i], Q = (a, b, y) => LP(i, a, b, y), head3 = LW(i, 0.11, 0, 1.47);
     const arm = (s, upper, fore) => {
       const S = Q(0.03, s * 0.21, 1.19), E = Q(0.27, s * 0.28, 0.85), Wr = Q(0.52, s * 0.19, 0.795), Hn = Q(0.6, s * 0.17, 0.78);
-      if (fore) soft(g, sc, 10, 0.5, 5, () => { capsule(g, E, Wr, 0.05 * E[2], 0.04 * Wr[2], '#000'); });
+      if (fore) soft(g, sc, 10, 0.5, 5, () => { capsule(g, E, Wr, 0.05 * E[2], 0.04 * Wr[2], '#000000'); });
       if (upper) capsule(g, S, E, 0.078 * S[2], 0.06 * E[2], F.top);
       if (fore) { capsule(g, E, Wr, 0.057 * E[2], 0.043 * Wr[2], F.top);
         const r = 0.047 * Hn[2]; g.fillStyle = shade(g, Hn[0], Hn[1], r * 1.3, F.skin, 0.8); g.beginPath(); g.ellipse((Hn[0] + Wr[0]) / 2 + (Hn[0] - Wr[0]) * 0.5, (Hn[1] + Wr[1]) / 2 + (Hn[1] - Wr[1]) * 0.5, r * 1.25, r * 0.82, Math.atan2(Hn[1] - Wr[1], Hn[0] - Wr[0]), 0, 6.2832); g.fill(); }
