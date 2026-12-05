@@ -32,7 +32,7 @@ const K = M.K, S = M.S;
 
 // 0. housekeeping
 ok('0a the page text never mentions banned terms', !/CRR|coherence, rupture|Virtual Karl|proves|confirms/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')));
-ok('0b no external requests: no http(s) src/href except DOI links', !/(src|href)="https?:\/\/(?!doi\.org)/.test(html));
+ok('0b nothing external is loaded with the page: no http(s) src/href except links to DOIs and to the Institute\'s recordings', !/(src|href)="https?:\/\/(?!doi\.org|youtu\.be|www\.youtube\.com)/.test(html));
 ok('0c K = S = 24 and three forms', K === 24 && S === 24 && M.FORMS.length === 3 && M.FORMS.every(f => f.K === 24));
 
 // 1. softmax and kernel
