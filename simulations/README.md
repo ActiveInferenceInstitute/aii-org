@@ -87,7 +87,7 @@ New-edition thumbnails are in `assets/v2/`.
 
 ### Research in focus
 
-`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site.
+`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site. Its viewing room plays two YouTube recordings of Isomura on its screen, requested only when the visitor presses play. Add `?q=low`, `?q=mid` or `?q=high` to the address to fix the level of lighting detail; otherwise the page lowers it by itself on slow machines.
 
 ### New walk-throughs
 
@@ -103,4 +103,4 @@ New-edition thumbnails are in `assets/v2/`.
 
 ### Video clips (AII: EduActive)
 
-Most pages carry a section with id `watch` (`clips` on `apple_frog_v2.html`): short passages from the Institute's recordings, each with a plain statement of the idea, one quoted line, a button that sets the simulation up, and notes on the model. Each cover is drawn on the page; the YouTube frame is created only when the visitor presses play, so nothing external loads with the page. `isomura_lab/` lists its passages as timed links in the viewing room.
+Most pages carry a section with id `watch` (`clips` on `apple_frog_v2.html`): short passages from the Institute's recordings, each with a plain statement of the idea, one quoted line, a button that sets the simulation up, and notes on the model. Each cover is drawn on the page; the YouTube frame is created only when the visitor presses play, so nothing external loads with the page. `isomura_lab/` plays its two films on the screen of its viewing room (`cinema.js`): the YouTube frame is laid over the 3D screen and created only on play, with a programme of chapters in the label and a plain timed link for each; opened from a file, or with `window.LAB_NO_EMBED` set, it offers the links alone.
