@@ -197,7 +197,7 @@ check('No forbidden terms or external requests in the page', !/CRR|coheren|ruptu
     check(`Try this “${k}”: sets its settings, restores the rest to defaults, opens free play running, sliders agree`, want[k]({ params: r.params }) && r.others && r.step === 9 && r.run && r.sliders); }
   await p.click('[data-try="walk"]'); check('Try this “walk”: returns to step 1', await p.evaluate(() => VIEW.ui.step === 1));
   check('Full tables are written out: A, three B, C and D', await p.evaluate(() => document.querySelectorAll('#tables table').length === 6 && document.querySelectorAll('#tables table')[0].rows.length === 6));
-  check('Canvases have role="img" and a described state', await p.evaluate(() => [...document.querySelectorAll('canvas')].every(c => c.getAttribute('role') === 'img' && c.getAttribute('aria-label').length > 40)));
+  check('Canvases have role="img" and a described state (decorative video covers are aria-hidden inside labelled buttons)', await p.evaluate(() => [...document.querySelectorAll('canvas:not([aria-hidden="true"])')].every(c => c.getAttribute('role') === 'img' && c.getAttribute('aria-label').length > 40)));
   await p.context().close();
   /* phone */
   p = await open({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

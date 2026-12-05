@@ -231,8 +231,8 @@ function ruleProb(m, s, s2, p, q) {
   const rm = await (await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })).newPage(); await rm.goto('file://' + file); await rm.waitForTimeout(600);
   const r0 = await rm.evaluate(() => window.FORAGE_VIEW.g.step); await rm.waitForTimeout(600); const r1 = await rm.evaluate(() => window.FORAGE_VIEW.g.step);
   ok('page: with reduced motion it starts paused on a game in progress (bet: step > 0 and not advancing)', r0 > 0 && r0 === r1, `${r0}`);
-  const ext = (html.match(/(src|href)="(https?:)?\/\/[^"]+"/g) || []).filter(x => !/href="https:\/\/(doi\.org|arxiv\.org)/.test(x));
-  ok('page: no external requests (bet: only DOI/arXiv links)', ext.length === 0 && !/@import|url\(\s*['"]?https?:/.test(html), ext.join(' '));
+  const ext = (html.match(/(src|href)="(https?:)?\/\/[^"]+"/g) || []).filter(x => !/href="https:\/\/(doi\.org|arxiv\.org|youtu\.be|www\.youtube\.com)/.test(x));
+  ok('page: nothing external is loaded with the page (only links to DOI/arXiv and to the Institute\'s recordings; a video frame is created only when play is pressed)', ext.length === 0 && !/@import|url\(\s*['"]?https?:/.test(html), ext.join(' '));
   ok('page: zero page errors and console errors (bet: 0)', errs.length === 0, errs.join(' ; '));
   await b.close();
   console.log(fail ? `\n${fail} FAILED` : '\nALL PASSED'); process.exit(fail ? 1 : 0);

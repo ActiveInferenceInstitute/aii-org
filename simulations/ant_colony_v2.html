@@ -150,6 +150,56 @@ table.moves tr.blocked td{color:var(--faint)}
 @media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1;padding:0 6px;font-size:11.5px;letter-spacing:.04em} table.moves{font-size:12px} }
 .prose .b{font-weight:700;color:var(--ink)}
 .field label>span{min-width:0}
+
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -159,6 +209,7 @@ table.moves tr.blocked td{color:var(--faint)}
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="ant_colony.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -228,6 +279,66 @@ table.moves tr.blocked td{color:var(--faint)}
     </aside>
   </section>
 
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>In 2021 the Institute gave two livestreams to the paper behind this page, Friedman et al. (2021), with its authors in the room. These are three short passages from them, each two to four minutes. Watch one, then press its button and look for the same thing on the stage above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from the paper.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="SNbfAkOokAI" data-start="1292" data-end="1453" data-art="1" data-title="Marks that others can read, from ActInf Livestream 029.0">
+            <button class="poster" type="button" aria-label="Play the clip: Marks that others can read. Starts at 21:32 and runs for 2 min 41 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Ant colony · clip 1 of 3</span><span class="ttl">Marks that others can read</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.0 · from 21:32</span><span class="len">2:41</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 21:32. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/SNbfAkOokAI?t=1292" target="_blank" rel="noopener">Open on YouTube at 21:32</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Marks that others can read</h3>
+          <p class="plain">An ant does not tell the others where the food is. It leaves a mark on the ground, and the mark does the telling. Working together through marks like this has a name: stigmergy.</p>
+          <div class="row"><span>Listen for</span><div><q>An agent’s actions leave signs in the environment, and signs that it and other agents can sense, which determine and incite their subsequent actions.</q> <a href="https://youtu.be/SNbfAkOokAI?t=1332" target="_blank" rel="noopener" aria-label="Open on YouTube at 22:12"><time>22:12</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Guess where the first dark stain will appear, near the nest or near the food. Then watch the ground, not the ants.<br><button class="btn" data-step="form">Start on clean ground</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 4</small></summary><div><p>The mark is one number per cell, the pheromone <i>c</i>. It is the only thing the ants share. No ant senses another ant: the likelihood <b>A</b> maps where the trail lies to the pheromone level in the three cells ahead, and nothing else about the colony enters an ant’s senses.</p><p>The clip notes that earlier active inference models of navigation left no traces and took the environment as fixed. Here the environment is a state that the agents write to and read from. Constant et al. (2018) treat this as niche construction under the free energy principle.</p><p><a href="#eq-ground">Equation 4, the ground</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="Z0fpX5Lpp0Y" data-start="1397" data-end="1540" data-art="2" data-title="How a trail forms, from ActInf Livestream 029.1">
+            <button class="poster" type="button" aria-label="Play the clip: How a trail forms. Starts at 23:17 and runs for 2 min 23 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Ant colony · clip 2 of 3</span><span class="ttl">How a trail forms</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.1 · from 23:17</span><span class="len">2:23</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 23:17. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/Z0fpX5Lpp0Y?t=1397" target="_blank" rel="noopener">Open on YouTube at 23:17</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>How a trail forms</h3>
+          <p class="plain">At first every ant wanders. One finds food and marks its way home. Ants that stumble on the mark are drawn along it and make it stronger. Soon there is a trail, and no ant planned it.</p>
+          <div class="row"><span>Listen for</span><div><q>No ant needed a bird’s eye view or a goal to even form a trail.</q> <a href="https://youtu.be/Z0fpX5Lpp0Y?t=1479" target="_blank" rel="noopener" aria-label="Open on YouTube at 24:39"><time>24:39</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Follow one ant and read its panel. It senses three cells and nothing more. Ask what in those three cells could tell it that a trail exists.<br><button class="btn" data-step="inspect">Follow one ant</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 1 to 3</small></summary><div><p>The pull towards the mark is the risk term of expected free energy. The preferences <b>C</b> rise with pheromone level, so a move that is expected to bring stronger pheromone ahead has lower <i>G</i>. With no pheromone in range the three moves score alike and the walk is close to random, as the clip describes.</p><p>The clip describes the T-maze of Friedman et al. (2021), where each ant takes the move with the least expected free energy. On this page the ground is open and the move is drawn from a softmax with precision γ. Experiment d repeats the paper’s comparison with a flat <b>C</b>: the stain remains, but recruitment falls away.</p><p><a href="#eq-efe">Equation 2, expected free energy of a move</a> · <a href="#exp">Experiment d</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="Z0fpX5Lpp0Y" data-start="1561" data-end="1786" data-art="3" data-title="Why a trail has to fade, from ActInf Livestream 029.1">
+            <button class="poster" type="button" aria-label="Play the clip: Why a trail has to fade. Starts at 26:01 and runs for 3 min 45 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Ant colony · clip 3 of 3</span><span class="ttl">Why a trail has to fade</span><span class="go" aria-hidden="true"></span><span class="from">ActInf Livestream 029.1 · from 26:01</span><span class="len">3:45</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 26:01. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/Z0fpX5Lpp0Y?t=1561" target="_blank" rel="noopener">Open on YouTube at 26:01</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Why a trail has to fade</h3>
+          <p class="plain">A mark that never faded would keep sending ants to food that has gone. Fading is how the colony forgets. Forgetting is what lets it find the new place.</p>
+          <div class="row"><span>Listen for</span><div><q>It is akin to forgetting, but what’s really interesting is it’s the colony forgetting, because the ant doesn’t have a direct memory.</q> <a href="https://youtu.be/Z0fpX5Lpp0Y?t=1702" target="_blank" rel="noopener" aria-label="Open on YouTube at 28:22"><time>28:22</time></a></div></div>
+          <div class="row"><span>Then try</span><div>A trail settles, then the food is moved. Predict how long ants will keep walking to the empty place. Then change the evaporation slider and run it again.<br><button class="btn" data-step="move">Settle a trail, then move the food</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 4 and 5</small></summary><div><p>Forgetting is the evaporation rate λ. Over one internal step <i>h</i> the pheromone on a cell is multiplied by exp(−λ<i>h</i>). A small λ gives a long-lived trail that tends to be slow to follow the food; a large λ gives a trail that never sharpens. The memory is in the ground: each ant starts every decision from the same prior <b>D</b>.</p><p>The paper describes this decay as a drift that counteracts the reinforcing effect of stigmergic convergence. Experiment b measures it here: time to abandon the old trail at four evaporation rates. Trail entropy shows the moment the old trail lets go.</p><p><a href="#eq-ground">Equation 4, the ground</a> · <a href="#eq-commit">Equation 5, commitment</a> · <a href="#exp">Experiment b</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing the T-maze model in the paper, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Watch a trail form.</b> Before you press the button, guess: will the first dark stain appear near the nest, or near the food? Then watch. An ant that finds food walks home and marks the ground as it goes. Each ant after it prefers to sense pheromone ahead, so it follows the mark and thickens it.<br><button class="btn" data-step="form">Start on clean ground</button></div></li>
@@ -259,7 +370,7 @@ table.moves tr.blocked td{color:var(--faint)}
         <span class="live" id="l-post"></span></div>
       <p>This is exact Bayes, so the variational free energy <i>F</i> equals the surprise −ln <i>P</i>(<i>o</i>). <b>A</b> says that a cell on the trail tends to read high and a cell off it tends to read low. <b>D</b> is the same at every decision point: this ant does not carry a belief from one step to the next.</p>
 
-      <div class="eq"><span class="name">2 · Expected free energy of a move</span>
+      <div class="eq" id="eq-efe"><span class="name">2 · Expected free energy of a move</span>
         <math display="block"><mrow><mi>G</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mtext>factors</mtext></munder><mo>[</mo><munder><munder><mrow><msub><mi>D</mi><mtext>KL</mtext></msub><mo>[</mo><mi>Q</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>u</mi><mo>)</mo><mo>‖</mo><mi mathvariant="normal" style="font-weight:700">C</mi><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>risk</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="normal">𝔼</mi><mrow><mi>Q</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>u</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>H</mi><mo>[</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>|</mo><mi>s</mi><mo>)</mo><mo>]</mo><mo>]</mo></mrow><mo>⏟</mo></munder><mtext>ambiguity</mtext></munder><mo>]</mo></mrow></math>
         <span class="live" id="l-g"></span></div>
       <p><i>Q</i>(<i>s</i> | <i>u</i>) = <b>B</b>(<i>u</i>) <i>Q</i>(<i>s</i>) is where the trail will lie after the move: turning towards it brings it straight ahead. <i>Q</i>(<i>o</i> | <i>u</i>) = <b>A</b> <i>Q</i>(<i>s</i> | <i>u</i>) is what the ant then expects to sense. <b>C</b> is what it prefers to sense. Risk is the gap between the two. Ambiguity is how uninformative the expected senses are. The three factors are independent, so their terms add exactly. Lower <i>G</i> is better.</p>
@@ -270,12 +381,12 @@ table.moves tr.blocked td{color:var(--faint)}
         <span class="live" id="l-q"></span></div>
       <p>σ is the softmax. <b>E</b> is a habit that favours going forward. γ is the precision of the ant's beliefs about what to do. The move is drawn from <i>Q</i>(<i>u</i>). A move into a wall is not offered. The free energy <i>F</i> of the present outcome is the same for all three moves, so it cancels here.</p>
 
-      <div class="eq"><span class="name">4 · The ground</span>
+      <div class="eq" id="eq-ground"><span class="name">4 · The ground</span>
         <math display="block"><mrow><mfrac><mrow><mo>∂</mo><mi>c</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>λ</mi><mi>c</mi><mo>+</mo><mi>D</mi><msup><mo>∇</mo><mn>2</mn></msup><mi>c</mi><mo>+</mo><mi>ρ</mi><mo>·</mo><mo>(</mo><mtext>ants on the cell</mtext><mo>)</mo></mrow></math>
         <span class="live" id="l-c"></span></div>
       <p><i>c</i> is the pheromone on a cell. It evaporates at rate λ, spreads a little, and is laid at rate ρ by each ant standing on the cell. These are rates per second of simulated time. The decay over one internal step <i>h</i> is exp(−λ<i>h</i>), so the picture does not depend on how fast your screen redraws.</p>
 
-      <div class="eq"><span class="name">5 · How committed the colony is</span>
+      <div class="eq" id="eq-commit"><span class="name">5 · How committed the colony is</span>
         <math display="block"><mrow><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mi>ln</mi><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><mspace width="1em"/><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>c</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>c</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>
         <span class="live" id="l-h"></span></div>
       <p>The trail entropy treats the pheromone field as a probability distribution over cells. It is low when the pheromone sits on few cells and reaches ln <i>N</i> when it is spread evenly over all <i>N</i> walkable cells. On the bridge it falls when the colony drops one branch.</p>
@@ -313,6 +424,8 @@ table.moves tr.blocked td{color:var(--faint)}
     </div>
     <ul class="sources">
       <li>Friedman, D. A., Tschantz, A., Ramstead, M. J. D., Friston, K. &amp; Constant, A. (2021). Active Inferants: an active inference framework for ant colony behavior. <i>Frontiers in Behavioral Neuroscience</i> 15, 647732. <a href="https://doi.org/10.3389/fnbeh.2021.647732">doi:10.3389/fnbeh.2021.647732</a></li>
+      <li>Active Inference Institute (2021). ActInf Livestream 029.0: “Active Inferants: An Active Inference Framework for Ant Colony Behavior”. Recording. <a href="https://www.youtube.com/watch?v=SNbfAkOokAI">youtube.com/watch?v=SNbfAkOokAI</a></li>
+      <li>Active Inference Institute (2021). ActInf Livestream 029.1: “Active Inferants: An Active Inference Framework for Ant Colony Behavior”. Recording. <a href="https://www.youtube.com/watch?v=Z0fpX5Lpp0Y">youtube.com/watch?v=Z0fpX5Lpp0Y</a></li>
       <li>Constant, A., Ramstead, M. J. D., Veissière, S. P. L., Campbell, J. O. &amp; Friston, K. J. (2018). A variational approach to niche construction. <i>Journal of the Royal Society Interface</i> 15, 20170685. <a href="https://doi.org/10.1098/rsif.2017.0685">doi:10.1098/rsif.2017.0685</a></li>
       <li>Deneubourg, J.-L., Aron, S., Goss, S. &amp; Pasteels, J. M. (1990). The self-organizing exploratory pattern of the Argentine ant. <i>Journal of Insect Behavior</i> 3, 159–168. <a href="https://doi.org/10.1007/BF01417909">doi:10.1007/BF01417909</a></li>
       <li>Goss, S., Aron, S., Deneubourg, J.-L. &amp; Pasteels, J. M. (1989). Self-organized shortcuts in the Argentine ant. <i>Naturwissenschaften</i> 76, 579–581. <a href="https://doi.org/10.1007/BF00462870">doi:10.1007/BF00462870</a></li>
@@ -1116,6 +1229,47 @@ if (typeof window !== 'undefined') window.MODEL = MODEL;
   window.VIEW = { st, get sim() { return sim; }, get hist() { return hist; }, steps, setScenario, ui };
   resize(); newSim(45); resize(); ui(); draw(0);
   requestAnimationFrame(t => { lastFrame = t; requestAnimationFrame(frame); });
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

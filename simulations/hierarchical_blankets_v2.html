@@ -128,6 +128,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)}
 @media (max-width:900px){ #mstage{margin-top:4px} }
 @media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1;padding:0 6px;letter-spacing:.04em;font-size:11.5px} .field{flex-basis:100%} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -137,6 +186,7 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="hierarchical_blankets.html">Original version</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -193,6 +243,67 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)
     </aside>
   </section>
 
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These three passages come from an Institute study group, a recorded conversation and a lecture. Each is two to three minutes. Watch one, then press its button and look for the same thing in the tissue and the matrix above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="IOEqVbnODmI" data-start="2069" data-end="2171" data-art="10" data-title="No telekinesis, no telepathy, from Textbook Group, Cohort 9">
+            <button class="poster" type="button" aria-label="Play the clip: No telekinesis, no telepathy. Starts at 34:29 and runs for 1 min 42 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Markov blankets · clip 1 of 3</span><span class="ttl">No telekinesis, no telepathy</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 9 · from 34:29</span><span class="len">1:42</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 34:29. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/IOEqVbnODmI?t=2069" target="_blank" rel="noopener">Open on YouTube at 34:29</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>No telekinesis, no telepathy</h3>
+          <p class="plain">Divide the world into a thing and what surrounds it. The inside and the outside never affect each other directly. Everything passes through a boundary called the blanket: the world reaches the thing only through its senses, and the thing reaches the world only through its actions.</p>
+          <div class="row"><span>Listen for</span><div><q>Internal and external states are not connected directly. So there’s no telekinesis and there’s no telepathy. There isn’t a direct connection except through the mediating blanket.</q> <a href="https://youtu.be/IOEqVbnODmI?t=2109" target="_blank" rel="noopener" aria-label="Open on YouTube at 35:09"><time>35:09</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The button adds one wire from an internal unit straight to an outside unit, past the blanket. That is the kind of link the speaker rules out. Predict what happens to the independence number, then press.<br><button class="btn" data-step="3">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>the blanket condition</small></summary><div><p>The statement is the blanket condition: given the blanket <i>b</i>, internal states μ and external states η are independent. The page checks it in two ways, as a conditional mutual information I(μ; η | b) of zero and as an empty μ–η block in the precision matrix Π. The speaker’s two further rules, that the outside does not drive active states and the inside does not drive sensory states, are how roles are assigned in step 2 of the partition.</p><p>The speaker is describing agents that perceive and act. Nothing on this page perceives or minimises free energy. It is a linear system of 108 coupled units at steady state, and it shows only the statistical separation. The fourth try-this step also shows that leaving out direct wires is not enough by itself to give that separation.</p><p><a href="#eq-blanket">The blanket condition</a> · <a href="#partition">How the partition is found</a></p><p>Further viewing: <a href="https://youtu.be/PHfgUApaWgk?t=61" target="_blank" rel="noopener">a blanket is a boundary in state space, not always one in space, 1:01</a> · <a href="https://youtu.be/T_ZKO_f_OBI?t=328" target="_blank" rel="noopener">how a thing is told apart from what is not the thing, 5:28</a> · <a href="https://youtu.be/dU2AEEsBLw4?t=2603" target="_blank" rel="noopener">boundaries at several scales, from countries down to organs, 43:23</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="nf57wi3qLjk" data-start="2675" data-end="2795" data-art="11" data-title="Blankets inside blankets, from Active Inference Insights 019">
+            <button class="poster" type="button" aria-label="Play the clip: Blankets inside blankets. Starts at 44:35 and runs for 2 min 00 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Markov blankets · clip 2 of 3</span><span class="ttl">Blankets inside blankets</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference Insights 019 · from 44:35</span><span class="len">2:00</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 44:35. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/nf57wi3qLjk?t=2675" target="_blank" rel="noopener">Open on YouTube at 44:35</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Blankets inside blankets</h3>
+          <p class="plain">Where does a thing stop? One answer is that it depends on how closely you look. Any part of the picture can be opened up, and inside it the same pattern appears again: an inside, an outside and a boundary between them. Which level you choose depends on what you want to explain.</p>
+          <div class="row"><span>Listen for</span><div><q>Each of those nodes in our Bayesian graph we can kind of double-click on and zoom in, and that itself is a thing that has internal, blanket, sensory.</q> <a href="https://youtu.be/nf57wi3qLjk?t=2715" target="_blank" rel="noopener" aria-label="Open on YouTube at 45:15"><time>45:15</time></a></div></div>
+          <div class="row"><span>Then try</span><div>The button zooms out from one cell to its organ and then to the whole organism. Predict whether the same three roles, internal, sensory and active, will be found at each scale.<br><button class="btn" data-step="5">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>the next scale</small></summary><div><p>On this page the move between scales is step 4 of the partition. Each thing is described by its blanket units alone, its internal units are eliminated, and the same procedure is run again on the things. That gives cells, then organs, then one organism.</p><p>The speaker zooms in from a person to the parts; the page builds upwards from units. The speaker mentions the renormalisation group. In Friston (2019) that step keeps the slow modes of the blanket states. The page keeps the blanket units as they are, which is simpler and exact for a system this small. The speaker’s last point holds here too: the partition is not unique, and depends on a threshold that is a setting.</p><p><a href="#partition">How the partition is found</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="ran1M2UmD80" data-start="4264" data-end="4460" data-art="12" data-title="Colony, nestmate, cell, from Active Inference for the Social Sciences">
+            <button class="poster" type="button" aria-label="Play the clip: Colony, nestmate, cell. Starts at 71:04 and runs for 3 min 16 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Markov blankets · clip 3 of 3</span><span class="ttl">Colony, nestmate, cell</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference for the Social Sciences · from 71:04</span><span class="len">3:16</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 71:04. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/ran1M2UmD80?t=4264" target="_blank" rel="noopener">Open on YouTube at 71:04</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>Colony, nestmate, cell</h3>
+          <p class="plain">An ant colony can be drawn in the same way. The colony is one thing, each nestmate inside it is a thing, and each nestmate is made of cells. The colony limits what its ants can do, and what the ants do changes the colony.</p>
+          <div class="row"><span>Listen for</span><div><q>This outer blue line, maybe the colony, and then each of these smaller entities is a nestmate, and they’re composed of cells, and cells have constituents too.</q> <a href="https://youtu.be/ran1M2UmD80?t=4365" target="_blank" rel="noopener" aria-label="Open on YouTube at 72:45"><time>72:45</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Here the smallest things are cells. Weaken the coupling inside one of them. Predict whether the calculation will still find it as a thing, then press and watch its units.<br><button class="btn" data-step="6">Dissolve</button></div></div>
+          <details class="deeper"><summary>In the model <small>what is left out</small></summary><div><p>The page has three nested scales, and the same partition rule finds the things at each. A thing is found only while its units are strongly coupled to each other. The slider for coupling inside the chosen cell weakens that, the information the inside shares with its blanket, I(μ; b), falls, and below some strength the partition no longer finds the cell.</p><p>The speaker’s picture is much richer than this one. It concerns organisms and populations over generations, with influence running both down from the colony and up from the nestmates. On this page nothing evolves, develops or infers. The structure was written into the couplings beforehand, and the calculation only recovers it.</p><p><a href="#partition">How the partition is found</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are talking about living systems and the textbook, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Pick a cell and see its computed blanket.</b>
@@ -230,7 +341,7 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)
       <blockquote>The blanket for a given variable comprises its parents (the variables it depends on), its children (the variables that depend on it) and, in some settings, the other parents of its children.<cite>Parr, Pezzulo &amp; Friston (2022), <i>Active Inference</i>, chapter 3, box 3.1, p. 43</cite></blockquote>
 
       <p>Write <i>μ</i> for internal states, <i>η</i> for external states and <i>b</i> for blanket states. The blanket is made of sensory states <i>s</i> and active states <i>a</i>. The definition is a statement about probabilities.</p>
-      <div class="eq"><span class="name">Markov blanket (textbook box 3.1)</span>
+      <div id="eq-blanket" class="eq"><span class="name">Markov blanket (textbook box 3.1)</span>
         <math display="block"><mrow><mi>p</mi><mo>(</mo><mi>μ</mi><mo>,</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi>p</mi><mo>(</mo><mi>μ</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width=".2em"/><mi>p</mi><mo>(</mo><mi>η</mi><mo>|</mo><mi>b</mi><mo>)</mo><mspace width="1.2em"/><mo>⟺</mo><mspace width="1.2em"/><msub><mi>Π</mi><mrow><mi>μ</mi><mi>η</mi></mrow></msub><mo>=</mo><mn>0</mn><mspace width=".6em"/><mtext>(for a Gaussian)</mtext></mrow></math>
         <span class="live" id="eq1"></span></div>
 
@@ -255,7 +366,7 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)
         <span class="live" id="eq5"></span></div>
       <p>The “sparse coupling only” system keeps this <i>J</i> entry for entry and gives the units unequal noise amplitudes, a setting drawn once between 0.41 and 2.46 times the tuned value. The Lyapunov equation then returns a different Σ, and nothing obliges its inverse to keep the zero block.</p>
 
-      <h3 class="label">How the partition is found</h3>
+      <h3 id="partition" class="label">How the partition is found</h3>
       <div class="rule">
         <ol>
           <li><b>Which things there are.</b> A coupling counts as strong if it is at least half as strong as the strongest coupling at both of its ends (the half is a setting). Units joined by strong couplings form one thing. Friston (2013, 2019) also uses the strength of coupling to decide which states belong together; his method is spectral, this one is simpler.</li>
@@ -288,6 +399,9 @@ math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',var(--serif)
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2025). ActInf Textbook Group, Cohort 9, Session 4 (Chapter 2 and 3). Recording. <a href="https://www.youtube.com/watch?v=IOEqVbnODmI">youtube.com/watch?v=IOEqVbnODmI</a></li>
+      <li data-clipsrc>Active Inference Institute. Conor Heins, Active Inference Insights 019: Collective Behaviour, Attention, Intelligence. Recording. <a href="https://www.youtube.com/watch?v=nf57wi3qLjk">youtube.com/watch?v=nf57wi3qLjk</a></li>
+      <li data-clipsrc>Active Inference Institute (2023). Collective Behavior (Lecture), Daniel Friedman, Active Inference for the Social Sciences 2023. Recording. <a href="https://www.youtube.com/watch?v=ran1M2UmD80">youtube.com/watch?v=ran1M2UmD80</a></li>
       <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapter 3, section 3.2 and box 3.1. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
       <li>Pearl, J. (1988). <i>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference</i>. Morgan Kaufmann.</li>
       <li>Lauritzen, S. L. (1996). <i>Graphical Models</i>. Oxford University Press.</li>
@@ -1179,6 +1293,56 @@ if (typeof module !== 'undefined') module.exports = MODEL;
 
   resize(); rebuild(true); syncControls(); say(); wake();
   window.VIEW = { get sys() { return sys; }, get ver() { return ver; }, get est() { return estNow; }, get watch() { return watch; }, get z() { return z; }, get cfg() { return cfg; }, get sel() { return selCell; }, ref, level, refThing, get collecting() { return collecting; } };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

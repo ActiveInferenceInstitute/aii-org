@@ -4,7 +4,8 @@
    wall plane z=0 (whiteboard, noticeBoard, wallClock, exitSign; labCoatRack: centre of the hook rail, coats hang below).
    group.userData: size {w,h,d}; optional step(t,dt), screen (Mesh, PlaneGeometry, MeshBasicMaterial), screenSize {w,h},
    screens[], extent (extra reach beyond size). LabProps.list = names, LabProps.mat = shared materials, LabProps.lin(hex).
-   Designed for renderer.outputEncoding = sRGBEncoding, no tone mapping, Hemisphere(0.9) + Directional(0.5) lighting.
+   Designed for renderer.outputEncoding = sRGBEncoding. world.js lights them with a hemisphere, one shadowed key lamp per room and the sun,
+   and gives the metals and glass a small reflection map.
    NB: props use InstancedMesh with shared unit geometries, so use userData.size (not Box3.setFromObject) for bounds. */
 (function () {
 'use strict';

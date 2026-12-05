@@ -134,6 +134,55 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
 .skill small{flex:1 1 260px;font:400 13px/1.4 var(--sans);color:var(--soft)}
 .skill[hidden]{display:none}
 @media (max-width:520px){ .seg{display:flex;width:100%} .seg .btn{flex:1 1 auto;padding:0 10px;font-size:11.5px;letter-spacing:.04em} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -143,6 +192,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
   <nav aria-label="Simulation">
     <a href="../pages/simulations.html">All simulations</a>
     <a href="arcade.html">Arcade</a>
+    <a href="#watch">Clips</a>
     <a class="pill" href="#maths">The mathematics</a>
   </nav>
 </div></header>
@@ -207,6 +257,34 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
     </aside>
   </section>
 
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>One short clip, one thing to try</h2>
+    <div class="prose"><p>This passage comes from the Institute’s study sessions on <i>Fundamentals of Active Inference</i>. It is a little over a minute long, and it separates two jobs that the agent on this page does at once. Watch it, then press the button and look for the two jobs on the court above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="jnOck__J8vk" data-start="2895" data-end="2962" data-art="10" data-title="Predicting, not just reacting, from Fundamentals of Active Inference, Ch. 9">
+            <button class="poster" type="button" aria-label="Play the clip: Predicting, not just reacting. Starts at 48:15 and runs for 1 min 07 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">Rally · clip 1 of 1</span><span class="ttl">Predicting, not just reacting</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 9 · from 48:15</span><span class="len">1:07</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 48:15. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/jnOck__J8vk?t=2895" target="_blank" rel="noopener">Open on YouTube at 48:15</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Predicting, not just reacting</h3>
+          <p class="plain">Working out where something is now, from what you have just seen, is one job. Saying where it will be later is another. The future has not been seen yet, so a belief about it is less sure.</p>
+          <div class="row"><span>Listen for</span><div><q>You can solve harder, more difficult problems if you can predict, as opposed to just being able to react to stuff.</q> <a href="https://youtu.be/jnOck__J8vk?t=2909" target="_blank" rel="noopener" aria-label="Open on YouTube at 48:29"><time>48:29</time></a></div></div>
+          <div class="row"><span>Then try</span><div>In the fog no glimpses arrive, so the agent can only predict. Say what you expect to happen to the blue bar on the ball, and to the blue band on the paddle line, while the ball is hidden. Then watch both as the ball comes back into view.<br><button class="btn" data-step="3">Set it up for me</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 2 and 4</small></summary><div><p>Equation 2 is the filtering half. Each glimpse corrects the belief about height and vertical speed by the gain <i>K</i> times the prediction error; the blue bar on the ball shows the result. Equation 4 is the predicting half. The belief is carried forward over the time <i>T</i> until the ball reaches the paddle line, and its variance grows with the gusts still to come; the blue band shows that.</p><p>The speaker is introducing a different kind of model. Its hidden states take one of a few values, the weather in that session’s example, and it predicts over a window of several time steps that will later be used for planning. On this page the state is continuous, a height and a speed with Gaussian noise, and the agent predicts to one moment only, the next crossing. It has no plan beyond that, and its paddle is moved by a reflex (equation 5).</p><p><a href="#eq-perceive">Equation 2, perception</a> · <a href="#eq-ahead">Equation 4, predicting ahead</a> · <a href="#eq-act">Equation 5, action</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speaker is describing a different kind of model from the one on this page; the note says how they differ. The clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
   <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
     <ol class="steps">
       <li><div><b>Play.</b> Predict first: where should your paddle be while the ball is still far away? Then play against the wall. Drag on the screen, or use W and S, or the arrow keys. After each miss, one line under “Now” reports what your paddle did.<br><button class="btn" data-step="1">Set it up for me</button></div></li>
@@ -261,7 +339,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <span class="live" id="eq1"></span></div>
       <p><i>F</i> moves the ball on by one time step Δt. <i>Q</i> is the variance the gusts add to the speed in one step. Π<sub>y</sub> is the sensory precision. A bounce off the top or bottom wall is a reflection, so the path with walls is a straight path folded like a concertina. The belief is carried in the unfolded space, where the equation holds with no walls. The agent hears each bounce, and uses it only to know which fold of the concertina it is looking at. A reflection flips height and speed together, which leaves the covariance unchanged, so filtering and prediction through any number of bounces are exact.</p>
 
-      <div class="eq"><span class="name">2 · Perception: weigh the prediction error by relative precision (<code>kfUpdate</code>)</span>
+      <div id="eq-perceive" class="eq"><span class="name">2 · Perception: weigh the prediction error by relative precision (<code>kfUpdate</code>)</span>
         <math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>y</mi><mtext>obs</mtext></msub><mo>−</mo><mi>H</mi><mover><mi>μ</mi><mo>^</mo></mover><mo>,</mo><mspace width="1em"/><mi>K</mi><mo>=</mo><mfrac><msub><mi>Π</mi><mi>y</mi></msub><mrow><msub><mi>Π</mi><mi>y</mi></msub><mo>+</mo><msub><mi>Π</mi><mtext>prior</mtext></msub></mrow></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>μ</mi><mi>y</mi></msub><mo>=</mo><msub><mover><mi>μ</mi><mo>^</mo></mover><mi>y</mi></msub><mo>+</mo><mi>K</mi><mi>ε</mi></mrow></math>
         <span class="live" id="eq2"></span></div>
       <p>μ̂ is the predicted state before the glimpse and μ the belief after it. The prediction error ε is the glimpse minus the prediction. Π<sub>prior</sub> is the precision of the predicted height, one over its variance. The gain K is the share of the total precision that belongs to the senses. This is the Kalman filter (Kalman 1960), the exact Bayesian answer for a linear model with Gaussian noise. Predictive coding under the same assumptions settles on the same mean (Bogacz 2017). The speed is corrected by the same error through its covariance with height.</p>
@@ -271,12 +349,12 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
         <span class="live" id="eq3"></span></div>
       <p>S is the variance the agent expected of its prediction error. Free energy is an upper bound on surprise, the negative log probability of a sensation under the model. Because the filter is exact here, the bound is tight and the two are equal. A glimpse far from the prediction, or a prediction that was unsure, costs more. If trust is set correctly, ε²/S averages one; if the eyes are over-trusted it averages more than one.</p>
 
-      <div class="eq"><span class="name">4 · Predicting ahead to the paddle line (<code>intercept</code>, <code>foldedMoments</code>)</span>
+      <div id="eq-ahead" class="eq"><span class="name">4 · Predicting ahead to the paddle line (<code>intercept</code>, <code>foldedMoments</code>)</span>
         <math display="block"><mrow><msub><mi>u</mi><mi>T</mi></msub><mo>∼</mo><mi>N</mi><mo>(</mo><msub><mi>μ</mi><mi>y</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>v</mi></msub><mi>T</mi><mo>,</mo><mspace width=".4em"/><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup><mo>)</mo><mo>,</mo><mspace width="1em"/><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>P</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>T</mi><msub><mi>P</mi><mrow><mi>y</mi><mi>v</mi></mrow></msub><mo>+</mo><msup><mi>T</mi><mn>2</mn></msup><msub><mi>P</mi><mrow><mi>v</mi><mi>v</mi></mrow></msub><mo>+</mo><mi>q</mi><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>t</mi><mi>j</mi><mn>2</mn></msubsup></mrow></math>
         <span class="live" id="eq4"></span></div>
       <p>T is the time until the ball reaches the paddle line. P is the covariance of the belief. The last term adds the gusts still to come: each future gust of variance q moves the crossing point by its size times the time t<sub>j</sub> it has left to act. The crossing point is u<sub>T</sub> folded back into the court. That folded distribution is the blue band. In the fog no glimpses arrive to shrink P, so the belief spreads by the same rule.</p>
 
-      <div class="eq"><span class="name">5 · Action: a reflex fulfils the prediction (<code>refresh</code>, <code>movePaddles</code>)</span>
+      <div id="eq-act" class="eq"><span class="name">5 · Action: a reflex fulfils the prediction (<code>refresh</code>, <code>movePaddles</code>)</span>
         <math display="block"><mrow><mi>E</mi><mo>[</mo><msup><mrow><mo>(</mo><msub><mi>y</mi><mi>T</mi></msub><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo><mo>=</mo><mi>Var</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo><mo>+</mo><msup><mrow><mo>(</mo><mi>E</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msup><mi>a</mi><mo>*</mo></msup><mo>=</mo><mi>E</mi><mo>[</mo><msub><mi>y</mi><mi>T</mi></msub><mo>]</mo></mrow></math>
         <math display="block"><mrow><mover><mi>p</mi><mo>˙</mo></mover><mo>=</mo><mi>clamp</mi><mo>(</mo><mi>κ</mi><mo>(</mo><msup><mi>a</mi><mo>*</mo></msup><mo>−</mo><mi>p</mi><mo>)</mo><mo>,</mo><mo>±</mo><msub><mi>u</mi><mtext>max</mtext></msub><mo>)</mo></mrow></math>
         <span class="live" id="eq5"></span></div>
@@ -302,6 +380,7 @@ blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;
       </div>
     </div>
     <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 9: Active Inference in POMDPs, Session 40. Recording. <a href="https://www.youtube.com/watch?v=jnOck__J8vk">youtube.com/watch?v=jnOck__J8vk</a></li>
       <li>Kagan, B. J., Kitchen, A. C., Tran, N. T., Habibollahi, F., Khajehnejad, M., Parker, B. J., Bhat, A., Rollo, B., Razi, A. &amp; Friston, K. J. (2022). In vitro neurons learn and exhibit sentience when embodied in a simulated game-world. <i>Neuron</i> 110(23), 3952–3969. <a href="https://doi.org/10.1016/j.neuron.2022.09.001">doi:10.1016/j.neuron.2022.09.001</a></li>
       <li>Balci, F. and 29 others (2023). A response to claims of emergent intelligence and sentience in a dish. <i>Neuron</i> 111, 604–605. <a href="https://doi.org/10.1016/j.neuron.2023.02.009">doi:10.1016/j.neuron.2023.02.009</a></li>
       <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <i>Nature Reviews Neuroscience</i> 11, 127–138. <a href="https://doi.org/10.1038/nrn2787">doi:10.1038/nrn2787</a></li>
@@ -900,6 +979,56 @@ if (typeof module !== 'undefined') module.exports = RALLY;
   say(reduce ? 'Paused, because your device asks for reduced motion. Press Play to start. The agent is about to meet the ball; blue shows what it believes.' : 'The agent plays against the wall. Blue shows what it believes about the ball and where it expects it to cross.', 1500);
   window.RALLY_VIEW = { S, game: () => G, setMode, setSkill, sync, measure, runDish, trust: () => trustData, dish: () => dishData };
   requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A committee decides — Active Inference Institute</title>
+<meta name="description" content="Five members must choose between two wells on uncertain evidence. Speech bubbles show each member sharing a belief, and the others changing theirs or refusing to.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
+</style>
+<style>
+/* piece-specific rules */
+.stagecap{font:400 15px/1.45 var(--sans);color:var(--text);margin:10px 0 0;min-height:4.4em;max-width:70ch}
+.ctl{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.ctl .label{margin-bottom:0}
+.ctl .controls{margin-top:8px}
+.ctl .note,.more .note{margin-top:8px;max-width:64ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.big{min-height:52px;font-size:13.5px;padding:0 22px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn[disabled]:hover{background:transparent;color:var(--ink)}
+#bStep{min-width:190px}
+.seg{flex-wrap:nowrap}
+.bench>div,.bench>aside{min-width:0}
+.more{margin-top:14px;border-top:1px solid var(--line)}
+.more summary,.ledger summary,#who summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);list-style:none}
+.more summary::-webkit-details-marker,.ledger summary::-webkit-details-marker,#who summary::-webkit-details-marker{display:none}
+.more summary::after,.ledger summary::after,#who summary::after{content:"+";font:400 20px/1 var(--serif);color:var(--accent-deep);letter-spacing:0}
+.more[open] summary::after,.ledger[open] summary::after,#who details[open] summary::after{content:"–"}
+.more .controls{margin-top:4px}
+.more .controls+.controls{margin-top:10px}
+.hidden-truth{font:400 14.5px/1.4 var(--sans);color:var(--soft);margin:0 0 10px}
+.hidden-truth b{font:600 14.5px/1.4 var(--sans);color:var(--green)}
+.key{font:400 12.5px/1.45 var(--sans);color:var(--soft);margin-top:10px}
+#who{min-height:13.5em}
+#who p{font:400 15.5px/1.5 var(--serif);color:var(--text);margin:0 0 8px}
+#who p.lead{font:600 16px/1.4 var(--serif);color:var(--ink)}
+#who ul{list-style:none;display:grid;gap:8px;margin:0 0 6px}
+#who li{font:400 15px/1.45 var(--serif);color:var(--text);padding-left:12px;border-left:3px solid var(--blue)}
+#who li.deaf{border-left-color:var(--faint);color:var(--soft)}
+#who li.half{border-left-color:var(--faint)}
+#who details{border-top:1px solid var(--line);margin-top:10px}
+#who details p.lead{margin-top:8px}
+.tally{display:grid;gap:10px}
+.tally div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.tally dt{font:400 15px/1.3 var(--serif);color:var(--soft)}
+.tally dd{font:500 15px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.tally .meter{grid-column:1/-1;height:8px;margin:2px 0 0}
+.tally .meter>i{background:var(--green);transition:width .35s}
+.tally .meter>u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.tally div.cur dt{color:var(--ink);font-weight:600}
+#say{font:400 16px/1.5 var(--serif);color:var(--ink);min-height:6em}
+.btn.primary[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary[aria-pressed="false"]{background:transparent;border-color:var(--accent);color:var(--accent-deep)}
+.btn.primary[aria-pressed="false"]:hover{background:var(--accent);color:#fff}
+.ledger{border-top:1px solid var(--line);margin-top:10px}
+.ledger .controls{margin:0 0 12px}
+.ledger .seg .btn{min-width:44px;padding:0 10px}
+.ledger p{font:400 15px/1.5 var(--serif);margin:0 0 6px}
+.ledger p.key{font:400 12.5px/1.45 var(--sans)}
+.ledger p b{font:500 14px/1.5 var(--mono);color:var(--ink)}
+.tblwrap{overflow-x:auto;margin-top:8px}
+.ledger table{border-collapse:collapse;width:100%;font:400 13.5px/1.35 var(--sans)}
+.ledger th{font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right;padding:6px 5px;border-bottom:1px solid var(--line)}
+.ledger td{font:500 13px/1.35 var(--mono);font-variant-numeric:tabular-nums;text-align:right;padding:6px 5px;white-space:nowrap;border-bottom:1px solid var(--line);color:var(--ink)}
+.ledger th:first-child,.ledger td:first-child{text-align:left;font-family:var(--sans)}
+.ledger tr.wait td{color:var(--faint)}
+.ledger td.w{color:var(--violet)}
+.steps li>div{min-width:0}
+.steps .pred{display:block;font:400 14.5px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.eq math{display:block;padding:3px 0;text-align:left}
+.eq .live b{font-weight:500;color:var(--ink)}
+.prose h3.label{margin-top:4px}
+.prose ul{margin:0 0 .9em 1.1em} .prose li{margin-bottom:.4em}
+@media (max-width:520px){ .seg .btn{padding:0 12px} .btn{padding:0 14px} .btn.big{padding:0 16px;width:100%} #bSel{width:100%} #bPlay{flex:0 0 auto} #bStep{flex:1 1 auto;min-width:0} .seg.two{display:grid;grid-template-columns:1fr;width:100%} .seg.two .btn{border-right:0;border-bottom:1px solid var(--ink)} .seg.two .btn:last-child{border-bottom:0} .stagecap{min-height:5.9em} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="#watch">Clips</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 2 and 7</span><span>Beginner</span><span>Simulation</span></p>
+    <h1>A committee <em>decides</em></h1>
+    <p class="lede">Five people must choose which of two wells has clean water. Each has seen a few test results, and no test is certain. A <b>belief</b> is how sure a member is that a given well is the clean one. <b>Sharing a belief</b> means saying it aloud, so that the others can add it to their own. Watch the speech bubbles. One member speaks, and the bars under the others move. That movement is what it means for one member to influence another.</p>
+  </section>
+
+  <section class="bench" aria-label="Simulation">
+    <div>
+      <div class="stage" id="stage"><canvas id="view" width="1408" height="880" role="img" aria-label="Five committee members sit in a row behind a table. Under each is a bar that shows what that member believes."></canvas></div>
+      <p class="stagecap" id="cap"></p>
+
+      <div class="ctl" role="group" aria-labelledby="l-main">
+        <p class="label" id="l-main">Before the vote</p>
+        <div class="controls">
+          <button class="btn primary big" id="bShare" aria-pressed="true">Share beliefs before the vote: on</button>
+          <button class="btn" id="bSel" aria-pressed="false">Listen only to those who agree: off</button>
+        </div>
+        <p class="note" id="hint"></p>
+      </div>
+      <div class="ctl" role="group" aria-labelledby="l-run">
+        <p class="label" id="l-run">This meeting</p>
+        <div class="controls">
+          <button class="btn" id="bPlay">Pause</button>
+          <button class="btn" id="bStep">Next speaker</button>
+        </div>
+      </div>
+      <details class="more">
+        <summary>More</summary>
+        <div class="controls">
+          <button class="btn" id="bNext">Next meeting</button>
+          <button class="btn" id="bFast">Hold 500 meetings quickly</button>
+          <button class="btn" id="bReset">Start the count again</button>
+        </div>
+        <div class="controls">
+          <div class="seg two" role="group" aria-label="The evidence each member is given">
+            <button class="btn" id="pMixed" aria-pressed="true">Mixed test kits</button>
+            <button class="btn" id="pEqual" aria-pressed="false">One equal result each</button>
+          </div>
+        </div>
+        <p class="note" id="presetNote"></p>
+      </details>
+    </div>
+    <aside>
+      <div class="panel whopanel"><h2>Who moved whom</h2>
+        <div id="who"></div>
+        <details class="ledger" id="ledger"><summary>The numbers for one member</summary>
+          <div class="controls"><div class="seg" role="group" aria-label="Which member to follow">
+            <button class="btn" data-follow="0" aria-pressed="true" aria-label="Follow member 1">1</button><button class="btn" data-follow="1" aria-pressed="false" aria-label="Follow member 2">2</button><button class="btn" data-follow="2" aria-pressed="false" aria-label="Follow member 3">3</button><button class="btn" data-follow="3" aria-pressed="false" aria-label="Follow member 4">4</button><button class="btn" data-follow="4" aria-pressed="false" aria-label="Follow member 5">5</button>
+          </div></div>
+          <p id="ledKit"></p>
+          <p id="ledPriv"></p>
+          <div class="tblwrap"><table aria-label="Each report this member hears, and what it does to the member’s belief">
+            <thead><tr><th scope="col">Hears</th><th scope="col">Report</th><th scope="col">Gap d</th><th scope="col">Weight w</th><th scope="col">After</th></tr></thead>
+            <tbody id="ledRows"></tbody>
+          </table></div>
+          <p class="key">The weight is how much a report counts: 1 is in full, 0 is not at all. The gap is how far the report is from what the listener believed.</p>
+          <p id="ledEnd" style="margin-top:10px"></p>
+        </details>
+      </div>
+      <div class="panel"><h2>This meeting</h2>
+        <p class="hidden-truth">Hidden from the committee: <b id="truth">–</b></p>
+        <p id="say" aria-live="polite"></p>
+      </div>
+      <div class="panel"><h2>Right decisions so far, on the same evidence</h2>
+        <dl class="tally" id="tally">
+          <div id="tPriv"><dt>No sharing</dt><dd>–</dd><p class="meter"><i></i><u></u></p></div>
+          <div id="tOpen"><dt>Sharing</dt><dd>–</dd><p class="meter"><i></i><u></u></p></div>
+          <div id="tSel"><dt>Sharing, but listening only to those who agree</dt><dd>–</dd><p class="meter"><i></i><u></u></p></div>
+        </dl>
+        <p class="key" id="tallyKey"></p>
+      </div>
+    </aside>
+  </section>
+
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Two short clips, two things to try</h2>
+    <div class="prose"><p>These two passages come from the Institute’s study groups, where members read the textbooks aloud and talk them through. Each is about two minutes. Watch one, then press its button and look for the same thing at the table above.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do on the stage.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which matrix, term or rate carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="QPohWDAGuKo" data-start="1846" data-end="1991" data-art="10" data-title="Sharing what each can see, from Fundamentals of Active Inference, Ch. 13">
+            <button class="poster" type="button" aria-label="Play the clip: Sharing what each can see. Starts at 30:46 and runs for 2 min 25 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The committee · clip 1 of 2</span><span class="ttl">Sharing what each can see</span><span class="go" aria-hidden="true"></span><span class="from">Fundamentals of Active Inference, Ch. 13 · from 30:46</span><span class="len">2:25</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 30:46. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/QPohWDAGuKo?t=1846" target="_blank" rel="noopener">Open on YouTube at 30:46</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Sharing what each can see</h3>
+          <p class="plain">Several children are hiding in a garden. Each can see only part of it. If each tells the others what it has worked out, all of them know more than any one could alone. The speaker is describing an example from the paper on federated inference by Friston and colleagues.</p>
+          <div class="row"><span>Listen for</span><div><q>They’re able to share information. So, you know, this person here, they can look out, they can palpate the scene, they can do inference, and then they can actually share that information with their other siblings as well.</q> <a href="https://youtu.be/QPohWDAGuKo?t=1908" target="_blank" rel="noopener" aria-label="Open on YouTube at 31:48"><time>31:48</time></a></div></div>
+          <div class="row"><span>Then try</span><div>At the table each member has seen only its own test results. Say where you think the five bars will end up once everyone has spoken. Then run the same meeting with sharing and watch the speech bubbles. Each time one member speaks, see whose bar moves.<br><button class="btn" data-step="2">Same meeting, with sharing</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 2</small></summary><div><p>On this page a report is a member’s private belief <i>q<sub>j</sub></i>, and a listener adds its logarithm to its own with weight <i>w<sub>ij</sub></i>&nbsp;=&nbsp;1. With a flat prior that sum is the exact posterior on all fifteen results, and nobody hears itself, so nothing is counted twice.</p><p>The paper’s example differs from the page. There the agents each watch part of a scene and choose where to look, and they must also learn a shared language for their reports. Here the members cannot act to gather evidence, they report exact numbers, and the hidden state is simply which of two wells is clean.</p><p><a href="#eq-share">Equation 2, sharing</a> · <a href="#eq-twice">Equation 5, why each report is given once</a></p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="T_ZKO_f_OBI" data-start="1404" data-end="1526" data-art="11" data-title="How camps form, from Textbook Group, Cohort 8">
+            <button class="poster" type="button" aria-label="Play the clip: How camps form. Starts at 23:24 and runs for 2 min 02 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">The committee · clip 2 of 2</span><span class="ttl">How camps form</span><span class="go" aria-hidden="true"></span><span class="from">Textbook Group, Cohort 8 · from 23:24</span><span class="len">2:02</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 23:24. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/T_ZKO_f_OBI?t=1404" target="_blank" rel="noopener">Open on YouTube at 23:24</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>Afterwards</p>
+          <h3>How camps form</h3>
+          <p class="plain">People tend to seek out information that agrees with what they already think. When a whole group does this, it can split into camps that each grow surer of themselves. The speaker points to a paper that built this into a simulation of many agents.</p>
+          <div class="row"><span>Listen for</span><div><q>They construct a model that essentially looks at confirmation bias, conformity, ties together a lot of otherwise what might be potentially loose threads in psychology.</q> <a href="https://youtu.be/T_ZKO_f_OBI?t=1446" target="_blank" rel="noopener" aria-label="Open on YouTube at 24:06"><time>24:06</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Say what you expect when each member takes in only reports from its own side. Then press the button and watch the speech bubbles. See whose bar moves when a member speaks, and which listeners have a crossed-out ear and stay where they are.<br><button class="btn" data-step="4">Find a meeting that splits</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 3</small></summary><div><p>The term that carries the idea here is the precision <i>w<sub>ij</sub></i> a listener gives to a report. It is 1 for a report on the listener’s own side and exp(−(<i>d</i>/λ)²) for a report on the other side, where <i>d</i> is the gap between the two beliefs and λ&nbsp;=&nbsp;0.2 is a setting.</p><p>The paper the speaker mentions, Albarracin and colleagues (2022), is much larger. Its agents sit in a network, choose whom to attend to, form habits, and have no true answer to find. This page has five members, one round of reports, and one well that really is clean, which is why it can count how often each way of meeting is right.</p><p><a href="#eq-select">Equation 3, listening only to those who agree</a></p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are describing published papers, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this</h2>
+    <div class="prose"><p>Before each step, say what you think will happen. Then press the button and watch the speech bubbles, the bars under the members, and the count.</p></div>
+    <ol class="steps">
+      <li><div><b>Watch a vote with no talking.</b> Each member reads its own test results and forms a <b style="display:inline;font-weight:400;font-style:italic">belief</b>: how sure it is that a given well is the clean one. The thought bubbles show these beliefs. Nobody speaks. Then each holds up a card for the well it thinks more likely. Three cards out of five decide.<span class="pred">Predict: out of 100 meetings, in how many will the majority pick the clean well?</span><button class="btn" data-step="1">Vote without sharing</button></div></li>
+      <li><div><b>Hear the same evidence again, with sharing.</b> Now each member in turn says in a speech bubble what its own papers suggest, and how sure it is. Every listener adds that report to its own belief, and the bar under it moves. Nothing new has been tested; the same results are simply put together. Press Next speaker to take one bubble at a time.<span class="pred">Predict: where will the five bars end up, compared with each other?</span><button class="btn" data-step="2">Same meeting, with sharing</button></div></li>
+      <li><div><b>Find a meeting where the best evidence is outvoted.</b> A few members hold a careful test kit, which is right nine times in ten. The rest hold a rough kit, which is right only a little more often than a coin. Papers from a careful kit have a gold edge. A vote counts heads, so one well-informed member can lose to three who are nearly guessing. Watch the vote, then switch sharing on.<span class="pred">Predict: when the members share, whose view will the committee follow?</span><button class="btn" data-step="3">Find such a meeting</button></div></li>
+      <li><div><b>Listen only to those who agree.</b> Each member still speaks, but a listener now takes in full only a report from its own side. A report from the other side counts for less the further it is from what the listener already thinks. When it counts for very little, the ear beside the listener is crossed out, its tag says Not listening, and its bar hardly moves. The evidence on the table is the same.<span class="pred">Predict: will the committee still end up with one shared belief?</span><button class="btn" data-step="4">Find a meeting that splits</button></div></li>
+      <li><div><b>Read the count over many meetings.</b> One meeting can go either way by luck. Five hundred show the pattern. All three ways of meeting are scored on exactly the same evidence.<span class="pred">Predict: which of the three will come last?</span><button class="btn" data-step="5">Hold 500 meetings quickly</button></div></li>
+      <li><div><b>Find a case where sharing cannot help.</b> Give every member a single result from an equally good kit. Now a show of hands already counts every piece of evidence once, and equally. Talking first adds nothing.<span class="pred">Predict: how far apart will the first two counts be?</span><button class="btn" data-step="6">One equal result each, 500 meetings</button></div></li>
+      <li><div><b>Go back to open sharing.</b> Return to mixed kits and let every report count in full.<span class="pred">Predict: will the bars agree again?</span><button class="btn" data-step="7">Mixed kits, open sharing</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>What is being computed</h2>
+    <div class="prose">
+      <p>One of the two wells is clean. Call that fact the <b>hidden state</b> <i>s</i>: it is either “A is clean” or “B is clean”, and nobody can see it. Each test result is an <b>outcome</b> <i>o</i>: it points to A or to B. The numbers below are for one member in the meeting on the stage. Choose which member under “The numbers for one member”, beside the picture.</p>
+
+      <div class="eq" id="eq-private"><span class="name">1 · A private belief, from a member’s own results</span>
+        <math display="block"><mrow><mi mathvariant="bold">A</mi><mo>=</mo><mi>P</mi><mo>(</mo><mi>o</mi><mo>∣</mo><mi>s</mi><mo>)</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>r</mi></mtd><mtd><mn>1</mn><mo>−</mo><mi>r</mi></mtd></mtr><mtr><mtd><mn>1</mn><mo>−</mo><mi>r</mi></mtd><mtd><mi>r</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>
+        <math display="block"><mrow><mi>q</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>∝</mo><mi>P</mi><mo>(</mo><mi>s</mi><mo>)</mo><munder><mo>∏</mo><mi>e</mi></munder><mi>P</mi><mo>(</mo><msub><mi>o</mi><mi>e</mi></msub><mo>∣</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>ln</mi><mfrac><mrow><mi>q</mi><mo>(</mo><mtext>A</mtext><mo>)</mo></mrow><mrow><mi>q</mi><mo>(</mo><mtext>B</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mo>(</mo><msub><mi>n</mi><mtext>A</mtext></msub><mo>−</mo><msub><mi>n</mi><mtext>B</mtext></msub><mo>)</mo><mspace width="0.2em"></mspace><mi>ln</mi><mfrac><mi>r</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow></mfrac></mrow></math>
+        <span class="live" id="e1"></span></div>
+      <p><b>A</b> is the <b>likelihood</b>: the chance of each result given each state of the world. Its one number <i>r</i> is the reliability of the member’s test kit, the chance that a result points to the clean well. The member knows its own <i>r</i>. The prior <i>P</i>(<i>s</i>) is one half for each well. Bayes’ rule multiplies the prior by the likelihood of each result in turn and rescales, which gives the belief <i>q</i>. The third line says the same thing more simply: take the number of results that point to A, subtract the number that point to B, and multiply by a constant that grows with the reliability of the kit. The quantity on the left is the <b>log odds</b>. Zero means undecided; positive means A.</p>
+
+      <div class="eq" id="eq-share"><span class="name">2 · Sharing: a listener adds each report to its own belief</span>
+        <math display="block"><mrow><mi>ln</mi><msub><mi>Q</mi><mi>i</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>ln</mi><msub><mi>q</mi><mi>i</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mspace width="0.2em"></mspace><mi>ln</mi><msub><mi>q</mi><mi>j</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mtext>const</mtext></mrow></math>
+        <span class="live" id="e2"></span></div>
+      <p>Member <i>j</i> reports its private belief <i>q<sub>j</sub></i>. Listener <i>i</i> treats the report as one more outcome, with its own likelihood. The weight <i>w<sub>ij</sub></i> is the <b>precision</b> the listener gives to that report: how much it counts. With every weight equal to 1, the sum is exactly the belief that Bayes’ rule gives for all fifteen results on the table, because each report already sums up the speaker’s papers. The page checks this: the last number in the live line is that answer worked out from the raw results. This is the form of belief sharing in Friston and colleagues (2024). Nobody hears itself, so no belief is counted twice.</p>
+
+      <div class="eq" id="eq-select"><span class="name">3 · Listening only to those who agree</span>
+        <math display="block"><mrow><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>|</mo><msub><mi>Q</mi><mi>i</mi></msub><mo>(</mo><mtext>A</mtext><mo>)</mo><mo>−</mo><msub><mi>q</mi><mi>j</mi></msub><mo>(</mo><mtext>A</mtext><mo>)</mo><mo>|</mo></mrow></math>
+        <math display="block"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mspace width="0.6em"></mspace><mtext>if the report is on the listener’s side;</mtext></mrow></math>
+        <math display="block"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>exp</mi><mo>(</mo><mo>−</mo><msup><mrow><mo>(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>/</mo><mi>λ</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>)</mo><mspace width="0.6em"></mspace><mtext>if it is not.</mtext></mrow></math>
+        <span class="live" id="e3"></span></div>
+      <p>With the second switch on, the precision is no longer the same for everyone. A report that favours the well the listener already favours is taken in full. A report that favours the other well is weighted by the gap <i>d</i> between the two beliefs: the wider the gap, the less it counts. The width λ&nbsp;=&nbsp;0.2 is a setting. This is a small version of the confirmation bias modelled by Albarracin and colleagues (2022), where an agent gives more precision to messages from those it takes to agree with it.</p>
+
+      <div class="eq" id="eq-vote"><span class="name">4 · The vote, and what a majority can do</span>
+        <math display="block"><mrow><msub><mtext>vote</mtext><mi>i</mi></msub><mo>=</mo><munder><mi>arg max</mi><mi>s</mi></munder><mspace width="0.2em"></mspace><msub><mi>Q</mi><mi>i</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>
+        <math display="block"><mrow><mi>P</mi><mo>(</mo><mtext>majority right</mtext><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><mn>5</mn></munderover><mo>(</mo><mfrac linethickness="0"><mn>5</mn><mi>k</mi></mfrac><mo>)</mo><mspace width="0.2em"></mspace><msup><mi>p</mi><mi>k</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mn>5</mn><mo>−</mo><mi>k</mi></mrow></msup></mrow></math>
+        <span class="live" id="e4"></span></div>
+      <p>Each member votes for the well it holds more probable. An exact tie is settled by that member’s own coin. Without sharing, the five votes are independent, and each is right with the same probability <i>p</i>. The second line then gives the chance that three or more are right. This is the finite form of Condorcet’s jury theorem: a majority of independent voters, each right more often than not, does better than one voter. It still falls short of pooling, because a vote throws away how sure each voter was.</p>
+
+      <div class="eq" id="eq-twice"><span class="name">5 · Why each report is given only once</span>
+        <math display="block"><mrow><mi>ln</mi><mfrac><mrow><msubsup><mi>Q</mi><mi>i</mi><mo>′</mo></msubsup><mo>(</mo><mtext>A</mtext><mo>)</mo></mrow><mrow><msubsup><mi>Q</mi><mi>i</mi><mo>′</mo></msubsup><mo>(</mo><mtext>B</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><mi>ln</mi><mfrac><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo>(</mo><mtext>A</mtext><mo>)</mo></mrow><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo>(</mo><mtext>B</mtext><mo>)</mo></mrow></mfrac><mo>=</mo><mn>5</mn><mi>L</mi></mrow></math>
+        <span class="live" id="e5"></span></div>
+      <p>Here <i>L</i> is the log odds that all the evidence supports. After one round of open sharing every member holds it. Suppose the members then went round again, each reporting the belief it now holds. Every report would already contain everyone else’s papers, and each listener would add them a second time. The committee would become five times as sure, in log odds, with no new evidence. This is <b>double counting</b>. On this page it does not happen: members report only what their own papers say, once per meeting. The live line shows what the mistake would do to the meeting on the stage.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Active inference treats perception as Bayesian belief updating under a generative model, with a likelihood <b>A</b> that says how hidden states cause outcomes (Parr, Pezzulo and Friston 2022, chapters 2, 4 and 7). The private beliefs here are that calculation at its smallest: two states, two outcomes.</p>
+        <p>Friston and colleagues (2024) extend this to several agents who share a world and a model of it. Each agent broadcasts its beliefs, the others take those beliefs in as a further kind of outcome, and a shared belief forms that is more precise than any one agent’s. They call this federated inference. Their agents do not hear themselves, which the authors note prevents a belief being counted twice. Equation 2 has the same form as their update.</p>
+        <p>Albarracin and colleagues (2022) model confirmation bias in active inference as a precision: an agent treats messages from those it believes agree with it as more informative. In their simulated networks this produces echo chambers and polarised groups.</p>
+        <p>That a majority of independent voters, each better than chance, is more reliable than one voter is Condorcet’s jury theorem. What happens to it when voters hold private information of different quality is analysed by Austen-Smith and Banks (1996).</p>
+        <p>The count on this page behaves as these sources lead one to expect. With the mixed kits, a member alone picks the clean well about 67 times in 100. A vote without sharing is right about 80 times in 100. A vote after open sharing is right about 90 times in 100. With listening only to those who agree, the vote is split in about half of meetings and the committee is right about 78 times in 100, which is no better than not talking at all. In the meetings that split, members go from about 68 to about 81 in 100 sure of their own side, on the same evidence.</p>
+        <p>This page illustrates a modelling framework. It is not evidence about real committees, and it is not evidence for the framework.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <ul>
+          <li>Sharing cannot beat the evidence. When the pooled results happen to point to the wrong well, a committee that shares is wrong together, and sure of it. In the tests, every wrong decision under open sharing was of this kind.</li>
+          <li>Sharing does not help when a vote already uses everything. With one equally reliable result each, the two counts are identical in every meeting. It helps most when evidence is uneven, because a vote cannot tell a careful test from a rough one.</li>
+          <li>The members are honest, report exact numbers, know how reliable their own kit is, and hold the same model of the world. In Friston and colleagues (2024) the agents must also learn a common language for their reports; that part is not modelled here.</li>
+          <li>Each member’s results are independent of the others’. Real committees often read the same sources. Shared sources are counted more than once by this arithmetic, and the group becomes too sure.</li>
+          <li>The members do not act to gather evidence, so there is no expected free energy and no planning. The vote is simply the more probable option.</li>
+          <li>The rule for listening only to those who agree is simpler than the published one. In Albarracin and colleagues (2022) agents choose whom to attend to in a large network, form habits, and have no true answer to find. Here there are five members, one round, and a clean well. With this rule the result can depend on who speaks first; the first speaker moves one seat each meeting.</li>
+          <li>The reliabilities (0.9 and 0.55), the share of careful kits (one in four), three results each, and λ are settings chosen to make the effect easy to see. They are not measurements.</li>
+          <li>The speech bubbles, tags, bars, papers and cards are drawn from the model. The faces, the table and the room are scenery.</li>
+          <li>A listener is described as not listening when it gives a report from the other side a weight below 0.2, and as half listening above that. The cut-off is a choice of words, not part of the model.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2026). Fundamentals of Active Inference, Chapter 13: Active Inference Robotics, Session 64. Recording. <a href="https://www.youtube.com/watch?v=QPohWDAGuKo">youtube.com/watch?v=QPohWDAGuKo</a></li>
+      <li data-clipsrc>Active Inference Institute (2025). ActInf Textbook Group, Cohort 8, Session 6 (Chapter 3). Recording. <a href="https://www.youtube.com/watch?v=T_ZKO_f_OBI">youtube.com/watch?v=T_ZKO_f_OBI</a></li>
+      <li>Friston, K. J., Parr, T., Heins, C., Constant, A., Friedman, D., Isomura, T., Fields, C., Verbelen, T., Ramstead, M., Clippinger, J. &amp; Frith, C. D. (2024). Federated inference and belief sharing. <i>Neuroscience &amp; Biobehavioral Reviews</i>, 156, 105500. <a href="https://doi.org/10.1016/j.neubiorev.2023.105500">doi:10.1016/j.neubiorev.2023.105500</a></li>
+      <li>Albarracin, M., Demekas, D., Ramstead, M. J. D. &amp; Heins, C. (2022). Epistemic communities under active inference. <i>Entropy</i>, 24(4), 476. <a href="https://doi.org/10.3390/e24040476">doi:10.3390/e24040476</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 2, 4 and 7. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+      <li>Austen-Smith, D. &amp; Banks, J. S. (1996). Information aggregation, rationality, and the Condorcet jury theorem. <i>American Political Science Review</i>, 90(1), 34–45. <a href="https://doi.org/10.2307/2082796">doi:10.2307/2082796</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a></span>
+</div></footer>
+
+<script id="model">
+/* aif-core.js — exact discrete-state active inference. No dependencies.
+   Conventions (Parr, Pezzulo & Friston 2022, ch. 4 & 7; Da Costa et al. 2020; Smith, Friston & Whyte 2022):
+     A[o][s]   = P(o | s)            likelihood, columns sum to 1
+     B[u][s2][s] = P(s2 | s, u)      transitions, columns sum to 1
+     C[o]      = P(o)  preferred outcomes as a proper distribution (use softmax of log-preferences)
+     D[s]      = P(s)  initial state prior
+   All logs are natural. 0·ln 0 is taken as 0. */
+const AIF = (() => {
+  const xlogy = (x, y) => (x === 0 ? 0 : x * Math.log(y));
+  const sum = v => v.reduce((a, b) => a + b, 0);
+  const normalise = v => { const z = sum(v); return v.map(x => x / z); };
+  const softmax = v => { const m = Math.max(...v); const e = v.map(x => Math.exp(x - m)); return normalise(e); };
+  const entropy = p => -sum(p.map(x => xlogy(x, x)));
+  const kl = (q, p) => sum(q.map((x, i) => (x === 0 ? 0 : x * (Math.log(x) - Math.log(p[i])))));
+  const dot = (a, b) => sum(a.map((x, i) => x * b[i]));
+  const matVec = (M, v) => M.map(row => dot(row, v));
+  const col = (M, j) => M.map(row => row[j]);
+  const normaliseCols = M => { const n = M[0].length; const z = Array.from({ length: n }, (_, j) => sum(col(M, j)));
+    return M.map(row => row.map((x, j) => x / z[j])); };
+
+  /* Exact Bayes for one observation o: posterior ∝ prior · P(o|s). */
+  function bayes(prior, A, o) {
+    const joint = prior.map((p, s) => p * A[o][s]);
+    const evidence = sum(joint);
+    return { posterior: joint.map(x => x / evidence), evidence, surprise: -Math.log(evidence) };
+  }
+
+  /* Variational free energy of any belief q about states, given prior and observation o.
+     F = E_q[ln q(s) − ln p(o,s)]
+       = complexity − accuracy          = KL[q || prior] − E_q[ln p(o|s)]
+       = divergence + surprise          = KL[q || p(s|o)] − ln p(o)          (so F ≥ −ln p(o)) */
+  function vfe(q, prior, A, o) {
+    const complexity = kl(q, prior);
+    const accuracy = sum(q.map((x, s) => xlogy(x, A[o][s])));
+    const b = bayes(prior, A, o);
+    const divergence = kl(q, b.posterior);
+    return { F: complexity - accuracy, complexity, accuracy, divergence, surprise: b.surprise };
+  }
+
+  /* One-step expected free energy for predicted states qs under a policy.
+     G = risk + ambiguity = KL[q(o) || C] + E_q(s)[H[P(o|s)]]
+       = −epistemic − pragmatic,  epistemic = E_q(o) KL[q(s|o) || q(s)] = H[q(o)] − ambiguity,
+                                  pragmatic = E_q(o)[ln C(o)]. */
+  function efe(qs, A, C) {
+    const qo = matVec(A, qs);
+    const risk = kl(qo, C);
+    const ambiguity = sum(qs.map((x, s) => x * entropy(col(A, s))));
+    const epistemic = entropy(qo) - ambiguity;
+    const pragmatic = sum(qo.map((x, o) => xlogy(x, C[o])));
+    return { G: risk + ambiguity, risk, ambiguity, epistemic, pragmatic, qo };
+  }
+
+  /* Expected information gain about likelihood parameters (novelty), for Dirichlet counts a[o][s].
+     W = ½(1/a − 1/a0), a0 = column sums (Friston et al. 2017; Smith et al. 2022, eq. for A-novelty). ≥ 0. */
+  function novelty(a, qs) {
+    const n = a[0].length; const a0 = Array.from({ length: n }, (_, j) => sum(col(a, j)));
+    const An = a.map(row => row.map((x, j) => x / a0[j])); const qo = matVec(An, qs);
+    let w = 0;
+    for (let o = 0; o < a.length; o++) for (let s = 0; s < n; s++) if (a[o][s] > 0) w += qo[o] * qs[s] * 0.5 * (1 / a[o][s] - 1 / a0[s]);
+    return w;
+  }
+
+  /* Evaluate policies (arrays of action indices) from current belief qs.
+     Returns per-policy totals and per-step terms. Optional Dirichlet counts `a` add −novelty to G. */
+  function evaluatePolicies(qs0, A, B, C, policies, opts = {}) {
+    return policies.map(pi => {
+      let qs = qs0.slice(); const steps = []; const tot = { G: 0, risk: 0, ambiguity: 0, epistemic: 0, pragmatic: 0, novelty: 0 };
+      for (const u of pi) {
+        qs = matVec(B[u], qs);
+        const e = efe(qs, A, typeof C[0] === 'number' ? C : C[steps.length]);
+        e.novelty = opts.a ? novelty(opts.a, qs) : 0; e.G -= e.novelty; e.qs = qs.slice();
+        for (const k in tot) tot[k] += e[k];
+        steps.push(e);
+      }
+      return { policy: pi, ...tot, steps };
+    });
+  }
+
+  /* Policy posterior q(π) = σ(ln E − γ·G − F). */
+  function policyPosterior(G, opts = {}) {
+    const g = opts.gamma ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0);
+    return softmax(G.map((x, i) => lnE[i] - g * x - F[i]));
+  }
+
+  /* Expected precision γ = 1/β (Friston et al. 2017, "Active inference: a process theory").
+     π0 = σ(ln E − γG), π = σ(ln E − γG − F); fixed point β = β0 + (π − π0)·G.
+     The change in γ is the model's account of phasic dopamine. */
+  function precision(G, opts = {}) {
+    const beta0 = opts.beta0 ?? 1, lnE = opts.lnE ?? G.map(() => 0), F = opts.F ?? G.map(() => 0), iters = opts.iters ?? 64;
+    let beta = beta0; const trace = [];
+    for (let i = 0; i < iters; i++) {
+      const g = 1 / beta;
+      const pi0 = softmax(G.map((x, k) => lnE[k] - g * x));
+      const pi = softmax(G.map((x, k) => lnE[k] - g * x - F[k]));
+      const dFdbeta = beta - beta0 - dot(pi.map((x, k) => x - pi0[k]), G);
+      beta = Math.max(1e-6, beta - dFdbeta / 2); trace.push(1 / beta);
+    }
+    const g = 1 / beta;
+    return { gamma: g, beta, trace, pi0: softmax(G.map((x, k) => lnE[k] - g * x)), pi: softmax(G.map((x, k) => lnE[k] - g * x - F[k])) };
+  }
+
+  /* Exact forward filtering: belief after each observation, given the actions taken between them. */
+  function filter(D, A, B, obs, actions) {
+    let prior = D.slice(); const out = [];
+    for (let t = 0; t < obs.length; t++) {
+      if (t > 0) prior = matVec(B[actions[t - 1]], out[t - 1].posterior);
+      out.push({ prior: prior.slice(), ...bayes(prior, A, obs[t]) });
+    }
+    return out;
+  }
+
+  /* Dirichlet learning: a ← a + η · o ⊗ q(s). Returns new counts. */
+  const learnA = (a, o, qs, eta = 1) => a.map((row, i) => row.map((x, s) => x + (i === o ? eta * qs[s] : 0)));
+
+  const sample = (p, rnd = Math.random) => { let r = rnd(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (r < c) return i; } return p.length - 1; };
+  /* Small seeded generator so runs can be replayed. */
+  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  return { xlogy, sum, normalise, softmax, entropy, kl, dot, matVec, col, normaliseCols, bayes, vfe, efe, novelty, evaluatePolicies, policyPosterior, precision, filter, learnA, sample, rng };
+})();
+
+/* ── COMMITTEE: five members decide which of two wells is clean. ──────────────────────────────────────────────
+   Hidden state s ∈ {0: well A is the clean one, 1: well B is the clean one}. Nobody observes s.
+   Each member i is handed n test results (outcomes o ∈ {0: "points to A", 1: "points to B"}) from one test kit
+   of reliability r_i: A_i = P(o | s) = [[r, 1−r], [1−r, r]]. The member knows r_i. Flat prior D = [½, ½].
+   Private belief: exact Bayes, one result at a time, with AIF.bayes.
+
+   Belief sharing (Friston et al. 2024, "Federated inference and belief sharing", eq. 7): a listener adds the
+   speaker's log belief to its own, and nobody hears itself, which rules out counting one's own belief twice:
+       ln Q_i(s) = ln q_i(s) + Σ_{j≠i} w_ij · ln q_j(s) + const.
+   Here q_j is the speaker's PRIVATE belief (what its own papers say), reported once per meeting. Derivation of the
+   benchmark: with a flat prior, q_j(s) ∝ Π_e P(o_je | s), so for w_ij = 1 the sum above is the log of
+   P(s) Π_j Π_e P(o_je | s), the exact posterior given every result on the table, because results are independent
+   given s. The report is a sufficient statistic for the speaker's papers. (Tested by brute force.)
+   w_ij is the precision the listener gives to a report: the report enters as a likelihood q_j(s)^w.
+
+   Selective listening (after the "epistemic confirmation bias" of Albarracin et al. 2022, where the precision of the
+   likelihood for a neighbour's message is higher when the neighbour is believed to agree; our form is simpler):
+       w_ij = 1                  if the report favours the option the listener currently favours,
+       w_ij = exp(−(d_ij / λ)²)  otherwise,   d_ij = |Q_i(A) − q_j(A)|   (listener's current belief vs the report).
+   A listener at exactly ½ favours neither option, so every report is weighted by its distance.
+   Members speak once each, in turn, starting from seat (meeting number mod 5).
+
+   Vote: each member votes for the option it holds more probable; an exact tie is settled by that member's coin.
+   The committee's decision is the majority of the five votes. */
+const COMMITTEE = (() => {
+  const DEFAULTS = { N: 5, clues: 3, pCareful: 0.25, rCareful: 0.9, rRough: 0.55, lambda: 0.2, trust: 1, seed: 2027 };
+  const PRESETS = { mixed: {}, equal: { clues: 1, pCareful: 0, rRough: 0.65 } };
+  const TIE = 1e-9;
+  const params = o => Object.assign({}, DEFAULTS, o || {});
+  const likelihood = r => [[r, 1 - r], [1 - r, r]];
+  const logOdds = q => Math.log(q[0]) - Math.log(q[1]);
+  const fromLogOdds = l => AIF.softmax([l, 0]);
+  const mix = (seed, k) => { let h = Math.imul(seed ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(k + 1, 0xC2B2AE35); h ^= h >>> 15; h = Math.imul(h, 0x2C1B3C6D); h ^= h >>> 13; return h >>> 0; };
+
+  /* Private belief from a member's own results: exact Bayes, one result at a time. */
+  function privateBelief(clues, r) {
+    const A = likelihood(r); let q = [0.5, 0.5], surprise = 0; const steps = [];
+    for (const o of clues) { const b = AIF.bayes(q, A, o); steps.push({ o, prior: q, posterior: b.posterior, evidence: b.evidence }); q = b.posterior; surprise += b.surprise; }
+    return { q, steps, surprise };
+  }
+
+  /* One meeting, fixed by (seed, k): the truth, each member's kit, results, private belief and tie-break coin. */
+  function meeting(k, P) {
+    P = params(P); const rnd = AIF.rng(mix(P.seed, k)); const truth = rnd() < 0.5 ? 0 : 1; const members = [];
+    for (let i = 0; i < P.N; i++) {
+      const careful = rnd() < P.pCareful, r = careful ? P.rCareful : P.rRough, clues = [];
+      for (let e = 0; e < P.clues; e++) clues.push(rnd() < r ? truth : 1 - truth);
+      const coin = rnd() < 0.5 ? 0 : 1, pb = privateBelief(clues, r);
+      members.push({ careful, r, clues, coin, q: pb.q, steps: pb.steps, surprise: pb.surprise });
+    }
+    return { k, truth, members, start: k % P.N };
+  }
+
+  /* A listener's belief after one report heard with precision w: Q(s) ∝ Q(s) · q_j(s)^w. */
+  const hear = (Q, report, w) => AIF.softmax(Q.map((x, s) => Math.log(x) + w * Math.log(report[s])));
+  function weight(Q, report, P, selective) {
+    const d = Math.abs(Q[0] - report[0]), agrees = (Q[0] - 0.5) * (report[0] - 0.5) > 0;
+    return { d, agrees, w: P.trust * (selective && !agrees ? Math.exp(-((d / P.lambda) ** 2)) : 1) };
+  }
+
+  /* The talk: each member reports its private belief once; every other member updates. */
+  function talk(m, P, selective) {
+    P = params(P); const N = m.members.length; const Q = m.members.map(x => x.q.slice()); const steps = [];
+    const W = Array.from({ length: N }, () => Array(N).fill(0));
+    for (let t = 0; t < N; t++) {
+      const j = (m.start + t) % N, report = m.members[j].q;
+      for (let i = 0; i < N; i++) { if (i === j) continue;
+        const { d, w, agrees } = weight(Q[i], report, P, selective), before = Q[i]; Q[i] = hear(before, report, w); W[i][j] = w;
+        steps.push({ turn: t, speaker: j, listener: i, report, d, w, agrees, before, after: Q[i] }); }
+    }
+    return { beliefs: Q, steps, W };
+  }
+
+  /* The benchmark: exact posterior given every result on the table, straight from the likelihoods. */
+  function pooledExact(m) {
+    let joint = [0.5, 0.5];
+    for (const x of m.members) for (const o of x.clues) joint = joint.map((p, s) => p * (o === s ? x.r : 1 - x.r));
+    return AIF.normalise(joint);
+  }
+
+  function decide(beliefs, m) {
+    const votes = beliefs.map((q, i) => Math.abs(q[0] - q[1]) < TIE ? m.members[i].coin : (q[0] > q[1] ? 0 : 1));
+    const forA = votes.filter(v => v === 0).length, decision = forA * 2 > votes.length ? 0 : 1;
+    return { votes, forA, forB: votes.length - forA, decision, correct: decision === m.truth, split: forA > 0 && forA < votes.length };
+  }
+
+  /* How far apart the two voting sides stand: mean P(A) of those voting A minus mean P(A) of those voting B. */
+  function camps(beliefs, votes) {
+    const a = beliefs.filter((_, i) => votes[i] === 0).map(q => q[0]), b = beliefs.filter((_, i) => votes[i] === 1).map(q => q[0]);
+    const confidence = AIF.sum(beliefs.map(q => Math.max(q[0], q[1]))) / beliefs.length;
+    return { gap: a.length && b.length ? AIF.sum(a) / a.length - AIF.sum(b) / b.length : 0, confidence };
+  }
+
+  /* mode: 'private' (no sharing), 'open' (share, weight 1 to every report), 'selective'. Same evidence in each. */
+  function outcome(m, mode, P) {
+    const t = mode === 'private' ? { beliefs: m.members.map(x => x.q), steps: [], W: null } : talk(m, P, mode === 'selective');
+    const d = decide(t.beliefs, m), c = camps(t.beliefs, d.votes);
+    return Object.assign({ mode, beliefs: t.beliefs, steps: t.steps, W: t.W }, d, c);
+  }
+
+  /* Double counting, named: if members report again, and the new reports already contain what was heard, every
+     listener adds evidence it has counted before. Returns beliefs after one such extra round at weight 1. */
+  function reshare(beliefs) {
+    const l = beliefs.map(logOdds), tot = AIF.sum(l);
+    return l.map(() => fromLogOdds(tot));          // own log odds + everyone else's = the sum, for every member
+  }
+
+  /* Running tally over meetings from..from+n−1, all three modes on the same evidence. */
+  function tally(P, n, from = 0, acc) {
+    P = params(P); const T = acc || { n: 0, private: 0, open: 0, selective: 0, individual: 0, splitPrivate: 0, splitOpen: 0, splitSelective: 0,
+      gapPrivate: 0, gapSelective: 0, confPrivate: 0, confSelective: 0, confOpen: 0, flipsUp: 0, flipsDown: 0 };
+    for (let k = from; k < from + n; k++) {
+      const m = meeting(k, P), a = outcome(m, 'private', P), b = outcome(m, 'open', P), c = outcome(m, 'selective', P);
+      T.n++; T.private += a.correct; T.open += b.correct; T.selective += c.correct;
+      T.individual += a.votes.filter(v => v === m.truth).length / P.N;
+      T.splitPrivate += a.split; T.splitOpen += b.split; T.splitSelective += c.split;
+      if (c.split) { T.gapSelective += c.gap; T.confSelective += c.confidence; T.gapPrivate += a.gap; T.confPrivate += a.confidence; }
+      T.confOpen += b.confidence; T.flipsUp += (!a.correct && b.correct); T.flipsDown += (a.correct && !b.correct);
+    }
+    return T;
+  }
+
+  /* Exact long-run rates by enumeration (no sampling). Take the truth to be A; by symmetry this loses nothing.
+     A member's state is (kit, number of results that point the right way). */
+  const choose = (n, k) => { let c = 1; for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1); return c; };
+  function memberStates(P) {
+    const out = [];
+    for (const [pk, r] of [[P.pCareful, P.rCareful], [1 - P.pCareful, P.rRough]]) { if (pk === 0) continue;
+      for (let k = 0; k <= P.clues; k++) out.push({ p: pk * choose(P.clues, k) * r ** k * (1 - r) ** (P.clues - k), l: (2 * k - P.clues) * Math.log(r / (1 - r)) }); }
+    return out;
+  }
+  /* Probability that a majority of N independent voters is right when each is right with probability p
+     (Condorcet's jury theorem, in its finite form). */
+  function majority(p, N) { let t = 0; for (let k = Math.floor(N / 2) + 1; k <= N; k++) t += choose(N, k) * p ** k * (1 - p) ** (N - k); return t; }
+  function exactRates(P) {
+    P = params(P); const S = memberStates(P);
+    const individual = AIF.sum(S.map(x => x.p * (x.l > TIE ? 1 : x.l < -TIE ? 0 : 0.5)));
+    let open = 0;
+    (function rec(i, p, l) { if (i === P.N) { open += p * (l > TIE ? 1 : l < -TIE ? 0 : 0.5); return; } for (const x of S) rec(i + 1, p * x.p, l + x.l); })(0, 1, 0);
+    return { individual, private: majority(individual, P.N), open };
+  }
+
+  /* Index of the next meeting at or after `from` that satisfies a test on its three outcomes. */
+  function find(P, from, test, limit = 4000) {
+    for (let k = from; k < from + limit; k++) { const m = meeting(k, P); if (test(outcome(m, 'private', P), outcome(m, 'open', P), outcome(m, 'selective', P), m)) return k; }
+    return -1;
+  }
+
+  /* ── Words. The sentences on the stage and in the side panel are built here, from the numbers above and from
+     nothing else, so that they can be tested. Percentages are a belief rounded to a whole number; anything above
+     99.5% is given as "more than 99%". DEAF is a setting for the wording only: under selective listening, a report
+     from the other side that is heard with a weight below it is described as "not listening". */
+  const WELLS = ['A', 'B'], DEAF = 0.2;
+  function stance(q) {
+    const even = Math.abs(q[0] - q[1]) < TIE, side = even ? -1 : (q[0] > q[1] ? 0 : 1), p = Math.max(q[0], q[1]), over = p > 0.995, pct = over ? 99 : Math.round(p * 100);
+    const sure = over ? 'more than 99%' : pct + '%', well = even ? '' : WELLS[side];
+    return { even, side, well, p, over, pct, sure, short: even ? 'even' : (over ? '>99' : pct) + '% ' + well, long: even ? 'undecided' : sure + ' for ' + well };
+  }
+  const sameStance = (a, b) => a.even === b.even && a.side === b.side && a.pct === b.pct && a.over === b.over;
+  /* What a speaker says: its private belief, in two short sentences. */
+  function utter(q) { const s = stance(q); return s.even ? ['I cannot tell which well it is.', 'I am undecided.'] : ['I think it is well ' + s.well + '.', 'I am ' + s.sure + ' sure.']; }
+  /* What one listener does with one report. `step` is one entry of talk().steps. */
+  function react(step, selective) {
+    const b = stance(step.before), a = stance(step.after), r = stance(step.report), barely = sameStance(a, b);
+    const kind = selective && !step.agrees ? (step.w < DEAF ? 'deaf' : 'half') : 'heard';
+    const tag = kind === 'deaf' ? 'Not listening' : kind === 'half' ? 'Half listening' : barely ? 'Barely moved' : a.even ? 'Now undecided' : 'Now ' + (a.over ? '>99%' : a.pct + '%') + ' for ' + a.well;
+    const heard = 'Member ' + (step.listener + 1) + ' heard member ' + (step.speaker + 1) + ' say ' + (r.even ? 'it is undecided' : r.well + ', ' + r.sure + ' sure') + '.';
+    const only = kind === 'deaf' ? ' only' : '';
+    const move = barely ? (a.even ? 'stays undecided' : 'stays at ' + a.long) : 'moved' + only + ' from ' + (b.side === a.side && !a.even ? b.sure : b.long) + ' to ' + a.long;
+    const second = kind === 'heard' ? 'It ' + move + '.' : 'It ' + (kind === 'deaf' ? 'was not listening' : 'only half listened') + ' (weight ' + step.w.toFixed(2) + '), and ' + move + '.';
+    return { kind, barely, tag, line: heard + ' ' + second };
+  }
+  /* One meeting as a script of turns: who speaks, what is said, and what each listener does with it. */
+  function script(m, mode, P) {
+    const o = outcome(m, mode, P), turns = [];
+    for (const s of o.steps) {
+      if (!turns[s.turn]) { const r = stance(s.report); turns[s.turn] = { turn: s.turn, speaker: s.speaker, report: s.report, say: utter(s.report), lead: 'Member ' + (s.speaker + 1) + ' said: ' + (r.even ? 'undecided' : 'well ' + r.well + ', ' + r.sure + ' sure') + '.', listeners: [] }; }
+      turns[s.turn].listeners.push(Object.assign({}, s, react(s, mode === 'selective')));
+    }
+    return { mode, outcome: o, turns, thoughts: m.members.map(x => stance(x.q).short),
+      vote: ['Vote: ' + o.forA + ' for A, ' + o.forB + ' for B.', 'The committee picks well ' + WELLS[o.decision] + '.'],
+      verdict: ['Well ' + WELLS[m.truth] + ' is the clean one.', 'The committee was ' + (o.correct ? 'right' : 'wrong') + '.'] };
+  }
+
+  return { DEFAULTS, PRESETS, params, likelihood, logOdds, fromLogOdds, privateBelief, meeting, hear, weight, talk, pooledExact, decide, camps, outcome, reshare, tally, majority, exactRates, memberStates, find, stance, utter, react, script, DEAF, rng: AIF.rng, AIF };
+})();
+if (typeof window !== 'undefined') window.COMMITTEE = COMMITTEE;
+if (typeof module !== 'undefined') module.exports = COMMITTEE;
+</script>
+<script>
+/* VIEW: drawing, controls, the frame loop. Every number and every sentence shown comes from COMMITTEE (the model block). */
+(function () {
+  'use strict';
+  const M = window.COMMITTEE, $ = id => document.getElementById(id);
+  const cv = $('view'), ctx = cv.getContext('2d'), stageEl = $('stage');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { blue: '#8fc0ea', gold: '#e6c66a', acc: '#f08a68', green: '#8fd3b4', ink: '#f1eee9', paper: '#f7f2e7', dark: '#16191d', grey: '#9aa0a6' };
+  const SANS = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+  const MONO = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace';
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, u) => a + (b - a) * u;
+  const ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const num = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace('-', '−');
+  const WELL = ['A', 'B'], short = q => M.stance(q).short;
+  const put = (id, s) => { const e = $(id); if (e.textContent !== s) e.textContent = s; };
+  const dr = M.rng(9091);                       // decoration only (wood grain)
+  const rr = (a, b) => a + (b - a) * dr();
+
+  /* ── state ── */
+  let P = M.params(), preset = 'mixed', share = true, selective = false, follow = 0;
+  let k = 0, nextSeq = 0, picked = false, counted = false, m = null, out = null, SC = null, cur = null, snaps = [];
+  let T = M.tally(P, 0), X = M.exactRates(P), LONG = null, longJob = 0;
+  let t = 0, stopAt = null, phaseKey = '', playing = !reduce, visible = true, onScreen = true, wall = 0;
+  /* Times, in seconds. A turn: the bubble opens, the words cross the table, each listener reacts, then a pause to read. */
+  const DUR = { deal: 2.4, quiet: 3.4, turn: 4.6, vote: 2.4, reveal: 4.8 };
+  const TU = { pop: 0.35, fly0: 0.9, fly1: 1.6, settle: 2.5 };
+  const modeName = () => !share ? 'private' : selective ? 'selective' : 'open';
+  const TT = () => { const tTalk = DUR.deal, tVote = tTalk + (share ? P.N * DUR.turn : DUR.quiet), tRev = tVote + DUR.vote; return { tTalk, tVote, tRev, tEnd: tRev + DUR.reveal }; };
+  function where(x) {
+    const tt = TT(); if (x >= tt.tRev) return { ph: 'reveal', u: x - tt.tRev }; if (x >= tt.tVote) return { ph: 'vote', u: x - tt.tVote };
+    if (x >= tt.tTalk) { if (!share) return { ph: 'quiet', u: x - tt.tTalk }; const a = Math.min(P.N - 1, Math.floor((x - tt.tTalk) / DUR.turn)); return { ph: 'talk', a, u: x - tt.tTalk - a * DUR.turn }; }
+    return { ph: 'deal', u: x };
+  }
+  /* The still pictures a visitor can step through: one per speaker, then the vote, then the result. */
+  function stills() {
+    const tt = TT(), s = [];
+    if (share) { s.push({ kind: 'deal', from: 0, t: tt.tTalk - 0.05 }); for (let a = 0; a < P.N; a++) s.push({ kind: 'turn', a, from: tt.tTalk + a * DUR.turn, t: tt.tTalk + a * DUR.turn + TU.settle }); }
+    else s.push({ kind: 'quiet', from: tt.tTalk - 1.2, t: tt.tTalk + 1.4 });
+    s.push({ kind: 'vote', from: tt.tVote, t: tt.tVote + 1.4 }); s.push({ kind: 'reveal', from: tt.tRev, t: tt.tRev + 1.2 }); return s;
+  }
+  const nextStill = () => { let now = stopAt != null ? stopAt : t; const w = where(now); if (w.ph === 'talk' && w.u >= TU.pop) now = Math.max(now, now - w.u + TU.settle);   // a speaker already heard counts as done
+    return stills().find(s => s.t > now + 0.02) || null; };
+
+  /* ── geometry: two designs, one for a wide stage and one for a narrow one; everything is drawn in design units ── */
+  let G = null, S = 1, back = null;
+  function geometry(w) {
+    const small = w < 560;
+    const g = small ? { small, dw: 358, dh: 344, hr: 19, yHead: 152, tabD: 34, bw: 60, bh: 14, fBub: 17.5, fTag: 12, fLab: 12.5, fBan: 15, fTh: 13, tagH: 36, cardW: 26, cardH: 34, pw: 24, disc: 6.4 }
+                    : { small, dw: 704, dh: 440, hr: 28, yHead: 206, tabD: 44, bw: 112, bh: 15, fBub: 20, fTag: 13, fLab: 13.5, fBan: 17, fTh: 14.5, tagH: 26, cardW: 34, cardH: 44, pw: 38, disc: 9 };
+    g.yTab = g.yHead + g.hr * 2.5; g.yFront = g.yTab + g.tabD; g.yBar = g.yFront + (small ? 22 : 24); g.yLab = g.yBar + g.bh + (small ? 17 : 19); g.yTag = g.yLab + (small ? 10 : 12);
+    g.xs = [0, 1, 2, 3, 4].map(i => g.dw * (0.1 + 0.2 * i)); g.gap = g.dw * 0.2; g.sw = g.hr * 1.55; g.ys = g.yHead + g.hr * 1.36;
+    return g;
+  }
+  const FIG = [
+    { skin: '#94664a', hair: '#14100e', style: 'short', top: '#3a4350' },
+    { skin: '#d2a888', hair: '#b9b4ab', style: 'bob', top: '#5c6b54' },
+    { skin: '#b98a66', hair: '#241812', style: 'bun', top: '#2f4468' },
+    { skin: '#c59570', hair: '#4e3020', style: 'short', top: '#8c6f3c' },
+    { skin: '#6b4836', hair: '#0f0d0c', style: 'crop', top: '#5a4354' }];
+  const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+  const mixc = (a, b, u) => { const p = hex(a), q = hex(b); return 'rgb(' + p.map((v, i) => Math.round(v + (q[i] - v) * u)).join(',') + ')'; };
+  function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
+  function fit(g, txt, weight, size, fam, maxW) { let s = size; g.font = weight + ' ' + s + 'px ' + fam; while (s > 8 && g.measureText(txt).width > maxW) { s -= 0.5; g.font = weight + ' ' + s + 'px ' + fam; } return s; }
+
+  /* ── the static layer: the wall and the table, drawn once per layout ── */
+  function buildStatic() {
+    back = document.createElement('canvas'); back.width = cv.width; back.height = cv.height; const g = back.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0);
+    const W = G.dw, H = G.dh;
+    let gr = g.createLinearGradient(0, 0, 0, G.yTab); gr.addColorStop(0, '#222a2b'); gr.addColorStop(1, '#2c3534'); g.fillStyle = gr; g.fillRect(0, 0, W, G.yTab + 2);
+    gr = g.createRadialGradient(W / 2, G.yHead - G.hr, 10, W / 2, G.yHead, W * 0.62); gr.addColorStop(0, 'rgba(236,226,200,.13)'); gr.addColorStop(1, 'rgba(236,226,200,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, G.yTab);
+    g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 1; for (let n = 1; n < 5; n++) { const x = Math.round(W * 0.2 * n) + 0.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, G.yTab); g.stroke(); }
+    gr = g.createLinearGradient(0, 0, 0, G.yTab); gr.addColorStop(0, 'rgba(0,0,0,.3)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, G.yTab);
+    // the instrument strip under the table edge
+    g.fillStyle = '#0e1013'; g.fillRect(0, G.yFront, W, H - G.yFront);
+    // the table top
+    gr = g.createLinearGradient(0, G.yTab, 0, G.yFront); gr.addColorStop(0, '#4a3020'); gr.addColorStop(1, '#6b472c'); g.fillStyle = gr; g.fillRect(0, G.yTab, W, G.tabD);
+    g.save(); g.beginPath(); g.rect(0, G.yTab, W, G.tabD); g.clip();
+    for (let n = 0; n < 70; n++) { const y = rr(G.yTab, G.yFront), x0 = rr(-40, W), len = rr(40, 220); g.strokeStyle = dr() < 0.5 ? 'rgba(30,16,8,' + rr(0.08, 0.22) + ')' : 'rgba(226,176,120,' + rr(0.04, 0.1) + ')'; g.lineWidth = rr(0.5, 1.4); g.beginPath(); g.moveTo(x0, y); g.bezierCurveTo(x0 + len * 0.3, y + rr(-1.5, 1.5), x0 + len * 0.7, y + rr(-1.5, 1.5), x0 + len, y); g.stroke(); }
+    gr = g.createLinearGradient(0, G.yTab, 0, G.yTab + 10); gr.addColorStop(0, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, G.yTab, W, 10);
+    g.restore();
+    g.fillStyle = '#2a1a10'; g.fillRect(0, G.yFront, W, G.small ? 5 : 7); g.fillStyle = 'rgba(255,226,180,.3)'; g.fillRect(0, G.yFront - 1, W, 1);
+  }
+  function layout() {
+    const r = stageEl.getBoundingClientRect(), cssW = Math.max(280, Math.round(r.width)); G = geometry(cssW);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssW * G.dh / G.dw * dpr); S = cv.width / G.dw; buildStatic();
+  }
+
+  /* ── one seated member, seen from the front ── */
+  function figure(i, o) {                           // o: { talk 0..1, look: 'down' | 'ahead' | -1 | 1, raise 0..1 }
+    const F = FIG[i], g = ctx, x = G.xs[i], hr = G.hr, y = G.yHead, rx = hr * 0.86, sw = G.sw, ys = G.ys;
+    // shoulders
+    let gr = g.createLinearGradient(0, ys, 0, G.yTab); gr.addColorStop(0, mixc(F.top, '#fff1dc', 0.16)); gr.addColorStop(1, mixc(F.top, '#06080b', 0.35)); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x - sw, G.yTab + 1); g.bezierCurveTo(x - sw, ys + hr * 0.25, x - sw * 0.8, ys, x - sw * 0.36, ys); g.lineTo(x + sw * 0.36, ys); g.bezierCurveTo(x + sw * 0.8, ys, x + sw, ys + hr * 0.25, x + sw, G.yTab + 1); g.closePath(); g.fill();
+    // neck and collar
+    g.fillStyle = mixc(F.skin, '#120c08', 0.34); g.beginPath(); g.moveTo(x - hr * 0.3, y + hr * 0.6); g.lineTo(x + hr * 0.3, y + hr * 0.6); g.lineTo(x + hr * 0.34, ys + hr * 0.1); g.quadraticCurveTo(x, ys + hr * 0.42, x - hr * 0.34, ys + hr * 0.1); g.closePath(); g.fill();
+    // hair behind the head
+    const hairCol = F.style === 'crop' ? mixc(F.skin, F.hair, 0.7) : F.hair;
+    if (F.style === 'bob') { g.fillStyle = hairCol; g.beginPath(); g.ellipse(x, y + hr * 0.12, rx * 1.2, hr * 1.14, 0, 0, 6.2832); g.fill(); }
+    if (F.style === 'bun') { g.fillStyle = hairCol; g.beginPath(); g.arc(x, y - hr * 1.08, hr * 0.38, 0, 6.2832); g.fill(); }
+    // ears, head
+    g.fillStyle = mixc(F.skin, '#120c08', 0.2); for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(x + sd * rx * 0.98, y + hr * 0.08, hr * 0.13, hr * 0.2, 0, 0, 6.2832); g.fill(); }
+    gr = g.createRadialGradient(x - rx * 0.3, y - hr * 0.4, hr * 0.1, x, y, hr * 1.25); gr.addColorStop(0, mixc(F.skin, '#fff1dc', 0.22)); gr.addColorStop(1, mixc(F.skin, '#120c08', 0.24)); g.fillStyle = gr;
+    g.beginPath(); g.ellipse(x, y, rx, hr, 0, 0, 6.2832); g.fill();
+    g.save(); g.beginPath(); g.ellipse(x, y, rx, hr, 0, 0, 6.2832); g.clip(); g.fillStyle = hairCol; g.globalAlpha = F.style === 'crop' ? 0.85 : 1;
+    g.beginPath(); g.ellipse(x, y - hr * (F.style === 'crop' ? 0.98 : 0.86), rx * 1.25, hr * (F.style === 'crop' ? 0.5 : 0.62), 0, 0, 6.2832); g.fill(); g.restore();
+    // eyes
+    const ex = hr * 0.34, ey = y + hr * 0.1, dark = '#1a1310';
+    if (o.look === 'down') { g.strokeStyle = dark; g.lineWidth = Math.max(1.2, hr * 0.07); g.lineCap = 'round'; for (const sd of [-1, 1]) { g.beginPath(); g.arc(x + sd * ex, ey - hr * 0.02, hr * 0.11, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); } g.lineCap = 'butt'; }
+    else { const gx = typeof o.look === 'number' ? o.look * hr * 0.06 : 0; for (const sd of [-1, 1]) { g.fillStyle = '#f4efe6'; g.beginPath(); g.ellipse(x + sd * ex, ey, hr * 0.13, hr * 0.1, 0, 0, 6.2832); g.fill(); g.fillStyle = dark; g.beginPath(); g.arc(x + sd * ex + gx, ey, hr * 0.075, 0, 6.2832); g.fill(); } }
+    // mouth
+    const my = y + hr * 0.55;
+    if (o.talk > 0.02) { const op = hr * (0.07 + 0.09 * (playing || stopAt != null ? Math.abs(Math.sin(wall * 9 + i)) : 0.7)) * o.talk; g.fillStyle = '#3a1512'; g.beginPath(); g.ellipse(x, my, hr * 0.17, op + hr * 0.03, 0, 0, 6.2832); g.fill(); }
+    else { g.strokeStyle = mixc(F.skin, '#120c08', 0.6); g.lineWidth = Math.max(1.1, hr * 0.06); g.lineCap = 'round'; g.beginPath(); g.moveTo(x - hr * 0.17, my); g.quadraticCurveTo(x, my + hr * 0.06, x + hr * 0.17, my); g.stroke(); g.lineCap = 'butt'; }
+    // hands: both rest on the table unless the right one holds up a card
+    const hand = (hx, hy) => { g.fillStyle = mixc(F.skin, '#120c08', 0.12); g.beginPath(); g.ellipse(hx, hy, hr * 0.27, hr * 0.19, 0, 0, 6.2832); g.fill(); };
+    hand(x - G.pw - hr * 0.2, G.yTab + G.tabD * 0.3);
+    if (o.raise > 0.03) { const cy = cardY(o.raise) + G.cardH / 2, hx = x + hr * 0.62, sx = x + sw * 0.82, sy = ys + hr * 0.5, exx = x + hr * 1.22, eyy = lerp(sy, y + hr * 0.2, o.raise);
+      g.strokeStyle = mixc(F.top, '#06080b', 0.12); g.lineWidth = hr * 0.42; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(sx, sy); g.lineTo(exx, eyy); g.lineTo(hx, cy + 2); g.stroke(); g.lineCap = 'butt'; hand(hx, cy + 1); }
+    else hand(x + G.pw + hr * 0.2, G.yTab + G.tabD * 0.3);
+  }
+  const cardY = v => lerp(G.yHead - G.hr * 0.4, G.yHead - G.hr - 8 - G.cardH, ease(v));       // top edge of a raised card
+
+  function paper(i, alpha) {
+    const g = ctx, x = G.xs[i], y0 = G.yTab + G.tabD * 0.22, y1 = G.yTab + G.tabD * 0.84, mem = m.members[i], n = mem.clues.length, pw = G.pw;
+    g.globalAlpha = alpha * 0.35; g.fillStyle = '#000'; g.beginPath(); g.moveTo(x - pw * 0.92 + 2, y0 + 3); g.lineTo(x + pw * 0.92 + 2, y0 + 3); g.lineTo(x + pw + 2, y1 + 3); g.lineTo(x - pw + 2, y1 + 3); g.fill();
+    g.globalAlpha = alpha; const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#ddd5c4'); gr.addColorStop(1, '#f6f1e4'); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x - pw * 0.92, y0); g.lineTo(x + pw * 0.92, y0); g.lineTo(x + pw, y1); g.lineTo(x - pw, y1); g.closePath(); g.fill();
+    if (mem.careful) { g.strokeStyle = '#c79a2e'; g.lineWidth = G.small ? 2 : 2.5; g.stroke(); }
+    const r = G.disc, cy = (y0 + y1) / 2 + 0.5;
+    for (let e = 0; e < n; e++) { const cx = x + (n === 1 ? 0 : lerp(-1, 1, e / (n - 1)) * (pw - r - (G.small ? 4 : 7)));
+      g.fillStyle = '#2f7a5c'; g.beginPath(); g.ellipse(cx, cy, r, r * 0.86, 0, 0, 6.2832); g.fill();
+      g.fillStyle = '#f6f1e4'; g.font = '700 ' + (r * 1.3) + 'px ' + SANS; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(WELL[mem.clues[e]], cx, cy + r * 0.08); }
+    g.globalAlpha = 1;
+  }
+  function plate(i, hot) {
+    const g = ctx, x = G.xs[i], w = G.small ? 20 : 26, h = G.small ? 17 : 20, y = G.yFront - h * 0.45;
+    g.fillStyle = hot ? C.gold : '#d9d2c2'; g.fillRect(x - w / 2, y, w, h); g.fillStyle = '#16191d'; g.font = '700 ' + (G.small ? 12.5 : 14) + 'px ' + SANS; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), x, y + h / 2 + 0.5);
+  }
+  /* the belief bar: sure of A at the left end, sure of B at the right end */
+  function bar(i, pA, ghost, flash, label) {
+    const g = ctx, x = G.xs[i], bw = G.bw, bh = G.bh, y = G.yBar, x0 = x - bw / 2, pos = p => x0 + (1 - p) * bw;
+    g.fillStyle = 'rgba(241,238,233,.16)'; g.fillRect(x0, y, bw, bh);
+    g.fillStyle = C.blue; const a = Math.min(x, pos(pA)), b = Math.max(x, pos(pA)); g.fillRect(a, y, Math.max(1, b - a), bh);
+    g.fillStyle = 'rgba(241,238,233,.75)'; g.fillRect(x - 0.5, y - 3, 1, bh + 6);
+    g.fillStyle = 'rgba(241,238,233,.8)'; g.font = '700 ' + (G.small ? 10 : 11) + 'px ' + SANS; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('A', x0 + 3, y + bh / 2 + 0.5); g.textAlign = 'right'; g.fillText('B', x0 + bw - 3, y + bh / 2 + 0.5);
+    if (ghost != null) { g.strokeStyle = 'rgba(241,238,233,.85)'; g.lineWidth = 1.5; g.beginPath(); g.arc(pos(ghost), y + bh / 2, bh * 0.4, 0, 6.2832); g.stroke(); }
+    if (flash > 0.01) { g.strokeStyle = 'rgba(143,192,234,' + 0.9 * flash + ')'; g.lineWidth = 2; g.strokeRect(x0 - 3, y - 3, bw + 6, bh + 6); }
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(pos(pA), y + bh / 2, bh * 0.5, 0, 6.2832); g.fill(); g.strokeStyle = '#2c5d8a'; g.lineWidth = 1.5; g.stroke();
+    if (label) { g.fillStyle = C.ink; g.font = '600 ' + G.fLab + 'px ' + MONO; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(label, x, G.yLab); }
+  }
+  function tag(i, text, kind, alpha) {
+    if (alpha <= 0.01) return; const g = ctx, x = G.xs[i], w = G.gap - (G.small ? 5 : 22), h = G.tagH, y = G.yTag;
+    let lines = [text];
+    if (G.small) { const f = text.indexOf(' for '); const cut = f > 0 ? f : text.indexOf(' '); lines = cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text]; }
+    const col = kind === 'deaf' ? C.grey : kind === 'speak' ? C.gold : kind === 'still' || kind === 'half' ? '#c9cdd2' : C.blue;
+    g.globalAlpha = alpha; g.fillStyle = kind === 'moved' ? 'rgba(143,192,234,.16)' : kind === 'speak' ? 'rgba(230,198,106,.13)' : 'rgba(241,238,233,.07)'; rrect(g, x - w / 2, y, w, h, 5); g.fill();
+    g.strokeStyle = col; g.lineWidth = 1.2; if (kind === 'deaf') g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]);
+    let fs = G.fTag; for (const l of lines) fs = Math.min(fs, fit(g, l, '600', G.fTag, SANS, w - 6)); g.font = '600 ' + fs + 'px ' + SANS;
+    g.fillStyle = kind === 'deaf' ? '#b5bac0' : kind === 'speak' ? C.gold : C.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((l, n) => g.fillText(l, x, y + h / 2 + (n - (lines.length - 1) / 2) * (fs + 2.5) + 0.5)); g.globalAlpha = 1;
+  }
+  /* the mark beside a listener's head: an ear that is taking the words in, or one that is not */
+  const earAt = (i, j) => { const sd = j < i ? -1 : 1, r = G.small ? 7.5 : 9.5; return [G.xs[i] + sd * (G.hr * 0.86 + r + (G.small ? 3 : 5)), G.yHead - G.hr * 0.05, r, sd]; };
+  function earMark(i, j, kind, alpha) {
+    if (alpha <= 0.01) return; const g = ctx, [x, y, r] = earAt(i, j), deaf = kind === 'deaf', col = deaf ? '#a7acb2' : kind === 'half' ? '#c2ccd6' : C.blue;
+    g.globalAlpha = alpha; g.fillStyle = 'rgba(14,16,19,.86)'; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); g.strokeStyle = col; g.lineWidth = 1.3; g.stroke();
+    g.lineWidth = Math.max(1.4, r * 0.2); g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r * 0.12, y + r * 0.52); g.bezierCurveTo(x - r * 0.75, y + r * 0.2, x - r * 0.6, y - r * 0.62, x + r * 0.02, y - r * 0.58); g.bezierCurveTo(x + r * 0.62, y - r * 0.55, x + r * 0.55, y + r * 0.12, x + r * 0.12, y + r * 0.2); g.stroke();
+    if (deaf) { g.strokeStyle = C.acc; g.lineWidth = Math.max(1.8, r * 0.24); g.beginPath(); g.moveTo(x - r * 0.72, y + r * 0.72); g.lineTo(x + r * 0.72, y - r * 0.72); g.stroke(); }
+    g.lineCap = 'butt'; g.globalAlpha = 1;
+  }
+  /* the words crossing the table: a dotted path from the speaker to each listener's ear, and a dot that travels along it */
+  function sound(j, i, kind, f, alpha) {
+    if (alpha <= 0.01 || f <= 0) return; const g = ctx, e = earAt(i, j), sd = i < j ? -1 : 1, dist = Math.abs(i - j), hr = G.hr;
+    const p0 = [G.xs[j] + sd * hr * 0.95, G.yHead + hr * 0.3], p1 = [e[0] - e[3] * e[2] * 0.2, e[1]], t1 = 1 / dist, lift = dist === 1 ? hr * 1.1 : (hr + 8) / (2 * t1 * (1 - t1));
+    const c = [(p0[0] + p1[0]) / 2, G.yHead - lift], pt = u => [(1 - u) * (1 - u) * p0[0] + 2 * u * (1 - u) * c[0] + u * u * p1[0], (1 - u) * (1 - u) * p0[1] + 2 * u * (1 - u) * c[1] + u * u * p1[1]];
+    const deaf = kind === 'deaf', col = deaf ? '190,194,200' : '244,236,214';
+    g.strokeStyle = 'rgba(' + col + ',' + 0.55 * alpha + ')'; g.lineWidth = 1.4; g.setLineDash([2, 4]); g.beginPath(); const n = 24; for (let s = 0; s <= n; s++) { const u = s / n * f, q = pt(u); s ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); g.setLineDash([]);
+    if (f < 1) { const q = pt(f); g.fillStyle = 'rgba(' + col + ',' + alpha + ')'; g.beginPath(); g.arc(q[0], q[1], G.small ? 3.2 : 4, 0, 6.2832); g.fill(); }
+  }
+  function speech(j, lines, pop, alpha) {
+    if (alpha <= 0.01) return; const g = ctx, x = G.xs[j], fs = G.fBub, lh = fs * 1.28; g.font = '600 ' + fs + 'px ' + SANS;
+    const tw = Math.max.apply(null, lines.map(l => g.measureText(l).width)), w = tw + (G.small ? 26 : 34), h = lines.length * lh + (G.small ? 18 : 22), tipY = G.yHead - G.hr - 4, by = tipY - (G.small ? 13 : 16) - h;
+    const bx = clamp(x - w / 2, 6, G.dw - 6 - w), tx = clamp(x, bx + 20, bx + w - 20), k = 0.9 + 0.1 * ease(pop);
+    g.save(); g.globalAlpha = alpha * ease(pop * 1.4); g.translate(x, tipY); g.scale(k, k); g.translate(-x, -tipY);
+    g.fillStyle = 'rgba(0,0,0,.35)'; rrect(g, bx + 2, by + 4, w, h, 13); g.fill();
+    g.fillStyle = C.paper; rrect(g, bx, by, w, h, 13); g.fill(); g.beginPath(); g.moveTo(tx - 10, by + h - 1); g.lineTo(x, tipY); g.lineTo(tx + 10, by + h - 1); g.closePath(); g.fill();
+    g.fillStyle = '#14161a'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, n) => g.fillText(l, bx + w / 2, by + h / 2 + (n - (lines.length - 1) / 2) * lh + 1)); g.restore();
+  }
+  function thought(i, text, alpha) {
+    if (alpha <= 0.01) return; const g = ctx, x = G.xs[i], w = Math.min(G.gap - 8, G.small ? 64 : 92), h = G.small ? 28 : 34, cy = G.yHead - G.hr - (G.small ? 34 : 42);
+    g.globalAlpha = alpha; g.fillStyle = '#dfe6ec'; g.beginPath(); g.ellipse(x, cy, w / 2, h / 2, 0, 0, 6.2832); g.fill();
+    g.beginPath(); g.arc(x + w * 0.14, cy + h / 2 + 5, 3.6, 0, 6.2832); g.fill(); g.beginPath(); g.arc(x + w * 0.07, cy + h / 2 + 12, 2.3, 0, 6.2832); g.fill();
+    g.fillStyle = '#14161a'; g.font = '600 ' + G.fTh + 'px ' + MONO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, cy + 1); g.globalAlpha = 1;
+  }
+  function card(i, v, vote, state) {                // state: 0 before the result, 1 right, −1 wrong
+    if (v <= 0.03) return; const g = ctx, x = G.xs[i], w = G.cardW, h = G.cardH, y = cardY(v);
+    g.globalAlpha = ease(v * 1.5) * (state < 0 ? 0.6 : 1); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x - w / 2 + 2, y + 3, w, h);
+    g.fillStyle = C.paper; g.fillRect(x - w / 2, y, w, h); if (state > 0) { g.strokeStyle = '#2f9a6c'; g.lineWidth = 3; g.strokeRect(x - w / 2 + 1.5, y + 1.5, w - 3, h - 3); }
+    g.fillStyle = state > 0 ? '#1f6e4c' : '#14161a'; g.font = '700 ' + (h * 0.62) + 'px ' + SANS; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(WELL[vote], x, y + h / 2 + 1); g.globalAlpha = 1;
+  }
+  function banner(lines, cols, alpha) {
+    if (alpha <= 0.01) return; const g = ctx, fs = G.fBan, lh = fs * 1.36; g.globalAlpha = alpha; g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((l, n) => { const s = fit(g, l, '600', fs, SANS, G.dw - 20); g.font = '600 ' + s + 'px ' + SANS; g.fillStyle = cols[n]; g.fillText(l, G.dw / 2, (G.small ? 14 : 20) + n * lh); }); g.globalAlpha = 1;
+  }
+
+  /* what the picture shows at time x; everything is a function of the model and of x, so a paused frame is exact */
+  function sceneAt(x) {
+    const w = where(x), N = P.N, priv = m.members.map(mm => mm.q), s = { w, bel: [], label: [], ghost: [], flash: [], tags: [], look: [], talk: [], raise: [], spk: -1 };
+    for (let i = 0; i < N; i++) { s.bel[i] = priv[i][0]; s.label[i] = short(priv[i]); s.ghost[i] = null; s.flash[i] = 0; s.tags[i] = null; s.look[i] = 'down'; s.talk[i] = 0; s.raise[i] = 0; }
+    if (w.ph === 'deal') for (let i = 0; i < N; i++) { s.bel[i] = lerp(0.5, priv[i][0], ease((w.u - 0.7) / 0.8)); s.label[i] = w.u > 1.3 ? short(priv[i]) : ''; }
+    if (w.ph === 'talk') { const Tn = SC.turns[w.a], j = Tn.speaker, r = clamp((w.u - TU.fly1) / 0.6, 0, 1); s.spk = j; s.turn = Tn; s.look[j] = 'ahead'; s.talk[j] = clamp(w.u / 0.2, 0, 1) * clamp((DUR.turn - 0.25 - w.u) / 0.2, 0, 1);
+      for (let i = 0; i < N; i++) { const base = w.a > 0 ? snaps[w.a - 1][i] : priv[i]; s.bel[i] = base[0]; s.label[i] = short(base); }
+      s.tags[j] = { text: 'Speaking', kind: 'speak', a: clamp(w.u / 0.3, 0, 1) };
+      for (const l of Tn.listeners) { const i = l.listener; s.bel[i] = lerp(l.before[0], l.after[0], ease(r)); s.label[i] = short(r > 0.5 ? l.after : l.before);
+        if (!l.barely && w.u >= TU.fly1) { s.ghost[i] = l.before[0]; s.flash[i] = clamp((w.u - TU.fly1) / 0.15, 0, 1) * clamp(1 - (w.u - TU.fly1 - 0.5) / 0.8, 0, 1); }
+        s.look[i] = l.kind === 'deaf' ? 'down' : (j < i ? -1 : 1);
+        s.tags[i] = { text: l.tag, kind: l.kind === 'deaf' ? 'deaf' : l.kind === 'half' ? 'half' : l.barely ? 'still' : 'moved', a: clamp((w.u - TU.fly1 - 0.25) / 0.3, 0, 1) }; } }
+    if (w.ph === 'quiet') for (let i = 0; i < N; i++) s.tags[i] = { text: 'Heard nothing', kind: 'still', a: clamp((w.u - 0.3) / 0.4, 0, 1) * clamp((DUR.quiet - w.u) / 0.3, 0, 1) };
+    if (w.ph === 'vote' || w.ph === 'reveal') for (let i = 0; i < N; i++) { s.bel[i] = cur.beliefs[i][0]; s.label[i] = short(cur.beliefs[i]); s.look[i] = 'ahead'; s.raise[i] = w.ph === 'reveal' ? 1 : clamp((w.u - 0.12 * i) / 0.55, 0, 1); }
+    return s;
+  }
+  function draw() {
+    const g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(back, 0, 0); g.setTransform(S, 0, 0, S, 0, 0);
+    const s = sceneAt(t), w = s.w, N = P.N, tt = TT();
+    const fadeEnd = w.ph === 'talk' ? clamp((DUR.turn - w.u) / 0.3, 0, 1) : 1;
+    if (w.ph === 'talk') { const f = clamp((w.u - TU.fly0) / (TU.fly1 - TU.fly0), 0, 1); for (const l of s.turn.listeners) sound(s.spk, l.listener, l.kind, f, fadeEnd * (f < 1 ? 1 : 0.45)); }
+    for (let i = 0; i < N; i++) figure(i, { talk: s.talk[i], look: s.look[i], raise: s.raise[i] });
+    if (w.ph === 'talk') for (const l of s.turn.listeners) earMark(l.listener, s.spk, l.kind, clamp((w.u - TU.fly1 + 0.1) / 0.25, 0, 1) * fadeEnd);
+    const dealA = w.ph === 'deal' ? clamp(w.u / 0.5, 0, 1) : 1;
+    for (let i = 0; i < N; i++) { paper(i, dealA); plate(i, i === s.spk); bar(i, s.bel[i], s.ghost[i], s.flash[i], s.label[i]); if (s.tags[i]) tag(i, s.tags[i].text, s.tags[i].kind, s.tags[i].a * fadeEnd); }
+    if (!share) { const a = t < tt.tTalk ? clamp((t - (tt.tTalk - 1.2)) / 0.4, 0, 1) : clamp((tt.tVote - t) / 0.3, 0, 1); for (let i = 0; i < N; i++) thought(i, SC.thoughts[i], a); }
+    if (w.ph === 'vote' || w.ph === 'reveal') { const rev = w.ph === 'reveal';
+      for (let i = 0; i < N; i++) card(i, s.raise[i], cur.votes[i], rev ? (cur.votes[i] === m.truth ? 1 : -1) : 0);
+      const lines = G.small ? SC.vote.slice() : [SC.vote.join(' ')], cols = lines.map(() => C.ink), a = clamp((w.u - (rev ? -1 : 0.9)) / 0.4, 0, 1);
+      if (rev) { const v = G.small ? SC.verdict : [SC.verdict.join(' ')]; for (const l of v) { lines.push(l); cols.push(cur.correct ? C.green : C.acc); } }
+      banner(lines, cols, a); }
+    if (w.ph !== 'vote' && w.ph !== 'reveal') { g.fillStyle = 'rgba(241,238,233,.62)'; g.font = '600 ' + (G.small ? 11 : 12) + 'px ' + SANS; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillText(('Meeting ' + (k + 1) + (w.ph === 'talk' ? '  ·  speaker ' + (w.a + 1) + ' of ' + N : !share ? '  ·  no talking' : '')).toUpperCase(), G.small ? 10 : 14, G.small ? 18 : 24); }
+    if (w.ph === 'talk') speech(s.spk, s.turn.say, clamp(w.u / TU.pop, 0, 1), fadeEnd);
+  }
+
+  /* ── the meeting on the stage ── */
+  function compute() {
+    out = { private: M.script(m, 'private', P), open: M.script(m, 'open', P), selective: M.script(m, 'selective', P) }; SC = out[modeName()]; cur = SC.outcome;
+    snaps = []; const Q = m.members.map(x => x.q); for (const Tn of SC.turns) { for (const l of Tn.listeners) Q[l.listener] = l.after; snaps.push(Q.slice()); }
+  }
+  function startMeeting(index, isPicked) {
+    k = index; picked = !!isPicked; counted = false; m = M.meeting(k, P); compute(); t = 0; stopAt = null; phaseKey = '';
+    $('truth').textContent = 'well ' + WELL[m.truth] + ' is the clean one'; onPhase(true);
+  }
+  const nextMeeting = () => startMeeting(nextSeq++, false);
+  function count() { if (counted || picked) return; counted = true; T = M.tally(P, 1, k, T); renderTally(); }
+  function keyNow() { const w = where(t); return w.ph === 'talk' ? 'talk' + w.a + (w.u >= TU.fly1 ? 'b' : 'a') : w.ph === 'quiet' || (!share && w.ph === 'deal' && t >= TT().tTalk - 1.2) ? 'quiet' : w.ph; }
+  const doneTurn = () => phaseKey.startsWith('talk') ? +phaseKey[4] - (phaseKey.endsWith('b') ? 0 : 1) : phaseKey === 'vote' || phaseKey === 'reveal' ? P.N - 1 : -1;
+
+  /* ── words and read-outs ── */
+  const cap = s => put('cap', s);
+  const numWord = n => ['No', 'One', 'Two', 'Three', 'Four', 'Five'][n] || String(n), plural = (n, a, b) => n === 1 ? a : b;
+  function turnSummary(Tn) {
+    const moved = Tn.listeners.filter(l => !l.barely && l.kind !== 'deaf').length, deaf = Tn.listeners.filter(l => l.kind === 'deaf').length, n = Tn.listeners.length;
+    let s = moved === n ? 'All ' + n + ' listeners moved.' : moved === 0 ? 'None of the ' + n + ' listeners moved.' : numWord(moved) + ' of the ' + n + ' listeners moved.';
+    if (deaf) s += ' ' + numWord(deaf) + ' on the other side ' + plural(deaf, 'was', 'were') + ' not listening, and ' + plural(deaf, 'its bar', 'their bars') + ' hardly moved.';
+    return s;
+  }
+  function renderWho() {
+    const el = $('who'), det = el.querySelector('details'), wasOpen = det && det.open; let h = '';
+    const block = Tn => '<p class="lead">' + Tn.lead + '</p><ul>' + Tn.listeners.map(l => '<li class="' + l.kind + '">' + l.line + '</li>').join('') + '</ul>';
+    if (!share) h = '<p>Sharing is off. Nobody speaks, so nobody moves anybody. Each member votes on what its own papers say.</p>';
+    else { const done = doneTurn();
+      if (done < 0) h = '<p>Nobody has spoken yet in this meeting.</p>';
+      else { h = block(SC.turns[done]); if (done > 0) { h += '<details' + (wasOpen ? ' open' : '') + '><summary>Earlier speakers in this meeting</summary>'; for (let a = done - 1; a >= 0; a--) h += block(SC.turns[a]); h += '</details>'; } } }
+    if (el.innerHTML !== h) el.innerHTML = h;
+  }
+  function renderTally() {
+    const rows = [['tPriv', 'private', X.private], ['tOpen', 'open', X.open], ['tSel', 'selective', LONG ? LONG.selective / LONG.n : null]];
+    for (const [id, key, ref] of rows) { const el = $(id), r = T.n ? T[key] / T.n : 0; el.children[1].textContent = T.n ? Math.round(r * 100) + '%  ' + T[key] + ' of ' + T.n : 'none yet';
+      el.children[2].children[0].style.width = (r * 100) + '%'; const u = el.children[2].children[1]; u.style.display = ref == null ? 'none' : ''; if (ref != null) u.style.left = (ref * 100) + '%'; el.className = key === modeName() ? 'cur' : ''; }
+    put('tallyKey', 'Black marks show the long-run rate for these settings: ' + num(X.private * 100, 1) + '% without sharing and ' + num(X.open * 100, 1) + '% with it, both worked out exactly' + (LONG ? '; ' + num(LONG.selective / LONG.n * 100, 1) + '% for the third, from ' + LONG.n.toLocaleString('en-GB') + ' further meetings.' : '.') + ' One member alone: ' + num(X.individual * 100, 1) + '%.');
+  }
+  function renderLedger() {
+    const x = m.members[follow], n = x.clues.length;
+    $('ledKit').innerHTML = 'Member ' + (follow + 1) + ' holds a <b>' + (x.careful ? 'careful' : P.pCareful === 0 ? 'standard' : 'rough') + '</b> kit, right <b>' + Math.round(x.r * 100) + '</b> times in 100. Its ' + (n === 1 ? 'result points' : n + ' results point') + ' to: <b>' + x.clues.map(o => WELL[o]).join(' ') + '</b>.';
+    $('ledPriv').innerHTML = 'Belief from its own papers: <b>' + short(x.q) + '</b> (log odds for A <b>' + num(M.logOdds(x.q), 3) + '</b>).';
+    const body = $('ledRows'); let h = '';
+    if (!share) h = '<tr class="wait"><td colspan="5" style="white-space:normal">Sharing is off. Nobody reports, so this member votes on its own papers.</td></tr>';
+    else { const done = doneTurn(); for (const s of cur.steps) if (s.listener === follow) h += '<tr' + (s.turn > done ? ' class="wait"' : '') + '><td>' + (s.speaker + 1) + '</td><td>' + short(s.report) + '</td><td>' + num(s.d, 2) + '</td><td class="w">' + num(s.w, 2) + '</td><td>' + short(s.after) + '</td></tr>'; }
+    if (body.innerHTML !== h) body.innerHTML = h;
+    const ex = M.pooledExact(m); $('ledEnd').innerHTML = 'Bayes’ rule on all ' + (n * P.N) + ' results at once gives <b>' + short(ex) + '</b>. After ' + (share ? (selective ? 'selective listening' : 'open sharing') : 'no sharing') + ' this member holds <b>' + short(cur.beliefs[follow]) + '</b> and votes <b>' + WELL[cur.votes[follow]] + '</b>.';
+  }
+  function renderMaths() {
+    const x = m.members[follow], n = x.clues.length, nA = x.clues.filter(o => o === 0).length, nB = n - nA, lo = M.logOdds(x.q), c = Math.log(x.r / (1 - x.r)), O = out.open.outcome, Se = out.selective.outcome;
+    put('e1', 'member ' + (follow + 1) + ': r = ' + num(x.r, 2) + '; results ' + x.clues.map(o => WELL[o]).join(' ') + '; n_A − n_B = ' + num(nA - nB, 0) + '; ln odds = ' + num(nA - nB, 0) + ' × ln(' + num(x.r, 2) + '/' + num(1 - x.r, 2) + ') = ' + num(nA - nB, 0) + ' × ' + num(c, 3) + ' = ' + num(lo, 3) + '; q(A) = ' + num(x.q[0], 3));
+    const st = (share ? cur : O).steps.filter(s => s.listener === follow), Qf = (share ? cur : O).beliefs[follow], ex = M.pooledExact(m);
+    put('e2', (share ? '' : 'sharing is off; with open sharing: ') + 'ln odds = ' + num(lo, 3) + st.map(s => ' + ' + num(s.w, 2) + ' × (' + num(M.logOdds(s.report), 3) + ')').join('') + ' = ' + num(M.logOdds(Qf), 3) + '; Q(A) = ' + num(Qf[0], 4) + '; from the ' + (n * P.N) + ' raw results: ' + num(ex[0], 4));
+    put('e3', (selective ? '' : 'with the second switch on: ') + 'λ = ' + num(P.lambda, 2) + '; ' + Se.steps.filter(s => s.listener === follow).map(s => 'from ' + (s.speaker + 1) + ': d = ' + num(s.d, 2) + (s.agrees ? ', same side, w = 1' : ', w = ' + num(s.w, 3))).join('; '));
+    put('e4', 'votes in this meeting: ' + cur.votes.map(v => WELL[v]).join(' ') + ' → ' + cur.forA + ' for A, ' + cur.forB + ' for B; p = ' + num(X.individual, 4) + ' (exact, for these settings); P(majority right) = ' + num(M.majority(X.individual, P.N), 4) + '; counted so far without sharing: ' + (T.n ? T.private + '/' + T.n + ' = ' + num(T.private / T.n, 3) : 'none yet'));
+    const L = M.logOdds(ex), again = M.reshare(O.beliefs)[0];
+    put('e5', 'this meeting: L = ' + num(L, 3) + ', so Q(A) = ' + num(ex[0], 4) + '; after a second round 5L = ' + num(5 * L, 3) + ', Q′(A) = ' + num(again[0], 6));
+  }
+  function result() {
+    const name = { private: 'did not share', open: 'shared openly', selective: 'listened only to those who agreed' }, other = modeName() === 'open' ? 'private' : 'open', o = out[other].outcome;
+    let s = 'Meeting ' + (k + 1) + '. Well ' + WELL[m.truth] + ' was the clean one. The committee ' + name[modeName()] + ' and voted ' + cur.forA + ' for A, ' + cur.forB + ' for B. It chose ' + WELL[cur.decision] + ', which was ' + (cur.correct ? 'right' : 'wrong') + '. ';
+    s += 'On the same evidence, a committee that ' + name[other] + ' would have voted ' + o.forA + ' to ' + o.forB + ' and chosen ' + WELL[o.decision] + ', which is ' + (o.correct ? 'right' : 'wrong') + '.';
+    if (modeName() === 'selective' && cur.split) s += ' The two sides ended ' + Math.round(cur.gap * 100) + ' points apart.';
+    if (picked) s += ' This meeting was picked to show the idea, so it is left out of the count.';
+    return s;
+  }
+  const beliefsNow = () => { const d = doneTurn(); return d >= 0 && share ? snaps[d] : m.members.map(x => x.q); };
+  function onPhase(force) {
+    const key = keyNow(); if (key === phaseKey && !force) return; phaseKey = key; const mt = 'Meeting ' + (k + 1) + '. ';
+    if (key === 'deal') { cap(mt + 'Each member reads its own test results. The bar under each member is its belief: sure of A at the left end, sure of B at the right.'); put('say', mt + 'Each member has read its own results. ' + (share ? 'Nobody has spoken yet.' : 'Sharing is off, so nobody will speak.')); }
+    else if (key === 'quiet') { cap(mt + 'Nobody speaks. Each thought bubble holds what one member believes from its own papers. No bar moves.'); put('say', mt + 'Sharing is off. The five members believe ' + SC.thoughts.join(', ') + ', each from its own papers. Nobody hears anybody.'); }
+    else if (key.startsWith('talk')) { const Tn = SC.turns[+key[4]], j = Tn.speaker + 1;
+      if (key.endsWith('a')) cap('Member ' + j + ' says what its own papers suggest. Watch the bars under the other four.');
+      else { const s = turnSummary(Tn); cap('Member ' + j + ' has spoken. ' + s + ' A ring on a bar marks where it was before.'); put('say', mt + Tn.lead + ' ' + s); } }
+    else if (key === 'vote') { cap('The vote. Each member holds up a card for the well it thinks more likely. Three cards out of five decide.'); put('say', mt + SC.vote.join(' ')); }
+    else if (key === 'reveal') { count(); put('say', result()); cap(SC.verdict.join(' ') + (share ? '' : ' Nobody spoke before this vote.')); }
+    const b = beliefsNow(), voted = key === 'vote' || key === 'reveal', spk = key.startsWith('talk') ? SC.turns[+key[4]] : null;
+    cv.setAttribute('aria-label', 'Five committee members sit in a row behind a table. ' + mt + (spk ? 'Member ' + (spk.speaker + 1) + ' has a speech bubble: ' + spk.say.join(' ') + ' ' : !share && !voted ? 'Nobody is speaking. ' : '') + 'Beliefs: ' + b.map((q, i) => 'member ' + (i + 1) + ' ' + M.stance(q).long).join(', ') + '.' + (voted ? ' ' + SC.vote.join(' ') : '') + (key === 'reveal' ? ' ' + SC.verdict.join(' ') : ''));
+    renderWho(); renderLedger(); renderMaths(); syncStep();
+  }
+  function syncStep() { const n = nextStill(); $('bStep').textContent = !n ? 'Next meeting' : n.kind === 'turn' ? 'Next speaker' : n.kind === 'vote' ? 'Go to the vote' : n.kind === 'reveal' ? 'Show the result' : 'Next step'; }
+  function sync() {
+    const a = $('bShare'), b = $('bSel'); a.setAttribute('aria-pressed', String(share)); a.textContent = 'Share beliefs before the vote: ' + (share ? 'on' : 'off');
+    b.setAttribute('aria-pressed', String(selective)); b.textContent = 'Listen only to those who agree: ' + (selective ? 'on' : 'off');
+    put('hint', !share ? 'Sharing is off, so nobody speaks. Switch it on to hear the same meeting again, one speech bubble at a time.' : selective ? 'Each member now takes in only what its own side says. Switch this off to let every report count.' : 'Sharing is on. Each member says its belief aloud, and the others add it to their own. Switch sharing off to run the same meeting in silence.');
+    $('pMixed').setAttribute('aria-pressed', String(preset === 'mixed')); $('pEqual').setAttribute('aria-pressed', String(preset === 'equal'));
+    put('presetNote', preset === 'mixed' ? 'Mixed test kits: each member reads three results. One kit in four is careful and right 9 times in 10. The rest are rough and right 11 times in 20. Each member knows which kind it holds. Papers from a careful kit have a gold edge.' : 'One equal result each: every member reads a single result from the same kind of kit, right 13 times in 20.');
+    document.querySelectorAll('[data-follow]').forEach(e => e.setAttribute('aria-pressed', String(+e.getAttribute('data-follow') === follow)));
+    $('bPlay').textContent = playing ? 'Pause' : 'Play'; renderTally(); syncStep();
+  }
+
+  /* ── loop ── */
+  let raf = 0, lastT = 0;
+  const moving = () => playing || stopAt != null;
+  function advance(dt) {
+    t += dt;
+    if (stopAt != null && t >= stopAt) { t = stopAt; stopAt = null; }
+    else if (playing && t >= TT().tEnd) { nextMeeting(); return; }
+    onPhase(false);
+  }
+  function frame(now) {
+    raf = 0; if (!visible || !onScreen) return; const dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 0.016); lastT = now; wall += dt;
+    if (moving()) advance(dt); draw();
+    if (moving()) raf = requestAnimationFrame(frame); else syncStep();
+  }
+  function kick() { if (!raf && visible && onScreen) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  function redrawOnce() { onPhase(false); draw(); }
+  function setPlaying(p) { playing = p; if (p) stopAt = null; $('bPlay').textContent = p ? 'Pause' : 'Play'; if (moving()) kick(); else redrawOnce(); syncStep(); }
+  function refresh() { sync(); if (moving()) kick(); else redrawOnce(); }
+  /* go to the next still picture: play the piece that leads to it, then stop. With reduced motion, jump straight there. */
+  function goTo(s) { playing = false; if (reduce) { t = s.t; stopAt = null; } else { if (t < s.from) t = s.from; stopAt = s.t; } phaseKey = ''; onPhase(true); }
+  function step() { let s = nextStill(); if (!s) { count(); nextMeeting(); s = stills()[0]; } goTo(s); refresh(); }
+  /* when paused, show a new meeting at its first still picture */
+  const show = () => { if (!playing) { const s = stills()[0]; t = s.t; stopAt = null; phaseKey = ''; onPhase(true); } };
+  /* a switch was pressed: the same meeting again, from the moment the talking starts (or does not) */
+  function replay() { compute(); const tt = TT(); stopAt = null; t = share ? tt.tTalk - 0.3 : tt.tTalk - 1.2; phaseKey = ''; onPhase(true); if (!playing) goTo(stills().find(s => s.kind === 'turn' || s.kind === 'quiet')); refresh(); }
+  function setMode(s, sel) { share = s; selective = s && sel; }
+  function setPreset(name) { if (preset === name) return false; preset = name; P = M.params(M.PRESETS[name]); T = M.tally(P, 0); X = M.exactRates(P); LONG = null; nextSeq = 0; background(); return true; }
+  function background() {                          // many further seeded meetings, in small pieces, for the long-run marks
+    const job = ++longJob, PP = P; let acc = M.tally(PP, 0), from = 1000000;
+    const piece = () => { if (job !== longJob) return; acc = M.tally(PP, 1000, from, acc); from += 1000; if (acc.n >= 20000) { LONG = acc; renderTally(); } else setTimeout(piece, 30); };
+    setTimeout(piece, 400);
+  }
+  function fast(n) { count(); T = M.tally(P, n, nextSeq, T); nextSeq += n; nextMeeting(); }
+  function toStage() { const r = stageEl.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+
+  $('bShare').onclick = () => { setMode(!share, selective); replay(); };
+  $('bSel').onclick = () => { setMode(true, !selective); replay(); };
+  $('bPlay').onclick = () => setPlaying(!playing);
+  $('bStep').onclick = step;
+  $('bNext').onclick = () => { count(); nextMeeting(); show(); refresh(); };
+  $('bFast').onclick = () => { fast(500); show(); refresh(); };
+  $('bReset').onclick = () => { T = M.tally(P, 0); nextSeq = 0; nextMeeting(); show(); refresh(); };
+  $('pMixed').onclick = () => { if (setPreset('mixed')) { nextMeeting(); show(); } refresh(); };
+  $('pEqual').onclick = () => { if (setPreset('equal')) { nextMeeting(); show(); } refresh(); };
+  document.querySelectorAll('[data-follow]').forEach(e => e.addEventListener('click', () => { follow = +e.getAttribute('data-follow'); sync(); renderLedger(); renderMaths(); }));
+  document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+    const s = +btn.getAttribute('data-step'); let from = 0;
+    if (s === 1) { setPreset('mixed'); setMode(false, false); count(); nextMeeting(); }
+    if (s === 2) { setMode(true, false); compute(); t = TT().tTalk - 0.3; from = 1; }
+    if (s === 3) { setPreset('mixed'); setMode(false, false); count(); const f = M.find(P, nextSeq, (a, b, c, mm) => !a.correct && b.correct && mm.members.some(x => x.careful)); startMeeting(f < 0 ? nextSeq : f, f >= 0); }
+    if (s === 4) { setPreset('mixed'); setMode(true, true); count(); const f = M.find(P, nextSeq, (a, b, c) => b.correct && !c.correct && c.split && c.steps.some(x => !x.agrees && x.w < M.DEAF && Math.max(x.report[0], x.report[1]) > 0.85)); startMeeting(f < 0 ? nextSeq : f, f >= 0); }
+    if (s === 5) { fast(500); }
+    if (s === 6) { setPreset('equal'); fast(500); }
+    if (s === 7) { setPreset('mixed'); setMode(true, false); count(); nextMeeting(); }
+    stopAt = null; phaseKey = ''; onPhase(true); toStage();
+    if (reduce) { playing = false; const st = stills(); goTo(st[Math.min(from, st.length - 1)]); refresh(); } else { sync(); setPlaying(true); }
+  }));
+
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && moving()) kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && moving()) kick(); }, { threshold: 0.02 }).observe(stageEl);
+  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (!moving()) redrawOnce(); }, 120); });
+
+  /* The opening picture: a meeting part-way through. It is the first seeded meeting in which one member holds a careful kit,
+     a vote without sharing is wrong and a vote with sharing is right, opened at the turn of the member whose report moves the others furthest. */
+  layout();
+  { const f = M.find(P, 0, (a, b, c, mm) => !a.correct && b.correct && mm.members.filter(x => x.careful).length === 1); startMeeting(f < 0 ? 0 : f, f >= 0); if (f < 0) nextSeq = 1;
+    let best = 0, bestMove = -1; SC.turns.forEach(Tn => { const mv = Math.max.apply(null, Tn.listeners.map(l => Math.abs(l.after[0] - l.before[0]))); if (mv > bestMove) { bestMove = mv; best = Tn.turn; } });
+    const st = stills().find(s => s.kind === 'turn' && s.a === best); t = reduce ? st.t : st.from; phaseKey = ''; onPhase(true); }
+  background(); sync(); setPlaying(playing); if (!playing) redrawOnce();
+  window.COMMITTEE_VIEW = { state: () => ({ k, share, selective, preset, playing, t, stopAt, phase: phaseKey, picked, follow, tally: T, long: LONG, mode: modeName() }), meeting: () => m, script: () => SC, outcome: () => cur, scene: () => sceneAt(t), stills, times: TT, turn: TU,
+    seek(x) { playing = false; stopAt = null; t = x; phaseKey = ''; onPhase(true); draw(); sync(); }, setPlaying, redraw: redrawOnce };
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>

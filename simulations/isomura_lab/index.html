@@ -197,6 +197,43 @@ body.plain .rail{position:fixed}
 body.gaming .label,body.gaming .rail,body.gaming .hint,body.gaming .mini,body.gaming .top,body.gaming .mast{display:none!important}
 body.gaming #scene{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.g-flash.on{animation-duration:.01s}}
+/* the viewing room: the player laid over the 3D screen, and the programme in the label (cinema.js) */
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(6,10,14,.2) 100%)}
+body.plain .vig,body.plain .cine{display:none}
+.cine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cine[hidden]{display:none}
+.cine-frame{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;visibility:hidden;pointer-events:none;background:#000;will-change:transform}
+.cine-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.cine-bar{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:80px;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;pointer-events:auto;max-width:calc(100% - 32px)}
+.cine-bar span{font-size:.86rem;color:var(--ink-soft);margin-right:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cine-bar button{flex:none;padding:7px 12px 8px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-size:.86rem}
+.cine-bar button:hover{border-color:var(--ai)}
+.cine-prog{margin:.4em 0 0}
+.cine-prog h4{margin:0;font-family:var(--display);font-weight:500;font-size:1.04rem;line-height:1.3}
+.cine-prog .cine-by,.cine-prog .cine-note{margin:2px 0 8px;color:var(--ink-soft);font-size:.86rem;line-height:1.45}
+.cine-prog .cine-note{margin:0 0 14px;font-size:.92rem}
+.cine-film{margin:0 0 14px}
+.cine-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cine-list button,.cine-list a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:8px 12px 9px;background:var(--paper-2);color:var(--ink);border:0;border-left:3px solid var(--rule);border-radius:1px;text-align:left;font:inherit;font-size:.93rem;cursor:pointer;text-decoration:none}
+.cine-list b{font-weight:500}
+.cine-list i{flex:none;font-style:normal;color:var(--ink-soft);font-size:.82rem;font-variant-numeric:tabular-nums}
+.cine-list button:hover,.cine-list a:hover{border-left-color:var(--ai)}
+.cine-list .on{border-left-color:var(--shu)}
+.cine-list .on b{font-weight:700}
+.cine-now{margin:16px 0 0;padding:12px 14px 14px;border:1px solid var(--rule);border-top:3px solid var(--shu);border-radius:2px}
+.cine-now p{margin:6px 0 0;font-size:.93rem;line-height:1.5}
+.cine-now .cine-eyebrow{margin:0 0 4px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--shu)}
+.cine-now .cine-listen{padding:8px 12px;background:var(--paper-2);border-left:2px solid var(--moss)}
+.cine-link{padding:0;background:none;border:0;color:var(--ai);font:inherit;text-decoration:underline;cursor:pointer}
+.cine-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.cine-row button{padding:9px 16px 10px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px;cursor:pointer;font-weight:500}
+.cine-row button.pri{background:var(--ai);border-color:var(--ai);color:var(--paper)}
+.cine-row a{color:var(--ai);font-size:.9rem}
+.cine-inline{position:relative;margin:12px 0 0;aspect-ratio:16/9;background:#000}
+.cine-inline:empty{display:none}
+.cine-inline iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:760px){.cine-bar{top:50px;left:8px;padding:3px;gap:3px}.cine-bar span{display:none}.cine-bar button{padding:6px 7px 7px;font-size:.74rem}}
+body.gaming .cine,body.gaming .vig{display:none}
 </style>
 
 <div id="app">
@@ -259,5 +296,6 @@ body.gaming #scene{pointer-events:none}
 <script src="game.js"></script>
 <script src="rig3d.js"></script>
 <script src="decor.js"></script>
+<script src="cinema.js"></script>
 
 </body></html>
