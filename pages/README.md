@@ -11,7 +11,7 @@ Informational pages that form the core structure of the institute's website. Inc
 | `bod.html` | Board of Directors: governance role and link to the canonical membership roster |
 | `sab.html` | Scientific Advisory Board: advisory role and link to the canonical membership roster |
 | `simulations.html` | Catalog index linking to all interactive simulations |
-| `research.html` | Research pathways, selected publications with direct source links, and community research resources |
+| `research.html` | Directions for 2027, research programmes, textbooks and symposium records with direct source links, and open-source repositories |
 | `education.html` | Details on courses, textbook groups, and internships |
 | `tools.html` | Directory of code libraries including RxInfer.jl |
 

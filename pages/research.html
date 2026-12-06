@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore Active Inference Institute research programmes, selected publications with direct scholarly sources, open-source tools, and ways to contribute.">
+    <meta name="description" content="Active Inference Institute research: working groups and directions for 2027, programmes, textbooks, symposium records and open-source tools.">
   <meta name="author" content="The Active Inference Institute">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Active Inference Institute">
   <meta property="og:title" content="Our Work & Research — Active Inference Institute">
-  <meta property="og:description" content="Explore Active Inference Institute research programmes, selected publications with direct scholarly sources, open-source tools, and ways to contribute.">
+  <meta property="og:description" content="Active Inference Institute research: working groups and directions for 2027, programmes, textbooks, symposium records and open-source tools.">
   <meta property="og:url" content="https://activeinference.org/pages/research.html">
   <meta property="og:image" content="https://activeinference.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Our Work & Research — Active Inference Institute">
-  <meta name="twitter:description" content="Explore Active Inference Institute research programmes, selected publications with direct scholarly sources, open-source tools, and ways to contribute.">
+  <meta name="twitter:description" content="Active Inference Institute research: working groups and directions for 2027, programmes, textbooks, symposium records and open-source tools.">
   <meta name="twitter:image" content="https://activeinference.org/assets/og-image.png">
   <link rel="canonical" href="https://activeinference.org/pages/research.html">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
@@ -34,9 +34,19 @@
         .aii-card .rs-go { gap: 14px 26px; }
         .rs-note { font: 400 15px/1.6 var(--sans); color: var(--soft); max-width: 62em; margin-top: 18px; }
 
-        .rs-group { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 72px); border-top: 1px solid var(--ink); padding-top: 28px; margin-top: clamp(40px, 5vw, 64px); }
-        @media (min-width: 901px) { .rs-group > div { position: sticky; top: 100px; align-self: start; } }
-        .rs-group > div > p { font-size: 16px; line-height: 1.65; color: var(--soft); margin-top: 14px; }
+        .rs-drops { border-top: 1px solid var(--ink); margin-top: clamp(32px, 4vw, 48px); }
+        .rs-drop { border-bottom: 1px solid var(--line); }
+        .rs-drop > summary { display: flex; align-items: baseline; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; }
+        .rs-drop > summary::-webkit-details-marker { display: none; }
+        .rs-drop > summary h3 { margin: 0; flex: 1; transition: color .2s; }
+        .rs-drop > summary:hover h3 { color: var(--accent-deep); }
+        .rs-drop > summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 4px; }
+        .rs-n { font: 500 13px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+        .rs-drop > summary::after { content: ""; width: 9px; height: 9px; flex: none; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-3px) rotate(45deg); transition: transform .25s; }
+        .rs-drop[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+        .rs-drop > .rs-pubs { padding: 4px 0 30px; }
+        .rs-dnote { font-size: 16px; line-height: 1.65; color: var(--soft); max-width: 46em; margin: 0 0 22px; }
+        @media (prefers-reduced-motion: reduce) { .rs-drop > summary::after, .rs-drop > summary h3 { transition: none; } }
         .rs-pubs { list-style: none; margin: 0; padding: 0; }
         .rs-pubs li { padding: 26px 0 20px; border-bottom: 1px solid var(--line); }
         .rs-pubs li:first-child { padding-top: 2px; }
@@ -67,7 +77,6 @@
         .rs-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 56px; align-items: center; }
 
         @media (max-width: 900px) {
-            .rs-group { grid-template-columns: 1fr; }
             .rs-pubs li:first-child { padding-top: 8px; }
             .rs-cta { grid-template-columns: 1fr; }
         }
@@ -84,15 +93,34 @@
     <h1>Our Work</h1>
     <p>The Active Inference Institute conducts and supports open-science research on the theoretical advancement, cognitive modelling, and practical applications of the Free Energy Principle and Active Inference.</p>
     <nav aria-label="On this page">
+        <a href="#future">2027</a>
         <a href="#current">Programmes</a>
-        <a href="#publications">Publications</a>
+        <a href="#publications">Books &amp; records</a>
         <a href="#software">Open-source tools</a>
-        <a href="#future">Research community</a>
     </nav>
 </div></section>
 
+<!-- Future -->
+<section id="future" class="aii-band first">
+    <div class="aii-wrap aii-two">
+    <div>
+        <span class="aii-eyebrow">2027</span>
+        <h2 class="aii-h2">Research Community &amp; Directions</h2>
+        <p class="aii-lead" style="margin-top:16px">Working groups taking shape, livestreams continuing, and simulations widening who can take part.</p>
+        <p class="rs-cite"><span>The case for working groups</span>Ober, Maren, Friston, Hurtado, Pashea, Friedman, Sabine &amp; Safron (2026). <em>Coordinating the Field: The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference.</em> Active Inference Institute Working Paper Series, v1.0.0. <a class="aii-link rs-doi" href="https://doi.org/10.5281/zenodo.23066904" target="_blank" rel="noopener">doi.org/10.5281/zenodo.23066904</a></p>
+    </div>
+    <ul class="rs-list rs-next">
+        <li><h3>Working Groups</h3><p>Open groups are forming across AI alignment, ontology, education, healthcare, finance, climate and more. All welcome new members.</p><p class="rs-links"><a class="aii-more" href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener">Working Groups →</a></p></li>
+        <li><h3>Livestreams</h3><p>Ongoing talks, lectures and courses, with more than 840 videos to date.</p><p class="rs-links"><a class="aii-more" href="https://www.youtube.com/c/ActiveInference" target="_blank" rel="noopener">Watch on YouTube →</a></p></li>
+        <li><h3>Simulations</h3><p>Interactive simulations and games that open Active Inference to anyone, from everyday intuition up to the mathematics.</p><p class="rs-links"><a class="aii-more" href="simulations.html">Explore the simulations →</a></p></li>
+        <li><h3>Symposium</h3><p>The 6th Applied Active Inference Symposium was held online on 12 and 13 November 2026.</p><p class="rs-links"><a class="aii-more" href="https://www.youtube.com/watch?v=-v4IaFY9MZI" target="_blank" rel="noopener">Day 1 →</a><a class="aii-more" href="https://www.youtube.com/watch?v=ccze9ay8D0o" target="_blank" rel="noopener">Day 2 →</a><a class="aii-more" href="https://zenodo.org/records/24409077" target="_blank" rel="noopener">Presenter Program →</a></p></li>
+        <li><h3>Collaborative Projects</h3><p>Describe research, software, educational or applied work and request support.</p><p class="rs-links"><a class="aii-more" href="https://activeinference.institute/prepare/" target="_blank" rel="noopener">Project Preparation →</a></p></li>
+    </ul>
+    </div>
+</section>
+
 <!-- Current Programs -->
-<section id="current" class="aii-band first"><div class="aii-wrap">
+<section id="current" class="aii-band wash"><div class="aii-wrap">
     <div class="aii-head"><h2 class="aii-h2">Current Programmes &amp; Fellowships</h2></div>
     <div class="aii-grid c2">
         <div class="aii-card">
@@ -119,110 +147,65 @@
 </div></section>
 
 <!-- Publications -->
-<section id="past" class="aii-band wash">
+<section id="past" class="aii-band">
     <div id="publications" class="aii-wrap">
-    <div class="aii-head"><h2 class="aii-h2">Selected Publications</h2>
-    <p class="aii-lead">Selected work by Institute contributors and the wider ecosystem, including earlier Active Inference Lab research. Titles link to individual source records, grouped by publication type.</p>
-    <p class="rs-note">Sources checked <time datetime="2026-10-21">21 October 2026</time>. Years identify the cited editions; additional repository links offer reading copies where available.</p></div>
+    <div class="aii-head"><h2 class="aii-h2">Textbooks &amp; Symposium Records</h2>
+    <p class="aii-lead">Two textbooks for learning active inference, and the public record of each Applied Active Inference Symposium. Open a group to see its entries.</p>
+    <p class="rs-note">Sources checked <time datetime="2026-12-06">6 December 2026</time>.</p></div>
 
-    <div class="rs-group">
-    <div><h3 class="aii-h3">Journal Articles &amp; Proceedings</h3></div>
+    <div class="rs-drops">
+    <details class="rs-drop">
+    <summary><h3 class="aii-h3">Textbooks</h3><span class="rs-n">2 books</span></summary>
     <ul class="rs-pubs">
         <li>
-            <span class="rs-title"><a href="https://doi.org/10.1016/j.neubiorev.2023.105500" target="_blank" rel="noopener">Federated inference and belief sharing</a></span>
-            <span class="rs-meta">Karl J. Friston et al. · <em>Neuroscience &amp; Biobehavioral Reviews</em> 156, 105500 (2024).</span>
-            <span class="rs-tags"><span class="rs-type">Journal article</span><a href="https://discovery.ucl.ac.uk/id/eprint/10183657/" target="_blank" rel="noopener">UCL repository record &amp; reading copy</a></span>
+            <span class="rs-title"><a href="https://mitpress.mit.edu/9780262050951/fundamentals-active-inference/" target="_blank" rel="noopener">Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers</a></span>
+            <span class="rs-meta">Sanjeev V. Namjoshi. · MIT Press (2026). ISBN 978-0-262-05095-1.</span>
+            <span class="rs-tags"><span class="rs-type">Textbook</span></span>
         </li>
         <li>
-            <span class="rs-title"><a href="https://doi.org/10.3390/e26040303" target="_blank" rel="noopener">Shared Protentions in Multi-Agent Active Inference</a></span>
-            <span class="rs-meta">Mahault Albarracin, Riddhi J. Pitliya, Toby St. Clere Smithe, Daniel Ari Friedman, Karl Friston &amp; Maxwell J. D. Ramstead. · <em>Entropy</em> 26(4), 303 (2024).</span>
-            <span class="rs-tags"><span class="rs-type">Journal article</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11049075/" target="_blank" rel="noopener">Shared Protentions in the open archive</a></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://doi.org/10.3390/e25070964" target="_blank" rel="noopener">A Variational Synthesis of Evolutionary and Developmental Dynamics</a></span>
-            <span class="rs-meta">Karl Friston, Daniel A. Friedman, Axel Constant, V. Bleu Knight, Chris Fields, Thomas Parr &amp; John O. Campbell. · <em>Entropy</em> 25(7), 964 (2023).</span>
-            <span class="rs-tags"><span class="rs-type">Journal article</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10378262/" target="_blank" rel="noopener">Variational Synthesis in the open archive</a></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://doi.org/10.1016/j.cogsys.2023.02.005" target="_blank" rel="noopener">A single-pheromone model accounts for empirical patterns of ant colony foraging previously modeled using two pheromones</a></span>
-            <span class="rs-meta">Eric Saund &amp; Daniel Ari Friedman. · <em>Cognitive Systems Research</em> 80, 81–89 (2023).</span>
-            <span class="rs-tags"><span class="rs-type">Journal article</span><a href="https://danielarifriedman.com/papers/2023_SinglePheromone/2023_SinglePheromone.pdf" target="_blank" rel="noopener">Author-hosted ant-foraging article (PDF)</a></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://doi.org/10.1007/978-3-031-28719-0_10" target="_blank" rel="noopener">Active Blockference: cadCAD with Active Inference for Cognitive Systems Modeling</a></span>
-            <span class="rs-meta">Jakub Smékal, Arhan Choudhury, Amit Kumar Singh, Shady El Damaty &amp; Daniel Ari Friedman. · <em>Active Inference, IWAI 2022</em>, CCIS 1721, 143–150 (published 2023).</span>
-            <span class="rs-tags"><span class="rs-type">Proceedings chapter</span></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://doi.org/10.1088/1757-899X/1261/1/012026" target="_blank" rel="noopener">Thinking like a State : Embodied intelligence in the deep history of our collective mind</a></span>
-            <span class="rs-meta">Avel Guénin—Carlut. · <em>IOP Conference Series: Materials Science and Engineering</em> 1261(1), 012026 (2022).</span>
-            <span class="rs-tags"><span class="rs-type">Proceedings article</span><a href="https://osf.io/dxnzt_v1/" target="_blank" rel="noopener">Earlier State preprint (2021; title differs)</a></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://doi.org/10.3389/fnbeh.2021.647732" target="_blank" rel="noopener">Active Inferants: An Active Inference Framework for Ant Colony Behavior</a></span>
-            <span class="rs-meta">Daniel Ari Friedman, Alec Tschantz, Maxwell J. D. Ramstead, Karl Friston &amp; Axel Constant. · <em>Frontiers in Behavioral Neuroscience</em> 15, 647732 (2021).</span>
-            <span class="rs-tags"><span class="rs-type">Journal article</span></span>
+            <span class="rs-title"><a href="https://doi.org/10.7551/mitpress/12441.001.0001" target="_blank" rel="noopener">Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</a></span>
+            <span class="rs-meta">Thomas Parr, Giovanni Pezzulo &amp; Karl J. Friston. · MIT Press (2022). DOI: 10.7551/mitpress/12441.001.0001.</span>
+            <span class="rs-tags"><span class="rs-type">Textbook</span><span>Open access.</span></span>
         </li>
     </ul>
-    </div>
-
-    <div class="rs-group">
-    <div><h3 class="aii-h3">Manuscripts, Preprints &amp; Institute Reports</h3>
-    <p>These records provide public versions of the work. A repository deposit or venue label alone does not establish independent peer review.</p></div>
+    </details>
+    <details class="rs-drop">
+    <summary><h3 class="aii-h3">Symposium Records</h3><span class="rs-n">5 records</span></summary>
+    
     <ul class="rs-pubs">
         <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/17982447" target="_blank" rel="noopener">The Active Inference Institute &amp; Active Inference Ecosystem</a></span>
-            <span class="rs-meta">Active Inference Institute et al. · <em>Active Inference Journal</em>, Zenodo, v3 (2025). DOI: 10.5281/zenodo.17982447.</span>
-            <span class="rs-tags"><span class="rs-type">Institute overview</span><span>Updated organisational and ecosystem snapshot.</span></span>
+            <span class="rs-title"><a href="https://doi.org/10.5281/zenodo.23986504" target="_blank" rel="noopener">2026 Active Inference Symposium: Presenter Program</a></span>
+            <span class="rs-meta">Active Inference Institute et al. · Zenodo (2026). Programme and abstracts for the 6th Applied Active Inference Symposium, 12–13 November 2026. DOI: 10.5281/zenodo.23986504 (all versions).</span>
+            <span class="rs-tags"><span class="rs-type">Abstract book</span></span>
         </li>
         <li>
-            <span class="rs-title"><a href="https://doi.org/10.31219/osf.io/dnw5k" target="_blank" rel="noopener">Distributed Science - The Scientific Process as Multi-Scale Active Inference</a></span>
-            <span class="rs-meta">Francesco Balzan, John Campbell, Karl Friston, Maxwell J. D. Ramstead, Daniel Friedman &amp; Axel Constant. · OSF Preprints, v1 (2023).</span>
-            <span class="rs-tags"><span class="rs-type">Preprint</span></span>
+            <span class="rs-title"><a href="https://doi.org/10.5281/zenodo.17575211" target="_blank" rel="noopener">Abstract book for: 5th Applied Active Inference Symposium</a></span>
+            <span class="rs-meta">Active Inference Institute et al. · Zenodo, v2 (2025). DOI: 10.5281/zenodo.17575211.</span>
+            <span class="rs-tags"><span class="rs-type">Abstract book</span></span>
         </li>
         <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/8266281" target="_blank" rel="noopener">The Active Inference Institute and Active Inference Ecosystem</a></span>
-            <span class="rs-meta">Active Inference Institute et al. · <em>Active Inference Journal</em>, Zenodo, 001.1 (2023). DOI: 10.5281/zenodo.8266281.</span>
-            <span class="rs-tags"><span class="rs-type">Institute overview</span><span>Historical 2023 snapshot.</span></span>
+            <span class="rs-title"><a href="https://doi.org/10.5281/zenodo.14106553" target="_blank" rel="noopener">Abstract Book for: 4th Applied Active Inference Symposium (Nov 13-15, 2024)</a></span>
+            <span class="rs-meta">Active Inference Institute et al. · Zenodo, v1 (2024). DOI: 10.5281/zenodo.14106553.</span>
+            <span class="rs-tags"><span class="rs-type">Abstract book</span></span>
         </li>
         <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/7803328" target="_blank" rel="noopener">Generalized Notation Notation for Active Inference Models</a></span>
-            <span class="rs-meta">Jakub Smékal &amp; Daniel Ari Friedman. · <em>Active Inference Journal</em>, Zenodo, v1 (2023). DOI: 10.5281/zenodo.7803328.</span>
-            <span class="rs-tags"><span class="rs-type">Article deposit</span></span>
+            <span class="rs-title"><a href="https://doi.org/10.5281/zenodo.7402485" target="_blank" rel="noopener">Proceedings of the 2nd Applied Active Inference Symposium on “Robotics”, at the Active Inference Institute</a></span>
+            <span class="rs-meta">Karl Friston et al. · Zenodo, v1 (2022). DOI: 10.5281/zenodo.7402485.</span>
+            <span class="rs-tags"><span class="rs-type">Proceedings</span></span>
         </li>
         <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/7484994" target="_blank" rel="noopener">An Active Inference Ontology for Decentralized Science: from Situated Sensemaking to the Epistemic Commons</a></span>
-            <span class="rs-meta">Daniel Friedman et al. · Zenodo manuscript, v3 (2022). DOI: 10.5281/zenodo.7484994.</span>
-            <span class="rs-tags"><span class="rs-type">Manuscript</span></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/7449368" target="_blank" rel="noopener">The Free Energy Principle &amp; Active Inference: a Systematic Literature Analysis</a></span>
-            <span class="rs-meta">Virginia Bleu Knight, RJ Cordes &amp; Daniel Friedman. · Zenodo manuscript, v1 (2022). DOI: 10.5281/zenodo.7449368.</span>
-            <span class="rs-tags"><span class="rs-type">Manuscript</span></span>
-        </li>
-        <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/4021163" target="_blank" rel="noopener">Active Inference &amp; Behavior Engineering for Teams</a></span>
-            <span class="rs-meta">Alexander Vyatkin, Ivan Metelkin, Alexandra Mikhailova, RJ Cordes &amp; Daniel Ari Friedman. · Zenodo preprint, version 1 (2020). DOI: 10.5281/zenodo.4021163.</span>
-            <span class="rs-tags"><span class="rs-type">Preprint</span><span>Also listed as a poster in the <a href="https://iwaiworkshop.github.io/2021.html" target="_blank" rel="noopener">IWAI 2021 programme</a>.</span></span>
-        </li>
-    </ul>
-    </div>
-
-    <div class="rs-group">
-    <div><h3 class="aii-h3">Symposium Record</h3></div>
-    <ul class="rs-pubs">
-        <li>
-            <span class="rs-title"><a href="https://zenodo.org/records/5797041" target="_blank" rel="noopener">Transcript of: Karl Friston, 1st Applied Active Inference Symposium, Active Inference Lab, June 21, 2021</a></span>
-            <span class="rs-meta">Karl Friston et al. · Zenodo, v1.0 (deposited 21 December 2021). DOI: 10.5281/zenodo.5797041.</span>
+            <span class="rs-title"><a href="https://doi.org/10.5281/zenodo.5797072" target="_blank" rel="noopener">Transcript of: Karl Friston, 1st Applied Active Inference Symposium, Active Inference Lab, June 21, 2021</a></span>
+            <span class="rs-meta">Karl Friston et al. · Zenodo, v2.0 (deposited 21 December 2021). DOI: 10.5281/zenodo.5797072.</span>
             <span class="rs-tags"><span class="rs-type">Edited transcript</span></span>
         </li>
     </ul>
+    </details>
     </div>
     </div>
 </section>
 
 <!-- Open Source -->
-<section id="software" class="aii-band"><div class="aii-wrap">
+<section id="software" class="aii-band wash"><div class="aii-wrap">
     <div class="aii-head"><h2 class="aii-h2">Open-Source Repositories</h2>
     <p class="aii-lead">Explore public research code, educational resources, and project documentation at <a class="aii-link" href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener">github.com/ActiveInferenceInstitute</a>. Check individual repositories for licences, data, and reproducibility instructions.</p></div>
     <div class="aii-grid c2">
@@ -248,25 +231,6 @@
         </div>
     </div>
 </div></section>
-
-<!-- Future -->
-<section id="future" class="aii-band wash">
-    <div class="aii-wrap aii-two">
-    <div>
-        <span class="aii-eyebrow">2027</span>
-        <h2 class="aii-h2">Research Community &amp; Directions</h2>
-        <p class="aii-lead" style="margin-top:16px">Working groups taking shape, livestreams continuing, and simulations widening who can take part.</p>
-        <p class="rs-cite"><span>The case for working groups</span>Ober, Maren, Friston, Hurtado, Pashea, Friedman, Sabine &amp; Safron (2026). <em>Coordinating the Field: The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference.</em> Active Inference Institute Working Paper Series, v1.0.0. <a class="aii-link rs-doi" href="https://doi.org/10.5281/zenodo.23066904" target="_blank" rel="noopener">doi.org/10.5281/zenodo.23066904</a></p>
-    </div>
-    <ul class="rs-list rs-next">
-        <li><h3>Working Groups</h3><p>Open groups are forming across AI alignment, ontology, education, healthcare, finance, climate and more. All welcome new members.</p><p class="rs-links"><a class="aii-more" href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener">Working Groups →</a></p></li>
-        <li><h3>Livestreams</h3><p>Ongoing talks, lectures and courses, with more than 840 videos to date.</p><p class="rs-links"><a class="aii-more" href="https://www.youtube.com/c/ActiveInference" target="_blank" rel="noopener">Watch on YouTube →</a></p></li>
-        <li><h3>Simulations</h3><p>Interactive simulations and games that open Active Inference to anyone, from everyday intuition up to the mathematics.</p><p class="rs-links"><a class="aii-more" href="simulations.html">Explore the simulations →</a></p></li>
-        <li><h3>Symposium</h3><p>The 6th Applied Active Inference Symposium was held online on 12 and 13 November 2026.</p><p class="rs-links"><a class="aii-more" href="https://www.youtube.com/watch?v=-v4IaFY9MZI" target="_blank" rel="noopener">Day 1 →</a><a class="aii-more" href="https://www.youtube.com/watch?v=ccze9ay8D0o" target="_blank" rel="noopener">Day 2 →</a><a class="aii-more" href="https://zenodo.org/records/24409077" target="_blank" rel="noopener">Presenter Program →</a></p></li>
-        <li><h3>Collaborative Projects</h3><p>Describe research, software, educational or applied work and request support.</p><p class="rs-links"><a class="aii-more" href="https://activeinference.institute/prepare/" target="_blank" rel="noopener">Project Preparation →</a></p></li>
-    </ul>
-    </div>
-</section>
 
 <!-- CTA -->
 <section class="aii-cta"><div class="aii-wrap rs-cta">
