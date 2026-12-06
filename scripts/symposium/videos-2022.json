@@ -1,0 +1,164 @@
+{
+ "year": 2022,
+ "edition": "2nd Applied Active Inference Symposium",
+ "theme": "Robotics",
+ "dates": "31 July 2022",
+ "playlist": "PLNm0u2n1Iwdqjr0ytFJ-SJRG5riQBfA36",
+ "source": {
+  "label": "Proceedings",
+  "doi": "10.5281/zenodo.7402485"
+ },
+ "lead": "“Robotics”. Two sessions on one day, each of talks followed by a roundtable. Every talk opens at the time given for it in the proceedings.",
+ "streams": [
+  {
+   "day": 1,
+   "label": "Session 1",
+   "when": "31 July, 04:00 UTC",
+   "video": "zm2d9o5n0PU"
+  },
+  {
+   "day": 2,
+   "label": "Session 2",
+   "when": "31 July, 16:00 UTC",
+   "video": "dTVHHenms_Y"
+  }
+ ],
+ "items": [
+  {
+   "title": "Active Inference for Robotic Manipulation",
+   "presenter": "Tim Schneider",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 226
+    }
+   ]
+  },
+  {
+   "title": "Robots Modeling the World from Pixels using Deep Active Inference",
+   "presenter": "Tim Verbelen",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 1930
+    }
+   ]
+  },
+  {
+   "title": "Artificial Empathy: Active Inference and Collective Intelligence",
+   "presenter": "Ben White",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 3670
+    }
+   ]
+  },
+  {
+   "title": "Learning agent preferences",
+   "presenter": "Noor Sajid",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 5644
+    }
+   ]
+  },
+  {
+   "title": "Dual Control for Exploitation and Exploration and its Applications in Robotic Autonomous Search",
+   "presenter": "Wen-Hua Chen",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 7453
+    }
+   ]
+  },
+  {
+   "title": "Roundtable",
+   "presenter": "Wen-Hua Chen & Daniel Friedman",
+   "kind": "Roundtable",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 9589
+    }
+   ]
+  },
+  {
+   "title": "Prediction error dynamics: a proof of concept implementation",
+   "presenter": "Bruno Lara",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 108
+    }
+   ]
+  },
+  {
+   "title": "Real-time Robotic Control through Embodied Homeostatic Feedback",
+   "presenter": "Matt Brown",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 1964
+    }
+   ]
+  },
+  {
+   "title": "Generalized Simultaneous Localization and Mapping (G-SLAM) as unification framework for natural and artificial intelligences",
+   "presenter": "Adam Safron",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 3944
+    }
+   ]
+  },
+  {
+   "title": "Towards a symbolic implementation of Active Inference for Lego robots",
+   "presenter": "JF Cloutier",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 6132
+    }
+   ]
+  },
+  {
+   "title": "Roundtable",
+   "presenter": "Jakub Smekal, Bruno Lara, Adam Safron, JF Cloutier & Karl Friston",
+   "kind": "Roundtable",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 8593
+    }
+   ]
+  }
+ ],
+ "video_titles": {
+  "zm2d9o5n0PU": "2nd Applied Active Inference Symposium on \"Robotics\" ~ 1st session",
+  "dTVHHenms_Y": "2nd Applied Active Inference Symposium on \"Robotics\" ~ 2nd session"
+ }
+}

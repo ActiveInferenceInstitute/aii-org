@@ -1,12 +1,19 @@
 {
  "year": 2026,
  "edition": "6th Applied Active Inference Symposium",
+ "dates": "12 and 13 November 2026",
  "program": {
   "source": "https://github.com/ActiveInferenceInstitute/Symposium/blob/main/data/public/2026/program.json",
   "doi": "10.5281/zenodo.24838459",
   "concept_doi": "10.5281/zenodo.23986504",
   "snapshot": "2026-12-04"
  },
+ "source": {
+  "label": "Presenter Program",
+  "doi": "10.5281/zenodo.24838459",
+  "note": "version 3.4.1, snapshot of 4 December 2026"
+ },
+ "lead": "All 55 contributions in the Presenter Program, each with its recording: two days of live sessions and workshops, and the recorded talks released alongside them. Times are in UTC.",
  "playlist": "PLO2noumu0LRk",
  "trailer": "7hxWcEat7Z0",
  "streams": [
@@ -14,13 +21,19 @@
    "day": 1,
    "date": "2026-11-12",
    "video": "-v4IaFY9MZI",
-   "start_utc": "2026-11-12T12:00:00Z"
+   "start_utc": "2026-11-12T12:00:00Z",
+   "label": "Day 1",
+   "when": "Thursday 12 November",
+   "note": "Live sessions and a workshop, streamed from 12:00 UTC."
   },
   {
    "day": 2,
    "date": "2026-11-13",
    "video": "ccze9ay8D0o",
-   "start_utc": "2026-11-13T11:00:00Z"
+   "start_utc": "2026-11-13T11:00:00Z",
+   "label": "Day 2",
+   "when": "Friday 13 November",
+   "note": "Live sessions and workshops, streamed from 11:00 UTC."
   }
  ],
  "chapters": {},

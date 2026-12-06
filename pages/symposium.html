@@ -35,7 +35,7 @@
     .sy-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(ellipse 52% 62% at 50% 52%, rgba(7,7,7,.96) 0%, rgba(7,7,7,.86) 48%, rgba(7,7,7,.35) 100%),
                   linear-gradient(180deg, rgba(7,7,7,.7) 0%, rgba(7,7,7,0) 26%, rgba(7,7,7,0) 74%, rgba(7,7,7,.85) 100%); }
-    .sy-unit { max-width: max(600px, min(1000px, calc((100vh - 530px) * 1.778))); margin: 0 auto; }
+    .sy-unit { max-width: max(600px, min(1000px, calc((100vh - 590px) * 1.778))); margin: 0 auto; }
     @media (max-width: 760px) { .sy-unit { max-width: none; } }
     .sy-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: clamp(18px, 2.6vw, 28px); }
     .sy-title h1 { font: 400 clamp(30px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -.01em; }
@@ -66,8 +66,8 @@
     .sy-radio { position: relative; margin-top: clamp(16px, 2.2vw, 24px); padding: clamp(14px, 1.8vw, 20px);
       background: linear-gradient(180deg, #1d1e21 0%, #141518 55%, #101113 100%);
       border: 1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 50px -18px rgba(0,0,0,.9);
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "sel lcd vol" "keys keys keys"; gap: clamp(12px, 1.6vw, 18px) clamp(16px, 2.4vw, 28px); align-items: center; }
-    .sy-sel { grid-area: sel; } .sy-vol { grid-area: vol; } .sy-lcd { grid-area: lcd; } .sy-keys { grid-area: keys; }
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "sel lcd vol" "keys keys keys" "pre pre pre"; gap: clamp(12px, 1.6vw, 18px) clamp(16px, 2.4vw, 28px); align-items: center; }
+    .sy-sel { grid-area: sel; } .sy-vol { grid-area: vol; } .sy-lcd { grid-area: lcd; } .sy-keys { grid-area: keys; } .sy-presets { grid-area: pre; }
 
     .sy-knobwrap { display: flex; flex-direction: column; align-items: center; gap: 9px; }
     .sy-knoblabel { font: 600 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.45); }
@@ -106,6 +106,7 @@
     .sy-hint { margin-top: 2px; font: 400 10.5px/1.3 var(--sy-mono); letter-spacing: .06em; color: rgba(243,238,232,.38); }
 
     .sy-keys { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+    .sy-bands { display: contents; }
     .sy-key { position: relative; min-height: 46px; min-width: 46px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       font: 600 11.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); cursor: pointer;
       background: linear-gradient(180deg, #26282c, #1a1b1e); border: 1px solid #0b0b0c; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 0 #0b0b0c; }
@@ -118,6 +119,12 @@
     .sy-key:disabled { opacity: .4; cursor: default; }
     .sy-gap { flex: 1; }
     .sy-yt { color: rgba(255,255,255,.6); text-decoration: none; }
+    .sy-presets { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: -4px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); }
+    .sy-presets > span { margin-right: 8px; font: 600 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.38); }
+    .sy-pre { min-width: 0; min-height: 40px; padding: 0 12px; font: 400 13px/1 var(--sy-mono); letter-spacing: .04em; text-transform: none; color: rgba(255,255,255,.62); }
+    .sy-pre small { font: inherit; font-size: 10px; color: rgba(255,255,255,.34); margin-right: 7px; }
+    .sy-pre[aria-pressed="true"] { color: var(--sy-glow); box-shadow: inset 0 0 0 1px rgba(255,138,92,.35), inset 0 1px 0 rgba(255,255,255,.07), 0 2px 0 #0b0b0c; }
+    .sy-pre[aria-pressed="true"] small { color: rgba(255,138,92,.6); }
 
     .sy-below { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 14px; font: 400 13.5px/1.5 var(--sans); color: rgba(250,249,248,.5); }
     .sy-below a { color: rgba(250,249,248,.78); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(250,249,248,.3); }
@@ -182,7 +189,7 @@
     @media (max-width: 1024px) { .sy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 760px) {
       .sy-stage::before { background-image: url("../assets/collage/home-sm.webp"); background-position: center bottom; opacity: .7; }
-      .sy-radio { grid-template-columns: 1fr 1fr; grid-template-areas: "lcd lcd" "sel vol" "keys keys"; }
+      .sy-radio { grid-template-columns: 1fr 1fr; grid-template-areas: "lcd lcd" "sel vol" "keys keys" "pre pre"; }
       .sy-knob { width: 84px; }
       .sy-pcap { right: 84px; left: 22px; bottom: 22px; }
       .sy-pcap em, .sy-pcap small, .sy-mark { display: none; }
@@ -190,6 +197,10 @@
       .sy-pcap span { font-size: 14px; }
       .sy-pplay { right: 16px; bottom: 16px; }
       .sy-keys .sy-gap { display: none; }
+      .sy-presets { justify-content: stretch; flex-wrap: wrap; }
+      .sy-presets > span { flex-basis: 100%; margin: 0 0 4px; }
+      .sy-presets .sy-pre { flex: 1 1 0; min-width: 0; padding: 0 2px; font-size: 12.5px; }
+      .sy-pre small { display: none; }
       .sy-keys { justify-content: center; }
       .sy-key { padding: 0 12px; flex: 1 1 auto; }
       .sy-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -234,39 +245,32 @@
       <span class="sy-knoblabel">Volume</span>
     </div>
     <div class="sy-keys">
-      <button type="button" class="sy-key" data-band="all" aria-pressed="true">All</button>
-      <button type="button" class="sy-key" data-band="d1" aria-pressed="false">Day 1</button>
-      <button type="button" class="sy-key" data-band="d2" aria-pressed="false">Day 2</button>
-      <button type="button" class="sy-key" data-band="talks" aria-pressed="false">Talks</button>
+      <span class="sy-bands" id="sy-bands"></span>
       <span class="sy-gap"></span>
       <button type="button" class="sy-key" id="sy-prev" aria-label="Previous"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h1.6v8H1zM9 1v8L3 5z"/></svg></button>
       <button type="button" class="sy-key" id="sy-toggle" aria-label="Play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>
       <button type="button" class="sy-key" id="sy-next" aria-label="Next"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.4 1H9v8H7.4zM1 1v8l6-4z"/></svg></button>
       <a class="sy-key sy-yt" id="sy-yt" href="https://www.youtube.com/playlist?list=PLO2noumu0LRk" target="_blank" rel="noopener">YouTube ↗</a>
     </div>
+    <div class="sy-presets" id="sy-presets" role="group" aria-label="Symposium year"><span>Year</span></div>
   </div>
   <p class="sy-vh" id="sy-live" aria-live="polite"></p>
-  <div class="sy-below"><span>6th Symposium, 12 and 13 November 2026. Times in UTC.</span><span><a href="#programme">Full programme</a> · <a href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">Presenter Program</a></span></div>
+  <div class="sy-below"><span id="sy-when">6th Symposium, 12 and 13 November 2026. Times in UTC.</span><span><a href="#programme">Full programme</a><span id="sy-rec"> · <a href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">Presenter Program</a></span></span></div>
 </div></div></section>
 
 <section class="aii-band" id="programme"><div class="aii-wrap">
   <div class="aii-head">
-    <span class="aii-eyebrow">6th Applied Active Inference Symposium</span>
-    <h2 class="aii-h2">The 2026 programme</h2>
-    <p class="aii-lead" style="margin-top:14px">All 55 contributions in the <a class="aii-more" href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">Presenter Program</a>, each with its recording: two days of live sessions and workshops, and the recorded talks released alongside them. Times are in UTC.</p>
+    <span class="aii-eyebrow" id="sy-ped">6th Applied Active Inference Symposium</span>
+    <h2 class="aii-h2" id="sy-ph">The 2026 programme</h2>
+    <p class="aii-lead" style="margin-top:14px" id="sy-plead"></p>
   </div>
   <div class="sy-tools">
-    <div class="sy-filter" role="group" aria-label="Show">
-      <button type="button" data-f="all" aria-pressed="true">All<span></span></button>
-      <button type="button" data-f="live" aria-pressed="false">Live sessions<span></span></button>
-      <button type="button" data-f="workshop" aria-pressed="false">Workshops<span></span></button>
-      <button type="button" data-f="recorded" aria-pressed="false">Recorded talks<span></span></button>
-    </div>
+    <div class="sy-filter" role="group" aria-label="Show" id="sy-filter"></div>
     <label class="sy-search"><span class="sy-vh">Search the programme</span><input type="search" id="sy-q" placeholder="Search titles, presenters, abstracts" autocomplete="off"></label>
     <p class="sy-count" id="sy-count" aria-live="polite"></p>
   </div>
   <div id="sy-programme"></div>
-  <p class="aii-source">Programme from the 2026 Presenter Program, version 3.4.1 (<a href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">doi:10.5281/zenodo.24838459</a>), snapshot of 4 December 2026, and its source in the <a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener">Symposium repository</a>. Recordings are on the Institute's <a href="https://www.youtube.com/playlist?list=PLO2noumu0LRk" target="_blank" rel="noopener">YouTube playlist</a>. Live sessions open at their place in the day's stream.</p>
+  <p class="aii-source" id="sy-source"></p>
 </div></section>
 
 <section class="aii-band" id="earlier"><div class="aii-wrap">
@@ -276,15 +280,15 @@
   </div>
   <ul class="sy-years">
     <li><span class="sy-yr">2025</span><div><h3>5th Applied Active Inference Symposium</h3><p>Book of abstracts on Zenodo.</p></div>
-      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpwA70LPijr7eJgW3aVf9B5" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.17575211" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
+      <div class="sy-acts"><button type="button" class="sy-go" data-year="2025">Watch here</button><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpwA70LPijr7eJgW3aVf9B5" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.17575211" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
     <li><span class="sy-yr">2024</span><div><h3>4th Applied Active Inference Symposium</h3><p>Book of abstracts on Zenodo.</p></div>
-      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpENtnBVYd3qpDyVuV9ePfw" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.14106553" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
+      <div class="sy-acts"><button type="button" class="sy-go" data-year="2024">Watch here</button><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpENtnBVYd3qpDyVuV9ePfw" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.14106553" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
     <li><span class="sy-yr">2023</span><div><h3>3rd Applied Active Inference Symposium</h3><p>Enacting Ecosystems of Shared Intelligence.</p></div>
-      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdqlKoFes0LEWfMpggEoT2D8" target="_blank" rel="noopener">Recordings ↗</a></div></li>
+      <div class="sy-acts"><button type="button" class="sy-go" data-year="2023">Watch here</button><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdqlKoFes0LEWfMpggEoT2D8" target="_blank" rel="noopener">Recordings ↗</a></div></li>
     <li><span class="sy-yr">2022</span><div><h3>2nd Applied Active Inference Symposium</h3><p>Robotics. Proceedings on Zenodo.</p></div>
-      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1Iwdqjr0ytFJ-SJRG5riQBfA36" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.7402485" target="_blank" rel="noopener">Proceedings ↗</a></div></li>
-    <li><span class="sy-yr">2021</span><div><h3>1st Applied Active Inference Symposium</h3><p>Transcript on Zenodo.</p></div>
-      <div class="sy-acts"><a href="https://doi.org/10.5281/zenodo.5797072" target="_blank" rel="noopener">Transcript ↗</a></div></li>
+      <div class="sy-acts"><button type="button" class="sy-go" data-year="2022">Watch here</button><a href="https://www.youtube.com/playlist?list=PLNm0u2n1Iwdqjr0ytFJ-SJRG5riQBfA36" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.7402485" target="_blank" rel="noopener">Proceedings ↗</a></div></li>
+    <li><span class="sy-yr">2021</span><div><h3>1st Applied Active Inference Symposium</h3><p>With Karl Friston, in three parts. Transcript on Zenodo.</p></div>
+      <div class="sy-acts"><button type="button" class="sy-go" data-year="2021">Watch here</button><a href="https://doi.org/10.5281/zenodo.5797072" target="_blank" rel="noopener">Transcript ↗</a></div></li>
   </ul>
 </div></section>
 
@@ -292,11 +296,16 @@
 <div id="site-footer"></div>
 <script src="../site-components.js"></script>
 <script src="../assets/symposium/symposium-2026.js"></script>
+<script src="../assets/symposium/symposium-2025.js"></script>
+<script src="../assets/symposium/symposium-2024.js"></script>
+<script src="../assets/symposium/symposium-2023.js"></script>
+<script src="../assets/symposium/symposium-2022.js"></script>
+<script src="../assets/symposium/symposium-2021.js"></script>
 <script>
 (function () {
-  const D = (window.AII_SYMPOSIUM || {})[2026];
-  if (!D) return;
-  const IMG = '../assets/symposium/2026/';
+  const ALL = window.AII_SYMPOSIUM || {};
+  const YEARS = Object.keys(ALL).map(Number).sort((a, b) => b - a);
+  if (!YEARS.length) return;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -304,34 +313,48 @@
   const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg>';
   const clock = (iso) => iso.slice(11, 16);
   const hms = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
-  const dayName = { 1: 'Thursday 12 November', 2: 'Friday 13 November' };
+  const ord = (n) => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
+  const plural = (k) => / and /.test(k) ? k : k.replace(/(\w)$/, '$1s');
+  const doi = (d) => `<a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a>`;
+  const playlist = (D) => D.playlist ? `https://www.youtube.com/playlist?list=${D.playlist}` : '';
 
-  // ── stations: every video and every live slot, once ──
-  const plays = [], byKey = new Map();
-  const add = (p) => { p.key = p.video + (p.slot || p.t ? '@' + p.t : ''); if (!byKey.has(p.key)) { byKey.set(p.key, p); plays.push(p); } return byKey.get(p.key); };
-  const trailer = add({ video: D.trailer, t: 0, title: 'The 6th Symposium in five minutes', who: 'Active Inference Institute', kind: 'Preview', thumb: D.trailer + '-lg', band: 'all' });
-  const streams = D.streams.map((s) => add({ video: s.video, t: 0, title: 'Day ' + s.day + ', the full stream', who: dayName[s.day] + ', from ' + clock(s.start_utc) + ' UTC', kind: 'Day ' + s.day + ' livestream', thumb: s.video + '-lg', stream: s, band: 'd' + s.day }));
-  const slots = D.items.flatMap((i) => i.slots.map((s) => ({ item: i, slot: s }))).sort((a, b) => a.slot.start.localeCompare(b.slot.start));
-  slots.forEach(({ item, slot }) => { slot.play = add({ video: slot.stream, t: slot.t, title: item.title, who: item.presenter, kind: item.kind, item, slot, thumb: slot.stream + '-lg', band: 'd' + slot.day }); });
-  D.items.forEach((i) => { i.plays = i.videos.map((v) => add({ video: v, t: 0, title: i.videos.length > 1 ? (D.titles[v] || i.title).replace(/^[^:“]+:\s*/, '').replace(/[“”]/g, '') : i.title, who: i.presenter, kind: i.slots.length ? 'Recording' : i.kind, item: i, thumb: v, band: 'talks' })); });
-  const BANDS = {
-    all: { name: 'All · 2026', list: [trailer, streams[0], ...plays.filter((p) => p.slot && p.slot.day === 1), streams[1], ...plays.filter((p) => p.slot && p.slot.day === 2), ...plays.filter((p) => p.band === 'talks')] },
-    d1: { name: 'Day 1 · 12 Nov', list: [streams[0], ...plays.filter((p) => p.slot && p.slot.day === 1)] },
-    d2: { name: 'Day 2 · 13 Nov', list: [streams[1], ...plays.filter((p) => p.slot && p.slot.day === 2)] },
-    talks: { name: 'Talks', list: plays.filter((p) => p.band === 'talks') },
-  };
+  // ── each year's stations: every video, and every contribution whose time in a stream is known ──
+  const SETS = {};
+  function stations(year) {
+    const D = ALL[year], plays = [], byKey = new Map();
+    const add = (p) => { p.key = p.video + (p.slot || p.t ? '@' + p.t : ''); p.year = year; if (!byKey.has(p.key)) { byKey.set(p.key, p); plays.push(p); } return byKey.get(p.key); };
+    const sname = (s) => s.label + (s.when ? ', ' + s.when : '');
+    const trailer = D.trailer ? add({ video: D.trailer, t: 0, title: `The ${ord(Number(D.edition.match(/\d+/)[0]))} Symposium in five minutes`, who: 'Active Inference Institute', kind: 'Preview', thumb: D.trailer + '-lg', band: 'all' }) : null;
+    const streams = D.streams.map((s) => add({ video: s.video, t: 0, title: `${s.label}, the full ${s.start_utc ? 'stream' : 'recording'}`, who: s.start_utc ? `${s.when}, from ${clock(s.start_utc)} UTC` : (s.when || D.edition), kind: s.start_utc ? s.label + ' livestream' : D.edition, thumb: s.video + '-lg', stream: s, band: 'd' + s.day }));
+    const sOf = (d) => D.streams.find((s) => s.day === d);
+    const timed = D.items.flatMap((i) => i.slots.filter((s) => s.src !== 'part').map((s) => ({ item: i, slot: s })))
+      .sort((a, b) => a.slot.day - b.slot.day || (a.slot.start || '').localeCompare(b.slot.start || '') || a.slot.t - b.slot.t);
+    timed.forEach(({ item, slot }) => { slot.play = add({ video: slot.stream, t: slot.t, title: item.title, who: item.presenter, kind: slot.kind || item.kind, item, slot, stream: undefined, thumb: slot.stream + '-lg', band: 'd' + slot.day, part: sOf(slot.day) }); });
+    D.items.forEach((i) => {
+      i.plays = i.videos.map((v) => add({ video: v, t: 0, title: i.videos.length > 1 ? (D.titles[v] || i.title).replace(/^[^:“"]+:\s*/, '').replace(/[“”"]/g, '') : i.title, who: i.presenter, kind: i.slots.length ? 'Recording' : i.kind, item: i, thumb: v, band: 'talks' }));
+      i.slots.filter((s) => s.src === 'part').forEach((s) => { s.play = streams[D.streams.indexOf(sOf(s.day))]; });
+    });
+    const talks = plays.filter((p) => p.band === 'talks');
+    const BANDS = { all: { name: 'All · ' + year, list: [trailer, ...D.streams.flatMap((s, k) => [streams[k], ...plays.filter((p) => p.slot && p.slot.day === s.day)]), ...talks].filter(Boolean) } };
+    D.streams.forEach((s, k) => { BANDS['d' + s.day] = { name: year + ' · ' + s.label, label: s.label, list: [streams[k], ...plays.filter((p) => p.slot && p.slot.day === s.day)] }; });
+    if (talks.length) BANDS.talks = { name: year + ' · ' + (D.year === 2026 ? 'Talks' : 'Recordings'), label: D.year === 2026 ? 'Talks' : 'Recordings', list: talks };
+    return { D, plays, byKey, BANDS, timed, trailer, streams, sname };
+  }
+  YEARS.forEach((y) => { SETS[y] = stations(y); });
 
   // ── state ──
-  let band = 'all', idx = 0, onAir = null, playing = false, vol = 80, iframe = null, timer = null;
-  const tuned = () => BANDS[band].list[idx];
+  let S = null, year = 0, band = 'all', idx = 0, onAir = null, playing = false, vol = 80, iframe = null, timer = null;
+  const tuned = () => S.BANDS[band].list[idx];
   const live = $('#sy-live');
 
   // ── the screen ──
   const screen = $('#sy-screen');
   function poster(p) {
     iframe = null; onAir = null; playing = false;
-    const card = p.slot ? `<span class="sy-mark" aria-hidden="true">AII · Symposium 2026</span><span class="sy-pcap"><em>${clock(p.slot.start)}</em><small>${esc(label(p))}</small><strong>${esc(p.title)}</strong><span>${esc(p.who)}</span></span>` : '';
-    screen.innerHTML = `<button type="button" class="sy-poster${p.slot ? ' sy-card-t' : ''}" aria-label="Play ${esc(p.title)}">${p.slot ? '' : `<img src="${IMG + p.thumb}.webp" alt="">`}${card}<span class="sy-pplay">${PLAY}</span></button>`;
+    const at = p.slot ? (p.slot.start ? clock(p.slot.start) : '+' + hms(p.t)) : '';
+    const sub = p.slot && p.slot.session ? ' · ' + p.slot.session : '';
+    const card = p.slot ? `<span class="sy-mark" aria-hidden="true">AII · Symposium ${p.year}</span><span class="sy-pcap"><em>${at}</em><small>${esc(label(p) + sub)}</small><strong>${esc(p.title)}</strong><span>${esc(p.who)}</span></span>` : '';
+    screen.innerHTML = `<button type="button" class="sy-poster${p.slot ? ' sy-card-t' : ''}" aria-label="Play ${esc(p.title)}">${p.slot ? '' : `<img src="../assets/symposium/${p.year}/${p.thumb}.webp" alt="">`}${card}<span class="sy-pplay">${PLAY}</span></button>`;
     $('.sy-poster', screen).addEventListener('click', () => start(p));
   }
   function start(p) {
@@ -356,28 +379,29 @@
 
   // ── the display ──
   function label(p) {
-    if (p.slot) return `Day ${p.slot.day} · ${clock(p.slot.start)}–${clock(p.slot.end)} UTC · ${p.kind}`;
+    if (p.slot) return p.slot.start ? `${p.part.label} · ${clock(p.slot.start)}–${clock(p.slot.end)} UTC · ${p.kind}` : `${p.part.label} · from ${hms(p.t)} · ${p.kind}`;
     return p.kind;
   }
   function scale() {
-    const list = BANDS[band].list, n = list.length, sc = $('#sy-scale');
+    const list = S.BANDS[band].list, n = list.length, sc = $('#sy-scale');
     $$('b, em', sc).forEach((e) => e.remove());
     const marks = [];
     list.forEach((p, i) => {
       const x = n > 1 ? (i / (n - 1)) * 100 : 50;
       let lab = '';
-      if (band === 'all') lab = p.stream ? 'DAY ' + p.stream.day : (p.band === 'talks' && list[i - 1] && list[i - 1].band !== 'talks') ? 'TALKS' : '';
-      else if (p.stream) lab = clock(p.stream.start_utc);
-      else if (p.slot && /^(1[0-9]|2[0-9]):00$/.test(clock(p.slot.start)) && Number(clock(p.slot.start).slice(0, 2)) % 2 === 0 && clock(p.slot.start) !== clock((list[0].stream || {}).start_utc || 'T00:00')) lab = clock(p.slot.start);
+      if (band === 'all') lab = p.stream ? p.stream.label.toUpperCase() : (p.band === 'talks' && list[i - 1] && list[i - 1].band !== 'talks') ? S.BANDS.talks.label.toUpperCase() : '';
+      else if (p.stream) lab = p.stream.start_utc ? clock(p.stream.start_utc) : 'START';
+      else if (p.slot && p.slot.start && /^\d\d:00$/.test(clock(p.slot.start)) && Number(clock(p.slot.start).slice(0, 2)) % 2 === 0 && clock(p.slot.start) !== clock(list[0].stream.start_utc || 'T00:00')) lab = clock(p.slot.start);
+      else if (p.slot && !p.slot.start && n < 12) lab = Math.floor(p.t / 3600) + ':' + String(Math.floor(p.t / 60) % 60).padStart(2, '0');
       else if (band === 'talks' && (i + 1) % 10 === 0) lab = String(i + 1);
       marks.push(`<b class="${lab ? 'sy-major' : ''}" style="left:${x}%"></b>`);
-      if (lab) marks.push(`<em style="left:${Math.min(Math.max(x, 3), 97)}%">${lab}</em>`);
+      if (lab) marks.push(`<em style="${x < 8 ? 'left:0;transform:none' : x > 92 ? 'left:auto;right:0;transform:none' : 'left:' + x + '%'}">${lab}</em>`);
     });
     sc.insertAdjacentHTML('beforeend', marks.join(''));
   }
   function render() {
-    const list = BANDS[band].list, p = tuned();
-    $('#sy-band').textContent = BANDS[band].name;
+    const list = S.BANDS[band].list, p = tuned();
+    $('#sy-band').textContent = S.BANDS[band].name;
     $('#sy-num').innerHTML = String(idx + 1).padStart(2, '0') + `<small>/${list.length}</small>`;
     $('#sy-ltitle').textContent = p.title;
     $('#sy-lwho').textContent = p.who + ' · ' + label(p);
@@ -396,16 +420,17 @@
     $('#sy-yt').href = `https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}`;
     const vk = $('#sy-volume'); vk.style.setProperty('--a', (-135 + vol / 100 * 270) + 'deg'); vk.setAttribute('aria-valuenow', vol); vk.setAttribute('aria-valuetext', vol ? vol + '%' : 'muted');
     $$('[data-band]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.band === band ? 'true' : 'false'));
+    $$('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.preset) === year ? 'true' : 'false'));
   }
   function tune(i) {
-    const list = BANDS[band].list; i = Math.max(0, Math.min(list.length - 1, i)); if (i === idx) return;
+    const list = S.BANDS[band].list; i = Math.max(0, Math.min(list.length - 1, i)); if (i === idx) return;
     idx = i; render();
     if (!onAir) poster(tuned());
     clearTimeout(timer); timer = setTimeout(() => { live.textContent = `${idx + 1}: ${tuned().title}, ${tuned().who}`; }, 450);
   }
   function setBand(b, keep) {
     const cur = keep || tuned(); band = b;
-    const j = BANDS[b].list.indexOf(cur); idx = j >= 0 ? j : 0; scale(); render();
+    const j = S.BANDS[b].list.indexOf(cur); idx = j >= 0 ? j : 0; scale(); render();
     if (!onAir) poster(tuned());
   }
   function push() { const p = tuned(); if (onAir && onAir.key === p.key) { command(playing ? 'pauseVideo' : 'playVideo'); playing = !playing; render(); } else start(p); }
@@ -428,68 +453,137 @@
   }
   knob($('#sy-select'), (d) => tune(Math.abs(d) > 1 ? (d > 0 ? 1e6 : 0) : idx + d), push);
   knob($('#sy-volume'), (d) => { vol = Math.max(0, Math.min(100, Math.abs(d) > 1 ? (d > 0 ? 100 : 0) : vol + d * 2)); command(vol ? 'unMute' : 'mute'); command('setVolume', [vol]); render(); });
-  $$('[data-band]').forEach((b) => b.addEventListener('click', () => setBand(b.dataset.band)));
   $('#sy-prev').addEventListener('click', () => { tune(idx - 1); if (onAir) start(tuned()); });
   $('#sy-next').addEventListener('click', () => { tune(idx + 1); if (onAir) start(tuned()); });
   $('#sy-toggle').addEventListener('click', push);
+  $('#sy-bands').addEventListener('click', (e) => { const b = e.target.closest('[data-band]'); if (b) setBand(b.dataset.band); });
+
+  // ── presets: one per Symposium ──
+  $('#sy-presets').insertAdjacentHTML('beforeend', YEARS.map((y) => `<button type="button" class="sy-key sy-pre" data-preset="${y}" aria-pressed="false" aria-label="${ALL[y].edition}, ${y}"><small>${ord(Number(ALL[y].edition.match(/\d+/)[0]))}</small>${y}</button>`).join(''));
+  $('#sy-presets').addEventListener('click', (e) => { const b = e.target.closest('[data-preset]'); if (b) choose(Number(b.dataset.preset), undefined, true); });
 
   // ── the programme ──
-  const recorded = D.items.filter((i) => !i.slots.length);
-  const liveItems = D.items.filter((i) => i.slots.length);
-  const abs = (i) => i.abstract ? `<details class="sy-abs"><summary>Abstract</summary><p>${esc(i.abstract)}</p></details>` : '<p class="sy-pending">Abstract pending in the Presenter Program.</p>';
-  const yt = (p) => `<a href="https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}" target="_blank" rel="noopener">YouTube ↗</a>`;
   const text = (i) => esc((i.title + ' ' + i.presenter + ' ' + (i.abstract || '')).toLowerCase());
-  function row({ item, slot }) {
-    const p = slot.play, first = item.slots.indexOf(slot) === 0;
-    const extra = item.plays.length ? `<div class="sy-more">Also: ${item.plays.map((q) => `<button type="button" data-play="${esc(q.key)}">${esc(q.title)}</button>`).join('')}</div>` : '';
-    const twice = item.slots.length > 1 ? `<span class="sy-kind">${first ? 'First' : 'Second'} of two sessions</span>` : '';
-    return `<li class="sy-row" data-key="${esc([p.key, ...item.plays.map((q) => q.key)].join(' '))}" data-kind="${item.kind === 'Workshop' ? 'workshop' : 'live'}" data-text="${text(item)}"${first ? ` id="${item.id}"` : ''}>
-      <div class="sy-time">${clock(slot.start)}–${clock(slot.end)}<span>UTC</span></div>
-      <div><h4>${esc(item.title)}</h4><p class="sy-who">${esc(item.presenter)}</p><span class="sy-kind">${esc(item.kind)}</span>${twice}${extra}${abs(item)}</div>
-      <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div></li>`;
+  const yt = (p) => `<a href="https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}" target="_blank" rel="noopener">YouTube ↗</a>`;
+  function programme() {
+    const D = S.D, prog = D.year >= 2026;
+    const abs = (i) => i.abstract ? `<details class="sy-abs"><summary>Abstract</summary><p>${esc(i.abstract)}</p></details>` : prog ? '<p class="sy-pending">Abstract pending in the Presenter Program.</p>' : '';
+    const notBook = (i) => i.book === false ? `<span class="sy-kind">In the playlist, not in the book of abstracts</span>` : '';
+    const kindOf = (i) => i.kind;
+    function row({ item, slot }) {
+      const p = slot.play, first = item.slots.indexOf(slot) === 0, part = slot.src === 'part';
+      const extra = item.plays.length ? `<div class="sy-more">Also: ${item.plays.map((q) => `<button type="button" data-play="${esc(q.key)}">${esc(q.title)}</button>`).join('')}</div>` : '';
+      const twice = item.slots.length > 1 ? `<span class="sy-kind">${first ? 'First' : 'Second'} of two sessions</span>` : '';
+      const kinds = [slot.kind && !item.kind.includes(slot.kind) ? slot.kind : '', item.kind].filter(Boolean).map((k) => `<span class="sy-kind">${esc(k)}</span>`).join('');
+      const within = slot.session ? `<p class="sy-pending">In “${esc(slot.session)}”</p>` : '';
+      const when = slot.start ? `${clock(slot.start)}–${clock(slot.end)}<span>UTC</span>` : part ? `${esc(p.stream.label)}<span>time not yet marked</span>` : `${hms(slot.t)}<span>into the ${S.D.streams.length > 1 ? 'session' : 'stream'}</span>`;
+      return `<li class="sy-row" data-key="${esc([part ? '' : p.key, ...item.plays.map((q) => q.key)].join(' ').trim())}" data-kind="${esc(kindOf(item))}" data-text="${text(item)}"${first ? ` id="${item.id}"` : ''}>
+        <div class="sy-time">${when}</div>
+        <div><h4>${esc(item.title)}</h4><p class="sy-who">${esc(item.presenter)}</p>${kinds}${twice}${within}${extra}${abs(item)}</div>
+        <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}${part ? 'Play ' + esc(p.stream.label) : 'Play'}</button>${yt(p)}</div></li>`;
+    }
+    function full(p) {
+      return `<li class="sy-row" data-key="${esc(p.key)}" data-kind="*" data-text="">
+        <div class="sy-time">${p.stream.start_utc ? clock(p.stream.start_utc) + '<span>UTC</span>' : 'Start'}</div>
+        <div><h4>${esc(p.title.replace(/^.*?, /, '').replace(/^./, (c) => c.toUpperCase()))}</h4><p class="sy-who">${esc(p.who)}</p></div>
+        <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div></li>`;
+    }
+    function card(i) {
+      const p = i.plays[0];
+      return `<li class="sy-card" data-key="${esc(p.key)}" data-kind="${esc(kindOf(i))}" data-text="${text(i)}" id="${i.id}">
+        <button type="button" class="sy-thumb" data-play="${esc(p.key)}" aria-label="Play ${esc(i.title)}"><img src="../assets/symposium/${D.year}/${p.video}.webp" alt="" loading="lazy" width="480" height="270"></button>
+        <h4>${esc(i.title)}</h4><p class="sy-who">${esc(i.presenter)}</p>${D.year === 2026 ? '' : `<span class="sy-kind">${esc(i.kind)}</span>`}${notBook(i)}
+        <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div>${abs(i)}</li>`;
+    }
+    function lost(i) {
+      const where = playlist(D) ? `<a href="${playlist(D)}" target="_blank" rel="noopener">Playlist ↗</a>` : '';
+      return `<li class="sy-row" data-kind="${esc(kindOf(i))}" data-text="${text(i)}" id="${i.id}">
+        <div class="sy-time">–</div>
+        <div><h4>${esc(i.title)}</h4><p class="sy-who">${esc(i.presenter)}</p><span class="sy-kind">${esc(i.kind)}</span><p class="sy-pending">Not yet found in the recordings.</p>${abs(i)}</div>
+        <div class="sy-acts">${where}</div></li>`;
+    }
+    const recorded = D.items.filter((i) => !i.slots.length && i.videos.length);
+    const missing = D.items.filter((i) => !i.slots.length && !i.videos.length);
+    const inPart = (d) => D.items.flatMap((i) => i.slots.filter((s) => s.src === 'part' && s.day === d).map((s) => ({ item: i, slot: s })));
+    const groups = D.streams.map((s, k) => {
+      const rows = [...S.timed.filter((x) => x.slot.day === s.day), ...inPart(s.day)];
+      const note = s.note || (rows.length ? (S.timed.some((x) => x.slot.day === s.day) ? 'The full recording, then each contribution at its place in it.' : 'The full recording, then the contributions found in it.') : 'The full recording.');
+      return `<div class="sy-group" data-group><h3>${esc(s.label)} <small>${esc(s.when || '')}</small></h3><p>${esc(note)}</p><ul class="sy-rows">${full(S.streams[k])}${rows.map(row).join('')}</ul></div>`;
+    });
+    if (recorded.length) groups.push(`<div class="sy-group" data-group><h3>${D.year === 2026 ? 'Recorded talks' : 'Recordings'} <small>${recorded.length} ${D.year === 2026 ? 'talks' : 'videos'}</small></h3><p>${D.year === 2026 ? 'Released on YouTube with the Symposium, in the Presenter Program’s order.' : 'Uploaded to the Symposium playlist one by one, in the order of the ' + esc(D.source.label.toLowerCase()) + '.'}</p><ul class="sy-cards">${recorded.map(card).join('')}</ul></div>`);
+    if (missing.length) groups.push(`<div class="sy-group" data-group><h3>Not yet found <small>${missing.length}</small></h3><p>In the ${esc(D.source.label.toLowerCase())}, but not yet placed in a recording.</p><ul class="sy-rows">${missing.map(lost).join('')}</ul></div>`);
+    $('#sy-programme').innerHTML = groups.join('') + '<p class="sy-empty" id="sy-none" hidden>Nothing in the programme matches that search.</p>';
+
+    // the filters: one per kind of contribution
+    const kinds = [...new Set(D.items.map(kindOf))];
+    $('#sy-filter').innerHTML = D.items.length ? `<button type="button" data-f="all" aria-pressed="true">All<span>${D.items.length}</span></button>` + kinds.map((k) => `<button type="button" data-f="${esc(k)}" aria-pressed="false">${esc(plural(k))}<span>${D.items.filter((i) => kindOf(i) === k).length}</span></button>`).join('') : '';
+    $('.sy-tools').hidden = !D.items.length;
+    f = 'all'; $('#sy-q').value = '';
+
+    // the words around it
+    $('#sy-ped').textContent = D.edition + (D.theme ? ' · ' + D.theme : '');
+    $('#sy-ph').textContent = `The ${D.year} programme`;
+    $('#sy-plead').textContent = D.lead;
+    const src = D.source ? `Programme from the ${D.year} ${esc(D.source.label)}${D.source.note ? ', ' + esc(D.source.note) : ''} (${doi(D.source.doi)})${prog ? ', and its source in the <a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener">Symposium repository</a>' : ''}. ` : '';
+    const pl = playlist(D) ? `Recordings are on the Institute’s <a href="${playlist(D)}" target="_blank" rel="noopener">YouTube playlist</a>. ` : 'Recordings are on the Institute’s YouTube channel. ';
+    const how = S.timed.length ? (prog ? 'Live sessions open at their place in the day’s stream.' : 'Talks open at their place in the session.') : '';
+    $('#sy-source').innerHTML = src + pl + how;
+    $('#sy-when').textContent = `${D.edition}, ${D.dates}.${S.timed.some((x) => x.slot.start) ? ' Times in UTC.' : ''}`;
+    $('#sy-rec').innerHTML = D.source ? ` · <a href="https://doi.org/${D.source.doi}" target="_blank" rel="noopener">${esc(D.source.label)}</a>` : (playlist(D) ? ` · <a href="${playlist(D)}" target="_blank" rel="noopener">Playlist</a>` : '');
+    filter();
   }
-  function card(i) {
-    const p = i.plays[0];
-    return `<li class="sy-card" data-key="${esc(p.key)}" data-kind="recorded" data-text="${text(i)}" id="${i.id}">
-      <button type="button" class="sy-thumb" data-play="${esc(p.key)}" aria-label="Play ${esc(i.title)}"><img src="${IMG + p.video}.webp" alt="" loading="lazy" width="480" height="270"></button>
-      <h4>${esc(i.title)}</h4><p class="sy-who">${esc(i.presenter)}</p>
-      <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div>${abs(i)}</li>`;
+  let f = 'all';
+  function filter() {
+    const D = S.D, q = $('#sy-q').value.trim().toLowerCase(), seen = new Set();
+    $$('#sy-programme [data-kind]').forEach((el) => {
+      const on = el.dataset.kind === '*' ? (f === 'all' && !q) : (f === 'all' || el.dataset.kind === f) && (!q || el.dataset.text.includes(q));
+      el.hidden = !on; if (on && el.dataset.kind !== '*') seen.add(el.dataset.text);
+    });
+    $$('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-kind]:not([hidden])'); });
+    $('#sy-none').hidden = !D.items.length || seen.size > 0;
+    const placed = D.items.filter((i) => i.slots.some((s) => s.src !== 'part')).length, parts = D.items.filter((i) => i.slots.length && i.slots.every((s) => s.src === 'part')).length;
+    const own = D.items.filter((i) => !i.slots.length && i.videos.length).length, none = D.items.filter((i) => !i.slots.length && !i.videos.length).length;
+    const bits = [placed && `${placed} at ${D.year >= 2026 ? 'their time in the day’s stream' : 'their place in the recording'}`, parts && `${parts} in a known part, start time not yet marked`, own && `${own} recorded on ${own > 1 ? 'their' : 'its'} own`, none && `${none} not yet found`].filter(Boolean);
+    $('#sy-count').textContent = (f === 'all' && !q) ? `${D.items.length} contributions: ${bits.join('; ')}.` : `${seen.size} of ${D.items.length} contributions.`;
   }
-  const day = (d) => slots.filter((s) => s.slot.day === d);
-  $('#sy-programme').innerHTML = `
-    <div class="sy-group" data-group><h3>Day 1 <small>Thursday 12 November</small></h3><p>Live sessions and a workshop, streamed from 12:00 UTC.</p><ul class="sy-rows">${day(1).map(row).join('')}</ul></div>
-    <div class="sy-group" data-group><h3>Day 2 <small>Friday 13 November</small></h3><p>Live sessions and workshops, streamed from 11:00 UTC.</p><ul class="sy-rows">${day(2).map(row).join('')}</ul></div>
-    <div class="sy-group" data-group><h3>Recorded talks <small>${recorded.length} talks</small></h3><p>Released on YouTube with the Symposium, in the Presenter Program's order.</p><ul class="sy-cards">${recorded.map(card).join('')}</ul></div>
-    <p class="sy-empty" id="sy-none" hidden>Nothing in the programme matches that search.</p>`;
+  $('#sy-filter').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; $$('#sy-filter button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); filter(); });
+  $('#sy-q').addEventListener('input', filter);
+
   document.addEventListener('click', (e) => {
+    const y = e.target.closest('[data-year]');
+    if (y) { e.preventDefault(); choose(Number(y.dataset.year), undefined, true); $('#watch').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     const b = e.target.closest('[data-play]'); if (!b) return;
-    const p = byKey.get(b.dataset.play); if (!p) return;
+    const p = S.byKey.get(b.dataset.play); if (!p) return;
     e.preventDefault();
-    if (BANDS[band].list.indexOf(p) < 0) setBand(p.band, p);
-    idx = BANDS[band].list.indexOf(p);
+    if (S.BANDS[band].list.indexOf(p) < 0) setBand(p.band, p);
+    idx = S.BANDS[band].list.indexOf(p);
     start(p);
     $('#watch').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
-  const counts = { all: D.items.length, live: liveItems.filter((i) => i.kind !== 'Workshop').length, workshop: D.items.filter((i) => i.kind === 'Workshop').length, recorded: recorded.length };
-  $$('.sy-filter button').forEach((b) => { $('span', b).textContent = counts[b.dataset.f]; });
-  let f = 'all';
-  function filter() {
-    const q = $('#sy-q').value.trim().toLowerCase(), seen = new Set();
-    $$('#sy-programme [data-kind]').forEach((el) => { const on = (f === 'all' || el.dataset.kind === f) && (!q || el.dataset.text.includes(q)); el.hidden = !on; if (on) seen.add(el.dataset.text); });
-    $$('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-kind]:not([hidden])'); });
-    $('#sy-none').hidden = seen.size > 0;
-    $('#sy-count').textContent = (f === 'all' && !q) ? `${D.items.length} contributions: ${liveItems.length} given live over two days, in ${slots.length} sessions, and ${recorded.length} recorded talks.` : `${seen.size} of ${D.items.length} contributions.`;
+  // ── choosing a year: its stations, its keys, its programme ──
+  function choose(y, first, pick) {
+    if (!SETS[y]) return;
+    const changed = y !== year;
+    S = SETS[y]; year = y;
+    if (changed) {
+      $('#sy-bands').innerHTML = Object.keys(S.BANDS).map((k) => `<button type="button" class="sy-key" data-band="${k}" aria-pressed="false">${k === 'all' ? 'All' : esc(S.BANDS[k].label)}</button>`).join('');
+      programme();
+    }
+    band = 'all'; idx = Math.max(0, S.BANDS.all.list.indexOf(first || S.trailer || S.streams[0]));
+    scale(); render(); mark();
+    if (!onAir) poster(tuned());
+    if (pick && !onAir) history.replaceState(null, '', y === YEARS[0] ? location.pathname + location.search : '#y=' + y);
+    live.textContent = changed && pick ? `${S.D.edition}, ${S.D.dates}: ${S.BANDS.all.list.length} stations.` : live.textContent;
   }
-  $$('.sy-filter button').forEach((b) => b.addEventListener('click', () => { f = b.dataset.f; $$('.sy-filter button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); filter(); }));
-  $('#sy-q').addEventListener('input', filter);
 
-  // ── start: a shared link tunes to its video, otherwise the preview ──
-  filter(); scale();
-  const m = location.hash.match(/^#v=([\w-]{11})(?:&t=(\d+))?$/);
-  const first = m && (byKey.get(m[1] + (m[2] ? '@' + m[2] : '')) || plays.find((p) => p.video === m[1]));
-  idx = Math.max(0, BANDS.all.list.indexOf(first || trailer));
-  render(); poster(tuned());
+  // ── start: a shared link tunes to its video or year, otherwise this year's preview ──
+  const m = location.hash.match(/^#v=([\w-]{11})(?:&t=(\d+))?$/), my = location.hash.match(/^#y=(\d{4})$/);
+  let firstPlay = null, firstYear = YEARS[0];
+  if (m) for (const y of YEARS) { const p = SETS[y].byKey.get(m[1] + (m[2] ? '@' + m[2] : '')) || SETS[y].plays.find((q) => q.video === m[1]); if (p) { firstPlay = p; firstYear = y; break; } }
+  else if (my && SETS[my[1]]) firstYear = Number(my[1]);
+  choose(firstYear, firstPlay || undefined);
+  if (firstPlay) { poster(firstPlay); }
 })();
 </script>
 </body>
