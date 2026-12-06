@@ -88,7 +88,7 @@
       </div>
       <div class="nav-item"><a href="${basePath}pages/simulations.html">Simulations</a></div>
       <div class="nav-item"><a href="${basePath}pages/research.html">Research</a></div>
-      <div class="nav-item"><a href="https://symposium.activeinference.institute/" target="_blank" rel="noopener">Symposium</a></div>
+      <div class="nav-item"><a href="${basePath}pages/symposium.html">Symposium</a></div>
       <div class="nav-item"><a href="${basePath}index.html#community">Community</a></div>
       <div class="nav-item"><a href="https://donate.activeinference.institute/" target="_blank" rel="noopener">Support</a></div>
       <div class="nav-cta-wrap"><a href="https://discord.com/invite/FSUvYD2p9S" target="_blank" rel="noopener" class="nav-cta">Get Involved</a></div>
@@ -130,7 +130,7 @@
       <a href="https://github.com/ActiveInferenceInstitute" target="_blank">Open-Source Code</a>
     </div>
   </div>
-  <div class="mobile-nav-section"><a href="https://symposium.activeinference.institute/" target="_blank">Symposium</a></div>
+  <div class="mobile-nav-section"><a href="${basePath}pages/symposium.html">Symposium</a></div>
   <div class="mobile-nav-section"><a href="${basePath}pages/simulations.html">Simulations</a></div>
   <div class="mobile-nav-section"><a href="${basePath}pages/research.html">Research</a></div>
   <div class="mobile-nav-section"><a href="https://donate.activeinference.institute/" target="_blank" rel="noopener">Support</a></div>
@@ -172,7 +172,7 @@
           <li><a href="https://discord.com/invite/FSUvYD2p9S" target="_blank">Discord</a></li>
           <li><a href="https://www.youtube.com/c/ActiveInference" target="_blank">YouTube</a></li>
           <li><a href="https://github.com/ActiveInferenceInstitute" target="_blank">GitHub</a></li>
-          <li><a href="https://symposium.activeinference.institute/" target="_blank">Symposium</a></li>
+          <li><a href="${basePath}pages/symposium.html">Symposium</a></li>
           <li><a href="https://newsletter.activeinference.institute/" target="_blank" rel="noopener">Newsletter</a></li>
         </ul>
       </div>
