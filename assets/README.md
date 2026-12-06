@@ -42,7 +42,7 @@ Sources, all the Institute's own or drawn for the collages:
 - Screenshots of this site's simulations.
 - Drawn for the collages, not copied from any publication: a POMDP generative model, variational and expected free energy, a Markov blanket partition, Gaussian belief updating, a predictive-coding hierarchy, a likelihood matrix, Dirichlet learning and policy selection, a free-energy landscape, and a reading-notes card. Labels name real series (Livestream, ModelStream, GuestStream, MorphStream, BookStream, Textbook Group cohorts, Fundamentals sessions, Symposium years).
 
-To change a collage, rebuild the image rather than layering more CSS.
+To change a collage, rebuild the image with the tools in [`scripts/collage/`](../scripts/collage/README.md) rather than layering more CSS.
 
 ### Other Assets
 | File | Description |
