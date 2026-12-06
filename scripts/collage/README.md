@@ -3,7 +3,7 @@
 The dark header on every page carries a torn-paper collage: fragments of the Institute's livestreams,
 symposia, textbook groups and simulations, with a few diagrams drawn for it. This folder holds
 everything needed to change one or make a new one. The finished images live in
-[`assets/collage/`](../../assets/collage/); which page uses which is listed in
+`assets/collage/`; which page uses which is listed in
 [`assets/README.md`](../../assets/README.md).
 
 ## What is here
