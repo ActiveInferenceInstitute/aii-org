@@ -1,7 +1,9 @@
 # Symposium viewer
 
-`pages/symposium.html` plays the Applied Active Inference Symposium in one screen, framed by torn
-pieces of the other recordings, with the full programme underneath. This folder builds what it
+`pages/symposium.html` plays the Applied Active Inference Symposium in one screen, raised over the
+Institute's collage, with a receiver console to tune through every session and the full programme
+underneath. The volume knob and the display's clock talk to the YouTube player through its standard
+`postMessage` interface (`enablejsapi=1`); nothing loads from YouTube until play is pressed. This folder builds what it
 reads.
 
 | File | Purpose |
