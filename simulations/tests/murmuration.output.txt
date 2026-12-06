@@ -1,0 +1,35 @@
+── 1. Determinism
+PASS  same seed gives bit-identical positions, headings and free energies after 300 steps
+PASS  a different seed gives a different run
+── 2. Neighbours: the grid search against a brute-force search
+PASS  each bird's neighbour set is its 7 nearest birds, whatever their distance (bet: at most 1% of 600 birds differ)   [0 differ]
+── 3. Equation 4: the push is minus kappa_a times dF/dv, by central finite differences
+PASS  analytic push = −κa ∂F/∂v for 50 birds (bet: max abs error < 1e-2 m/s², in single precision)   [max err 3.40e-4, largest push 5.12]
+── 4. Equation 3: beliefs descend F; the resting belief has a closed form
+PASS  a held bird's belief comes to rest at the solution of equation 3 set to zero (bet: within 0.01)   [max err 3.39e-6]
+PASS  the resting belief lies strictly between the expected and the sensed distance   [2/2→3.99, 6/2→4.42, 2/6→3.72, 0.2/2→3.12]
+PASS  more trust in the senses moves the belief toward what is sensed; more trust in the expectation moves it toward η
+── 5. One neighbour: the gap settles at the expected distance, from either side
+PASS  rear bird ends at η for η = 1.5, 2.2, 4 from gaps of 1 m and 6 m (bet: within 0.05 m after 12 s)   [1.50 1.50 2.20 2.20 4.00 4.00]
+PASS  held 6 m back, F is high; released, F falls to near zero (bet: below 1% of its held value)   [4.83 → 0.0000]
+── 6. Lining up with no rule for it
+PASS  beside a neighbour that turns 30°, the free bird turns to within 3° of it in 6 s and keeps its distance within 0.3 m   [headings 30.0° / 30.0°, distance 2.20]
+PASS  90 birds with headings scattered ±86° share a course within 10 s (bet: P > 0.95, one flock)   [P = 1.000, groups 1]
+── 7. The whole flock
+PASS  2,000 birds over the roost: flying together above 0.8, one flock, mean F below 1 (averaged over the last 20 s of 40)   [P = 0.88, share 1.00, F = 0.29, nearest neighbour 1.38 m]
+PASS  the page's figures for sensory precision 2 and 0.2 (0.88 and 0.84) are these runs, to two places   [0.88 and 0.84]
+PASS  with one neighbour the birds pair off (bet: largest linked set under 10%); with two most are linked (bet: over 80%)   [0.01 and 0.98]
+PASS  expecting 4 m instead of 2.2 m spreads the flock (bet: nearest-neighbour distance at least 1.5 times larger)   [1.38 → 2.57 m]
+PASS  action off for 20 s: F per bird rises above 10 and neighbours drift apart; back on for 10 s: F below 1   [F 0.24 → 14.4 → 0.57, nearest neighbour 1.46 → 2.30 m]
+PASS  the falcon: mean F peaks at more than 20 times its calm value, the falcon leaves, and F is back under 3 times calm by 60 s   [calm 0.37, peak 24.3 (×66), falcon gone at 32 s, F at 60 s 0.33]
+── 8. LIMIT: a turn does not cross a sheet of birds
+PASS  one edge held 35° off course for 4 s: the far edge turns by less than 10° in 15 s, and the flock splits (the page states this)   [far edge turned at most 6.5°, groups 2]
+── 9. The page
+PASS  the model block touches no DOM
+PASS  the page keeps to active inference: no other framework is named
+PASS  every equation the page shows is in the model: the three errors, the two belief rates and the push
+PASS  sources carry DOI links (bet: at least 15) and the three recordings are listed   [17 DOIs]
+PASS  three clips, each with a start before its end and a listed recording   [nf57wi3qLjk 1206–1287, odkks5F9ZMM 128–197, ran1M2UmD80 2002–2036]
+PASS  the page says what it is not
+
+24 passed, 0 failed, 93 s
