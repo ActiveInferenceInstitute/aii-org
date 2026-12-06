@@ -22,7 +22,7 @@ for (const file of tests) {
   }
 }
 
-for (const args of [['scripts/check-site.mjs'], ['test', ...tests]]) {
+for (const args of [['scripts/check-site.mjs'], ['scripts/build-sitemap.mjs', '--check'], ['test', ...tests]]) {
   const result = Bun.spawnSync([process.execPath, ...args], {
     cwd: root,
     stdio: ['ignore', 'inherit', 'inherit'],

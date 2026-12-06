@@ -42,6 +42,23 @@ destinations resolve; it does not establish that an external page is live or tha
 it is the right source (see
 [`research-sources.md`](../reference/research-sources.md) for scholarly-link policy).
 
+## Sitemap
+
+`sitemap.xml` is generated, not hand-edited:
+
+```bash
+bun scripts/build-sitemap.mjs          # rewrite sitemap.xml
+bun scripts/build-sitemap.mjs --check  # fail if the listed addresses are out of date
+```
+
+It lists the home page, every page in `pages/`, and every simulation the
+catalogue presents as a main entry. Original editions offered under "Open the
+original" are left out, so each topic has one listed address. `<lastmod>` is the
+date of each file's last commit (run it from a clone with enough history to
+reach those commits). The `--check` form runs inside `check-local.mjs` and
+compares addresses only, so a new page or catalogue entry fails the gate until
+the sitemap is rebuilt. `robots.txt` points crawlers to the sitemap.
+
 ## Continuous integration
 
 Run the local checks from a clean checkout of the exact commit being merged.
