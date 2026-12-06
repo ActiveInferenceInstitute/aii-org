@@ -43,24 +43,6 @@ test('the stored growth proxy is independent of prediction error and the branch 
   assert.equal(run('tip.ruptured'), true);
 });
 
-test('the original tree stores the precision-weighted growth proxy through a growth step', () => {
-  const run = loadPage('self_evidencing_tree.html');
-  run('const tip = segments[0]; tip.growth = 1; tip.C = 0.25; userPrecision = 2.5; update(0.05)');
-  const accumulator = run('tip.C');
-  const originalMismatch = run('tip.predictionError');
-  assert.ok(accumulator > 0.25);
-  assert.equal(run('tip.growthProxy'), accumulator * 2.5);
-  run('userPrior = 0; update(0)');
-  assert.notEqual(run('tip.predictionError'), originalMismatch);
-  assert.equal(run('tip.growthProxy'), accumulator * 2.5);
-
-  run('tip.C = C_STAR - 0.01; update(0)');
-  assert.ok(run('tip.growthProxy > C_STAR'));
-  assert.equal(run('tip.ruptured'), false);
-  run('tip.C = C_STAR + 0.01; update(0)');
-  assert.equal(run('tip.ruptured'), true);
-});
-
 test('the Medium policy question rewards lower preference cost minus information gain', () => {
   const question = loadPage()('quizData.medium.find(({ q }) => q.includes("Policies A and B"))');
   const [, cost, gainA, gainB] = question.q.match(/preference cost (\d+).*gains are (\d+) and (\d+)/);

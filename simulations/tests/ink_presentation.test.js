@@ -112,6 +112,8 @@ function startInk() {
   const context = vm.createContext({
     document: {
       getElementById: id => elements.get(id),
+      // The passive ink is painted on an offscreen layer. Its drawing is not counted.
+      createElement: () => makeElement('', false),
       querySelectorAll: selector => selector === '.tab-btn' ? [...buttons.values()] : tabContents,
     },
     window,

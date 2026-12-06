@@ -2,818 +2,321 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>The Self-Evidencing Tree — Active Inference &amp; Morphogenesis</title>
+<meta name="description" content="A tree that grows finer only where you look at it. Forks made by looking cannot be unmade, and the gold line through them is the path your attention drew. An illustration of path selection, made beside the Active Inference textbook.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap');
+:root{--ink:#231c0f;--soft:rgba(35,28,15,.7);--paper:rgba(248,245,238,.94);--line:rgba(120,100,70,.32);--gold:#b98619;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#f4f1eb;overflow:hidden;width:100vw;height:100vh;cursor:grab;font-family:'Cormorant Garamond',Georgia,serif}
-body.dragging{cursor:grabbing}
-canvas{display:block;width:100%;height:100%}
+html,body{height:100%}
+body{background:#f4f1eb;overflow:hidden;font-family:var(--serif);color:var(--ink);-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+body.dragging canvas{cursor:grabbing}
+.chip{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 12px rgba(60,45,20,.12)}
+button,a.btn{font:inherit;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:0;padding:8px 14px;min-height:40px;letter-spacing:.05em;font-size:17px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,a.btn:hover{border-color:rgba(120,100,70,.6)}
+button:focus-visible,a.btn:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+button.go{background:#2c2415;color:#f6eed8;border-color:#2c2415}
+button.go:hover{background:#40341d}
+[hidden]{display:none!important}
 
-/* ── HUD ── */
-#hud{position:fixed;bottom:16px;left:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(35,28,15,.85);line-height:1.9;pointer-events:none;white-space:pre;background:rgba(244,241,235,.82);backdrop-filter:blur(8px);padding:10px 14px;border:1px solid rgba(120,100,70,.10)}
-#fep-hud{position:fixed;bottom:16px;right:18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(35,28,15,.75);line-height:1.85;pointer-events:none;text-align:right;white-space:pre;max-width:380px;background:rgba(244,241,235,.82);backdrop-filter:blur(8px);padding:10px 14px;border:1px solid rgba(120,100,70,.10)}
+#top{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#mast{padding:7px 14px 8px;max-width:min(520px,62vw)}
+#mast h1{font-size:clamp(17px,2.3vw,23px);font-weight:500;letter-spacing:.07em;line-height:1.15}
+#mast p{font-size:clamp(13px,1.5vw,15px);font-style:italic;color:var(--soft);margin-top:2px}
+#nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 
-/* ── Title ── */
-#eq{position:fixed;top:18px;left:20px;font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2vw,21px);font-weight:500;letter-spacing:.08em;color:rgba(35,28,15,.80);pointer-events:none;background:rgba(244,241,235,.80);backdrop-filter:blur(8px);padding:8px 14px;border:1px solid rgba(120,100,70,.10)}
-#title{position:fixed;top:18px;right:20px;font-family:'Cormorant Garamond',serif;font-size:clamp(14px,1.6vw,18px);font-weight:500;letter-spacing:.10em;color:rgba(35,28,15,.80);text-align:right;pointer-events:none;line-height:1.6;background:rgba(244,241,235,.80);backdrop-filter:blur(8px);padding:10px 16px;border:1px solid rgba(120,100,70,.10)}
-#zoom-hint{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;letter-spacing:.10em;color:rgba(35,28,15,.60);pointer-events:none;transition:opacity 3s;text-align:center;line-height:2;background:rgba(244,241,235,.75);backdrop-filter:blur(8px);padding:16px 28px;border:1px solid rgba(120,100,70,.08)}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100vw - 16px));z-index:5;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#dock>*{pointer-events:auto}
+#say{padding:9px 16px 10px;font-size:clamp(17px,2.2vw,21px);font-style:italic;line-height:1.3;text-align:center;min-height:2.2em}
+#acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#acts button{flex:0 1 auto}
+#read{display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--soft)}
+#read div{padding:6px 8px;border-left:1px solid var(--line);line-height:1.5}
+#read div:first-child{border-left:0}
+#read b{display:block;font-weight:400;font-size:15px;color:var(--ink)}
 
-/* ── Narrative bar ── */
-#narrative{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.4vw,24px);font-weight:400;font-style:italic;letter-spacing:.04em;color:rgba(35,28,15,0);text-align:center;pointer-events:none;max-width:660px;line-height:1.7;transition:color 1.5s ease;background:rgba(244,241,235,.85);backdrop-filter:blur(10px);padding:16px 26px;border:1px solid rgba(120,100,70,.08)}
-#narrative.visible{color:rgba(35,28,15,.75)}
+#zoomer{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}
+#zoomer button{width:42px;padding:0;font-size:22px;font-family:var(--mono)}
 
-/* ── Controls panel ── */
-#controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:32px;align-items:flex-end;z-index:15;opacity:0;transition:opacity 1.5s;pointer-events:none;background:rgba(244,241,235,.85);backdrop-filter:blur(12px);padding:16px 28px 14px;border:1px solid rgba(120,100,70,.12)}
-#controls.show{opacity:1;pointer-events:auto}
-.ctrl-group{display:flex;flex-direction:column;align-items:center;gap:5px}
-.ctrl-group label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:rgba(35,28,15,.65);text-transform:uppercase;text-align:center;line-height:1.5;font-weight:400}
-.ctrl-group input[type=range]{-webkit-appearance:none;width:140px;height:3px;background:rgba(100,80,50,.15);border-radius:0;outline:none}
-.ctrl-group input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:rgba(80,65,40,.45);border:1px solid rgba(80,65,40,.25);cursor:pointer;transition:all .2s}
-.ctrl-group input[type=range]::-webkit-slider-thumb:hover{background:rgba(80,65,40,.65);transform:scale(1.15)}
-.ctrl-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(35,28,15,.60);font-weight:400}
+#set{position:fixed;right:12px;top:calc(62px + env(safe-area-inset-top,0px));width:min(330px,calc(100vw - 24px));padding:14px 16px 12px;z-index:8}
+#set h2,#about h2{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+#set label{display:block;margin-top:10px;font-size:18px;font-weight:500}
+#set label small{display:block;font-size:14.5px;font-style:italic;font-weight:400;color:var(--soft);line-height:1.25}
+#set label span{font-family:var(--mono);font-size:11px;color:var(--soft);float:right;margin-top:6px}
+#set input[type=range]{width:100%;margin-top:6px;accent-color:#6b5530;height:24px}
+#set .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 
-/* ── Info button ── */
-#info-btn{position:fixed;top:18px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.4vw,16px);font-weight:500;letter-spacing:.08em;color:rgba(35,28,15,.70);background:rgba(244,241,235,.88);border:1px solid rgba(120,100,70,.20);padding:9px 24px;border-radius:0;cursor:pointer;z-index:20;transition:all .3s;backdrop-filter:blur(10px)}
-#info-btn:hover{color:rgba(35,28,15,.90);border-color:rgba(120,100,70,.40);background:rgba(248,245,238,.95)}
+#about{position:fixed;inset:0;z-index:20;background:rgba(35,28,15,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+#about article{background:#f8f5ee;border:1px solid var(--line);max-width:720px;width:100%;max-height:100%;overflow-y:auto;padding:26px clamp(18px,4vw,40px) 30px;position:relative;-webkit-overflow-scrolling:touch}
+#about h1{font-size:clamp(24px,4vw,32px);font-weight:500;letter-spacing:.05em;line-height:1.1;margin-bottom:4px}
+#about h2{margin-top:24px;color:#6b5530}
+#about p,#about li{font-size:clamp(17px,2.1vw,19.5px);line-height:1.45;margin-top:10px}
+#about ul{padding-left:1.2em}
+#about .by{font-style:italic;color:var(--soft);margin-top:0}
+#about .eq{font-family:var(--mono);font-size:13px;line-height:1.7;background:rgba(120,100,70,.09);border-left:2px solid var(--gold);padding:10px 14px;margin-top:12px;white-space:pre-wrap}
+#about .refs p{font-size:16px;line-height:1.35}
+#aboutClose{position:sticky;float:right;top:0;margin:-8px -8px 0 8px}
 
-/* ── Explainer panel ── */
-#explainer{position:fixed;top:0;right:-600px;width:min(560px,92vw);height:100vh;background:rgba(248,245,238,.98);border-left:1px solid rgba(120,100,70,.12);z-index:30;transition:right .5s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:40px 36px 56px;scrollbar-width:thin;scrollbar-color:rgba(120,100,70,.12) transparent}
-#explainer.open{right:0}
-#explainer::-webkit-scrollbar{width:5px}
-#explainer::-webkit-scrollbar-thumb{background:rgba(120,100,70,.12);border-radius:0}
-#ex-close{position:absolute;top:16px;right:20px;font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(40,30,15,.45);cursor:pointer;background:none;border:none;padding:4px 10px;transition:color .2s}
-#ex-close:hover{color:rgba(35,25,10,.7)}
-#explainer h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(22px,3vw,30px);letter-spacing:.15em;color:rgba(35,25,10,.72);margin-bottom:28px}
-#explainer h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(16px,1.9vw,20px);letter-spacing:.06em;color:rgba(35,25,10,.68);margin:32px 0 12px;border-bottom:1px solid rgba(120,100,70,.10);padding-bottom:8px}
-#explainer p{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(16px,1.7vw,19px);color:rgba(30,22,8,.68);line-height:1.85;margin-bottom:16px}
-#explainer em{font-style:italic;color:rgba(30,50,15,.78)}
-#explainer strong{font-weight:500;color:rgba(30,22,8,.78)}
-#explainer code{font-family:'JetBrains Mono',monospace;font-size:.82em;color:rgba(60,45,20,.62);background:rgba(120,100,70,.07);padding:2px 6px;border-radius:0}
-#explainer .eq-block{font-family:'JetBrains Mono',monospace;font-size:clamp(12px,1.3vw,14px);color:rgba(45,35,18,.58);background:rgba(120,100,70,.05);border-left:2px solid rgba(120,100,70,.15);padding:12px 16px;margin:16px 0;line-height:1.85;border-radius:0}
-#explainer .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,1.6vw,18px);color:rgba(30,22,8,.58);background:rgba(120,100,70,.035);border-left:2px solid rgba(120,100,70,.15);padding:14px 18px;margin:18px 0;line-height:1.85}
-#explainer .quote .attr{display:block;font-style:normal;font-size:.82em;color:rgba(50,38,18,.45);margin-top:8px;text-align:right}
-#explainer .note{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.2vw,13px);color:rgba(50,38,18,.40);line-height:1.7;margin-top:36px;padding-top:16px;border-top:1px solid rgba(120,100,70,.08)}
-#explainer .glossary-item{margin-bottom:18px}
-#explainer .glossary-term{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(35,25,10,.62);letter-spacing:.06em;font-weight:400}
-#explainer .glossary-def{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(30,22,8,.58);line-height:1.75;margin-top:4px;padding-left:14px;border-left:1px solid rgba(120,100,70,.10)}
-@media (max-width: 700px) {
-  #eq { left: auto; right: 12px; font-size: 14px; padding-inline: 8px; }
-  #title { top: 105px; left: 12px; right: 12px; text-align: center; }
-  #info-btn { top: 63px; left: 12px; transform: none; padding-inline: 12px; }
-  #hud { left: 12px; right: 12px; bottom: 105px; white-space: pre-wrap; font-size: 10px; line-height: 1.5; padding: 8px 10px; }
-  #fep-hud { display: none; }
-  #controls { left: 12px; right: 12px; bottom: 12px; transform: none; gap: 12px; padding: 10px; }
-  .ctrl-group { flex: 1; min-width: 0; }
-  .ctrl-group label { font-size: 9px; }
-  .ctrl-group input[type=range] { width: 100%; }
+@media (max-width:640px){
+  #mast p{display:none}#mast{padding:5px 10px 6px}
+  button,a.btn{font-size:15px;padding:6px 10px;min-height:38px}
+  #read{font-size:9.5px}#read b{font-size:13px}#read div{padding:5px 6px}
+  #say{padding:7px 10px 8px}
+  #zoomer{top:auto;bottom:calc(262px + env(safe-area-inset-bottom,0px));transform:none;right:8px}
+  #set{right:8px;top:calc(96px + env(safe-area-inset-top,0px))}
 }
-</style>
-
-<style>
-  .aii-floating-back {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    z-index: 20;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    transition: all 0.2s ease;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    letter-spacing: 0.3px;
-  }
-  .aii-floating-back:hover {
-    background: rgba(0, 0, 0, 0.85);
-    transform: translateY(-1px);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-  }
+@media (max-height:520px){#read{display:none}#mast p{display:none}}
 </style>
 </head>
 <body>
-<a href="../pages/simulations.html" class="aii-floating-back">&#8592; Back to Catalog</a>
-<canvas id="cv"></canvas>
+<canvas id="cv" tabindex="0" aria-label="A tree growing by forking, above ground and below. It grows finer only in the part being looked at. A gold line runs from the seed through the forks that looking has made."></canvas>
 
-<div id="eq">F = E<sub>Q</sub>[ln Q(μ) − ln P(o, μ)]</div>
-<div id="title">THE SELF-EVIDENCING TREE<br><span style="font-size:.7em;opacity:.6">Active Inference &amp; Morphogenesis</span><br><span style="font-size:.6em;opacity:.4">after Friston, Levin et al. (2015) · Parr, Pezzulo &amp; Friston (2022)</span></div>
+<div id="top">
+  <header id="mast" class="chip"><h1>The Self-Evidencing Tree</h1><p>Original version · the path grows where you look</p></header>
+  <nav id="nav" aria-label="Page"><a class="btn" href="../pages/simulations.html">&#8592; Catalog</a><button id="setBtn" type="button" aria-expanded="false">Settings</button><button id="aboutBtn" type="button">What is this tree?</button></nav>
+</div>
 
-<div id="hud"></div>
-<div id="fep-hud"></div>
-<div id="zoom-hint">scroll to zoom · drag to pan · double-click to reseed<br>zoom in = increase precision of observation</div>
-<div id="narrative"></div>
+<div id="zoomer"><button id="zin" type="button" aria-label="Look closer">+</button><button id="zout" type="button" aria-label="Step back">&minus;</button></div>
 
-<div id="controls">
-  <div class="ctrl-group">
-    <label>Precision Π<br><span style="font-size:.85em;opacity:.55">confidence in predictions</span></label>
-    <input type="range" id="precisionSlider" min="0.3" max="5" step="0.1" value="1">
-    <span class="ctrl-val" id="precisionVal">Π = 1.00</span>
+<section id="set" class="chip" hidden aria-label="Settings">
+  <h2>How the tree grows</h2>
+  <label for="sInt">Lean <span id="vInt"></span><small>How strongly new growth is pulled toward light above and water below.</small></label>
+  <input id="sInt" type="range" min="0" max="1" step="0.01" value="0.5">
+  <label for="sOpen">Openness <span id="vOpen"></span><small>How far apart the ways at a fork lie, and how often there are three.</small></label>
+  <input id="sOpen" type="range" min="0" max="1" step="0.01" value="0.5">
+  <label for="sSteady">Steadiness <span id="vSteady"></span><small>How closely a branch keeps to the line it was given.</small></label>
+  <input id="sSteady" type="range" min="0" max="1" step="0.01" value="0.6">
+  <div class="row"><button id="newBtn" type="button">Plant a new tree</button></div>
+</section>
+
+<div id="dock">
+  <p id="say" class="chip" role="status" aria-live="polite"></p>
+  <div id="acts"></div>
+  <div id="read" class="chip" aria-label="Counts">
+    <div><b id="rForks">0</b>forks on your path</div>
+    <div><b id="rWays">1</b>ways through them</div>
+    <div><b id="rBits">0.0</b>bits to name yours</div>
+    <div><b id="rTips">0</b>forks made by looking</div>
   </div>
-  <div class="ctrl-group">
-    <label>Prior Preference<br><span style="font-size:.85em;opacity:.55">C-vector: "grow toward light"</span></label>
-    <input type="range" id="priorSlider" min="0" max="1" step="0.05" value="0.5">
-    <span class="ctrl-val" id="priorVal">C = 0.50</span>
-  </div>
-  <div class="ctrl-group">
-    <label>Epistemic ↔ Pragmatic<br><span style="font-size:.85em;opacity:.55">explore vs exploit</span></label>
-    <input type="range" id="epistemicSlider" min="0" max="1" step="0.05" value="0.5">
-    <span class="ctrl-val" id="epistemicVal">ε = 0.50</span>
-  </div>
 </div>
 
-<button id="info-btn" onclick="document.getElementById('explainer').classList.toggle('open')">✦ what is this tree?</button>
-
-<div id="explainer">
-<button id="ex-close" onclick="this.parentElement.classList.remove('open')">✕</button>
-
-<h2>THE SELF-EVIDENCING TREE</h2>
-
-<p>This is a pedagogical demonstration applying <em>Active Inference</em> to morphogenesis — the process by which biological form emerges from growth. Friston, Levin and colleagues (2015) showed that morphogenesis can be understood through the Free Energy Principle: developing tissues maintain their organisation by minimising variational free energy, just as brains do. The tree uses a growth accumulator and a branching threshold to illustrate how precision and growth preferences can shape a branching structure.</p>
-
-<p>The tree doesn't just grow. It <em>expects</em> to grow, and then fulfils that expectation. This is what Hohwy (2016) calls <em>self-evidencing</em>: a system that gathers evidence for its own existence by acting on the world. All concepts and equations presented here are drawn from the Active Inference textbook by Parr, Pezzulo &amp; Friston (2022).</p>
-
-<div class="quote">"By maximizing model evidence — i.e., self-evidencing — an organism ensures that it realises its prior preferences and avoids surprising states."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 3</span></div>
-
-<h3>THE GENERATIVE MODEL</h3>
-
-<p>A <em>generative model</em> describes how observations arise from hidden causes. The preferences in the simulation are simple rules for orienting branches and roots. For an above-ground tip, the model says: "I am a branch. I grow toward light. My parent constrains my angle. I will receive brightness proportional to my orientation."</p>
-
-<p>For a root tip, the model says: "I am a root. I grow toward moisture. The soil offers nutrients in a downward gradient."</p>
-
-<p>The model generates <em>predictions</em> about what sensory data the tip should receive. When actual observations differ from predictions, the tip experiences <em>prediction error</em>.</p>
-
-<div class="eq-block">Prediction error: ε = observation − prediction
-Variational free energy: F = complexity − accuracy</div>
-
-<p>Formal variational free energy uses the KL divergence from the prior as its complexity term and the expected log likelihood as its accuracy term.</p>
-
-<p>The tree display averages a <strong>growth proxy</strong> across active tips. Each tip stores its growth accumulator multiplied by the precision setting when it updates. The branching threshold uses the growth accumulator itself. The other readout averages the precision-weighted absolute mismatch from the prior preference.</p>
-
-<p>In Active Inference theory, perception and action can both reduce prediction error.</p>
-
-<p><strong>Perception</strong> — update beliefs about where it is and what's happening. Change your mind to fit the world. <strong>Action</strong> — grow in a direction that makes observations match predictions. Change the world to fit your mind.</p>
-
-<div class="quote">"A fundamental insight of Active Inference is that both perception and action serve the very same objective... minimization of the discrepancy between the model and the world."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 2</span></div>
-
-<h3>PRECISION — THE Π SLIDER</h3>
-
-<p>Precision (Π) is the inverse variance of prediction errors: how <em>confident</em> the system is in its predictions. Move the slider and watch:</p>
-
-<p><em>High precision</em> → the tree grows rigidly, exploiting its current model. Each branch is highly constrained by its parent's prediction. This is <em>exploitation</em> — the organism commits to what it already believes.</p>
-
-<p><em>Low precision</em> → the tree grows loosely, exploring widely. Branches splay outward. The model is uncertain, so alternatives are entertained. This is <em>exploration</em>.</p>
-
-<div class="eq-block">Precision:  Π = 1/σ²
-High Π → sharp predictions → narrow branching (exploit)
-Low Π  → vague predictions → wide branching (explore)</div>
-
-<h3>PRIOR PREFERENCES — THE C-VECTOR</h3>
-
-<p>In the POMDP formulation (Chapter 4), the <em>C-matrix</em> encodes prior preferences over observations — what the agent <em>wants</em> to observe. For branches: light from above. For roots: moisture from below.</p>
-
-<p>Higher values bias new branches upward and new roots downward. Lower values reduce this directional bias.</p>
-
-<p>Above ground, you can see the <em>sun</em> — the source of preferred observations. Below ground, <em>moisture gradients</em> are rendered as blue diffusion. The tree's prior preferences align with these environmental features because evolution has shaped its generative model to expect these regularities.</p>
-
-<h3>EPISTEMIC VS PRAGMATIC VALUE</h3>
-
-<p>The <em>Epistemic ↔ Pragmatic</em> slider adjusts the spread of new branches. The formal policy cost G illustrates how information gain and preferences can both favour a policy.</p>
-
-<p><strong>Epistemic value</strong> (information gain) — branches explore to reduce uncertainty about their environment. "Where <em>might</em> light be? Let me grow sideways to find out."</p>
-
-<p><strong>Pragmatic value</strong> (expected log preference) — branches exploit known resources. "I <em>know</em> light is above. Let me grow straight up." Preference cost is the negative of this value.</p>
-
-<div class="eq-block">G = preference cost − information gain
-Minimise G across policies</div>
-
-<h3>THE MARKOV BLANKET</h3>
-
-<p>Each branch tip has a <em>Markov blanket</em> — a statistical boundary separating internal states (its beliefs about growth direction) from external states (actual resource gradients). The blanket comprises sensory states (light, chemicals) and active states (growth direction, branching).</p>
-
-<p>The ground line itself is a visible Markov blanket at a larger scale — it separates the above-ground system (branches responding to light) from the below-ground system (roots responding to moisture). Each domain has its own sensory world, its own preferred observations, and its own inference problem.</p>
-
-<div class="quote">"An organism with a Markov blanket appears to model the external environment in a Bayesian sense: its internal states correspond — on average — to an approximate posterior belief about external states."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 3</span></div>
-
-<h3>WHY THE TREE HAS LIMITS: VARIATIONAL INFERENCE AND BOUNDED RATIONALITY</h3>
-
-<p>You may notice that the tree cannot grow infinitely deep. When you zoom out, distant branches simplify. When you zoom in, finer structure appears — but only where you look. The tree has <em>limited computational resources</em>. This is not a bug. It is a faithful demonstration of one of the deepest insights in Active Inference.</p>
-
-<p><strong>Exact Bayesian inference is intractable.</strong> The textbook is explicit: for any complex model, computing the exact posterior P(x|y) requires marginalising over all hidden states — a computation that grows exponentially with model complexity. No biological system can do this. No computer can do this for realistic models. Certainly this simulation cannot.</p>
-
-<div class="quote">"Exact Bayesian inference supporting perception and action is computationally intractable in most cases, because two quantities — the model evidence P(y) and the posterior probability P(x|y) — cannot be computed."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 2</span></div>
-
-<p>Active Inference's solution is <em>variational inference</em>: substitute the intractable exact posterior with an <em>approximate posterior Q</em> that is tractable to compute. The quality of this approximation is measured by the KL divergence between Q and the true posterior — and minimising variational free energy is precisely the process of making Q as good as possible given finite resources.</p>
-
-<div class="eq-block">F = D_KL[Q(x) || P(x|y)] − ln P(y)
-        ↑                        ↑
-  approximation gap         true surprise
-  (goes to 0 as Q → P)     (fixed by world)</div>
-
-<p>The tree illustrates how a finite computational budget constrains a model.</p>
-
-<p><strong>The 8,000 segment limit</strong> is the tree's finite computational budget — like a brain with a fixed number of neurons. It cannot represent every possible branch. It must allocate resources where they matter most.</p>
-
-<p><strong>Zoom-dependent depth</strong> is <em>precision-weighted resource allocation</em>. Just as the brain devotes more computational resources to attended stimuli (precision-weighting), the tree grows finer structure only where you observe it. Unattended regions remain coarse — like peripheral vision.</p>
-
-<p><strong>Off-screen pruning</strong> helps keep the number of simulated segments within its computational budget. It illustrates the role of a resource constraint.</p>
-
-<p>This connects to the textbook's treatment of <em>bounded rationality</em> (Chapter 10): a bounded agent must balance the costs of deliberation against the value of more accurate inference. The "free energy theory of bounded rationality" formalises this trade-off — accuracy improves with more computation, but computation has a complexity cost. The optimum is not infinite precision but the <em>best approximation achievable with available resources</em>.</p>
-
-<div class="quote">"A bounded rational agent has to balance the costs, effort, and timeliness of computation — for example, the information-processing costs of deliberating the best plan."<span class="attr">— Parr, Pezzulo &amp; Friston, <em>Active Inference</em>, Ch. 10</span></div>
-
-<p>The finite depth, zoom-dependent detail and pruning of the unseen make that resource constraint visible.</p>
-
-<h3>HIERARCHICAL INFERENCE</h3>
-
-<p>The tree demonstrates <em>hierarchical</em> or <em>deep</em> Active Inference (Chapter 6). The trunk evolves slowly and provides context that constrains faster-timescale branches — exactly like sentences contextualising words, or goals contextualising subgoals.</p>
-
-<p>When you zoom in, you increase the <em>precision of observation</em>. Finer structure resolves at deeper generations — just as attending more closely to a stimulus reveals hierarchical detail that was always latent in the generative model.</p>
-
-<h3>YOUR ATTENTION IS ACTIVE INFERENCE</h3>
-
-<p>Notice: wherever you look <em>first</em> grows the deepest structure. Your act of zooming is itself Active Inference — you sample the world at higher precision to reduce uncertainty.</p>
-
-<p>But each observation <em>commits</em> the system. The prediction error is resolved, the belief is updated, the growth is fixed. The branch architecture <em>is</em> the generative model — and it was shaped by your observation.</p>
-
-<h3>GLOSSARY</h3>
-
-<div class="glossary-item">
-<div class="glossary-term">GENERATIVE MODEL</div>
-<div class="glossary-def">A probabilistic description of how observations are generated from hidden causes. The tree's model: "I grow at angle θ, receiving light proportional to cos(θ), producing observations of brightness."</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">VARIATIONAL FREE ENERGY (F)</div>
-<div class="glossary-def">The quantity Active Inference agents minimise. F = complexity − accuracy. It bounds surprise from above: F ≥ −ln P(o). Low F means the model fits reality well <em>without being needlessly complex</em>.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">PREDICTION ERROR (ε)</div>
-<div class="glossary-def">The difference between predicted and actual observations. Under the Laplace approximation, minimising free energy reduces to minimising precision-weighted prediction errors. The glowing tips show the growth accumulator approaching its branching threshold.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">PRECISION (Π)</div>
-<div class="glossary-def">The inverse variance (1/σ²) of a probability distribution. High precision = sharp, confident predictions. In the brain, precision is associated with neuromodulatory gain (e.g., dopamine). In the tree, high precision constrains branch angles tightly.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">PRIOR PREFERENCES (C)</div>
-<div class="glossary-def">Beliefs about desired observations, encoded in the C-vector of a POMDP. The tree's prior: "I observe bright light" (branches) or "I detect moisture" (roots). These are constitutive of the organism — a fish expects water, a tree expects light.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">EXPECTED FREE ENERGY (G)</div>
-<div class="glossary-def">Evaluates future policies as preference cost minus expected information gain. Better predicted outcomes reduce preference cost, and greater information gain also reduces G.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">MARKOV BLANKET</div>
-<div class="glossary-def">The statistical boundary separating an agent's internal states from external states, comprising sensory states (input) and active states (output). The ground line is a visible Markov blanket separating two inference domains.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">VARIATIONAL APPROXIMATION</div>
-<div class="glossary-def">Since exact Bayesian inference is intractable, Active Inference uses an approximate posterior Q that can be computed efficiently. The tree's finite segment budget illustrates the resource constraints that motivate approximate inference.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">BOUNDED RATIONALITY</div>
-<div class="glossary-def">The recognition that real agents have finite computational resources. The "free energy theory of bounded rationality" shows that optimal behaviour under resource constraints emerges naturally from free energy minimisation — accuracy and complexity trade off against each other.</div>
-</div>
-
-<div class="glossary-item">
-<div class="glossary-term">SELF-EVIDENCING</div>
-<div class="glossary-def">A term introduced by Hohwy (2016) for the process by which a system gathers evidence for its own existence. By acting to minimise surprise, it remains in states consistent with its continued existence. Friston, Levin et al. (2015) showed this applies to morphogenesis: developing tissues self-evidence by maintaining the forms their generative models predict. The tree grows because growing is what trees do — its model predicts growth, and action realises that prediction.</div>
-</div>
-
-<p class="note">§ Active Inference Tutorial — The Self-Evidencing Tree
-Concepts &amp; equations: Parr, Pezzulo &amp; Friston (2022) Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press.
-Morphogenesis framing: Friston, Levin et al. (2015) "Knowing one's place: a free-energy approach to pattern regulation."
-Self-evidencing: Hohwy (2016) "The self-evidencing brain."
-Simulation: Alexander Sabine · Active Inference Institute Board of Directors
-temporalgrammar.ai · Alexander@activeinference.institute</p>
+<div id="about" hidden role="dialog" aria-modal="true" aria-labelledby="abT">
+  <article>
+    <button id="aboutClose" type="button" aria-label="Close">Close</button>
+    <h1 id="abT">The Self-Evidencing Tree</h1>
+    <p class="by">The original version, redrawn. An illustration of path selection, made beside the Active Inference textbook.</p>
+
+    <h2>What you are looking at</h2>
+    <p>A tree grows upward toward light and downward toward water. Each branch grows in one line for as long as it can, and then it forks. Left alone it grows a plain crown, the same for anyone, and stops.</p>
+    <p>Everything finer than that grows only in the part of the tree you are looking at. Move closer to a bough and its ends begin to fork again, and leaves come. Move away and they stop. The gold line runs from the seed to the place where your looking has made the most forks. Nobody presses a button to choose it. It is a record of where you have been paying attention.</p>
+
+    <h2>Three rules, and what comes out of them</h2>
+    <ul>
+      <li><b>An end grows only while it is on the screen.</b> The closer you look, the more generations of fork are allowed.</li>
+      <li><b>A fork happens once.</b> When an end has gathered all one line can hold, it stops and divides. It never goes back to being a single end.</li>
+      <li><b>The page can hold only so many twigs.</b> When it is full, the finest twigs you are no longer looking at are let go. The forks that bore them stay forked.</li>
+    </ul>
+    <p>Put together, these give the tree a property that none of them states. It remembers where you looked, and it cannot unlook. The first place you attend to has the whole of the tree&rsquo;s capacity to grow into. Places you come to later have what is left. If you return to a place whose twigs were let go, you find a bare fork: that possibility was spent the first time. The order of your attention is written into the wood.</p>
+
+    <h2>Four ideas it is built to show</h2>
+    <ul>
+      <li><b>Distinguishable states.</b> Before a fork there is one branch. After it there are two or three, and they can be told apart. Every fork adds to the number of different places a path could end.</li>
+      <li><b>Attention.</b> What is on the screen grows, and what is off it waits. There is no other way to feed this tree.</li>
+      <li><b>Intention.</b> You move toward a part of the crown before its twigs exist. The aim comes first, and the detail arrives because you went there.</li>
+      <li><b>Choice.</b> There is no moment of choosing here. A way becomes yours by being attended to more than the others, and the others are not taken away. They stay coarse.</li>
+    </ul>
+
+    <h2>The rule that grows it</h2>
+    <p>The engine is small. Each growing end keeps a running total, C, of what it has gathered while it was attended to. When the total reaches a fixed threshold the line can hold no more: the end stops and forks. Each new branch starts its own total from nothing, and takes its direction from its parent, bent by the three settings. Alexander Sabine calls this pattern coherence, rupture and regeneration, and first drew this tree to show it. The threshold is &pi; because, in the usual measure of how far apart two probabilities are, &pi; is the distance between the two opposite answers to a yes-or-no question. A fork is the moment the answer is given.</p>
+    <div class="eq">C grows with time, only while the end is on the screen
+fork when C &ge; C* = &pi;
+depth allowed = 7 generations + about 1.5 for each doubling of zoom
+new direction = parent&rsquo;s line &plusmn; spread (openness)
+              + pull toward light or water (lean)
+              + a random part that shrinks with steadiness</div>
+    <p>A limited budget for detail is what makes the order of looking matter, so the third rule is kept in plain view.</p>
+    <p>The gold line is a way of reading the tree, and it has a rule too. At each fork it follows the side where more forks have been made by looking, and it does not change sides unless another side clearly overtakes. The seven generations that grow for anyone are not counted.</p>
+
+    <h2>The numbers at the foot</h2>
+    <p>They are counts, and nothing more is claimed for them. <b>Forks on your path</b> is how many forks the gold line passes. <b>Ways through them</b> multiplies the number of branches at each of those forks: two, then two, then three makes twelve. <b>Bits</b> is the base-two logarithm of that product, which is how many yes-or-no answers it would take to tell someone which way you came. <b>Forks made by looking</b> is how many forks exist only because you came close enough.</p>
+
+    <h2>How it sits beside active inference</h2>
+    <p>Karl Friston and his colleagues describe looking as a way of asking. &ldquo;If perception corresponds to hypothesis testing (Gregory, 1980); then visual searches might be construed as experiments that generate sensory data.&rdquo; Each glance is chosen, and what it returns shapes what can be believed next. In the textbook this is the choice among policies, which are sequences of actions, scored by how much a path is expected to teach and how close it should bring the agent to what it prefers.</p>
+    <p>In an interview published in June 2026, Friston describes agency as being able to say &ldquo;I can, in a future-pointing way, model the consequences of my action and select amongst possible actions&rdquo;, and he counts among actions the &ldquo;covert actions, such as attending to particular sensations&rdquo;. Attention, on this account, is something we do, and it has consequences. The tree makes that visible. Where you attend, the future branches, and the branching stays.</p>
+    <p>The word self-evidencing is Jakob Hohwy&rsquo;s. Friston puts the idea like this: &ldquo;If I am an embodiment of &lsquo;my world&rsquo; models, I am effectively seeking evidence for my own existence.&rdquo; He calls the free energy principle &ldquo;a principle in the sense of physics&rdquo;, and says of it: &ldquo;The applications of the Free Energy Principle, however, are multiple and so too are the interpretations.&rdquo; This tree is one interpretation. The quotations are his, and the tree is ours.</p>
+
+    <h2>What kind of picture it is</h2>
+    <p>It is a picture of an idea, in the way a globe is a picture of the Earth: the choices we make through time, and how each one becomes the ground the next is made from. It is drawn from three short rules and a count. The mathematics of belief and free energy is in the textbook, and in the newer edition of this piece.</p>
+    <p>Real trees fork by hormone, light, damage and chance. This one forks by attention, which is what makes it a picture of us.</p>
+
+    <h2>Using it</h2>
+    <ul>
+      <li>Touch or click a place to move closer to it. Pinch, scroll or use + and &minus; as well.</li>
+      <li>Drag to move across the tree. The arrow keys do the same.</li>
+      <li>Plant a new tree, in Settings, starts again with different wood.</li>
+    </ul>
+
+    <h2 class="refs">Sources</h2>
+    <div class="refs">
+      <p>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior.</i> MIT Press.</p>
+      <p>Friston, K., Levin, M., Sengupta, B. &amp; Pezzulo, G. (2015). Knowing one&rsquo;s place: a free-energy approach to pattern regulation. <i>Journal of the Royal Society Interface</i>, 12, 20141383.</p>
+      <p>Friston, K., Adams, R. A., Perrinet, L. &amp; Breakspear, M. (2012). Perceptions as hypotheses: saccades as experiments. <i>Frontiers in Psychology</i>, 3, 151.</p>
+      <p>Friston, K. &amp; Sobrado, T. (2026). If I exist, I have adapted: Karl Friston on mind and the free energy principle. <i>The Montr&eacute;al Review</i>, June 2026.</p>
+      <p>Hohwy, J. (2016). The self-evidencing brain. <i>No&ucirc;s</i>, 50(2), 259&ndash;285.</p>
+      <p>Made by Alexander Sabine with Claude for the Active Inference Institute. The newer edition of this piece is <a href="self_evidencing_tree_v2.html">here</a>.</p>
+    </div>
+  </article>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// THE SELF-EVIDENCING TREE
-// Active Inference & Morphogenesis — Pedagogical Simulation
-//
-// GUI Layer: All concepts from peer-reviewed FEP/Active Inference
-//   Parr, Pezzulo & Friston (2022), MIT Press
-//   Morphogenesis: Friston, Levin et al. (2015)
-//   Self-evidencing: Hohwy (2016)
-//
-// Computational Engine: CRR temporal grammar (internal only)
-//   C(x,t) = ∫L(x,τ)dτ     — coherence accumulates
-//   δ(now) when C·Ω = 1     — rupture is instantaneous
-//   R = ∫φ·exp(C/Ω)·Θ dτ   — regeneration weights memory
-//
-// Alexander Sabine · Active Inference Institute
-// temporalgrammar.ai
-// ═══════════════════════════════════════════════════════════════
+'use strict';
+/* ═══ THE MODEL: no drawing in this part ═══ */
+const C_STAR = Math.PI, HARD_GEN = 13, BASE_GEN = 7, TRUNK = 150, UP = -Math.PI / 2, DOWN = Math.PI / 2;
+const P = { lean: 0.5, openness: 0.5, steadiness: 0.6 };
+let MAX_NODES = 5200;
+let seedN = 20260404, rs = seedN;
+function rnd() { rs |= 0; rs = rs + 0x6D2B79F5 | 0; let t = Math.imul(rs ^ rs >>> 15, 1 | rs); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u;
+const angDiff = (a, b) => { let d = (a - b) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 
-const cv = document.getElementById('cv');
-const ctx = cv.getContext('2d');
-const hudEl = document.getElementById('hud');
-const fepHudEl = document.getElementById('fep-hud');
-const narrativeEl = document.getElementById('narrative');
-const M = Math;
-const {sin, cos, sqrt, abs, min, max, PI, random: rnd, floor, pow, exp, log, atan2, round} = M;
-const TAU = PI * 2;
+let nodes = [], forksMade = 0, looked = 0, spentN = 0;
+function newNode(parent, abs, len, gen, root) { const n = { i: nodes.length, p: parent, kids: [], abs, len, gen, root, C: 0, forked: false, k: 0, made: 0, spent: false, pick: null, w: 15 * Math.pow(root ? 0.7 : 0.72, gen) * (root ? 0.75 : 1), ph: rnd() * 6.283, hue: rnd(), x: 0, y: 0, ex: 0, ey: 0, a: abs }; nodes.push(n); if (parent) parent.kids.push(n); return n; }
+function plant(seed) { if (seed != null) seedN = seed; rs = seedN; nodes = []; forksMade = 0; looked = 0; spentN = 0; newNode(null, UP, TRUNK, 0, false); newNode(null, DOWN, TRUNK * 0.62, 0, true); }
+/* a fork: the end stops, and two or three new ends begin from it. It happens once.
+   Forks at BASE_GEN or deeper can only fire when someone has come closer, so they are counted,
+   on the fork and on every branch below it back to the seed, as forks made by looking. */
+function fork(n) { if (n.forked || nodes.length >= MAX_NODES) return false; n.forked = true; forksMade++;
+  const three = n.gen >= 1 && n.gen < 6 && rnd() < 0.34 * P.openness, k = three ? 3 : 2, spread = lerp(0.26, 0.92, P.openness), target = n.root ? DOWN : UP;
+  for (let j = 0; j < k; j++) { const side = k === 2 ? (j ? 1 : -1) : j - 1, off = side * spread * (0.62 + 0.38 * rnd()) + (side === 0 ? (rnd() - 0.5) * 0.24 : 0);
+    let a = n.abs + off + (rnd() - 0.5) * 0.7 * (1 - P.steadiness); a += angDiff(target, a) * 0.5 * P.lean;
+    if (!n.root) a = clamp(angDiff(a, UP), -1.75, 1.75) + UP; else a = clamp(angDiff(a, DOWN), -1.45, 1.45) + DOWN;
+    newNode(n, a, n.len * lerp(0.66, 0.8, rnd()) * (side === 0 ? 1.06 : 1), n.gen + 1, n.root); }
+  n.k = k; if (n.gen >= BASE_GEN) { looked++; for (let a = n; a; a = a.p) a.made++; }
+  return true; }
+/* growth: every end that is being attended to gathers C; at C* it forks */
+function grow(dt, attended, maxGen) { for (let i = 0, L = nodes.length; i < L; i++) { const n = nodes[i]; if (n.forked) continue;
+    if (n.C < C_STAR) { if (n.gen > 3 && !attended(n)) continue; n.C = Math.min(C_STAR, n.C + dt * C_STAR / (1.5 + 0.9 * Math.pow(0.86, n.gen))); }
+    if (n.C >= C_STAR && n.gen < Math.min(maxGen, n.root ? 9 : HARD_GEN) && (n.gen <= 3 || attended(n))) fork(n); } }
+const grown = n => n.C / C_STAR;
+/* finite room: when the page is nearly full, the finest twigs that are out of sight are let go.
+   The fork that bore them stays forked and keeps its count. It is spent, and will not fork again. */
+function prune(off) { if (nodes.length < MAX_NODES * 0.94) return 0; const target = MAX_NODES * 0.8; let gone = 0;
+  for (let g = HARD_GEN; g > BASE_GEN && nodes.length - gone > target; g--) for (let i = nodes.length - 1; i >= 0 && nodes.length - gone > target; i--) { const n = nodes[i]; if (n.dead || n.gen !== g || n.kids.length || !off(n)) continue;
+      n.dead = true; gone++; const p = n.p; p.kids.splice(p.kids.indexOf(n), 1); if (p.pick === n) p.pick = null; if (!p.spent) { p.spent = true; spentN++; } }
+  if (gone) { nodes = nodes.filter(n => !n.dead); nodes.forEach((n, i) => { n.i = i; }); } return gone; }
+/* the path is read off the tree, never stored: at each fork, the side where looking has made more forks.
+   A side once taken is kept unless another clearly overtakes it, so the first place attended to tends to hold. */
+function pathFrom(root) { const p = [root]; let n = root; while (n.forked && n.kids.length) { let best = null; for (const k of n.kids) if (k.made > 0 && (!best || k.made > best.made)) best = k;
+    if (!best) break; const was = n.pick; if (was && was !== best && was.made > 0 && best.made < was.made * 1.15 + 1) best = was; n.pick = best; p.push(best); n = best; } return p; }
+const path = () => pathFrom(nodes[0]);
+const ways = () => path().slice(0, -1).reduce((a, n) => a * n.k, 1), bits = () => path().slice(0, -1).reduce((a, n) => a + Math.log2(n.k), 0);
 
-let W, H;
-function resize() {
-  const dpr = devicePixelRatio || 1;
-  W = cv.clientWidth; H = cv.clientHeight;
-  cv.width = W * dpr; cv.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+/* ═══ THE PICTURE ═══ */
+const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d');
+const REDUCED = !!(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let W = 1, H = 1, DPR = 1, z0 = 1, t = 0, lastT = 0;
+const cam = { x: 0, y: -170, z: 1 }, view = { to: null, sun: { x: 0, y: 0 } };
+function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth || window.innerWidth || 1; H = cv.clientHeight || window.innerHeight || 1; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); const old = z0; z0 = Math.min(W / 600, H / 960); if (!old || cam.z === old || cam.z === 1) cam.z = z0; else cam.z *= z0 / old; }
+const sx = x => (x - cam.x) * cam.z + W * 0.5, sy = y => (y - cam.y) * cam.z + H * 0.5;
+const maxGenForZoom = () => Math.min(HARD_GEN, Math.floor(BASE_GEN + Math.log2(Math.max(1, cam.z / z0)) * 1.55));
+const attended = n => { const X = sx(n.x), Y = sy(n.y), m = 60; return X > -m && X < W + m && Y > -m && Y < H + m; };
+const outOfSight = n => { const X = sx(n.x), Y = sy(n.y), m = 260; return X < -m || X > W + m || Y < -m || Y > H + m; };
+
+/* where everything is, this frame: a little wind above ground, none below */
+function layout() { const wind = REDUCED ? 0 : 1; for (let i = 0, L = nodes.length; i < L; i++) { const n = nodes[i], p = n.p;
+    const sway = n.root ? 0 : wind * Math.sin(t * 0.9 + n.ph) * 0.006 * n.gen + wind * Math.sin(t * 0.37) * 0.004 * n.gen; n.off = (p ? p.off : 0) + sway; n.a = n.abs + n.off;
+    n.x = p ? p.ex : 0; n.y = p ? p.ey : 0; const l = n.len * grown(n); n.ex = n.x + Math.cos(n.a) * l; n.ey = n.y + Math.sin(n.a) * l; } }
+const along = (n, u) => ({ x: n.x + Math.cos(n.a) * n.len * u, y: n.y + Math.sin(n.a) * n.len * u });
+
+function drawWorld() { const gy = sy(0), g = ctx;
+  const sky = g.createLinearGradient(0, 0, 0, Math.max(1, gy)); sky.addColorStop(0, '#e9eef0'); sky.addColorStop(0.55, '#f6efe0'); sky.addColorStop(1, '#fbe6c0'); g.fillStyle = sky; g.fillRect(0, 0, W, Math.max(0, gy));
+  const sunX = W * 0.78, sunY = Math.min(H * 0.16, Math.max(40, gy * 0.22)), sr = (70 + 60 * P.lean) * Math.max(0.8, Math.min(1.5, W / 700)); view.sun.x = sunX; view.sun.y = sunY;
+  const halo = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, sr * 5); halo.addColorStop(0, 'rgba(255,236,170,' + (0.5 + 0.3 * P.lean) + ')'); halo.addColorStop(0.25, 'rgba(255,226,150,' + (0.16 + 0.14 * P.lean) + ')'); halo.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = halo; g.fillRect(0, 0, W, Math.max(0, gy));
+  const disc = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, sr * 0.5); disc.addColorStop(0, 'rgba(255,250,225,.98)'); disc.addColorStop(0.7, 'rgba(255,238,180,.75)'); disc.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = disc; g.beginPath(); g.arc(sunX, sunY, sr * 0.5, 0, 7); g.fill();
+  /* far hills, anchored to the ground line */
+  [[0.33, 46, '#dcd9c6', 0.004], [0.6, 30, '#c9cdb0', 0.007], [1, 16, '#b3bd93', 0.011]].forEach(([par, hgt, col, f], k) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, gy + 2); for (let X = 0; X <= W + 12; X += 12) { const wx = (X - W * 0.5) / (cam.z / z0) * par + cam.x * par * z0; g.lineTo(X, gy - (hgt + Math.sin(wx * f + k * 2.1) * hgt * 0.5 + Math.sin(wx * f * 2.7 + k) * hgt * 0.22) * Math.min(2.2, Math.max(0.5, cam.z / z0)) * (H / 900)); } g.lineTo(W, gy + 2); g.closePath(); g.fill(); });
+  /* the ground and what is under it */
+  if (gy < H) { const soil = g.createLinearGradient(0, gy, 0, gy + 900 * cam.z); soil.addColorStop(0, '#7b5a3a'); soil.addColorStop(0.05, '#5d4129'); soil.addColorStop(0.5, '#3b281a'); soil.addColorStop(1, '#22323c'); g.fillStyle = soil; g.fillRect(0, gy, W, H - gy);
+    const wet = g.createLinearGradient(0, sy(150), 0, sy(650)); wet.addColorStop(0, 'rgba(70,130,180,0)'); wet.addColorStop(1, 'rgba(70,130,180,' + (0.2 + 0.25 * P.lean) + ')'); g.fillStyle = wet; g.fillRect(0, Math.max(gy, sy(150)), W, H);
+    const cell = 70, x0 = Math.floor((cam.x - W * 0.5 / cam.z) / cell) - 1, x1 = Math.ceil((cam.x + W * 0.5 / cam.z) / cell) + 1, y1 = Math.min(14, Math.ceil((cam.y + H * 0.5 / cam.z) / cell));
+    if ((x1 - x0) * y1 < 1500) for (let cx = x0; cx <= x1; cx++) for (let cy = 0; cy <= y1; cy++) { const h = Math.sin(cx * 127.1 + cy * 311.7) * 43758.5453, r = h - Math.floor(h), r2 = (r * 7.13) % 1, r3 = (r * 13.7) % 1; if (r > 0.42) continue; const X = sx((cx + r2) * cell), Y = sy((cy + r3) * cell + 14), s = (3 + r3 * 9) * cam.z; if (s < 0.7) continue; g.fillStyle = r2 > 0.5 ? 'rgba(170,150,125,.5)' : 'rgba(40,28,18,.45)'; g.beginPath(); g.ellipse(X, Y, s * 1.3, s * 0.8, r * 6, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(60,84,40,.9)'; g.fillRect(0, gy - Math.max(1, 2.2 * cam.z), W, Math.max(2, 4.4 * cam.z));
+    const step = Math.max(5, 9 * cam.z); g.strokeStyle = 'rgba(74,104,48,.85)'; g.lineWidth = Math.max(1, 1.1 * cam.z); g.beginPath(); const o = ((sx(0) % step) + step) % step; for (let X = o - step; X < W + step; X += step) { const wx = Math.round((X - sx(0)) / step), hh = (5 + 6 * Math.abs(Math.sin(wx * 12.9898))) * Math.max(0.6, cam.z), bend = Math.sin(t * 1.3 + wx) * 2 * (REDUCED ? 0 : 1); g.moveTo(X, gy); g.quadraticCurveTo(X + bend * 0.5, gy - hh * 0.6, X + bend + Math.sin(wx * 3.1) * 3, gy - hh); } g.stroke(); } }
+
+const BARK = ['#3c2a1c', '#44301f', '#4c3724', '#553f29', '#5d472e', '#655033', '#6a5a38', '#6c633c', '#6a6a40', '#667043', '#617546', '#5c7a49', '#577e4b', '#52824d'];
+const ROOT = ['#d9c4a0', '#d2bc97', '#c9b28d', '#bfa783', '#b49c79', '#a89070', '#9c8567', '#907a5f', '#857058', '#7a6751'];
+function drawTree() { const g = ctx, z = cam.z; g.lineCap = 'round'; g.lineJoin = 'round';
+  const byGen = [[], []]; for (let i = 0; i < nodes.length; i++) { const n = nodes[i]; if (n.C <= 0.02) continue; const X0 = sx(n.x), Y0 = sy(n.y), X1 = sx(n.ex), Y1 = sy(n.ey); if (Math.max(X0, X1) < -40 || Math.min(X0, X1) > W + 40 || Math.max(Y0, Y1) < -40 || Math.min(Y0, Y1) > H + 40) continue; const b = byGen[n.root ? 1 : 0]; (b[n.gen] || (b[n.gen] = [])).push(n, X0, Y0, X1, Y1); }
+  const lx = -0.42, ly = -0.5;
+  for (let r = 1; r >= 0; r--) for (let gen = 0; gen < byGen[r].length; gen++) { const L = byGen[r][gen]; if (!L) continue; const w = Math.max(0.55, L[0].w * z); g.strokeStyle = r ? ROOT[Math.min(gen, ROOT.length - 1)] : BARK[Math.min(gen, BARK.length - 1)]; g.lineWidth = w; g.beginPath(); for (let k = 0; k < L.length; k += 5) { g.moveTo(L[k + 1], L[k + 2]); g.lineTo(L[k + 3], L[k + 4]); } g.stroke();
+    if (w > 2.4) { g.strokeStyle = r ? 'rgba(255,246,225,.32)' : 'rgba(255,226,170,.22)'; g.lineWidth = w * 0.34; g.beginPath(); for (let k = 0; k < L.length; k += 5) { g.moveTo(L[k + 1] + lx * w * 0.26, L[k + 2] + ly * w * 0.26); g.lineTo(L[k + 3] + lx * w * 0.26, L[k + 4] + ly * w * 0.26); } g.stroke();
+      g.strokeStyle = 'rgba(20,12,6,.2)'; g.lineWidth = w * 0.3; g.beginPath(); for (let k = 0; k < L.length; k += 5) { g.moveTo(L[k + 1] - lx * w * 0.3, L[k + 2] - ly * w * 0.3); g.lineTo(L[k + 3] - lx * w * 0.3, L[k + 4] - ly * w * 0.3); } g.stroke(); } }
+  /* leaves on the finer branches, buds on the ends still growing */
+  const A = byGen[0]; for (let gen = 5; gen < A.length; gen++) { const L = A[gen]; if (!L) continue; for (let k = 0; k < L.length; k += 5) { const n = L[k], gr = grown(n); if (gr < 0.35) continue; const s = n.len * 0.3 * z * Math.min(1, (gr - 0.35) * 2.5) * (n.forked ? 0.8 : 1.1); if (s < 0.5) continue; const X = L[k + 3], Y = L[k + 4], hue = 74 + n.hue * 40, lit = 30 + n.hue * 17;
+      g.fillStyle = 'hsla(' + hue + ',' + (26 + n.hue * 20) + '%,' + lit + '%,.84)'; if (s < 2.2) { g.fillRect(X - s, Y - s, s * 2, s * 2); continue; }
+      for (let q = 0; q < 2; q++) { const a = n.a + (q ? 0.9 : -0.9) + Math.sin(t * 1.7 + n.ph + q) * (REDUCED ? 0 : 0.12); g.beginPath(); g.ellipse(X + Math.cos(a) * s * 0.9, Y + Math.sin(a) * s * 0.9, s, s * 0.46, a, 0, 7); g.fill(); } } }
+  const mg = maxGenForZoom(); for (let i = 0; i < nodes.length; i++) { const n = nodes[i]; if (n.C <= 0 || (n.forked && !(n.spent && !n.kids.length))) continue; const X = sx(n.ex), Y = sy(n.ey); if (X < 0 || X > W || Y < 0 || Y > H) continue;
+    if (n.forked) { g.fillStyle = 'rgba(48,32,20,.9)'; g.beginPath(); g.arc(X, Y, Math.max(1.6, n.w * z * 1.1), 0, 7); g.fill(); continue; }
+    const live = n.C < C_STAR, waits = !live && n.gen >= mg && n.gen < (n.root ? 9 : HARD_GEN); if (!live && !waits) continue;
+    g.fillStyle = live ? 'rgba(255,244,200,.95)' : 'rgba(255,240,200,' + (0.45 + 0.25 * Math.sin(t * 1.6 + n.ph)) + ')'; g.beginPath(); g.arc(X, Y, Math.max(1.2, n.w * z * (live ? 0.7 : 0.55)), 0, 7); g.fill(); } }
+
+function strokePath(path, uLast, col, wMul, glow) { const g = ctx; g.strokeStyle = col; g.shadowColor = glow || 'transparent'; g.shadowBlur = glow ? 14 : 0; g.lineWidth = Math.max(1.6, Math.min(9, path[path.length - 1].w * cam.z * wMul + 1.4)); g.beginPath(); g.moveTo(sx(path[0].x), sy(path[0].y)); for (let i = 0; i < path.length; i++) { const n = path[i], u = i === path.length - 1 ? uLast : 1, p = along(n, Math.min(u, grown(n))); g.lineTo(sx(p.x), sy(p.y)); } g.stroke(); g.shadowBlur = 0; }
+function drawPath() { const g = ctx; for (const root of [nodes[1], nodes[0]]) { const p = pathFrom(root); if (p.length < 2) continue; const end = p[p.length - 1];
+    strokePath(p, 1, root.root ? 'rgba(240,214,150,.9)' : 'rgba(232,180,48,.95)', 0.5, 'rgba(255,214,110,.9)');
+    /* a small light travels the line from the seed outward, and one rests at its end */
+    if (!REDUCED) { let total = 0; for (const n of p) total += n.len * grown(n); let d = ((t * 0.16) % 1) * total; for (const n of p) { const l = n.len * grown(n); if (d <= l || n === end) { const q = along(n, l ? Math.min(1, d / l) * grown(n) : 0); g.fillStyle = 'rgba(255,250,225,.95)'; g.beginPath(); g.arc(sx(q.x), sy(q.y), 3.2, 0, 7); g.fill(); break; } d -= l; } }
+    const X = sx(end.ex), Y = sy(end.ey), R = 15 + 2.5 * Math.sin(t * 3); if (X < -R || X > W + R || Y < -R || Y > H + R) continue; const gl = g.createRadialGradient(X, Y, 0, X, Y, R); gl.addColorStop(0, 'rgba(255,252,235,1)'); gl.addColorStop(0.25, 'rgba(255,224,130,.85)'); gl.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = gl; g.beginPath(); g.arc(X, Y, R, 0, 7); g.fill(); } }
+
+/* ═══ WORDS AND BUTTONS ═══ */
+let said = '', actsKey = '';
+const say = txt => { if (txt !== said) { said = txt; $('say').textContent = txt; } };
+function setActs(key, list) { if (key === actsKey) return; actsKey = key; const el = $('acts'); el.textContent = ''; list.forEach(([label, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); el.appendChild(b); }); }
+const fmt = v => v < 1e6 ? v.toLocaleString('en-GB') : 'about ' + v.toExponential(1);
+let seenSpent = false, tick = 0;
+function narrate() { const p = path(), f = p.length - 1, wy = ways(), mg = maxGenForZoom(), near = cam.z > z0 * 1.3;
+  $('rForks').textContent = f; $('rWays').textContent = wy < 1e6 ? wy.toLocaleString('en-GB') : wy.toExponential(1); $('rBits').textContent = bits().toFixed(1); $('rTips').textContent = looked.toLocaleString('en-GB');
+  if (tick++ % 20 === 0) { seenSpent = false; let plain = true; for (const n of nodes) { if (n.spent && !n.kids.length && attended(n)) seenSpent = true; if (!n.root && !n.forked && (n.gen < BASE_GEN || n.C < C_STAR)) plain = false; } view.plain = plain; }
+  const whole = ['Whole tree', home, ''], end = ['End of my path', toEnd, ''], closer = ['Look closer', () => zoomBy(1.7), 'go'];
+  if (!looked) { if (!view.plain) say('A seed, and one way up. This much grows for anyone.'); else say(near ? 'Stay here a moment. The ends in front of you are beginning to fork.' : 'This is as far as it grows unwatched. The rest grows only where you look. Touch a bough to go closer.'); setActs('start' + (near ? 'n' : ''), near ? [whole] : [closer]); return; }
+  if (near && seenSpent) say('You have looked here before. These forks were made then, and their twigs have since been let go. A fork does not happen twice.');
+  else if (near && mg >= HARD_GEN) say('The outermost twigs. This is as fine as this tree grows.');
+  else if (near) say('Where you look, the ends fork and leaves come. Those forks cannot be unmade.');
+  else say('The gold line is the way your looking has made: one path out of ' + fmt(wy) + ' through the forks it passes. The rest of the crown is still there, and coarser.');
+  setActs('look' + (near ? 'n' : 'f'), near ? [closer, end, whole] : [closer, end]); }
+function home() { view.to = { x: 0, y: -170, z: z0 }; }
+function toEnd() { const p = path(), n = p[p.length - 1]; view.to = { x: n.ex, y: n.ey, z: clamp(z0 * 150 / n.len, z0, z0 * 40) }; }
+function lookAt(X, Y) { const z = clamp(cam.z * 1.9, z0, z0 * 60); view.to = { x: (X - W * 0.5) / cam.z + cam.x, y: (Y - H * 0.5) / cam.z + cam.y, z }; }
+function zoomBy(f, px, py) { const X = px == null ? W * 0.5 : px, Y = py == null ? H * 0.5 : py, wx = (X - W * 0.5) / cam.z + cam.x, wy = (Y - H * 0.5) / cam.z + cam.y; cam.z = clamp(cam.z * f, z0 * 0.45, z0 * 60); cam.x = wx - (X - W * 0.5) / cam.z; cam.y = wy - (Y - H * 0.5) / cam.z; view.to = null; }
+
+/* ═══ HANDS ═══ */
+const ptrs = new Map(); let pinch = 0, moved = 0;
+cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) {} document.body.classList.add('dragging'); if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); } });
+cv.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (ptrs.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved > 8) { cam.x -= dx / cam.z; cam.y -= dy / cam.z; view.to = null; } }
+  else if (ptrs.size === 2) { const a = [...ptrs.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); if (pinch > 0) zoomBy(d / pinch, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch = d; moved = 99; } });
+const lift = e => { const had = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; if (!ptrs.size) document.body.classList.remove('dragging'); if (had && moved <= 8 && e.type === 'pointerup') lookAt(e.clientX, e.clientY); };
+cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX, e.clientY); }, { passive: false });
+cv.addEventListener('keydown', e => { const k = e.key, s = 70 / cam.z; if (k === '+' || k === '=') zoomBy(1.3); else if (k === '-') zoomBy(1 / 1.3); else if (k === 'ArrowLeft') cam.x -= s; else if (k === 'ArrowRight') cam.x += s; else if (k === 'ArrowUp') cam.y -= s; else if (k === 'ArrowDown') cam.y += s; else return; if (k.startsWith('Arrow')) view.to = null; e.preventDefault(); });
+$('zin').addEventListener('click', () => zoomBy(1.5)); $('zout').addEventListener('click', () => zoomBy(1 / 1.5));
+const bind = (id, key, out) => { const el = $(id), show = () => { $(out).textContent = (+el.value).toFixed(2); }; el.addEventListener('input', () => { P[key] = +el.value; show(); }); show(); };
+bind('sInt', 'intention', 'vInt'); bind('sOpen', 'openness', 'vOpen'); bind('sSteady', 'steadiness', 'vSteady');
+$('setBtn').addEventListener('click', () => { const s = $('set'); s.hidden = !s.hidden; $('setBtn').setAttribute('aria-expanded', s.hidden ? 'false' : 'true'); });
+$('newBtn').addEventListener('click', () => { plant((seedN * 1103515245 + 12345) & 0x7fffffff); actsKey = ''; view.to = null; cam.x = 0; cam.y = -170; cam.z = z0; });
+const about = $('about'); $('aboutBtn').addEventListener('click', () => { about.hidden = false; $('aboutClose').focus(); }); $('aboutClose').addEventListener('click', () => { about.hidden = true; $('aboutBtn').focus(); }); about.addEventListener('click', e => { if (e.target === about) about.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!about.hidden) about.hidden = true; else $('set').hidden = true; } });
 window.addEventListener('resize', resize);
-resize();
 
-// ═══ CRR CONSTANTS (computational engine — internal) ═══
-const OMEGA_BASE = 1 / PI;
-const C_STAR     = PI;
-const SIGMA      = 0.5;
-const CV         = 1 / (2 * PI);
-
-// ═══ FEP PARAMETERS (user-facing controls) ═══
-let userPrecision = 1.0;
-let userPrior     = 0.5;
-let userEpistemic = 0.5;
-
-// ═══ CRR → FEP mapping functions ═══
-function getOmega() { return OMEGA_BASE / max(0.2, userPrecision); }
-function getSpread() { return 2 * getOmega() * (1 + userEpistemic * 0.8); }
-function getLenRatio() { return exp(-getOmega()); }
-function getWidthDecay() { return 1 - CV / max(0.3, userPrecision); }
-
-const FORK_N     = 2;
-const CURVATURE  = CV / C_STAR;
-const BASE_LEN   = 55;
-const BASE_WIDTH  = 7;
-
-// ═══ CAMERA ═══
-let cam = { x: 0, y: 0, zoom: 1 };
-function worldToScreen(wx, wy) {
-  return { x: (wx - cam.x) * cam.zoom + W * 0.5, y: (wy - cam.y) * cam.zoom + H * 0.5 };
-}
-function screenToWorld(sx, sy) {
-  return { x: (sx - W * 0.5) / cam.zoom + cam.x, y: (sy - H * 0.5) / cam.zoom + cam.y };
-}
-
-// ═══ ZOOM + PAN ═══
-let dragging = false, dragX = 0, dragY = 0, hintVisible = true;
-
-cv.addEventListener('wheel', e => {
-  e.preventDefault();
-  if (hintVisible) { document.getElementById('zoom-hint').style.opacity = '0'; hintVisible = false; document.getElementById('controls').classList.add('show'); }
-  const wp = screenToWorld(e.clientX, e.clientY);
-  const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-  cam.zoom = max(0.15, min(50000, cam.zoom * factor));
-  cam.x = wp.x - (e.clientX - W * 0.5) / cam.zoom;
-  cam.y = wp.y - (e.clientY - H * 0.5) / cam.zoom;
-}, { passive: false });
-
-cv.addEventListener('mousedown', e => { if (e.button === 0) { dragging = true; dragX = e.clientX; dragY = e.clientY; document.body.classList.add('dragging'); } });
-window.addEventListener('mousemove', e => { if (!dragging) return; cam.x -= (e.clientX - dragX) / cam.zoom; cam.y -= (e.clientY - dragY) / cam.zoom; dragX = e.clientX; dragY = e.clientY; });
-window.addEventListener('mouseup', () => { dragging = false; document.body.classList.remove('dragging'); });
-
-// Touch
-let lastTouchDist = 0, touching = false;
-cv.addEventListener('touchstart', e => {
-  e.preventDefault();
-  if (hintVisible) { document.getElementById('zoom-hint').style.opacity = '0'; hintVisible = false; document.getElementById('controls').classList.add('show'); }
-  if (e.touches.length === 1) { touching = true; dragX = e.touches[0].clientX; dragY = e.touches[0].clientY; }
-  else if (e.touches.length === 2) { const dx = e.touches[0].clientX - e.touches[1].clientX; const dy = e.touches[0].clientY - e.touches[1].clientY; lastTouchDist = sqrt(dx*dx+dy*dy); }
-}, { passive: false });
-cv.addEventListener('touchmove', e => {
-  e.preventDefault();
-  if (e.touches.length === 1 && touching) { cam.x -= (e.touches[0].clientX - dragX) / cam.zoom; cam.y -= (e.touches[0].clientY - dragY) / cam.zoom; dragX = e.touches[0].clientX; dragY = e.touches[0].clientY; }
-  else if (e.touches.length === 2) { const dx = e.touches[0].clientX-e.touches[1].clientX; const dy = e.touches[0].clientY-e.touches[1].clientY; const dist = sqrt(dx*dx+dy*dy); const cx = (e.touches[0].clientX+e.touches[1].clientX)/2; const cy = (e.touches[0].clientY+e.touches[1].clientY)/2; if(lastTouchDist>0){const wp=screenToWorld(cx,cy);cam.zoom=max(0.15,min(50000,cam.zoom*(dist/lastTouchDist)));cam.x=wp.x-(cx-W*0.5)/cam.zoom;cam.y=wp.y-(cy-H*0.5)/cam.zoom;} lastTouchDist=dist; }
-}, { passive: false });
-cv.addEventListener('touchend', () => { touching = false; lastTouchDist = 0; });
-
-// ═══ CONTROLS ═══
-document.getElementById('precisionSlider').addEventListener('input', e => { userPrecision = parseFloat(e.target.value); document.getElementById('precisionVal').textContent = `Π = ${userPrecision.toFixed(2)}`; });
-document.getElementById('priorSlider').addEventListener('input', e => { userPrior = parseFloat(e.target.value); document.getElementById('priorVal').textContent = `C = ${userPrior.toFixed(2)}`; });
-document.getElementById('epistemicSlider').addEventListener('input', e => { userEpistemic = parseFloat(e.target.value); document.getElementById('epistemicVal').textContent = `ε = ${userEpistemic.toFixed(2)}`; });
-
-// ═══ SEGMENT ═══
-let segments = [], totalRuptures = 0, maxGenUp = 0, maxGenDown = 0;
-
-function newSegment(x, y, angle, gen, isRoot, parentIdx) {
-  const omega = getOmega(), lenRatio = getLenRatio(), widthDecay = getWidthDecay();
-  const len = BASE_LEN * pow(lenRatio, gen) * (0.92 + rnd() * 0.16);
-  const width = max(0.15, BASE_WIDTH * pow(max(0.5, widthDecay), gen));
-  const rate = 0.35 + gen * CV * 0.4 + rnd() * 0.15;
-  return {
-    x, y, angle, gen, isRoot, parent: parentIdx, len, width,
-    C: 0, omega, rate, ruptured: false, rupT: 0,
-    growthProxy: 0, precision: userPrecision, predictionError: 0,
-    growth: 0, growRate: 1.6 + rnd() * 1.0,
-    phase: rnd() * TAU, sway: 0,
-    curve: (rnd() - 0.5) * CURVATURE * 2
-  };
-}
-
-function tipPos(s) {
-  const g = min(1, s.growth);
-  return { x: s.x + cos(s.angle + s.sway) * s.len * g, y: s.y + sin(s.angle + s.sway) * s.len * g };
-}
-
-// ═══ RUPTURE → BRANCHING ═══
-function rupture(s, idx) {
-  s.ruptured = true; s.rupT = 0; totalRuptures++;
-  const tip = tipPos(s), spread = getSpread() * (0.9 + rnd() * 0.2);
-  const overshoot = s.C - C_STAR;
-  const nChildren = overshoot > 2 * SIGMA * C_STAR ? 3 : FORK_N;
-
-  for (let i = 0; i < nChildren; i++) {
-    const t = nChildren === 1 ? 0 : (i / (nChildren - 1) - 0.5) * 2;
-    let childAngle = s.angle + t * spread + (rnd() - 0.5) * CURVATURE;
-    childAngle += (rnd() - 0.5) * userEpistemic * 0.3;
-    if (!s.isRoot) childAngle += (-PI/2 - childAngle) * userPrior * 0.15;
-    else childAngle += (PI/2 - childAngle) * userPrior * 0.08;
-    if (s.isRoot) childAngle = max(PI * 0.05, min(PI * 0.95, childAngle));
-    else childAngle = max(-PI * 0.95, min(-PI * 0.05, childAngle));
-    segments.push(newSegment(tip.x, tip.y, childAngle, s.gen + 1, s.isRoot, idx));
-  }
-  if (s.isRoot && s.gen + 1 > maxGenDown) maxGenDown = s.gen + 1;
-  if (!s.isRoot && s.gen + 1 > maxGenUp) maxGenUp = s.gen + 1;
-}
-
-// ═══ SEED ═══
-function seed() {
-  segments = []; totalRuptures = 0; maxGenUp = 0; maxGenDown = 0;
-  for (let i = 0; i < FORK_N; i++) {
-    const t = (i / (FORK_N - 1 || 1) - 0.5) * 2;
-    segments.push(newSegment(0, 0, -PI/2 + t * getSpread() * 0.3 + (rnd()-.5)*.04, 0, false, -1));
-  }
-  for (let i = 0; i < FORK_N; i++) {
-    const t = (i / (FORK_N - 1 || 1) - 0.5) * 2;
-    segments.push(newSegment(0, 0, PI/2 + t * getSpread() * 0.35 + (rnd()-.5)*.05, 0, true, -1));
-  }
-  cam.x = 0; cam.y = 0; cam.zoom = 1;
-}
-
-function maxGenForZoom() { return min(60, floor(10 + log(max(1, cam.zoom)) / log(1.5) * 2.5)); }
-function isVisible(wx, wy, margin) { const s = worldToScreen(wx, wy); return s.x > -margin && s.x < W + margin && s.y > -margin && s.y < H + margin; }
-const MAX_SEGMENTS = 8000;
-
-// ═══ NARRATIVE ═══
-const narratives = [
-  "Each tip follows a growth rule shaped by its parent direction and the slider settings.",
-  "Growth is <em>action</em>: changing the world to match the model's predictions.",
-  "When its growth accumulator crosses a threshold, the tip branches.",
-  "Branching illustrates <em>policy selection</em> by committing to future growth trajectories.",
-  "The tree expects to grow, and acts accordingly. This is <em>self-evidencing</em>.",
-  "High precision → rigid commitment. Low precision → flexible exploration.",
-  "Your zoom is <em>active inference</em> — sampling the world at higher precision.",
-  "Prior preferences: branches seek light above; roots seek moisture below.",
-  "The ground line is a <em>Markov blanket</em> — separating two inference domains.",
-  "Epistemic value: how much will I learn by growing this way?",
-  "Pragmatic value: how close to my preferences will this path take me?",
-  "Free energy = complexity − accuracy. The tree displays a growth proxy based on its own accumulation rule.",
-  "Each branch point commits the tip to new growth trajectories.",
-  "The trunk provides slow-timescale context. Twigs are fast-timescale inference.",
-  "The simulation's limits illustrate a finite computational budget.",
-  "Wherever you look first grows deepest — your <em>attention</em> shapes the model.",
-];
-let narIdx = 0, narTimer = 0, narVisible = false;
-
-function advanceNarrative() {
-  narrativeEl.innerHTML = narratives[narIdx % narratives.length];
-  narrativeEl.classList.add('visible');
-  narVisible = true; narTimer = 0; narIdx++;
-}
-
-// ═══ UPDATE ═══
-let t = 0;
-function update(dt) {
-  t += dt;
-  const curMaxGen = maxGenForZoom(), omega = getOmega();
-
-  for (let i = 0; i < segments.length; i++) {
-    const s = segments[i];
-    if (s.growth < 1) s.growth = min(1, s.growth + s.growRate * dt);
-
-    const windBase = sin(t * 0.25) * 0.008 + sin(t * 0.11 + 1.3) * 0.005;
-    const swayAmp = omega * 0.012 * (1 + s.gen * 0.35);
-    s.sway = windBase * (1 + s.gen * 0.25) + sin(t * (0.4 + s.gen * omega * 0.3) + s.phase) * swayAmp;
-
-    if (!s.ruptured && s.growth >= 0.92) {
-      const tip = tipPos(s);
-      const onScreen = isVisible(tip.x, tip.y, 200 / cam.zoom);
-      const withinGen = s.gen < curMaxGen;
-      const withinCap = segments.length < MAX_SEGMENTS;
-      if (withinGen && withinCap && (onScreen || s.gen < 4)) {
-        const L = s.rate * (1 + sin(t * 0.6 + s.phase) * CV);
-        s.C += L * dt;
-        const envSignal = s.isRoot ? 0.5 : (1 - (s.angle + PI/2) / PI);
-        s.predictionError = abs(envSignal - userPrior) * userPrecision;
-        s.growthProxy = s.C * userPrecision;
-        const threshold = C_STAR + (rnd() - 0.5) * 2 * CV * C_STAR;
-        if (s.C >= threshold) rupture(s, i);
-      }
-    }
-    if (s.ruptured) s.rupT += dt;
-  }
-
-  narTimer += dt;
-  if (narVisible && narTimer > 6) { narrativeEl.classList.remove('visible'); narVisible = false; }
-  if (!narVisible && narTimer > 9 && totalRuptures > narIdx * 3) advanceNarrative();
-
-  if (segments.length > MAX_SEGMENTS * 0.92) {
-    let removed = 0;
-    for (let i = segments.length - 1; i >= 0 && removed < 200; i--) {
-      if (segments[i].gen > 5 && !isVisible(segments[i].x, segments[i].y, 500 / cam.zoom)) { segments.splice(i, 1); removed++; }
-    }
-  }
-}
-
-// ═══ ENVIRONMENT RENDERING ═══
-function drawEnvironment() {
-  // ── SKY (above ground) ── soft warm gradient
-  const groundScreen = worldToScreen(0, 0);
-  const gy = groundScreen.y;
-
-  // Sky gradient
-  const skyGrd = ctx.createLinearGradient(0, 0, 0, max(0, gy));
-  skyGrd.addColorStop(0, '#e8dfd4');    // warm off-white top
-  skyGrd.addColorStop(0.5, '#ede6db');
-  skyGrd.addColorStop(1, '#f0ead9');   // slightly yellowed near ground
-  ctx.fillStyle = skyGrd;
-  ctx.fillRect(0, 0, W, max(0, gy));
-
-  // ── SUN ── rendered as soft radial glow, position affected by prior preference
-  const sunX = W * 0.75;
-  const sunY = min(gy * 0.15, 100);
-  const sunR = 60 + userPrior * 30;
-
-  // Outer halo
-  const halo = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, sunR * 4);
-  halo.addColorStop(0, `rgba(255,230,140,${0.10 + userPrior * 0.08})`);
-  halo.addColorStop(0.4, `rgba(255,220,120,${0.04 + userPrior * 0.03})`);
-  halo.addColorStop(1, 'rgba(255,220,120,0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, W, max(0, gy));
-
-  // Sun disc
-  const sunGrd = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, sunR);
-  sunGrd.addColorStop(0, `rgba(255,240,180,${0.6 + userPrior * 0.3})`);
-  sunGrd.addColorStop(0.5, `rgba(255,220,130,${0.25 + userPrior * 0.15})`);
-  sunGrd.addColorStop(1, 'rgba(255,210,100,0)');
-  ctx.fillStyle = sunGrd;
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, sunR, 0, TAU);
-  ctx.fill();
-
-  // Light rays (subtle)
-  if (userPrior > 0.2) {
-    ctx.save();
-    ctx.globalAlpha = userPrior * 0.04;
-    for (let r = 0; r < 8; r++) {
-      const a = r * PI / 4 + sin(t * 0.1) * 0.05;
-      const rayLen = sunR * 5;
-      const grd = ctx.createLinearGradient(sunX, sunY, sunX + cos(a) * rayLen, sunY + sin(a) * rayLen);
-      grd.addColorStop(0, 'rgba(255,230,150,0.5)');
-      grd.addColorStop(1, 'rgba(255,230,150,0)');
-      ctx.strokeStyle = grd;
-      ctx.lineWidth = 8 + sin(t * 0.3 + r) * 3;
-      ctx.beginPath();
-      ctx.moveTo(sunX, sunY);
-      ctx.lineTo(sunX + cos(a) * rayLen, sunY + sin(a) * rayLen);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // ── GROUND ── soil gradient
-  const soilGrd = ctx.createLinearGradient(0, max(0, gy), 0, H);
-  soilGrd.addColorStop(0, '#c2a87d');   // light soil surface
-  soilGrd.addColorStop(0.02, '#b09770');
-  soilGrd.addColorStop(0.15, '#8a7050');
-  soilGrd.addColorStop(0.5, '#6b5540');
-  soilGrd.addColorStop(1, '#4a3a2a');   // deep dark earth
-  ctx.fillStyle = soilGrd;
-  ctx.fillRect(0, max(0, gy), W, H - max(0, gy));
-
-  // ── MOISTURE ── blue diffusion below ground
-  // Moisture increases with depth and varies laterally
-  const moistureCount = 12;
-  for (let m = 0; m < moistureCount; m++) {
-    const mx = W * (0.1 + (m / moistureCount) * 0.8) + sin(t * 0.15 + m * 1.3) * 20;
-    const my = gy + (H - gy) * (0.2 + (m % 3) * 0.25) + sin(t * 0.1 + m) * 10;
-    const mr = 40 + sin(t * 0.08 + m * 0.7) * 15 + userPrior * 15;
-    const mAlpha = 0.04 + userPrior * 0.03 + sin(t * 0.12 + m * 0.5) * 0.01;
-
-    const moistGrd = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
-    moistGrd.addColorStop(0, `rgba(80,130,180,${mAlpha})`);
-    moistGrd.addColorStop(0.6, `rgba(60,110,160,${mAlpha * 0.4})`);
-    moistGrd.addColorStop(1, 'rgba(50,100,150,0)');
-    ctx.fillStyle = moistGrd;
-    ctx.beginPath();
-    ctx.arc(mx, my, mr, 0, TAU);
-    ctx.fill();
-  }
-
-  // Deeper moisture band
-  const deepBand = ctx.createLinearGradient(0, H * 0.7, 0, H);
-  deepBand.addColorStop(0, 'rgba(60,110,160,0)');
-  deepBand.addColorStop(0.5, `rgba(60,110,160,${0.03 + userPrior * 0.02})`);
-  deepBand.addColorStop(1, `rgba(50,90,140,${0.05 + userPrior * 0.03})`);
-  ctx.fillStyle = deepBand;
-  ctx.fillRect(0, gy, W, H - gy);
-
-  // ── GROUND LINE ── Markov blanket
-  ctx.strokeStyle = 'rgba(100,80,50,.25)';
-  ctx.lineWidth = max(1, 2 * cam.zoom * 0.008);
-  ctx.beginPath();
-  ctx.moveTo(gLeft_x, gy);
-  ctx.lineTo(gRight_x, gy);
-  ctx.stroke();
-
-  // Grass tufts along ground line
-  ctx.strokeStyle = 'rgba(90,110,50,.18)';
-  ctx.lineWidth = 1;
-  const grassSpacing = max(8, 20 / cam.zoom);
-  for (let gx = 0; gx < W; gx += grassSpacing) {
-    const wpos = screenToWorld(gx, gy);
-    if (abs(wpos.x) > 800 / cam.zoom) continue;
-    const h = 4 + sin(gx * 0.3 + t * 0.5) * 2;
-    ctx.beginPath();
-    ctx.moveTo(gx, gy);
-    ctx.lineTo(gx + sin(t * 0.4 + gx * 0.1) * 2, gy - h);
-    ctx.stroke();
-  }
-}
-
-// Precompute ground line screen positions
-let gLeft_x = 0, gRight_x = 0;
-
-// ═══ DRAW ═══
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-
-  // Background
-  ctx.fillStyle = '#f4f1eb';
-  ctx.fillRect(0, 0, W, H);
-
-  const gl = worldToScreen(-5000, 0);
-  const gr_pt = worldToScreen(5000, 0);
-  gLeft_x = gl.x;
-  gRight_x = gr_pt.x;
-
-  // Draw environment (sky, sun, soil, moisture)
-  drawEnvironment();
-
-  // Ground glow at base of tree
-  const gc = worldToScreen(0, 0);
-  const glowR = max(30, 120 * cam.zoom);
-  if (gc.x > -glowR && gc.x < W + glowR) {
-    const grd = ctx.createRadialGradient(gc.x, gc.y, 0, gc.x, gc.y, glowR);
-    grd.addColorStop(0, 'rgba(100,80,40,.08)');
-    grd.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grd;
-    ctx.fillRect(gc.x - glowR, gc.y - glowR, glowR * 2, glowR * 2);
-  }
-
-  ctx.lineCap = 'round';
-  const maxGen = max(maxGenUp, maxGenDown);
-  const lenRatio = getLenRatio();
-
-  for (let g = 0; g <= maxGen; g++) {
-    const rootSegs = [], branchSegs = [];
-
-    for (let i = 0; i < segments.length; i++) {
-      const s = segments[i];
-      if (s.gen !== g || s.growth < 0.01) continue;
-      const grw = min(1, s.growth);
-      const tip = tipPos(s);
-      const s1 = worldToScreen(s.x, s.y);
-      const s2 = worldToScreen(tip.x, tip.y);
-      const margin = 60;
-      const onScreen = !(s1.x < -margin && s2.x < -margin) && !(s1.x > W + margin && s2.x > W + margin) && !(s1.y < -margin && s2.y < -margin) && !(s1.y > H + margin && s2.y > H + margin);
-      if (!onScreen) continue;
-      const pixLen = sqrt((s2.x - s1.x) ** 2 + (s2.y - s1.y) ** 2);
-      if (pixLen < 0.3) continue;
-      const entry = { s, s1, s2, grw, tip, pixLen };
-      if (s.isRoot) rootSegs.push(entry); else branchSegs.push(entry);
-    }
-
-    // Roots — earthy browns/ambers
-    for (const { s, s1, s2, grw, tip, pixLen } of rootSegs) {
-      const fade = pow(0.88, s.gen);
-      const d = s.gen * 3;
-
-      if (s.ruptured && s.rupT < 0.5) {
-        const flash = max(0, 1 - s.rupT / 0.5);
-        const glR = max(2, (3 + flash * 5) * cam.zoom * pow(lenRatio, s.gen));
-        ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 30), 0, TAU);
-        ctx.fillStyle = `rgba(180,140,60,${flash * 0.3 * fade})`; ctx.fill();
-      }
-      if (!s.ruptured && s.growth >= 0.92 && s.C > 0) {
-        const normC = min(1, s.C / C_STAR);
-        const glR = max(1.5, (2 + normC * 5) * cam.zoom * pow(lenRatio, s.gen));
-        ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 25), 0, TAU);
-        // Blue tint for roots seeking moisture
-        ctx.fillStyle = `rgba(100,140,180,${normC * 0.18 * fade})`; ctx.fill();
-      }
-      const mx = (s1.x + s2.x) / 2 + sin(s.angle + PI / 2) * pixLen * s.curve;
-      const my = (s1.y + s2.y) / 2 + cos(s.angle + PI / 2) * pixLen * s.curve;
-      ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.quadraticCurveTo(mx, my, s2.x, s2.y);
-      ctx.strokeStyle = `rgba(${90 + d * 0.5 | 0},${65 + d * 0.3 | 0},${35 + d * 0.15 | 0},${0.7 * fade})`;
-      ctx.lineWidth = max(0.3, s.width * grw * cam.zoom);
-      ctx.stroke();
-    }
-
-    // Branches — warm greens/browns
-    for (const { s, s1, s2, grw, tip, pixLen } of branchSegs) {
-      const fade = pow(0.88, s.gen);
-      const d = s.gen * 2.5;
-      const precFactor = min(1, userPrecision / 2);
-
-      if (s.ruptured && s.rupT < 0.5) {
-        const flash = max(0, 1 - s.rupT / 0.5);
-        const glR = max(2, (3 + flash * 5) * cam.zoom * pow(lenRatio, s.gen));
-        ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 30), 0, TAU);
-        const epB = 40 + userEpistemic * 100;
-        ctx.fillStyle = `rgba(120,180,${epB|0},${flash * 0.35 * fade})`; ctx.fill();
-      }
-      if (!s.ruptured && s.growth >= 0.92 && s.C > 0) {
-        const normC = min(1, s.C / C_STAR);
-        const glR = max(1.5, (2 + normC * 5) * cam.zoom * pow(lenRatio, s.gen));
-        ctx.beginPath(); ctx.arc(s2.x, s2.y, min(glR, 25), 0, TAU);
-        // Warm amber glow shows the growth accumulator approaching its threshold.
-        ctx.fillStyle = `rgba(200,170,60,${normC * 0.22 * fade})`; ctx.fill();
-      }
-      const mx = (s1.x + s2.x) / 2 + sin(s.angle + PI / 2) * pixLen * s.curve;
-      const my = (s1.y + s2.y) / 2 + cos(s.angle + PI / 2) * pixLen * s.curve;
-      ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.quadraticCurveTo(mx, my, s2.x, s2.y);
-      // Older generations are brown trunk; younger are green tips
-      const greenness = min(1, s.gen / 8);
-      const r = 70 + (1 - greenness) * 30 + d * 0.5;
-      const gn = 55 + greenness * 50 + d * 0.8 + precFactor * 10;
-      const b = 30 + d * 0.2 + userEpistemic * greenness * 20;
-      ctx.strokeStyle = `rgba(${r|0},${gn|0},${b|0},${0.75 * fade})`;
-      ctx.lineWidth = max(0.3, s.width * grw * cam.zoom);
-      ctx.stroke();
-    }
-  }
-
-  // ═══ HUD ═══
-  const tips = segments.filter(s => !s.ruptured);
-  const avgGrowthProxy = tips.length ? tips.reduce((a, s) => a + s.growthProxy, 0) / tips.length : 0;
-  const avgPE = tips.length ? tips.reduce((a, s) => a + s.predictionError, 0) / tips.length : 0;
-  const curMaxGen = maxGenForZoom();
-
-  hudEl.textContent =
-    `agents ${segments.length}  active tips ${tips.length}  branch events ${totalRuptures}\n` +
-    `zoom ${cam.zoom < 10 ? cam.zoom.toFixed(2) : cam.zoom < 1000 ? cam.zoom.toFixed(0) : (cam.zoom/1000).toFixed(1)+'k'}`+
-    `  hierarchy depth ${curMaxGen}  branches ↑${maxGenUp}  roots ↓${maxGenDown}\n` +
-    `avg growth proxy ${avgGrowthProxy.toFixed(3)}  avg weighted mismatch ${avgPE.toFixed(3)}`;
-
-  fepHudEl.textContent =
-    `§ ACTIVE INFERENCE\n` +
-    `Precision Π = ${userPrecision.toFixed(2)}\n` +
-    `Prior preference C = ${userPrior.toFixed(2)}\n` +
-    `Epistemic balance ε = ${userEpistemic.toFixed(2)}\n` +
-    `──────────────────────\n` +
-    `Theory · F = complexity − accuracy\n` +
-    `Variational bound: F ≥ −ln P(o)\n` +
-    `Computational budget: ${MAX_SEGMENTS} agents\n` +
-    `(bounded rationality in action)`;
-}
-
-// ═══ LOOP ═══
-let lastT = 0;
-seed();
-setTimeout(() => { if (!hintVisible) return; document.getElementById('controls').classList.add('show'); }, 4000);
-
-function frame(ts) {
-  const dt = min(0.05, (ts - lastT) / 1000);
-  lastT = ts;
-  update(dt);
-  draw();
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-let clickT = 0;
-cv.addEventListener('click', e => { const now = performance.now(); if (now - clickT < 350) { seed(); narIdx = 0; } clickT = now; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('explainer').classList.remove('open'); });
+/* ═══ THE FRAME ═══ */
+function update(dt) { t += dt; layout(); grow(dt, attended, maxGenForZoom()); if (prune(outOfSight)) layout(); }
+function follow(dt) { const k = REDUCED ? 1 : 1 - Math.pow(0.02, dt); if (!view.to) return; cam.x += (view.to.x - cam.x) * k; cam.y += (view.to.y - cam.y) * k; cam.z *= Math.pow(view.to.z / cam.z, k); if (Math.abs(cam.z / view.to.z - 1) < 0.01) view.to = null; }
+function draw() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); drawWorld(); drawTree(); drawPath(); }
+function frame(ts) { const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts; if (!document.hidden) { update(dt); follow(dt); layout(); draw(); narrate(); } requestAnimationFrame(frame); }
+resize(); plant(); layout(); requestAnimationFrame(frame);
 </script>
 </body>
 </html>
