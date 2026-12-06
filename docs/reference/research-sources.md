@@ -2,6 +2,29 @@
 
 Verified on **2026-10-21**. Scope: the 12 entries in `pages/research.html` at the start of this investigation, three newer candidates, and replacements for the broken research and fellowship links. This is an implementation brief; no website edits are part of this work.
 
+## Update, 2026-12-06: the page now lists textbooks and symposium records only
+
+The journal articles, preprints and Institute reports recorded below are no longer shown on `pages/research.html`. The editorial reason: a short selection of papers on an Institute page reads as promoting some authors' work over others'. The records below are kept as the verification history, and as the starting point if a complete, criteria-based bibliography is ever published.
+
+The page section `#past` / `#publications` now holds two groups.
+
+**Textbooks**
+
+- Parr, Pezzulo & Friston (2022), *Active Inference: The Free Energy Principle in Mind, Brain, and Behavior*, MIT Press. DOI [10.7551/mitpress/12441.001.0001](https://doi.org/10.7551/mitpress/12441.001.0001). Crossref returned HTTP 200 with matching title, subtitle, three authors and publisher (issued 2022-03-29).
+- Namjoshi (2026), *Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers*, MIT Press, ISBN 978-0-262-05095-1. Linked to the [MIT Press page](https://mitpress.mit.edu/9780262050951/fundamentals-active-inference/), the same address `activeinference.institute/learning/` uses. The publisher's site refused automated reads (HTTP 403); title, subtitle, author, publisher, year and ISBN were confirmed from a university library catalogue record and bookseller listings. No Crossref DOI was found for the book, so none is shown. Listings disagree on the month of publication and the page count, so the page gives the year only.
+
+**Symposium records** (Zenodo record API, `https://zenodo.org/api/records/{ID}`, all HTTP 200 with matching titles)
+
+| Symposium | Record | DOI shown |
+|---|---|---|
+| 6th, 2026 | *2026 Active Inference Symposium — Presenter Program* (the page sets the title with a colon) | concept DOI 10.5281/zenodo.23986504, because the record is still being re-versioned (v3.4.1 on 2026-12-04) |
+| 5th, 2025 | *Abstract book for: 5th Applied Active Inference Symposium*, v2 | 10.5281/zenodo.17575211 |
+| 4th, 2024 | *Abstract Book for: 4th Applied Active Inference Symposium (Nov 13-15, 2024)*, v1 | 10.5281/zenodo.14106553 |
+| 2nd, 2022 | *Proceedings of the 2nd Applied Active Inference Symposium on "Robotics", at the Active Inference Institute*, v1 | 10.5281/zenodo.7402485 |
+| 1st, 2021 | *Transcript of: Karl Friston, 1st Applied Active Inference Symposium, Active Inference Lab, June 21, 2021*, v2.0 | 10.5281/zenodo.5797072 |
+
+No Zenodo record was found for the 3rd symposium (2023) by title search; `activeinference.institute/projects/symposium/` likewise links only its programme site and recordings. Two other symposium-related Zenodo records exist and are deliberately not listed: the analysis-tools software record (concept DOI 10.5281/zenodo.23680098) and a 2024 presentation deposit (10.5281/zenodo.14861596).
+
 ## Method and evidence limits
 
 Primary evidence comes from publisher records, Crossref's DOI API, Zenodo's record API, OSF's preprint and file APIs, publisher-supplied full text in Europe PMC, official conference programmes, and author/Institute repositories. Search results were used to discover these sources, not to establish authorship or affiliation. All access observations below refer to the verification date above.
