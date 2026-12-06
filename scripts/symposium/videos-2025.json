@@ -7,7 +7,7 @@
   "label": "Book of abstracts",
   "doi": "10.5281/zenodo.17575211"
  },
- "lead": "All 39 contributions in the book of abstracts. The Symposium was streamed in three parts, one a day, and the recorded talks were played within them. Where a contribution is shown in a part, it was found by searching the Institute's YouTube listing; start times within the parts are not yet marked.",
+ "lead": "The 39 contributions in the book of abstracts, each opening at its chapter in the day’s stream, and the welcome, roundtable and lightning talks the streams also hold. The Symposium was streamed in three parts, one a day, and the recorded talks were played within them.",
  "streams": [
   {
    "day": 1,
@@ -36,7 +36,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 350
     }
    ]
   },
@@ -47,7 +48,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 50758
     }
    ]
   },
@@ -58,7 +60,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 44900
     }
    ]
   },
@@ -69,7 +72,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 41712
     }
    ]
   },
@@ -80,7 +84,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 14381
     }
    ]
   },
@@ -91,7 +96,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 8678
     }
    ]
   },
@@ -102,7 +108,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 38447
     }
    ]
   },
@@ -113,7 +120,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 36030
     }
    ]
   },
@@ -124,7 +132,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 26044
     }
    ]
   },
@@ -135,7 +144,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 32522
     }
    ]
   },
@@ -146,7 +156,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 29652
     }
    ]
   },
@@ -155,7 +166,12 @@
    "presenter": "Maria Luiza Iennaco",
    "kind": "Recorded talk",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 19610
+    }
+   ]
   },
   {
    "title": "Hyperscanning under Active Inference for Mental Health",
@@ -164,7 +180,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 33484
     }
    ]
   },
@@ -175,7 +192,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 27700
     }
    ]
   },
@@ -184,7 +202,12 @@
    "presenter": "Samuel Montañez",
    "kind": "Recorded talk",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 49136
+    }
+   ]
   },
   {
    "title": "Fundamentals of active inference: A self-guided textbook for learning and applying active inference from first principles",
@@ -193,7 +216,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 36967
     }
    ]
   },
@@ -204,7 +228,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 16414
     }
    ]
   },
@@ -222,7 +247,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 18196
     }
    ]
   },
@@ -233,7 +259,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 18074
     }
    ]
   },
@@ -242,7 +269,12 @@
    "presenter": "Andrew Pashea",
    "kind": "Live panel",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 3,
+     "t": 11030
+    }
+   ]
   },
   {
    "title": "An invitation to Active Inference for the Social Sciences",
@@ -251,7 +283,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 31310
     }
    ]
   },
@@ -262,7 +295,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 7276
     }
    ]
   },
@@ -273,7 +307,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 25821
     }
    ]
   },
@@ -282,7 +317,12 @@
    "presenter": "Ian Tennant",
    "kind": "Live panel",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 34208
+    }
+   ]
   },
   {
    "title": "Story Graphs: An Exploration of Use Cases In and Beyond CogNarr",
@@ -291,7 +331,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 14658
     }
    ]
   },
@@ -300,7 +341,12 @@
    "presenter": "Matthew Brown",
    "kind": "Live panel",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 16199
+    }
+   ]
   },
   {
    "title": "Live panel (title to be confirmed)",
@@ -309,16 +355,23 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 4917
     }
-   ]
+   ],
+   "note": "In the opening roundtable."
   },
   {
    "title": "An Active Inference Agent for Asset Pricing",
    "presenter": "Samuel Montañez",
    "kind": "Live panel",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 21709
+    }
+   ]
   },
   {
    "title": "Money and the Free Energy Principle",
@@ -327,7 +380,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 7
     }
    ]
   },
@@ -338,7 +392,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 28659
     }
    ]
   },
@@ -349,7 +404,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 21846
     }
    ]
   },
@@ -360,7 +416,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 3976
     }
    ]
   },
@@ -371,7 +428,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 12233
     }
    ]
   },
@@ -382,7 +440,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 0
     }
    ]
   },
@@ -391,7 +450,12 @@
    "presenter": "Robert Worden",
    "kind": "Workshop",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 9095
+    }
+   ]
   },
   {
    "title": "Thermodynamic Brains: Building Physical AI through Active Inference",
@@ -400,7 +464,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 3
+     "day": 3,
+     "t": 28500
     }
    ]
   },
@@ -411,7 +476,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 1
+     "day": 1,
+     "t": 12745
     }
    ]
   },
@@ -420,12 +486,243 @@
    "presenter": "Michael Lennon",
    "kind": "Workshop",
    "videos": [],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 7580
+    },
+    {
+     "day": 3,
+     "t": 29750
+    }
+   ]
+  },
+  {
+   "title": "Welcome to the Symposium",
+   "presenter": "Daniel Friedman",
+   "kind": "Welcome",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 0
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Roundtable discussion",
+   "presenter": "Karl J Friston, Michael Garfield, Adam Safron, Alexander Ororbia & Hongju Pae",
+   "kind": "Roundtable",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 4917
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Lightning talk",
+   "presenter": "John Clippinger",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 17645
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Interoceptive Posture Pictures for Active Inference-Informed Neuromusculoskeletal (NMS) Therapy",
+   "presenter": "Steven Weiniger",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 25029
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Byzantine-tolerant Buoy Behaviour with Active Inference",
+   "presenter": "Siddhant Shrivastava",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 32777
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "RxInfer in action",
+   "presenter": "Bart van Erp & Fraser Paterson",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 3659
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Formalizing Active Inference Research with Probabilistic Knowledge Graphs",
+   "presenter": "Joel Dietz",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 7770
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Lightning talk",
+   "presenter": "Alexander Sabine",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 8023
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Lightning talk",
+   "presenter": "Jana Lumi",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 8363
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Lightning talk",
+   "presenter": "Ri Xu",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 8531
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Lightning talk",
+   "presenter": "John Graves",
+   "kind": "Lightning talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 11511
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Common Grounds",
+   "presenter": "Nick Hay",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 20450
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Modeling fine-grained agency via physics/ALife simulations",
+   "presenter": "Alex Kiefer",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 21450
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Bounded Rationality and Multi-Agent Alignment",
+   "presenter": "David Hyland",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 22125
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Path Flexibility and Collective Alignment",
+   "presenter": "Mahault Albarracin & David Hyland",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 22650
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Engineering systems with provably beneficial or aligned behaviors",
+   "presenter": "Dalton Sakthivadivel",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 23315
+    }
+   ],
+   "book": false
+  },
+  {
+   "title": "Specialized Modular Architectures for Collective Intelligence",
+   "presenter": "Zahra Sheikhbahaee",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3,
+     "t": 24650
+    }
+   ],
+   "book": false
   }
  ],
  "video_titles": {
   "5uTr029Vzkg": "5th Applied Active Inference Symposium (Part 2, Nov 13, 2025) ~ (Full reupload)",
   "v7aSUMX1nfs": "5th Applied Active Inference Symposium (Part 3, Nov 14, 2025) ~ LIVE",
   "VTivWre-8Kk": "5th Applied Active Inference Symposium (Part 1, Nov 12, 2025) ~ LIVE"
- }
+ },
+ "placed": "chapters"
 }

@@ -110,6 +110,11 @@ def from_program(prog, spec):
             slots.append(slot)
         items.append(dict(id=p['id'], n=n, title=title, presenter=p['presenter'], kind=KIND.get(p['contribution_type'], p['contribution_type']),
                           abstract=(p['abstract'] or '').strip() or None, videos=c['videos'], slots=sorted(slots, key=lambda s: s['start'])))
+    # in the day streams but not in the program (lightning talks): placed by chapter time
+    days = {s['day']: s for s in spec['streams']}
+    for n, x in enumerate(spec.get('extras', []), 1):
+        items.append(dict(id=f'x{n:02d}', n=len(items) + 1, title=x['title'], presenter=x['presenter'], kind=x['kind'], abstract=None, videos=[],
+                          slots=[dict(day=x['day'], stream=days[x['day']]['video'], t=x['t'], src='chapter')], book=False))
     return items
 
 
@@ -121,11 +126,13 @@ def from_record(year, spec):
         for sl in c['slots']:
             if sl['day'] not in streams:
                 sys.exit(f'{c["title"]}: no stream for day {sl["day"]}')
-            slots.append(dict(day=sl['day'], stream=streams[sl['day']]['video'], t=sl.get('t', 0), src='record' if 't' in sl else 'part'))
+            slots.append(dict(day=sl['day'], stream=streams[sl['day']]['video'], t=sl.get('t', 0), src='chapter' if 't' in sl else 'part'))
         item = dict(id=f's{year}-{n:02d}', n=n, title=c['title'], presenter=c['presenter'], kind=c['kind'],
                     abstract=c.get('abstract'), videos=c['videos'], slots=slots)
         if c.get('book') is False:
             item['book'] = False
+        if c.get('note'):
+            item['note'] = c['note']
         items.append(item)
     return items
 

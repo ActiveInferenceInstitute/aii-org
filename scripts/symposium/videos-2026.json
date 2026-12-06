@@ -36,7 +36,27 @@
    "note": "Live sessions and workshops, streamed from 11:00 UTC."
   }
  ],
- "chapters": {},
+ "chapters": {
+  "session-c96e37c40f2f6008": 321,
+  "session-980c7fe3b12846e9": 3368,
+  "session-ac78a95c400be1eb": 7379,
+  "session-980a444c33f7622d": 10925,
+  "session-1c5899f2b33b194d": 12613,
+  "session-b196df2921dc6a17": 14210,
+  "session-921579c396db78dc": 17929,
+  "session-ac9b13c80a37f31e": 21534,
+  "session-f043ab2fc8467053": 26642,
+  "session-80a7aee761af128e": 30413,
+  "session-e22945fbb0c505fc": 0,
+  "session-643951a3731bf120": 3285,
+  "session-96a5e33ca3c2a5c2": 7249,
+  "session-c53d56a12950477a": 10772,
+  "session-a5374a2c8e3f94db": 14378,
+  "session-e29c9aff1d3dec95": 21700,
+  "session-f937cae76e26866e": 29099,
+  "session-ce8d22b44223b8a3": 34184,
+  "session-319fbfcbb775215e": 37748
+ },
  "contributions": [
   {
    "id": "talk-5692adbd77367c89",
@@ -586,5 +606,84 @@
   "vdL25LCA2Ag": "Michael Lennon: “Seeing the System Together: Active Inference for Networks That Learn Together”",
   "2JV08bgyJjg": "Active Inference Working Groups: “Coordinating the Field”",
   "1lk1Iz_Ph6g": "Bradly Alicea: “World Models, Part III: Making World Models Accessible” (Live Coding)"
- }
+ },
+ "extras": [
+  {
+   "title": "Lightning talk",
+   "presenter": "Pru Mendez",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 25281
+  },
+  {
+   "title": "Code + Claude + Community",
+   "presenter": "Alianna Maren",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 25642
+  },
+  {
+   "title": "Groupthink in multiscale Active Inference",
+   "presenter": "Alexander Hemming",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 25793
+  },
+  {
+   "title": "An instrumental definition of alive complex systems",
+   "presenter": "Andrey Bychkov",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 25982
+  },
+  {
+   "title": "Artificial Sentience Project",
+   "presenter": "Cleber Gomes",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 26151
+  },
+  {
+   "title": "Learning to move with a changing body",
+   "presenter": "Mikhail Shestakov",
+   "kind": "Lightning talk",
+   "day": 1,
+   "t": 26296
+  },
+  {
+   "title": "The screen as a Markov blanket",
+   "presenter": "Rajkaushik Borgohain",
+   "kind": "Lightning talk",
+   "day": 2,
+   "t": 20706
+  },
+  {
+   "title": "Blake, read twice: a lab of origins",
+   "presenter": "Alexander Sabine",
+   "kind": "Lightning talk",
+   "day": 2,
+   "t": 20900
+  },
+  {
+   "title": "The Foundations of Ideology",
+   "presenter": "Alexander Hemming",
+   "kind": "Lightning talk",
+   "day": 2,
+   "t": 21084
+  },
+  {
+   "title": "Creative process in art and Active Inference",
+   "presenter": "Paolo Fregi",
+   "kind": "Lightning talk",
+   "day": 2,
+   "t": 21268
+  },
+  {
+   "title": "A code-free active inference workbench",
+   "presenter": "Ted J. Vrioni",
+   "kind": "Lightning talk",
+   "day": 2,
+   "t": 21460
+  }
+ ]
 }

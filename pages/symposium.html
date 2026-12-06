@@ -316,6 +316,8 @@
   const ord = (n) => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
   const plural = (k) => / and /.test(k) ? k : k.replace(/(\w)$/, '$1s');
   const doi = (d) => `<a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a>`;
+  const srcUrl = (x) => x.doi ? 'https://doi.org/' + x.doi : x.url;
+  const at = (slot, s) => slot.start ? clock(slot.start) : s && s.start_utc ? new Date(Date.parse(s.start_utc) + slot.t * 1000).toISOString().slice(11, 16) : '';
   const playlist = (D) => D.playlist ? `https://www.youtube.com/playlist?list=${D.playlist}` : '';
 
   // ── each year's stations: every video, and every contribution whose time in a stream is known ──
@@ -328,7 +330,7 @@
     const streams = D.streams.map((s) => add({ video: s.video, t: 0, title: `${s.label}, the full ${s.start_utc ? 'stream' : 'recording'}`, who: s.start_utc ? `${s.when}, from ${clock(s.start_utc)} UTC` : (s.when || D.edition), kind: s.start_utc ? s.label + ' livestream' : D.edition, thumb: s.video + '-lg', stream: s, band: 'd' + s.day }));
     const sOf = (d) => D.streams.find((s) => s.day === d);
     const timed = D.items.flatMap((i) => i.slots.filter((s) => s.src !== 'part').map((s) => ({ item: i, slot: s })))
-      .sort((a, b) => a.slot.day - b.slot.day || (a.slot.start || '').localeCompare(b.slot.start || '') || a.slot.t - b.slot.t);
+      .sort((a, b) => a.slot.day - b.slot.day || a.slot.t - b.slot.t);
     timed.forEach(({ item, slot }) => { slot.play = add({ video: slot.stream, t: slot.t, title: item.title, who: item.presenter, kind: slot.kind || item.kind, item, slot, stream: undefined, thumb: slot.stream + '-lg', band: 'd' + slot.day, part: sOf(slot.day) }); });
     D.items.forEach((i) => {
       i.plays = i.videos.map((v) => add({ video: v, t: 0, title: i.videos.length > 1 ? (D.titles[v] || i.title).replace(/^[^:“"]+:\s*/, '').replace(/[“”"]/g, '') : i.title, who: i.presenter, kind: i.slots.length ? 'Recording' : i.kind, item: i, thumb: v, band: 'talks' }));
@@ -351,9 +353,9 @@
   const screen = $('#sy-screen');
   function poster(p) {
     iframe = null; onAir = null; playing = false;
-    const at = p.slot ? (p.slot.start ? clock(p.slot.start) : '+' + hms(p.t)) : '';
+    const when = p.slot ? (at(p.slot, p.part) || '+' + hms(p.t)) : '';
     const sub = p.slot && p.slot.session ? ' · ' + p.slot.session : '';
-    const card = p.slot ? `<span class="sy-mark" aria-hidden="true">AII · Symposium ${p.year}</span><span class="sy-pcap"><em>${at}</em><small>${esc(label(p) + sub)}</small><strong>${esc(p.title)}</strong><span>${esc(p.who)}</span></span>` : '';
+    const card = p.slot ? `<span class="sy-mark" aria-hidden="true">AII · Symposium ${p.year}</span><span class="sy-pcap"><em>${when}</em><small>${esc(label(p) + sub)}</small><strong>${esc(p.title)}</strong><span>${esc(p.who)}</span></span>` : '';
     screen.innerHTML = `<button type="button" class="sy-poster${p.slot ? ' sy-card-t' : ''}" aria-label="Play ${esc(p.title)}">${p.slot ? '' : `<img src="../assets/symposium/${p.year}/${p.thumb}.webp" alt="">`}${card}<span class="sy-pplay">${PLAY}</span></button>`;
     $('.sy-poster', screen).addEventListener('click', () => start(p));
   }
@@ -379,7 +381,7 @@
 
   // ── the display ──
   function label(p) {
-    if (p.slot) return p.slot.start ? `${p.part.label} · ${clock(p.slot.start)}–${clock(p.slot.end)} UTC · ${p.kind}` : `${p.part.label} · from ${hms(p.t)} · ${p.kind}`;
+    if (p.slot) return p.slot.start ? `${p.part.label} · ${clock(p.slot.start)}–${clock(p.slot.end)} UTC · ${p.kind}` : at(p.slot, p.part) ? `${p.part.label} · ${at(p.slot, p.part)} UTC · ${p.kind}` : `${p.part.label} · from ${hms(p.t)} · ${p.kind}`;
     return p.kind;
   }
   function scale() {
@@ -404,7 +406,7 @@
     $('#sy-band').textContent = S.BANDS[band].name;
     $('#sy-num').innerHTML = String(idx + 1).padStart(2, '0') + `<small>/${list.length}</small>`;
     $('#sy-ltitle').textContent = p.title;
-    $('#sy-lwho').textContent = p.who + ' · ' + label(p);
+    $('#sy-lwho').textContent = [p.who, label(p)].filter(Boolean).join(' · ');
     $('#sy-needle').style.left = (list.length > 1 ? idx / (list.length - 1) * 100 : 50) + '%';
     const led = $('#sy-led'), same = onAir && onAir.key === p.key;
     led.dataset.s = onAir ? (same ? (playing ? 'air' : 'paused') : 'tuned') : 'tuned';
@@ -467,19 +469,20 @@
   const yt = (p) => `<a href="https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}" target="_blank" rel="noopener">YouTube ↗</a>`;
   function programme() {
     const D = S.D, prog = D.year >= 2026;
-    const abs = (i) => i.abstract ? `<details class="sy-abs"><summary>Abstract</summary><p>${esc(i.abstract)}</p></details>` : prog ? '<p class="sy-pending">Abstract pending in the Presenter Program.</p>' : '';
-    const notBook = (i) => i.book === false ? `<span class="sy-kind">In the playlist, not in the book of abstracts</span>` : '';
+    const abs = (i) => i.abstract ? `<details class="sy-abs"><summary>Abstract</summary><p>${esc(i.abstract)}</p></details>` : prog && i.book !== false ? '<p class="sy-pending">Abstract pending in the Presenter Program.</p>' : '';
+    const notBook = (i) => i.book === false ? `<span class="sy-kind">Not in the ${esc(D.source.label)}</span>` : '';
     const kindOf = (i) => i.kind;
     function row({ item, slot }) {
       const p = slot.play, first = item.slots.indexOf(slot) === 0, part = slot.src === 'part';
       const extra = item.plays.length ? `<div class="sy-more">Also: ${item.plays.map((q) => `<button type="button" data-play="${esc(q.key)}">${esc(q.title)}</button>`).join('')}</div>` : '';
       const twice = item.slots.length > 1 ? `<span class="sy-kind">${first ? 'First' : 'Second'} of two sessions</span>` : '';
       const kinds = [slot.kind && !item.kind.includes(slot.kind) ? slot.kind : '', item.kind].filter(Boolean).map((k) => `<span class="sy-kind">${esc(k)}</span>`).join('');
-      const within = slot.session ? `<p class="sy-pending">In “${esc(slot.session)}”</p>` : '';
-      const when = slot.start ? `${clock(slot.start)}–${clock(slot.end)}<span>UTC</span>` : part ? `${esc(p.stream.label)}<span>time not yet marked</span>` : `${hms(slot.t)}<span>into the ${S.D.streams.length > 1 ? 'session' : 'stream'}</span>`;
+      const within = (slot.session ? `<p class="sy-pending">In “${esc(slot.session)}”</p>` : '') + (item.note ? `<p class="sy-pending">${esc(item.note)}</p>` : '');
+      const sOf = D.streams.find((x) => x.day === slot.day);
+      const when = slot.start ? `${clock(slot.start)}–${clock(slot.end)}<span>UTC</span>` : at(slot, sOf) ? `${at(slot, sOf)}<span>UTC</span>` : part ? `${esc(p.stream.label)}<span>time not yet marked</span>` : `${hms(slot.t)}<span>into the ${esc(sOf.label.split(' ')[0].toLowerCase())}</span>`;
       return `<li class="sy-row" data-key="${esc([part ? '' : p.key, ...item.plays.map((q) => q.key)].join(' ').trim())}" data-kind="${esc(kindOf(item))}" data-text="${text(item)}"${first ? ` id="${item.id}"` : ''}>
         <div class="sy-time">${when}</div>
-        <div><h4>${esc(item.title)}</h4><p class="sy-who">${esc(item.presenter)}</p>${kinds}${twice}${within}${extra}${abs(item)}</div>
+        <div><h4>${esc(item.title)}</h4>${item.presenter ? `<p class="sy-who">${esc(item.presenter)}</p>` : ''}${kinds}${notBook(item)}${twice}${within}${extra}${abs(item)}</div>
         <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}${part ? 'Play ' + esc(p.stream.label) : 'Play'}</button>${yt(p)}</div></li>`;
     }
     function full(p) {
@@ -524,12 +527,12 @@
     $('#sy-ped').textContent = D.edition + (D.theme ? ' · ' + D.theme : '');
     $('#sy-ph').textContent = `The ${D.year} programme`;
     $('#sy-plead').textContent = D.lead;
-    const src = D.source ? `Programme from the ${D.year} ${esc(D.source.label)}${D.source.note ? ', ' + esc(D.source.note) : ''} (${doi(D.source.doi)})${prog ? ', and its source in the <a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener">Symposium repository</a>' : ''}. ` : '';
+    const src = !D.source ? '' : !D.source.doi ? `Presenters and times from the ${D.year} <a href="${D.source.url}" target="_blank" rel="noopener">${esc(D.source.label.toLowerCase())}</a> on YouTube. ` : `Programme from the ${D.year} ${esc(D.source.label)}${D.source.note ? ', ' + esc(D.source.note) : ''} (${doi(D.source.doi)})${prog ? ', and its source in the <a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener">Symposium repository</a>' : ''}. `;
     const pl = playlist(D) ? `Recordings are on the Institute’s <a href="${playlist(D)}" target="_blank" rel="noopener">YouTube playlist</a>. ` : 'Recordings are on the Institute’s YouTube channel. ';
-    const how = S.timed.length ? (prog ? 'Live sessions open at their place in the day’s stream.' : 'Talks open at their place in the session.') : '';
+    const how = S.timed.length ? 'Each contribution opens at its chapter in the day’s stream, as given in the stream’s description' + (D.placed === 'programme timestamps' ? ' or the programme’s session timestamps' : '') + '.' : '';
     $('#sy-source').innerHTML = src + pl + how;
     $('#sy-when').textContent = `${D.edition}, ${D.dates}.${S.timed.some((x) => x.slot.start) ? ' Times in UTC.' : ''}`;
-    $('#sy-rec').innerHTML = D.source ? ` · <a href="https://doi.org/${D.source.doi}" target="_blank" rel="noopener">${esc(D.source.label)}</a>` : (playlist(D) ? ` · <a href="${playlist(D)}" target="_blank" rel="noopener">Playlist</a>` : '');
+    $('#sy-rec').innerHTML = D.source && D.source.doi ? ` · <a href="${srcUrl(D.source)}" target="_blank" rel="noopener">${esc(D.source.label)}</a>` : (playlist(D) ? ` · <a href="${playlist(D)}" target="_blank" rel="noopener">Playlist</a>` : '');
     filter();
   }
   let f = 'all';
@@ -543,8 +546,9 @@
     $('#sy-none').hidden = !D.items.length || seen.size > 0;
     const placed = D.items.filter((i) => i.slots.some((s) => s.src !== 'part')).length, parts = D.items.filter((i) => i.slots.length && i.slots.every((s) => s.src === 'part')).length;
     const own = D.items.filter((i) => !i.slots.length && i.videos.length).length, none = D.items.filter((i) => !i.slots.length && !i.videos.length).length;
-    const bits = [placed && `${placed} at ${D.year >= 2026 ? 'their time in the day’s stream' : 'their place in the recording'}`, parts && `${parts} in a known part, start time not yet marked`, own && `${own} recorded on ${own > 1 ? 'their' : 'its'} own`, none && `${none} not yet found`].filter(Boolean);
-    $('#sy-count').textContent = (f === 'all' && !q) ? `${D.items.length} contributions: ${bits.join('; ')}.` : `${seen.size} of ${D.items.length} contributions.`;
+    const book = D.items.filter((i) => i.book !== false).length, more = D.items.length - book;
+    const bits = [placed && `${placed} at their place in the day’s stream`, parts && `${parts} in a known part, start time not yet marked`, own && `${own} recorded on ${own > 1 ? 'their' : 'its'} own`, none && `${none} not yet found`].filter(Boolean);
+    $('#sy-count').textContent = (f === 'all' && !q) ? (D.source && D.source.doi ? `${book} contributions in the ${D.source.label.replace(/^(Book|Proceedings|Transcript)/, (w) => w.toLowerCase())}${more ? ` and ${more} more sessions from the streams` : ''}` : `${D.items.length} presentations`) + `: ${bits.join('; ')}.` : `${seen.size} of ${D.items.length} shown.`;
   }
   $('#sy-filter').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; $$('#sy-filter button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); filter(); });
   $('#sy-q').addEventListener('input', filter);
