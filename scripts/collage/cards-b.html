@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Georgia,'DejaVu Serif',serif;color:#1d1c22}
+.card{position:absolute;left:0;top:0;box-sizing:border-box;display:none}
+.grid{background-color:#f3efe4;background-image:linear-gradient(rgba(70,110,150,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,150,.22) 1px,transparent 1px),linear-gradient(rgba(70,110,150,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,150,.1) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.lined{background:#f5f1e6 repeating-linear-gradient(transparent 0 43px,rgba(60,100,160,.28) 43px 44px);position:relative}
+.lined:before{content:"";position:absolute;top:0;bottom:0;left:78px;width:2px;background:rgba(200,70,60,.45)}
+.cap{font-size:22px;letter-spacing:3px;color:#55525c}
+.i{font-style:italic}
+svg text{font-family:Georgia,'DejaVu Serif',serif}
+</style></head><body>
+<!-- Gaussian belief update -->
+<div id="gauss" class="card grid" style="width:900px;height:560px">
+<svg width="900" height="560" viewBox="0 0 900 560"><text x="50" y="62" font-size="22" letter-spacing="3" fill="#55525c">BELIEF UPDATING · GAUSSIAN</text>
+<line x1="60" y1="470" x2="860" y2="470" stroke="#1d1c22" stroke-width="2"/>
+<path id="p1" fill="none" stroke="#55525c" stroke-width="3" stroke-dasharray="8 7"/>
+<path id="p2" fill="none" stroke="#2f5f8a" stroke-width="3"/>
+<path id="p3" fill="rgba(181,64,42,.12)" stroke="#b5402a" stroke-width="3.5"/>
+<g font-size="26" font-style="italic"><text x="150" y="300" fill="#55525c">prior</text><text x="660" y="250" fill="#2f5f8a">likelihood</text><text x="500" y="120" fill="#b5402a">posterior</text></g>
+<g font-size="27" font-style="italic" fill="#1d1c22"><text x="60" y="530">Π′ = Π<tspan font-size="17" dy="6">p</tspan><tspan dy="-6"> + Π</tspan><tspan font-size="17" dy="6">o</tspan><tspan dy="-6">,   μ′ = (Π</tspan><tspan font-size="17" dy="6">p</tspan><tspan dy="-6">μ</tspan><tspan font-size="17" dy="6">p</tspan><tspan dy="-6"> + Π</tspan><tspan font-size="17" dy="6">o</tspan><tspan dy="-6"> o) / Π′</tspan></text></g>
+</svg></div>
+<!-- predictive coding hierarchy -->
+<div id="pc" class="card" style="width:760px;height:640px;background:#efe9db">
+<svg width="760" height="640" viewBox="0 0 760 640" fill="none" stroke="#1d1c22" stroke-width="2.4" stroke-linecap="round">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" stroke="#1d1c22" stroke-width="1.6"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" stroke="#b5402a" stroke-width="1.6"/></marker></defs>
+<text x="50" y="60" font-size="22" letter-spacing="3" fill="#55525c" stroke="none">PREDICTIVE CODING · HIERARCHY</text>
+<g><rect x="250" y="100" width="200" height="80"/><rect x="250" y="270" width="200" height="80"/><rect x="250" y="440" width="200" height="80"/></g>
+<g font-size="32" font-style="italic" fill="#1d1c22" stroke="none"><text x="320" y="152">μ<tspan font-size="19" dy="8">(3)</tspan></text><text x="320" y="322">μ<tspan font-size="19" dy="8">(2)</tspan></text><text x="320" y="492">μ<tspan font-size="19" dy="8">(1)</tspan></text><text x="335" y="610">o</text></g>
+<path d="M300 180 L300 262" marker-end="url(#a)"/><path d="M300 350 L300 432" marker-end="url(#a)"/><path d="M300 520 L300 580" marker-end="url(#a)"/>
+<path d="M400 432 L400 358" stroke="#b5402a" marker-end="url(#r)"/><path d="M400 262 L400 188" stroke="#b5402a" marker-end="url(#r)"/><path d="M400 584 L400 528" stroke="#b5402a" marker-end="url(#r)"/>
+<g font-size="22" font-style="italic" stroke="none"><text x="120" y="230" fill="#1d1c22">predictions</text><text x="440" y="230" fill="#b5402a">prediction errors</text></g>
+<text x="460" y="420" font-size="28" font-style="italic" fill="#b5402a" stroke="none">ε = Π (o − g(μ))</text>
+<text x="470" y="470" font-size="28" font-style="italic" fill="#1d1c22" stroke="none">μ̇ = −∂F/∂μ</text>
+</svg></div>
+<!-- A matrix heatmap -->
+<div id="amat" class="card" style="width:620px;height:560px;background:#f4f0e6">
+<svg id="asvg" width="620" height="560" viewBox="0 0 620 560"><text x="40" y="58" font-size="22" letter-spacing="3" fill="#55525c">LIKELIHOOD</text>
+<text x="40" y="110" font-size="34" font-style="italic" fill="#1d1c22">A = P(o | s)</text>
+<text x="200" y="540" font-size="22" font-style="italic" fill="#55525c">hidden states s</text>
+<text x="34" y="420" font-size="22" font-style="italic" fill="#55525c" transform="rotate(-90 34 420)">outcomes o</text>
+</svg></div>
+<!-- learning + policy -->
+<div id="learn" class="card lined" style="width:880px;height:500px;padding:30px 40px 0 110px">
+<div class="cap" style="line-height:44px">LEARNING · DIRICHLET COUNTS</div>
+<div class="i" style="font-size:36px;line-height:88px">a ← a + o<sub style="font-size:20px">τ</sub> ⊗ s<sub style="font-size:20px">τ</sub></div>
+<div class="cap" style="line-height:44px;margin-top:0">POLICY SELECTION</div>
+<div class="i" style="font-size:36px;line-height:88px">q(π) = σ( −γ G(π) )</div>
+<div class="i" style="font-size:24px;line-height:44px;color:#b5402a;padding-left:20px">γ : precision over policies</div>
+</div>
+<!-- free energy landscape -->
+<div id="land" class="card" style="width:820px;height:560px;background:#eae3d2"><canvas id="lc" width="820" height="560"></canvas></div>
+<!-- typed index card -->
+<div id="card" class="card" style="width:640px;height:400px;background:#f6f2e8;font-family:'DejaVu Sans Mono',monospace;padding:34px 40px">
+<div style="border-bottom:2px solid #b5402a;padding-bottom:10px;font-size:20px;letter-spacing:2px">AII · READING NOTES</div>
+<div style="font-size:21px;line-height:40px;margin-top:16px">perception &nbsp;… minimise F wrt q(s)<br>action &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;… minimise G wrt π<br>learning &nbsp;&nbsp;… accumulate counts a, b<br>precision &nbsp;… weight the errors<br><span style="color:#b5402a">→ inference, action and learning as one process</span></div></div>
+<script>
+// gaussians
+const X=x=>60+x*800, Y=y=>470-y*360;
+function g(m,s,amp){let d='';for(let i=0;i<=200;i++){const x=i/200;const y=amp*Math.exp(-((x-m)**2)/(2*s*s));d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}return d}
+const mp=.32,sp=.12,mo=.66,so=.08; const Pp=1/sp**2,Po=1/so**2,Pq=Pp+Po,mq=(Pp*mp+Po*mo)/Pq,sq=Math.sqrt(1/Pq);
+document.getElementById('p1').setAttribute('d',g(mp,sp,.42));document.getElementById('p2').setAttribute('d',g(mo,so,.55));document.getElementById('p3').setAttribute('d',g(mq,sq,.82)+'L'+X(1)+' 470L'+X(0)+' 470Z');
+// A matrix: columns sum to one
+const A=[[.8,.1,.05,.1],[.1,.75,.1,.05],[.05,.1,.8,.15],[.05,.05,.05,.7]]; const sv=document.getElementById('asvg');
+for(let r=0;r<4;r++)for(let c=0;c<4;c++){const v=A[r][c];const e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',120+c*100);e.setAttribute('y',140+r*90);e.setAttribute('width',96);e.setAttribute('height',86);e.setAttribute('fill',`rgba(181,64,42,${(v*1.1).toFixed(2)})`);e.setAttribute('stroke','#1d1c22');e.setAttribute('stroke-width','1.2');sv.appendChild(e);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',150+c*100);t.setAttribute('y',190+r*90);t.setAttribute('font-size','22');t.setAttribute('fill',v>.5?'#fff':'#1d1c22');t.textContent=v.toFixed(2);sv.appendChild(t)}
+// landscape contours
+const cv=document.getElementById('lc'),x=cv.getContext('2d');x.font='22px Georgia';x.fillStyle='#55525c';x.fillText('FREE ENERGY LANDSCAPE  F(μ₁, μ₂)',40,52);
+const f=(a,b)=>{const u=a-.62,v=b-.55;return 1.4*u*u+0.9*v*v+0.7*u*v-0.05*Math.exp(-((a-.28)**2+(b-.3)**2)/.012)};
+for(let k=1;k<15;k++){const lv=k*.018;x.strokeStyle=k<4?'#b5402a':'rgba(29,28,34,.75)';x.lineWidth=k<4?2.2:1.4;
+ for(let i=0;i<160;i++)for(let j=0;j<110;j++){const a=i/160,b=j/110,d=1/160,e=1/110;const v=[f(a,b),f(a+d,b),f(a+d,b+e),f(a,b+e)];const s=v.map(q=>q>lv);const pts=[];const ed=[[0,1,a,b,a+d,b],[1,2,a+d,b,a+d,b+e],[2,3,a+d,b+e,a,b+e],[3,0,a,b+e,a,b]];
+  for(const [p,q,x1,y1,x2,y2] of ed){if(s[p]!==s[q]){const t=(lv-v[p])/(v[q]-v[p]);pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t])}}
+  if(pts.length>=2){x.beginPath();x.moveTo(40+pts[0][0]*740,80+pts[0][1]*450);x.lineTo(40+pts[1][0]*740,80+pts[1][1]*450);x.stroke()}}}
+x.fillStyle='#b5402a';x.beginPath();x.arc(40+.62*740,80+.55*450,6,0,7);x.fill();
+// descent path
+x.strokeStyle='#1d1c22';x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();let a=.12,b=.12;x.moveTo(40+a*740,80+b*450);for(let n=0;n<500;n++){const h=1e-4,ga=(f(a+h,b)-f(a,b))/h,gb=(f(a,b+h)-f(a,b))/h;a-=.12*ga;b-=.12*gb;x.lineTo(40+a*740,80+b*450)}x.stroke();
+</script></body></html>

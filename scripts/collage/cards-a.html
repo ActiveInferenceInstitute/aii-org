@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:transparent;font-family:Georgia,'DejaVu Serif',serif}
+.card{position:absolute;left:0;top:0;box-sizing:border-box}
+.grid{background-color:#f3efe4;background-image:linear-gradient(rgba(70,110,150,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,150,.22) 1px,transparent 1px),linear-gradient(rgba(70,110,150,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,150,.1) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.lined{background:#f5f1e6 repeating-linear-gradient(transparent 0 43px,rgba(60,100,160,.28) 43px 44px);border-left:0;position:relative}
+.lined:before{content:"";position:absolute;top:0;bottom:0;left:78px;width:2px;background:rgba(200,70,60,.45)}
+.ink{color:#1d1c22}
+svg text{font-family:Georgia,'DejaVu Serif',serif}
+</style></head><body>
+<div id="pomdp" class="card grid" style="width:1100px;height:640px">
+<svg width="1100" height="640" viewBox="0 0 1100 640" fill="none" stroke="#1d1c22" stroke-width="2.4" stroke-linecap="round">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#1d1c22" stroke-width="1.6"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#b5402a" stroke-width="1.6"/></marker></defs>
+<g font-size="34" font-style="italic" fill="#1d1c22" stroke="none">
+<text x="60" y="70" font-size="26" font-style="normal" letter-spacing="3">GENERATIVE MODEL · POMDP</text></g>
+<rect x="70" y="270" width="64" height="64" /><text x="88" y="313" font-size="34" font-style="italic" fill="#1d1c22" stroke="none">D</text>
+<g><circle cx="290" cy="302" r="46"/><circle cx="550" cy="302" r="46"/><circle cx="810" cy="302" r="46"/></g>
+<g font-size="34" font-style="italic" fill="#1d1c22" stroke="none"><text x="268" y="314">s<tspan font-size="22" dy="8">τ−1</tspan></text><text x="538" y="314">s<tspan font-size="22" dy="8">τ</tspan></text><text x="782" y="314">s<tspan font-size="22" dy="8">τ+1</tspan></text></g>
+<path d="M134 302 L238 302" marker-end="url(#ah)"/><path d="M336 302 L498 302" marker-end="url(#ah)"/><path d="M596 302 L758 302" marker-end="url(#ah)"/><path d="M856 302 L960 302" stroke-dasharray="6 9" marker-end="url(#ah)"/>
+<g font-size="30" font-style="italic" fill="#1d1c22" stroke="none"><text x="404" y="345">B</text><text x="664" y="345">B</text></g>
+<g fill="#e9e1cf"><rect x="250" y="470" width="80" height="80"/><rect x="510" y="470" width="80" height="80"/><rect x="770" y="470" width="80" height="80"/></g>
+<g font-size="34" font-style="italic" fill="#1d1c22" stroke="none"><text x="268" y="520">o<tspan font-size="22" dy="8">τ−1</tspan></text><text x="538" y="520">o<tspan font-size="22" dy="8">τ</tspan></text><text x="782" y="520">o<tspan font-size="22" dy="8">τ+1</tspan></text></g>
+<path d="M290 348 L290 466" marker-end="url(#ah)"/><path d="M550 348 L550 466" marker-end="url(#ah)"/><path d="M810 348 L810 466" marker-end="url(#ah)"/>
+<g font-size="30" font-style="italic" fill="#1d1c22" stroke="none"><text x="302" y="418">A</text><text x="562" y="418">A</text><text x="822" y="418">A</text></g>
+<circle cx="550" cy="140" r="40" stroke="#b5402a"/><text x="536" y="152" font-size="36" font-style="italic" fill="#b5402a" stroke="none">π</text>
+<path d="M520 168 L420 290" stroke="#b5402a" marker-end="url(#ar)"/><path d="M580 168 L680 290" stroke="#b5402a" marker-end="url(#ar)"/>
+<rect x="930" y="470" width="80" height="80" stroke="#b5402a"/><text x="954" y="520" font-size="34" font-style="italic" fill="#b5402a" stroke="none">C</text>
+<path d="M926 510 L856 510" stroke="#b5402a" stroke-dasharray="5 7"/>
+<text x="640" y="120" font-size="26" font-style="italic" fill="#b5402a" stroke="none">π = σ(−G)</text>
+</svg></div>
+
+<div id="eqs" class="card lined ink" style="width:1000px;height:560px;padding:30px 40px 0 110px">
+<div style="font-size:24px;letter-spacing:3px;line-height:44px;color:#55525c">VARIATIONAL FREE ENERGY</div>
+<div style="font-size:38px;line-height:88px;font-style:italic">F = 𝔼<sub style="font-size:22px">q(s)</sub>[ ln q(s) − ln p(o, s) ]</div>
+<div style="font-size:34px;line-height:88px;font-style:italic;color:#2a2830">&nbsp;&nbsp;= D<sub style="font-size:20px">KL</sub>[ q(s) ‖ p(s | o) ] − ln p(o)</div>
+<div style="font-size:24px;letter-spacing:3px;line-height:44px;margin-top:20px;color:#55525c">EXPECTED FREE ENERGY</div>
+<div style="font-size:33px;line-height:88px;font-style:italic">G(π) = D<sub style="font-size:20px">KL</sub>[ q(o|π) ‖ p(o|C) ] + 𝔼<sub style="font-size:20px">q(s|π)</sub> H[ p(o|s) ]</div>
+<div style="font-size:24px;line-height:30px;font-style:italic;color:#b5402a;padding-left:250px">risk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ambiguity</div>
+</div>
+
+<div id="blanket" class="card" style="width:760px;height:520px;background:#efe9db">
+<svg width="760" height="520" viewBox="0 0 760 520" fill="none" stroke="#1d1c22" stroke-width="2.4" stroke-linecap="round">
+<defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" stroke="#1d1c22" stroke-width="1.6"/></marker></defs>
+<ellipse cx="380" cy="270" rx="300" ry="190" stroke-dasharray="3 10" stroke="#b5402a"/>
+<circle cx="130" cy="270" r="62"/><circle cx="380" cy="150" r="62"/><circle cx="380" cy="390" r="62"/><circle cx="630" cy="270" r="62"/>
+<g font-size="42" font-style="italic" fill="#1d1c22" stroke="none"><text x="116" y="284">η</text><text x="370" y="164">s</text><text x="368" y="404">a</text><text x="614" y="284">μ</text></g>
+<path d="M180 236 L320 168" marker-end="url(#b1)"/><path d="M440 170 L578 236" marker-end="url(#b1)"/><path d="M580 306 L442 372" marker-end="url(#b1)"/><path d="M320 372 L182 306" marker-end="url(#b1)"/>
+<g font-size="20" letter-spacing="2" fill="#55525c" stroke="none"><text x="70" y="370">EXTERNAL</text><text x="590" y="370">INTERNAL</text><text x="300" y="60">SENSORY</text><text x="310" y="490">ACTIVE</text></g>
+<text x="250" y="40" font-size="0"> </text>
+</svg></div>
+</body></html>

@@ -12,6 +12,7 @@ Informational pages that form the core structure of the institute's website. Inc
 | `sab.html` | Scientific Advisory Board: advisory role and link to the canonical membership roster |
 | `simulations.html` | Catalog index linking to all interactive simulations |
 | `research.html` | Directions for 2027, research programmes, textbooks and symposium records with direct source links, and open-source repositories |
+| `symposium.html` | Symposium viewer: a screen raised over the Institute's collage, a receiver console (select and volume knobs, display, Day 1, Day 2 and Talks bands) to tune through the 2026 Presenter Program, the full programme below, and links to the earlier symposia. Data from `assets/symposium/`, built by [`scripts/symposium/`](../scripts/symposium/README.md) |
 | `education.html` | Details on courses, textbook groups, and internships |
 | `tools.html` | Directory of code libraries including RxInfer.jl |
 
