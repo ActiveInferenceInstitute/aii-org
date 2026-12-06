@@ -127,6 +127,122 @@
       .sm-orig-label{margin-bottom:5px}
     }
     @media (prefers-reduced-motion:reduce){.sm-fbtns button,.sm-game{transition:none}}
+    /* the staircase: the guided walk-through. Built by the script below from the catalogue entries themselves. */
+    .sm-stair[hidden]{display:none}
+    .sm-stairmode .sm-shelf,.sm-stairmode .sm-empty{display:none!important}
+    .sm-stairmode .sm-filters{margin-bottom:0}
+    .sm-stair{position:relative}
+    .sm-stair,.st-dlg{--st-paper:#fffdf8;--st-wash:#f8f3e4;--st-ink:#14202a;--st-blue:#22437f;--st-rose:#cf8f88;--st-gold:#9a6b1c;--st-leaf:#e0bd62;--st-hair:#d9cfae}
+    .st-stage{position:sticky;top:var(--st-top,0px);height:min(calc(100vh - var(--st-top,0px)),940px);height:min(calc(100svh - var(--st-top,0px)),940px);overflow:hidden;outline:0}
+    .st-bg,.st-fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .st-bg{z-index:0}
+.st-fog{display:none;z-index:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .st-head{position:absolute;z-index:800;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 24px;padding:22px 2px 0}
+    .st-kick{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--st-gold)}
+    .st-sub{margin-top:6px;max-width:46em;font:italic 400 16.5px/1.5 var(--serif);color:var(--soft)}
+    .st-leave{flex:none;font:500 14.5px/1.2 var(--sans);min-height:44px;padding:0 2px;background:none;border:0;border-radius:0;color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .st-leave:hover{color:var(--ink)}
+    /* a picture on the stair: placed by the script, enlarged on hover or focus */
+    .st-f,.st-l{position:absolute;left:0;top:0;padding:0;margin:0;border:0;border-radius:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .st-f{width:var(--w);will-change:transform}
+    .st-f:focus-visible,.st-l:focus-visible{outline:0}
+    .st-bob{display:block;animation:st-bob 7s ease-in-out infinite;animation-delay:var(--d)}
+    @keyframes st-bob{0%,100%{transform:translateY(-2.5px)}50%{transform:translateY(2.5px)}}
+    .st-pic{position:relative;display:block;padding:3px;background:var(--st-paper);border:3px solid #b08a4a;outline:1px solid rgba(74,52,14,.55);box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 16px 26px -14px rgba(10,18,40,.7);transform-origin:50% -30%;transform:perspective(700px) rotateY(var(--ry)) rotate(var(--sw,0deg)) scale(var(--s));transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .3s}
+    .st-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+    .st-pic::after{content:"";position:absolute;inset:-3px;background:#f1ede4;opacity:var(--fog);transition:opacity .28s;pointer-events:none}
+    .st-n{position:absolute;z-index:1;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;min-width:24px;padding:2px 6px 1px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 13.5px/1.15 var(--serif);color:var(--st-blue);text-align:center}
+    .st-cap{position:absolute;z-index:2;left:-4px;right:-4px;top:100%;margin-top:5px;padding:5px 8px 6px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 11.5px/1.3 var(--serif);color:var(--st-ink);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+    .st-f.cur .st-pic{border-color:#c9a04e;box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 0 26px 2px rgba(255,224,150,.55),0 18px 30px -14px rgba(10,18,40,.75)}
+    .st-f.cur .st-n{background:#fff6dc;color:var(--st-gold)}
+    .st-f:focus-visible .st-pic{transform-origin:50% 50%;transform:scale(1.55);border-color:var(--st-gold);box-shadow:0 0 0 2px var(--accent),0 22px 40px -18px rgba(20,32,42,.6)}
+    .st-f:focus-visible .st-pic::after{opacity:0}
+    .st-f:focus-visible .st-cap{opacity:1}
+    .st-f:focus-visible,.st-l:focus-visible{z-index:900!important}
+    @media (hover:hover){
+      .st-f:hover{z-index:900!important}
+      .st-f:hover .st-pic{transform-origin:50% 50%;transform:scale(1.55);border-color:var(--st-gold);box-shadow:0 22px 40px -18px rgba(20,32,42,.6)}
+      .st-f:hover .st-pic::after{opacity:0}
+      .st-f:hover .st-cap{opacity:1}
+      .st-l:hover i{transform:rotate(45deg) scale(1.35)}
+    }
+    .st-f.dim .st-pic img{filter:grayscale(1);opacity:.28}
+    .st-f.dim .st-n{color:var(--soft)}
+    /* a lantern between two pictures: one short question */
+    .st-l{width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center}
+    .st-l i{display:block;width:10px;height:10px;border:1px solid #e0bd62;background:rgba(255,253,248,.9);box-shadow:0 0 10px 1px rgba(255,226,160,.55);transform:rotate(45deg);transition:transform .2s,background .2s,box-shadow .2s}
+    .st-l.lit i{background:var(--st-leaf)}
+    .st-l.cur i{box-shadow:0 0 0 3px rgba(224,189,98,.35),0 0 14px 2px rgba(224,189,98,.7);transform:rotate(45deg) scale(1.35)}
+    .st-l:focus-visible i{box-shadow:0 0 0 2px var(--accent)}
+    .st-l.dim{opacity:.35}
+    /* the strip under the stair: the step in front, or the question on the way to it */
+    /* beside the stair on a wide screen, beneath it on a narrow one */
+    .st-strip{position:absolute;z-index:800;right:2px;top:50%;width:352px;height:min(430px,78%);transform:translateY(-46%);display:grid;grid-template:"mid mid" minmax(0,1fr) "prev next" 48px / 1fr 1fr;background:rgba(255,253,248,.95);border:1px solid var(--st-hair);border-top:1px solid var(--st-gold)}
+    .st-mid{grid-area:mid}
+    .st-nav{border-top:1px solid var(--st-hair)!important}
+    #st-next{border-left:1px solid var(--st-hair)}
+    .st-nav span{font:500 13.5px/1 var(--sans);letter-spacing:.02em;vertical-align:3px;margin:0 8px;color:var(--soft)}
+    .st-nav{border:0;border-radius:0;background:none;font:400 26px/1 var(--serif);color:var(--st-blue);cursor:pointer;transition:background .2s}
+    .st-nav:hover{background:var(--st-wash)}
+    .st-nav[disabled]{opacity:.25;cursor:default;background:none}
+    .st-mid{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 24px;min-width:0;animation:st-in .32s ease both}
+    @keyframes st-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .st-title{font:400 clamp(20px,2.3vw,26px)/1.22 var(--serif);color:var(--ink)}
+    .st-meta{font:500 13.5px/1.4 var(--sans);color:var(--soft)}
+    .st-acts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:4px}
+    .st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 14.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .st-btn:hover{background:var(--ink);color:#faf9f8}
+    .st-btn.solid{background:var(--ink);color:#faf9f8}
+    .st-btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+    .st-q{font:400 clamp(17px,1.9vw,20px)/1.38 var(--serif);color:var(--ink)}
+    .st-opts{display:grid;grid-template-columns:1fr;gap:7px}
+    .st-opts button{min-height:44px;padding:6px 12px;border:1px solid var(--st-hair);border-radius:0;background:var(--st-paper);color:var(--text);font:500 14px/1.25 var(--sans);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+    .st-opts button:hover{border-color:var(--st-blue)}
+    .st-ans{font:500 14.5px/1.35 var(--sans);color:var(--st-blue);padding-left:12px;border-left:2px solid var(--st-leaf)}
+    .st-fb{font-size:15px;line-height:1.5;color:var(--text)}
+    .st-fb b{font-weight:600;color:var(--ink)}
+    /* looking closer */
+    .st-dlg{width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--st-gold);border-radius:0;background:#fffdf8;color:var(--text);overflow:auto;box-shadow:0 40px 80px -40px rgba(20,32,42,.55)}
+    .st-dlg::backdrop{background:rgba(244,238,224,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+    .st-dlg.go{animation:st-open .42s cubic-bezier(.16,.8,.24,1) both}
+    .st-dlg.go::backdrop{animation:st-veil .42s ease both}
+    @keyframes st-open{from{opacity:0;transform:scale(.18)}55%{opacity:1}to{opacity:1;transform:none}}
+    @keyframes st-veil{from{opacity:0}to{opacity:1}}
+    .st-dlg-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .st-dlg-pic{padding:14px 14px 18px;background:#f8f3e4;border-right:1px solid #d9cfae;display:flex;flex-direction:column;gap:14px}
+    .st-dlg-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid #d9cfae}
+    .st-dlg-txt{padding:24px clamp(18px,3vw,30px) 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .st-dlg .st-kick{color:#9a6b1c}
+    .st-dlg h3{font:400 clamp(23px,2.6vw,29px)/1.2 var(--serif);color:var(--ink)}
+    .st-dlg-desc{font-size:16px;line-height:1.62;color:var(--text)}
+    .st-dlg-quiz{display:flex;flex-direction:column;gap:9px;padding:2px 6px 0}
+    .st-dlg-quiz:empty{display:none}
+    .st-dlg-quiz .st-opts{grid-template-columns:1fr}
+    .st-dlg-quiz .st-opts button{background:#fffdf8;border-color:#d9cfae}
+    .st-dlg-quiz .st-opts button:hover{border-color:#22437f}
+    .st-dlg-quiz .st-ans{color:#22437f;border-left-color:#e0bd62}
+    .st-dlg-nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #d9cfae}
+    .st-dlg-nav button{min-height:44px;padding:0;border:0;border-radius:0;background:none;font:italic 400 16px/1.2 var(--serif);color:#22437f;cursor:pointer}
+    .st-dlg-nav button:hover{color:var(--ink)}
+    .st-dlg-nav button[disabled]{visibility:hidden}
+    @media (max-width:760px){
+      .st-dlg-in{grid-template-columns:1fr}
+      .st-dlg-pic{border-right:0;border-bottom:1px solid #d9cfae;padding:10px}
+    }
+    @media (max-width:899px){
+      .st-strip{right:auto;left:50%;top:auto;bottom:0;width:min(100%,640px);height:268px;transform:translateX(-50%);grid-template:"prev mid next" 1fr / 38px minmax(0,1fr) 38px}
+      .st-nav{border-top:0!important} #st-next{border-left:0} .st-nav span{display:none}
+      .st-mid{padding:10px 4px;gap:7px}
+      .st-opts{gap:6px}
+    }
+    @media (max-width:620px){
+      .st-head{padding-top:14px}
+      .st-sub{font-size:15px}
+      .st-sub span{display:none}
+      .st-strip{border-left:0;border-right:0}
+            .st-n{font-size:12px;min-width:20px;padding:1px 4px 0;margin-top:4px}
+    }
+    @media (prefers-reduced-motion:reduce){.st-bob,.st-mid,.st-dlg.go,.st-dlg.go::backdrop{animation:none} .st-pic,.st-pic::after,.st-cap,.st-l i,.st-btn,.st-nav,.st-opts button{transition:none}}
   </style>
 </head>
 <body>
@@ -182,10 +298,8 @@
 <section class="aii-band wash" id="tutorials"><div class="aii-wrap">
   <div class="aii-head">
     <h2 class="aii-h2">Explore the Simulations</h2>
-    <p class="aii-lead">Twenty-three entries: the original simulations in new editions, step-by-step walk-throughs, and an arcade of three games.</p>
+    <p class="aii-lead">Learn active inference through twenty-four simulations and three games. Browse by subject, or climb the <em>Guided walk-through</em>, simplest idea first.</p>
   </div>
-
-  <p class="sm-note"><strong>Two editions, one entry.</strong> The original simulation is available alongside a new edition built from the published mathematics: every number on screen is computed by the model, each equation is shown with its live values, and each page lists its sources and what it leaves out. The model tests for every new edition are in the repository.</p>
 
   <div id="walk-throughs">
     <!-- Filters. Shown by the script; without JavaScript the whole catalogue is simply listed. -->
@@ -202,7 +316,7 @@
         <span class="sm-flabel" id="sm-f-format">Format</span>
         <div class="sm-fbtns">
           <button type="button" data-value="explore" aria-pressed="false">Explore freely</button>
-          <button type="button" data-value="walkthrough" aria-pressed="false">Step-by-step walk-through</button>
+          <button type="button" data-value="walkthrough" aria-pressed="false">Guided walk-through</button>
           <button type="button" data-value="game" aria-pressed="false">Game</button>
         </div>
       </div>
@@ -216,6 +330,38 @@
       </div>
     </div>
     <p class="sm-empty" id="sm-empty" hidden>No simulations match these filters.</p>
+    <!-- The staircase: shown in place of the shelves while "Guided walk-through" is chosen. Built by script from the entries below. -->
+    <section class="sm-stair" id="sm-stair" aria-label="The staircase: a guided walk-through" hidden>
+      <div class="st-stage" id="st-stage" tabindex="-1">
+        <canvas class="st-bg" aria-hidden="true"></canvas>
+        <div class="st-head">
+          <div>
+            <p class="st-kick">The staircase</p>
+            <p class="st-sub">Twenty-seven steps, the simplest ideas first. Scroll to climb.<span> Each turn comes back to the same few ideas a little higher up: a spiral curriculum, in Jerome Bruner’s phrase.</span></p>
+          </div>
+          <button type="button" class="st-leave" id="st-leave">Back to the shelves</button>
+        </div>
+        <canvas class="st-fog" aria-hidden="true"></canvas>
+        <div class="st-strip" id="st-strip">
+          <button type="button" class="st-nav" id="st-prev" aria-label="Down one">&lsaquo;<span>Down</span></button>
+          <div class="st-mid" id="st-mid"></div>
+          <button type="button" class="st-nav" id="st-next" aria-label="Up one"><span>Up</span>&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+    <dialog class="st-dlg" id="st-dlg" aria-labelledby="st-dlg-h">
+      <div class="st-dlg-in">
+        <div class="st-dlg-pic"><img id="st-dlg-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="800" height="500"><div class="st-dlg-quiz" id="st-dlg-quiz"></div></div>
+        <div class="st-dlg-txt">
+          <p class="st-kick" id="st-dlg-kick"></p>
+          <h3 id="st-dlg-h"></h3>
+          <p class="st-meta" id="st-dlg-meta"></p>
+          <p class="st-dlg-desc" id="st-dlg-desc"></p>
+          <p class="st-acts"><a class="st-btn solid" id="st-dlg-open" href="#">Open the simulation</a><button type="button" class="st-btn" id="st-dlg-back">Back to the staircase</button></p>
+          <p class="st-dlg-nav"><button type="button" id="st-dlg-prev"></button><button type="button" id="st-dlg-next"></button></p>
+        </div>
+      </div>
+    </dialog>
 
     <section class="sm-shelf sm-group" id="start-here" aria-labelledby="start-here-h">
       <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="start-here-h">Start here</h3><p>First contact, no mathematics needed.</p></header>
@@ -668,6 +814,342 @@
 </main>
 
 <script>
+/* The staircase. Choosing "Guided walk-through" swaps the shelves for one spiral stair of every entry, simplest idea first.
+   The order and the questions are written here; each picture, title, level and description is read from the catalogue
+   entry it stands for, so the stair cannot disagree with the shelves. Scrolling the page turns the stair. */
+(function () {
+  var host = document.getElementById('sm-stair'), dlg = document.getElementById('st-dlg'); if (!host || !dlg || !host.getBoundingClientRect) return;
+  function $(id) { return document.getElementById(id); }
+  var stage = $('st-stage'), bg = host.querySelector('.st-bg'), fogc = host.querySelector('.st-fog'), strip = $('st-strip'), mid = $('st-mid'), head = host.querySelector('.st-head');
+  /* file, question, three answers, which is right, what the page then shows */
+  var Q = [
+    ['thermostat.html', 'A cold front is due in an hour, and the radiator is slow. When should the heating come on?', ['When the room first feels cold', 'Before the cold arrives', 'Once the room is properly cold'], 1, 'A slow radiator has to start early. Acting on what you expect, and not only on what you feel now, is planning.'],
+    ['woodlice.html', 'Woodlice end up crowded together in damp shade. What is the least each one needs to do?', ['Move fast in the sun and slowly in the shade', 'Know where the shade is and walk there', 'Follow the other woodlice'], 0, 'Speed alone is enough. They linger wherever they move slowly, with no map and no wish.'],
+    ['apple_frog_v2.html', 'Something small and green sits in the grass. Then it jumps. Apple or frog?', ['Apple', 'Nobody could say', 'Frog, almost certainly'], 2, 'Apples seldom jump. What you believed beforehand, weighed by how well each guess explains what you saw, settles it. That weighing is Bayes’ rule.'],
+    ['perception_flips.html', 'A drawing of a wire cube stays exactly the same, yet the cube seems to flip. What changed?', ['The drawing', 'Your brain’s best guess about it', 'The light reaching your eye'], 1, 'The picture fits two readings equally well, and perception holds one at a time.'],
+    ['living_ink_v2.html', 'A drop of ink falls into still water. Left alone, what does it do?', ['Spreads until it is everywhere', 'Stays together as a drop', 'Gathers back into a drop'], 0, 'It disperses. A living thing is the odd case that keeps its form, and this page shows what must be added for ink to do the same.'],
+    ['fep_surprise_v2.html', 'You step into a bath that is hotter than you expected. What closes the gap?', ['Only getting used to it', 'Only adding cold water', 'Either one: get used to it, or add cold water'], 2, 'A gap between what you expect and what you sense can close by changing the belief or by changing the world. The fish does both.'],
+    ['arcade_rally.html', 'To catch a ball, where do you put your hand?', ['Where the ball is now', 'Where the ball will be', 'Where the ball came from'], 1, 'By the time your hand arrives the ball has moved on, so you act on a prediction.'],
+    ['murmuration.html', 'Thousands of starlings turn together at dusk. Who is each bird watching?', ['A leader at the front', 'The whole flock', 'Its few nearest neighbours'], 2, 'Field studies found that each starling keeps track of about six or seven neighbours. No leader is needed.'],
+    ['fish_school_v2.html', 'A school of fish turns as one. Who decided?', ['No one did', 'The largest fish', 'The fish at the front'], 0, 'Each fish corrects its own small errors about its neighbours, and the turn of the school follows from that.'],
+    ['hide_and_seek.html', 'Three friends each see a different third of a meadow. How do they best find someone hiding in it?', ['Each searches alone', 'They tell each other what they see', 'They all watch the same third'], 1, 'Three patchy views, shared, make one sharp guess.'],
+    ['committee.html', 'Five people each have a weak hunch about which well is clean. What helps the group most?', ['Everyone keeps their own counsel', 'They follow the loudest voice', 'They share hunches and are willing to shift'], 2, 'Weak hunches pooled can add up to a strong one, but only among members who listen. This page lets some refuse.'],
+    ['arcade_hill.html', 'A car sits in a valley and its engine is too weak to climb straight out. What works?', ['Roll back up the other side first', 'Hold the accelerator down', 'Wait'], 0, 'Sometimes the way to the goal begins by going away from it. A plan can see that and a reflex cannot.'],
+    ['tickle.html', 'Why can’t you tickle yourself?', ['Your fingers are too familiar', 'Your brain predicts your own touch and turns it down', 'You never press hard enough'], 1, 'Sensations you cause yourself are predicted and turned down. This page shows that a small delay brings the tickle back.'],
+    ['human_eye_v2.html', 'You have one glance at a scene you need to understand. Where should your eyes go?', ['To the centre', 'Left to right, like reading', 'Wherever would tell you the most'], 2, 'On this account the eye moves to where a look is expected to settle the most uncertainty. This page tests the idea on one task.'],
+    ['arcade_maze.html', 'You are in a dark house and hear a noise. What is worth doing before you move?', ['Stop, look and listen', 'Run in any direction', 'Carry on as before'], 0, 'Looking has a value of its own. It buys information that makes the next move safer.'],
+    ['cochlea_v2.html', 'You are waiting for a faint sound that you know is coming. Does expecting it help you hear it?', ['No, the ear works the same either way', 'Yes, expecting it makes you more sensitive to it', 'It makes it harder to hear'], 1, 'The ear is not a plain microphone: the brain sends signals back that adjust its gain. This page builds a listener that does so by predicting.'],
+    ['ant_colony_v2.html', 'Ants find a short way and a long way to the same food. An hour later, which is busier?', ['The long way', 'Both the same', 'The short way'], 2, 'Ants on the short way come back sooner, so its scent builds up faster and draws more ants. This is the double-bridge experiment.'],
+    ['harvester_ants.html', 'A desert ant colony loses water every time a forager goes out. On a very dry day, what is wise?', ['Send out fewer foragers', 'Send out more, to finish sooner', 'Carry on exactly as usual'], 0, 'On dry days holding back can pay. Each ant decides from brief meetings with foragers coming home.'],
+    ['self_evidencing_tree_v2.html', 'Cut a flatworm in two and each half regrows what is missing. What must each piece have kept?', ['Nothing: regrowth is luck', 'Some picture of the whole body', 'Orders from the other half'], 1, 'In this page’s model every cell carries the same picture of the whole and finds its place in it, so a cut body can rebuild.'],
+    ['active_inference_network_v2.html', 'An audience claps, and after a few seconds the clapping falls into step. How?', ['Someone conducts', 'By chance', 'Each person adjusts to the people they hear'], 2, 'Predicting one another is enough to fall into step, once each listens closely enough. This page finds the threshold.'],
+    ['fep_tutorial_v2.html', 'You reach into a dark bag for your keys. What are your fingers doing?', ['Guessing, testing, correcting and moving again', 'Sensing once, then deciding', 'Moving at random'], 0, 'Belief, prediction, error and action, round and round. This page computes each part of that loop.'],
+    ['t_maze_fep_v2.html', 'A reward is down one of two corridors and you get one choice. A sign round the corner says which. What first?', ['Pick a corridor', 'Read the sign', 'Wait'], 1, 'Looking first costs a little time and removes the risk. Expected free energy puts a number on that trade.'],
+    ['t_maze_learning_v2.html', 'You have driven the same way to work for years. One day the road is closed for good. What happens over the next few mornings?', ['You switch at once', 'You never adapt', 'Now and then you take the old road by habit'], 2, 'Habits built over many trials outlast the world that made them, for a while. This page follows learning, habit and reversal.'],
+    ['dopamine_dial_v2.html', 'You expect a treat at four o’clock and it does not come. How does that moment feel?', ['Like a dip, worse than an ordinary moment', 'Like nothing at all', 'Pleasant'], 0, 'Dopamine cells fall quiet when an expected reward is missed. This page reads such signals as changes in confidence about what to do.'],
+    ['hierarchical_blankets_v2.html', 'A cell in your liver is a thing in its own right. Is the liver? Are you?', ['Only the cell is', 'Yes: things nest inside things', 'Only the whole body is'], 1, 'Cells, organs and organisms each keep a boundary of their own. This page computes those boundaries from a model.'],
+    ['tree_quiz_v2.html', 'Before you run an experiment, what makes its result teach you the most?', ['Keeping your mind blank', 'Reading the answer first', 'Writing down your prediction'], 2, 'A guess made beforehand can turn out wrong, and that is when you learn. This page asks twelve times and lets the model decide.'],
+    ['isomura_lab/index.html', 'Nerve cells grown in a dish are given signals mixed from two sources. Could they learn to tell the sources apart?', ['Yes: experiments have shown it', 'No: that needs a whole brain', 'Only if someone programs them'], 0, 'Cultured nerve cells have learned to do this, and the published work reads that learning as free energy going down.']
+  ];
+  var TURNS = ['First turn · ideas you can feel', 'Second turn · senses, bodies and groups', 'Third turn · the machinery in full'];
+  var LEVEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', all: 'All levels' };
+  var N = Q.length, PER = 9, DTH = 2 * Math.PI / PER, STEP = 170, PMAX = N - 1, SPAN = PMAX + 0.5;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var steps = [], built = false, on = false, TOP = 0, p = -0.5, half = -2, answers = {}, G = null, dimmed = null, queued = false, seen = false;
+
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  function build() {
+    built = true;
+    Q.forEach(function (q, i) {
+      var a = document.querySelector('#tutorials a[href="../simulations/' + q[0] + '"]'); if (!a) return;
+      var entry = a.closest('[data-format]'), game = entry.classList.contains('sm-game'), img = entry.querySelector('img');
+      var s = { i: steps.length, entry: entry, href: a.getAttribute('href'), q: q[1], opts: q[2], right: q[3], why: q[4],
+        title: game ? text(entry.querySelector('b')) + ' – a game' : text(entry.querySelector('.sm-title')),
+        desc: game ? text(entry.querySelector('div > span')) : text(entry.querySelector('.sm-desc')),
+        ch: game ? 'The Active Inference Arcade' : text(entry.querySelector('.sm-ch')),
+        level: LEVEL[entry.getAttribute('data-level')] || '', src: img ? img.getAttribute('src') : '' };
+      var f = el('button', 'st-f'); f.type = 'button'; f.style.setProperty('--d', (-(s.i * 1.37) % 7).toFixed(2) + 's');
+      f.setAttribute('aria-label', 'Step ' + (s.i + 1) + ': ' + s.title + '. Look closer.');
+      var bob = el('span', 'st-bob'), pic = el('span', 'st-pic'), im = document.createElement('img');
+      im.src = s.src; im.alt = ''; im.width = 800; im.height = 500; im.decoding = 'async';
+      pic.appendChild(im); pic.appendChild(el('span', 'st-n', String(s.i + 1))); pic.appendChild(el('span', 'st-cap', s.title));
+      bob.appendChild(pic); f.appendChild(bob);
+      var l = el('button', 'st-l'); l.type = 'button'; l.appendChild(el('i'));
+      l.setAttribute('aria-label', 'A question on the way to step ' + (s.i + 1));
+      f.addEventListener('click', function () { open(s.i); });
+      f.addEventListener('focus', function () { if (f.matches(':focus-visible') && Math.abs(raw - s.i) > 0.3) go(s.i, true); });
+      l.addEventListener('click', function () { go(s.i - 0.5); });
+      stage.insertBefore(l, fogc); stage.insertBefore(f, fogc);
+      s.f = f; s.l = l; steps.push(s);
+    });
+    N = steps.length; PMAX = N - 1; SPAN = PMAX + 0.5;
+  }
+
+  /* geometry: a helix of nine steps to the turn, seen from a little above, the whole of it in view */
+  function layout() {
+    var fixed = document.querySelector('header'), ft = 0;
+    if (fixed && /fixed|sticky/.test(getComputedStyle(fixed).position)) ft = Math.max(0, Math.round(fixed.getBoundingClientRect().bottom));
+    if (ft !== TOP) { TOP = ft; host.style.setProperty('--st-top', TOP + 'px'); }
+    var W = stage.clientWidth, H = stage.clientHeight, side = strip.offsetTop > 0 && strip.offsetHeight < H * 0.9 && getComputedStyle(strip).right !== 'auto' && W >= 899 - 0 && strip.offsetLeft > W / 2;
+    var room = side ? W - strip.offsetWidth - 28 : W, phone = W < 620;
+    var y0 = head.offsetHeight + (phone ? 10 : 18), y1 = side ? H - 30 : H - strip.offsetHeight - 20;
+    var R = Math.min(room * 0.39, 350), w = clamp(R * 0.47, 82, 170), tilt = Math.min(R * 0.17, 50), panAmt = phone ? 18 : 36, fh, dh, lift;
+    for (var k = 0; k < 3; k++) { fh = w * 0.625 + 12; lift = fh * 0.2 + 8; dh = (y1 - y0 - fh - lift - 2 * tilt - panAmt) / PMAX; if (PER * dh < fh + lift + 6) w = Math.max(64, (PER * dh - lift - 18) / 0.625); }
+    G = { W: W, H: H, R: R, w: w, fh: fh, dh: dh, tilt: tilt, lift: lift, panAmt: panAmt, pan: 0, ps: 0, cx: room / 2, yb: y1 - tilt - panAmt / 2, D: 3.4 * R, phone: phone };
+    host.style.height = Math.round(H + SPAN * STEP) + 'px';
+    stage.style.setProperty('--w', w.toFixed(1) + 'px');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); G.dpr = dpr;
+  }
+  function proj(a, r, h) { /* angle from the front, radius, height above the foot → screen */
+    var z = r * Math.cos(a), s = (G.D - G.R) / (G.D - z);
+    return { x: G.cx + r * Math.sin(a) * s, y: G.yb + G.pan - h + (z / G.R) * G.tilt, s: s, z: z };
+  }
+  function read() { raw = clamp((TOP - host.getBoundingClientRect().top) / STEP, 0, SPAN) - 0.5; }
+  /* the stair lingers at each picture and each question, and hurries between them, without touching the scroll itself */
+  function settle(x) { var h = (x + 0.5) * 2, k = Math.floor(h), u = h - k; return (k + u - 0.8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI)) / 2 - 0.5; }
+  function go(x, quick) {
+    x = clamp(x, -0.5, PMAX);
+    var y = host.getBoundingClientRect().top + window.pageYOffset - TOP + (x + 0.5) * STEP;
+    window.scrollTo({ top: y, behavior: (quick || reduce.matches) ? 'auto' : 'smooth' });
+  }
+
+  var raw = -0.5, sway = 0, intro = 0, then = 0;
+  function render(now) {
+    queued = false; if (!on || !G) return;
+    now = now || performance.now(); var dt = clamp((now - then) / 1000, 0.001, 0.05); then = now;
+    read();
+    var aim = settle(raw), was = p;
+    if (reduce.matches) { p = aim; intro = 0; sway = 0; }
+    else {
+      p += (aim - p) * (1 - Math.exp(-dt * 9)); if (Math.abs(aim - p) < 0.0004) p = aim;
+      if (intro > 0) intro = Math.max(0, intro - dt / 1.5);
+      sway += (clamp(-(p - was) / dt * 2.6, -7, 7) - sway) * 0.16; if (Math.abs(sway) < 0.02) sway = 0;
+    }
+    var e = intro * intro * (3 - 2 * intro), ps = p - e * 5; /* on arrival the stair turns in from below */
+    var h = Math.round((raw + 0.5) * 2), cur = h % 2 ? (h - 1) / 2 : -1, ask = h % 2 ? -1 : h / 2;
+    G.pan = (ps / PMAX - 0.5) * G.panAmt; G.ps = ps;
+    stage.style.setProperty('--sw', sway.toFixed(2) + 'deg');
+    steps.forEach(function (s) {
+      var a = (s.i - ps) * DTH, c = Math.cos(a), t = (1 - c) / 2, P = proj(a, G.R, s.i * G.dh);
+      var sc = P.s * (s.i === cur ? 1.16 : 1), y = P.y - (G.lift + G.fh / 2) * P.s;
+      s.f.style.transform = 'translate(' + (P.x - G.w / 2).toFixed(1) + 'px,' + (y - G.fh / 2).toFixed(1) + 'px)';
+      s.f.style.zIndex = String(10 + Math.round((c + 1) * 240) + (s.i === cur ? 60 : 0));
+      s.f.style.setProperty('--s', sc.toFixed(3));
+      s.f.style.setProperty('--ry', (-Math.sin(a) * 34 * (c > 0 ? 1 : 1 + c)).toFixed(1) + 'deg');
+      s.f.style.setProperty('--fog', (0.8 * Math.pow(t, 0.75)).toFixed(3));
+      s.f.style.opacity = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * s.i / N, 0, 1).toFixed(2) : '';
+      s.f.classList.toggle('cur', s.i === cur);
+      var al = (s.i - 0.5 - ps) * DTH, cl = Math.cos(al), Lp = proj(al, G.R * 0.78, (s.i - 0.5) * G.dh);
+      s.l.style.transform = 'translate(' + Lp.x.toFixed(1) + 'px,' + (Lp.y - 12 * Lp.s).toFixed(1) + 'px) scale(' + Lp.s.toFixed(3) + ')';
+      s.l.style.zIndex = String(12 + Math.round((cl + 1) * 240));
+      s.l.style.opacity = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * s.i / N, 0, 1).toFixed(2) : dimmed && dimmed[s.i] ? '' : (0.3 + 0.7 * (cl + 1) / 2).toFixed(2);
+      s.l.classList.toggle('cur', s.i === ask);
+    });
+    stairs(cur, ps);
+    if (h !== half) { half = h; fill(cur, ask); }
+    if (p !== aim || intro > 0 || sway !== 0) queue();
+  }
+  function queue() { if (!queued && on) { queued = true; requestAnimationFrame(render); } }
+
+  /* the stair is made of fog and nothing else: soft treads with banks of mist rolling slowly down them, turn after turn.
+     Each puff belongs to the spiral, so the fog stays on the stair and the page around it stays clear. */
+  var puffs = [];
+  (function () {
+    var seed = 20261206; function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < 150; i++) puffs.push({ x: r() * 27, u: 0.2 + 0.8 * Math.sqrt(r()), v: 0.035 + 0.075 * r(), size: 0.75 + 0.6 * r(), ph: r() * 6.283, off: (r() - 0.5) * 0.7 });
+  })();
+  function stairs(cur, ps) {
+    var c = bg.getContext('2d'), W = G.W, H = G.H, R = G.R, g, k;
+    G.cur = cur;
+    c.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); c.clearRect(0, 0, W, H);
+    var top = G.yb - PMAX * G.dh - G.fh - G.lift + G.pan, foot = G.yb + G.pan;
+    /* light from the head of the stair, and nothing else behind it */
+    g = c.createRadialGradient(G.cx, top - 40, 0, G.cx, top - 40, (foot - top) * 0.8);
+    g.addColorStop(0, 'rgba(232,196,110,.34)'); g.addColorStop(0.4, 'rgba(240,214,160,.1)'); g.addColorStop(1, 'rgba(240,214,160,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var ri = R * 0.13, ro = R * 0.93, order = steps.map(function (s) { var a = (s.i - ps) * DTH; return { s: s, a: a, c: Math.cos(a), puffs: [] }; });
+    /* hand each puff to the tread it is on; near a tread's lower edge it spills over to the one below */
+    var span = N + 0.5, byStep = {};
+    order.forEach(function (o) { byStep[o.s.i] = o; });
+    puffs.forEach(function (q) {
+      var x = ((((q.x - q.v * T) % span) + span) % span) - 0.75, i = Math.round(x), f = x - i + 0.5, o = byStep[i]; if (!o) return;
+      var fall = f < 0.22 && i > 0 ? (1 - f / 0.22) : 0, edge = Math.min(1, (x + 0.75) / 1.2, (N - 0.25 - x) / 1.2);
+      o.puffs.push({ a: (x - ps) * DTH, r: ri + (ro * 1.04 - ri) * q.u, h: (i - fall * fall * 0.9) * G.dh, size: q.size * (1 + 0.16 * Math.sin(T * 0.5 + q.ph)), lift: Math.sin(T * 0.33 + q.ph) * 2 + q.off * 4, al: clamp(edge, 0, 1) });
+    });
+    order.sort(function (u, v) { return (u.c - v.c) || (u.s.i - v.s.i); });
+    function one(o) {
+      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.5, a1 = o.a + DTH * 0.5, h = i * G.dh, j, q, lit = i === cur, vis = (1 - 0.7 * t) * (intro > 0 ? clamp((1 - intro) * 3.2 - 2 * i / N, 0, 1) : 1);
+      if (vis <= 0.01) return;
+      var m0 = proj(o.a, ri, h), m1 = proj(o.a, ro, h), tone = lit ? '255,244,214' : '255,255,255';
+      /* the riser, in soft shade, so each step has a face */
+      if (i > 0) {
+        var A = proj(a0, ri, h), B = proj(a0, ro, h), C = proj(a0, ro, h - G.dh), D = proj(a0, ri, h - G.dh);
+        g = c.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, 'rgba(132,144,172,0)'); g.addColorStop(1, 'rgba(132,144,172,' + (0.34 * vis).toFixed(3) + ')');
+        c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(C.x, C.y); c.lineTo(D.x, D.y); c.closePath(); c.fillStyle = g; c.fill();
+      }
+      /* the tread: a pale sheet, thinning to nothing at the well */
+      c.beginPath();
+      for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
+      for (j = 6; j >= 0; j--) { q = proj(a0 + (a1 - a0) * j / 6, ri, h); c.lineTo(q.x, q.y); }
+      c.closePath();
+      g = c.createLinearGradient(m0.x, m0.y, m1.x, m1.y);
+      g.addColorStop(0, 'rgba(' + tone + ',0)'); g.addColorStop(0.45, 'rgba(' + tone + ',' + (0.5 * vis).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + tone + ',' + (0.92 * vis).toFixed(3) + ')');
+      c.fillStyle = g; c.fill();
+      c.beginPath(); for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
+      c.strokeStyle = lit ? 'rgba(200,150,50,' + (0.9 * vis).toFixed(3) + ')' : 'rgba(126,138,168,' + (0.42 * vis).toFixed(3) + ')'; c.lineWidth = lit ? 1.6 : 1; c.stroke();
+      /* the fog on it: each puff a shadow beneath and a pale body above */
+      var shade = sprite('118,130,160'), body = sprite(lit ? '255,240,206' : '255,255,255');
+      for (j = 0; j < o.puffs.length; j++) {
+        var f = o.puffs[j], P = proj(f.a, f.r, f.h), w = R * 0.44 * f.size * P.s, hh = w * 0.44, al = vis * f.al;
+        c.globalAlpha = 0.3 * al; c.drawImage(shade, P.x - w / 2, P.y - hh * 0.28 + f.lift, w, hh);
+        c.globalAlpha = 0.8 * al; c.drawImage(body, P.x - w * 0.46, P.y - hh * 0.62 + f.lift, w * 0.92, hh * 0.9);
+      }
+      c.globalAlpha = 1;
+    }
+    /* one thread of light along the outer edge, bottom to top: the line of the spiral */
+    function thread(front) {
+      var m, a, q, prev = null, cc, show;
+      for (m = 0; m <= PMAX * 5; m++) {
+        var x = m / 5; a = (x - ps) * DTH; cc = Math.cos(a); q = proj(a, ro * 1.06, x * G.dh + G.dh * 0.5 + 16);
+        show = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * x / N, 0, 1) : 1;
+        if (prev && (cc >= 0) === front && show > 0.01) { c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(q.x, q.y); c.strokeStyle = 'rgba(190,146,58,' + ((front ? 0.3 + 0.55 * cc : 0.22 + 0.16 * cc) * show).toFixed(3) + ')'; c.lineWidth = front ? 1.4 : 1; c.stroke(); }
+        prev = q;
+      }
+    }
+    thread(false);
+    var n = 0; while (n < order.length && order[n].c < 0) one(order[n++]);
+    /* the well: a faint column of light */
+    g = c.createLinearGradient(G.cx - ri * 1.5, 0, G.cx + ri * 1.5, 0);
+    g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(0.5, 'rgba(255,240,200,.5)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+    c.save(); c.fillStyle = g; c.fillRect(G.cx - ri * 1.5, top - 30, ri * 3, foot - top + 90);
+    c.globalCompositeOperation = 'destination-out'; g = c.createLinearGradient(0, foot - 20, 0, foot + 60); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+    c.fillStyle = g; c.fillRect(G.cx - ri * 1.6, foot - 20, ri * 3.2, 90); c.restore();
+    while (n < order.length) one(order[n++]);
+    thread(true);
+    /* the scene melts into the page at its edges */
+    c.globalCompositeOperation = 'destination-in';
+    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.08, '#000'); g.addColorStop(0.93, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  var sprites = {}, fogOn = false, last = 0, T = 0;
+  function sprite(rgb) {
+    if (sprites[rgb]) return sprites[rgb];
+    var s = document.createElement('canvas'); s.width = s.height = 128; var c = s.getContext('2d'), g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.5, 'rgba(' + rgb + ',.42)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128); return (sprites[rgb] = s);
+  }
+  function fog() { if (G && !queued) stairs(G.cur == null ? -1 : G.cur, G.ps); }
+  function tick(now) {
+    if (!fogOn) return;
+    if (now - last > 32) { T += Math.min(0.1, (now - last) / 1000); last = now; fog(); }
+    requestAnimationFrame(tick);
+  }
+  var visible = true;
+  function fogState() {
+    var want = on && visible && !document.hidden && !reduce.matches && !dlg.open;
+    if (want && !fogOn) { fogOn = true; last = performance.now(); requestAnimationFrame(tick); }
+    else if (!want) { fogOn = false; }
+  }
+
+  /* one short question: guess first, then the page shows it */
+  function quiz(s, into, big) {
+    into.textContent = '';
+    into.appendChild(el('p', 'st-q', s.q));
+    if (answers[s.i] == null) {
+      var box = el('div', 'st-opts');
+      s.opts.forEach(function (o, k) { var b = el('button', '', o); b.type = 'button'; b.addEventListener('click', function () { answers[s.i] = k; s.l.classList.add('lit'); quiz(s, into, big); var n = into.querySelector('.st-fb'); if (n) { n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: true }); } }); box.appendChild(b); });
+      into.appendChild(box);
+    } else {
+      into.appendChild(el('p', 'st-ans', s.opts[s.right]));
+      var fb = el('p', 'st-fb'); fb.appendChild(el('b', '', answers[s.i] === s.right ? 'Yes. ' : 'Not this time. ')); fb.appendChild(document.createTextNode(s.why));
+      fb.setAttribute('role', 'status'); into.appendChild(fb);
+    }
+  }
+  function fill(cur, ask) {
+    var n = el('div', 'st-mid'); n.id = 'st-mid';
+    if (cur >= 0) {
+      var s = steps[cur];
+      n.appendChild(el('p', 'st-kick', 'Step ' + (cur + 1) + ' of ' + N + ' · ' + TURNS[Math.floor(cur / PER)]));
+      n.appendChild(el('h3', 'st-title', s.title));
+      n.appendChild(el('p', 'st-meta', s.level + (s.ch ? ' · ' + s.ch : '')));
+      var acts = el('p', 'st-acts'), look = el('button', 'st-btn', 'Look closer'), a = el('a', 'st-btn solid', 'Open the simulation');
+      look.type = 'button'; look.addEventListener('click', function () { open(cur); }); a.href = s.href;
+      acts.appendChild(a); acts.appendChild(look); n.appendChild(acts);
+    } else {
+      n.appendChild(el('p', 'st-kick', ask === 0 ? 'A guess before the first step' : 'A guess on the way to step ' + (ask + 1)));
+      var qd = el('div'); qd.style.display = 'contents'; quiz(steps[ask], qd); n.appendChild(qd);
+    }
+    mid.parentNode.replaceChild(n, mid); mid = n;
+    $('st-prev').disabled = half <= 0; $('st-next').disabled = half >= 2 * N - 1;
+  }
+  var aim = 0, aimT = -1e9; /* quick presses add up, even while the page is still scrolling to the last one */
+  function nudge(d) { var now = performance.now(), from = now - aimT < 700 ? aim : half; aim = clamp(from + d, 0, 2 * N - 1); aimT = now; go(aim / 2 - 0.5); }
+  $('st-prev').addEventListener('click', function () { nudge(-1); });
+  $('st-next').addEventListener('click', function () { nudge(1); });
+
+  /* looking closer at one step, and backing out to the stair */
+  var shown = -1;
+  function open(i) {
+    var s = steps[i]; if (!s) return; shown = i;
+    $('st-dlg-img').src = s.src; $('st-dlg-kick').textContent = 'Step ' + (i + 1) + ' of ' + N + ' · ' + TURNS[Math.floor(i / PER)];
+    $('st-dlg-h').textContent = s.title; $('st-dlg-meta').textContent = s.level + (s.ch ? ' · ' + s.ch : ''); $('st-dlg-desc').textContent = s.desc;
+    quiz(s, $('st-dlg-quiz'));
+    $('st-dlg-open').href = s.href;
+    var a = $('st-dlg-prev'), b = $('st-dlg-next');
+    a.disabled = i === 0; a.textContent = i === 0 ? '' : '‹ Step ' + i; b.disabled = i === N - 1; b.textContent = i === N - 1 ? '' : 'Step ' + (i + 2) + ' ›';
+    if (!dlg.open) {
+      var fr = s.f.querySelector('.st-pic').getBoundingClientRect();
+      dlg.classList.remove('go'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var dr = dlg.getBoundingClientRect();
+      dlg.style.transformOrigin = (fr.left + fr.width / 2 - dr.left).toFixed(0) + 'px ' + (fr.top + fr.height / 2 - dr.top).toFixed(0) + 'px';
+      void dlg.offsetWidth; dlg.classList.add('go');
+    }
+    if (Math.abs(raw - i) > 0.2) go(i, true);
+    fogState();
+  }
+  function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  $('st-dlg-back').addEventListener('click', shut);
+  $('st-dlg-prev').addEventListener('click', function () { open(shown - 1); });
+  $('st-dlg-next').addEventListener('click', function () { open(shown + 1); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+  dlg.addEventListener('close', function () { half = -2; queue(); fogState(); });
+
+  stage.addEventListener('keydown', function (e) {
+    if (e.target.closest('.st-opts')) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); $('st-next').click(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); $('st-prev').click(); }
+  });
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', function () { if (on) { layout(); queue(); fogState(); } });
+  document.addEventListener('visibilitychange', fogState);
+  if (reduce.addEventListener) reduce.addEventListener('change', fogState);
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; fogState(); }).observe(host);
+
+  window.SM_STAIR = {
+    /* show or hide the stair; lit(entry) says which steps the other filters leave lit */
+    set: function (want, lit) {
+      if (want && !built) build();
+      if (want !== on) { on = want; host.hidden = !want; if (want) { layout(); half = -2; read(); p = settle(raw); intro = reduce.matches ? 0 : 1; then = performance.now(); } }
+      if (on) {
+        var count = 0; dimmed = {};
+        steps.forEach(function (s) { var keep = !lit || lit(s.entry); if (!keep) dimmed[s.i] = true; else count++; s.f.classList.toggle('dim', !keep); s.l.classList.toggle('dim', !keep); });
+        render(); fogState();
+        return { lit: count, total: N };
+      }
+      fogState(); return null;
+    },
+    arrive: function () { if (on) { var y = host.getBoundingClientRect().top + window.pageYOffset - TOP; window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' }); } },
+    state: function () { return { on: on, p: raw, shown: p, half: half, steps: N, answers: answers }; }
+  };
+  $('st-leave').addEventListener('click', function () { if (window.SM_STAIR.leave) window.SM_STAIR.leave(); });
+})();
+</script>
+<script>
 /* Catalogue filters. Level, format and chapter are read from each entry's own data attributes,
    and the chapter buttons are built from those attributes, so the filters cannot disagree with the cards.
    Within a row the choices are alternatives; across rows they combine. Without JavaScript everything is shown. */
@@ -695,16 +1177,23 @@
     if (name === 'level' && have[0] === 'all') return true;
     return have.some(function (v) { return active[name][v]; });
   }
+  var root = document.getElementById('walk-throughs'), stairs = window.SM_STAIR;
+  function others(el) { /* in the staircase the other format choices, the level and the chapter light or dim a step */
+    if (!matches(el, 'level') || !matches(el, 'chapters')) return false;
+    var want = Object.keys(active.format).filter(function (v) { return v !== 'walkthrough'; }); if (!want.length) return true;
+    var have = list(el, 'format'); return want.some(function (v) { return have.indexOf(v) >= 0; });
+  }
   function apply() {
-    var shown = 0, any = false;
+    var shown = 0, any = false, stair = stairs ? stairs.set(!!active.format.walkthrough, others) : null;
+    root.classList.toggle('sm-stairmode', !!stair);
     entries.forEach(function (el) { var on = matches(el, 'level') && matches(el, 'format') && matches(el, 'chapters'); el.classList.toggle('sm-off', !on); if (on) shown++; });
     groups.forEach(function (g) { g.classList.toggle('sm-off', !g.querySelector('[data-format]:not(.sm-off)')); });
     [].forEach.call(panel.querySelectorAll('[data-filter]'), function (r) {
       var name = r.getAttribute('data-filter');
       [].forEach.call(r.querySelectorAll('button'), function (b) { var on = !!active[name][b.getAttribute('data-value')]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) any = true; });
     });
-    count.textContent = any ? 'Showing ' + shown + ' of ' + entries.length : entries.length + ' entries';
-    clear.hidden = !any; empty.hidden = shown > 0;
+    count.textContent = stair ? (stair.lit < stair.total ? stair.lit + ' of ' + stair.total + ' steps lit' : 'The staircase: ' + stair.total + ' steps, simplest first') : any ? 'Showing ' + shown + ' of ' + entries.length : entries.length + ' entries';
+    clear.hidden = !any; empty.hidden = shown > 0 || !!stair;
   }
   function reset() { active = { level: {}, format: {}, chapters: {} }; apply(); }
 
@@ -714,15 +1203,17 @@
     var name = b.closest('[data-filter]').getAttribute('data-filter'), v = b.getAttribute('data-value');
     if (active[name][v]) delete active[name][v]; else active[name][v] = true;
     apply();
+    if (stairs && name === 'format' && v === 'walkthrough' && active.format.walkthrough) stairs.arrive();
   });
   /* a link to a shelf that the filters have hidden clears them first, so the link always arrives */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     var t = document.getElementById(a.getAttribute('href').slice(1));
-    if (t && t.classList.contains('sm-off')) reset();
+    if (t && (t.classList.contains('sm-off') || (active.format.walkthrough && t.closest('.sm-shelf')))) reset();
   });
   /* the home page links to #walk-throughs: arrive with that format already chosen */
   if (location.hash === '#walk-throughs') active.format.walkthrough = true;
+  if (stairs) stairs.leave = function () { delete active.format.walkthrough; apply(); panel.scrollIntoView({ block: 'start' }); };
   panel.hidden = false;
   apply();
 })();
