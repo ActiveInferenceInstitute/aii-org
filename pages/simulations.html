@@ -116,60 +116,6 @@
 
     .sm-build{margin-top:16px}
 
-    /* the view switch */
-    .sm-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px;border:1px solid var(--ink)}
-    .sm-view[hidden],.sm-path[hidden],.sm-shelf[hidden],.sm-arcade[hidden]{display:none}
-    .sm-view button{display:block;text-align:left;min-height:72px;padding:16px clamp(16px,2.4vw,28px);background:var(--card);color:var(--text);border:0;border-radius:0;cursor:pointer;transition:background .2s,color .2s}
-    .sm-view button + button{border-left:1px solid var(--ink)}
-    .sm-view b{display:block;font:400 clamp(19px,2vw,23px)/1.25 var(--serif);color:var(--ink)}
-    .sm-view span{display:block;margin-top:4px;font:400 14.5px/1.45 var(--sans);color:var(--soft)}
-    .sm-view button:hover{background:var(--paper)}
-    .sm-view button[aria-pressed="true"]{background:var(--ink)}
-    .sm-view button[aria-pressed="true"] b{color:#faf9f8}
-    .sm-view button[aria-pressed="true"] span{color:rgba(250,249,248,.74)}
-
-    /* the path: a map of the stages, then each stage on a rail */
-    .sm-path-lead{max-width:46em;font-size:17px;line-height:1.7;color:var(--soft);margin-bottom:28px}
-    .sm-map{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:clamp(40px,6vw,64px);border:1px solid var(--line);background:var(--card)}
-    .sm-map li{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .sm-map li:nth-child(5n){border-right:0} .sm-map li:nth-last-child(-n+5){border-bottom:0}
-    .sm-map a{display:block;height:100%;min-height:44px;padding:14px 16px 16px;text-decoration:none;color:var(--soft);font:400 14.5px/1.4 var(--sans)}
-    .sm-map a:hover{background:var(--paper);color:var(--ink)}
-    .sm-map b{display:block;font:400 28px/1 var(--serif);color:var(--accent-deep);margin-bottom:8px}
-    .sm-map li::after{content:"";position:absolute;right:-7px;top:22px;width:12px;height:12px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);background:var(--card);z-index:1}
-    .sm-map li:nth-child(5n)::after{display:none}
-    .sm-stage{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 clamp(12px,2vw,24px);scroll-margin-top:96px}
-    .sm-rail{position:relative;display:flex;justify-content:center}
-    .sm-rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--accent)}
-    .sm-stage:last-of-type .sm-rail::before{bottom:auto;height:56px}
-    .sm-rail b{position:relative;display:grid;place-items:center;width:56px;height:56px;background:var(--ink);color:#faf9f8;font:400 26px/1 var(--serif)}
-    .sm-stage-in{padding-bottom:clamp(40px,6vw,64px);min-width:0}
-    .sm-stage header{padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--ink)}
-    .sm-stage .sm-ch{margin-bottom:8px}
-    .sm-stage .sm-ch span{font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--soft);margin-left:8px}
-    .sm-stage-idea{max-width:44em;margin-top:8px;font-size:17px;line-height:1.6;color:var(--soft)}
-    .sm-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .sm-step{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px;height:100%;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .2s}
-    .sm-step:hover{border-color:var(--ink)}
-    .sm-step img{grid-row:1 / -1;width:132px;height:100%;min-height:118px;object-fit:cover;background:#0d0f12;border-right:1px solid var(--line)}
-    .sm-step-n{padding-top:12px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)}
-    .sm-step-n::before{content:"Step "}
-    .sm-play .sm-step-n::before{content:""}
-    .sm-step-t{padding:3px 14px 0 0;font:400 19px/1.25 var(--serif);color:var(--ink)}
-    .sm-step-w{padding:6px 14px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
-    .sm-step-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px 12px 0}
-    .sm-step-m .sm-level{font-size:10.5px;padding:4px 6px}
-    .sm-clips{font:500 12.5px/1 var(--sans);color:var(--soft)}
-    .sm-play{background:var(--ink);border-color:var(--ink);color:#faf9f8}
-    .sm-play:hover{border-color:var(--accent)}
-    .sm-play .sm-step-n{color:#f0946f} .sm-play .sm-step-t{color:#faf9f8} .sm-play .sm-step-w{color:rgba(250,249,248,.76)}
-    .sm-play .sm-level{color:rgba(250,249,248,.6);border-color:rgba(250,249,248,.3)} .sm-play .sm-clips{color:rgba(250,249,248,.6)}
-    .sm-play img{border-right-color:rgba(250,249,248,.2)}
-    .sm-path-end{margin-left:calc(64px + clamp(12px,2vw,24px));font-size:16.5px;line-height:1.6;color:var(--soft)}
-    @media (max-width:980px){.sm-steps{grid-template-columns:1fr}}
-    @media (max-width:820px){.sm-map{grid-template-columns:repeat(2,minmax(0,1fr))} .sm-map li::after{display:none} .sm-map li:nth-child(5n){border-right:1px solid var(--line)} .sm-map li:nth-child(2n){border-right:0} .sm-map li:nth-last-child(-n+5){border-bottom:1px solid var(--line)} .sm-map li:nth-last-child(-n+2){border-bottom:0}}
-    @media (max-width:620px){.sm-view{grid-template-columns:1fr} .sm-view button + button{border-left:0;border-top:1px solid var(--ink)} .sm-stage{grid-template-columns:40px minmax(0,1fr)} .sm-rail b{width:36px;height:36px;font-size:19px} .sm-stage:last-of-type .sm-rail::before{height:36px} .sm-step{grid-template-columns:96px minmax(0,1fr);column-gap:12px} .sm-step img{width:96px} .sm-path-end{margin-left:0}}
-
     @media (max-width:900px){.sm-books{grid-template-columns:1fr}}
     @media (max-width:820px){.sm-grid,.sm-games{grid-template-columns:1fr}.sm-frow{grid-template-columns:1fr}}
     @media (max-width:560px){
@@ -180,7 +126,121 @@
       .sm-orig{grid-template-columns:1fr}
       .sm-orig-label{margin-bottom:5px}
     }
-    @media (prefers-reduced-motion:reduce){.sm-fbtns button,.sm-game,.sm-view button,.sm-step{transition:none}}
+    @media (prefers-reduced-motion:reduce){.sm-fbtns button,.sm-game{transition:none}}
+    /* the staircase: the guided walk-through. Built by the script below from the catalogue entries themselves. */
+    .sm-stair[hidden]{display:none}
+    .sm-stairmode .sm-shelf,.sm-stairmode .sm-empty{display:none!important}
+    .sm-stairmode .sm-filters{margin-bottom:0}
+    .sm-stair{position:relative}
+    .sm-stair,.st-dlg{--st-paper:#fffdf8;--st-wash:#f8f3e4;--st-ink:#14202a;--st-blue:#22437f;--st-rose:#cf8f88;--st-gold:#9a6b1c;--st-leaf:#e0bd62;--st-hair:#d9cfae}
+    .st-stage{position:sticky;top:var(--st-top,0px);height:min(calc(100vh - var(--st-top,0px)),940px);height:min(calc(100svh - var(--st-top,0px)),940px);overflow:hidden;outline:0}
+    .st-bg,.st-fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .st-bg{z-index:0}
+    .st-fog{z-index:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .st-head{position:absolute;z-index:800;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 24px;padding:22px 2px 0}
+    .st-kick{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--st-gold)}
+    .st-sub{margin-top:6px;max-width:27em;font:italic 400 16.5px/1.5 var(--serif);color:var(--soft)}
+    .st-leave{flex:none;font:500 14.5px/1.2 var(--sans);min-height:44px;padding:0 2px;background:none;border:0;border-radius:0;color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .st-leave:hover{color:var(--ink)}
+    /* a picture on the stair: placed by the script, enlarged on hover or focus */
+    .st-f,.st-l{position:absolute;left:0;top:0;padding:0;margin:0;border:0;border-radius:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .st-f{width:var(--w);will-change:transform}
+    .st-f:focus-visible,.st-l:focus-visible{outline:0}
+    .st-bob{display:block;animation:st-bob 7s ease-in-out infinite;animation-delay:var(--d)}
+    @keyframes st-bob{0%,100%{transform:translateY(-2.5px)}50%{transform:translateY(2.5px)}}
+    .st-pic{position:relative;display:block;padding:4px;background:var(--st-paper);border:1px solid var(--st-hair);box-shadow:0 14px 26px -16px rgba(20,32,42,.5);transform:perspective(700px) rotateY(var(--ry)) scale(var(--s));transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .28s}
+    .st-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+    .st-pic::after{content:"";position:absolute;inset:0;background:var(--st-wash);opacity:var(--fog);transition:opacity .28s;pointer-events:none}
+    .st-n{position:absolute;z-index:1;left:-1px;bottom:-1px;min-width:26px;padding:3px 6px 2px;background:var(--st-paper);border:1px solid var(--st-hair);font:italic 400 15px/1.1 var(--serif);color:var(--st-blue);text-align:center}
+    .st-cap{position:absolute;z-index:1;left:-1px;right:-1px;top:100%;padding:5px 8px 6px;background:var(--st-paper);border:1px solid var(--st-gold);border-top:0;font:italic 400 12.5px/1.3 var(--serif);color:var(--st-ink);text-align:left;opacity:0;transition:opacity .2s;pointer-events:none}
+    .st-f.cur .st-pic{border-color:var(--st-gold);box-shadow:0 0 0 1px var(--st-gold),0 18px 30px -16px rgba(20,32,42,.55)}
+    .st-f.cur .st-n{border-color:var(--st-gold);color:var(--st-gold)}
+    .st-f:focus-visible .st-pic{transform:scale(1.3);border-color:var(--st-gold);box-shadow:0 0 0 2px var(--accent),0 22px 40px -18px rgba(20,32,42,.6)}
+    .st-f:focus-visible .st-pic::after{opacity:0}
+    .st-f:focus-visible .st-cap{opacity:1}
+    .st-f:focus-visible,.st-l:focus-visible{z-index:900!important}
+    @media (hover:hover){
+      .st-f:hover{z-index:900!important}
+      .st-f:hover .st-pic{transform:scale(1.3);border-color:var(--st-gold);box-shadow:0 22px 40px -18px rgba(20,32,42,.6)}
+      .st-f:hover .st-pic::after{opacity:0}
+      .st-f:hover .st-cap{opacity:1}
+      .st-l:hover i{transform:rotate(45deg) scale(1.35)}
+    }
+    .st-f.dim .st-pic img{filter:grayscale(1);opacity:.28}
+    .st-f.dim .st-n{color:var(--soft)}
+    /* a lantern between two pictures: one short question */
+    .st-l{width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center}
+    .st-l i{display:block;width:11px;height:11px;border:1px solid var(--st-gold);background:var(--st-paper);transform:rotate(45deg);transition:transform .2s,background .2s,box-shadow .2s}
+    .st-l.lit i{background:var(--st-leaf)}
+    .st-l.cur i{box-shadow:0 0 0 3px rgba(224,189,98,.35),0 0 14px 2px rgba(224,189,98,.7);transform:rotate(45deg) scale(1.35)}
+    .st-l:focus-visible i{box-shadow:0 0 0 2px var(--accent)}
+    .st-l.dim{opacity:.35}
+    /* the strip under the stair: the step in front, or the question on the way to it */
+    /* beside the stair on a wide screen, beneath it on a narrow one */
+    .st-strip{position:absolute;z-index:800;right:2px;top:50%;width:352px;height:min(430px,78%);transform:translateY(-46%);display:grid;grid-template:"mid mid" minmax(0,1fr) "prev next" 48px / 1fr 1fr;background:rgba(255,253,248,.95);border:1px solid var(--st-hair);border-top:1px solid var(--st-gold)}
+    .st-mid{grid-area:mid}
+    .st-nav{border-top:1px solid var(--st-hair)!important}
+    #st-next{border-left:1px solid var(--st-hair)}
+    .st-nav span{font:500 13.5px/1 var(--sans);letter-spacing:.02em;vertical-align:3px;margin:0 8px;color:var(--soft)}
+    .st-nav{border:0;border-radius:0;background:none;font:400 26px/1 var(--serif);color:var(--st-blue);cursor:pointer;transition:background .2s}
+    .st-nav:hover{background:var(--st-wash)}
+    .st-nav[disabled]{opacity:.25;cursor:default;background:none}
+    .st-mid{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 24px;min-width:0;animation:st-in .32s ease both}
+    @keyframes st-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .st-title{font:400 clamp(20px,2.3vw,26px)/1.22 var(--serif);color:var(--ink)}
+    .st-meta{font:500 13.5px/1.4 var(--sans);color:var(--soft)}
+    .st-acts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:4px}
+    .st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 14.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .st-btn:hover{background:var(--ink);color:#faf9f8}
+    .st-btn.solid{background:var(--ink);color:#faf9f8}
+    .st-btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+    .st-q{font:400 clamp(17px,1.9vw,20px)/1.38 var(--serif);color:var(--ink)}
+    .st-opts{display:grid;grid-template-columns:1fr;gap:7px}
+    .st-opts button{min-height:44px;padding:6px 12px;border:1px solid var(--st-hair);border-radius:0;background:var(--st-paper);color:var(--text);font:500 14px/1.25 var(--sans);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+    .st-opts button:hover{border-color:var(--st-blue)}
+    .st-ans{font:500 14.5px/1.35 var(--sans);color:var(--st-blue);padding-left:12px;border-left:2px solid var(--st-leaf)}
+    .st-fb{font-size:15px;line-height:1.5;color:var(--text)}
+    .st-fb b{font-weight:600;color:var(--ink)}
+    /* looking closer */
+    .st-dlg{width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--st-gold);border-radius:0;background:#fffdf8;color:var(--text);overflow:auto;box-shadow:0 40px 80px -40px rgba(20,32,42,.55)}
+    .st-dlg::backdrop{background:rgba(244,238,224,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+    .st-dlg[open]{animation:st-open .3s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes st-open{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+    .st-dlg-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .st-dlg-pic{padding:14px 14px 18px;background:#f8f3e4;border-right:1px solid #d9cfae;display:flex;flex-direction:column;gap:14px}
+    .st-dlg-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid #d9cfae}
+    .st-dlg-txt{padding:24px clamp(18px,3vw,30px) 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .st-dlg .st-kick{color:#9a6b1c}
+    .st-dlg h3{font:400 clamp(23px,2.6vw,29px)/1.2 var(--serif);color:var(--ink)}
+    .st-dlg-desc{font-size:16px;line-height:1.62;color:var(--text)}
+    .st-dlg-quiz{display:flex;flex-direction:column;gap:9px;padding:2px 6px 0}
+    .st-dlg-quiz:empty{display:none}
+    .st-dlg-quiz .st-opts{grid-template-columns:1fr}
+    .st-dlg-quiz .st-opts button{background:#fffdf8;border-color:#d9cfae}
+    .st-dlg-quiz .st-opts button:hover{border-color:#22437f}
+    .st-dlg-quiz .st-ans{color:#22437f;border-left-color:#e0bd62}
+    .st-dlg-nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #d9cfae}
+    .st-dlg-nav button{min-height:44px;padding:0;border:0;border-radius:0;background:none;font:italic 400 16px/1.2 var(--serif);color:#22437f;cursor:pointer}
+    .st-dlg-nav button:hover{color:var(--ink)}
+    .st-dlg-nav button[disabled]{visibility:hidden}
+    @media (max-width:760px){
+      .st-dlg-in{grid-template-columns:1fr}
+      .st-dlg-pic{border-right:0;border-bottom:1px solid #d9cfae;padding:10px}
+    }
+    @media (max-width:899px){
+      .st-strip{right:auto;left:50%;top:auto;bottom:0;width:min(100%,640px);height:268px;transform:translateX(-50%);grid-template:"prev mid next" 1fr / 38px minmax(0,1fr) 38px}
+      .st-nav{border-top:0!important} #st-next{border-left:0} .st-nav span{display:none}
+      .st-mid{padding:10px 4px;gap:7px}
+      .st-opts{gap:6px}
+    }
+    @media (max-width:620px){
+      .st-head{padding-top:14px}
+      .st-sub{font-size:15px}
+      .st-sub span{display:none}
+      .st-strip{border-left:0;border-right:0}
+            .st-n{font-size:14px;min-width:22px;padding:2px 4px 1px}
+    }
+    @media (prefers-reduced-motion:reduce){.st-bob,.st-mid,.st-dlg[open]{animation:none} .st-pic,.st-pic::after,.st-cap,.st-l i,.st-btn,.st-nav,.st-opts button{transition:none}}
   </style>
 </head>
 <body>
@@ -193,7 +253,6 @@
   <h1>Interactive Simulations</h1>
   <p>Hands-on demonstrations of the Free Energy Principle and Active Inference, built as companions to the foundational textbook. Learn by doing, adjust parameters, watch systems adapt, and build intuition for how adaptive behaviour emerges from first principles.</p>
   <nav aria-label="On this page">
-    <a href="#stage-1">The path, step by step</a>
     <a href="#start-here">Start here</a>
     <a href="#framework">The framework, step by step</a>
     <a href="#bodies-and-senses">Bodies and senses</a>
@@ -237,17 +296,12 @@
 <section class="aii-band wash" id="tutorials"><div class="aii-wrap">
   <div class="aii-head">
     <h2 class="aii-h2">Explore the Simulations</h2>
-    <p class="aii-lead">Twenty-four simulations and an arcade of three games. Browse them by subject, or follow them in one order, step by step.</p>
+    <p class="aii-lead">Twenty-four simulations and an arcade of three games. Browse them by subject below, or choose <em>Guided walk-through</em> to climb them one step at a time, simplest first.</p>
   </div>
 
   <p class="sm-note"><strong>Two editions, one entry.</strong> The original simulation is available alongside a new edition built from the published mathematics: every number on screen is computed by the model, each equation is shown with its live values, and each page lists its sources and what it leaves out. The model tests for every new edition are in the repository.</p>
 
   <div id="walk-throughs">
-    <!-- Two ways to read the catalogue. Shown by the script; without JavaScript the shelves are simply listed. -->
-    <div class="sm-view" id="sm-view" role="group" aria-label="How to read the catalogue" hidden>
-      <button type="button" data-view="shelves" aria-pressed="true"><b>Browse the shelves</b><span>Grouped by subject. Pick whatever catches your eye.</span></button>
-      <button type="button" data-view="path" aria-pressed="false"><b>Follow the path, step by step</b><span>Every simulation in one order, stage by stage through the textbook.</span></button>
-    </div>
     <!-- Filters. Shown by the script; without JavaScript the whole catalogue is simply listed. -->
     <div class="sm-filters" id="sm-filters" hidden>
       <div class="sm-frow" role="group" aria-labelledby="sm-f-level" data-filter="level">
@@ -276,129 +330,38 @@
       </div>
     </div>
     <p class="sm-empty" id="sm-empty" hidden>No simulations match these filters.</p>
-    <div class="sm-path" id="sm-path" hidden>
-      <p class="sm-path-lead">Twenty-four simulations and three games in one order, from a woodlouse in the shade to published laboratory work. The order follows the textbook where it can and intuition where the two differ: easier pages come first within each stage, and the level is marked on every card. Use the Level filter above to keep to a beginner’s route.</p>
-      <ol class="sm-map" aria-label="The ten stages">
-        <li><a href="#stage-1"><b>1</b><span>Why does a living thing hold together?</span></a></li>
-        <li><a href="#stage-2"><b>2</b><span>Seeing is guessing</span></a></li>
-        <li><a href="#stage-3"><b>3</b><span>Two ways to be less wrong</span></a></li>
-        <li><a href="#stage-4"><b>4</b><span>The whole loop, with its mathematics</span></a></li>
-        <li><a href="#stage-5"><b>5</b><span>Looking ahead</span></a></li>
-        <li><a href="#stage-6"><b>6</b><span>Learning, habit and confidence</span></a></li>
-        <li><a href="#stage-7"><b>7</b><span>Two heads: sharing beliefs</span></a></li>
-        <li><a href="#stage-8"><b>8</b><span>Many bodies, no leader</span></a></li>
-        <li><a href="#stage-9"><b>9</b><span>Where does one agent end?</span></a></li>
-        <li><a href="#stage-10"><b>10</b><span>Test yourself, then see the research</span></a></li>
-      </ol>
-      <section class="sm-stage sm-group" id="stage-1" aria-labelledby="stage-1-h">
-        <div class="sm-rail" aria-hidden="true"><b>1</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 1 and 3 <span>Overview · The High Road</span></p><h3 class="sm-shelf-h" id="stage-1-h">Why does a living thing hold together?</h3><p class="sm-stage-idea">Anything that stays alive keeps itself in the few states that suit it. Begin with a creature that manages this with one rule, then meet the word for what it is avoiding: surprise.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/woodlice.html" data-level="beginner" data-format="walkthrough" data-chapters="1 3"><img src="../assets/v2/woodlice.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">1</span><span class="sm-step-t">Of Woodlice and Shade – Where the Principle Began</span><span class="sm-step-w">Start here. One rule, no knowledge, and a crowd forms in the shade.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">1 clip</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/living_ink_v2.html" data-level="beginner" data-format="explore" data-chapters="1 2 3"><img src="../assets/v2/living_ink_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">2</span><span class="sm-step-t">Ink that keeps its form</span><span class="sm-step-w">The same idea without the animal: a shape that keeps itself against dispersal.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/fep_surprise_v2.html" data-level="beginner" data-format="explore" data-chapters="1 2"><img src="../assets/v2/fep_surprise_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">3</span><span class="sm-step-t">The fish that expects its water</span><span class="sm-step-w">Surprise gets a number, and the fish shows the two ways to shrink it.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
+    <!-- The staircase: shown in place of the shelves while "Guided walk-through" is chosen. Built by script from the entries below. -->
+    <section class="sm-stair" id="sm-stair" aria-label="The staircase: a guided walk-through" hidden>
+      <div class="st-stage" id="st-stage" tabindex="-1">
+        <canvas class="st-bg" aria-hidden="true"></canvas>
+        <div class="st-head">
+          <div>
+            <p class="st-kick">The staircase</p>
+            <p class="st-sub">Twenty-seven steps, the simplest ideas first. Scroll to climb.<span> Each turn comes back to the same few ideas a little higher up: a spiral curriculum, in Jerome Bruner’s phrase.</span></p>
+          </div>
+          <button type="button" class="st-leave" id="st-leave">Back to the shelves</button>
         </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-2" aria-labelledby="stage-2-h">
-        <div class="sm-rail" aria-hidden="true"><b>2</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapter 2 <span>The Low Road</span></p><h3 class="sm-shelf-h" id="stage-2-h">Seeing is guessing</h3><p class="sm-stage-idea">Perception as inference: what you already expect, weighed against what arrives at the senses, gives a best guess.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/apple_frog_v2.html" data-level="beginner" data-format="explore" data-chapters="2"><img src="../assets/v2/apple_frog_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">4</span><span class="sm-step-t">Apple or frog? Perception as inference</span><span class="sm-step-w">Bayes’ rule drawn as areas, with the textbook’s own example.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/perception_flips.html" data-level="beginner" data-format="walkthrough" data-chapters="2 4"><img src="../assets/v2/perception_flips.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">5</span><span class="sm-step-t">The Cube That Flips – Bistable Perception</span><span class="sm-step-w">Your own eyes do it: one picture, two guesses, and the flips timed.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">2 clips</span></span></a></li>
-            <li><a class="sm-step sm-play" href="../simulations/arcade_rally.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_rally.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">Play</span><span class="sm-step-t">Rally</span><span class="sm-step-w">Play break. To hit the ball you have to be where it will be.</span><span class="sm-step-m"><span class="sm-level">All levels</span><span class="sm-clips">1 clip</span></span></a></li>
-          </ol>
+        <canvas class="st-fog" aria-hidden="true"></canvas>
+        <div class="st-strip" id="st-strip">
+          <button type="button" class="st-nav" id="st-prev" aria-label="Down one">&lsaquo;<span>Down</span></button>
+          <div class="st-mid" id="st-mid"></div>
+          <button type="button" class="st-nav" id="st-next" aria-label="Up one"><span>Up</span>&rsaquo;</button>
         </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-3" aria-labelledby="stage-3-h">
-        <div class="sm-rail" aria-hidden="true"><b>3</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 4 and 8 <span>Generative Models · Continuous Time</span></p><h3 class="sm-shelf-h" id="stage-3-h">Two ways to be less wrong</h3><p class="sm-stage-idea">A mismatch can be closed by changing the belief or by moving. Precision sets how much each error counts.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/murmuration.html" data-level="beginner" data-format="walkthrough explore" data-chapters="4 8"><img src="../assets/v2/murmuration.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">6</span><span class="sm-step-t">A murmuration, one expectation at a time</span><span class="sm-step-w">One bird, one neighbour: a gap, a belief, then an action, built up in six small steps.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/tickle.html" data-level="intermediate" data-format="walkthrough" data-chapters="4 5 8"><img src="../assets/v2/tickle.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">7</span><span class="sm-step-t">Why You Can’t Tickle Yourself – Sensory Attenuation</span><span class="sm-step-w">To move at all, you must turn down what your own movement will make you feel.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">1 clip</span></span></a></li>
-          </ol>
+      </div>
+    </section>
+    <dialog class="st-dlg" id="st-dlg" aria-labelledby="st-dlg-h">
+      <div class="st-dlg-in">
+        <div class="st-dlg-pic"><img id="st-dlg-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="800" height="500"><div class="st-dlg-quiz" id="st-dlg-quiz"></div></div>
+        <div class="st-dlg-txt">
+          <p class="st-kick" id="st-dlg-kick"></p>
+          <h3 id="st-dlg-h"></h3>
+          <p class="st-meta" id="st-dlg-meta"></p>
+          <p class="st-dlg-desc" id="st-dlg-desc"></p>
+          <p class="st-acts"><a class="st-btn solid" id="st-dlg-open" href="#">Open the simulation</a><button type="button" class="st-btn" id="st-dlg-back">Back to the staircase</button></p>
+          <p class="st-dlg-nav"><button type="button" id="st-dlg-prev"></button><button type="button" id="st-dlg-next"></button></p>
         </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-4" aria-labelledby="stage-4-h">
-        <div class="sm-rail" aria-hidden="true"><b>4</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 4 to 6 <span>Generative Models · Message Passing · A Recipe</span></p><h3 class="sm-shelf-h" id="stage-4-h">The whole loop, with its mathematics</h3><p class="sm-stage-idea">Now the full machinery in one place: the model, the belief, free energy, and policies, each computed in front of you.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/fep_tutorial_v2.html" data-level="intermediate" data-format="walkthrough" data-chapters="2 3 4 5 6 7"><img src="../assets/v2/fep_tutorial_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">8</span><span class="sm-step-t">From beliefs to action: the complete loop</span><span class="sm-step-w">Eight steps on one pond. Every matrix and every number is shown as it is used.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/self_evidencing_tree_v2.html" data-level="intermediate" data-format="explore" data-chapters="2 3 4"><img src="../assets/v2/self_evidencing_tree_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">9</span><span class="sm-step-t">The self-evidencing tree</span><span class="sm-step-w">Many cells, one shared model: the loop builds a body and repairs it.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-5" aria-labelledby="stage-5-h">
-        <div class="sm-rail" aria-hidden="true"><b>5</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapter 7 <span>Discrete Time</span></p><h3 class="sm-shelf-h" id="stage-5-h">Looking ahead</h3><p class="sm-stage-idea">Planning: scoring what you might do by what it should bring and by what it would teach you.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/thermostat.html" data-level="beginner" data-format="explore" data-chapters="4 7"><img src="../assets/v2/thermostat.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">10</span><span class="sm-step-t">The thermostat that plans</span><span class="sm-step-w">Reacting against planning, on the same weather. The gentlest way in.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">2 clips</span></span></a></li>
-            <li><a class="sm-step sm-play" href="../simulations/arcade_hill.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_hill.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">Play</span><span class="sm-step-t">Hill</span><span class="sm-step-w">Play break. Sometimes the way to the goal starts by going away from it.</span><span class="sm-step-m"><span class="sm-level">All levels</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/t_maze_fep_v2.html" data-level="advanced" data-format="explore" data-chapters="7"><img src="../assets/v2/t_maze_fep_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">11</span><span class="sm-step-t">The T-maze: looking before choosing</span><span class="sm-step-w">The textbook’s own task, solved exactly: look first, then choose.</span><span class="sm-step-m"><span class="sm-level">Advanced</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/human_eye_v2.html" data-level="intermediate" data-format="explore" data-chapters="beyond"><img src="../assets/v2/human_eye_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">12</span><span class="sm-step-t">The eye asks questions</span><span class="sm-step-w">The same sum in an eye: each glance is chosen for what it should reveal.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">2 clips</span></span></a></li>
-            <li><a class="sm-step sm-play" href="../simulations/arcade_maze.html" data-level="all" data-format="game" data-chapters="beyond"><img src="../assets/v2/arcade_maze.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">Play</span><span class="sm-step-t">Forage</span><span class="sm-step-w">Play break. Looking has a value of its own when hunters are out of sight.</span><span class="sm-step-m"><span class="sm-level">All levels</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-6" aria-labelledby="stage-6-h">
-        <div class="sm-rail" aria-hidden="true"><b>6</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapter 5 <span>Message Passing and Neurobiology</span></p><h3 class="sm-shelf-h" id="stage-6-h">Learning, habit and confidence</h3><p class="sm-stage-idea">Beliefs about the world change slowly with experience, and confidence in one’s own plans rises and falls.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/t_maze_learning_v2.html" data-level="advanced" data-format="explore" data-chapters="5"><img src="../assets/v2/t_maze_learning_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">13</span><span class="sm-step-t">T-Maze: learning, habit and reversal</span><span class="sm-step-w">The T-maze again, over hundreds of trials: exploring, settling, and a world that reverses.</span><span class="sm-step-m"><span class="sm-level">Advanced</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/dopamine_dial_v2.html" data-level="advanced" data-format="explore" data-chapters="5 8"><img src="../assets/v2/dopamine_dial_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">14</span><span class="sm-step-t">The dopamine dial: confidence in what to do</span><span class="sm-step-w">Confidence in what to do, inferred at every step and shown as a recording.</span><span class="sm-step-m"><span class="sm-level">Advanced</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/cochlea_v2.html" data-level="intermediate" data-format="explore" data-chapters="beyond"><img src="../assets/v2/cochlea_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">15</span><span class="sm-step-t">The cochlea listens</span><span class="sm-step-w">An ear that predicts the next tone and sets its own gain.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-7" aria-labelledby="stage-7-h">
-        <div class="sm-rail" aria-hidden="true"><b>7</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 2 and 7 <span>The Low Road · Discrete Time</span></p><h3 class="sm-shelf-h" id="stage-7-h">Two heads: sharing beliefs</h3><p class="sm-stage-idea">When agents tell one another what they believe, several patchy guesses can become one sharp one, or fail to.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/hide_and_seek.html" data-level="beginner" data-format="explore" data-chapters="4 7"><img src="../assets/v2/hide_and_seek.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">16</span><span class="sm-step-t">Hide and seek</span><span class="sm-step-w">Three children each see a third of the meadow. Switch whispering on.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">1 clip</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/committee.html" data-level="beginner" data-format="explore" data-chapters="2 7"><img src="../assets/v2/committee.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">17</span><span class="sm-step-t">A committee decides</span><span class="sm-step-w">Five members, one decision, and what happens when someone will not listen.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">2 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-8" aria-labelledby="stage-8-h">
-        <div class="sm-rail" aria-hidden="true"><b>8</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 3 and 7 <span>The High Road · Discrete Time</span></p><h3 class="sm-shelf-h" id="stage-8-h">Many bodies, no leader</h3><p class="sm-stage-idea">Groups that act as one without anyone in charge. Each member only tends its own predictions.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/fish_school_v2.html" data-level="beginner" data-format="explore" data-chapters="3 7"><img src="../assets/v2/fish_school_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">18</span><span class="sm-step-t">A school with no leader</span><span class="sm-step-w">The murmuration’s sister page: a school that meets a hunter.</span><span class="sm-step-m"><span class="sm-level">Beginner</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/ant_colony_v2.html" data-level="intermediate" data-format="explore" data-chapters="3 6 7"><img src="../assets/v2/ant_colony_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">19</span><span class="sm-step-t">A trail is a belief written in the ground</span><span class="sm-step-w">Ants that write their beliefs on the ground for others to read.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/harvester_ants.html" data-level="intermediate" data-format="walkthrough" data-chapters="beyond"><img src="../assets/v2/harvester_ants.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">20</span><span class="sm-step-t">When to Go Out – A Harvester Ant Colony</span><span class="sm-step-w">A real desert colony deciding, minute by minute, how many to send out.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/active_inference_network_v2.html" data-level="intermediate" data-format="explore" data-chapters="3 7"><img src="../assets/v2/active_inference_network_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">21</span><span class="sm-step-t">Agents that model one another fall into step</span><span class="sm-step-w">Agents that predict one another fall into step past a critical precision.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-9" aria-labelledby="stage-9-h">
-        <div class="sm-rail" aria-hidden="true"><b>9</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapter 3 <span>The High Road</span></p><h3 class="sm-shelf-h" id="stage-9-h">Where does one agent end?</h3><p class="sm-stage-idea">Markov blankets: the statistical boundary between a thing and its world, and boundaries nested inside boundaries.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/hierarchical_blankets_v2.html" data-level="advanced" data-format="explore" data-chapters="3"><img src="../assets/v2/hierarchical_blankets_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">22</span><span class="sm-step-t">Hierarchical Markov blankets</span><span class="sm-step-w">Blankets computed from the dynamics, from single units up to one organism.</span><span class="sm-step-m"><span class="sm-level">Advanced</span><span class="sm-clips">3 clips</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <section class="sm-stage sm-group" id="stage-10" aria-labelledby="stage-10-h">
-        <div class="sm-rail" aria-hidden="true"><b>10</b></div>
-        <div class="sm-stage-in">
-          <header><p class="sm-ch">Chapters 6 and 10 <span>A Recipe · A Unified Theory</span></p><h3 class="sm-shelf-h" id="stage-10-h">Test yourself, then see the research</h3><p class="sm-stage-idea">Predict before you run the experiment, then walk through published laboratory work.</p></header>
-          <ol class="sm-steps">
-            <li><a class="sm-step" href="../simulations/tree_quiz_v2.html" data-level="advanced" data-format="walkthrough" data-chapters="4 6 10"><img src="../assets/v2/tree_quiz_v2.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">23</span><span class="sm-step-t">Predict, then test: the tree quiz</span><span class="sm-step-w">Twelve predictions about the tree of stage 4, each settled by running it.</span><span class="sm-step-m"><span class="sm-level">Advanced</span></span></a></li>
-            <li><a class="sm-step" href="../simulations/isomura_lab/index.html" data-level="intermediate" data-format="walkthrough" data-chapters="beyond"><img src="../assets/v2/isomura_lab.jpg" alt="" loading="lazy" width="800" height="500"><span class="sm-step-n">24</span><span class="sm-step-t">Takuya Isomura’s Research</span><span class="sm-step-w">Published experiments on real neurons and zebrafish, as a guided walk.</span><span class="sm-step-m"><span class="sm-level">Intermediate</span></span></a></li>
-          </ol>
-        </div>
-      </section>
-      <p class="sm-path-end">That is the whole path. The shelves list the same pages by subject, each with its tags and its original version.</p>
-    </div>
+      </div>
+    </dialog>
 
     <section class="sm-shelf sm-group" id="start-here" aria-labelledby="start-here-h">
       <header class="sm-shelf-head"><h3 class="sm-shelf-h" id="start-here-h">Start here</h3><p>First contact, no mathematics needed.</p></header>
@@ -851,26 +814,311 @@
 </main>
 
 <script>
+/* The staircase. Choosing "Guided walk-through" swaps the shelves for one spiral stair of every entry, simplest idea first.
+   The order and the questions are written here; each picture, title, level and description is read from the catalogue
+   entry it stands for, so the stair cannot disagree with the shelves. Scrolling the page turns the stair. */
+(function () {
+  var host = document.getElementById('sm-stair'), dlg = document.getElementById('st-dlg'); if (!host || !dlg || !host.getBoundingClientRect) return;
+  function $(id) { return document.getElementById(id); }
+  var stage = $('st-stage'), bg = host.querySelector('.st-bg'), fogc = host.querySelector('.st-fog'), strip = $('st-strip'), mid = $('st-mid'), head = host.querySelector('.st-head');
+  /* file, question, three answers, which is right, what the page then shows */
+  var Q = [
+    ['thermostat.html', 'A cold front is due in an hour, and the radiator is slow. When should the heating come on?', ['When the room first feels cold', 'Before the cold arrives', 'Once the room is properly cold'], 1, 'A slow radiator has to start early. Acting on what you expect, and not only on what you feel now, is planning.'],
+    ['woodlice.html', 'Woodlice end up crowded together in damp shade. What is the least each one needs to do?', ['Move fast in the sun and slowly in the shade', 'Know where the shade is and walk there', 'Follow the other woodlice'], 0, 'Speed alone is enough. They linger wherever they move slowly, with no map and no wish.'],
+    ['apple_frog_v2.html', 'Something small and green sits in the grass. Then it jumps. Apple or frog?', ['Apple', 'Nobody could say', 'Frog, almost certainly'], 2, 'Apples seldom jump. What you believed beforehand, weighed by how well each guess explains what you saw, settles it. That weighing is Bayes’ rule.'],
+    ['perception_flips.html', 'A drawing of a wire cube stays exactly the same, yet the cube seems to flip. What changed?', ['The drawing', 'Your brain’s best guess about it', 'The light reaching your eye'], 1, 'The picture fits two readings equally well, and perception holds one at a time.'],
+    ['living_ink_v2.html', 'A drop of ink falls into still water. Left alone, what does it do?', ['Spreads until it is everywhere', 'Stays together as a drop', 'Gathers back into a drop'], 0, 'It disperses. A living thing is the odd case that keeps its form, and this page shows what must be added for ink to do the same.'],
+    ['fep_surprise_v2.html', 'You step into a bath that is hotter than you expected. What closes the gap?', ['Only getting used to it', 'Only adding cold water', 'Either one: get used to it, or add cold water'], 2, 'A gap between what you expect and what you sense can close by changing the belief or by changing the world. The fish does both.'],
+    ['arcade_rally.html', 'To catch a ball, where do you put your hand?', ['Where the ball is now', 'Where the ball will be', 'Where the ball came from'], 1, 'By the time your hand arrives the ball has moved on, so you act on a prediction.'],
+    ['murmuration.html', 'Thousands of starlings turn together at dusk. Who is each bird watching?', ['A leader at the front', 'The whole flock', 'Its few nearest neighbours'], 2, 'Field studies found that each starling keeps track of about six or seven neighbours. No leader is needed.'],
+    ['fish_school_v2.html', 'A school of fish turns as one. Who decided?', ['No one did', 'The largest fish', 'The fish at the front'], 0, 'Each fish corrects its own small errors about its neighbours, and the turn of the school follows from that.'],
+    ['hide_and_seek.html', 'Three friends each see a different third of a meadow. How do they best find someone hiding in it?', ['Each searches alone', 'They tell each other what they see', 'They all watch the same third'], 1, 'Three patchy views, shared, make one sharp guess.'],
+    ['committee.html', 'Five people each have a weak hunch about which well is clean. What helps the group most?', ['Everyone keeps their own counsel', 'They follow the loudest voice', 'They share hunches and are willing to shift'], 2, 'Weak hunches pooled can add up to a strong one, but only among members who listen. This page lets some refuse.'],
+    ['arcade_hill.html', 'A car sits in a valley and its engine is too weak to climb straight out. What works?', ['Roll back up the other side first', 'Hold the accelerator down', 'Wait'], 0, 'Sometimes the way to the goal begins by going away from it. A plan can see that and a reflex cannot.'],
+    ['tickle.html', 'Why can’t you tickle yourself?', ['Your fingers are too familiar', 'Your brain predicts your own touch and turns it down', 'You never press hard enough'], 1, 'Sensations you cause yourself are predicted and turned down. This page shows that a small delay brings the tickle back.'],
+    ['human_eye_v2.html', 'You have one glance at a scene you need to understand. Where should your eyes go?', ['To the centre', 'Left to right, like reading', 'Wherever would tell you the most'], 2, 'On this account the eye moves to where a look is expected to settle the most uncertainty. This page tests the idea on one task.'],
+    ['arcade_maze.html', 'You are in a dark house and hear a noise. What is worth doing before you move?', ['Stop, look and listen', 'Run in any direction', 'Carry on as before'], 0, 'Looking has a value of its own. It buys information that makes the next move safer.'],
+    ['cochlea_v2.html', 'You are waiting for a faint sound that you know is coming. Does expecting it help you hear it?', ['No, the ear works the same either way', 'Yes, expecting it makes you more sensitive to it', 'It makes it harder to hear'], 1, 'The ear is not a plain microphone: the brain sends signals back that adjust its gain. This page builds a listener that does so by predicting.'],
+    ['ant_colony_v2.html', 'Ants find a short way and a long way to the same food. An hour later, which is busier?', ['The long way', 'Both the same', 'The short way'], 2, 'Ants on the short way come back sooner, so its scent builds up faster and draws more ants. This is the double-bridge experiment.'],
+    ['harvester_ants.html', 'A desert ant colony loses water every time a forager goes out. On a very dry day, what is wise?', ['Send out fewer foragers', 'Send out more, to finish sooner', 'Carry on exactly as usual'], 0, 'On dry days holding back can pay. Each ant decides from brief meetings with foragers coming home.'],
+    ['self_evidencing_tree_v2.html', 'Cut a flatworm in two and each half regrows what is missing. What must each piece have kept?', ['Nothing: regrowth is luck', 'Some picture of the whole body', 'Orders from the other half'], 1, 'In this page’s model every cell carries the same picture of the whole and finds its place in it, so a cut body can rebuild.'],
+    ['active_inference_network_v2.html', 'An audience claps, and after a few seconds the clapping falls into step. How?', ['Someone conducts', 'By chance', 'Each person adjusts to the people they hear'], 2, 'Predicting one another is enough to fall into step, once each listens closely enough. This page finds the threshold.'],
+    ['fep_tutorial_v2.html', 'You reach into a dark bag for your keys. What are your fingers doing?', ['Guessing, testing, correcting and moving again', 'Sensing once, then deciding', 'Moving at random'], 0, 'Belief, prediction, error and action, round and round. This page computes each part of that loop.'],
+    ['t_maze_fep_v2.html', 'A reward is down one of two corridors and you get one choice. A sign round the corner says which. What first?', ['Pick a corridor', 'Read the sign', 'Wait'], 1, 'Looking first costs a little time and removes the risk. Expected free energy puts a number on that trade.'],
+    ['t_maze_learning_v2.html', 'You have driven the same way to work for years. One day the road is closed for good. What happens over the next few mornings?', ['You switch at once', 'You never adapt', 'Now and then you take the old road by habit'], 2, 'Habits built over many trials outlast the world that made them, for a while. This page follows learning, habit and reversal.'],
+    ['dopamine_dial_v2.html', 'You expect a treat at four o’clock and it does not come. How does that moment feel?', ['Like a dip, worse than an ordinary moment', 'Like nothing at all', 'Pleasant'], 0, 'Dopamine cells fall quiet when an expected reward is missed. This page reads such signals as changes in confidence about what to do.'],
+    ['hierarchical_blankets_v2.html', 'A cell in your liver is a thing in its own right. Is the liver? Are you?', ['Only the cell is', 'Yes: things nest inside things', 'Only the whole body is'], 1, 'Cells, organs and organisms each keep a boundary of their own. This page computes those boundaries from a model.'],
+    ['tree_quiz_v2.html', 'Before you run an experiment, what makes its result teach you the most?', ['Keeping your mind blank', 'Reading the answer first', 'Writing down your prediction'], 2, 'A guess made beforehand can turn out wrong, and that is when you learn. This page asks twelve times and lets the model decide.'],
+    ['isomura_lab/index.html', 'Nerve cells grown in a dish are given signals mixed from two sources. Could they learn to tell the sources apart?', ['Yes: experiments have shown it', 'No: that needs a whole brain', 'Only if someone programs them'], 0, 'Cultured nerve cells have learned to do this, and the published work reads that learning as free energy going down.']
+  ];
+  var TURNS = ['First turn · ideas you can feel', 'Second turn · senses, bodies and groups', 'Third turn · the machinery in full'];
+  var LEVEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', all: 'All levels' };
+  var N = Q.length, PER = 9, DTH = 2 * Math.PI / PER, STEP = 170, PMAX = N - 1, SPAN = PMAX + 0.5;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var steps = [], built = false, on = false, TOP = 0, p = -0.5, half = -2, answers = {}, G = null, dimmed = null, queued = false, seen = false;
+
+  function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  function build() {
+    built = true;
+    Q.forEach(function (q, i) {
+      var a = document.querySelector('#tutorials a[href="../simulations/' + q[0] + '"]'); if (!a) return;
+      var entry = a.closest('[data-format]'), game = entry.classList.contains('sm-game'), img = entry.querySelector('img');
+      var s = { i: steps.length, entry: entry, href: a.getAttribute('href'), q: q[1], opts: q[2], right: q[3], why: q[4],
+        title: game ? text(entry.querySelector('b')) + ' – a game' : text(entry.querySelector('.sm-title')),
+        desc: game ? text(entry.querySelector('div > span')) : text(entry.querySelector('.sm-desc')),
+        ch: game ? 'The Active Inference Arcade' : text(entry.querySelector('.sm-ch')),
+        level: LEVEL[entry.getAttribute('data-level')] || '', src: img ? img.getAttribute('src') : '' };
+      var f = el('button', 'st-f'); f.type = 'button'; f.style.setProperty('--d', (-(s.i * 1.37) % 7).toFixed(2) + 's');
+      f.setAttribute('aria-label', 'Step ' + (s.i + 1) + ': ' + s.title + '. Look closer.');
+      var bob = el('span', 'st-bob'), pic = el('span', 'st-pic'), im = document.createElement('img');
+      im.src = s.src; im.alt = ''; im.width = 800; im.height = 500; im.decoding = 'async';
+      pic.appendChild(im); pic.appendChild(el('span', 'st-n', String(s.i + 1))); pic.appendChild(el('span', 'st-cap', s.title));
+      bob.appendChild(pic); f.appendChild(bob);
+      var l = el('button', 'st-l'); l.type = 'button'; l.appendChild(el('i'));
+      l.setAttribute('aria-label', 'A question on the way to step ' + (s.i + 1));
+      f.addEventListener('click', function () { open(s.i); });
+      f.addEventListener('focus', function () { if (f.matches(':focus-visible') && Math.abs(p - s.i) > 0.3) go(s.i, true); });
+      l.addEventListener('click', function () { go(s.i - 0.5); });
+      stage.insertBefore(l, fogc); stage.insertBefore(f, fogc);
+      s.f = f; s.l = l; steps.push(s);
+    });
+    N = steps.length; PMAX = N - 1; SPAN = PMAX + 0.5;
+  }
+
+  /* geometry: a helix of nine steps to the turn, seen from a little above, the whole of it in view */
+  function layout() {
+    var fixed = document.querySelector('header'), ft = 0;
+    if (fixed && /fixed|sticky/.test(getComputedStyle(fixed).position)) ft = Math.max(0, Math.round(fixed.getBoundingClientRect().bottom));
+    if (ft !== TOP) { TOP = ft; host.style.setProperty('--st-top', TOP + 'px'); }
+    var W = stage.clientWidth, H = stage.clientHeight, side = strip.offsetTop > 0 && strip.offsetHeight < H * 0.9 && getComputedStyle(strip).right !== 'auto' && W >= 899 - 0 && strip.offsetLeft > W / 2;
+    var room = side ? W - strip.offsetWidth - 28 : W, phone = W < 620;
+    var y0 = head.offsetHeight + (phone ? 10 : 18), y1 = side ? H - 30 : H - strip.offsetHeight - 20;
+    var R = Math.min(room * 0.375, 340), w = clamp(R * 0.62, 104, 240), tilt = Math.min(R * 0.11, 30), fh, dh;
+    for (var k = 0; k < 3; k++) { fh = w * 0.625 + 10; dh = (y1 - y0 - fh - 12 - 2 * tilt) / PMAX; if (PER * dh < fh + 8) w = Math.max(72, (PER * dh - 18) / 0.625); }
+    G = { W: W, H: H, R: R, w: w, fh: fh, dh: dh, tilt: tilt, cx: room / 2, yb: y1 - tilt, D: 3.4 * R, phone: phone };
+    host.style.height = Math.round(H + SPAN * STEP) + 'px';
+    stage.style.setProperty('--w', w.toFixed(1) + 'px');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); G.dpr = dpr;
+    fogc.width = Math.round(W / 2); fogc.height = Math.round(H / 2);
+  }
+  function proj(a, r, h) { /* angle from the front, radius, height above the foot → screen */
+    var z = r * Math.cos(a), s = (G.D - G.R) / (G.D - z);
+    return { x: G.cx + r * Math.sin(a) * s, y: G.yb - h + (z / G.R) * G.tilt, s: s, z: z };
+  }
+  function read() {
+    p = clamp((TOP - host.getBoundingClientRect().top) / STEP, 0, SPAN) - 0.5;
+  }
+  function go(x, quick) {
+    x = clamp(x, -0.5, PMAX);
+    var y = host.getBoundingClientRect().top + window.pageYOffset - TOP + (x + 0.5) * STEP;
+    window.scrollTo({ top: y, behavior: (quick || reduce.matches) ? 'auto' : 'smooth' });
+  }
+
+  function render() {
+    queued = false; if (!on || !G) return;
+    read();
+    var h = Math.round((p + 0.5) * 2), cur = h % 2 ? (h - 1) / 2 : -1, ask = h % 2 ? -1 : h / 2;
+    steps.forEach(function (s) {
+      var a = (s.i - p) * DTH, c = Math.cos(a), t = (1 - c) / 2, P = proj(a, G.R, s.i * G.dh);
+      var sc = P.s * (s.i === cur ? 1.1 : 1), y = P.y - (8 + G.fh / 2) * P.s;
+      s.f.style.transform = 'translate(' + (P.x - G.w / 2).toFixed(1) + 'px,' + (y - G.fh / 2).toFixed(1) + 'px)';
+      s.f.style.zIndex = String(10 + Math.round((c + 1) * 240) + (s.i === cur ? 60 : 0));
+      s.f.style.setProperty('--s', sc.toFixed(3));
+      s.f.style.setProperty('--ry', (-Math.sin(a) * 26 * (c > 0 ? 1 : 1 + c)).toFixed(1) + 'deg');
+      s.f.style.setProperty('--fog', (0.74 * Math.pow(t, 0.8)).toFixed(3));
+      s.f.classList.toggle('cur', s.i === cur);
+      var al = (s.i - 0.5 - p) * DTH, cl = Math.cos(al), L = proj(al, G.R, (s.i - 0.5) * G.dh);
+      s.l.style.transform = 'translate(' + L.x.toFixed(1) + 'px,' + (L.y - (8 + G.fh * 0.5) * L.s).toFixed(1) + 'px) scale(' + L.s.toFixed(3) + ')';
+      s.l.style.zIndex = String(12 + Math.round((cl + 1) * 240));
+      s.l.style.opacity = dimmed && dimmed[s.i] ? '' : (0.25 + 0.75 * (cl + 1) / 2).toFixed(2);
+      s.l.classList.toggle('cur', s.i === ask);
+    });
+    stairs(cur);
+    if (h !== half) { half = h; fill(cur, ask); }
+    if (!seen && p > 0) seen = true;
+  }
+  function queue() { if (!queued && on) { queued = true; requestAnimationFrame(render); } }
+
+  /* the stair itself: light from above, a newel, and a wedge of tread under each picture, drawn back to front */
+  function stairs(cur) {
+    var c = bg.getContext('2d'), W = G.W, H = G.H, R = G.R;
+    c.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); c.clearRect(0, 0, W, H);
+    var g = c.createRadialGradient(G.cx, -H * 0.08, 0, G.cx, -H * 0.08, H * 0.95);
+    g.addColorStop(0, 'rgba(224,189,98,.30)'); g.addColorStop(0.45, 'rgba(240,214,170,.12)'); g.addColorStop(1, 'rgba(240,214,170,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, H * 0.5, 0, H);
+    g.addColorStop(0, 'rgba(34,67,127,0)'); g.addColorStop(1, 'rgba(34,67,127,.13)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (var k = -1; k <= 1; k++) { /* three faint shafts of light down the well */
+      c.beginPath(); c.moveTo(G.cx + k * R * 0.1, -10); c.lineTo(G.cx + k * R * 0.85 - R * 0.2, H); c.lineTo(G.cx + k * R * 0.85 + R * 0.2, H); c.closePath();
+      g = c.createLinearGradient(0, 0, 0, H * 0.8); g.addColorStop(0, 'rgba(255,246,214,.20)'); g.addColorStop(1, 'rgba(255,246,214,0)');
+      c.fillStyle = g; c.fill();
+    }
+    var r0 = R * 0.07, ra = R * 0.6, rb = R * 1.13, order = steps.map(function (s) { var a = (s.i - p) * DTH; return { s: s, a: a, c: Math.cos(a) }; });
+    order.sort(function (u, v) { return (u.c - v.c) || (u.s.i - v.s.i); });
+    function one(o) { /* a floating slab under one picture, with a little thickness */
+      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.45, a1 = o.a + DTH * 0.45, h = i * G.dh, j, q, lit = i === cur, th = 7 * (1 - 0.4 * t);
+      var ink = lit ? 'rgba(154,107,28,.9)' : 'rgba(34,67,127,' + (0.5 - 0.4 * t).toFixed(3) + ')';
+      function path(drop) {
+        c.beginPath(); q = proj(a0, ra, h); c.moveTo(q.x, q.y + drop);
+        for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, rb, h); c.lineTo(q.x, q.y + drop); }
+        for (j = 6; j >= 0; j--) { q = proj(a0 + (a1 - a0) * j / 6, ra, h); c.lineTo(q.x, q.y + drop); }
+        c.closePath();
+      }
+      path(th); c.fillStyle = 'rgba(214,203,172,' + (0.75 - 0.55 * t).toFixed(3) + ')'; c.fill(); c.strokeStyle = ink; c.lineWidth = 0.7; c.stroke();
+      path(0); c.fillStyle = lit ? 'rgba(255,248,224,.98)' : 'rgba(255,253,248,' + (0.96 - 0.6 * t).toFixed(3) + ')'; c.fill();
+      c.strokeStyle = ink; c.lineWidth = lit ? 1.4 : 1; c.stroke();
+      /* a thread of the spiral from this slab to the next one up */
+      if (i < PMAX) { var u = proj(o.a + DTH * 0.45, rb, h), v = proj(o.a + DTH * 0.55, rb, h + G.dh); c.beginPath(); c.moveTo(u.x, u.y); c.lineTo(v.x, v.y); c.strokeStyle = 'rgba(154,107,28,' + (0.5 - 0.4 * t).toFixed(3) + ')'; c.lineWidth = 0.8; c.stroke(); }
+    }
+    var n = 0; while (n < order.length && order[n].c < 0) one(order[n++]);
+    var top = G.yb - PMAX * G.dh - G.fh - 70, bot = G.H;
+    g = c.createLinearGradient(0, top, 0, bot);
+    g.addColorStop(0, 'rgba(255,250,232,0)'); g.addColorStop(0.2, 'rgba(255,248,226,.75)'); g.addColorStop(0.85, 'rgba(244,236,214,.6)'); g.addColorStop(1, 'rgba(244,236,214,0)');
+    c.fillStyle = g; c.fillRect(G.cx - r0, top, r0 * 2, bot - top);
+    g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(154,107,28,0)'); g.addColorStop(0.25, 'rgba(154,107,28,.38)'); g.addColorStop(0.85, 'rgba(34,67,127,.3)'); g.addColorStop(1, 'rgba(34,67,127,0)');
+    c.strokeStyle = g; c.lineWidth = 1; c.beginPath(); c.moveTo(G.cx - r0, top); c.lineTo(G.cx - r0, bot); c.moveTo(G.cx + r0, top); c.lineTo(G.cx + r0, bot); c.stroke();
+    while (n < order.length) one(order[n++]);
+    /* let the scene melt into the page at its edges */
+    c.globalCompositeOperation = 'destination-in';
+    g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.1, '#000'); g.addColorStop(0.9, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.1, '#000'); g.addColorStop(0.9, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  /* rolling fog, drawn small and stretched: a few soft banks drifting across at different speeds */
+  var banks = [], sprites = {}, fogOn = false, last = 0, T = 0;
+  function sprite(rgb) {
+    if (sprites[rgb]) return sprites[rgb];
+    var s = document.createElement('canvas'); s.width = s.height = 128; var c = s.getContext('2d'), g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.5, 'rgba(' + rgb + ',.42)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128); return (sprites[rgb] = s);
+  }
+  (function () { /* fixed, so the fog is the same on every visit */
+    var seed = 20261206; function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    var tints = ['255,253,248', '206,216,228', '255,253,248', '232,212,208', '214,222,232'];
+    for (var i = 0; i < 11; i++) banks.push({ x: r(), y: 0.2 + 0.78 * Math.pow(r(), 0.7), w: 0.55 + 0.6 * r(), h: 0.13 + 0.16 * r(), v: (0.004 + 0.009 * r()) * (r() < 0.3 ? -1 : 1), a: 0.34 + 0.36 * r(), ph: r() * 6.28, rgb: tints[i % tints.length] });
+  })();
+  function fog(time) {
+    var c = fogc.getContext('2d'), W = fogc.width, H = fogc.height; c.clearRect(0, 0, W, H);
+    banks.forEach(function (b) {
+      var w = b.w * W, h = b.h * H, span = W + w, x = ((((b.x + b.v * time) % 1) + 1) % 1) * span - w, y = b.y * H - h / 2 + Math.sin(time * 0.11 + b.ph) * H * 0.012;
+      c.globalAlpha = b.a * (0.82 + 0.18 * Math.sin(time * 0.07 + b.ph * 2)); c.drawImage(sprite(b.rgb), x, y, w, h);
+    });
+    c.globalAlpha = 1;
+  }
+  function tick(now) {
+    if (!fogOn) return;
+    if (now - last > 40) { T += Math.min(0.1, (now - last) / 1000); last = now; fog(T); }
+    requestAnimationFrame(tick);
+  }
+  var visible = true;
+  function fogState() {
+    var want = on && visible && !document.hidden && !reduce.matches && !dlg.open;
+    if (want && !fogOn) { fogOn = true; last = performance.now(); requestAnimationFrame(tick); }
+    else if (!want) { fogOn = false; if (on && G) fog(T); }
+  }
+
+  /* one short question: guess first, then the page shows it */
+  function quiz(s, into, big) {
+    into.textContent = '';
+    into.appendChild(el('p', 'st-q', s.q));
+    if (answers[s.i] == null) {
+      var box = el('div', 'st-opts');
+      s.opts.forEach(function (o, k) { var b = el('button', '', o); b.type = 'button'; b.addEventListener('click', function () { answers[s.i] = k; s.l.classList.add('lit'); quiz(s, into, big); var n = into.querySelector('.st-fb'); if (n) { n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: true }); } }); box.appendChild(b); });
+      into.appendChild(box);
+    } else {
+      into.appendChild(el('p', 'st-ans', s.opts[s.right]));
+      var fb = el('p', 'st-fb'); fb.appendChild(el('b', '', answers[s.i] === s.right ? 'Yes. ' : 'Not this time. ')); fb.appendChild(document.createTextNode(s.why));
+      fb.setAttribute('role', 'status'); into.appendChild(fb);
+    }
+  }
+  function fill(cur, ask) {
+    var n = el('div', 'st-mid'); n.id = 'st-mid';
+    if (cur >= 0) {
+      var s = steps[cur];
+      n.appendChild(el('p', 'st-kick', 'Step ' + (cur + 1) + ' of ' + N + ' · ' + TURNS[Math.floor(cur / PER)]));
+      n.appendChild(el('h3', 'st-title', s.title));
+      n.appendChild(el('p', 'st-meta', s.level + (s.ch ? ' · ' + s.ch : '')));
+      var acts = el('p', 'st-acts'), look = el('button', 'st-btn', 'Look closer'), a = el('a', 'st-btn solid', 'Open the simulation');
+      look.type = 'button'; look.addEventListener('click', function () { open(cur); }); a.href = s.href;
+      acts.appendChild(a); acts.appendChild(look); n.appendChild(acts);
+    } else {
+      n.appendChild(el('p', 'st-kick', ask === 0 ? 'A guess before the first step' : 'A guess on the way to step ' + (ask + 1)));
+      var qd = el('div'); qd.style.display = 'contents'; quiz(steps[ask], qd); n.appendChild(qd);
+    }
+    mid.parentNode.replaceChild(n, mid); mid = n;
+    $('st-prev').disabled = half <= 0; $('st-next').disabled = half >= 2 * N - 1;
+  }
+  var aim = 0, aimT = -1e9; /* quick presses add up, even while the page is still scrolling to the last one */
+  function nudge(d) { var now = performance.now(), from = now - aimT < 700 ? aim : half; aim = clamp(from + d, 0, 2 * N - 1); aimT = now; go(aim / 2 - 0.5); }
+  $('st-prev').addEventListener('click', function () { nudge(-1); });
+  $('st-next').addEventListener('click', function () { nudge(1); });
+
+  /* looking closer at one step, and backing out to the stair */
+  var shown = -1;
+  function open(i) {
+    var s = steps[i]; if (!s) return; shown = i;
+    $('st-dlg-img').src = s.src; $('st-dlg-kick').textContent = 'Step ' + (i + 1) + ' of ' + N + ' · ' + TURNS[Math.floor(i / PER)];
+    $('st-dlg-h').textContent = s.title; $('st-dlg-meta').textContent = s.level + (s.ch ? ' · ' + s.ch : ''); $('st-dlg-desc').textContent = s.desc;
+    quiz(s, $('st-dlg-quiz'));
+    $('st-dlg-open').href = s.href;
+    var a = $('st-dlg-prev'), b = $('st-dlg-next');
+    a.disabled = i === 0; a.textContent = i === 0 ? '' : '‹ Step ' + i; b.disabled = i === N - 1; b.textContent = i === N - 1 ? '' : 'Step ' + (i + 2) + ' ›';
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    if (Math.abs(p - i) > 0.2) go(i, true);
+    fogState();
+  }
+  function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  $('st-dlg-back').addEventListener('click', shut);
+  $('st-dlg-prev').addEventListener('click', function () { open(shown - 1); });
+  $('st-dlg-next').addEventListener('click', function () { open(shown + 1); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+  dlg.addEventListener('close', function () { half = -2; queue(); fogState(); });
+
+  stage.addEventListener('keydown', function (e) {
+    if (e.target.closest('.st-opts')) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); $('st-next').click(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); $('st-prev').click(); }
+  });
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', function () { if (on) { layout(); queue(); fogState(); } });
+  document.addEventListener('visibilitychange', fogState);
+  if (reduce.addEventListener) reduce.addEventListener('change', fogState);
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; fogState(); }).observe(host);
+
+  window.SM_STAIR = {
+    /* show or hide the stair; lit(entry) says which steps the other filters leave lit */
+    set: function (want, lit) {
+      if (want && !built) build();
+      if (want !== on) { on = want; host.hidden = !want; if (want) { layout(); half = -2; } }
+      if (on) {
+        var count = 0; dimmed = {};
+        steps.forEach(function (s) { var keep = !lit || lit(s.entry); if (!keep) dimmed[s.i] = true; else count++; s.f.classList.toggle('dim', !keep); s.l.classList.toggle('dim', !keep); });
+        render(); fogState(); if (reduce.matches) fog(0);
+        return { lit: count, total: N };
+      }
+      fogState(); return null;
+    },
+    arrive: function () { if (on) { var y = host.getBoundingClientRect().top + window.pageYOffset - TOP; window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' }); } },
+    state: function () { return { on: on, p: p, half: half, steps: N, answers: answers }; }
+  };
+  $('st-leave').addEventListener('click', function () { if (window.SM_STAIR.leave) window.SM_STAIR.leave(); });
+})();
+</script>
+<script>
 /* Catalogue filters. Level, format and chapter are read from each entry's own data attributes,
    and the chapter buttons are built from those attributes, so the filters cannot disagree with the cards.
    Within a row the choices are alternatives; across rows they combine. Without JavaScript everything is shown. */
 (function () {
   var panel = document.getElementById('sm-filters'); if (!panel) return;
   var count = document.getElementById('sm-count'), clear = document.getElementById('sm-clear'), empty = document.getElementById('sm-empty');
-  /* two views of the same catalogue: the shelves, and the path. The filters act on whichever is showing. */
-  var path = document.getElementById('sm-path'), switcher = document.getElementById('sm-view'), view = 'shelves';
-  var all = [].slice.call(document.querySelectorAll('#tutorials [data-format]')), allGroups = [].slice.call(document.querySelectorAll('#tutorials .sm-group'));
-  var inPath = function (el) { return path.contains(el); };
-  var entries = all.filter(function (el) { return !inPath(el); }), groups = allGroups.filter(function (el) { return !inPath(el); });
-  function setView(v, quiet) {
-    view = v === 'path' ? 'path' : 'shelves'; var p = view === 'path';
-    entries = all.filter(function (el) { return inPath(el) === p; }); groups = allGroups.filter(function (el) { return inPath(el) === p; });
-    path.hidden = !p; allGroups.forEach(function (g) { if (!inPath(g)) g.hidden = p; });
-    [].forEach.call(switcher.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
-    if (!quiet && history.replaceState) history.replaceState(null, '', p ? '#path' : location.pathname + location.search);
-    apply();
-  }
-  switcher.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setView(b.getAttribute('data-view')); });
+  var entries = [].slice.call(document.querySelectorAll('#tutorials [data-format]'));
+  var groups = [].slice.call(document.querySelectorAll('#tutorials .sm-group'));
   var active = { level: {}, format: {}, chapters: {} };
   function list(el, name) { return (el.getAttribute('data-' + name) || '').split(/\s+/).filter(Boolean); }
 
@@ -890,16 +1138,23 @@
     if (name === 'level' && have[0] === 'all') return true;
     return have.some(function (v) { return active[name][v]; });
   }
+  var root = document.getElementById('walk-throughs'), stairs = window.SM_STAIR;
+  function others(el) { /* in the staircase the other format choices, the level and the chapter light or dim a step */
+    if (!matches(el, 'level') || !matches(el, 'chapters')) return false;
+    var want = Object.keys(active.format).filter(function (v) { return v !== 'walkthrough'; }); if (!want.length) return true;
+    var have = list(el, 'format'); return want.some(function (v) { return have.indexOf(v) >= 0; });
+  }
   function apply() {
-    var shown = 0, any = false;
+    var shown = 0, any = false, stair = stairs ? stairs.set(!!active.format.walkthrough, others) : null;
+    root.classList.toggle('sm-stairmode', !!stair);
     entries.forEach(function (el) { var on = matches(el, 'level') && matches(el, 'format') && matches(el, 'chapters'); el.classList.toggle('sm-off', !on); if (on) shown++; });
     groups.forEach(function (g) { g.classList.toggle('sm-off', !g.querySelector('[data-format]:not(.sm-off)')); });
     [].forEach.call(panel.querySelectorAll('[data-filter]'), function (r) {
       var name = r.getAttribute('data-filter');
       [].forEach.call(r.querySelectorAll('button'), function (b) { var on = !!active[name][b.getAttribute('data-value')]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) any = true; });
     });
-    count.textContent = any ? 'Showing ' + shown + ' of ' + entries.length : entries.length + ' entries';
-    clear.hidden = !any; empty.hidden = shown > 0;
+    count.textContent = stair ? (stair.lit < stair.total ? stair.lit + ' of ' + stair.total + ' steps lit' : 'The staircase: ' + stair.total + ' steps, simplest first') : any ? 'Showing ' + shown + ' of ' + entries.length : entries.length + ' entries';
+    clear.hidden = !any; empty.hidden = shown > 0 || !!stair;
   }
   function reset() { active = { level: {}, format: {}, chapters: {} }; apply(); }
 
@@ -909,20 +1164,19 @@
     var name = b.closest('[data-filter]').getAttribute('data-filter'), v = b.getAttribute('data-value');
     if (active[name][v]) delete active[name][v]; else active[name][v] = true;
     apply();
+    if (stairs && name === 'format' && v === 'walkthrough' && active.format.walkthrough) stairs.arrive();
   });
   /* a link to a shelf that the filters have hidden clears them first, so the link always arrives */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t || !t.classList.contains('sm-group')) return;
-    /* a link to a shelf while the path is showing (or the other way round) changes the view first */
-    if (inPath(t) !== (view === 'path')) setView(inPath(t) ? 'path' : 'shelves', true);
-    if (t.classList.contains('sm-off')) reset();
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && (t.classList.contains('sm-off') || (active.format.walkthrough && t.closest('.sm-shelf')))) reset();
   });
   /* the home page links to #walk-throughs: arrive with that format already chosen */
   if (location.hash === '#walk-throughs') active.format.walkthrough = true;
-  panel.hidden = false; switcher.hidden = false;
-  setView(/^#(path|stage-\d+)$/.test(location.hash) ? 'path' : 'shelves', true);
-  if (/^#stage-\d+$/.test(location.hash)) { var st = document.getElementById(location.hash.slice(1)); if (st) st.scrollIntoView(); }
+  if (stairs) stairs.leave = function () { delete active.format.walkthrough; apply(); panel.scrollIntoView({ block: 'start' }); };
+  panel.hidden = false;
+  apply();
 })();
 </script>
 
