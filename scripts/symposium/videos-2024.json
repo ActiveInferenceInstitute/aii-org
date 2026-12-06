@@ -1,0 +1,372 @@
+{
+ "year": 2024,
+ "edition": "4th Applied Active Inference Symposium",
+ "dates": "13 to 15 November 2024",
+ "playlist": "PLNm0u2n1IwdpENtnBVYd3qpDyVuV9ePfw",
+ "source": {
+  "label": "Book of abstracts",
+  "doi": "10.5281/zenodo.14106553"
+ },
+ "lead": "The 28 contributions in the book of abstracts, matched to their recordings in the Symposium playlist, followed by six further recordings from the playlist that the book does not list. The Symposium was also streamed in two full parts.",
+ "streams": [
+  {
+   "day": 1,
+   "label": "Part 1",
+   "when": "Wednesday 13 November",
+   "video": "cIBIecj7UZE"
+  },
+  {
+   "day": 2,
+   "label": "Part 2",
+   "when": "Thursday 14 November",
+   "video": "nCZZBuk_wmU"
+  }
+ ],
+ "items": [
+  {
+   "title": "Resilience from an active inference perspective",
+   "presenter": "Alex Kiefer",
+   "kind": "Talk",
+   "videos": [
+    "bPJMnFeaoOc"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Temporal Depth in a Coherent Self and in Depersonalization: Theoretical Model",
+   "presenter": "Alexey Tolchinsky",
+   "kind": "Talk",
+   "videos": [
+    "LI_ZIXys1xU"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Active Inference as a Framework for Social Science Agent-Based Modeling",
+   "presenter": "Andrew Pashea",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Bridging Biology and AI: Active Inference for Biologically Plausible Decision-Making Models",
+   "presenter": "Aswin Paul",
+   "kind": "Talk",
+   "videos": [
+    "OCCIDeeKOMA"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Towards Autonomous Urban Digital Twins",
+   "presenter": "Bert Berkers",
+   "kind": "Talk",
+   "videos": [
+    "UYD8CR_Xorg"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Purposefully Nonstandard Cybernetics: an alternative to purpose-driven control",
+   "presenter": "Bradly Alicea",
+   "kind": "Talk",
+   "videos": [
+    "C1Uqxg7mDCo"
+   ],
+   "slots": []
+  },
+  {
+   "title": "The Potential Impact of Decentralized AI through Active Inference and Spatial Web Technologies",
+   "presenter": "Denise Holt",
+   "kind": "Talk",
+   "videos": [
+    "_gjGH0Y_Cgo"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Accounting for Multi-scalar and Conscious Psychobiological Phenomena via Quantum Entanglement and Superposition in the Active Inference Paradigm",
+   "presenter": "Devin Bae",
+   "kind": "Talk",
+   "videos": [
+    "_D3uUU1N0bw"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Placebo, nocebo and contextual effects: the missed link in clinical practice",
+   "presenter": "Giacomo Rossettini",
+   "kind": "Talk",
+   "videos": [
+    "G_Jksni5o8I"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Dysfunctional Markov Blankets: From Stuck States to Adaptive Perturbations",
+   "presenter": "Ines Hipolito",
+   "kind": "Talk",
+   "videos": [
+    "0A36OXIDLhQ"
+   ],
+   "slots": []
+  },
+  {
+   "title": "An experiment in artificial agency",
+   "presenter": "Jean-François Cloutier",
+   "kind": "Talk",
+   "videos": [
+    "7FuojyQMabw"
+   ],
+   "slots": []
+  },
+  {
+   "title": "CogNarr Ecosystem: Facilitating Group Cognition at Scale",
+   "presenter": "John Boik",
+   "kind": "Talk",
+   "videos": [
+    "olybbchPgEY"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Active Inference Biofirm with Ethical Governance",
+   "presenter": "John H. Clippinger",
+   "kind": "Talk",
+   "videos": [
+    "q5ZKdxc2tZI",
+    "E3xAZAs7YeA"
+   ],
+   "slots": []
+  },
+  {
+   "title": "From pixels to planning: scale-free active inference",
+   "presenter": "Karl Friston",
+   "kind": "Keynote",
+   "videos": [
+    "fbz2VUi-MOo"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Danceability as an Approximate Measure of Groove: Collective Synchrony Through Music",
+   "presenter": "Leonardo Muller-Rodriguez",
+   "kind": "Talk",
+   "videos": [
+    "-39CESDAfLM"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Active Inference and Sustainability",
+   "presenter": "Mahault Albarracin",
+   "kind": "Talk",
+   "videos": [
+    "8X9K_gZWhqs"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Real-Time Active Inference for Adaptive Robotic Control",
+   "presenter": "Matthew Brown",
+   "kind": "Talk",
+   "videos": [
+    "P3h51-J4g8M"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Brain in the Dark: Design Principles for Neuromimetic Inference under the Free Energy Principle",
+   "presenter": "Mehran Hossein Zadeh Bazargani",
+   "kind": "Talk",
+   "videos": [
+    "1ZJBJGzOn0g"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Co-inferencing Organizational Symbiosis",
+   "presenter": "Michael Lennon",
+   "kind": "Talk",
+   "videos": [
+    "jnavry7c11A"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Free-Energy-based Risk Metrics: Gatekeeping multi-agent study",
+   "presenter": "Michael Walters & Rafael Kaufmann",
+   "kind": "Talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Cognitive Bifurcations and Mathematical Explorations",
+   "presenter": "Octopus",
+   "kind": "Talk",
+   "videos": [
+    "p77yZJ0Bf38"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Active Inference and Reinforcement Learning: A Unified Inference under Partial Observability",
+   "presenter": "Parvin Malekzadeh",
+   "kind": "Talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Introducing ActiveInference.jl, a julia package for simulating active inference models and fitting them to data",
+   "presenter": "Peter Thestrup Waade",
+   "kind": "Talk",
+   "videos": [
+    "MRTULbP1ZKs"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Descent Conditions on Hyperphantasia: a New Model of Self-Information",
+   "presenter": "Shanna Dobson",
+   "kind": "Talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Active ignorance (or: the negintelligible): avoiding epistemic pitfalls in the image of Active Inference",
+   "presenter": "Sonia de Jager",
+   "kind": "Talk",
+   "videos": [
+    "EkYlOX-f9sk"
+   ],
+   "slots": []
+  },
+  {
+   "title": "Neurodesk: Reproducible Neuroimaging for Everyone",
+   "presenter": "Steffen Bollman",
+   "kind": "Talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Dynamic Prior Preference Learning for Scalable, Robust Deep Active Inference",
+   "presenter": "Viet Dung Nguyen",
+   "kind": "Talk",
+   "videos": [
+    "KR9KCKQ-KJo"
+   ],
+   "slots": []
+  },
+  {
+   "title": "An Introduction to NGC-Learn: A Computational Neuroscience Library",
+   "presenter": "William Gebhardt",
+   "kind": "Talk",
+   "videos": [
+    "ynekj8F4zeY"
+   ],
+   "slots": []
+  },
+  {
+   "title": "First Day: Symposium Roundtable Discussion",
+   "presenter": "Karl Friston & Alexander Ororbia",
+   "kind": "Roundtable",
+   "videos": [
+    "WxTOeCnQNmY"
+   ],
+   "slots": [],
+   "book": false
+  },
+  {
+   "title": "RxInfer.jl updates and development",
+   "presenter": "Dmitry Bagaev",
+   "kind": "Talk",
+   "videos": [
+    "geITY8aJJEA"
+   ],
+   "slots": [],
+   "book": false
+  },
+  {
+   "title": "Open Strategies Interest Group",
+   "presenter": "Steffen Bollman & Bradly Alicea",
+   "kind": "Session",
+   "videos": [
+    "gEmvzUQjQVI"
+   ],
+   "slots": [],
+   "book": false
+  },
+  {
+   "title": "An Overview of Open Source and Open Science",
+   "presenter": "Bradly Alicea",
+   "kind": "Talk",
+   "videos": [
+    "FlZa_odQymU"
+   ],
+   "slots": [],
+   "book": false
+  },
+  {
+   "title": "Research Fellow Update",
+   "presenter": "Anna Pereira",
+   "kind": "Talk",
+   "videos": [
+    "TsQQX3ZdEmA"
+   ],
+   "slots": [],
+   "book": false
+  },
+  {
+   "title": "Humanity’s Story: A Search for Moral Clarity",
+   "presenter": "Shagor Rahman",
+   "kind": "Talk",
+   "videos": [
+    "9v22c92LWHQ"
+   ],
+   "slots": [],
+   "book": false
+  }
+ ],
+ "video_titles": {
+  "fbz2VUi-MOo": "Livestream 058.2: \"From pixels to planning: scale free active inference\"",
+  "bPJMnFeaoOc": "Alex Kiefer: “Resilience from an active inference perspective“",
+  "q5ZKdxc2tZI": "John H Clippinger “Workshop part 1: Introduction to Applying Active Inference“",
+  "jnavry7c11A": "Michael Lennon : “Co-inferencing Organizational Symbiosis“",
+  "_gjGH0Y_Cgo": "Denise Holt: “The Potential Impact of Decentralized AI through Active Inference and Spatial Web“",
+  "ynekj8F4zeY": "William Gebhardt: “An Introduction to NGC-Learn: A Computational Neuroscience Library“",
+  "olybbchPgEY": "John Boik: “CogNarr Ecosystem: Facilitating Group Cognition at Scale“",
+  "geITY8aJJEA": "Dmitry Bagaev: “RxInfer.jl updates and development“",
+  "gEmvzUQjQVI": "Steffen Bollman & Bradly Alicea: “Open Strategies Interest Group“",
+  "p77yZJ0Bf38": "Octopus: “Cognitive Bifurcations and Mathematical Explorations“",
+  "LI_ZIXys1xU": "A convergence of TAME (Levin 2022) and Active Inference FEP perspectives on dissociative experiences",
+  "TsQQX3ZdEmA": "Anna Pereira: “Research Fellow Update“",
+  "FlZa_odQymU": "Bradly Alicea: “An Overview of Open Source and Open Science“",
+  "OCCIDeeKOMA": "Bridging Biology and Al Active Inference for Biologically Plausible Decision Making Models",
+  "KR9KCKQ-KJo": "Viet Dung Nguyen \"Dynamic Prior Preference Learning for Scalable, Robust Deep Active Inference\"",
+  "WxTOeCnQNmY": "Karl Friston & Alexander Ororbia: “First Day ~ Symposium Roundtable Discussion“",
+  "MRTULbP1ZKs": "Introducing Activelnference jl, a julia package for simulating active inference models and fitting t",
+  "_D3uUU1N0bw": "\"Accounting for Multi scalar and Conscious Psychobiological Phenomena via Quantum Entanglement\"",
+  "G_Jksni5o8I": "Giacomo Rossettini: “Placebo, nocebo and contextual effects: the missed link in clinical practice“",
+  "P3h51-J4g8M": "Matthew Brown: “Real-Time Active Inference for Adaptive Robotic Control“",
+  "8X9K_gZWhqs": "Mahault Albarracin: “Sustainability Under Active Inference“",
+  "7FuojyQMabw": "Jean-François Cloutier: “An experiment in artificial agency“",
+  "EkYlOX-f9sk": "\"Bridging Cognitive Processing and Social Dynamics New perspectives on Power and Active Ignorance\"",
+  "-39CESDAfLM": "\"Danceability as an Approximate Measure of Groove Collective Synchrony Through Music\"",
+  "0A36OXIDLhQ": "Ines Hipolito: “Dysfunctional Markov Blankets: From Stuck States to Adaptive Perturbations“",
+  "9v22c92LWHQ": "Shagor Rahman: “Humanity’s Story: A Search for Moral Clarity“",
+  "C1Uqxg7mDCo": "Purposefully Nonstandard Cybernetics an alternative to purpose driven control",
+  "1ZJBJGzOn0g": "MLDawn \"Brain in the Dark Design Principles for Neuromimetic Inference under Free Energy Principle\"",
+  "E3xAZAs7YeA": "John H Clippinger & Andrew Pashea: “BioFirm Workshop part 2\"",
+  "UYD8CR_Xorg": "Bert Berkers: \"Towards Autonomous Urban Digital Twins\"",
+  "cIBIecj7UZE": "4th Applied Active Inference Symposium (Part 1, Nov 13, 2024) ~ Full Upload",
+  "nCZZBuk_wmU": "4th Applied Active Inference Symposium (Part 2, Nov 14, 2024) ~ Full Upload"
+ }
+}

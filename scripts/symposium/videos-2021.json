@@ -1,0 +1,33 @@
+{
+ "year": 2021,
+ "edition": "1st Applied Active Inference Symposium",
+ "dates": "21 June 2021",
+ "playlist": null,
+ "source": {
+  "label": "Transcript",
+  "doi": "10.5281/zenodo.5797072"
+ },
+ "lead": "The first Symposium, with Karl Friston, in three parts: education, communication and tools. A transcript is on Zenodo.",
+ "streams": [
+  {
+   "day": 1,
+   "label": "Part 1",
+   "when": "Education",
+   "video": "INRaCBikpso"
+  },
+  {
+   "day": 2,
+   "label": "Part 2",
+   "when": "Communication",
+   "video": "X2GwqUVLlcs"
+  },
+  {
+   "day": 3,
+   "label": "Part 3",
+   "when": "Tools",
+   "video": "hW9IiOujS1E"
+  }
+ ],
+ "items": [],
+ "video_titles": {}
+}
