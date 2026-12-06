@@ -4,8 +4,11 @@
  "theme": "Enacting Ecosystems of Shared Intelligence",
  "dates": "2023",
  "playlist": "PLNm0u2n1IwdqlKoFes0LEWfMpggEoT2D8",
- "source": null,
- "lead": "“Enacting Ecosystems of Shared Intelligence”. No programme was deposited on Zenodo for this year; the two sessions are as published in the Symposium playlist.",
+ "source": {
+  "label": "Session descriptions",
+  "url": "https://www.youtube.com/watch?v=rIemcswLfGg"
+ },
+ "lead": "“Enacting Ecosystems of Shared Intelligence”. No programme was deposited on Zenodo for this year; the presenters and their start times are as listed in the two sessions’ YouTube descriptions, which name the presenters but not their talks.",
  "streams": [
   {
    "day": 1,
@@ -20,7 +23,212 @@
    "video": "PVeyvHSAwmk"
   }
  ],
- "items": [],
+ "items": [
+  {
+   "title": "André Bastos",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 0
+    }
+   ]
+  },
+  {
+   "title": "Keith Duggar",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 2659
+    }
+   ]
+  },
+  {
+   "title": "Sanjeev Namjoshi",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 3834
+    }
+   ]
+  },
+  {
+   "title": "Inês Hipólito",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 5015
+    }
+   ]
+  },
+  {
+   "title": "Aswin Paul",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 7085
+    }
+   ]
+  },
+  {
+   "title": "Takuya Isomura",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 11970
+    }
+   ]
+  },
+  {
+   "title": "Shanna Dobson",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 14215
+    }
+   ]
+  },
+  {
+   "title": "Nynke Boiten",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 16105
+    }
+   ]
+  },
+  {
+   "title": "Jean-François Cloutier",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 0
+    }
+   ]
+  },
+  {
+   "title": "Conor Heins",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 3685
+    }
+   ]
+  },
+  {
+   "title": "Bert de Vries, Dmitry Bagaev & Bart van Erp",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 5484
+    }
+   ]
+  },
+  {
+   "title": "Active Inference Institute",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 8389
+    }
+   ]
+  },
+  {
+   "title": "Rafael Kaufmann",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 10880
+    }
+   ]
+  },
+  {
+   "title": "Avel Guénin-Carlut",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 12670
+    }
+   ]
+  },
+  {
+   "title": "Pablo Fernandez-Maquieira",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 14440
+    }
+   ]
+  },
+  {
+   "title": "Mahault Albarracin",
+   "presenter": "",
+   "kind": "Presentation",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 16200
+    }
+   ]
+  },
+  {
+   "title": "Roundtable",
+   "presenter": "",
+   "kind": "Roundtable",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 18150
+    }
+   ]
+  }
+ ],
  "video_titles": {
   "PVeyvHSAwmk": "3rd Applied Active Inference Symposium ~ \"Enacting Ecosystems of Shared Intelligence\" ~ 2nd session",
   "rIemcswLfGg": "3rd Applied Active Inference Symposium ~ \"Enacting Ecosystems of Shared Intelligence\" ~ 1st session"
