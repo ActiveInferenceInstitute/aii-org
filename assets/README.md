@@ -20,6 +20,30 @@ Used on `pages/simulations.html`.
 | `sim-blankets.png` | Hierarchical Markov Blankets | Advanced |
 | `sim-dopamine.png` | The Dopamine Dial | Advanced |
 
+### Page-header collages
+Every dark page header carries its own torn-paper collage of the Institute's streams, symposia, textbook groups and simulations, masked away from the text. Each is one baked image (2400×960, plus a 1200×480 `-sm` version for phones), already darkened, so the CSS only positions and masks it.
+
+| File | Page | Leading pieces |
+|------|------|----------------|
+| `collage/aii-collage.webp` | Research (and any header without `data-collage`) | Markov blanket partition, POMDP, free-energy equations, cochlea |
+| `collage/simulations.webp` | Simulations | textbook generative-process figure, Gaussian belief update; woodlice, harvester ants, starlings |
+| `collage/education.webp` | Education | BookStream pages, hand-written derivations, predictive coding |
+| `collage/history.webp` | History (shown at 45% strength) | 2020–21 streams, Symposium 2021, "nature of things" |
+| `collage/tools.webp` | Tools | ActiveInference.jl, PPLs in Julia, factor graph, free-energy landscape |
+| `collage/bod.webp` | Board of Directors | homeostat model, Markov blanket, ontology project |
+| `collage/sab.webp` | Scientific Advisory Board | hierarchy slide, transformer scaling, predictive coding |
+| `collage/vision.webp` | Vision, Mission & Goals | "nature of things", POMDP, starlings |
+| `collage/home.webp` | Home (both edges, centre kept clear) | a mix of all of the above |
+
+Pages choose their collage with `data-collage="…"` on `.aii-pagehero` (rules in `site.css`); the home page's rule is in `index.html`.
+
+Sources, all the Institute's own or drawn for the collages:
+- Stills YouTube publishes for the Institute's videos (`i.ytimg.com/vi/{id}/maxres1–3.jpg`), from about 40 videos across 2020–2026, weighted towards the most viewed. Frames showing people are reduced to a coarse halftone so no one is recognisable at reading distance; slide crops are trimmed to exclude presenters' video tiles.
+- Screenshots of this site's simulations.
+- Drawn for the collages, not copied from any publication: a POMDP generative model, variational and expected free energy, a Markov blanket partition, Gaussian belief updating, a predictive-coding hierarchy, a likelihood matrix, Dirichlet learning and policy selection, a free-energy landscape, and a reading-notes card. Labels name real series (Livestream, ModelStream, GuestStream, MorphStream, BookStream, Textbook Group cohorts, Fundamentals sessions, Symposium years).
+
+To change a collage, rebuild the image rather than layering more CSS.
+
 ### Other Assets
 | File | Description |
 |------|-------------|
