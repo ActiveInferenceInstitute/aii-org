@@ -47,6 +47,7 @@
             <div class="mega-menu-col">
               <h4>Our Work</h4>
               <ul>
+                <li><a href="${basePath}pages/research.html#past" role="menuitem">Past Projects<span class="menu-desc">Completed research programmes</span></a></li>
                 <li><a href="${basePath}pages/research.html#current" role="menuitem">Current Projects<span class="menu-desc">Ongoing research and initiatives</span></a></li>
                 <li><a href="${basePath}pages/research.html#future" role="menuitem">Future Aspirations<span class="menu-desc">Where we are headed</span></a></li>
                 <li><a href="https://activeinference.institute/working-groups/" target="_blank" rel="noopener" role="menuitem">Working Groups<span class="menu-desc">Field and domain working groups</span></a></li>
@@ -107,6 +108,7 @@
       <a href="${basePath}pages/sab.html">Scientific Advisory Board</a>
       <a href="${basePath}pages/bod.html">Board of Directors</a>
       <div class="mobile-subnav-label">Our Work</div>
+      <a href="${basePath}pages/research.html#past">Past Projects</a>
       <a href="${basePath}pages/research.html#current">Current Projects</a>
       <a href="${basePath}pages/research.html#future">Future Aspirations</a>
       <a href="https://activeinference.institute/working-groups/" target="_blank">Working Groups</a>
