@@ -58,6 +58,8 @@
     .hp-hero{background:#0a0a0a;color:#faf9f8;position:relative;overflow:hidden;isolation:isolate;text-align:center;padding-top:72px}
     .hp-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 38%,rgba(180,70,45,.10) 0%,rgba(10,10,10,0) 68%)}
     #bench{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+    .hp-hero::after{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background:url("assets/collage/home.webp") center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 17%,transparent 33%,transparent 67%,rgba(0,0,0,.55) 83%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 17%,transparent 33%,transparent 67%,rgba(0,0,0,.55) 83%,#000 100%)}
+    @media (max-width:760px){.hp-hero::after{background-image:url("assets/collage/home-sm.webp");background-position:center bottom;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 62%,#000 100%);mask-image:linear-gradient(180deg,transparent 62%,#000 100%)}}
     .hp-hero-in{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(48px,6vw,84px)}
     .hp-lock{height:clamp(190px,21vw,230px);max-width:760px;margin:0 auto;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
     .hp-hero h1{font:400 clamp(26px,3.3vw,40px)/1.24 var(--serif);letter-spacing:-.008em;margin:clamp(10px,1.6vw,20px) auto 16px;max-width:26ch;color:#faf9f8}

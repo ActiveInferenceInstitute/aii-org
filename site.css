@@ -369,6 +369,32 @@ main:focus { outline: none; }
 .aii-pagehero { background: var(--ink); color: #faf9f8; padding: calc(72px + clamp(44px, 7vw, 88px)) 0 clamp(44px, 7vw, 80px); position: relative; }
 .aii-pagehero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, rgba(180,70,45,.12) 0%, rgba(10,10,10,0) 65%); pointer-events: none; }
 .aii-pagehero > * { position: relative; }
+/* Collage of five years of streams, symposia and simulations, torn and pasted; kept away from the text */
+.aii-pagehero { isolation: isolate; overflow: hidden; }
+.aii-pagehero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("assets/collage/aii-collage.webp") right center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 34%, rgba(0,0,0,.3) 52%, rgba(0,0,0,.85) 74%, #000 90%);
+          mask-image: linear-gradient(90deg, transparent 34%, rgba(0,0,0,.3) 52%, rgba(0,0,0,.85) 74%, #000 90%); }
+/* Each page shows its own collage; Research and any unnamed header use aii-collage */
+.aii-pagehero[data-collage="simulations"]::after { background-image: url("assets/collage/simulations.webp"); }
+.aii-pagehero[data-collage="education"]::after { background-image: url("assets/collage/education.webp"); }
+.aii-pagehero[data-collage="history"]::after { background-image: url("assets/collage/history.webp"); }
+.aii-pagehero[data-collage="tools"]::after { background-image: url("assets/collage/tools.webp"); }
+.aii-pagehero[data-collage="bod"]::after { background-image: url("assets/collage/bod.webp"); }
+.aii-pagehero[data-collage="sab"]::after { background-image: url("assets/collage/sab.webp"); }
+.aii-pagehero[data-collage="vision"]::after { background-image: url("assets/collage/vision.webp"); }
+@media (max-width: 760px) {
+  .aii-pagehero::after { background-image: url("assets/collage/aii-collage-sm.webp"); background-position: 78% bottom; opacity: .55;
+    -webkit-mask-image: linear-gradient(180deg, transparent 48%, #000 100%); mask-image: linear-gradient(180deg, transparent 48%, #000 100%); }
+
+  .aii-pagehero[data-collage="simulations"]::after { background-image: url("assets/collage/simulations-sm.webp"); }
+  .aii-pagehero[data-collage="education"]::after { background-image: url("assets/collage/education-sm.webp"); }
+  .aii-pagehero[data-collage="history"]::after { background-image: url("assets/collage/history-sm.webp"); }
+  .aii-pagehero[data-collage="tools"]::after { background-image: url("assets/collage/tools-sm.webp"); }
+  .aii-pagehero[data-collage="bod"]::after { background-image: url("assets/collage/bod-sm.webp"); }
+  .aii-pagehero[data-collage="sab"]::after { background-image: url("assets/collage/sab-sm.webp"); }
+  .aii-pagehero[data-collage="vision"]::after { background-image: url("assets/collage/vision-sm.webp"); }
+}
 .aii-pagehero .aii-eyebrow { color: #f0946f; }
 .aii-pagehero h1 { font: 400 clamp(36px, 5.4vw, 64px)/1.06 var(--serif); letter-spacing: -.015em; color: #faf9f8; max-width: 18ch; }
 .aii-pagehero p { font: 400 clamp(18px, 1.8vw, 21px)/1.6 var(--serif); color: rgba(250,249,248,.74); max-width: 38em; margin-top: 18px; }
