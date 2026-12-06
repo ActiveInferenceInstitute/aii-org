@@ -25,6 +25,7 @@ canvas = None
 # 'slide' = slightly desaturated and warmed, 'vivid' = nearly as captured, 'paper' = as drawn.
 # Slide crops are trimmed to leave out presenters' video tiles; keep it that way when changing a box.
 F = {
+    'friston2025'   : ('yt/VTivWre-8Kk/maxres1.jpg', (0, 150, 1270, 515), 'photo'),
     'grid2021'      : ('yt/szCSh8pVEa4/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'grid2020'      : ('yt/y4tljwMAWho/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'trio2024'      : ('yt/WxTOeCnQNmY/maxres2.jpg', (250, 0, 1200, 560), 'photo'),
@@ -222,6 +223,11 @@ def build(spec):
         lay=piece(im,torn=torn,amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=i+spec.get('seed',7)*31)
         x,y,ww,hh=place2(lay,cx,cy,rot)
         if i%3==0: place2(tape(seed=i),x+ww*rng.uniform(.25,.75),y+30,rot+rng.uniform(-12,12),shadow=False)
+    for k,(n,cx,cy,w,rot) in enumerate(spec.get('extras',[])):  # pieces added on top of the skeleton
+        kind=None
+        if ':' in n: n,kind=n.split(':')
+        lay=piece(frag(n,w,kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=900+k)
+        x,y,ww,hh=place2(lay,cx,cy,rot); place2(tape(seed=900+k),x+ww*.5,y+28,rot+6,shadow=False)
     for j,(txt,cx,cy,r) in enumerate(spec.get('labels',[])): place2(label(txt,j+60),cx,cy,r)
     g=Image.new('RGBA',(CW,CH),(0,0,0,0)); d=ImageDraw.Draw(g)
     for _ in range(9):
