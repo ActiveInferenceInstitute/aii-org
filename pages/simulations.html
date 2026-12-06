@@ -139,7 +139,7 @@
     .st-fog{z-index:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
     .st-head{position:absolute;z-index:800;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 24px;padding:22px 2px 0}
     .st-kick{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--st-gold)}
-    .st-sub{margin-top:6px;max-width:27em;font:italic 400 16.5px/1.5 var(--serif);color:var(--soft)}
+    .st-sub{margin-top:6px;max-width:46em;font:italic 400 16.5px/1.5 var(--serif);color:var(--soft)}
     .st-leave{flex:none;font:500 14.5px/1.2 var(--sans);min-height:44px;padding:0 2px;background:none;border:0;border-radius:0;color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
     .st-leave:hover{color:var(--ink)}
     /* a picture on the stair: placed by the script, enlarged on hover or focus */
@@ -148,20 +148,20 @@
     .st-f:focus-visible,.st-l:focus-visible{outline:0}
     .st-bob{display:block;animation:st-bob 7s ease-in-out infinite;animation-delay:var(--d)}
     @keyframes st-bob{0%,100%{transform:translateY(-2.5px)}50%{transform:translateY(2.5px)}}
-    .st-pic{position:relative;display:block;padding:4px;background:var(--st-paper);border:1px solid var(--st-hair);box-shadow:0 14px 26px -16px rgba(20,32,42,.5);transform:perspective(700px) rotateY(var(--ry)) scale(var(--s));transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .28s}
+    .st-pic{position:relative;display:block;padding:3px;background:var(--st-paper);border:3px solid #b08a4a;outline:1px solid rgba(74,52,14,.55);box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 16px 26px -14px rgba(10,18,40,.7);transform-origin:50% -30%;transform:perspective(700px) rotateY(var(--ry)) rotate(var(--sw,0deg)) scale(var(--s));transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .3s}
     .st-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
-    .st-pic::after{content:"";position:absolute;inset:0;background:var(--st-wash);opacity:var(--fog);transition:opacity .28s;pointer-events:none}
-    .st-n{position:absolute;z-index:1;left:-1px;bottom:-1px;min-width:26px;padding:3px 6px 2px;background:var(--st-paper);border:1px solid var(--st-hair);font:italic 400 15px/1.1 var(--serif);color:var(--st-blue);text-align:center}
-    .st-cap{position:absolute;z-index:1;left:-1px;right:-1px;top:100%;padding:5px 8px 6px;background:var(--st-paper);border:1px solid var(--st-gold);border-top:0;font:italic 400 12.5px/1.3 var(--serif);color:var(--st-ink);text-align:left;opacity:0;transition:opacity .2s;pointer-events:none}
-    .st-f.cur .st-pic{border-color:var(--st-gold);box-shadow:0 0 0 1px var(--st-gold),0 18px 30px -16px rgba(20,32,42,.55)}
-    .st-f.cur .st-n{border-color:var(--st-gold);color:var(--st-gold)}
-    .st-f:focus-visible .st-pic{transform:scale(1.3);border-color:var(--st-gold);box-shadow:0 0 0 2px var(--accent),0 22px 40px -18px rgba(20,32,42,.6)}
+    .st-pic::after{content:"";position:absolute;inset:-3px;background:#c9d2e2;opacity:var(--fog);transition:opacity .28s;pointer-events:none}
+    .st-n{position:absolute;z-index:1;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;min-width:24px;padding:2px 6px 1px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 13.5px/1.15 var(--serif);color:var(--st-blue);text-align:center}
+    .st-cap{position:absolute;z-index:2;left:-4px;right:-4px;top:100%;margin-top:5px;padding:5px 8px 6px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 11.5px/1.3 var(--serif);color:var(--st-ink);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+    .st-f.cur .st-pic{border-color:#c9a04e;box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 0 26px 2px rgba(255,224,150,.55),0 18px 30px -14px rgba(10,18,40,.75)}
+    .st-f.cur .st-n{background:#fff6dc;color:var(--st-gold)}
+    .st-f:focus-visible .st-pic{transform-origin:50% 50%;transform:scale(1.55);border-color:var(--st-gold);box-shadow:0 0 0 2px var(--accent),0 22px 40px -18px rgba(20,32,42,.6)}
     .st-f:focus-visible .st-pic::after{opacity:0}
     .st-f:focus-visible .st-cap{opacity:1}
     .st-f:focus-visible,.st-l:focus-visible{z-index:900!important}
     @media (hover:hover){
       .st-f:hover{z-index:900!important}
-      .st-f:hover .st-pic{transform:scale(1.3);border-color:var(--st-gold);box-shadow:0 22px 40px -18px rgba(20,32,42,.6)}
+      .st-f:hover .st-pic{transform-origin:50% 50%;transform:scale(1.55);border-color:var(--st-gold);box-shadow:0 22px 40px -18px rgba(20,32,42,.6)}
       .st-f:hover .st-pic::after{opacity:0}
       .st-f:hover .st-cap{opacity:1}
       .st-l:hover i{transform:rotate(45deg) scale(1.35)}
@@ -170,7 +170,7 @@
     .st-f.dim .st-n{color:var(--soft)}
     /* a lantern between two pictures: one short question */
     .st-l{width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center}
-    .st-l i{display:block;width:11px;height:11px;border:1px solid var(--st-gold);background:var(--st-paper);transform:rotate(45deg);transition:transform .2s,background .2s,box-shadow .2s}
+    .st-l i{display:block;width:10px;height:10px;border:1px solid #e0bd62;background:rgba(255,253,248,.9);box-shadow:0 0 10px 1px rgba(255,226,160,.55);transform:rotate(45deg);transition:transform .2s,background .2s,box-shadow .2s}
     .st-l.lit i{background:var(--st-leaf)}
     .st-l.cur i{box-shadow:0 0 0 3px rgba(224,189,98,.35),0 0 14px 2px rgba(224,189,98,.7);transform:rotate(45deg) scale(1.35)}
     .st-l:focus-visible i{box-shadow:0 0 0 2px var(--accent)}
@@ -204,8 +204,10 @@
     /* looking closer */
     .st-dlg{width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--st-gold);border-radius:0;background:#fffdf8;color:var(--text);overflow:auto;box-shadow:0 40px 80px -40px rgba(20,32,42,.55)}
     .st-dlg::backdrop{background:rgba(244,238,224,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-    .st-dlg[open]{animation:st-open .3s cubic-bezier(.2,.7,.2,1) both}
-    @keyframes st-open{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+    .st-dlg.go{animation:st-open .42s cubic-bezier(.16,.8,.24,1) both}
+    .st-dlg.go::backdrop{animation:st-veil .42s ease both}
+    @keyframes st-open{from{opacity:0;transform:scale(.18)}55%{opacity:1}to{opacity:1;transform:none}}
+    @keyframes st-veil{from{opacity:0}to{opacity:1}}
     .st-dlg-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
     .st-dlg-pic{padding:14px 14px 18px;background:#f8f3e4;border-right:1px solid #d9cfae;display:flex;flex-direction:column;gap:14px}
     .st-dlg-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:1px solid #d9cfae}
@@ -238,9 +240,9 @@
       .st-sub{font-size:15px}
       .st-sub span{display:none}
       .st-strip{border-left:0;border-right:0}
-            .st-n{font-size:14px;min-width:22px;padding:2px 4px 1px}
+            .st-n{font-size:12px;min-width:20px;padding:1px 4px 0;margin-top:4px}
     }
-    @media (prefers-reduced-motion:reduce){.st-bob,.st-mid,.st-dlg[open]{animation:none} .st-pic,.st-pic::after,.st-cap,.st-l i,.st-btn,.st-nav,.st-opts button{transition:none}}
+    @media (prefers-reduced-motion:reduce){.st-bob,.st-mid,.st-dlg.go,.st-dlg.go::backdrop{animation:none} .st-pic,.st-pic::after,.st-cap,.st-l i,.st-btn,.st-nav,.st-opts button{transition:none}}
   </style>
 </head>
 <body>
@@ -880,7 +882,7 @@
       var l = el('button', 'st-l'); l.type = 'button'; l.appendChild(el('i'));
       l.setAttribute('aria-label', 'A question on the way to step ' + (s.i + 1));
       f.addEventListener('click', function () { open(s.i); });
-      f.addEventListener('focus', function () { if (f.matches(':focus-visible') && Math.abs(p - s.i) > 0.3) go(s.i, true); });
+      f.addEventListener('focus', function () { if (f.matches(':focus-visible') && Math.abs(raw - s.i) > 0.3) go(s.i, true); });
       l.addEventListener('click', function () { go(s.i - 0.5); });
       stage.insertBefore(l, fogc); stage.insertBefore(f, fogc);
       s.f = f; s.l = l; steps.push(s);
@@ -896,9 +898,9 @@
     var W = stage.clientWidth, H = stage.clientHeight, side = strip.offsetTop > 0 && strip.offsetHeight < H * 0.9 && getComputedStyle(strip).right !== 'auto' && W >= 899 - 0 && strip.offsetLeft > W / 2;
     var room = side ? W - strip.offsetWidth - 28 : W, phone = W < 620;
     var y0 = head.offsetHeight + (phone ? 10 : 18), y1 = side ? H - 30 : H - strip.offsetHeight - 20;
-    var R = Math.min(room * 0.375, 340), w = clamp(R * 0.62, 104, 240), tilt = Math.min(R * 0.11, 30), fh, dh;
-    for (var k = 0; k < 3; k++) { fh = w * 0.625 + 10; dh = (y1 - y0 - fh - 12 - 2 * tilt) / PMAX; if (PER * dh < fh + 8) w = Math.max(72, (PER * dh - 18) / 0.625); }
-    G = { W: W, H: H, R: R, w: w, fh: fh, dh: dh, tilt: tilt, cx: room / 2, yb: y1 - tilt, D: 3.4 * R, phone: phone };
+    var R = Math.min(room * 0.39, 350), w = clamp(R * 0.47, 82, 170), tilt = Math.min(R * 0.17, 50), panAmt = phone ? 18 : 36, fh, dh, lift;
+    for (var k = 0; k < 3; k++) { fh = w * 0.625 + 12; lift = fh * 0.2 + 8; dh = (y1 - y0 - fh - lift - 2 * tilt - panAmt) / PMAX; if (PER * dh < fh + lift + 6) w = Math.max(64, (PER * dh - lift - 18) / 0.625); }
+    G = { W: W, H: H, R: R, w: w, fh: fh, dh: dh, tilt: tilt, lift: lift, panAmt: panAmt, pan: 0, ps: 0, cx: room / 2, yb: y1 - tilt - panAmt / 2, D: 3.4 * R, phone: phone };
     host.style.height = Math.round(H + SPAN * STEP) + 'px';
     stage.style.setProperty('--w', w.toFixed(1) + 'px');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -907,86 +909,124 @@
   }
   function proj(a, r, h) { /* angle from the front, radius, height above the foot → screen */
     var z = r * Math.cos(a), s = (G.D - G.R) / (G.D - z);
-    return { x: G.cx + r * Math.sin(a) * s, y: G.yb - h + (z / G.R) * G.tilt, s: s, z: z };
+    return { x: G.cx + r * Math.sin(a) * s, y: G.yb + G.pan - h + (z / G.R) * G.tilt, s: s, z: z };
   }
-  function read() {
-    p = clamp((TOP - host.getBoundingClientRect().top) / STEP, 0, SPAN) - 0.5;
-  }
+  function read() { raw = clamp((TOP - host.getBoundingClientRect().top) / STEP, 0, SPAN) - 0.5; }
+  /* the stair lingers at each picture and each question, and hurries between them, without touching the scroll itself */
+  function settle(x) { var h = (x + 0.5) * 2, k = Math.floor(h), u = h - k; return (k + u - 0.8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI)) / 2 - 0.5; }
   function go(x, quick) {
     x = clamp(x, -0.5, PMAX);
     var y = host.getBoundingClientRect().top + window.pageYOffset - TOP + (x + 0.5) * STEP;
     window.scrollTo({ top: y, behavior: (quick || reduce.matches) ? 'auto' : 'smooth' });
   }
 
-  function render() {
+  var raw = -0.5, sway = 0, intro = 0, then = 0;
+  function render(now) {
     queued = false; if (!on || !G) return;
+    now = now || performance.now(); var dt = clamp((now - then) / 1000, 0.001, 0.05); then = now;
     read();
-    var h = Math.round((p + 0.5) * 2), cur = h % 2 ? (h - 1) / 2 : -1, ask = h % 2 ? -1 : h / 2;
+    var aim = settle(raw), was = p;
+    if (reduce.matches) { p = aim; intro = 0; sway = 0; }
+    else {
+      p += (aim - p) * (1 - Math.exp(-dt * 9)); if (Math.abs(aim - p) < 0.0004) p = aim;
+      if (intro > 0) intro = Math.max(0, intro - dt / 1.5);
+      sway += (clamp(-(p - was) / dt * 2.6, -7, 7) - sway) * 0.16; if (Math.abs(sway) < 0.02) sway = 0;
+    }
+    var e = intro * intro * (3 - 2 * intro), ps = p - e * 5; /* on arrival the stair turns in from below */
+    var h = Math.round((raw + 0.5) * 2), cur = h % 2 ? (h - 1) / 2 : -1, ask = h % 2 ? -1 : h / 2;
+    G.pan = (ps / PMAX - 0.5) * G.panAmt; G.ps = ps;
+    stage.style.setProperty('--sw', sway.toFixed(2) + 'deg');
     steps.forEach(function (s) {
-      var a = (s.i - p) * DTH, c = Math.cos(a), t = (1 - c) / 2, P = proj(a, G.R, s.i * G.dh);
-      var sc = P.s * (s.i === cur ? 1.1 : 1), y = P.y - (8 + G.fh / 2) * P.s;
+      var a = (s.i - ps) * DTH, c = Math.cos(a), t = (1 - c) / 2, P = proj(a, G.R, s.i * G.dh);
+      var sc = P.s * (s.i === cur ? 1.16 : 1), y = P.y - (G.lift + G.fh / 2) * P.s;
       s.f.style.transform = 'translate(' + (P.x - G.w / 2).toFixed(1) + 'px,' + (y - G.fh / 2).toFixed(1) + 'px)';
       s.f.style.zIndex = String(10 + Math.round((c + 1) * 240) + (s.i === cur ? 60 : 0));
       s.f.style.setProperty('--s', sc.toFixed(3));
-      s.f.style.setProperty('--ry', (-Math.sin(a) * 26 * (c > 0 ? 1 : 1 + c)).toFixed(1) + 'deg');
-      s.f.style.setProperty('--fog', (0.74 * Math.pow(t, 0.8)).toFixed(3));
+      s.f.style.setProperty('--ry', (-Math.sin(a) * 34 * (c > 0 ? 1 : 1 + c)).toFixed(1) + 'deg');
+      s.f.style.setProperty('--fog', (0.8 * Math.pow(t, 0.75)).toFixed(3));
+      s.f.style.opacity = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * s.i / N, 0, 1).toFixed(2) : '';
       s.f.classList.toggle('cur', s.i === cur);
-      var al = (s.i - 0.5 - p) * DTH, cl = Math.cos(al), L = proj(al, G.R, (s.i - 0.5) * G.dh);
-      s.l.style.transform = 'translate(' + L.x.toFixed(1) + 'px,' + (L.y - (8 + G.fh * 0.5) * L.s).toFixed(1) + 'px) scale(' + L.s.toFixed(3) + ')';
+      var al = (s.i - 0.5 - ps) * DTH, cl = Math.cos(al), Lp = proj(al, G.R * 0.78, (s.i - 0.5) * G.dh);
+      s.l.style.transform = 'translate(' + Lp.x.toFixed(1) + 'px,' + (Lp.y - 12 * Lp.s).toFixed(1) + 'px) scale(' + Lp.s.toFixed(3) + ')';
       s.l.style.zIndex = String(12 + Math.round((cl + 1) * 240));
-      s.l.style.opacity = dimmed && dimmed[s.i] ? '' : (0.25 + 0.75 * (cl + 1) / 2).toFixed(2);
+      s.l.style.opacity = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * s.i / N, 0, 1).toFixed(2) : dimmed && dimmed[s.i] ? '' : (0.3 + 0.7 * (cl + 1) / 2).toFixed(2);
       s.l.classList.toggle('cur', s.i === ask);
     });
-    stairs(cur);
+    stairs(cur, ps);
     if (h !== half) { half = h; fill(cur, ask); }
-    if (!seen && p > 0) seen = true;
+    if (p !== aim || intro > 0 || sway !== 0) queue();
   }
   function queue() { if (!queued && on) { queued = true; requestAnimationFrame(render); } }
 
-  /* the stair itself: light from above, a newel, and a wedge of tread under each picture, drawn back to front */
-  function stairs(cur) {
-    var c = bg.getContext('2d'), W = G.W, H = G.H, R = G.R;
+  /* the stairwell: a shaft of dusk with light coming down it, and steps that are nothing but lit fog */
+  function stairs(cur, ps) {
+    var c = bg.getContext('2d'), W = G.W, H = G.H, R = G.R, g, k;
     c.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); c.clearRect(0, 0, W, H);
-    var g = c.createRadialGradient(G.cx, -H * 0.08, 0, G.cx, -H * 0.08, H * 0.95);
-    g.addColorStop(0, 'rgba(224,189,98,.30)'); g.addColorStop(0.45, 'rgba(240,214,170,.12)'); g.addColorStop(1, 'rgba(240,214,170,0)');
+    var top = G.yb - PMAX * G.dh - G.fh - G.lift, midY = (top + G.yb) / 2 + G.pan, ry = (G.yb - top) * 0.78 + 60, rx = R * 1.75;
+    c.save(); c.translate(G.cx, midY); c.scale(rx / ry, 1);
+    g = c.createRadialGradient(0, 0, 0, 0, 0, ry);
+    g.addColorStop(0, 'rgba(38,58,104,.62)'); g.addColorStop(0.45, 'rgba(48,70,118,.46)'); g.addColorStop(0.78, 'rgba(92,104,146,.2)'); g.addColorStop(1, 'rgba(120,128,160,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, ry, 0, 6.2832); c.fill(); c.restore();
+    /* light from the head of the stair */
+    c.globalCompositeOperation = 'lighter';
+    g = c.createRadialGradient(G.cx, top + G.pan - 30, 0, G.cx, top + G.pan - 30, ry * 1.1);
+    g.addColorStop(0, 'rgba(255,226,160,.5)'); g.addColorStop(0.3, 'rgba(255,214,150,.16)'); g.addColorStop(1, 'rgba(255,214,150,0)');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createLinearGradient(0, H * 0.5, 0, H);
-    g.addColorStop(0, 'rgba(34,67,127,0)'); g.addColorStop(1, 'rgba(34,67,127,.13)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    for (var k = -1; k <= 1; k++) { /* three faint shafts of light down the well */
-      c.beginPath(); c.moveTo(G.cx + k * R * 0.1, -10); c.lineTo(G.cx + k * R * 0.85 - R * 0.2, H); c.lineTo(G.cx + k * R * 0.85 + R * 0.2, H); c.closePath();
-      g = c.createLinearGradient(0, 0, 0, H * 0.8); g.addColorStop(0, 'rgba(255,246,214,.20)'); g.addColorStop(1, 'rgba(255,246,214,0)');
+    for (k = -1; k <= 1; k++) {
+      var lean = k * R * 0.5 + Math.sin(ps * 0.35 + k) * R * 0.05;
+      c.beginPath(); c.moveTo(G.cx + k * R * 0.05 - 5, top + G.pan - 60); c.lineTo(G.cx + k * R * 0.05 + 5, top + G.pan - 60); c.lineTo(G.cx + lean + R * 0.2, G.yb + G.pan + 50); c.lineTo(G.cx + lean - R * 0.2, G.yb + G.pan + 50); c.closePath();
+      g = c.createLinearGradient(0, top + G.pan - 60, 0, G.yb + G.pan + 50); g.addColorStop(0, 'rgba(255,238,196,.22)'); g.addColorStop(1, 'rgba(255,238,196,0)');
       c.fillStyle = g; c.fill();
     }
-    var r0 = R * 0.07, ra = R * 0.6, rb = R * 1.13, order = steps.map(function (s) { var a = (s.i - p) * DTH; return { s: s, a: a, c: Math.cos(a) }; });
+    c.globalCompositeOperation = 'source-over';
+    var ri = R * 0.13, ro = R * 0.93, order = steps.map(function (s) { var a = (s.i - ps) * DTH; return { s: s, a: a, c: Math.cos(a) }; });
     order.sort(function (u, v) { return (u.c - v.c) || (u.s.i - v.s.i); });
-    function one(o) { /* a floating slab under one picture, with a little thickness */
-      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.45, a1 = o.a + DTH * 0.45, h = i * G.dh, j, q, lit = i === cur, th = 7 * (1 - 0.4 * t);
-      var ink = lit ? 'rgba(154,107,28,.9)' : 'rgba(34,67,127,' + (0.5 - 0.4 * t).toFixed(3) + ')';
-      function path(drop) {
-        c.beginPath(); q = proj(a0, ra, h); c.moveTo(q.x, q.y + drop);
-        for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, rb, h); c.lineTo(q.x, q.y + drop); }
-        for (j = 6; j >= 0; j--) { q = proj(a0 + (a1 - a0) * j / 6, ra, h); c.lineTo(q.x, q.y + drop); }
-        c.closePath();
+    function one(o) {
+      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.5, a1 = o.a + DTH * 0.5, h = i * G.dh, j, q, lit = i === cur, vis = (1 - 0.74 * t) * (intro > 0 ? clamp((1 - intro) * 3.2 - 2 * i / N, 0, 1) : 1);
+      if (vis <= 0.01) return;
+      var m0 = proj(o.a, ri, h), m1 = proj(o.a, ro, h), mm = proj(o.a, ro * 0.66, h), tone = lit ? '255,240,202' : '255,255,255';
+      /* a bank of mist the step rests on */
+      var pw = ro * 1.25 * mm.s, ph = G.dh * 2.4 + G.tilt * 1.5 + 22;
+      c.globalAlpha = (lit ? 0.85 : 0.5) * vis; c.drawImage(sprite(lit ? '255,232,180' : '226,234,246'), mm.x - pw / 2, mm.y - ph * 0.3, pw, ph); c.globalAlpha = 1;
+      /* the riser, in shade */
+      if (i > 0) {
+        var A = proj(a0, ri, h), B = proj(a0, ro, h), C = proj(a0, ro, h - G.dh), D = proj(a0, ri, h - G.dh);
+        g = c.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, 'rgba(150,170,212,0)'); g.addColorStop(1, 'rgba(150,170,212,' + (0.5 * vis).toFixed(3) + ')');
+        c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(C.x, C.y); c.lineTo(D.x, D.y); c.closePath(); c.fillStyle = g; c.fill();
       }
-      path(th); c.fillStyle = 'rgba(214,203,172,' + (0.75 - 0.55 * t).toFixed(3) + ')'; c.fill(); c.strokeStyle = ink; c.lineWidth = 0.7; c.stroke();
-      path(0); c.fillStyle = lit ? 'rgba(255,248,224,.98)' : 'rgba(255,253,248,' + (0.96 - 0.6 * t).toFixed(3) + ')'; c.fill();
-      c.strokeStyle = ink; c.lineWidth = lit ? 1.4 : 1; c.stroke();
-      /* a thread of the spiral from this slab to the next one up */
-      if (i < PMAX) { var u = proj(o.a + DTH * 0.45, rb, h), v = proj(o.a + DTH * 0.55, rb, h + G.dh); c.beginPath(); c.moveTo(u.x, u.y); c.lineTo(v.x, v.y); c.strokeStyle = 'rgba(154,107,28,' + (0.5 - 0.4 * t).toFixed(3) + ')'; c.lineWidth = 0.8; c.stroke(); }
+      /* the tread: bright at its outer edge, thinning to nothing at the well */
+      c.beginPath();
+      for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
+      for (j = 6; j >= 0; j--) { q = proj(a0 + (a1 - a0) * j / 6, ri, h); c.lineTo(q.x, q.y); }
+      c.closePath();
+      g = c.createLinearGradient(m0.x, m0.y, m1.x, m1.y);
+      g.addColorStop(0, 'rgba(' + tone + ',0)'); g.addColorStop(0.4, 'rgba(' + tone + ',' + (0.42 * vis).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + tone + ',' + (0.94 * vis).toFixed(3) + ')');
+      c.fillStyle = g; c.fill();
+      c.beginPath(); for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
+      c.strokeStyle = lit ? 'rgba(255,214,130,' + vis.toFixed(3) + ')' : 'rgba(255,255,255,' + (0.9 * vis).toFixed(3) + ')'; c.lineWidth = lit ? 2 : 1.2; c.stroke();
     }
+    /* one thread of light along the outer edge, bottom to top: the line of the spiral */
+    function thread(front) {
+      var m, a, q, prev = null, cc, show;
+      for (m = 0; m <= PMAX * 5; m++) {
+        var x = m / 5; a = (x - ps) * DTH; cc = Math.cos(a); q = proj(a, ro * 1.06, x * G.dh + G.dh * 0.5 + 16);
+        show = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * x / N, 0, 1) : 1;
+        if (prev && (cc >= 0) === front && show > 0.01) { c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(q.x, q.y); c.strokeStyle = 'rgba(255,226,160,' + ((front ? 0.35 + 0.6 * cc : 0.3 + 0.2 * cc) * show).toFixed(3) + ')'; c.lineWidth = front ? 1.6 : 1; c.stroke(); }
+        prev = q;
+      }
+    }
+    thread(false);
     var n = 0; while (n < order.length && order[n].c < 0) one(order[n++]);
-    var top = G.yb - PMAX * G.dh - G.fh - 70, bot = G.H;
-    g = c.createLinearGradient(0, top, 0, bot);
-    g.addColorStop(0, 'rgba(255,250,232,0)'); g.addColorStop(0.2, 'rgba(255,248,226,.75)'); g.addColorStop(0.85, 'rgba(244,236,214,.6)'); g.addColorStop(1, 'rgba(244,236,214,0)');
-    c.fillStyle = g; c.fillRect(G.cx - r0, top, r0 * 2, bot - top);
-    g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(154,107,28,0)'); g.addColorStop(0.25, 'rgba(154,107,28,.38)'); g.addColorStop(0.85, 'rgba(34,67,127,.3)'); g.addColorStop(1, 'rgba(34,67,127,0)');
-    c.strokeStyle = g; c.lineWidth = 1; c.beginPath(); c.moveTo(G.cx - r0, top); c.lineTo(G.cx - r0, bot); c.moveTo(G.cx + r0, top); c.lineTo(G.cx + r0, bot); c.stroke();
+    /* the well itself: a column of lit mist */
+    g = c.createLinearGradient(G.cx - ri * 1.6, 0, G.cx + ri * 1.6, 0);
+    g.addColorStop(0, 'rgba(255,246,222,0)'); g.addColorStop(0.5, 'rgba(255,246,222,.5)'); g.addColorStop(1, 'rgba(255,246,222,0)');
+    c.fillStyle = g; c.fillRect(G.cx - ri * 1.6, top + G.pan - 40, ri * 3.2, G.yb - top + 110);
     while (n < order.length) one(order[n++]);
-    /* let the scene melt into the page at its edges */
+    thread(true);
+    /* the scene melts into the page at its edges */
     c.globalCompositeOperation = 'destination-in';
-    g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.1, '#000'); g.addColorStop(0.9, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.1, '#000'); g.addColorStop(0.9, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.09, '#000'); g.addColorStop(0.94, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.08, '#000'); g.addColorStop(0.92, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'source-over';
   }
 
@@ -1006,7 +1046,7 @@
   function fog(time) {
     var c = fogc.getContext('2d'), W = fogc.width, H = fogc.height; c.clearRect(0, 0, W, H);
     banks.forEach(function (b) {
-      var w = b.w * W, h = b.h * H, span = W + w, x = ((((b.x + b.v * time) % 1) + 1) % 1) * span - w, y = b.y * H - h / 2 + Math.sin(time * 0.11 + b.ph) * H * 0.012;
+      var w = b.w * W, h = b.h * H, span = W + w, x = ((((b.x + b.v * time + (G ? G.ps : 0) * 0.012 * (b.v > 0 ? 1 : -1.6)) % 1) + 1) % 1) * span - w, y = b.y * H - h / 2 + Math.sin(time * 0.11 + b.ph) * H * 0.012;
       c.globalAlpha = b.a * (0.82 + 0.18 * Math.sin(time * 0.07 + b.ph * 2)); c.drawImage(sprite(b.rgb), x, y, w, h);
     });
     c.globalAlpha = 1;
@@ -1069,8 +1109,14 @@
     $('st-dlg-open').href = s.href;
     var a = $('st-dlg-prev'), b = $('st-dlg-next');
     a.disabled = i === 0; a.textContent = i === 0 ? '' : '‹ Step ' + i; b.disabled = i === N - 1; b.textContent = i === N - 1 ? '' : 'Step ' + (i + 2) + ' ›';
-    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-    if (Math.abs(p - i) > 0.2) go(i, true);
+    if (!dlg.open) {
+      var fr = s.f.querySelector('.st-pic').getBoundingClientRect();
+      dlg.classList.remove('go'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var dr = dlg.getBoundingClientRect();
+      dlg.style.transformOrigin = (fr.left + fr.width / 2 - dr.left).toFixed(0) + 'px ' + (fr.top + fr.height / 2 - dr.top).toFixed(0) + 'px';
+      void dlg.offsetWidth; dlg.classList.add('go');
+    }
+    if (Math.abs(raw - i) > 0.2) go(i, true);
     fogState();
   }
   function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
@@ -1095,7 +1141,7 @@
     /* show or hide the stair; lit(entry) says which steps the other filters leave lit */
     set: function (want, lit) {
       if (want && !built) build();
-      if (want !== on) { on = want; host.hidden = !want; if (want) { layout(); half = -2; } }
+      if (want !== on) { on = want; host.hidden = !want; if (want) { layout(); half = -2; read(); p = settle(raw); intro = reduce.matches ? 0 : 1; then = performance.now(); } }
       if (on) {
         var count = 0; dimmed = {};
         steps.forEach(function (s) { var keep = !lit || lit(s.entry); if (!keep) dimmed[s.i] = true; else count++; s.f.classList.toggle('dim', !keep); s.l.classList.toggle('dim', !keep); });
@@ -1105,7 +1151,7 @@
       fogState(); return null;
     },
     arrive: function () { if (on) { var y = host.getBoundingClientRect().top + window.pageYOffset - TOP; window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' }); } },
-    state: function () { return { on: on, p: p, half: half, steps: N, answers: answers }; }
+    state: function () { return { on: on, p: raw, shown: p, half: half, steps: N, answers: answers }; }
   };
   $('st-leave').addEventListener('click', function () { if (window.SM_STAIR.leave) window.SM_STAIR.leave(); });
 })();
