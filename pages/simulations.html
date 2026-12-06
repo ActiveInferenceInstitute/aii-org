@@ -136,7 +136,7 @@
     .st-stage{position:sticky;top:var(--st-top,0px);height:min(calc(100vh - var(--st-top,0px)),940px);height:min(calc(100svh - var(--st-top,0px)),940px);overflow:hidden;outline:0}
     .st-bg,.st-fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     .st-bg{z-index:0}
-    .st-fog{z-index:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.st-fog{display:none;z-index:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
     .st-head{position:absolute;z-index:800;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 24px;padding:22px 2px 0}
     .st-kick{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--st-gold)}
     .st-sub{margin-top:6px;max-width:46em;font:italic 400 16.5px/1.5 var(--serif);color:var(--soft)}
@@ -150,7 +150,7 @@
     @keyframes st-bob{0%,100%{transform:translateY(-2.5px)}50%{transform:translateY(2.5px)}}
     .st-pic{position:relative;display:block;padding:3px;background:var(--st-paper);border:3px solid #b08a4a;outline:1px solid rgba(74,52,14,.55);box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 16px 26px -14px rgba(10,18,40,.7);transform-origin:50% -30%;transform:perspective(700px) rotateY(var(--ry)) rotate(var(--sw,0deg)) scale(var(--s));transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .3s}
     .st-pic img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
-    .st-pic::after{content:"";position:absolute;inset:-3px;background:#c9d2e2;opacity:var(--fog);transition:opacity .28s;pointer-events:none}
+    .st-pic::after{content:"";position:absolute;inset:-3px;background:#f1ede4;opacity:var(--fog);transition:opacity .28s;pointer-events:none}
     .st-n{position:absolute;z-index:1;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;min-width:24px;padding:2px 6px 1px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 13.5px/1.15 var(--serif);color:var(--st-blue);text-align:center}
     .st-cap{position:absolute;z-index:2;left:-4px;right:-4px;top:100%;margin-top:5px;padding:5px 8px 6px;background:var(--st-paper);border:1px solid #b08a4a;font:italic 400 11.5px/1.3 var(--serif);color:var(--st-ink);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
     .st-f.cur .st-pic{border-color:#c9a04e;box-shadow:inset 0 0 0 1px rgba(74,52,14,.35),0 0 26px 2px rgba(255,224,150,.55),0 18px 30px -14px rgba(10,18,40,.75)}
@@ -905,7 +905,6 @@
     stage.style.setProperty('--w', w.toFixed(1) + 'px');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); G.dpr = dpr;
-    fogc.width = Math.round(W / 2); fogc.height = Math.round(H / 2);
   }
   function proj(a, r, h) { /* angle from the front, radius, height above the foot → screen */
     var z = r * Math.cos(a), s = (G.D - G.R) / (G.D - z);
@@ -958,52 +957,60 @@
   }
   function queue() { if (!queued && on) { queued = true; requestAnimationFrame(render); } }
 
-  /* the stairwell: a shaft of dusk with light coming down it, and steps that are nothing but lit fog */
+  /* the stair is made of fog and nothing else: soft treads with banks of mist rolling slowly down them, turn after turn.
+     Each puff belongs to the spiral, so the fog stays on the stair and the page around it stays clear. */
+  var puffs = [];
+  (function () {
+    var seed = 20261206; function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < 150; i++) puffs.push({ x: r() * 27, u: 0.2 + 0.8 * Math.sqrt(r()), v: 0.035 + 0.075 * r(), size: 0.75 + 0.6 * r(), ph: r() * 6.283, off: (r() - 0.5) * 0.7 });
+  })();
   function stairs(cur, ps) {
     var c = bg.getContext('2d'), W = G.W, H = G.H, R = G.R, g, k;
+    G.cur = cur;
     c.setTransform(G.dpr, 0, 0, G.dpr, 0, 0); c.clearRect(0, 0, W, H);
-    var top = G.yb - PMAX * G.dh - G.fh - G.lift, midY = (top + G.yb) / 2 + G.pan, ry = (G.yb - top) * 0.78 + 60, rx = R * 1.75;
-    c.save(); c.translate(G.cx, midY); c.scale(rx / ry, 1);
-    g = c.createRadialGradient(0, 0, 0, 0, 0, ry);
-    g.addColorStop(0, 'rgba(38,58,104,.62)'); g.addColorStop(0.45, 'rgba(48,70,118,.46)'); g.addColorStop(0.78, 'rgba(92,104,146,.2)'); g.addColorStop(1, 'rgba(120,128,160,0)');
-    c.fillStyle = g; c.beginPath(); c.arc(0, 0, ry, 0, 6.2832); c.fill(); c.restore();
-    /* light from the head of the stair */
-    c.globalCompositeOperation = 'lighter';
-    g = c.createRadialGradient(G.cx, top + G.pan - 30, 0, G.cx, top + G.pan - 30, ry * 1.1);
-    g.addColorStop(0, 'rgba(255,226,160,.5)'); g.addColorStop(0.3, 'rgba(255,214,150,.16)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+    var top = G.yb - PMAX * G.dh - G.fh - G.lift + G.pan, foot = G.yb + G.pan;
+    /* light from the head of the stair, and nothing else behind it */
+    g = c.createRadialGradient(G.cx, top - 40, 0, G.cx, top - 40, (foot - top) * 0.8);
+    g.addColorStop(0, 'rgba(232,196,110,.34)'); g.addColorStop(0.4, 'rgba(240,214,160,.1)'); g.addColorStop(1, 'rgba(240,214,160,0)');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    for (k = -1; k <= 1; k++) {
-      var lean = k * R * 0.5 + Math.sin(ps * 0.35 + k) * R * 0.05;
-      c.beginPath(); c.moveTo(G.cx + k * R * 0.05 - 5, top + G.pan - 60); c.lineTo(G.cx + k * R * 0.05 + 5, top + G.pan - 60); c.lineTo(G.cx + lean + R * 0.2, G.yb + G.pan + 50); c.lineTo(G.cx + lean - R * 0.2, G.yb + G.pan + 50); c.closePath();
-      g = c.createLinearGradient(0, top + G.pan - 60, 0, G.yb + G.pan + 50); g.addColorStop(0, 'rgba(255,238,196,.22)'); g.addColorStop(1, 'rgba(255,238,196,0)');
-      c.fillStyle = g; c.fill();
-    }
-    c.globalCompositeOperation = 'source-over';
-    var ri = R * 0.13, ro = R * 0.93, order = steps.map(function (s) { var a = (s.i - ps) * DTH; return { s: s, a: a, c: Math.cos(a) }; });
+    var ri = R * 0.13, ro = R * 0.93, order = steps.map(function (s) { var a = (s.i - ps) * DTH; return { s: s, a: a, c: Math.cos(a), puffs: [] }; });
+    /* hand each puff to the tread it is on; near a tread's lower edge it spills over to the one below */
+    var span = N + 0.5, byStep = {};
+    order.forEach(function (o) { byStep[o.s.i] = o; });
+    puffs.forEach(function (q) {
+      var x = ((((q.x - q.v * T) % span) + span) % span) - 0.75, i = Math.round(x), f = x - i + 0.5, o = byStep[i]; if (!o) return;
+      var fall = f < 0.22 && i > 0 ? (1 - f / 0.22) : 0, edge = Math.min(1, (x + 0.75) / 1.2, (N - 0.25 - x) / 1.2);
+      o.puffs.push({ a: (x - ps) * DTH, r: ri + (ro * 1.04 - ri) * q.u, h: (i - fall * fall * 0.9) * G.dh, size: q.size * (1 + 0.16 * Math.sin(T * 0.5 + q.ph)), lift: Math.sin(T * 0.33 + q.ph) * 2 + q.off * 4, al: clamp(edge, 0, 1) });
+    });
     order.sort(function (u, v) { return (u.c - v.c) || (u.s.i - v.s.i); });
     function one(o) {
-      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.5, a1 = o.a + DTH * 0.5, h = i * G.dh, j, q, lit = i === cur, vis = (1 - 0.74 * t) * (intro > 0 ? clamp((1 - intro) * 3.2 - 2 * i / N, 0, 1) : 1);
+      var i = o.s.i, t = (1 - o.c) / 2, a0 = o.a - DTH * 0.5, a1 = o.a + DTH * 0.5, h = i * G.dh, j, q, lit = i === cur, vis = (1 - 0.7 * t) * (intro > 0 ? clamp((1 - intro) * 3.2 - 2 * i / N, 0, 1) : 1);
       if (vis <= 0.01) return;
-      var m0 = proj(o.a, ri, h), m1 = proj(o.a, ro, h), mm = proj(o.a, ro * 0.66, h), tone = lit ? '255,240,202' : '255,255,255';
-      /* a bank of mist the step rests on */
-      var pw = ro * 1.25 * mm.s, ph = G.dh * 2.4 + G.tilt * 1.5 + 22;
-      c.globalAlpha = (lit ? 0.85 : 0.5) * vis; c.drawImage(sprite(lit ? '255,232,180' : '226,234,246'), mm.x - pw / 2, mm.y - ph * 0.3, pw, ph); c.globalAlpha = 1;
-      /* the riser, in shade */
+      var m0 = proj(o.a, ri, h), m1 = proj(o.a, ro, h), tone = lit ? '255,244,214' : '255,255,255';
+      /* the riser, in soft shade, so each step has a face */
       if (i > 0) {
         var A = proj(a0, ri, h), B = proj(a0, ro, h), C = proj(a0, ro, h - G.dh), D = proj(a0, ri, h - G.dh);
-        g = c.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, 'rgba(150,170,212,0)'); g.addColorStop(1, 'rgba(150,170,212,' + (0.5 * vis).toFixed(3) + ')');
+        g = c.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, 'rgba(132,144,172,0)'); g.addColorStop(1, 'rgba(132,144,172,' + (0.34 * vis).toFixed(3) + ')');
         c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(C.x, C.y); c.lineTo(D.x, D.y); c.closePath(); c.fillStyle = g; c.fill();
       }
-      /* the tread: bright at its outer edge, thinning to nothing at the well */
+      /* the tread: a pale sheet, thinning to nothing at the well */
       c.beginPath();
       for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
       for (j = 6; j >= 0; j--) { q = proj(a0 + (a1 - a0) * j / 6, ri, h); c.lineTo(q.x, q.y); }
       c.closePath();
       g = c.createLinearGradient(m0.x, m0.y, m1.x, m1.y);
-      g.addColorStop(0, 'rgba(' + tone + ',0)'); g.addColorStop(0.4, 'rgba(' + tone + ',' + (0.42 * vis).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + tone + ',' + (0.94 * vis).toFixed(3) + ')');
+      g.addColorStop(0, 'rgba(' + tone + ',0)'); g.addColorStop(0.45, 'rgba(' + tone + ',' + (0.5 * vis).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + tone + ',' + (0.92 * vis).toFixed(3) + ')');
       c.fillStyle = g; c.fill();
       c.beginPath(); for (j = 0; j <= 6; j++) { q = proj(a0 + (a1 - a0) * j / 6, ro, h); if (j) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
-      c.strokeStyle = lit ? 'rgba(255,214,130,' + vis.toFixed(3) + ')' : 'rgba(255,255,255,' + (0.9 * vis).toFixed(3) + ')'; c.lineWidth = lit ? 2 : 1.2; c.stroke();
+      c.strokeStyle = lit ? 'rgba(200,150,50,' + (0.9 * vis).toFixed(3) + ')' : 'rgba(126,138,168,' + (0.42 * vis).toFixed(3) + ')'; c.lineWidth = lit ? 1.6 : 1; c.stroke();
+      /* the fog on it: each puff a shadow beneath and a pale body above */
+      var shade = sprite('118,130,160'), body = sprite(lit ? '255,240,206' : '255,255,255');
+      for (j = 0; j < o.puffs.length; j++) {
+        var f = o.puffs[j], P = proj(f.a, f.r, f.h), w = R * 0.44 * f.size * P.s, hh = w * 0.44, al = vis * f.al;
+        c.globalAlpha = 0.3 * al; c.drawImage(shade, P.x - w / 2, P.y - hh * 0.28 + f.lift, w, hh);
+        c.globalAlpha = 0.8 * al; c.drawImage(body, P.x - w * 0.46, P.y - hh * 0.62 + f.lift, w * 0.92, hh * 0.9);
+      }
+      c.globalAlpha = 1;
     }
     /* one thread of light along the outer edge, bottom to top: the line of the spiral */
     function thread(front) {
@@ -1011,56 +1018,44 @@
       for (m = 0; m <= PMAX * 5; m++) {
         var x = m / 5; a = (x - ps) * DTH; cc = Math.cos(a); q = proj(a, ro * 1.06, x * G.dh + G.dh * 0.5 + 16);
         show = intro > 0 ? clamp((1 - intro) * 3.2 - 2 * x / N, 0, 1) : 1;
-        if (prev && (cc >= 0) === front && show > 0.01) { c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(q.x, q.y); c.strokeStyle = 'rgba(255,226,160,' + ((front ? 0.35 + 0.6 * cc : 0.3 + 0.2 * cc) * show).toFixed(3) + ')'; c.lineWidth = front ? 1.6 : 1; c.stroke(); }
+        if (prev && (cc >= 0) === front && show > 0.01) { c.beginPath(); c.moveTo(prev.x, prev.y); c.lineTo(q.x, q.y); c.strokeStyle = 'rgba(190,146,58,' + ((front ? 0.3 + 0.55 * cc : 0.22 + 0.16 * cc) * show).toFixed(3) + ')'; c.lineWidth = front ? 1.4 : 1; c.stroke(); }
         prev = q;
       }
     }
     thread(false);
     var n = 0; while (n < order.length && order[n].c < 0) one(order[n++]);
-    /* the well itself: a column of lit mist */
-    g = c.createLinearGradient(G.cx - ri * 1.6, 0, G.cx + ri * 1.6, 0);
-    g.addColorStop(0, 'rgba(255,246,222,0)'); g.addColorStop(0.5, 'rgba(255,246,222,.5)'); g.addColorStop(1, 'rgba(255,246,222,0)');
-    c.fillStyle = g; c.fillRect(G.cx - ri * 1.6, top + G.pan - 40, ri * 3.2, G.yb - top + 110);
+    /* the well: a faint column of light */
+    g = c.createLinearGradient(G.cx - ri * 1.5, 0, G.cx + ri * 1.5, 0);
+    g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(0.5, 'rgba(255,240,200,.5)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+    c.save(); c.fillStyle = g; c.fillRect(G.cx - ri * 1.5, top - 30, ri * 3, foot - top + 90);
+    c.globalCompositeOperation = 'destination-out'; g = c.createLinearGradient(0, foot - 20, 0, foot + 60); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+    c.fillStyle = g; c.fillRect(G.cx - ri * 1.6, foot - 20, ri * 3.2, 90); c.restore();
     while (n < order.length) one(order[n++]);
     thread(true);
     /* the scene melts into the page at its edges */
     c.globalCompositeOperation = 'destination-in';
-    g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.09, '#000'); g.addColorStop(0.94, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.08, '#000'); g.addColorStop(0.92, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.08, '#000'); g.addColorStop(0.93, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'source-over';
   }
 
-  /* rolling fog, drawn small and stretched: a few soft banks drifting across at different speeds */
-  var banks = [], sprites = {}, fogOn = false, last = 0, T = 0;
+  var sprites = {}, fogOn = false, last = 0, T = 0;
   function sprite(rgb) {
     if (sprites[rgb]) return sprites[rgb];
     var s = document.createElement('canvas'); s.width = s.height = 128; var c = s.getContext('2d'), g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.5, 'rgba(' + rgb + ',.42)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
     c.fillStyle = g; c.fillRect(0, 0, 128, 128); return (sprites[rgb] = s);
   }
-  (function () { /* fixed, so the fog is the same on every visit */
-    var seed = 20261206; function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-    var tints = ['255,253,248', '206,216,228', '255,253,248', '232,212,208', '214,222,232'];
-    for (var i = 0; i < 11; i++) banks.push({ x: r(), y: 0.2 + 0.78 * Math.pow(r(), 0.7), w: 0.55 + 0.6 * r(), h: 0.13 + 0.16 * r(), v: (0.004 + 0.009 * r()) * (r() < 0.3 ? -1 : 1), a: 0.34 + 0.36 * r(), ph: r() * 6.28, rgb: tints[i % tints.length] });
-  })();
-  function fog(time) {
-    var c = fogc.getContext('2d'), W = fogc.width, H = fogc.height; c.clearRect(0, 0, W, H);
-    banks.forEach(function (b) {
-      var w = b.w * W, h = b.h * H, span = W + w, x = ((((b.x + b.v * time + (G ? G.ps : 0) * 0.012 * (b.v > 0 ? 1 : -1.6)) % 1) + 1) % 1) * span - w, y = b.y * H - h / 2 + Math.sin(time * 0.11 + b.ph) * H * 0.012;
-      c.globalAlpha = b.a * (0.82 + 0.18 * Math.sin(time * 0.07 + b.ph * 2)); c.drawImage(sprite(b.rgb), x, y, w, h);
-    });
-    c.globalAlpha = 1;
-  }
+  function fog() { if (G && !queued) stairs(G.cur == null ? -1 : G.cur, G.ps); }
   function tick(now) {
     if (!fogOn) return;
-    if (now - last > 40) { T += Math.min(0.1, (now - last) / 1000); last = now; fog(T); }
+    if (now - last > 32) { T += Math.min(0.1, (now - last) / 1000); last = now; fog(); }
     requestAnimationFrame(tick);
   }
   var visible = true;
   function fogState() {
     var want = on && visible && !document.hidden && !reduce.matches && !dlg.open;
     if (want && !fogOn) { fogOn = true; last = performance.now(); requestAnimationFrame(tick); }
-    else if (!want) { fogOn = false; if (on && G) fog(T); }
+    else if (!want) { fogOn = false; }
   }
 
   /* one short question: guess first, then the page shows it */
@@ -1145,7 +1140,7 @@
       if (on) {
         var count = 0; dimmed = {};
         steps.forEach(function (s) { var keep = !lit || lit(s.entry); if (!keep) dimmed[s.i] = true; else count++; s.f.classList.toggle('dim', !keep); s.l.classList.toggle('dim', !keep); });
-        render(); fogState(); if (reduce.matches) fog(0);
+        render(); fogState();
         return { lit: count, total: N };
       }
       fogState(); return null;
