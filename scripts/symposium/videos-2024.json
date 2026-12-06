@@ -7,7 +7,7 @@
   "label": "Book of abstracts",
   "doi": "10.5281/zenodo.14106553"
  },
- "lead": "The 28 contributions in the book of abstracts, matched to their recordings in the Symposium playlist, followed by six further recordings from the playlist that the book does not list. The Symposium was also streamed in two full parts.",
+ "lead": "The 28 contributions in the book of abstracts, each opening at its place in the day’s stream (from the session timestamps in the Symposium’s public programme) and with its own upload where there is one, and six further sessions from the streams and playlist that the book does not list. Day 3 was a partner roundtable.",
  "streams": [
   {
    "day": 1,
@@ -20,6 +20,13 @@
    "label": "Part 2",
    "when": "Thursday 14 November",
    "video": "nCZZBuk_wmU"
+  },
+  {
+   "day": 3,
+   "label": "Part 3",
+   "when": "Friday 15 November",
+   "video": "PnwqqLE10K8",
+   "note": "The Bioregional Hackathon roundtable, organised by the partner FP1 and published on its channel (First Principles First)."
   }
  ],
  "items": [
@@ -30,7 +37,12 @@
    "videos": [
     "bPJMnFeaoOc"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 41704
+    }
+   ]
   },
   {
    "title": "Temporal Depth in a Coherent Self and in Depersonalization: Theoretical Model",
@@ -39,7 +51,12 @@
    "videos": [
     "LI_ZIXys1xU"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 32470
+    }
+   ]
   },
   {
    "title": "Active Inference as a Framework for Social Science Agent-Based Modeling",
@@ -48,7 +65,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 41690
     }
    ]
   },
@@ -59,7 +77,12 @@
    "videos": [
     "OCCIDeeKOMA"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 38100
+    }
+   ]
   },
   {
    "title": "Towards Autonomous Urban Digital Twins",
@@ -68,7 +91,12 @@
    "videos": [
     "UYD8CR_Xorg"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 39018
+    }
+   ]
   },
   {
    "title": "Purposefully Nonstandard Cybernetics: an alternative to purpose-driven control",
@@ -77,7 +105,12 @@
    "videos": [
     "C1Uqxg7mDCo"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 28665
+    }
+   ]
   },
   {
    "title": "The Potential Impact of Decentralized AI through Active Inference and Spatial Web Technologies",
@@ -86,7 +119,12 @@
    "videos": [
     "_gjGH0Y_Cgo"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 25292
+    }
+   ]
   },
   {
    "title": "Accounting for Multi-scalar and Conscious Psychobiological Phenomena via Quantum Entanglement and Superposition in the Active Inference Paradigm",
@@ -95,7 +133,12 @@
    "videos": [
     "_D3uUU1N0bw"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 41775
+    }
+   ]
   },
   {
    "title": "Placebo, nocebo and contextual effects: the missed link in clinical practice",
@@ -104,7 +147,12 @@
    "videos": [
     "G_Jksni5o8I"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 20421
+    }
+   ]
   },
   {
    "title": "Dysfunctional Markov Blankets: From Stuck States to Adaptive Perturbations",
@@ -113,7 +161,12 @@
    "videos": [
     "0A36OXIDLhQ"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 40285
+    }
+   ]
   },
   {
    "title": "An experiment in artificial agency",
@@ -122,7 +175,12 @@
    "videos": [
     "7FuojyQMabw"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 51120
+    }
+   ]
   },
   {
    "title": "CogNarr Ecosystem: Facilitating Group Cognition at Scale",
@@ -131,7 +189,12 @@
    "videos": [
     "olybbchPgEY"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 21682
+    }
+   ]
   },
   {
    "title": "Active Inference Biofirm with Ethical Governance",
@@ -141,7 +204,16 @@
     "q5ZKdxc2tZI",
     "E3xAZAs7YeA"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 10765
+    },
+    {
+     "day": 2,
+     "t": 32544
+    }
+   ]
   },
   {
    "title": "From pixels to planning: scale-free active inference",
@@ -150,7 +222,12 @@
    "videos": [
     "fbz2VUi-MOo"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 0
+    }
+   ]
   },
   {
    "title": "Danceability as an Approximate Measure of Groove: Collective Synchrony Through Music",
@@ -159,7 +236,12 @@
    "videos": [
     "-39CESDAfLM"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 35963
+    }
+   ]
   },
   {
    "title": "Active Inference and Sustainability",
@@ -168,7 +250,12 @@
    "videos": [
     "8X9K_gZWhqs"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 43245
+    }
+   ]
   },
   {
    "title": "Real-Time Active Inference for Adaptive Robotic Control",
@@ -177,7 +264,12 @@
    "videos": [
     "P3h51-J4g8M"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 14495
+    }
+   ]
   },
   {
    "title": "Brain in the Dark: Design Principles for Neuromimetic Inference under the Free Energy Principle",
@@ -186,7 +278,12 @@
    "videos": [
     "1ZJBJGzOn0g"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 0
+    }
+   ]
   },
   {
    "title": "Co-inferencing Organizational Symbiosis",
@@ -195,7 +292,12 @@
    "videos": [
     "jnavry7c11A"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 7175
+    }
+   ]
   },
   {
    "title": "Free-Energy-based Risk Metrics: Gatekeeping multi-agent study",
@@ -211,7 +313,12 @@
    "videos": [
     "p77yZJ0Bf38"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 18123
+    }
+   ]
   },
   {
    "title": "Active Inference and Reinforcement Learning: A Unified Inference under Partial Observability",
@@ -227,7 +334,12 @@
    "videos": [
     "MRTULbP1ZKs"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 7290
+    }
+   ]
   },
   {
    "title": "Descent Conditions on Hyperphantasia: a New Model of Self-Information",
@@ -236,7 +348,8 @@
    "videos": [],
    "slots": [
     {
-     "day": 2
+     "day": 2,
+     "t": 10913
     }
    ]
   },
@@ -247,7 +360,12 @@
    "videos": [
     "EkYlOX-f9sk"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 16190
+    }
+   ]
   },
   {
    "title": "Neurodesk: Reproducible Neuroimaging for Everyone",
@@ -263,7 +381,12 @@
    "videos": [
     "KR9KCKQ-KJo"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 1,
+     "t": 21580
+    }
+   ]
   },
   {
    "title": "An Introduction to NGC-Learn: A Computational Neuroscience Library",
@@ -272,7 +395,12 @@
    "videos": [
     "ynekj8F4zeY"
    ],
-   "slots": []
+   "slots": [
+    {
+     "day": 2,
+     "t": 23600
+    }
+   ]
   },
   {
    "title": "First Day: Symposium Roundtable Discussion",
@@ -281,7 +409,12 @@
    "videos": [
     "WxTOeCnQNmY"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 18095
+    }
+   ],
    "book": false
   },
   {
@@ -291,7 +424,12 @@
    "videos": [
     "geITY8aJJEA"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 3916
+    }
+   ],
    "book": false
   },
   {
@@ -301,7 +439,12 @@
    "videos": [
     "gEmvzUQjQVI"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 2,
+     "t": 28820
+    }
+   ],
    "book": false
   },
   {
@@ -311,7 +454,12 @@
    "videos": [
     "FlZa_odQymU"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 48000
+    }
+   ],
    "book": false
   },
   {
@@ -321,7 +469,12 @@
    "videos": [
     "TsQQX3ZdEmA"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 37975
+    }
+   ],
    "book": false
   },
   {
@@ -331,7 +484,12 @@
    "videos": [
     "9v22c92LWHQ"
    ],
-   "slots": [],
+   "slots": [
+    {
+     "day": 1,
+     "t": 44945
+    }
+   ],
    "book": false
   }
  ],
@@ -367,6 +525,8 @@
   "E3xAZAs7YeA": "John H Clippinger & Andrew Pashea: “BioFirm Workshop part 2\"",
   "UYD8CR_Xorg": "Bert Berkers: \"Towards Autonomous Urban Digital Twins\"",
   "cIBIecj7UZE": "4th Applied Active Inference Symposium (Part 1, Nov 13, 2024) ~ Full Upload",
-  "nCZZBuk_wmU": "4th Applied Active Inference Symposium (Part 2, Nov 14, 2024) ~ Full Upload"
- }
+  "nCZZBuk_wmU": "4th Applied Active Inference Symposium (Part 2, Nov 14, 2024) ~ Full Upload",
+  "PnwqqLE10K8": "Roundtable on Implications of LLMs and Active Inference Agentic Architectures"
+ },
+ "placed": "programme timestamps"
 }

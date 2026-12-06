@@ -28,14 +28,14 @@ the order of that year's record, and places each in the recordings:
 
 | Year | Record | Recordings | How contributions are placed |
 |------|--------|------------|------------------------------|
-| 2025 | [Book of abstracts](https://doi.org/10.5281/zenodo.17575211), 39 contributions | Three full-day streams (Parts 1 to 3); the recorded talks were played inside them | The part, where a search of the Institute's YouTube listing for the title or presenter finds it in one part only (30). No start times yet. 9 not yet found. |
-| 2024 | [Book of abstracts](https://doi.org/10.5281/zenodo.14106553), 28 contributions | Two full parts, and separate uploads in the Symposium playlist | The separate upload, matched by title and presenter (23); the part, found by search (2); 3 not yet found. Six uploads in the playlist that the book does not list are included and marked. Alexey Tolchinsky's talk was uploaded under another title ("A convergence of TAME…"), matched on its subject and the playlist. |
-| 2023 | None on Zenodo | Two sessions | The two sessions only. |
+| 2025 | [Book of abstracts](https://doi.org/10.5281/zenodo.17575211), 39 contributions | Three full-day streams (Parts 1 to 3); the recorded talks were played inside them | The chapter times in each part's YouTube description (38 of 39; one not found in any part). The welcome, roundtable, lightning talks and other sessions the chapters list but the book does not are included and marked. |
+| 2024 | [Book of abstracts](https://doi.org/10.5281/zenodo.14106553), 28 contributions | Two full parts, a partner roundtable on Day 3 (FP1's channel, linked from the Institute's Symposium page), and separate uploads in the Symposium playlist | The session timestamps in the Symposium's public programme (Parts 1 and 2), with each talk's own upload where there is one; 3 not found. Six sessions in the streams that the book does not list are included and marked. |
+| 2023 | None on Zenodo | Two sessions | The presenters and chapter times in each session's YouTube description, which give no talk titles. |
 | 2022 | [Proceedings](https://doi.org/10.5281/zenodo.7402485) | Two sessions | Exact start times, as the proceedings give them. |
 | 2021 | [Transcript](https://doi.org/10.5281/zenodo.5797072) | Three parts: education, communication, tools | The three parts. |
 
-To place a 2025 or 2024 contribution exactly, add `"t"` (seconds into the part) to its slot, from
-the stream's chapter list, and rebuild.
+The descriptions were read from the playlists' RSS feeds (`youtube.com/feeds/videos.xml?playlist_id=…`),
+which carry each video's full description. A feed lists only a playlist's latest 15 videos.
 
 ## Rebuild
 
@@ -55,13 +55,12 @@ Needs Python 3 with Pillow. Thumbnails already in `assets/symposium/YEAR/` are k
 
 ## Live sessions and chapter times
 
-Live sessions open in the day's stream. Where `chapters` in `videos-2026.json` gives a session's
-start in seconds (keyed by the program's session id), the page uses it. Otherwise the start is
-worked out from the published schedule (`start_utc` of the session minus `start_utc` of the stream),
-so it may be a few minutes either side. Sessions the program lists as keynotes are labelled
-Keynote, with the session's own title where it differs (Karl Friston's talk is in the Opening Keynote
-and Panel, 13:00 on Day 1). To make them exact, copy the
-chapter times from each day stream's YouTube description into `chapters` and rebuild.
+Live sessions open in the day's stream. `chapters` in `videos-2026.json` gives each session's start in
+seconds (keyed by the program's session id), copied from the chapter list in each day stream's
+description; without one, the start would be worked out from the published schedule. `extras` lists
+the lightning talks the streams hold that are not in the program. Sessions the program lists as
+keynotes are labelled Keynote, with the session's own title where it differs (Karl Friston's talk is
+in the Opening Keynote and Panel, 56:08 into Day 1).
 
 ## Another year
 
