@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A murmuration, one expectation at a time — Active Inference Institute</title>
+<meta name="description" content="A few thousand starlings at dusk, each reducing its own prediction error about the distance to its seven nearest neighbours. Watch the flock, then build it from a single bird in six small steps.">
+<link rel="icon" href="../assets/favicon-32.png">
+<style>
+/* ── New-edition shell. Copy this whole <style> block unchanged; add piece-specific rules after it. ── */
+:root{
+  --paper:#faf9f8; --wash:#f3f1ee; --card:#ffffff; --ink:#0a0a0a; --text:#1a1918; --soft:#5a5856; --faint:#8a8886;
+  --line:#e2dfdb; --accent:#c54a2a; --accent-deep:#a83a1e; --gold:#b08a12; --blue:#2c5d8a; --green:#2f6f55; --violet:#5b4a8a;
+  --stage:#0d0f12; --stage-ink:#f1eee9; --stage-line:rgba(255,255,255,.14);
+  --serif:Georgia,'Times New Roman',Times,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#0e0d0c; --wash:#161513; --card:#1a1917; --ink:#faf9f8; --text:#ebe8e3; --soft:#b3aea7; --faint:#8a857e;
+  --line:#2c2a27; --accent:#e06a48; --accent-deep:#f08462; --gold:#d6b24a; --blue:#7fb0dc; --green:#7cc0a2; --violet:#a999d8;
+  color-scheme:dark; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.skip{position:absolute;left:16px;top:-80px;background:var(--accent);color:#fff;padding:10px 16px;z-index:50;font:400 14px var(--sans)}
+.skip:focus{top:10px}
+
+/* top bar: always black, as on the main site */
+.bar{background:#0a0a0a;color:#faf9f8;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#faf9f8;text-decoration:none;font:400 16px/1.2 var(--serif)}
+.brand i{font:italic 400 26px/1 var(--serif);color:#e06a48}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.72);text-decoration:none;padding:15px 12px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{color:#fff}
+.bar nav a.pill{border:1px solid rgba(255,255,255,.28);padding:0 14px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span+span::before{content:"·";margin-right:14px;color:var(--faint)}
+h1{font:400 clamp(34px,5.4vw,60px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:12px 0 14px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent-deep)}
+.lede{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:var(--soft);max-width:60ch}
+
+/* the instrument: a stage and a live read-out beside it */
+.bench{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);gap:20px;align-items:start}
+.stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;font:500 12px/1.4 var(--sans);letter-spacing:.03em;color:rgba(241,238,233,.78);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
+.panel+.panel{margin-top:14px}
+.panel h2,.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font:400 15px/1.4 var(--serif)}
+.read dt{color:var(--soft)}
+.read dd{font:500 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.meter{height:6px;background:var(--wash);position:relative;margin:4px 0 10px}
+.meter>i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;align-items:center}
+.btn{font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg .btn{border:0;border-right:1px solid var(--ink)} .seg .btn:last-child{border-right:0}
+.field{display:grid;gap:4px;min-width:200px;flex:1 1 220px}
+.field label{display:flex;justify-content:space-between;gap:10px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+.field output{font:500 13.5px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.field small{font:400 13px/1.35 var(--sans);color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--accent);background:transparent}
+
+/* reading sections */
+.sec{border-top:1px solid var(--line);margin-top:clamp(36px,6vw,64px);padding-top:clamp(24px,4vw,40px)}
+.sec>h2{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif);color:var(--ink);margin-bottom:6px}
+.sec>.kicker{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,3vw,36px);margin-top:18px}
+.prose{max-width:66ch} .prose p{margin:0 0 .9em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;align-items:start;padding:16px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{content:counter(s);font:400 30px/1 var(--serif);color:var(--accent-deep)}
+.steps b{font:600 16px/1.35 var(--serif);color:var(--ink);display:block}
+.steps .btn{margin-top:10px}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px 18px;margin:14px 0;overflow-x:auto}
+.eq math{font-size:1.12em} .eq .live{display:block;margin-top:8px;font:500 14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
+.eq .name{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:16px 0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:60ch}
+blockquote cite{display:block;font:500 12.5px/1.4 var(--sans);font-style:normal;letter-spacing:.03em;color:var(--soft);margin-top:8px}
+.sources{list-style:none;display:grid;gap:10px;margin-top:16px;font-size:15.5px;line-height:1.5}
+.sources li{padding-left:18px;position:relative} .sources li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.note{font:400 14.5px/1.5 var(--sans);color:var(--soft)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 8px;color:var(--soft);margin:0 6px 6px 0}
+.foot{margin-top:clamp(40px,7vw,80px);background:#0a0a0a;color:rgba(255,255,255,.62);font:400 13.5px/1.6 var(--sans)}
+.foot .wrap{padding-top:28px;padding-bottom:34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:rgba(255,255,255,.85)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){ .bench{grid-template-columns:1fr} h1{max-width:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+
+/* ── piece-specific ── */
+.arena{margin-bottom:22px}
+#sky{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:pan-y;background:#1a1d26}
+@media (max-width:700px){ #sky{aspect-ratio:1/1} }
+#fail{display:none;padding:48px 20px;text-align:center;font:400 16px/1.5 var(--sans);color:var(--stage-ink)}
+.stage .cap{text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#say{font:400 16.5px/1.5 var(--serif);color:var(--ink);min-height:4.5em}
+#chart{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--paper)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font:500 12.5px/1.4 var(--sans);color:var(--soft)}
+.key i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--accent)}
+.key .kP i{background:var(--blue)} .key .kM i{background:var(--gold);height:9px;width:2px}
+.prose h3.label{margin-bottom:10px}
+.eq .live b{font-weight:600;color:var(--ink)}
+.spiral{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.spiral li{border-right:1px solid var(--line)} .spiral li:last-child{border-right:0}
+.spiral a{display:block;padding:12px 14px;text-decoration:none;color:var(--soft);font:400 13.5px/1.4 var(--sans);height:100%}
+.spiral a:hover{background:var(--wash)}
+.spiral b{display:block;font:400 26px/1 var(--serif);color:var(--accent-deep);margin-bottom:6px}
+.stp-media canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#191c27;touch-action:pan-y}
+#m5{touch-action:none;cursor:grab}
+.stp-live{margin-top:10px;font:500 13.5px/1.55 var(--mono);font-variant-numeric:tabular-nums;color:var(--soft);min-height:3.1em}
+.stp-live b{color:var(--ink);font-weight:600}
+.stp .eq{margin:6px 0 14px;padding:12px 14px}
+.stp .controls{margin:10px 0 0;padding:12px 0 2px;border-top:1px solid var(--line)}
+.stp .newin{padding:10px 0 12px;border-top:1px solid var(--line)}
+.stp .newin b{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--violet);margin-right:6px}
+.stp .field{min-width:150px;flex:1 1 150px}
+@media (max-width:860px){ .spiral{grid-template-columns:repeat(3,1fr)} .spiral li:nth-child(3){border-right:0} .spiral li:nth-child(-n+3){border-bottom:1px solid var(--line)} }
+@media (max-width:420px){ .spiral{grid-template-columns:repeat(2,1fr)} .spiral li{border-bottom:1px solid var(--line)} .spiral li:nth-child(3){border-right:1px solid var(--line)} .spiral li:nth-child(2n){border-right:0} }
+.arena .controls{align-items:start}
+@media (max-width:520px){ .stp .field{flex:1 1 100%} }
+/* ── clips: watch, then do ── */
+.layers{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);background:var(--card)}
+.layers li{padding:14px 16px;border-right:1px solid var(--line);font:400 14.5px/1.45 var(--sans);color:var(--soft)}
+.layers li:last-child{border-right:0}
+.layers b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.layers b i{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);vertical-align:1px}
+.layers li:nth-child(2) b i{background:var(--blue)} .layers li:nth-child(3) b i{background:var(--violet)}
+.clips{list-style:none;margin-top:22px;display:grid;gap:18px}
+.clip{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.clip-media{padding:18px;border-right:1px solid var(--line);align-self:start}
+.clip-body{padding:20px 24px 22px;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;background:#14110d;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame{container-type:inline-size}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#0a0a0a;color:#fff;cursor:pointer;text-align:left;display:block;overflow:hidden}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.75cqw;background:#c54a2a}
+.poster .org{position:absolute;left:10.4cqw;top:5.4cqw;transform:translateY(-50%);font:500 max(11px,2.75cqw)/1 var(--serif);color:#fff;white-space:nowrap}
+.poster .brand{position:absolute;right:3.6cqw;top:5.4cqw;transform:translateY(-50%);background:#c54a2a;color:#fff;font:700 max(11px,2.45cqw)/1 var(--serif);letter-spacing:.03em;padding:1.1cqw 1.7cqw;white-space:nowrap}
+.poster .kick{position:absolute;left:3.6cqw;top:15.2cqw;font:600 max(9.5px,1.9cqw)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e98a6c}
+.poster .ttl{position:absolute;left:3.6cqw;top:19.2cqw;width:50cqw;font:400 5.9cqw/1.08 var(--serif);letter-spacing:-.012em;color:#fff}
+.poster .go{position:absolute;left:50%;top:67%;width:14.5cqw;height:10.2cqw;margin:-5.1cqw 0 0 -7.25cqw;border-radius:2.7cqw;background:#c54a2a;display:grid;place-items:center;box-shadow:0 0 0 .5cqw rgba(10,10,10,.55);transition:transform .18s ease,background .18s ease}
+.poster .go::before{content:"";border-style:solid;border-width:2.1cqw 0 2.1cqw 3.6cqw;border-color:transparent transparent transparent #fff;margin-left:.6cqw}
+.poster:hover .go,.poster:focus-visible .go{transform:scale(1.08);background:#e0431f}
+.poster:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.poster .from{position:absolute;left:3.6cqw;bottom:4.2cqw;font:500 max(10px,2.05cqw)/1.2 var(--sans);letter-spacing:.03em;color:rgba(255,255,255,.82)}
+.poster .len{position:absolute;right:3.6cqw;bottom:3.6cqw;background:rgba(0,0,0,.82);color:#fff;font:600 max(11px,2.3cqw)/1 var(--sans);font-variant-numeric:tabular-nums;padding:.9cqw 1.2cqw;border-radius:.8cqw}
+.frame-note{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font:400 13px/1.45 var(--sans);color:var(--soft)}
+.frame-note a{white-space:nowrap}
+.clip-when{display:flex;align-items:baseline;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
+.clip-when i{font:400 30px/1 var(--serif);font-style:normal;letter-spacing:0;color:var(--accent-deep)}
+.clip h3{font:400 clamp(22px,2.4vw,28px)/1.18 var(--serif);color:var(--ink);margin-bottom:10px}
+.clip .plain{font:400 18px/1.5 var(--serif);color:var(--text);margin-bottom:16px;max-width:46ch}
+.clip .row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.clip .row>span{font:600 10.5px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.clip .row q{font-style:italic;color:var(--ink);quotes:"“" "”"}
+.clip .row time{font:500 13px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.clip .row .btn{margin-top:10px}
+.deeper{border-top:1px solid var(--line)}
+.deeper summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font:600 11.5px/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.deeper summary::-webkit-details-marker{display:none}
+.deeper summary::after{content:"+";font:400 22px/1 var(--serif);color:var(--accent-deep)}
+.deeper[open] summary::after{content:"–"}
+.deeper summary small{font:500 11px/1.3 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--violet);margin-left:auto}
+.deeper div{font:400 15px/1.55 var(--serif);color:var(--text);padding:2px 0 6px;border-left:3px solid var(--violet);padding-left:14px;margin-bottom:6px}
+.deeper div p{margin:0 0 .7em} .deeper div p:last-child{margin:0}
+.clips-foot{margin-top:16px;max-width:76ch}
+@media (max-width:860px){ .clip{grid-template-columns:1fr} .clip-media{border-right:0;border-bottom:1px solid var(--line);padding:14px} .clip-body{padding:18px 16px 18px} .layers{grid-template-columns:1fr} .layers li{border-right:0;border-bottom:1px solid var(--line)} .layers li:last-child{border-bottom:0} }
+@media (max-width:420px){ .clip .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the simulation</a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">π</i><span>Active Inference Institute</span><small>Simulations</small></a>
+  <nav aria-label="Simulation">
+    <a href="../pages/simulations.html">All simulations</a>
+    <a href="#steps">Step by step</a>
+    <a href="#watch">Clips</a>
+    <a class="pill" href="#maths">The mathematics</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span>Chapters 4 &amp; 8</span><span>Beginner</span><span>New</span></p>
+    <h1>A murmuration, one <em>expectation</em> at a time</h1>
+    <p class="lede">Dusk over a reed bed. Each starling watches its seven nearest neighbours and expects them to stay about two metres away. No bird is told to follow, to line up or to flee. Watch the flock first. Then build it from a single bird, in six small steps, underneath.</p>
+  </section>
+
+  <section class="arena" aria-label="Simulation">
+    <div class="stage" id="stage"><canvas id="sky" role="img" tabindex="0" aria-label="A dusk sky over still water, with reeds in the foreground and a far line of trees. A few thousand starlings fly as one dark, shifting cloud above the water. The cloud thickens and thins as the birds turn."></canvas><p id="fail">This sky needs WebGL 2, which this browser has switched off. The six steps, the clips and the mathematics below still work.</p><p class="cap" id="cap"></p></div>
+    <div class="controls">
+      <button class="btn primary" id="pause" aria-pressed="false">Pause</button>
+      <button class="btn" id="snd" aria-pressed="false">Sound</button>
+      <button class="btn" id="falcon">Send the falcon</button>
+      <button class="btn" id="act" aria-pressed="true">Action on</button>
+      <button class="btn" id="web" aria-pressed="false">Show who watches whom</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+    <div class="controls">
+      <div class="field"><label for="kn">Neighbours watched <output id="knv" for="kn">7</output></label><input id="kn" type="range" min="1" max="12" step="1" value="7"><small>How many nearest birds each one attends to.</small></div>
+      <div class="field"><label for="eta">Expected distance <output id="etav" for="eta">2.2 m</output></label><input id="eta" type="range" min="1.2" max="5" step="0.1" value="2.2"><small>How far away a bird expects each neighbour to be.</small></div>
+      <div class="field"><label for="prec">Trust in the senses <output id="precv" for="prec">2.0</output></label><input id="prec" type="range" min="0.2" max="6" step="0.1" value="2"><small>Sensory precision: how much weight a bird gives to what it sees.</small></div>
+      <div class="field"><label for="wind">Wind <output id="windv" for="wind">calm</output></label><input id="wind" type="range" min="0" max="1" step="0.01" value="0"><small>Gusts that carry the birds and pull the flock out of shape.</small></div>
+    </div>
+  </section>
+
+  <section class="bench" aria-label="Measurements">
+    <div>
+      <div class="panel"><h2>Free energy and flying together, the last minute</h2>
+        <canvas id="chart" width="900" height="300" role="img" aria-label="A chart of the last sixty seconds. One line is free energy per bird, on a scale that multiplies by ten at each step. The other is how closely the birds share a heading, from 0 to 1."></canvas>
+        <p class="key"><span><i></i>Free energy per bird (each gridline is ten times the one below)</span><span class="kP"><i></i>Flying together, 0 to 1</span><span class="kM"><i></i>Falcon sent, or action switched</span></p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel"><h2>The flock, measured</h2>
+        <dl class="read">
+          <dt>Flying together</dt><dd id="r1">–</dd>
+          <dt>In one flock</dt><dd id="r2">–</dd>
+          <dt>Free energy per bird</dt><dd id="r3">–</dd>
+          <dt>Nearest neighbour</dt><dd id="r4">–</dd>
+          <dt>A change of course is shared across</dt><dd id="r6">–</dd>
+          <dt>Birds</dt><dd id="r5">–</dd>
+        </dl>
+      </div>
+      <div class="panel"><h2>Now</h2><p id="say" aria-live="polite"></p></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="steps"><p class="kicker">Step by step</p><h2>Build the flock from one bird</h2>
+    <div class="prose"><p>Each step below is a small flock seen from above, running the same model as the sky. Each adds one idea to the one before and comes back to the same short sum. Guess what will happen before you press anything. The numbers under each picture are read from that picture as it runs.</p></div>
+    <ol class="spiral" aria-label="The six steps">
+      <li><a href="#step-1"><b>1</b>A gap and an expectation</a></li>
+      <li><a href="#step-2"><b>2</b>A belief in between</a></li>
+      <li><a href="#step-3"><b>3</b>Acting on the error</a></li>
+      <li><a href="#step-4"><b>4</b>Why birds line up</a></li>
+      <li><a href="#step-5"><b>5</b>Seven neighbours</a></li>
+      <li><a href="#step-6"><b>6</b>Many birds</a></li>
+    </ol>
+    <ol class="clips">
+      <li class="clip stp" id="step-1">
+        <div class="clip-media stp-media"><canvas id="m1" width="640" height="400" role="img" aria-label="Two birds seen from above, flying to the right, one behind the other. A ruler under them shows the gap between them and a mark where the rear bird expects to be."></canvas><p class="stp-live" id="m1l"></p>
+          <div class="controls">
+          <div class="field"><label for="m1g">Starting gap <output id="m1gv" for="m1g">6.0 m</output></label><input id="m1g" type="range" min="0.8" max="8" step="0.1" value="6"></div>
+          <div class="field"><label for="m1e">Expected distance η <output id="m1ev" for="m1e">2.2 m</output></label><input id="m1e" type="range" min="1.2" max="4.5" step="0.1" value="2.2"></div>
+          <button class="btn" id="m1r">Start again</button>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>One neighbour</p>
+          <h3>A gap and an expectation</h3>
+          <p class="plain">Two birds. The one in front flies straight on. The one behind senses how far ahead it is, and expects that distance to be a particular value. Everything else on this page grows from the difference between those two numbers.</p>
+          <div class="eq"><span class="name">The difference</span>
+            <math display="block"><mi>y</mi><mo>−</mo><mi>η</mi><mspace width="1.4em"/><mtext>sensed distance minus expected distance</mtext></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>Start the rear bird far behind, then very close. Where does it end up each time? Then change what it expects.</div></div>
+          <p class="note newin"><b>New here</b>The sensed distance <i>y</i> and the expected distance <i>η</i>. The rear bird settles where the two agree. Steps 2 and 3 open up how.</p>
+        </div>
+      </li>
+
+      <li class="clip stp" id="step-2">
+        <div class="clip-media stp-media"><canvas id="m2" width="640" height="400" role="img" aria-label="The same two birds, held a fixed distance apart. A ruler shows three marks: the sensed distance, the distance the rear bird expects, and its belief, which sits between them. A bar shows free energy in three parts."></canvas><p class="stp-live" id="m2l"></p>
+          <div class="controls">
+          <div class="field"><label for="m2g">Real distance <output id="m2gv" for="m2g">5.0 m</output></label><input id="m2g" type="range" min="0.8" max="8" step="0.1" value="5"></div>
+          <div class="field"><label for="m2y"><span>Trust in the senses Π<sub>y</sub></span> <output id="m2yv" for="m2y">2.0</output></label><input id="m2y" type="range" min="0.2" max="6" step="0.1" value="2"></div>
+          <div class="field"><label for="m2x"><span>Trust in the expectation Π<sub>x</sub></span> <output id="m2xv" for="m2x">2.0</output></label><input id="m2x" type="range" min="0.2" max="6" step="0.1" value="2"></div>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>Inside the bird</p>
+          <h3>A belief in between</h3>
+          <p class="plain">Hold the rear bird where it is, so it cannot move closer. It still has to settle what it thinks the distance is. Its belief <i>μ</i> is pulled one way by what it senses and the other way by what it expects. How hard each pulls is its precision.</p>
+          <div class="eq"><span class="name">Two errors and their sum</span>
+            <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>ε</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mi>μ</mi><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mi>x</mi></msub><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><mi>α</mi><mo>(</mo><mi>μ</mi><mo>−</mo><mi>η</mi><mo>)</mo></mtd></mtr><mtr><mtd><mi>F</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>x</mi></msub><msubsup><mi>ε</mi><mi>x</mi><mn>2</mn></msubsup><mo>]</mo></mtd></mtr></mtable></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>Raise trust in the senses. Which way does the belief move along the ruler? Now raise trust in the expectation instead.</div></div>
+          <p class="note newin"><b>New here</b>A belief <i>μ</i>, two prediction errors, and free energy <i>F</i>: the errors squared, each weighted by its precision <i>Π</i>. The belief moves to make <i>F</i> small. That is perception. The middle term, about how fast the distance is changing, arrives in step 3.</p>
+        </div>
+      </li>
+
+      <li class="clip stp" id="step-3">
+        <div class="clip-media stp-media"><canvas id="m3" width="640" height="400" role="img" aria-label="The same two birds. The rear bird can now be released to act. A strip along the bottom traces its free energy over the last ten seconds, in three parts."></canvas><p class="stp-live" id="m3l"></p>
+          <div class="controls">
+          <button class="btn primary" id="m3a" aria-pressed="false">Let it act</button>
+          <button class="btn" id="m3r">Start again</button>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>The other way out</p>
+          <h3>Acting on the error</h3>
+          <p class="plain">A belief can only meet the senses halfway. The bird has a second way to shrink the same free energy: move, so that what it senses changes. It cannot change the distance in an instant. It can change how fast the distance is closing, so that is the error its wings answer.</p>
+          <div class="eq"><span class="name">Action follows one error</span>
+            <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>=</mo><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>,</mo><mspace width="1.2em"/><mover><mi>v</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>v</mi></mrow></mfrac><mo>=</mo><msub><mi>κ</mi><mi>a</mi></msub><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mover><mi>r</mi><mo>^</mo></mover></mtd></mtr></mtable></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>The bird starts held, six metres back, with its free energy high. Release it. Which of the three parts of <i>F</i> falls first, and does any part rise on the way?</div></div>
+          <p class="note newin"><b>New here</b>The sensed rate of change <i>y′</i>, the belief about it <i>μ′</i>, and action. Too far away, the bird believes the gap should be closing; if it is not, the error pushes it along <i>r̂</i>, the direction of its neighbour. Too close, the same error has the opposite sign. No rule says “approach” or “keep away”.</p>
+        </div>
+      </li>
+
+      <li class="clip stp" id="step-4">
+        <div class="clip-media stp-media"><canvas id="m4" width="640" height="400" role="img" aria-label="Two birds seen from above, flying side by side. One can be made to turn; the other follows the turn."></canvas><p class="stp-live" id="m4l"></p>
+          <div class="controls">
+          <span class="seg" role="group" aria-label="The upper bird's course">
+            <button class="btn" id="m4l1" aria-pressed="false">Turn away</button>
+            <button class="btn" id="m4s" aria-pressed="true">Straight</button>
+            <button class="btn" id="m4r1" aria-pressed="false">Turn toward</button>
+          </span>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">4</i>No rule for it</p>
+          <h3>Why birds line up</h3>
+          <p class="plain">Put the two birds side by side, already the expected distance apart. Turn one of them. At that instant the distance is still right, but it has started to change, and the other bird did not expect that. Cancelling the surprise means turning the same way.</p>
+          <div class="eq"><span class="name">What the rate of change contains</span>
+            <math display="block"><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mover><mi>r</mi><mo>^</mo></mover><mo>·</mo><mo>(</mo><msub><mi>v</mi><mi>j</mi></msub><mo>−</mo><mi>v</mi><mo>)</mo></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>When the upper bird turns away, will the lower one follow at once, overshoot, or lag? Watch both headings in the numbers.</div></div>
+          <p class="note newin"><b>New here</b>Nothing in the sum. The rate of change <i>y′</i> was already there in step 3. It holds the neighbour’s velocity <i>v<sub>j</sub></i> as well as the bird’s own <i>v</i>, measured along the line between them, so matching it means matching the neighbour’s course. This works for a neighbour to the side. A neighbour straight ahead that turns changes <i>y′</i> very little at first.</p>
+        </div>
+      </li>
+
+      <li class="clip stp" id="step-5">
+        <div class="clip-media stp-media"><canvas id="m5" width="640" height="400" role="img" aria-label="One bird among seven neighbours, seen from above. A thin arrow from the bird toward or away from each neighbour shows that neighbour's push. A thick arrow shows the sum."></canvas><p class="stp-live" id="m5l"></p>
+          <div class="controls">
+          <div class="field"><label for="m5k"><span>Neighbours watched <i>k</i></span> <output id="m5kv" for="m5k">7</output></label><input id="m5k" type="range" min="1" max="7" step="1" value="7"></div>
+          <button class="btn" id="m5n">Knock it out of place</button>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">5</i>The same sum, seven times</p>
+          <h3>Seven neighbours</h3>
+          <p class="plain">A starling attends to its six or seven nearest neighbours, however far away they are (Ballerini et al. 2008). Give the bird one belief and one set of errors for each. Each neighbour pushes along its own line. The bird feels the average.</p>
+          <div class="eq"><span class="name">Average over the neighbours</span>
+            <math display="block"><mtable columnalign="left"><mtr><mtd><mi>F</mi><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>F</mi><mi>j</mi></msub><mo>,</mo><mspace width="1.2em"/><mover><mi>v</mi><mo>˙</mo></mover><mo>=</mo><mfrac><msub><mi>κ</mi><mi>a</mi></msub><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo><mo>,</mo><mi>j</mi></mrow></msub><msub><mover><mi>r</mi><mo>^</mo></mover><mi>j</mi></msub></mtd></mtr></mtable></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>Drag the orange bird out of place, or press the button. Which arrows grow? Then lower the number of neighbours to one and try again.</div></div>
+          <p class="note newin"><b>New here</b>Only the average. The seven neighbours in this picture hold their course so that the arrows are easy to read. In the sky above, every neighbour is doing the same sum about its own seven.</p>
+        </div>
+      </li>
+
+      <li class="clip stp" id="step-6">
+        <div class="clip-media stp-media"><canvas id="m6" width="640" height="400" role="img" aria-label="Ninety birds seen from above, starting with scattered headings and coming to fly the same way."></canvas><p class="stp-live" id="m6l"></p>
+          <div class="controls">
+          <button class="btn" id="m6a">Scatter a little</button>
+          <button class="btn" id="m6b">Scatter in every direction</button>
+        </div>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">6</i>Everyone at once</p>
+          <h3>Many birds</h3>
+          <p class="plain">Ninety birds, each doing the sum of step 5 about its own seven neighbours, start out pointing up to 85 degrees either side of straight ahead. Nobody measures the flock. From outside, one number sums up how well they agree.</p>
+          <div class="eq"><span class="name">Flying together, as an observer measures it</span>
+            <math display="block"><mi>P</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo></math>
+          </div>
+          <div class="row"><span>Predict first</span><div>How long until they share a course: one second, five, or thirty? Then scatter them fully, in every direction, and see whether one flock or several comes out.</div></div>
+          <p class="note newin"><b>New here</b>Polarisation <i>P</i>: the length of the average heading, 1 when every bird points the same way. The birds do not compute it. Now go back up to the sky and send the falcon. To the birds it is one more neighbour, expected to be 18 metres away.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" id="watch"><p class="kicker">AII: EduActive · Watch, then do</p><h2>Three short clips, three things to try</h2>
+    <div class="prose"><p>These passages come from three Institute recordings: an interview with Conor Heins, a guest stream on collective intelligence, and a lecture on collective behaviour. Each is between half a minute and a minute and a half. Watch one, then press its button and look for the same thing in the sky at the top of the page.</p></div>
+    <ul class="layers" aria-label="How each clip is laid out">
+      <li><b><i aria-hidden="true"></i>The idea</b>A few plain sentences. Enough on its own.</li>
+      <li><b><i aria-hidden="true"></i>Listen for, then try</b>One line from the clip, and one thing to do in the sky.</li>
+      <li><b><i aria-hidden="true"></i>In the model</b>Which term carries the idea, and how this page differs from what is said.</li>
+    </ul>
+    <ol class="clips">
+      <li class="clip" id="clip-1">
+        <div class="clip-media">
+          <div class="frame" data-v="nf57wi3qLjk" data-start="1206" data-end="1287" data-art="10" data-title="Folded over on themselves, from Active Inference Insights 019">
+            <button class="poster" type="button" aria-label="Play the clip: Folded over on themselves. Starts at 20:06 and runs for 1 min 21 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A murmuration · clip 1 of 3</span><span class="ttl">Folded over on themselves</span><span class="go" aria-hidden="true"></span><span class="from">Active Inference Insights 019 · from 20:06</span><span class="len">1:21</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 20:06. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/nf57wi3qLjk?t=1206" target="_blank" rel="noopener">Open on YouTube at 20:06</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">1</i>Before you start</p>
+          <h3>Folded over on themselves</h3>
+          <p class="plain">Many fish schools are close to flat. A starling flock fills the sky in three dimensions, and its shape folds and shimmers. Researchers film whole flocks to recover where every bird is. What the display is for is still an open question.</p>
+          <div class="row"><span>Listen for</span><div><q>Starling flocks have very interesting three-dimensional structure. You’ve probably seen what they call murmurations, these kind of shimmering… they almost look like chaotic strange attractors, the way that they’re folded over on themselves.</q> <a href="https://youtu.be/nf57wi3qLjk?t=1236" target="_blank" rel="noopener" aria-label="Open on YouTube at 20:36"><time>20:36</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Fine lines will join every bird to the neighbours it is attending to. Say whether you expect the lines to stay inside one sheet of the flock or to cross between sheets where it folds. Then look.<br><button class="btn" data-step="1">Show who watches whom</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 1</small></summary><div><p>The lines are the neighbour sets of equation 1: for each bird, the <i>k</i> birds nearest to it at that moment. They are recomputed as the birds move, and a bird keeps its belief about a neighbour only for as long as that bird stays in its set.</p><p>The shape of the flock on this page is not something the birds hold a belief about. It comes from the roost they circle, the height band they keep to and the moving air, which are plain steering terms here and are listed under “What this model leaves out”. The darkness of the cloud is the birds overlapping on the screen and showing more wing as they bank.</p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-2">
+        <div class="clip-media">
+          <div class="frame" data-v="odkks5F9ZMM" data-start="128" data-end="197" data-art="11" data-title="Simple rules, or something more, from ActInf GuestStream 009.1">
+            <button class="poster" type="button" aria-label="Play the clip: Simple rules, or something more. Starts at 2:08 and runs for 1 min 09 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A murmuration · clip 2 of 3</span><span class="ttl">Simple rules, or something more</span><span class="go" aria-hidden="true"></span><span class="from">ActInf GuestStream 009.1 · from 2:08</span><span class="len">1:09</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 2:08. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/odkks5F9ZMM?t=128" target="_blank" rel="noopener">Open on YouTube at 2:08</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">2</i>While it runs</p>
+          <h3>Simple rules, or something more</h3>
+          <p class="plain">A murmuration is a classic example of a group doing something no member plans. The usual way to model it is to give every animal a few simple rules for reacting to its neighbours. The birds on this page are given no such rules. Each has an expectation, a belief and a body.</p>
+          <div class="row"><span>Listen for</span><div><q>To be able to do that in a computable way, you assume that individual agents are following simple rules to react to the environment and to their peers.</q> <a href="https://youtu.be/odkks5F9ZMM?t=188" target="_blank" rel="noopener" aria-label="Open on YouTube at 3:08"><time>3:08</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Take action away. The birds will still sense their neighbours and still update their beliefs, but will no longer steer by them. Say what you expect to happen to the flock and to the free energy line. Then switch action back on.<br><button class="btn" data-step="2">Action off</button></div></div>
+          <details class="deeper"><summary>In the model <small>equations 3 and 4</small></summary><div><p>With action off, equation 4 is multiplied by zero for the neighbour channels. Equation 3 keeps running, so beliefs still follow the senses, but nothing brings the senses back toward what is expected. The roost and height terms still steer the birds, which is why they keep circling.</p><p>The speaker is setting out two traditions, simple reactive agents and sophisticated social ones, before presenting a model of his own that is not the one on this page. The contrast drawn here, between writing rules in and letting them fall out of one quantity, follows Heins et al. (2024).</p></div></details>
+        </div>
+      </li>
+      <li class="clip" id="clip-3">
+        <div class="clip-media">
+          <div class="frame" data-v="ran1M2UmD80" data-start="2002" data-end="2036" data-art="12" data-title="How sure is each bird, from ActInf for the Social Sciences 2023">
+            <button class="poster" type="button" aria-label="Play the clip: How sure is each bird. Starts at 33:22 and runs for 34 s. The video loads from YouTube."><canvas width="1280" height="720" aria-hidden="true"></canvas><span class="org">Active Inference Institute</span><span class="brand">AII: EduActive</span><span class="kick">A murmuration · clip 3 of 3</span><span class="ttl">How sure is each bird</span><span class="go" aria-hidden="true"></span><span class="from">ActInf for the Social Sciences 2023 · from 33:22</span><span class="len">0:34</span></button>
+          </div>
+          <p class="frame-note"><span>Plays here, from 33:22. Nothing loads from YouTube until you press play.</span><a href="https://youtu.be/ran1M2UmD80?t=2002" target="_blank" rel="noopener">Open on YouTube at 33:22</a></p>
+        </div>
+        <div class="clip-body">
+          <p class="clip-when"><i aria-hidden="true">3</i>Afterwards</p>
+          <h3>How sure is each bird</h3>
+          <p class="plain">In this kind of model an animal carries more than a guess. It also carries a sense of how far to trust its guess and how far to trust its eyes. The paper being read aloud found that these private settings change what the whole group does.</p>
+          <div class="row"><span>Listen for</span><div><q>We also explore how individual beliefs about uncertainty… determine collective decision-making accuracy.</q> <a href="https://youtu.be/ran1M2UmD80?t=2014" target="_blank" rel="noopener" aria-label="Open on YouTube at 33:34"><time>33:34</time></a></div></div>
+          <div class="row"><span>Then try</span><div>Trust in the senses will drop to a tenth of its usual value. Say whether you expect the flock to tighten, loosen or stay much the same. Then watch “Flying together” for half a minute.<br><button class="btn" data-step="3">Lower trust in the senses</button></div></div>
+          <details class="deeper"><summary>In the model <small>equation 2</small></summary><div><p>“Trust in the senses” is the sensory precision <i>Π<sub>y</sub></i> of equation 2. It weights the two sensory errors in <i>F</i>, and so it sets both how fast a belief follows what is seen (equation 3) and how hard the same error pushes on the body (equation 4).</p><p>The speaker is reading the summary of the preprint that became Heins et al. (2024). The result he reads concerns how accurately a group chooses between options. This page does not test that. In our runs of 2,000 birds, lowering <i>Π<sub>y</sub></i> from 2 to 0.2 lowered “Flying together” from <span id="cP2">0.88</span> to <span id="cP02">0.84</span>, a small change.</p></div></details>
+        </div>
+      </li>
+    </ol>
+    <p class="note clips-foot">The quoted lines are taken from the automatic captions, with punctuation added and hesitations removed. The speakers are discussing published work, not this page; where the two differ, the notes say so. Each clip stops at the end of the passage. The full recordings are listed under Sources.</p>
+  </section>
+
+  <section class="sec" id="try"><p class="kicker">Learn by doing</p><h2>Try this in the sky</h2>
+    <ol class="steps">
+      <li><div><b>Take action away, then give it back.</b> With action off, free energy per bird climbs from about 0.2 to above 10 within twenty seconds, and the birds drift apart. Switch it back on and the line falls again within about ten seconds. Perception alone cannot keep the flock; the birds have to move.<br><button class="btn" data-step="2">Action off</button> <button class="btn" data-step="5">Action on</button></div></li>
+      <li><div><b>Watch one neighbour only.</b> With a single neighbour the birds pair off. They still circle the roost, because it steers each of them alike, but “In one flock” falls to a few per cent. With two neighbours most are linked again.<br><button class="btn" data-step="4">One neighbour</button> <button class="btn" data-step="6">Two neighbours</button></div></li>
+      <li><div><b>Change what they expect.</b> Slide “Expected distance” up to 4 metres and the cloud swells and thins. Nothing else was changed: the birds are making a different expectation come true. “Nearest neighbour” follows it.<br><button class="btn" data-step="7">Expect 4 metres</button></div></li>
+      <li><div><b>Send the falcon.</b> A bird that senses the falcon inside 18 metres has one more channel, with a long expected distance and a neighbour closing at speed. Watch the free energy line jump twentyfold or more, and the flock open and close.<br><button class="btn" data-step="8">Send the falcon</button></div></li>
+      <li><div><b>Turn the sound on.</b> The calls are synthesised, two voices to a bird as in the starling’s two-sided syrinx. They are not recordings. Calls come faster when the flock turns hard, and change when the falcon is near.<br><button class="btn" data-step="9">Sound on</button></div></li>
+      <li><div><b>Put it all back.</b><br><button class="btn" data-step="0">Reset</button></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="maths"><p class="kicker">The mathematics</p><h2>All of it in one place</h2>
+    <div class="prose">
+      <p>Every bird runs the same small model, a reduced form of the one in Heins et al. (2024). The numbers under each equation are those of one bird in the sky at this moment and of the nearest of its neighbours: <span id="mWho">bird 1</span>. <button class="btn" id="mNext" style="min-height:32px;padding:0 12px;vertical-align:baseline">Another bird</button></p>
+
+      <div id="eq-1" class="eq"><span class="name">1 · What a bird senses of each neighbour</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>y</mi><mi>j</mi></msub><mo>=</mo><mo>‖</mo><msub><mi>r</mi><mi>j</mi></msub><mo>−</mo><mi>r</mi><mo>‖</mo><mo>+</mo><mi>z</mi><mo>,</mo><mspace width="1.2em"/><msubsup><mi>y</mi><mi>j</mi><mo>′</mo></msubsup><mo>=</mo><msub><mover><mi>r</mi><mo>^</mo></mover><mi>j</mi></msub><mo>·</mo><mo>(</mo><msub><mi>v</mi><mi>j</mi></msub><mo>−</mo><mi>v</mi><mo>)</mo><mo>+</mo><msup><mi>z</mi><mo>′</mo></msup><mo>,</mo><mspace width="1.2em"/><mi>j</mi><mo>=</mo><mn>1</mn><mo>…</mo><mi>k</mi></mtd></mtr></mtable></math>
+        <span class="live" id="live1"></span>
+      </div>
+      <p>The bird is at <i>r</i> with velocity <i>v</i>; neighbour <i>j</i> is at <i>r<sub>j</sub></i> with velocity <i>v<sub>j</sub></i>, and <span style="white-space:nowrap"><i>r̂</i><sub><i>j</i></sub></span> is the unit vector pointing at it. The bird senses the distance <i>y</i> and how fast it is changing <i>y′</i>, each with a little random error <i>z</i>. Its neighbours are the <i>k</i> nearest birds, whatever their distance.</p>
+
+      <div id="eq-2" class="eq"><span class="name">2 · Prediction errors and free energy</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><msub><mi>ε</mi><mi>y</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mi>μ</mi><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>=</mo><msup><mi>y</mi><mo>′</mo></msup><mo>−</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>,</mo><mspace width="1em"/><msub><mi>ε</mi><mi>x</mi></msub><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><mi>α</mi><mo>(</mo><mi>μ</mi><mo>−</mo><mi>η</mi><mo>)</mo></mtd></mtr><mtr><mtd><mi>F</mi><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>[</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mi>y</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>y</mi></msub><msubsup><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>Π</mi><mi>x</mi></msub><msubsup><mi>ε</mi><mi>x</mi><mn>2</mn></msubsup><mo>]</mo></mtd></mtr></mtable></math>
+        <span class="live" id="live2"></span>
+      </div>
+      <p>For each neighbour the bird holds a belief <i>μ</i> about the distance and <i>μ′</i> about its rate of change. Its model of the world says that a distance relaxes toward the expected value <i>η</i> at rate <i>α</i>. The first two errors compare the senses with the beliefs. The third compares the beliefs with that model. Under Gaussian assumptions, variational free energy <i>F</i> is the sum of the squared errors, each weighted by a precision <i>Π</i> (an inverse variance). Terms that depend on neither belief nor action are left out, so only differences in <i>F</i> mean anything.</p>
+
+      <div id="eq-3" class="eq"><span class="name">3 · Perception: beliefs descend F</span>
+        <math display="block"><mtable columnalign="left"><mtr><mtd><mover><mi>μ</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>μ</mi><mo>′</mo></msup><mo>+</mo><msub><mi>κ</mi><mi>μ</mi></msub><mo>(</mo><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mi>y</mi></msub><mo>−</mo><msub><mi>Π</mi><mi>x</mi></msub><mi>α</mi><msub><mi>ε</mi><mi>x</mi></msub><mo>)</mo></mtd></mtr><mtr><mtd><msup><mover><mi>μ</mi><mo>˙</mo></mover><mo>′</mo></msup><mo>=</mo><msub><mi>κ</mi><mi>μ</mi></msub><mo>(</mo><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo></mrow></msub><mo>−</mo><msub><mi>Π</mi><mi>x</mi></msub><msub><mi>ε</mi><mi>x</mi></msub><mo>)</mo></mtd></mtr></mtable></math>
+        <span class="live" id="live3"></span>
+      </div>
+      <p>This is generalised filtering (Friston et al. 2010). Each belief moves down the gradient of <i>F</i>, and the belief about distance is also carried along by the belief about its rate of change.</p>
+
+      <div id="eq-4" class="eq"><span class="name">4 · Action: velocity descends the same F</span>
+        <math display="block"><mover><mi>v</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>κ</mi><mi>a</mi></msub><mfrac><mrow><mo>∂</mo><mi>F</mi></mrow><mrow><mo>∂</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>κ</mi><mi>a</mi></msub><mi>k</mi></mfrac><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>Π</mi><mi>y</mi></msub><msub><mi>ε</mi><mrow><mi>y</mi><mo>′</mo><mo>,</mo><mi>j</mi></mrow></msub><msub><mover><mi>r</mi><mo>^</mo></mover><mi>j</mi></msub></math>
+        <span class="live" id="live4"></span>
+      </div>
+      <p>The bird’s velocity enters <i>F</i> only through <i>y′</i> in equation 1, and the derivative of <i>y′</i> with respect to <i>v</i> is <span style="white-space:nowrap">−<i>r̂</i><sub><i>j</i></sub></span>. So each neighbour pushes along the line that joins it to the bird, by an amount set by one error. There is no term for attraction, repulsion or alignment. This is the push asked of the body. The body answers it with the limits listed below.</p>
+
+      <div id="eq-5" class="eq"><span class="name">5 · What is measured of the flock</span>
+        <math display="block"><mi>P</mi><mo>=</mo><mo>|</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>v</mi><mo>^</mo></mover><mi>i</mi></msub><mo>|</mo><mo>,</mo><mspace width="1.4em"/><mover><mi>F</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>F</mi><mi>i</mi></msub></math>
+        <span class="live" id="live5"></span>
+      </div>
+      <p>Polarisation <i>P</i> is the length of the average heading. <span style="white-space:nowrap"><i>F̄</i></span> is the free energy of equation 2 averaged over the birds; it is the line on the chart. The birds compute neither. “In one flock” is the share of birds in the largest set joined, directly or through others, by who is watching whom. “A change of course is shared across” is the distance at which two birds’ departures from the mean heading stop agreeing, as a share of the flock’s width (Cavagna et al. 2010).</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><p class="kicker">Reading</p><h2>Where this comes from</h2>
+    <div class="cols">
+      <div class="prose"><h3 class="label">What is established</h3>
+        <p>Starlings gather over their roost at dusk in flocks of hundreds to many thousands. Filming flocks over Rome in three dimensions showed that each bird interacts with a fixed number of nearest neighbours, six or seven, however near or far they happen to be, and not with everything inside a fixed distance (Ballerini et al. 2008; Bialek et al. 2012).</p>
+        <p>A small change in one bird’s course is correlated with changes across the whole flock, whatever the flock’s size (Cavagna et al. 2010). A turn starts with a few birds and crosses the rest as a wave that keeps its speed and hardly fades, which needs the birds’ turning to have inertia (Attanasi et al. 2014). When a falcon attacks, dark bands run through the flock away from it (Procaccini et al. 2011); a model suggests they are birds banking as they turn, so that more wing is seen (Hemelrijk et al. 2015).</p>
+        <p>Flocks have long been modelled by giving each animal rules: keep apart, stay close, line up (Reynolds 1987; Vicsek et al. 1995; Couzin et al. 2002; for starlings, Hildenbrandt et al. 2010). Heins et al. (2024) showed that such rules need not be written in. Agents that each minimise surprise about the distance to their neighbours, by updating beliefs and by moving, produce cohesion and coordinated motion, and the familiar social forces appear in the gradient of the free energy. This page follows that model in reduced form.</p>
+        <p>Is the flock itself an agent? Under the free energy principle a collective of inferring agents can, if it keeps a statistical boundary of its own (a Markov blanket), be treated as one larger agent with a generative model of its own. Waade et al. (2025) propose a way to estimate that group-level model from the behaviour of the individuals, and find, in a simple task that is not flocking, that it is not a plain copy or sum of the individuals’ models. This page stops one level down. Every belief on it belongs to a single bird, and polarisation and mean free energy are an observer’s summaries.</p>
+        <p>The free energy principle is a principle and a modelling framework. This page illustrates it. It is not evidence for it, and it does not show what real starlings compute.</p>
+      </div>
+      <div class="prose"><h3 class="label">What this model leaves out</h3>
+        <p>Compared with Heins et al. (2024): that model is in two dimensions, was compared with fish, and has each agent sense the average distance to the others in four visual sectors. Here each of the <i>k</i> nearest neighbours is its own channel, in three dimensions, which is our choice and follows the starling finding. Beliefs are kept to two generalised orders, with one sensory precision for both. The birds do not learn or adjust their model as they fly.</p>
+        <p>Added here, and not derived from free energy: the pull back toward the roost, the height band, and a liking for level flight (after Hildenbrandt et al. 2010); a cruising speed that each bird returns to, with speed held between three quarters and one and a half times that; a turn rate that lags the turn asked for by about a fifth of a second and cannot exceed a limit; random jitter on turning; slow eddies in the air and the wind. The falcon is treated as one more channel of equation 2, with an expected distance of 18 metres, sensed only inside that range. The falcon itself is not an inferring agent: it flies at the middle of the flock twice and leaves.</p>
+        <p id="leftwave">A turn does not cross this flock as it crosses a real one. In a test, 160 birds flew as a flat sheet and the birds along one edge were held on a course 35 degrees off for four seconds. The far edge turned by less than 10 degrees, and the held birds separated from the rest. The reason is in equation 1: a bird senses only how fast each distance is changing, and a neighbour ahead or behind that turns changes that very little. In real flocks a turn crosses the whole flock with almost no loss (Attanasi et al. 2014). Heins et al. show that an explicit alignment term can be recovered by also giving agents a model of the angle between headings; that is not done here.</p>
+        <p>Also absent: what a bird can and cannot see through the others; the flattened shape of real flocks and the way neighbours sit to the side more than ahead; tiredness, hunger and differences between birds; the descent into the reeds. No boundary around the flock is computed and no model is fitted to the flock as a whole, so the page makes no claim that this flock is an agent. Without the roost to hold it, this flock would travel in a straight line. The birds are drawn about twice life size so that they can be seen. The reeds, the water, the banking and the sound are for appearance. The settings for speed, noise and rates were chosen to give a clear picture and were not fitted to data.</p>
+      </div>
+    </div>
+    <ul class="sources">
+      <li data-clipsrc>Active Inference Institute (2024). Conor Heins ~ Active Inference Insights 019 ~ Collective Behaviour, Attention, Intelligence. Recording. <a href="https://www.youtube.com/watch?v=nf57wi3qLjk">youtube.com/watch?v=nf57wi3qLjk</a></li>
+      <li data-clipsrc>Active Inference Institute (2021). ActInf GuestStream #009.1 ~ “Collective intelligence and active inference”. Recording. <a href="https://www.youtube.com/watch?v=odkks5F9ZMM">youtube.com/watch?v=odkks5F9ZMM</a></li>
+      <li data-clipsrc>Active Inference Institute (2023). Collective Behavior (Lecture) ~ Daniel Friedman ~ Active Inference for the Social Sciences 2023. Recording. <a href="https://www.youtube.com/watch?v=ran1M2UmD80">youtube.com/watch?v=ran1M2UmD80</a></li>
+      <li>Heins, C., Millidge, B., Da Costa, L., Mann, R. P., Friston, K. J. &amp; Couzin, I. D. (2024). Collective behavior from surprise minimization. <i>Proceedings of the National Academy of Sciences</i> 121(17), e2320239121. <a href="https://doi.org/10.1073/pnas.2320239121">doi:10.1073/pnas.2320239121</a></li>
+      <li>Ballerini, M., Cabibbo, N., Candelier, R., Cavagna, A., Cisbani, E., Giardina, I., Lecomte, V., Orlandi, A., Parisi, G., Procaccini, A., Viale, M. &amp; Zdravkovic, V. (2008). Interaction ruling animal collective behavior depends on topological rather than metric distance: evidence from a field study. <i>Proceedings of the National Academy of Sciences</i> 105(4), 1232–1237. <a href="https://doi.org/10.1073/pnas.0711437105">doi:10.1073/pnas.0711437105</a></li>
+      <li>Cavagna, A., Cimarelli, A., Giardina, I., Parisi, G., Santagati, R., Stefanini, F. &amp; Viale, M. (2010). Scale-free correlations in starling flocks. <i>Proceedings of the National Academy of Sciences</i> 107(26), 11865–11870. <a href="https://doi.org/10.1073/pnas.1005766107">doi:10.1073/pnas.1005766107</a></li>
+      <li>Bialek, W., Cavagna, A., Giardina, I., Mora, T., Silvestri, E., Viale, M. &amp; Walczak, A. M. (2012). Statistical mechanics for natural flocks of birds. <i>Proceedings of the National Academy of Sciences</i> 109(13), 4786–4791. <a href="https://doi.org/10.1073/pnas.1118633109">doi:10.1073/pnas.1118633109</a></li>
+      <li>Attanasi, A., Cavagna, A., Del Castello, L., Giardina, I., Grigera, T. S., Jelić, A., Melillo, S., Parisi, L., Pohl, O., Shen, E. &amp; Viale, M. (2014). Information transfer and behavioural inertia in starling flocks. <i>Nature Physics</i> 10, 691–696. <a href="https://doi.org/10.1038/nphys3035">doi:10.1038/nphys3035</a></li>
+      <li>Procaccini, A., Orlandi, A., Cavagna, A., Giardina, I., Zoratto, F., Santucci, D., Chiarotti, F., Hemelrijk, C. K., Alleva, E., Parisi, G. &amp; Carere, C. (2011). Propagating waves in starling, <i>Sturnus vulgaris</i>, flocks under predation. <i>Animal Behaviour</i> 82(4), 759–765. <a href="https://doi.org/10.1016/j.anbehav.2011.07.006">doi:10.1016/j.anbehav.2011.07.006</a></li>
+      <li>Hemelrijk, C. K., van Zuidam, L. &amp; Hildenbrandt, H. (2015). What underlies waves of agitation in starling flocks. <i>Behavioral Ecology and Sociobiology</i> 69(5), 755–764. <a href="https://doi.org/10.1007/s00265-015-1891-3">doi:10.1007/s00265-015-1891-3</a></li>
+      <li>Hildenbrandt, H., Carere, C. &amp; Hemelrijk, C. K. (2010). Self-organized aerial displays of thousands of starlings: a model. <i>Behavioral Ecology</i> 21(6), 1349–1359. <a href="https://doi.org/10.1093/beheco/arq149">doi:10.1093/beheco/arq149</a></li>
+      <li>Reynolds, C. W. (1987). Flocks, herds and schools: a distributed behavioral model. <i>Proceedings of the 14th Annual Conference on Computer Graphics and Interactive Techniques</i>, 25–34. <a href="https://doi.org/10.1145/37401.37406">doi:10.1145/37401.37406</a></li>
+      <li>Vicsek, T., Czirók, A., Ben-Jacob, E., Cohen, I. &amp; Shochet, O. (1995). Novel type of phase transition in a system of self-driven particles. <i>Physical Review Letters</i> 75(6), 1226–1229. <a href="https://doi.org/10.1103/PhysRevLett.75.1226">doi:10.1103/PhysRevLett.75.1226</a></li>
+      <li>Couzin, I. D., Krause, J., James, R., Ruxton, G. D. &amp; Franks, N. R. (2002). Collective memory and spatial sorting in animal groups. <i>Journal of Theoretical Biology</i> 218, 1–11. <a href="https://doi.org/10.1006/jtbi.2002.3065">doi:10.1006/jtbi.2002.3065</a></li>
+      <li>Waade, P. T., Olesen, C. L., Laursen, J. E., Nehrer, S. W., Heins, C., Friston, K. &amp; Mathys, C. (2025). As one and many: relating individual and emergent group-level generative models in active inference. <i>Entropy</i> 27(2), 143. <a href="https://doi.org/10.3390/e27020143">doi:10.3390/e27020143</a></li>
+      <li>Kaufmann, R., Gupta, P. &amp; Taylor, J. (2021). An active inference model of collective intelligence. <i>Entropy</i> 23(7), 830. <a href="https://doi.org/10.3390/e23070830">doi:10.3390/e23070830</a></li>
+      <li>Friston, K., Stephan, K., Li, B. &amp; Daunizeau, J. (2010). Generalised filtering. <i>Mathematical Problems in Engineering</i> 2010, 621670. <a href="https://doi.org/10.1155/2010/621670">doi:10.1155/2010/621670</a></li>
+      <li>Friston, K. J., Daunizeau, J., Kilner, J. &amp; Kiebel, S. J. (2010). Action and behavior: a free-energy formulation. <i>Biological Cybernetics</i> 102(3), 227–260. <a href="https://doi.org/10.1007/s00422-010-0364-z">doi:10.1007/s00422-010-0364-z</a></li>
+      <li>Buckley, C. L., Kim, C. S., McGregor, S. &amp; Seth, A. K. (2017). The free energy principle for action and perception: a mathematical review. <i>Journal of Mathematical Psychology</i> 81, 55–79. <a href="https://doi.org/10.1016/j.jmp.2017.09.004">doi:10.1016/j.jmp.2017.09.004</a></li>
+      <li>Parr, T., Pezzulo, G. &amp; Friston, K. J. (2022). <i>Active Inference: The Free Energy Principle in Mind, Brain, and Behavior</i>. MIT Press. Chapters 4 and 8. <a href="https://doi.org/10.7551/mitpress/12441.001.0001">doi:10.7551/mitpress/12441.001.0001</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>An educational illustration from the Active Inference Institute. It is not empirical evidence for the framework.</span>
+  <span><a href="../pages/simulations.html">All simulations</a> · <a href="fish_school_v2.html">A school with no leader</a></span>
+</div></footer>
+
+<script id="model">
+/* The murmuration model. No drawing in here. Runs in a browser or in node.
+   Units are metres and seconds, loosely: flight speed about 10 m/s, birds about two metres apart.
+
+   What each bird does (after Heins et al. 2024, in reduced form):
+   - for each of its k nearest neighbours it senses the distance y and how fast that distance is changing y'
+   - it holds a belief (mu, mu') about each of those, and a model that says a distance relaxes toward eta at rate alpha
+   - three prediction errors per neighbour:  ey = y - mu,  ev = y' - mu',  ex = mu' + alpha (mu - eta)
+   - free energy F = (1/k) sum over neighbours of 1/2 [ Py ey^2 + Py ev^2 + Px ex^2 ]
+   - perception: beliefs descend F.   action: the bird's velocity descends the same F, through its effect on y'.
+   What comes from the starling literature:
+   - neighbours are the k nearest whatever their distance (Ballerini et al. 2008), k = 7 by default
+   - turning has inertia: the turn rate is a state of its own that lags what is asked of it (Attanasi et al. 2014)
+   - a roost the flock will not leave, level flight preferred, banked turns (Hildenbrandt, Carere and Hemelrijk 2010)
+   Nothing in here tells a bird to line up with, move toward or move away from another bird. */
+(function (root) {
+'use strict';
+const KMAX = 12, GR = 48;
+const DEFAULTS = {
+  k: 7, v0: 10, eta: 2.2, alpha: 1.0,
+  Py: 2.0, Px: 2.0, kmu: 4.0, ka: 14.0, act: 1,
+  sn: 0.25,
+  tauB: 0.22, tauS: 0.8, wmax: 1.7, noise: 0.6, air: 1.2,
+  ge: 6.0, flat: 1.8, wl: 0.3,
+  roost: 1, roostX: 0, roostY: 24, roostZ: -108, roostR: 36, roostSpan: 20, wr: 0.7, wy: 0.45, yMin: 9, yMax: 40,
+  wind: 0, planar: 0,
+  fearR: 18, wf: 1.5, slices: 4
+};
+function rng(seed) { let s = seed || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+function makeFlock(n, opt) {
+  const P = Object.assign({}, DEFAULTS, opt || {}), rnd = rng(P.seed || 7);
+  const f = () => new Float32Array(n);
+  const S = { n, nMax: n, P, rnd, t: 0, frame: 0,
+    px: f(), py: f(), pz: f(), hx: f(), hy: f(), hz: f(), ux: f(), uy: f(), uz: f(),
+    ax: f(), ay: f(), az: f(), F: f(), roll: f(), ph: f(), sp: f(), thr: f(), fl: f(), fm: f(), fv: f(),
+    pinned: new Uint8Array(n), tx: f(), ty: f(), tz: f(),
+    nb: new Int32Array(n * KMAX), mu: new Float32Array(n * KMAX), mv: new Float32Array(n * KMAX), nc: new Uint8Array(n), kn: new Uint8Array(n),
+    cell: new Int32Array(n), cellStart: new Int32Array(GR * GR * GR + 1), cellItems: new Int32Array(n), grid: null,
+    falcon: { on: false, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, t: 0, pass: 0, leaving: false },
+    cx: 0, cy: 0, cz: 0, pol: 0, Hx: 1, Hy: 0, Hz: 0, Fbar: 0, Fy: 0, Fv: 0, Fx: 0 };
+  const R = P.eta * Math.cbrt(3 * n / (4 * Math.PI)) * 0.95;
+  for (let i = 0; i < n; i++) {
+    let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
+    S.px[i] = P.roostX - 14 + x * R * 1.35; S.py[i] = P.planar ? P.roostY : P.roostY + y * R * 0.4; S.pz[i] = P.roostZ + 24 + z * R * 1.1;
+    let a = (rnd() - .5) * .5, e = P.planar ? 0 : (rnd() - .5) * .2; S.hx[i] = Math.cos(a) * Math.cos(e); S.hy[i] = Math.sin(e); S.hz[i] = Math.sin(a) * Math.cos(e);
+    S.ph[i] = rnd() * 6.283; S.sp[i] = P.v0; S.fl[i] = 8.5 + rnd() * 2.5; S.fm[i] = NaN;
+  }
+  S.mu.fill(NaN); refresh(S); return S;
+}
+/* put one bird somewhere, facing some way, with its beliefs forgotten (used by the small scenes) */
+function place(S, i, x, y, z, hx, hy, hz) { const l = Math.hypot(hx, hy, hz) || 1; S.px[i] = x; S.py[i] = y; S.pz[i] = z; S.hx[i] = hx / l; S.hy[i] = hy / l; S.hz[i] = hz / l; S.ux[i] = S.uy[i] = S.uz[i] = 0; S.sp[i] = S.P.v0; S.roll[i] = 0; S.fm[i] = NaN; const o = i * KMAX; for (let q = 0; q < KMAX; q++) S.mu[o + q] = NaN; S.nc[i] = 0; }
+/* a pinned bird ignores its neighbours and turns toward a heading it is given */
+function pin(S, i, hx, hy, hz) { if (hx === undefined) { S.pinned[i] = 0; return; } const l = Math.hypot(hx, hy, hz) || 1; S.pinned[i] = 1; S.tx[i] = hx / l; S.ty[i] = hy / l; S.tz[i] = hz / l; }
+function refresh(S) { buildGrid(S); const k = Math.min(S.P.k, KMAX); for (let i = 0; i < S.n; i++) knn(S, i, k); measure(S); }
+
+/* ─── who is near: a uniform grid, rebuilt each step, so that finding the k nearest is cheap ─── */
+function buildGrid(S) {
+  const n = S.n, px = S.px, py = S.py, pz = S.pz; let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
+  for (let i = 0; i < n; i++) { const x = px[i], y = py[i], z = pz[i]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+  const ext = Math.max(x1 - x0, y1 - y0, z1 - z0) + 1e-3, cs = Math.max(S.P.eta * 1.05, ext / (GR - 1) * 1.001), inv = 1 / cs;
+  const gx = Math.min(GR, Math.floor((x1 - x0) * inv) + 1), gy = Math.min(GR, Math.floor((y1 - y0) * inv) + 1), gz = Math.min(GR, Math.floor((z1 - z0) * inv) + 1), nc = gx * gy * gz;
+  const start = S.cellStart, cell = S.cell, items = S.cellItems; start.fill(0, 0, nc + 1);
+  for (let i = 0; i < n; i++) { const c = Math.floor((px[i] - x0) * inv) + gx * (Math.floor((py[i] - y0) * inv) + gy * Math.floor((pz[i] - z0) * inv)); cell[i] = c; start[c + 1]++; }
+  for (let c = 0; c < nc; c++) start[c + 1] += start[c];
+  const fill = S._fill && S._fill.length >= nc ? S._fill : (S._fill = new Int32Array(GR * GR * GR)); for (let c = 0; c < nc; c++) fill[c] = start[c];
+  for (let i = 0; i < n; i++) items[fill[cell[i]]++] = i;
+  S.grid = { x0, y0, z0, inv, cs, gx, gy, gz };
+}
+const bD = new Float32Array(KMAX), bJ = new Int32Array(KMAX), oJ = new Int32Array(KMAX), oC = new Float32Array(KMAX), oV = new Float32Array(KMAX);
+function knn(S, i, k) {
+  const G = S.grid, px = S.px, py = S.py, pz = S.pz, x = px[i], y = py[i], z = pz[i], start = S.cellStart, items = S.cellItems;
+  const cx = Math.floor((x - G.x0) * G.inv), cy = Math.floor((y - G.y0) * G.inv), cz = Math.floor((z - G.z0) * G.inv);
+  let found = 0, worst = 1e30;
+  for (let r = 1; r <= 2; r++) {
+    found = 0; worst = 1e30;
+    const a0 = Math.max(0, cx - r), a1 = Math.min(G.gx - 1, cx + r), b0 = Math.max(0, cy - r), b1 = Math.min(G.gy - 1, cy + r), c0 = Math.max(0, cz - r), c1 = Math.min(G.gz - 1, cz + r);
+    for (let c = c0; c <= c1; c++) for (let b = b0; b <= b1; b++) { const row = G.gx * (b + G.gy * c);
+      for (let q = start[row + a0], e = start[row + a1 + 1]; q < e; q++) { const j = items[q]; if (j === i) continue; const dx = px[j] - x, dy = py[j] - y, dz = pz[j] - z, d = dx * dx + dy * dy + dz * dz;
+        if (d >= worst) continue; let w = found < k ? found++ : k - 1; while (w > 0 && bD[w - 1] > d) { bD[w] = bD[w - 1]; bJ[w] = bJ[w - 1]; w--; } bD[w] = d; bJ[w] = j; if (found === k) worst = bD[k - 1]; } }
+    const reach = r * G.cs; if (found >= k && bD[k - 1] <= reach * reach) break;
+  }
+  if (found < k) {                                             /* a straggler: look further afield, through a sample of the whole flock */
+    const stride = Math.max(1, Math.floor(S.n / 240));
+    for (let j = (i * 7 + S.frame) % stride; j < S.n; j += stride) { if (j === i) continue; let dup = false; for (let q = 0; q < found; q++) if (bJ[q] === j) { dup = true; break; } if (dup) continue;
+      const dx = px[j] - x, dy = py[j] - y, dz = pz[j] - z, d = dx * dx + dy * dy + dz * dz; if (found === k && d >= bD[k - 1]) continue;
+      let w = found < k ? found++ : k - 1; while (w > 0 && bD[w - 1] > d) { bD[w] = bD[w - 1]; bJ[w] = bJ[w - 1]; w--; } bD[w] = d; bJ[w] = j; }
+  }
+  /* a belief about a neighbour is kept for as long as that bird stays a neighbour; a new neighbour starts with no belief */
+  const o = i * KMAX, was = S.nc[i], nb = S.nb, mu = S.mu, mv = S.mv; for (let q = 0; q < was; q++) { oJ[q] = nb[o + q]; oC[q] = mu[o + q]; oV[q] = mv[o + q]; }
+  for (let q = 0; q < found; q++) { const j = bJ[q]; let a = NaN, b = 0; for (let p = 0; p < was; p++) if (oJ[p] === j) { a = oC[p]; b = oV[p]; break; } nb[o + q] = j; mu[o + q] = a; mv[o + q] = b; } S.nc[i] = found; S.kn[i] = k;
+}
+
+/* ─── the three prediction errors for one channel. Used by step() and by look(), so what is shown is what is run. ─── */
+let EY = 0, EV = 0, EX = 0;
+function errors(y, yd, mu, mv, eta, alpha) { EY = y - mu; EV = yd - mv; EX = mv + alpha * (mu - eta); }
+
+/* ─── the falcon ─── */
+function sendFalcon(S, from) {
+  const F = S.falcon; if (F.on) return false; const fr = from || [95, 48, 70];
+  F.on = true; F.t = 0; F.pass = 0; F.leaving = false; F.x = S.cx + fr[0]; F.y = S.cy + fr[1]; F.z = S.cz + fr[2];
+  const dx = S.cx - F.x, dy = S.cy - F.y, dz = S.cz - F.z, d = Math.hypot(dx, dy, dz) || 1; F.vx = dx / d * 27; F.vy = dy / d * 27; F.vz = dz / d * 27; F.inside = false; return true;
+}
+function stepFalcon(S, dt) {
+  const F = S.falcon; if (!F.on) return; F.t += dt;
+  let tx = S.cx, ty = S.cy, tz = S.cz; if (F.leaving) { tx = F.x - 300; ty = F.y + 120; tz = F.z - 200; }
+  let dx = tx - F.x, dy = ty - F.y, dz = tz - F.z; const d = Math.hypot(dx, dy, dz) || 1; dx /= d; dy /= d; dz /= d;
+  const sp = Math.hypot(F.vx, F.vy, F.vz) || 1; let vx = F.vx / sp, vy = F.vy / sp, vz = F.vz / sp;
+  const ahead = dx * vx + dy * vy + dz * vz;
+  if (!F.leaving) { if (d < 9) F.inside = true; if (F.inside && ahead < 0 && d > 55) { F.pass++; F.inside = false; } if (F.pass >= 2 || F.t > 22) F.leaving = true; }
+  /* turn toward the target, but only so fast; a stooping falcon cannot jink like a starling */
+  const turn = (F.inside || (ahead < 0 && d < 55 && !F.leaving) ? 0.15 : 1.25) * dt; let ex = dx - ahead * vx, ey = dy - ahead * vy, ez = dz - ahead * vz; const el = Math.hypot(ex, ey, ez);
+  if (el > 1e-5) { const a = Math.min(turn, Math.atan2(el, ahead)), s = Math.sin(a) / el, c = Math.cos(a); vx = vx * c + ex * s; vy = vy * c + ey * s; vz = vz * c + ez * s; }
+  const v = F.leaving ? 22 : 27; F.vx = vx * v; F.vy = vy * v; F.vz = vz * v; F.x += F.vx * dt; F.y += F.vy * dt; F.z += F.vz * dt; if (F.y < 6) { F.y = 6; F.vy = Math.abs(F.vy); }
+  if (F.leaving && Math.hypot(F.x - S.cx, F.y - S.cy, F.z - S.cz) > 230) F.on = false;
+}
+
+/* ─── one step for every bird ─── */
+function step(S, dt) {
+  const P = S.P, n = S.n, k = Math.max(1, Math.min(P.k | 0, KMAX)), rnd = S.rnd;
+  const px = S.px, py = S.py, pz = S.pz, hx = S.hx, hy = S.hy, hz = S.hz, ux = S.ux, uy = S.uy, uz = S.uz, spd = S.sp, nb = S.nb, nc = S.nc, thr = S.thr, MU = S.mu, MV = S.mv;
+  S.t += dt; S.frame++;
+  buildGrid(S); const sl = Math.max(1, Math.min(P.slices | 0, n)); for (let i = S.frame % sl; i < n; i += sl) knn(S, i, k);
+  stepFalcon(S, dt); const F = S.falcon;
+  const Py = P.Py, Px = P.Px, kmu = P.kmu, alpha = P.alpha, eta = P.eta, ka = P.act ? P.ka : 0, sn = P.sn, planar = !!P.planar;
+  const sig = P.noise * (1 + 1.5 * P.wind) * Math.sqrt(dt), fearR = P.fearR;
+  const gust = P.wind * (1 + .35 * Math.sin(S.t * .7) + .2 * Math.sin(S.t * 1.9 + 1)), windX = 5.5 * gust, windZ = 1.2 * gust * Math.sin(S.t * .23);
+  const air = P.air * (1 + 2.5 * P.wind), ta = S.t * .31, tb = S.t * .23 + 1.7, tc = S.t * .27 + 4.1;
+  let sF = 0, sFy = 0, sFv = 0, sFx = 0;
+  for (let i = 0; i < n; i++) {
+    const x = px[i], y = py[i], z = pz[i], h0 = hx[i], h1 = hy[i], h2 = hz[i], s = spd[i], o = i * KMAX, c = Math.min(nc[i], k);
+    const v0x = h0 * s, v0y = h1 * s, v0z = h2 * s;
+    /* each neighbour is one channel: sense, compare with belief, update belief, and add to the push on the body */
+    let ax = 0, ay = 0, az = 0, fy = 0, fv = 0, fx = 0;
+    for (let q = 0; q < c; q++) { const j = nb[o + q], dx = px[j] - x, dy = py[j] - y, dz = pz[j] - z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6, rx = dx / d, ry = dy / d, rz = dz / d, sj = spd[j];
+      const yy = d + sn * .4 * (rnd() - .5) * 3.46, yd = rx * (hx[j] * sj - v0x) + ry * (hy[j] * sj - v0y) + rz * (hz[j] * sj - v0z) + sn * (rnd() - .5) * 3.46;
+      let m = MU[o + q], mv = MV[o + q]; if (m !== m) { m = yy; mv = 0; }
+      errors(yy, yd, m, mv, eta, alpha);
+      fy += Py * EY * EY; fv += Py * EV * EV; fx += Px * EX * EX;
+      const w = Py * EV; ax += w * rx; ay += w * ry; az += w * rz;
+      MU[o + q] = m + dt * (mv + kmu * (Py * EY - Px * alpha * EX)); MV[o + q] = mv + dt * kmu * (Py * EV - Px * EX); }
+    if (c) { const ic = 1 / c; ax *= ka * ic; ay *= ka * ic; az *= ka * ic; fy *= .5 * ic; fv *= .5 * ic; fx *= .5 * ic; }
+    /* the falcon is one more channel, with a long preferred distance. It is only sensed when it is near. */
+    let th = thr[i] * Math.exp(-dt / 1.2);
+    if (F.on) { const dx = F.x - x, dy = F.y - y, dz = F.z - z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6;
+      if (d < fearR) { const rx = dx / d, ry = dy / d, rz = dz / d, yd = rx * (F.vx - v0x) + ry * (F.vy - v0y) + rz * (F.vz - v0z); let m = S.fm[i], mv = S.fv[i]; if (m !== m) { m = d; mv = 0; }
+        errors(d, yd, m, mv, fearR, alpha); fy += .5 * Py * EY * EY; fv += .5 * Py * EV * EV; fx += .5 * Px * EX * EX;
+        const w = (P.act ? P.ka : 0) * P.wf * Py * EV; ax += w * rx; ay += w * ry; az += w * rz;
+        S.fm[i] = m + dt * (mv + kmu * (Py * EY - Px * alpha * EX)); S.fv[i] = mv + dt * kmu * (Py * EV - Px * EX);
+        const f = 1 - d / fearR; if (f > th) th = f; } else S.fm[i] = NaN; } else if (S.fm[i] === S.fm[i]) S.fm[i] = NaN;
+    thr[i] = th; const Fi = fy + fv + fx; S.F[i] = Fi; sF += Fi; sFy += fy; sFv += fv; sFx += fx;
+    S.ax[i] = ax; S.ay[i] = ay; S.az[i] = az;
+  }
+  /* second pass: every bird has sensed the same moment; now every body moves */
+  for (let i = 0; i < n; i++) {
+    const x = px[i], y = py[i], z = pz[i], h0 = hx[i], h1 = hy[i], h2 = hz[i], s = spd[i], th = thr[i]; let ax = S.ax[i], ay = S.ay[i], az = S.az[i];
+    /* what is not inference in this model: the roost, the height band, a liking for level flight */
+    let ex = 0, ey = planar ? 0 : -P.wl * h1, ez = 0;
+    if (P.roost) { const rx = x - P.roostX, rz = z - P.roostZ, rd = Math.sqrt(rx * rx + rz * rz) + 1e-6;
+      if (rd > P.roostR) { const out = (rd - P.roostR) / P.roostSpan, away = (h0 * rx + h2 * rz) / rd, f = P.wr * Math.min(out, 4) / rd; ex -= (rx - away * rd * h0) * f; ez -= (rz - away * rd * h2) * f; }
+      if (!planar) { const q = Math.min(1, rd / (P.roostR + P.roostSpan)), yc = P.yMin + (P.yMax - P.yMin) * (.15 + .6 * q * q * (3 - 2 * q)), dy = (yc - y) / 12; ey += P.wy * Math.max(-1, Math.min(1, dy)); } }
+    ax += P.ge * ex; ay = planar ? 0 : ay * (1 / P.flat) + P.ge * ey; az += P.ge * ez;
+    /* the body. Speed answers the push along the heading; the turn rate u lags the turn that the sideways push asks for. */
+    const al = ax * h0 + ay * h1 + az * h2; let wx = (ax - al * h0) / s, wy = (ay - al * h1) / s, wz = (az - al * h2) / s;
+    if (S.pinned[i]) { const tx = S.tx[i], ty = S.ty[i], tz = S.tz[i], d = tx * h0 + ty * h1 + tz * h2; wx = (tx - d * h0) * 4; wy = (ty - d * h1) * 4; wz = (tz - d * h2) * 4; if (d < -.2) { wx = -h2 * 4; wy = 0; wz = h0 * 4; } }
+    const kb = Math.min(1, dt / P.tauB);
+    let u0 = ux[i] + (wx - ux[i]) * kb + (rnd() - .5) * sig * 3.46, u1 = uy[i] + (wy - uy[i]) * kb + (rnd() - .5) * sig * 1.7, u2 = uz[i] + (wz - uz[i]) * kb + (rnd() - .5) * sig * 3.46; if (planar) u1 = 0;
+    const ud = u0 * h0 + u1 * h1 + u2 * h2; u0 -= ud * h0; u1 -= ud * h1; u2 -= ud * h2;
+    const um = Math.sqrt(u0 * u0 + u1 * u1 + u2 * u2), lim = P.wmax * (1 + .6 * th); if (um > lim) { const f = lim / um; u0 *= f; u1 *= f; u2 *= f; }
+    let n0 = h0 + u0 * dt, n1 = h1 + u1 * dt, n2 = h2 + u2 * dt; if (n1 > .6) n1 = .6; else if (n1 < -.6) n1 = -.6; const nl = Math.sqrt(n0 * n0 + n1 * n1 + n2 * n2) || 1; n0 /= nl; n1 /= nl; n2 /= nl;
+    hx[i] = n0; hy[i] = n1; hz[i] = n2; ux[i] = u0; uy[i] = u1; uz[i] = u2;
+    let sp = s; if (!S.pinned[i]) { sp += (al + (P.v0 * (1 + .3 * th) - s) / P.tauS) * dt; const lo = P.v0 * .75, hi = P.v0 * 1.5; if (sp < lo) sp = lo; else if (sp > hi) sp = hi; } spd[i] = sp;
+    /* the air is never still: slow eddies, tens of metres across, carry the birds with them */
+    const e1 = Math.sin(.052 * z + .031 * y + ta) + .5 * Math.sin(.21 * z - .17 * x + 2 * ta), e2 = Math.sin(.047 * x - .04 * y - tb) + .5 * Math.sin(.19 * x + .23 * z - 2 * tb), e3 = Math.sin(.06 * x + .05 * z + tc);
+    px[i] = x + (n0 * sp + windX + air * e1) * dt; py[i] = y + (planar ? 0 : (n1 * sp + air * .35 * e3) * dt); pz[i] = z + (n2 * sp + windZ + air * e2) * dt; if (!planar && py[i] < 2.5) { py[i] = 2.5; if (hy[i] < 0) hy[i] = 0; }
+    /* bank into the turn, as a bird must */
+    const yawRate = n2 * u0 - n0 * u2, rt = Math.max(-1.25, Math.min(1.25, Math.atan(sp * yawRate / 9.81))); S.roll[i] += (rt - S.roll[i]) * Math.min(1, dt * 7);
+    S.ph[i] += dt * 6.2832 * S.fl[i] * (1 + .25 * th);
+  }
+  S.Fbar = sF / n; S.Fy = sFy / n; S.Fv = sFv / n; S.Fx = sFx / n; measure(S); return S;
+}
+
+/* ─── one bird, looked at closely: every channel's sensations, beliefs, errors and its share of the push. No noise, nothing changed. ─── */
+function look(S, i) {
+  const P = S.P, k = Math.max(1, Math.min(P.k | 0, KMAX)), o = i * KMAX, c = Math.min(S.nc[i], k), s = S.sp[i], vx = S.hx[i] * s, vy = S.hy[i] * s, vz = S.hz[i] * s, ch = [];
+  let ax = 0, ay = 0, az = 0, fy = 0, fv = 0, fx = 0;
+  for (let q = 0; q < c; q++) { const j = S.nb[o + q], dx = S.px[j] - S.px[i], dy = S.py[j] - S.py[i], dz = S.pz[j] - S.pz[i], d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6, rx = dx / d, ry = dy / d, rz = dz / d, sj = S.sp[j];
+    const yd = rx * (S.hx[j] * sj - vx) + ry * (S.hy[j] * sj - vy) + rz * (S.hz[j] * sj - vz); let m = S.mu[o + q], mv = S.mv[o + q]; if (m !== m) { m = d; mv = 0; }
+    errors(d, yd, m, mv, P.eta, P.alpha); const w = (P.act ? P.ka : 0) * P.Py * EV / c;
+    ch.push({ j, y: d, yd, mu: m, mv, ey: EY, ev: EV, ex: EX, rx, ry, rz, px: w * rx, py: w * ry, pz: w * rz, F: .5 * (P.Py * EY * EY + P.Py * EV * EV + P.Px * EX * EX) });
+    ax += w * rx; ay += w * ry; az += w * rz; fy += .5 * P.Py * EY * EY / c; fv += .5 * P.Py * EV * EV / c; fx += .5 * P.Px * EX * EX / c; }
+  return { i, k: c, channels: ch, ax, ay, az, Fy: fy, Fv: fv, Fx: fx, F: fy + fv + fx, speed: s, turn: Math.hypot(S.ux[i], S.uy[i], S.uz[i]) };
+}
+
+/* ─── measurements ─── */
+function measure(S) { const n = S.n; let a = 0, b = 0, c = 0, x = 0, y = 0, z = 0; for (let i = 0; i < n; i++) { a += S.hx[i]; b += S.hy[i]; c += S.hz[i]; x += S.px[i]; y += S.py[i]; z += S.pz[i]; }
+  const l = Math.hypot(a, b, c) || 1; S.pol = l / n; S.Hx = a / l; S.Hy = b / l; S.Hz = c / l; S.cx = x / n; S.cy = y / n; S.cz = z / n; }
+/* the mean distance from a bird to the nearest of its neighbours */
+function spacing(S) { let s = 0, m = 0; for (let i = 0; i < S.n; i++) { if (!S.nc[i]) continue; const j = S.nb[i * KMAX]; s += Math.hypot(S.px[j] - S.px[i], S.py[j] - S.py[i], S.pz[j] - S.pz[i]); m++; } return m ? s / m : 0; }
+/* the share of birds in the largest set joined, directly or through others, by who is attending to whom */
+function largestGroup(S) { const n = S.n, k = Math.min(S.P.k, KMAX), par = S._par && S._par.length >= n ? S._par : (S._par = new Int32Array(S.nMax)), size = S._size || (S._size = new Int32Array(S.nMax));
+  for (let i = 0; i < n; i++) { par[i] = i; size[i] = 1; }
+  const find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+  for (let i = 0; i < n; i++) { const c = Math.min(S.nc[i], k); for (let q = 0; q < c; q++) { const j = S.nb[i * KMAX + q]; if (j >= n) continue; let a = find(i), b = find(j); if (a !== b) { if (size[a] < size[b]) { const t = a; a = b; b = t; } par[b] = a; size[a] += size[b]; } } }
+  let best = 0, groups = 0, root = 0; for (let i = 0; i < n; i++) if (par[i] === i) { groups++; if (size[i] > best) { best = size[i]; root = i; } }
+  S._root = root; return { share: best / n, groups }; }
+/* how far a change of course is shared: the distance at which two birds' departures from the flock's mean heading stop agreeing
+   (the first zero of the correlation function, as in Cavagna et al. 2010), and the flock's size L (the largest distance in the sample) */
+function correlation(S, m, onlyLargest) { const n = S.n; let idx = []; const want = Math.min(m || 400, n), st = n / want;
+  let find = null; if (onlyLargest) { largestGroup(S); const par = S._par; find = i => { while (par[i] !== i) i = par[i]; return i; }; }
+  for (let q = 0; q < want; q++) { const i = Math.min(n - 1, Math.floor(q * st)); if (!find || find(i) === S._root) idx.push(i); }
+  const M = idx.length; if (M < 20) return { xi: 0, L: 0, ratio: 0 };
+  let a = 0, b = 0, c = 0; for (const i of idx) { a += S.hx[i]; b += S.hy[i]; c += S.hz[i]; } a /= M; b /= M; c /= M;
+  let L = 0; for (let p = 0; p < M; p += 3) for (let q = p + 1; q < M; q += 3) { const i = idx[p], j = idx[q], d = Math.hypot(S.px[i] - S.px[j], S.py[i] - S.py[j], S.pz[i] - S.pz[j]); if (d > L) L = d; }
+  const NB = 36, sum = new Float64Array(NB), cnt = new Float64Array(NB), bw = L / NB * 1.0001 + 1e-9;
+  for (let p = 0; p < M; p++) { const i = idx[p], fx = S.hx[i] - a, fy = S.hy[i] - b, fz = S.hz[i] - c; for (let q = p + 1; q < M; q++) { const j = idx[q], d = Math.hypot(S.px[i] - S.px[j], S.py[i] - S.py[j], S.pz[i] - S.pz[j]), bn = Math.min(NB - 1, Math.floor(d / bw)); sum[bn] += fx * (S.hx[j] - a) + fy * (S.hy[j] - b) + fz * (S.hz[j] - c); cnt[bn]++; } }
+  let xi = 0, prev = null; for (let q = 0; q < NB; q++) { if (cnt[q] < 8) continue; const v = sum[q] / cnt[q]; if (prev && prev.v > 0 && v <= 0) { xi = (prev.r + (q + .5) * bw * 0 + ((q + .5) * bw - prev.r) * prev.v / (prev.v - v)); break; } prev = { v, r: (q + .5) * bw }; }
+  return { xi, L, ratio: L ? xi / L : 0 }; }
+
+/* a run with no pictures */
+function trial(sec, n, opt, onStep) { const S = makeFlock(n || 1000, opt), dt = 1 / 60; let pol = 0, Fb = 0, m = 0; const steps = Math.round(sec / dt);
+  for (let s = 0; s < steps; s++) { step(S, dt); if (s > steps / 2) { pol += S.pol; Fb += S.Fbar; m++; } if (onStep) onStep(S, s * dt); }
+  const g = largestGroup(S); return { S, pol: pol / m, F: Fb / m, share: g.share, groups: g.groups, spacing: spacing(S) }; }
+
+const API = { KMAX, DEFAULTS, makeFlock, place, pin, refresh, step, look, measure, spacing, largestGroup, correlation, sendFalcon, trial, knn, buildGrid };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; root.MURMUR = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* The sky, the birds, the reeds, the sound and the controls. The flock itself is in the model above. */
+(function () {
+'use strict';
+const M = window.MURMUR, $ = id => document.getElementById(id);
+const canvas = $('sky');
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+if (!gl) { canvas.style.display = 'none'; $('fail').style.display = 'block'; return; }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = Math.min(innerWidth, innerHeight) < 620 || (matchMedia('(pointer: coarse)').matches && innerWidth < 900);
+const NMAX = small ? 1200 : ((navigator.hardwareConcurrency || 4) >= 8 ? 4000 : 3000);
+const S = M.makeFlock(NMAX, { seed: 7 + (Date.now() % 97) });
+const SPAN = 0.78;                                             /* drawn wingspan in metres: about twice life */
+
+/* ─── shaders ─── */
+function prog(vs, fs) { const p = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; }
+
+const SKY_V = `layout(location=0) in vec2 aP;out vec2 vUv;void main(){vUv=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}`;
+const SKY_F = `in vec2 vUv;out vec4 o;
+uniform vec3 uFwd,uRight,uUp,uSun;uniform vec2 uTan;uniform float uT,uHy,uWind,uCamH;uniform sampler2D uRefl;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return s;}
+/* the dusk sky along a direction. The sun has just set, a little left of centre. Colour comes from how much air the light has crossed:
+   deep blue overhead where the path is short, through pale green-grey, to peach and ember at the horizon toward the sun. */
+vec3 sky(vec3 d){
+  float e=clamp(d.y,0.,1.);
+  vec2 sh=normalize(uSun.xz);float mu=dot(normalize(d.xz+vec2(1e-5)),sh),toward=.5+.5*mu;toward*=toward;
+  float g=max(dot(d,uSun),0.);
+  vec3 zen=vec3(.085,.15,.30),upper=vec3(.21,.33,.50),band=vec3(.56,.63,.63),peach=vec3(.98,.70,.46),ember=vec3(.97,.43,.20),mauve=vec3(.46,.41,.52);
+  vec3 c=mix(zen,upper,exp(-e*3.4));
+  c=mix(c,band,exp(-e*6.));
+  c=mix(c,mauve,exp(-e*11.)*(1.-toward)*.55);
+  c=mix(c,peach,exp(-e*13.)*(.22+.78*toward));
+  c=mix(c,ember,exp(-e*40.)*(.12+.88*toward*toward));
+  c+=vec3(1.,.52,.2)*pow(g,26.)*.30*exp(-e*5.)+vec3(1.,.82,.5)*pow(g,260.)*.5;
+  /* high thin cloud, lit from below where it is near the sun */
+  if(d.y>.015){vec2 q=d.xz/(d.y+.14);q=vec2(q.x*sh.y-q.y*sh.x,dot(q,sh));
+    float n=fbm(q*vec2(.22,1.4)+vec2(uT*.006*(1.+uWind*4.),2.7));float dens=smoothstep(.46,.72,n)*smoothstep(.015,.09,d.y)*smoothstep(.8,.3,d.y);
+    float lit=toward*exp(-e*4.5);vec3 cc=mix(vec3(.25,.26,.36),vec3(1.,.55,.34),lit);cc=mix(cc,c,.25);
+    c=mix(c,cc,dens*.62);c+=vec3(1.,.6,.35)*dens*lit*smoothstep(.62,.5,n)*.10;}
+  /* the far shore: a line of trees */
+  float az=atan(d.x,-d.z);float ht=.007+.010*n2(vec2(az*9.,3.))+.006*n2(vec2(az*38.,7.))+.003*n2(vec2(az*150.,1.));
+  vec3 tree=mix(vec3(.035,.045,.07),vec3(.16,.10,.09),toward*.5);
+  c=mix(tree,c,smoothstep(ht-.0012,ht+.0012,d.y));
+  return c;}
+void main(){
+  vec2 ndc=vUv*2.-1.;vec3 d=normalize(uFwd+ndc.x*uTan.x*uRight+ndc.y*uTan.y*uUp);vec3 col;
+  if(d.y>=0.)col=sky(d);
+  else{float t=uCamH/(-d.y);vec2 w=d.xz*t;
+    /* still water with a slow ripple: it mirrors the sky, stretches what it mirrors, and shows its own dark body where we look down into it */
+    vec2 gr=vec2(n2(w*1.3+vec2(uT*.35,0.))-.5,n2(w*1.3+vec2(31.,-uT*.3))-.5)+.7*vec2(n2(w*.21+uT*.08)-.5,n2(w*.21+vec2(7.,-uT*.07))-.5);
+    float amp=(.018+.05*uWind)*(.35+.65*min(1.,14./t));
+    vec3 rd=normalize(vec3(d.x+gr.x*amp,-d.y+abs(gr.y)*amp*1.6+.002,d.z));
+    vec3 rc=sky(rd);
+    float F=.03+.97*pow(1.+d.y,5.);
+    col=mix(vec3(.018,.03,.045),rc*.93,F);
+    vec2 ruv=vec2(vUv.x+gr.x*amp*.5,2.*uHy-vUv.y+gr.y*amp*1.2);
+    if(ruv.y<1.){float a=texture(uRefl,ruv).a;col*=1.-.82*a*F;}
+    float bank=smoothstep(8.5,6.,t+2.5*n2(vec2(w.x*.35,3.))+.5*n2(vec2(w.x*2.,9.)));col=mix(col,vec3(.018,.017,.02),bank);}
+  vec2 v=vUv-.5;col*=1.-.22*dot(v,v);
+  col+=(h1(gl_FragCoord.xy+fract(uT)*61.)-.5)/255.*1.6;
+  o=vec4(col,1.);}`;
+
+const BIRD_V = `layout(location=0) in vec3 aV;layout(location=1) in float aW;layout(location=2) in vec3 iP;layout(location=3) in vec3 iH;layout(location=4) in vec3 iR;
+uniform mat4 uVP;uniform vec3 uCam;uniform float uFocal,uMinPx;out float vA;
+void main(){vec3 f=normalize(iH),r0=normalize(cross(f,vec3(0.,1.,0.))),u0=cross(r0,f);float cr=cos(iR.x),sr=sin(iR.x);vec3 r=r0*cr+u0*sr,u=u0*cr-r0*sr;
+  /* the wing beat: the wing swings about the body, the tip furthest */
+  float th=(sin(iR.y)*.85+.12)*aW;vec3 v=aV;v.y+=abs(aV.z)*sin(th);v.z*=cos(th);
+  float dist=length(iP-uCam),px=iR.z*uFocal/dist,s=1.,a=1.;if(px<uMinPx){s=uMinPx/px;a=1./(s*s);}
+  vec3 wp=iP+iR.z*s*(f*v.x+u*v.y+r*v.z);gl_Position=uVP*vec4(wp,1.);vA=a*mix(1.,.8,clamp((dist-110.)/160.,0.,1.));}`;
+const BIRD_F = `in float vA;out vec4 o;uniform vec3 uCol;uniform float uOp;void main(){float a=vA*uOp;o=vec4(uCol*a,a);}`;
+
+const REED_V = `layout(location=0) in vec2 aT;layout(location=1) in vec3 iB;layout(location=2) in vec3 iD;layout(location=3) in vec3 iC;layout(location=4) in vec4 iW;
+uniform mat4 uVP;uniform vec3 uCam;uniform float uT,uWind;out vec2 vS;out float vK;
+void main(){float t=aT.x;vec3 c=iB+iD*t+iC*t*t;float hgt=max(c.y,0.)/2.2;
+  float sw=(sin(uT*1.1+c.x*.7+iB.z*.4)*.6+sin(uT*.43+iB.x*1.3)*.4+sin(uT*2.3+iW.z)*.15)*(.035+.16*uWind)+uWind*.22;c.x+=sw*hgt*hgt;c.z+=sw*.3*hgt*hgt;
+  vec3 tan=normalize(iD+2.*t*iC),side=normalize(cross(tan,c-uCam));
+  float w=mix(iW.x,iW.y,t);if(iW.w>.5)w=iW.x*pow(sin(3.14159*clamp(t*.96+.02,0.,1.)),.6);
+  c+=side*aT.y*w;gl_Position=uVP*vec4(c,1.);vS=vec2(aT.y,t);vK=iW.w;}`;
+const REED_F = `in vec2 vS;in float vK;out vec4 o;float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){float a=1.;vec3 c=vec3(.016,.016,.020);
+  if(vK>.5){float e=abs(vS.x);float fz=h1(floor(vec2(vS.y*46.,vS.x*5.+7.)));a=(1.-smoothstep(.35+.5*fz,1.,e))*.94;c=mix(c,vec3(.17,.095,.06),smoothstep(.25,1.,e)*.8);}
+  o=vec4(c*a,a);}`;
+
+const skyP = prog(SKY_V, SKY_F), birdP = prog(BIRD_V, BIRD_F), reedP = prog(REED_V, REED_F);
+
+/* ─── geometry ─── */
+const quad = gl.createVertexArray(); gl.bindVertexArray(quad); { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+
+/* a starling from above: short tail, pointed triangular wings. x forward, y up, z to the right; the fourth number says how much the point beats. */
+function birdMesh() { const v = []; const tri = (...p) => p.forEach(q => v.push(q[0], q[1], q[2], q[3] || 0));
+  const N = [.36, 0, 0], SL = [.10, 0, -.07], SR = [.10, 0, .07], HL = [-.20, 0, -.045], HR = [-.20, 0, .045], TL = [-.42, 0, -.075], TR = [-.42, 0, .075], TM = [-.37, 0, 0];
+  tri(N, SL, SR); tri(SL, HL, HR); tri(SL, HR, SR); tri(HL, TL, TM); tri(HL, TM, HR); tri(HR, TM, TR);
+  tri(N, [.05, .07, 0], [.05, -.08, 0]); tri([.05, .07, 0], [-.3, 0, 0], [.05, -.08, 0]);
+  for (const s of [-1, 1]) { const RF = [.15, 0, s * .06], RB = [-.11, 0, s * .05], W = [.13, 0, s * .27, .5], T = [-.09, 0, s * .52, 1], TMd = [-.16, 0, s * .24, .45]; tri(RF, W, RB); tri(RB, W, TMd); tri(W, T, TMd); }
+  return new Float32Array(v); }
+const birdVerts = birdMesh(), birdVAO = gl.createVertexArray(), inst = new Float32Array((NMAX + 1) * 9), instBuf = gl.createBuffer();
+gl.bindVertexArray(birdVAO); { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, birdVerts, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 16, 12);
+  gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW); for (let a = 0; a < 3; a++) { gl.enableVertexAttribArray(2 + a); gl.vertexAttribPointer(2 + a, 3, gl.FLOAT, false, 36, a * 12); gl.vertexAttribDivisor(2 + a, 1); } }
+
+/* reeds: stems, leaves and seed heads, all the same bent ribbon drawn many times */
+const SEG = 9, reedVAO = gl.createVertexArray(), reedBuf = gl.createBuffer(); let reedCount = 0;
+gl.bindVertexArray(reedVAO); { const s = []; for (let i = 0; i <= SEG; i++) s.push(i / SEG, -1, i / SEG, 1); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, reedBuf); const off = [0, 12, 24, 36], sz = [3, 3, 3, 4]; for (let a = 0; a < 4; a++) { gl.enableVertexAttribArray(1 + a); gl.vertexAttribPointer(1 + a, sz[a], gl.FLOAT, false, 52, off[a]); gl.vertexAttribDivisor(1 + a, 1); } }
+function plantReeds(halfFov) { let s = 12345; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, d = [];
+  const rib = (b, dir, c, w0, w1, ph, kind) => d.push(b[0], b[1], b[2], dir[0], dir[1], dir[2], c[0], c[1], c[2], w0, w1, ph, kind);
+  const span = halfFov + .2, count = Math.round((small ? 110 : 200) * span / .6);
+  for (let i = 0; i < count; i++) { const az = (r() * 2 - 1) * span, a = Math.min(1, Math.abs(az) / halfFov), dist = 5.5 + r() * r() * 9;
+    /* tall at the sides, low in the middle, so the reeds frame the water */
+    const clump = .5 + .5 * Math.sin(az * 23 + 1.3) * Math.sin(az * 7.1), top = (-7.5 + 11 * Math.pow(a, 1.8) + clump * 2.4 - r() * 4) * Math.PI / 180;
+    const h = Math.max(.45, 1.7 - .12 + dist * Math.tan(top)), base = [Math.sin(az) * dist, .12, -Math.cos(az) * dist], lean = (r() - .5) * .2, bend = (r() - .35) * .24, ph = r() * 6.28;
+    rib(base, [lean * h, h, (r() - .5) * .1 * h], [bend * h * .5, -Math.abs(bend) * h * .08, 0], .0075, .003, ph, 0);
+    const at = t => [base[0] + lean * h * t + bend * h * .5 * t * t, base[1] + h * t - Math.abs(bend) * h * .08 * t * t, base[2]];
+    const nl = 1 + Math.floor(r() * 3); for (let k = 0; k < nl; k++) { const t = .3 + r() * .55, p = at(t), sd = r() < .5 ? -1 : 1, len = .22 + r() * .3, up = .55 + r() * .6; rib(p, [sd * len * Math.cos(up), len * Math.sin(up), (r() - .5) * .2], [sd * len * .3, -len * (.15 + r() * .35), 0], .0095, .0008, ph, 0); }
+    if (r() < .7) { const p = at(1), sd = bend >= 0 ? 1 : -1, len = .2 + r() * .16; rib(p, [sd * len * .18 + lean * len, len, 0], [sd * len * .3, -len * .22, 0], .016 + r() * .012, 0, ph, 1); } }
+  reedCount = d.length / 13; gl.bindBuffer(gl.ARRAY_BUFFER, reedBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); }
+
+/* the flock is drawn once, small, into a texture so the water can mirror it */
+const refl = { fb: gl.createFramebuffer(), tex: gl.createTexture(), w: 0, h: 0 };
+gl.bindTexture(gl.TEXTURE_2D, refl.tex); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+/* ─── the camera: someone standing on the bank ─── */
+const cam = { pos: [0, 1.7, 0], yaw: 0, tyaw: 0, pitch: .17, tanX: .53, tanY: .3, fwd: [0, 0, -1], right: [1, 0, 0], up: [0, 1, 0], vp: new Float32Array(16), focal: 900, hy: .2 };
+const SUN = (() => { const v = [-.36, -.035, -1], l = Math.hypot(v[0], v[1], v[2]); return v.map(x => x / l); })();
+let dpr = 1, quality = 1;
+function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2) * quality;
+  const W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  const asp = W / H, k = Math.max(0, Math.min(1, (asp - .8) / (1.6 - .8))); cam.tanX = .41 + .12 * k; cam.tanY = cam.tanX / asp; cam.pitch = Math.atan((.4 + .2 * k) * cam.tanY); cam.focal = W / 2 / cam.tanX;
+  const rw = Math.max(2, W >> 1), rh = Math.max(2, H >> 1); if (rw !== refl.w || rh !== refl.h) { refl.w = rw; refl.h = rh; gl.bindTexture(gl.TEXTURE_2D, refl.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, rw, rh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, refl.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, refl.tex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+  const hf = Math.atan(cam.tanX); if (size.hf !== hf) { size.hf = hf; plantReeds(hf + .09); } }
+function aim() { const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const f = cam.fwd = [sy * cp, sp, -cy * cp], r = cam.right = [cy, 0, sy], u = cam.up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const p = cam.pos, n = .5, fa = 3000, m = cam.vp, tx = -(r[0] * p[0] + r[1] * p[1] + r[2] * p[2]), ty = -(u[0] * p[0] + u[1] * p[1] + u[2] * p[2]), tz = (f[0] * p[0] + f[1] * p[1] + f[2] * p[2]);
+  /* projection times view, written out. View rows are right, up, -forward. */
+  const a = 1 / cam.tanX, b = 1 / cam.tanY, c = (fa + n) / (n - fa), dd = 2 * fa * n / (n - fa);
+  m[0] = a * r[0]; m[4] = a * r[1]; m[8] = a * r[2]; m[12] = a * tx;
+  m[1] = b * u[0]; m[5] = b * u[1]; m[9] = b * u[2]; m[13] = b * ty;
+  m[2] = -c * f[0]; m[6] = -c * f[1]; m[10] = -c * f[2]; m[14] = c * tz + dd;
+  m[3] = f[0]; m[7] = f[1]; m[11] = f[2]; m[15] = -tz;
+  cam.hy = .5 + .5 * (-f[1] / (cam.tanY * u[1])); }
+
+/* ─── drawing ─── */
+let tDraw = 0;
+/* the web: a fine line from every bird to each neighbour it is attending to. Nothing is added to the flock; this only shows what is already there. */
+const webP = (() => { const p = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, 'layout(location=0) in vec3 p; uniform mat4 uVP; void main(){ gl_Position = uVP * vec4(p, 1.); }'], [gl.FRAGMENT_SHADER, 'uniform vec4 uCol; out vec4 o; void main(){ o = uCol; }']]) { const sh = gl.createShader(t); gl.shaderSource(sh, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(sh); gl.attachShader(p, sh); } gl.linkProgram(p); return { p, uVP: gl.getUniformLocation(p, 'uVP'), uCol: gl.getUniformLocation(p, 'uCol') }; })();
+const webVAO = gl.createVertexArray(), webBuf = gl.createBuffer(); let webData = new Float32Array(0), webOn = false, webAmt = 0, webGain = 1;
+gl.bindVertexArray(webVAO); gl.bindBuffer(gl.ARRAY_BUFFER, webBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0); gl.bindVertexArray(null);
+function drawWeb() { webAmt += ((webOn ? 1 : 0) - webAmt) * .04; if (webAmt < .004) return; const n = S.n, nb = S.nb, nc = S.nc, px = S.px, py = S.py, pz = S.pz, KM = Math.round(nb.length / px.length); if (webData.length < n * KM * 6) webData = new Float32Array(n * KM * 6); let o = 0;
+  for (let i = 0; i < n; i++) { const c = nc[i], b = i * KM; for (let q = 0; q < c; q++) { const j = nb[b + q]; webData[o++] = px[i]; webData[o++] = py[i]; webData[o++] = pz[i]; webData[o++] = px[j]; webData[o++] = py[j]; webData[o++] = pz[j]; } }
+  const a = .085 * webAmt * webGain; gl.useProgram(webP.p); gl.uniformMatrix4fv(webP.uVP, false, cam.vp); gl.uniform4f(webP.uCol, 1. * a, .84 * a, .52 * a, a * .5);
+  gl.bindVertexArray(webVAO); gl.bindBuffer(gl.ARRAY_BUFFER, webBuf); gl.bufferData(gl.ARRAY_BUFFER, webData.subarray(0, o), gl.DYNAMIC_DRAW); gl.drawArrays(gl.LINES, 0, o / 3); gl.bindVertexArray(null); }
+function fillInstances() { const n = S.n; let o = 0; for (let i = 0; i < n; i++) { inst[o++] = S.px[i]; inst[o++] = S.py[i]; inst[o++] = S.pz[i]; inst[o++] = S.hx[i]; inst[o++] = S.hy[i]; inst[o++] = S.hz[i]; inst[o++] = S.roll[i]; inst[o++] = S.ph[i]; inst[o++] = SPAN; }
+  const F = S.falcon; let m = n; if (F.on) { const v = Math.hypot(F.vx, F.vy, F.vz) || 1; inst[o++] = F.x; inst[o++] = F.y; inst[o++] = F.z; inst[o++] = F.vx / v; inst[o++] = F.vy / v; inst[o++] = F.vz / v; inst[o++] = 0; inst[o++] = F.t * 28; inst[o++] = 2.4; m++; }
+  gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst, 0, m * 9); return m; }
+function drawBirds(m, op, minPx, focal) { gl.useProgram(birdP.p); gl.uniformMatrix4fv(birdP.u.uVP, false, cam.vp); gl.uniform3fv(birdP.u.uCam, cam.pos); gl.uniform1f(birdP.u.uFocal, focal); gl.uniform1f(birdP.u.uMinPx, minPx); gl.uniform3f(birdP.u.uCol, .035, .04, .058); gl.uniform1f(birdP.u.uOp, op);
+  gl.bindVertexArray(birdVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, birdVerts.length / 4, m); }
+function draw() { size(); cam.yaw += (cam.tyaw - cam.yaw) * .06; aim(); const W = canvas.width, H = canvas.height, m = fillInstances();
+  gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, refl.fb); gl.viewport(0, 0, refl.w, refl.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); drawBirds(m, .9, 2.2, cam.focal * refl.w / W);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND);
+  gl.useProgram(skyP.p); gl.uniform3fv(skyP.u.uFwd, cam.fwd); gl.uniform3fv(skyP.u.uRight, cam.right); gl.uniform3fv(skyP.u.uUp, cam.up); gl.uniform3fv(skyP.u.uSun, SUN); gl.uniform2f(skyP.u.uTan, cam.tanX, cam.tanY);
+  gl.uniform1f(skyP.u.uT, tDraw); gl.uniform1f(skyP.u.uHy, cam.hy); gl.uniform1f(skyP.u.uWind, S.P.wind); gl.uniform1f(skyP.u.uCamH, cam.pos[1]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, refl.tex); gl.uniform1i(skyP.u.uRefl, 0);
+  gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.enable(gl.BLEND); drawBirds(m, .88, 1.5, cam.focal); drawWeb();
+  gl.useProgram(reedP.p); gl.uniformMatrix4fv(reedP.u.uVP, false, cam.vp); gl.uniform3fv(reedP.u.uCam, cam.pos); gl.uniform1f(reedP.u.uT, tDraw); gl.uniform1f(reedP.u.uWind, S.P.wind);
+  gl.bindVertexArray(reedVAO); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, reedCount); gl.bindVertexArray(null); }
+
+/* ─── sound: a synthesised starling voice, two voices to a bird. Nothing plays until the Sound button is pressed. ─── */
+const { max, min, abs, pow, exp, floor, random, sin, PI } = Math;
+let ac = null, noiseBuf = null, voiceGain = null, natureGain = null, outGain = null, windNoise = null, soundOn = false, singers = 0, offTimer = 0;
+const MAX_SINGERS = small ? 6 : 12, canPan = typeof StereoPannerNode !== 'undefined';
+function connectVoice(node, pan) { if (canPan && pan) { const p = ac.createStereoPanner(); p.pan.value = max(-1, min(1, pan)); node.connect(p); p.connect(voiceGain); setTimeout(() => { try { p.disconnect(); } catch (e) {} }, 4000); } else node.connect(voiceGain); }
+
+function midiToFreq(m){return 440*pow(2,(m-69)/12)}
+function clamp(v,a,b){return max(a,min(b,v))}
+
+function createNoiseBuf(ctx){
+  const b=ctx.createBuffer(2,ctx.sampleRate*2,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=random()*2-1}
+  return b;
+}
+
+function createReverb(ctx){
+  const sr=ctx.sampleRate,len=sr*6|0;
+  const buf=ctx.createBuffer(2,len,sr);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);
+    for(let i=0;i<24;i++){const t=(0.003+i*0.01+random()*0.006)*sr|0;
+      if(t<len)d[t]=0.25*pow(0.72,i)*(0.5+random()*0.5)}
+    for(let i=0;i<len;i++){const t=i/sr;
+      d[i]+=(random()*2-1)*0.06*(exp(-t*0.8)*0.5+exp(-t*2.5)*0.5)}}
+  const conv=ctx.createConvolver();conv.buffer=buf;return conv;
+}
+function safeParam(param,val,time){
+  const v=isFinite(val)?val:0;
+  try{param.setValueAtTime(max(0.0001,abs(v)),time)}catch(e){}
+}
+const SONG_TYPES = {
+  whistle: {durRange:[0.2,0.55], freqRange:[1800,4500], sweepRatio:1.5, harmonics:3, formantQ:7,
+    microWarble:true, warbleRate:[15,45], warbleDepth:0.04},
+  trill:   {durRange:[0.08,0.18],freqRange:[2200,5500], sweepRatio:1.25, harmonics:3, formantQ:4,
+    microWarble:false, warbleRate:[80,200], warbleDepth:0.15},
+  warble:  {durRange:[0.25,0.6], freqRange:[1200,3800], sweepRatio:1.8, harmonics:5, formantQ:3,
+    microWarble:true, warbleRate:[50,180], warbleDepth:0.25},
+  click:   {durRange:[0.008,0.025],freqRange:[3000,9000], sweepRatio:0.2, harmonics:8, formantQ:1.5,
+    microWarble:false, warbleRate:[0,0], warbleDepth:0},
+  chatter: {durRange:[0.04,0.09],freqRange:[1800,3200], sweepRatio:1.05, harmonics:4, formantQ:5,
+    microWarble:false, warbleRate:[100,250], warbleDepth:0.3},
+  descend: {durRange:[0.15,0.35],freqRange:[3500,6500], sweepRatio:0.4, harmonics:2, formantQ:8,
+    microWarble:true, warbleRate:[8,25], warbleDepth:0.02},
+  churr:   {durRange:[0.3,0.8], freqRange:[600,1500], sweepRatio:1.05, harmonics:6, formantQ:2,
+    microWarble:false, warbleRate:[30,60], warbleDepth:0.4},
+  contact: {durRange:[0.04,0.1], freqRange:[2500,4500], sweepRatio:1.8, harmonics:2, formantQ:6,
+    microWarble:false, warbleRate:[0,0], warbleDepth:0},
+  squeal:  {durRange:[0.1,0.25],freqRange:[3000,7000], sweepRatio:2.5, harmonics:5, formantQ:2.5,
+    microWarble:true, warbleRate:[60,150], warbleDepth:0.2},
+  mimic:   {durRange:[0.15,0.4], freqRange:[1500,5500], sweepRatio:1.4, harmonics:3, formantQ:5,
+    microWarble:true, warbleRate:[10,40], warbleDepth:0.06}
+};
+const STARLING_SCALE = [
+  [64,67,69,71,74],
+  [76,79,81,83,86],
+  [88,91,93,95,98]
+];
+function playDualSyrinx(intensity, startTime, songType, pitchClass, together, birdId, pan) {
+  if(!ac || intensity < 0.005) return;
+  const now = startTime || ac.currentTime;
+  const type = SONG_TYPES[songType] || SONG_TYPES.whistle;
+  const dur = type.durRange[0] + random() * (type.durRange[1] - type.durRange[0]);
+  const baseFreq = type.freqRange[0] + random() * (type.freqRange[1] - type.freqRange[0]);
+
+  const register = pitchClass < 5 ? 0 : pitchClass < 10 ? 1 : 2;
+  const noteIdx = pitchClass % 5;
+  const scaleFreq = midiToFreq(STARLING_SCALE[register][noteIdx]);
+  const musicalBlend = 0.4 + together * 0.3;
+  const targetFreq = baseFreq * (1 - musicalBlend) + scaleFreq * musicalBlend;
+
+  const identity = birdId !== undefined ? (birdId * 0.618033988749895) % 1 : random();
+  const voiceBrightness = 0.7 + identity * 0.6;
+  const voiceRoughness = 0.1 + (1 - identity) * 0.3;
+
+  const vol = intensity * 0.08;
+  const masterG = ac.createGain();
+  connectVoice(masterG, pan);
+
+  const leftFreq = targetFreq * (0.48 + identity * 0.08);
+  const oL = ac.createOscillator();
+  oL.type = 'sawtooth';
+
+  const sweepUp = type.sweepRatio > 1;
+  oL.frequency.setValueAtTime(max(20, leftFreq * (sweepUp ? 0.65 : 1.25)), now);
+  oL.frequency.exponentialRampToValueAtTime(
+    max(20, leftFreq * (sweepUp ? type.sweepRatio : 1/type.sweepRatio)),
+    now + dur * 0.35
+  );
+  if(songType === 'whistle' || songType === 'descend' || songType === 'mimic') {
+    oL.frequency.exponentialRampToValueAtTime(max(20, leftFreq * 0.55), now + dur * 0.85);
+  } else {
+    oL.frequency.exponentialRampToValueAtTime(max(20, leftFreq * 0.6), now + dur * 0.9);
+  }
+
+  if(type.microWarble) {
+    const warbleRate = type.warbleRate[0] + random() * (type.warbleRate[1] - type.warbleRate[0]);
+    const warbleLFO = ac.createOscillator();
+    warbleLFO.type = 'sine';
+    warbleLFO.frequency.value = warbleRate;
+    const warbleGain = ac.createGain();
+    warbleGain.gain.value = leftFreq * type.warbleDepth;
+    warbleLFO.connect(warbleGain);
+    warbleGain.connect(oL.frequency);
+    warbleLFO.start(now);
+    warbleLFO.stop(now + dur + 0.05);
+  }
+
+  const fL = ac.createBiquadFilter();
+  fL.type = 'bandpass';
+  fL.frequency.value = leftFreq * 1.4 * voiceBrightness;
+  fL.Q.value = type.formantQ;
+  const fL2 = ac.createBiquadFilter();
+  fL2.type = 'peaking';
+  fL2.frequency.value = leftFreq * 2.8 * voiceBrightness;
+  fL2.gain.value = 4;
+  fL2.Q.value = 3;
+  const gL = ac.createGain();
+  gL.gain.value = vol * 0.6;
+  oL.connect(fL); fL.connect(fL2); fL2.connect(gL); gL.connect(masterG);
+
+  const rightFreq = targetFreq * (1.0 + identity * 0.25);
+  const oR = ac.createOscillator();
+  oR.type = songType === 'click' || songType === 'chatter' ? 'square'
+          : songType === 'churr' ? 'triangle' : 'sine';
+  oR.frequency.setValueAtTime(max(20, rightFreq * (sweepUp ? 0.75 : 1.15)), now);
+  oR.frequency.exponentialRampToValueAtTime(
+    max(20, rightFreq * (sweepUp ? type.sweepRatio * 0.85 : 1/(type.sweepRatio*0.85))),
+    now + dur * 0.3
+  );
+  oR.frequency.exponentialRampToValueAtTime(max(20, rightFreq * 0.65), now + dur * 0.82);
+
+  if(type.microWarble) {
+    const warbleR = ac.createOscillator();
+    warbleR.type = 'sine';
+    warbleR.frequency.value = (type.warbleRate[0] + type.warbleRate[1]) * 0.5 * (1.15 + identity * 0.2);
+    const wgR = ac.createGain();
+    wgR.gain.value = rightFreq * type.warbleDepth * 0.8;
+    warbleR.connect(wgR);
+    wgR.connect(oR.frequency);
+    warbleR.start(now);
+    warbleR.stop(now + dur + 0.05);
+  }
+
+  const fR = ac.createBiquadFilter();
+  fR.type = 'bandpass';
+  fR.frequency.value = rightFreq * 1.7 * voiceBrightness;
+  fR.Q.value = type.formantQ * 0.8;
+  const gR = ac.createGain();
+  gR.gain.value = vol * 0.4;
+  oR.connect(fR); fR.connect(gR); gR.connect(masterG);
+
+  if(type.harmonics >= 2 && vol > 0.008) {
+    const oH = ac.createOscillator();
+    oH.type = 'sine';
+    oH.frequency.setValueAtTime(leftFreq * 2.02, now);
+    oH.frequency.exponentialRampToValueAtTime(max(20, leftFreq * 2.4), now + dur * 0.35);
+    oH.frequency.exponentialRampToValueAtTime(max(20, leftFreq * 1.75), now + dur * 0.9);
+    const gH = ac.createGain();
+    gH.gain.value = vol * 0.12 * voiceBrightness;
+    gH.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.92);
+    oH.connect(gH); gH.connect(masterG);
+    oH.start(now); oH.stop(now + dur + 0.05);
+  }
+
+  if(type.harmonics >= 4 && vol > 0.01) {
+    const o3 = ac.createOscillator();
+    o3.type = 'sine';
+    o3.frequency.value = leftFreq * 3.01 + random() * 5;
+    const g3 = ac.createGain();
+    g3.gain.value = vol * 0.06 * voiceBrightness;
+    g3.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.7);
+    o3.connect(g3); g3.connect(masterG);
+    o3.start(now); o3.stop(now + dur + 0.05);
+  }
+
+  if(noiseBuf && (songType === 'click' || songType === 'chatter' || songType === 'squeal' || voiceRoughness > 0.2)) {
+    const nSrc = ac.createBufferSource();
+    nSrc.buffer = noiseBuf;
+    nSrc.loop = true;
+    const nBP = ac.createBiquadFilter();
+    nBP.type = 'bandpass';
+    nBP.frequency.value = songType === 'click' ? 5000 + random() * 3000
+                        : songType === 'squeal' ? 4000 + random() * 2000
+                        : targetFreq * 2;
+    nBP.Q.value = songType === 'click' ? 1 : songType === 'chatter' ? 2 : 4;
+    const nG = ac.createGain();
+    const noiseVol = songType === 'click' ? vol * 1.5
+                   : songType === 'chatter' ? vol * 0.6
+                   : songType === 'squeal' ? vol * 0.8
+                   : vol * voiceRoughness * 0.15;
+    nG.gain.setValueAtTime(0, now);
+    nG.gain.linearRampToValueAtTime(noiseVol, now + (songType === 'click' ? 0.001 : dur * 0.1));
+    nG.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.9);
+    nSrc.connect(nBP); nBP.connect(nG); nG.connect(masterG);
+    nSrc.start(now); nSrc.stop(now + dur + 0.05);
+  }
+
+  if(type.warbleDepth > 0.1 || songType === 'warble' || songType === 'trill' || songType === 'churr') {
+    const amRate = (type.warbleRate[0] + type.warbleRate[1]) * 0.5 + random() * 40;
+    const amOsc = ac.createOscillator();
+    amOsc.type = 'sine';
+    amOsc.frequency.value = amRate;
+    const amDepth = type.warbleDepth * 0.5;
+    const amGain = ac.createGain();
+    amGain.gain.setValueAtTime(0, now);
+    amGain.gain.linearRampToValueAtTime(amDepth, now + dur * 0.2);
+    amGain.gain.setValueAtTime(amDepth * 0.8, now + dur * 0.6);
+    amGain.gain.linearRampToValueAtTime(0, now + dur * 0.95);
+    amOsc.connect(amGain);
+    amGain.connect(masterG.gain);
+    amOsc.start(now); amOsc.stop(now + dur + 0.05);
+  }
+
+  if(together > 0.5 && songType !== 'click' && songType !== 'contact') {
+    const coupling = (together - 0.5) * 0.3;
+    const xL = ac.createGain();
+    xL.gain.value = vol * coupling * 0.15;
+    oL.connect(xL); xL.connect(fR);
+    const xR = ac.createGain();
+    xR.gain.value = vol * coupling * 0.12;
+    oR.connect(xR); xR.connect(fL);
+  }
+
+  masterG.gain.setValueAtTime(0, now);
+  if(songType === 'click') {
+    masterG.gain.linearRampToValueAtTime(2, now + 0.001);
+    masterG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  } else if(songType === 'contact') {
+    masterG.gain.linearRampToValueAtTime(1.5, now + 0.005);
+    masterG.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.8);
+  } else if(songType === 'churr') {
+    masterG.gain.linearRampToValueAtTime(0.7, now + dur * 0.25);
+    masterG.gain.setValueAtTime(0.65, now + dur * 0.7);
+    masterG.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.95);
+  } else {
+    masterG.gain.linearRampToValueAtTime(1, now + dur * 0.12);
+    masterG.gain.setValueAtTime(0.85, now + dur * 0.35);
+    masterG.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.93);
+  }
+
+  oL.start(now); oR.start(now);
+  oL.stop(now + dur + 0.1); oR.stop(now + dur + 0.1);
+  setTimeout(() => { try { masterG.disconnect() } catch(e) {} }, (dur + 0.5) * 1000);
+
+  return dur;
+}
+function playStarlingPhrase(intensity, startTime, phraseLength, mood, birdId, pan) {
+  if(!ac || intensity < 0.005) return;
+  const now = startTime || ac.currentTime;
+  const numSyllables = phraseLength || (3 + floor(random() * 6));
+  const pitchBase = floor(random() * 15);
+
+  const phraseTypes = mood === 'alarm'
+    ? ['click','squeal','chatter','click','warble','click']
+    : mood === 'settle'
+    ? ['descend','churr','whistle','descend','mimic']
+    : ['whistle','whistle','warble','trill','chatter','mimic','warble','whistle'];
+
+  let t = now;
+  for(let i = 0; i < numSyllables; i++) {
+    const type = phraseTypes[i % phraseTypes.length];
+    const syllDur = SONG_TYPES[type].durRange[0] + random() * (SONG_TYPES[type].durRange[1] - SONG_TYPES[type].durRange[0]);
+    const isNewSection = i > 0 && i % 3 === 0;
+    const gap = isNewSection ? (0.08 + random() * 0.15) : (0.02 + random() * 0.06);
+    const pitchShift = (i * 2 + floor(random() * 3)) % 15;
+    const together = mood === 'song' ? 0.3 + (i/numSyllables) * 0.5
+                 : mood === 'alarm' ? 0.2 + random() * 0.3
+                 : 0.5 + random() * 0.3;
+    const iArc = 1 - 0.3 * abs(2 * i / numSyllables - 1);
+    playDualSyrinx(
+      intensity * iArc * (0.7 + random() * 0.3),
+      t, type,
+      (pitchBase + pitchShift) % 15,
+      together, birdId, pan
+    );
+    t += syllDur + gap;
+  }
+  return t - now;
+}
+function playFalconCry(intensity,startTime){
+  if(!ac)return;const now=startTime||ac.currentTime;
+  const g=ac.createGain();g.connect(natureGain);
+  const o=ac.createOscillator();o.type='sawtooth';
+  o.frequency.setValueAtTime(1800,now);
+  o.frequency.exponentialRampToValueAtTime(1200,now+0.3);
+  o.frequency.exponentialRampToValueAtTime(700,now+0.7);
+  const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1200;f.Q.value=2;
+  o.connect(f);f.connect(g);
+  g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(intensity*0.15,now+0.03);
+  g.gain.setValueAtTime(intensity*0.12,now+0.3);g.gain.exponentialRampToValueAtTime(0.001,now+0.8);
+  o.start(now);o.stop(now+0.9);
+}
+
+function initAudio() { if (ac) return; ac = new (window.AudioContext || window.webkitAudioContext)(); noiseBuf = createNoiseBuf(ac);
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = .005; comp.release.value = .25;
+  natureGain = ac.createGain(); natureGain.gain.value = .6 * .4; voiceGain = ac.createGain(); voiceGain.gain.value = .75 * .5;
+  const dry = ac.createGain(), wet = ac.createGain(), rev = createReverb(ac), mix = .7; dry.gain.value = 1 - mix * .35; wet.gain.value = mix;
+  outGain = ac.createGain(); outGain.gain.value = 0;
+  natureGain.connect(comp); voiceGain.connect(comp); comp.connect(dry); comp.connect(rev); rev.connect(wet); dry.connect(outGain); wet.connect(outGain); outGain.connect(ac.destination);
+  windNoise = { gain: ac.createGain(), filter: ac.createBiquadFilter() }; windNoise.gain.gain.value = 0; windNoise.filter.type = 'lowpass'; windNoise.filter.frequency.value = 400; windNoise.filter.Q.value = .8;
+  const ns = ac.createBufferSource(); ns.buffer = noiseBuf; ns.loop = true; ns.connect(windNoise.filter); windNoise.filter.connect(windNoise.gain); windNoise.gain.connect(natureGain); ns.start(); }
+function setSound(on) { soundOn = on; $('snd').setAttribute('aria-pressed', on ? 'true' : 'false'); clearTimeout(offTimer);
+  if (on) { initAudio(); const go = () => { const t = ac.currentTime; outGain.gain.cancelScheduledValues(t); outGain.gain.setTargetAtTime(1, t, .25); }; if (ac.state !== 'running') ac.resume().then(go, () => {}); else go(); }
+  else if (ac) { const t = ac.currentTime; outGain.gain.cancelScheduledValues(t); outGain.gain.setTargetAtTime(0, t, .07); offTimer = setTimeout(() => { if (!soundOn && ac.state === 'running') ac.suspend(); }, 700); } }
+function sing(hold, fn) { if (singers >= MAX_SINGERS) return; singers++; try { fn(); } catch (e) {} setTimeout(() => { singers = max(0, singers - 1); }, hold * 1000); }
+let turnNow = 0, fearNow = 0;
+function panOf(i) { const dx = S.px[i] - cam.pos[0], dz = S.pz[i] - cam.pos[2], x = dx * cam.right[0] + dz * cam.right[2], z = dx * cam.fwd[0] + dz * cam.fwd[2]; return max(-1, min(1, x / (z * cam.tanX + 1e-3))) * .8; }
+function audioTick(dt) { if (!ac || !soundOn || ac.state !== 'running') return; const now = ac.currentTime, sun = .3, alarm = S.falcon.on && fearNow > .004, bird = () => floor(random() * S.n);
+  if (alarm && random() < (5 + 60 * fearNow) * dt) { const i = bird(), type = random() < .4 ? 'squeal' : random() < .7 ? 'chatter' : 'click'; sing(.12 + random() * .2, () => playDualSyrinx(.18 + random() * .1, now, type, floor(random() * 5) + 10, .2, i, panOf(i))); }
+  /* in flight: short contact calls, more of them while the flock is turning hard */
+  if (random() < (1.6 + 6 * min(1, turnNow)) * dt) { const i = bird(); sing(.25 + random(), () => playDualSyrinx(.08 + sun * .08, now, 'contact', floor(random() * 10), S.pol, i, panOf(i))); }
+  if (!alarm && random() < .45 * dt) { const i = bird(); sing(.5 + random() * 1.5, () => playStarlingPhrase(.1 + sun * .1, now, 2 + floor(random() * 2), 'song', i, panOf(i))); }
+  /* birds already down in the reeds: whole phrases of whistles, warbles and clicks */
+  if (!alarm && random() < .32 * dt) { const i = floor(random() * 250), len = 3 + floor(random() * 6); sing(1.2 + len * .2, () => playStarlingPhrase((.12 + sun * .15) * .8, now, len, random() < .3 ? 'settle' : 'song', i, (random() * 2 - 1) * .8)); }
+  const blow = min(1, S.P.wind * .8 + turnNow * .35 + fearNow * 4); windNoise.gain.gain.setTargetAtTime(.04 + .5 * S.P.wind + .16 * min(1, turnNow) + min(.2, fearNow * 3), now, .5); windNoise.filter.frequency.setTargetAtTime(300 + blow * 1400, now, .4); }
+/* ─── the loop, the read-outs and the controls ─── */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let paused = still, visible = true, last = 0, acc = 0, slow = 0, shown = 0, corr = { ratio: 0, L: 0 }, corrAt = 0, group = { share: 1 }, frames = 0, who = 0, histAt = 0;
+const hist = [], marks = [];
+if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .02 }).observe(canvas);
+document.addEventListener('visibilitychange', () => { if (ac && soundOn) { if (document.hidden) ac.suspend(); else ac.resume(); } last = 0; });
+function advance(sec) { const st = Math.round(sec * 60); for (let i = 0; i < st; i++) M.step(S, 1 / 60); }
+function sample() { const n = S.n, st = Math.max(1, Math.floor(n / 300)); let u = 0, f = 0, c = 0; for (let i = 0; i < n; i += st) { u += Math.hypot(S.ux[i], S.uy[i], S.uz[i]); f += S.thr[i]; c++; } turnNow = u / c; fearNow = f / c; }
+const fx = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 2 : d);
+function chart() { const cv = $('chart'), x = cv.getContext('2d'), W = cv.width, H = cv.height, L = 64, R = 14, T = 12, B = 26, w = W - L - R, h = H - T - B, now = S.t, span = 60;
+  x.clearRect(0, 0, W, H); x.font = '500 18px ui-sans-serif,system-ui,sans-serif'; x.textBaseline = 'middle';
+  const lo = -2, hi = 3, yF = v => T + h * (1 - (Math.log10(Math.max(v, 1e-2)) - lo) / (hi - lo)), yP = v => T + h * (1 - v), xT = t => L + w * (1 - (now - t) / span);
+  x.strokeStyle = css('--line'); x.fillStyle = css('--soft'); x.lineWidth = 1; x.textAlign = 'right';
+  for (let e = lo; e <= hi; e++) { const y = Math.round(yF(Math.pow(10, e))) + .5; x.beginPath(); x.moveTo(L, y); x.lineTo(W - R, y); x.stroke(); if (e % 2 === 0 || e === hi) x.fillText(e >= 0 ? String(Math.pow(10, e)) : Math.pow(10, e).toFixed(-e), L - 8, y); }
+  x.textAlign = 'center'; for (let s = 0; s <= span; s += 20) x.fillText(s ? s + ' s ago' : 'now', Math.max(L + 34, Math.min(W - R - 18, xT(now - s))), H - 11);
+  x.strokeStyle = css('--gold'); x.lineWidth = 2; for (const m of marks) { if (now - m > span) continue; const px = Math.round(xT(m)) + .5; x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + h); x.stroke(); }
+  const line = (key, map, col) => { x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath(); let on = false; for (const p of hist) { if (now - p.t > span) continue; const px = xT(p.t), py = map(p[key]); if (on) x.lineTo(px, py); else { x.moveTo(px, py); on = true; } } x.stroke(); };
+  line('P', yP, css('--blue')); line('F', yF, css('--accent')); }
+function live() { const k = M.look(S, who), c = k.channels[0]; $('mWho').textContent = 'bird ' + (who + 1) + ' of ' + S.n; if (!c) return; const P = S.P;
+  $('live1').innerHTML = 'nearest neighbour: <b>y = ' + fx(c.y) + ' m</b>, <b>y′ = ' + fx(c.yd) + ' m/s</b>; k = ' + k.k + ' neighbours';
+  $('live2').innerHTML = 'μ = ' + fx(c.mu) + ', μ′ = ' + fx(c.mv) + ', η = ' + fx(P.eta, 1) + ', α = ' + fx(P.alpha, 1) + ' → <b>ε<sub>y</sub> = ' + fx(c.ey) + ', ε<sub>y′</sub> = ' + fx(c.ev) + ', ε<sub>x</sub> = ' + fx(c.ex) + '</b>; Π<sub>y</sub> = ' + fx(P.Py, 1) + ', Π<sub>x</sub> = ' + fx(P.Px, 1) + '; over all ' + k.k + ': <b>F = ' + fx(k.F, 3) + '</b> (' + fx(k.Fy, 3) + ' + ' + fx(k.Fv, 3) + ' + ' + fx(k.Fx, 3) + ')';
+  $('live3').innerHTML = 'κ<sub>μ</sub> = ' + fx(P.kmu, 1) + ' → <b>μ̇ = ' + fx(c.mv + P.kmu * (P.Py * c.ey - P.Px * P.alpha * c.ex)) + ' m/s</b>, <b>μ̇′ = ' + fx(P.kmu * (P.Py * c.ev - P.Px * c.ex)) + ' m/s²</b>';
+  $('live4').innerHTML = 'κ<sub>a</sub> = ' + (P.act ? fx(P.ka, 0) : '0 (action is off)') + ' → push of <b>' + fx(Math.hypot(k.ax, k.ay, k.az)) + ' m/s²</b>; this neighbour’s share ' + fx(Math.hypot(c.px, c.py, c.pz)) + ' m/s², ' + (c.ev * P.act > 0 ? 'toward it' : c.ev * P.act < 0 ? 'away from it' : 'none');
+  $('live5').innerHTML = 'N = ' + S.n + ' → <b>P = ' + fx(S.pol) + '</b>, <b>F̄ = ' + fx(S.Fbar, S.Fbar < 10 ? 2 : 0) + '</b>'; }
+function say() { let t; const F = fx(S.Fbar, S.Fbar < 10 ? 2 : 0);
+  if (!gl) return;
+  if (S.falcon.on) t = 'A falcon is in the air. Each bird that senses it has one more thing to predict, and the prediction is badly wrong. Free energy per bird is ' + F + '.';
+  else if (!S.P.act) t = 'Action is off. The birds still sense their neighbours and still update their beliefs, but they are not steering by them. Free energy per bird is ' + F + '.';
+  else if (paused) t = 'Paused, with ' + S.n + ' birds in the air.';
+  else t = S.n + ' birds, each watching ' + S.P.k + ' neighbour' + (S.P.k === 1 ? '' : 's') + ' and expecting them ' + fx(S.P.eta, 1) + ' m away. Flying together is ' + fx(S.pol) + ' and free energy per bird is ' + F + '.';
+  if ($('say').textContent !== t) $('say').textContent = t; }
+let sayAt = 0;
+function readout(now) { if (now - shown < 400) return; shown = now; group = M.largestGroup(S); if (now - corrAt > 1500) { corrAt = now; corr = M.correlation(S, 320, true); }
+  $('r1').textContent = fx(S.pol); $('r2').textContent = Math.round(group.share * 100) + '% of birds'; $('r3').textContent = fx(S.Fbar, S.Fbar < 10 ? 2 : 0); $('r4').textContent = fx(M.spacing(S)) + ' m';
+  $('r6').textContent = corr.L ? Math.round(corr.ratio * 100) + '% of its width' : '–'; $('r5').textContent = String(S.n);
+  $('cap').textContent = S.n + ' birds, drawn about twice life size' + (S.falcon.on ? ' · falcon in the air' : '');
+  chart(); live(); if (now - sayAt > 1600) { sayAt = now; say(); } }
+function record() { if (S.t - histAt < .25) return; histAt = S.t; hist.push({ t: S.t, F: S.Fbar, P: S.pol }); while (hist.length && S.t - hist[0].t > 62) hist.shift(); }
+function frame(now) { requestAnimationFrame(frame); if (document.hidden || !visible) { last = 0; return; }
+  const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60; last = now; frames++;
+  if (!paused) { acc += dt; let steps = 0; while (acc >= 1 / 60 && steps < 2) { M.step(S, 1 / 60); acc -= 1 / 60; steps++; record(); } if (acc > 1 / 30) acc = 0; tDraw += dt; sample(); audioTick(dt);
+    /* if frames are slow, fly fewer birds, then draw fewer pixels */
+    if (dt > .03) slow++; if (frames % 150 === 0) { if (slow > 90 && frames > 200) { if (S.n > 700) setCount(Math.round(S.n * .72)); else if (quality > .6) quality *= .8; } slow = 0; } }
+  draw(); readout(now); if (!S.falcon.on && $('falcon').disabled) $('falcon').disabled = false; }
+function setCount(n) { S.n = Math.max(300, Math.min(S.nMax, n)); if (who >= S.n) who = 0; M.refresh(S); }
+
+function setPaused(p) { paused = p; $('pause').setAttribute('aria-pressed', p ? 'true' : 'false'); $('pause').textContent = p ? 'Play' : 'Pause'; last = 0; }
+function setAct(on) { if (!!S.P.act === !!on) return; S.P.act = on ? 1 : 0; $('act').setAttribute('aria-pressed', String(!!on)); $('act').textContent = on ? 'Action on' : 'Action off'; marks.push(S.t); }
+function setWeb(on) { webOn = !!on; $('web').setAttribute('aria-pressed', String(webOn)); }
+function setK(v) { S.P.k = v; $('kn').value = v; $('knv').textContent = String(v); }
+function setEta(v) { S.P.eta = v; $('eta').value = v; $('etav').textContent = v.toFixed(1) + ' m'; }
+function setPrec(v) { S.P.Py = v; $('prec').value = v; $('precv').textContent = v.toFixed(1); }
+function setWind(v) { S.P.wind = v; $('wind').value = v; $('windv').textContent = v < .02 ? 'calm' : v < .4 ? 'breeze' : v < .75 ? 'windy' : 'gale'; }
+function falcon() { if (M.sendFalcon(S, [95, 46, 75])) { $('falcon').disabled = true; marks.push(S.t); if (paused) setPaused(false); if (ac && soundOn) { const t = ac.currentTime; playFalconCry(.9, t + .2); playFalconCry(.7, t + 1.3); } } }
+function defaults() { const D = M.DEFAULTS; setK(D.k); setEta(D.eta); setPrec(D.Py); setWind(0); setAct(true); setWeb(false); }
+$('snd').onclick = () => setSound(!soundOn);
+$('falcon').onclick = falcon;
+$('act').onclick = () => setAct(!S.P.act);
+$('web').onclick = () => setWeb(!webOn);
+$('pause').onclick = () => setPaused(!paused);
+$('reset').onclick = defaults;
+$('kn').oninput = e => setK(+e.target.value);
+$('eta').oninput = e => setEta(+e.target.value);
+$('prec').oninput = e => setPrec(+e.target.value);
+$('wind').oninput = e => setWind(+e.target.value);
+$('mNext').onclick = () => { let best = 0, bd = 1e9; const tx = S.cx + (Math.random() - .5) * 30, ty = S.cy + (Math.random() - .5) * 10, tz = S.cz + (Math.random() - .5) * 30; for (let i = 0; i < S.n; i++) { const d = Math.hypot(S.px[i] - tx, S.py[i] - ty, S.pz[i] - tz); if (d < bd) { bd = d; best = i; } } who = best; live(); };
+/* the buttons in the clips and in "Try this" set the sky up and bring it into view */
+const setups = { 0: defaults, 1: () => setWeb(true), 2: () => setAct(false), 3: () => setPrec(.2), 4: () => setK(1), 5: () => setAct(true), 6: () => setK(2), 7: () => setEta(4), 8: falcon, 9: () => setSound(true) };
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { setups[b.dataset.step](); if (paused && !still) setPaused(false); $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }));
+canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); cam.tyaw = ((e.clientX - r.left) / r.width - .5) * .16; });
+canvas.addEventListener('pointerleave', () => { cam.tyaw = 0; });
+canvas.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); setPaused(!paused); } else if (e.key === 'f' || e.key === 'F') falcon(); });
+addEventListener('resize', () => { size(); if (paused) draw(); });
+
+advance(still ? 6 : 1.5); for (let i = 0; i < 40; i++) { M.step(S, 1 / 60); record(); } setPaused(still); sample(); say();
+window.MURMURATION = { S, cam, advance, draw, setPaused, setCount, setAct, setK, setEta, setPrec, falcon, hist, state: () => ({ n: S.n, pol: S.pol, F: S.Fbar, share: M.largestGroup(S).share, falcon: S.falcon.on, paused, frames, reeds: reedCount, sound: soundOn, ac: ac ? ac.state : 'none', singers }), sing: () => ({ playDualSyrinx, playStarlingPhrase, playFalconCry }) };
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* The six small flocks of "Step by step". Each is its own instance of the model above, flat, in still air, seen from above. */
+(function () {
+'use strict';
+const M = window.MURMUR, $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BASE = { roost: 0, air: 0, noise: 0, sn: 0, planar: 1, slices: 1 };
+const INK = '#f1eee9', FOCAL = '#f08462', GOLD = '#e0bd55', BLUE = '#8fc0ea', GREEN = '#8fd0b0', DIM = 'rgba(241,238,233,.45)';
+const f2 = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 2 : d);
+const deg = (hx, hz) => Math.atan2(-hz, hx) * 57.2958;
+const scenes = [];
+
+function Scene(id, o) {
+  const cv = $(id), x = cv.getContext('2d'), sc = { id, cv, x, o, S: null, vis: false, until: 0, t: 0, cx: 0, cz: 0, ppm: o.ppm || 40, W: 640, H: 400, acc: 0 };
+  sc.fit = () => { const w = cv.clientWidth || 640, h = cv.clientHeight || 400, d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } sc.W = w; sc.H = h; x.setTransform(d, 0, 0, d, 0, 0); sc.k = w / 640; };
+  sc.X = wx => sc.W / 2 + (wx - sc.cx) * sc.ppm * sc.k; sc.Y = wz => sc.H * (o.mid || .46) + (wz - sc.cz) * sc.ppm * sc.k;
+  sc.reset = () => { sc.S = o.make(sc); sc.t = 0; if (o.after) o.after(sc); sc.kick(); sc.draw(); };
+  sc.kick = () => { sc.until = sc.t + 8; };
+  sc.step = () => { if (o.before) o.before(sc); M.step(sc.S, 1 / 60); sc.t += 1 / 60; if (o.each) o.each(sc); };
+  sc.draw = () => { sc.fit(); const S = sc.S, W = sc.W, H = sc.H, c = o.cam(sc); sc.cx = c[0]; sc.cz = c[1];
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#171b29'); g.addColorStop(.7, '#2a2632'); g.addColorStop(1, '#3a2c30'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    /* specks fixed in the air, so that flight can be seen */
+    const gap = 3, pp = sc.ppm * sc.k, x0 = Math.floor((sc.cx - W / 2 / pp) / gap) * gap, z0 = Math.floor((sc.cz - H / pp) / gap) * gap; x.fillStyle = 'rgba(241,238,233,.16)';
+    for (let a = x0; a < sc.cx + W / 2 / pp + gap; a += gap) for (let b = z0; b < sc.cz + H / pp + gap; b += gap) { const j = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453, r = j - Math.floor(j); x.fillRect(sc.X(a + r * 2), sc.Y(b + ((r * 7) % 1) * 2), 1.5, 1.5); }
+    if (o.under) o.under(sc);
+    for (let i = S.n - 1; i >= 0; i--) bird(sc, S.px[i], S.pz[i], S.hx[i], S.hz[i], o.colour ? o.colour(sc, i) : (i === (o.focal === undefined ? -1 : o.focal) ? FOCAL : INK), 1);
+    if (o.over) o.over(sc);
+    if (o.live) $(id + 'l').innerHTML = o.live(sc); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { sc.vis = e[0].isIntersecting; }, { threshold: .05 }).observe(cv); else sc.vis = true;
+  scenes.push(sc); sc.reset(); return sc;
+}
+function bird(sc, wx, wz, hx, hz, col, a, hollow) { const x = sc.x, l = Math.max(7, .62 * sc.ppm * sc.k), px = sc.X(wx), py = sc.Y(wz), n = Math.hypot(hx, hz) || 1, c = hx / n, s = hz / n;
+  x.save(); x.translate(px, py); x.transform(c, s, -s, c, 0, 0); x.globalAlpha = a; x.beginPath(); x.moveTo(l * .85, 0); x.lineTo(l * .3, -l * .13); x.lineTo(l * .05, -l * .2); x.lineTo(-l * .32, -l * .7); x.lineTo(-l * .3, -l * .16); x.lineTo(-l * .8, -l * .1); x.lineTo(-l * .8, l * .1); x.lineTo(-l * .3, l * .16); x.lineTo(-l * .32, l * .7); x.lineTo(l * .05, l * .2); x.lineTo(l * .3, l * .13); x.closePath();
+  if (hollow) { x.strokeStyle = col; x.lineWidth = 1.5; x.setLineDash([3, 3]); x.stroke(); } else { x.fillStyle = col; x.fill(); } x.restore(); }
+function arrow(sc, x0, y0, x1, y1, col, w) { const x = sc.x, d = Math.hypot(x1 - x0, y1 - y0); if (d < 2) return; const ux = (x1 - x0) / d, uy = (y1 - y0) / d, h = Math.min(9, d * .6) * (w > 2 ? 1.3 : 1);
+  x.strokeStyle = x.fillStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1 - ux * h * .6, y1 - uy * h * .6); x.stroke(); x.beginPath(); x.moveTo(x1, y1); x.lineTo(x1 - ux * h - uy * h * .5, y1 - uy * h + ux * h * .5); x.lineTo(x1 - ux * h + uy * h * .5, y1 - uy * h - ux * h * .5); x.closePath(); x.fill(); }
+function label(sc, t, px, py, col, align) { const x = sc.x; x.font = '500 ' + Math.max(11, 12.5 * Math.min(1, sc.k * 1.2)) + 'px ui-sans-serif,system-ui,sans-serif'; x.textAlign = align || 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(t, Math.max(4, Math.min(sc.W - 4, px)), py); }
+/* a ruler under two birds flying in line: the leader at its right-hand end */
+function ruler(sc, marks, off) { const x = sc.x, S = sc.S, y = sc.Y(S.pz[0]) + (off || 62), xl = sc.X(S.px[0]), far = sc.X(S.px[0] - 8.6);
+  x.strokeStyle = DIM; x.lineWidth = 1; x.setLineDash([]); x.beginPath(); x.moveTo(far, y); x.lineTo(xl, y); x.stroke();
+  for (let m = 0; m <= 8; m++) { const px = sc.X(S.px[0] - m); x.beginPath(); x.moveTo(px, y - 3); x.lineTo(px, y + 3); x.stroke(); if (m % 2 === 0) label(sc, m + ' m', px, y + 14, DIM); }
+  marks.forEach((m, i) => { const px = sc.X(S.px[0] - m.at); x.strokeStyle = m.col; x.lineWidth = 2; x.setLineDash(m.dash || []); x.beginPath(); x.moveTo(px, y - 12 - (m.up || 0)); x.lineTo(px, y + 5); x.stroke(); x.setLineDash([]); label(sc, m.text, px, y - 21 - (m.up || 0), m.col); }); }
+function bars(sc, parts, total, y0) { const x = sc.x, W = sc.W, w = W - 32, max = Math.max(total, 1e-6), lim = Math.max(1, Math.pow(2, Math.ceil(Math.log2(max)))); let px = 16;
+  x.fillStyle = 'rgba(241,238,233,.1)'; x.fillRect(16, y0, w, 12);
+  parts.forEach(p => { const ww = w * p.v / lim; x.fillStyle = p.col; x.fillRect(px, y0, ww, 12); px += ww; });
+  label(sc, 'F = ' + f2(total, 2) + '   (bar is ' + lim + ' wide)', 16, y0 - 10, INK, 'left'); }
+function pair(g, opt, side) { const S = M.makeFlock(2, Object.assign({}, BASE, { k: 1, seed: 3 }, opt)); M.place(S, 0, 0, 20, 0, 1, 0, 0); M.pin(S, 0, 1, 0, 0); if (side) M.place(S, 1, 0, 20, g, 1, 0, 0); else M.place(S, 1, -g, 20, 0, 1, 0, 0); M.refresh(S); return S; }
+const camLead = sc => [sc.S.px[0] - 3.4, sc.S.pz[0] + .6];
+
+/* 1 · a gap and an expectation */
+const s1 = Scene('m1', { focal: 1, ppm: 62, mid: .36, cam: camLead, make: () => pair(+$('m1g').value, { eta: +$('m1e').value }),
+  over: sc => { const S = sc.S, y = S.px[0] - S.px[1]; ruler(sc, [{ at: S.P.eta, col: GOLD, text: 'expected η', dash: [4, 3], up: 16 }, { at: y, col: FOCAL, text: 'sensed y' }]); },
+  live: sc => { const S = sc.S, y = S.px[0] - S.px[1], d = y - S.P.eta; return 'y = <b>' + f2(y) + ' m</b>, η = <b>' + f2(S.P.eta, 1) + ' m</b>, y − η = <b>' + f2(d) + ' m</b><br>' + (Math.abs(d) < .05 ? 'As expected. Nothing to correct.' : d > 0 ? 'Further than expected: the rear bird speeds up.' : 'Nearer than expected: the rear bird eases off.'); } });
+$('m1g').oninput = e => { $('m1gv').textContent = (+e.target.value).toFixed(1) + ' m'; s1.reset(); };
+$('m1e').oninput = e => { $('m1ev').textContent = (+e.target.value).toFixed(1) + ' m'; s1.S.P.eta = +e.target.value; s1.kick(); };
+$('m1r').onclick = () => s1.reset();
+
+/* 2 · a belief in between: the rear bird cannot act, so the gap stays where it is put */
+const s2 = Scene('m2', { focal: 1, ppm: 62, mid: .4, cam: camLead, make: () => pair(+$('m2g').value, { act: 0, sn: .5, Py: +$('m2y').value, Px: +$('m2x').value }),
+  before: sc => { const S = sc.S; S.px[1] = S.px[0] - (+$('m2g').value); S.sp[1] = S.sp[0]; },
+  under: sc => { const S = sc.S, c = M.look(S, 1).channels[0]; if (c) bird(sc, S.px[0] - c.mu, S.pz[1], 1, 0, GOLD, 1, true); },
+  over: sc => { const S = sc.S, k = M.look(S, 1), c = k.channels[0]; if (!c) return; ruler(sc, [{ at: S.P.eta, col: GOLD, text: 'expected η', dash: [4, 3], up: 32 }, { at: c.mu, col: GREEN, text: 'belief μ', up: 16 }, { at: c.y, col: FOCAL, text: 'sensed y' }], 80);
+    bars(sc, [{ v: k.Fy, col: FOCAL }, { v: k.Fv, col: BLUE }, { v: k.Fx, col: GOLD }], k.F, 26); },
+  live: sc => { const k = M.look(sc.S, 1), c = k.channels[0]; if (!c) return ''; return 'y = ' + f2(c.y) + ', <b>μ = ' + f2(c.mu) + '</b>, η = ' + f2(sc.S.P.eta, 1) + ' → ε<sub>y</sub> = <b>' + f2(c.ey) + '</b>, ε<sub>x</sub> = <b>' + f2(c.ex) + '</b><br>F = ' + f2(k.Fy) + ' (senses, orange) + ' + f2(k.Fv) + ' (rate, blue) + ' + f2(k.Fx) + ' (expectation, gold) = <b>' + f2(k.F) + '</b>'; } });
+$('m2g').oninput = e => { $('m2gv').textContent = (+e.target.value).toFixed(1) + ' m'; s2.kick(); };
+$('m2y').oninput = e => { $('m2yv').textContent = (+e.target.value).toFixed(1); s2.S.P.Py = +e.target.value; s2.kick(); };
+$('m2x').oninput = e => { $('m2xv').textContent = (+e.target.value).toFixed(1); s2.S.P.Px = +e.target.value; s2.kick(); };
+
+/* 3 · acting on the error */
+const s3 = Scene('m3', { focal: 1, ppm: 62, mid: .2, cam: camLead, make: sc => { sc.tr = []; return pair(6, { act: 0 }); },
+  after: sc => { $('m3a').setAttribute('aria-pressed', 'false'); $('m3a').textContent = 'Let it act'; },
+  before: sc => { const S = sc.S; if (!S.P.act) { S.px[1] = S.px[0] - 6; S.sp[1] = S.sp[0]; } },
+  each: sc => { if (sc.S.frame % 3 === 0) { const k = M.look(sc.S, 1); sc.tr.push([k.Fy, k.Fv, k.Fx]); if (sc.tr.length > 200) sc.tr.shift(); } },
+  over: sc => { const S = sc.S, x = sc.x, c = M.look(S, 1).channels[0]; if (!c) return; ruler(sc, [{ at: S.P.eta, col: GOLD, text: 'expected η', dash: [4, 3], up: 16 }, { at: c.y, col: FOCAL, text: 'sensed y' }]);
+    if (S.P.act && Math.abs(c.ev) > .02) { const px = sc.X(S.px[1]), py = sc.Y(S.pz[1]) - 22; arrow(sc, px, py, px + Math.max(-70, Math.min(70, c.ev * 22)) * sc.k, py, FOCAL, 3); }
+    /* the last ten seconds of F, in its three parts, stacked */
+    const W = sc.W, H = sc.H, h = H * .2, y0 = H - 10, w = W - 32, tr = sc.tr; let top = 1; for (const p of tr) top = Math.max(top, p[0] + p[1] + p[2]);
+    x.fillStyle = 'rgba(241,238,233,.08)'; x.fillRect(16, y0 - h, w, h); const cols = [FOCAL, BLUE, GOLD];
+    for (let part = 2; part >= 0; part--) { x.fillStyle = cols[part]; x.beginPath(); x.moveTo(16, y0); tr.forEach((p, i) => { let v = 0; for (let q = 0; q <= part; q++) v += p[q]; x.lineTo(16 + w * i / 199, y0 - h * v / top); }); x.lineTo(16 + w * Math.max(0, tr.length - 1) / 199, y0); x.closePath(); x.fill(); }
+    label(sc, 'F over the last ten seconds (top of the strip is ' + f2(top, 1) + ')', 16, y0 - h - 10, INK, 'left'); },
+  live: sc => { const k = M.look(sc.S, 1), c = k.channels[0]; if (!c) return ''; return 'y = ' + f2(c.y) + ' m, y′ = <b>' + f2(c.yd) + ' m/s</b>, μ′ = <b>' + f2(c.mv) + '</b> → ε<sub>y′</sub> = <b>' + f2(c.ev) + '</b><br>F = ' + f2(k.Fy) + ' (senses) + ' + f2(k.Fv) + ' (rate) + ' + f2(k.Fx) + ' (expectation) = <b>' + f2(k.F) + '</b>' + (sc.S.P.act ? '' : ' · held'); } });
+$('m3a').onclick = () => { const on = !s3.S.P.act; s3.S.P.act = on ? 1 : 0; $('m3a').setAttribute('aria-pressed', String(on)); $('m3a').textContent = on ? 'Acting' : 'Let it act'; s3.kick(); };
+$('m3r').onclick = () => s3.reset();
+
+/* 4 · why birds line up */
+let turn4 = 0;
+const s4 = Scene('m4', { focal: 1, ppm: 46, mid: .5, cam: sc => [(sc.S.px[0] + sc.S.px[1]) / 2, (sc.S.pz[0] + sc.S.pz[1]) / 2], make: () => { turn4 = 0; return pair(2.2, {}, true); },
+  after: sc => seg4(0, sc),
+  over: sc => { const S = sc.S, x = sc.x; x.strokeStyle = DIM; x.setLineDash([3, 4]); x.lineWidth = 1; x.beginPath(); x.moveTo(sc.X(S.px[0]), sc.Y(S.pz[0])); x.lineTo(sc.X(S.px[1]), sc.Y(S.pz[1])); x.stroke(); x.setLineDash([]); },
+  live: sc => { const S = sc.S, c = M.look(S, 1).channels[0]; if (!c) return ''; return 'y = <b>' + f2(c.y) + ' m</b> (η = ' + f2(S.P.eta, 1) + '), y′ = <b>' + f2(c.yd) + ' m/s</b>, ε<sub>y′</sub> = <b>' + f2(c.ev) + '</b><br>upper bird heading <b>' + f2(deg(S.hx[0], S.hz[0]), 0) + '°</b>, lower bird heading <b>' + f2(deg(S.hx[1], S.hz[1]), 0) + '°</b>'; } });
+function seg4(d, sc) { sc = sc || s4; turn4 += d; if (!d) turn4 = 0; turn4 = Math.max(-2, Math.min(2, turn4)); const a = turn4 * 30 * Math.PI / 180; M.pin(sc.S, 0, Math.cos(a), 0, -Math.sin(a));
+  $('m4s').setAttribute('aria-pressed', String(turn4 === 0)); $('m4l1').setAttribute('aria-pressed', String(turn4 > 0)); $('m4r1').setAttribute('aria-pressed', String(turn4 < 0)); sc.kick(); }
+$('m4l1').onclick = () => seg4(1); $('m4r1').onclick = () => seg4(-1); $('m4s').onclick = () => { const S = s4.S; M.pin(S, 0, S.hx[0], 0, S.hz[0]); turn4 = 0; $('m4s').setAttribute('aria-pressed', 'true'); $('m4l1').setAttribute('aria-pressed', 'false'); $('m4r1').setAttribute('aria-pressed', 'false'); s4.kick(); };
+
+/* 5 · seven neighbours, holding their course; the orange bird is free */
+const OFF = [[2.2, 0], [1.1, 1.9], [-1.1, 1.9], [-2.2, 0], [-1.1, -1.9], [1.1, -1.9], [3.7, 1.5]];
+let drag5 = null;
+const s5 = Scene('m5', { focal: 0, ppm: 50, mid: .5, cam: sc => [sc.S.px[1] - OFF[0][0], sc.S.pz[1] - OFF[0][1]],
+  make: () => { const S = M.makeFlock(8, Object.assign({}, BASE, { k: +$('m5k').value, seed: 5 })); M.place(S, 0, 0, 20, 0, 1, 0, 0); OFF.forEach((o, i) => { M.place(S, i + 1, o[0], 20, o[1], 1, 0, 0); M.pin(S, i + 1, 1, 0, 0); }); M.refresh(S); return S; },
+  before: sc => { const S = sc.S; if (drag5) { S.px[0] = sc.cx + drag5[0]; S.pz[0] = sc.cz + drag5[1]; S.hx[0] = 1; S.hz[0] = 0; S.ux[0] = S.uz[0] = 0; S.sp[0] = S.P.v0; } },
+  over: sc => { const S = sc.S, k = M.look(S, 0), px = sc.X(S.px[0]), py = sc.Y(S.pz[0]), g = 9 * sc.k;
+    k.channels.forEach(c => { const x = sc.x; x.strokeStyle = 'rgba(143,192,234,.28)'; x.lineWidth = 1; x.beginPath(); x.moveTo(px, py); x.lineTo(sc.X(S.px[c.j]), sc.Y(S.pz[c.j])); x.stroke(); });
+    k.channels.forEach(c => arrow(sc, px, py, px + c.px * g * k.k, py + c.pz * g * k.k, BLUE, 1.6));
+    arrow(sc, px, py, px + k.ax * g * 2.2, py + k.az * g * 2.2, FOCAL, 3.2); },
+  live: sc => { const k = M.look(sc.S, 0); let far = 0, near = 0; k.channels.forEach(c => { if (c.ev > .05) far++; else if (c.ev < -.05) near++; });
+    return 'k = <b>' + k.k + '</b>: ' + far + ' pulling, ' + near + ' pushing away, ' + (k.k - far - near) + ' content<br>sum of the pushes <b>' + f2(Math.hypot(k.ax, k.az)) + ' m/s²</b>, F = <b>' + f2(k.F) + '</b>'; } });
+$('m5k').oninput = e => { $('m5kv').textContent = e.target.value; s5.S.P.k = +e.target.value; M.refresh(s5.S); s5.kick(); };
+$('m5n').onclick = () => { const S = s5.S, a = Math.random() * 6.283; S.px[0] += Math.cos(a) * 1.5; S.pz[0] += Math.sin(a) * 1.5; s5.kick(); if (still) s5.draw(); };
+{ const cv = s5.cv, at = e => { const r = cv.getBoundingClientRect(), pp = s5.ppm * s5.k; return [(e.clientX - r.left - s5.W / 2) / pp, (e.clientY - r.top - s5.H * .5) / pp]; };
+  cv.addEventListener('pointerdown', e => { const p = at(e), S = s5.S; if (Math.hypot(p[0] - (S.px[0] - s5.cx), p[1] - (S.pz[0] - s5.cz)) < 1.6) { drag5 = p; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; s5.kick(); e.preventDefault(); } });
+  cv.addEventListener('pointermove', e => { if (drag5) { const p = at(e); drag5 = [Math.max(-5.5, Math.min(5.5, p[0])), Math.max(-3.4, Math.min(3.4, p[1]))]; s5.kick(); if (still) { s5.o.before(s5); s5.draw(); } } });
+  const up = () => { if (drag5) { drag5 = null; cv.style.cursor = 'grab'; s5.kick(); } }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
+
+/* 6 · many birds */
+let spread6 = 3;
+const s6 = Scene('m6', { ppm: 13, mid: .5, cam: sc => [sc.S.cx, sc.S.cz],
+  make: sc => { const N = 90, S = M.makeFlock(N, Object.assign({}, BASE, { noise: .3, sn: .25, slices: 2, seed: 4 + Math.floor(Math.random() * 90) })), cols = 12; sc.tr = [];
+    for (let i = 0; i < N; i++) { const a = (S.rnd() - .5) * spread6; M.place(S, i, (Math.floor(i / cols) + (S.rnd() - .5) * .4) * 2, 20, (i % cols + (S.rnd() - .5) * .4) * 2, Math.cos(a), 0, Math.sin(a)); } M.refresh(S); return S; },
+  each: sc => { if (sc.S.frame % 6 === 0) { sc.tr.push(sc.S.pol); if (sc.tr.length > 200) sc.tr.shift(); } },
+  kickFor: 20,
+  over: sc => { const x = sc.x, W = sc.W, H = sc.H, w = W - 32, h = 34, y0 = H - 10, tr = sc.tr; x.fillStyle = 'rgba(241,238,233,.08)'; x.fillRect(16, y0 - h, w, h); x.strokeStyle = BLUE; x.lineWidth = 2; x.beginPath(); tr.forEach((p, i) => { const px = 16 + w * i / 199, py = y0 - h * p; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); label(sc, 'P over the last twenty seconds', 16, y0 - h - 10, INK, 'left'); },
+  live: sc => { const S = sc.S, g = M.largestGroup(S); return 'N = 90, P = <b>' + f2(S.pol) + '</b>, F̄ = <b>' + f2(S.Fbar) + '</b><br>' + (g.groups === 1 ? 'one flock' : g.groups + ' separate groups') + ' after ' + f2(sc.t, 0) + ' s'; } });
+$('m6a').onclick = () => { spread6 = 3; s6.reset(); }; $('m6b').onclick = () => { spread6 = 6.283; s6.reset(); };
+
+/* one loop for all six. A scene runs while it is on screen; with reduced motion it runs only for a few seconds after it is touched. */
+scenes.forEach(sc => { if (sc.o.kickFor) { const k = sc.kick; sc.kick = () => { sc.until = sc.t + sc.o.kickFor; }; } sc.until = still ? 0 : Infinity; if (still) { for (let i = 0; i < 240; i++) sc.step(); sc.draw(); } });
+if (!still) scenes.forEach(sc => { sc.kick = () => {}; });
+let last = 0;
+function frame(now) { requestAnimationFrame(frame); if (document.hidden) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
+  for (const sc of scenes) { if (!sc.vis) continue; if (sc.t < sc.until) { sc.acc += dt; let n = 0; while (sc.acc >= 1 / 60 && n < 3) { sc.step(); sc.acc -= 1 / 60; n++; } if (sc.acc > .05) sc.acc = 0; sc.draw(); } } }
+addEventListener('resize', () => scenes.forEach(sc => sc.draw()));
+window.MURMUR_STEPS = { scenes, s1, s2, s3, s4, s5, s6 };
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Clips. A drawn poster stands in for each video; the YouTube frame is created only when the visitor presses play. */
+(() => {
+  const rnd = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0] + 3*u*u*t*p[2] + 3*u*t*t*p[4] + t*t*t*p[6], u*u*u*p[1] + 3*u*u*t*p[3] + 3*u*t*t*p[5] + t*t*t*p[7]]; };
+  function art(cv, kind) {
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, r = rnd(7 + kind * 31);
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(214,190,150,${0.015 + r() * 0.035})`; x.fillRect(r() * W, r() * H, 1.5, 1.5); }
+    const stain = (px, py, rad, a) => { const g = x.createRadialGradient(px, py, 0, px, py, rad); g.addColorStop(0, `rgba(224,106,72,${a})`); g.addColorStop(1, 'rgba(224,106,72,0)'); x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2); };
+    const ant = (px, py, th) => { x.save(); x.translate(px, py); x.rotate(th); x.fillStyle = 'rgba(241,238,233,.9)'; [[-7, 3.2], [0, 2.6], [6.5, 3]].forEach(([dx, rr]) => { x.beginPath(); x.ellipse(dx, 0, rr * 1.25, rr, 0, 0, 7); x.fill(); }); x.restore(); };
+    const trail = (p, n, fade, ants) => { for (let i = 0; i < n; i++) { const t = r(), [px, py] = bez(p, t); stain(px + (r() - .5) * 26, py + (r() - .5) * 26, 16 + r() * 30, fade(t) * (0.05 + r() * 0.1)); }
+      for (let i = 0; i < ants; i++) { const t = (i + .5 + (r() - .5) * .6) / ants, a = bez(p, t), b = bez(p, Math.min(1, t + .01)); if (fade(t) > .25) ant(a[0] + (r() - .5) * 10, a[1] + (r() - .5) * 10, Math.atan2(b[1] - a[1], b[0] - a[0]) + (i % 2 ? Math.PI : 0)); } };
+    x.globalCompositeOperation = 'lighter';
+    if (kind === 1) { for (let i = 0; i < 16; i++) { const px = W * (.42 + r() * .5), py = H * (.42 + r() * .5); for (let k = 0; k < 5; k++) stain(px + (r() - .5) * 40, py + (r() - .5) * 40, 14 + r() * 26, .1 + r() * .12); }
+      x.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) ant(W * (.4 + r() * .55), H * (.42 + r() * .5), r() * 6.3); }
+    if (kind === 2) { const p = [W * .34, H * .96, W * .5, H * .62, W * .62, H * .78, W * .9, H * .42]; trail(p, 520, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(p, 0, () => 1, 11); for (let i = 0; i < 6; i++) ant(W * (.45 + r() * .5), H * (.4 + r() * .55), r() * 6.3); }
+    if (kind === 3) { const p = [W * .34, H * .96, W * .46, H * .66, W * .58, H * .6, W * .68, H * .42], q = [W * .34, H * .96, W * .56, H * .9, W * .78, H * .88, W * .95, H * .66];
+      trail(p, 380, t => Math.max(0, .5 - t * .5), 0); trail(q, 460, () => 1, 0); x.globalCompositeOperation = 'source-over'; trail(q, 0, () => 1, 9); ant(W * .6, H * .56, -.9); ant(W * .66, H * .46, 2.4); }
+    if (kind >= 10) { /* generic cover: belief curves over a baseline */
+      const sets = [[[.60, .16, .30, .35], [.78, .055, .62, 1]], [[.56, .07, .50, .7], [.82, .07, .56, 1]], [[.52, .15, .22, .3], [.64, .10, .36, .55], [.76, .06, .52, .8], [.84, .035, .66, 1]]][(kind - 10) % 3];
+      const base = H * .86; x.globalCompositeOperation = 'lighter';
+      sets.forEach(([mu, sd, ht, al]) => { const pts = []; for (let i = 0; i <= 160; i++) { const u = .3 + .7 * i / 160; pts.push([u * W, base - H * ht * Math.exp(-.5 * ((u - mu) / sd) ** 2)]); }
+        const f = x.createLinearGradient(0, base - H * ht, 0, base); f.addColorStop(0, `rgba(224,106,72,${.34 * al})`); f.addColorStop(1, 'rgba(224,106,72,0)');
+        x.beginPath(); x.moveTo(pts[0][0], base); pts.forEach(p => x.lineTo(p[0], p[1])); x.lineTo(W, base); x.closePath(); x.fillStyle = f; x.fill();
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = `rgba(240,150,120,${.5 + .5 * al})`; x.lineWidth = 2.5; x.stroke(); });
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(241,238,233,.45)'; for (let i = 0; i < 60; i++) x.fillRect(W * (.3 + .7 * i / 60), base, 6, 1.5);
+      for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(W * (.34 + r() * .62), base + 14 + r() * 26, 3, 0, 7); x.fillStyle = `rgba(241,238,233,${.25 + r() * .4})`; x.fill(); } }
+    x.globalCompositeOperation = 'source-over';
+    const g = x.createLinearGradient(W * .25, 0, W * .8, 0); g.addColorStop(0, 'rgba(10,10,10,.94)'); g.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const t = x.createLinearGradient(0, 0, 0, H * .22); t.addColorStop(0, 'rgba(10,10,10,.95)'); t.addColorStop(1, 'rgba(10,10,10,0)'); x.fillStyle = t; x.fillRect(0, 0, W, H * .22);
+    const k = x.createLinearGradient(0, H * .78, 0, H); k.addColorStop(0, 'rgba(10,10,10,0)'); k.addColorStop(1, 'rgba(10,10,10,.92)'); x.fillStyle = k; x.fillRect(0, H * .78, W, H * .22);
+    /* the Institute's π mark, same outline as the site header */
+    const cx = W * .066, cy = W * .054, s = W * .05; x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(cx-0.52*s,cy-0.28*s); x.quadraticCurveTo(cx-0.50*s,cy-0.42*s,cx-0.38*s,cy-0.44*s); x.bezierCurveTo(cx-0.15*s,cy-0.45*s,cx+0.25*s,cy-0.44*s,cx+0.42*s,cy-0.44*s); x.quadraticCurveTo(cx+0.54*s,cy-0.43*s,cx+0.56*s,cy-0.30*s); x.quadraticCurveTo(cx+0.50*s,cy-0.36*s,cx+0.38*s,cy-0.36*s); x.lineTo(cx-0.32*s,cy-0.36*s); x.quadraticCurveTo(cx-0.44*s,cy-0.36*s,cx-0.52*s,cy-0.28*s); x.fill();
+    x.beginPath(); x.moveTo(cx-0.18*s,cy-0.38*s); x.bezierCurveTo(cx-0.22*s,cy-0.12*s,cx-0.36*s,cy+0.12*s,cx-0.42*s,cy+0.38*s); x.bezierCurveTo(cx-0.46*s,cy+0.50*s,cx-0.43*s,cy+0.58*s,cx-0.36*s,cy+0.62*s); x.quadraticCurveTo(cx-0.30*s,cy+0.66*s,cx-0.26*s,cy+0.58*s); x.bezierCurveTo(cx-0.30*s,cy+0.48*s,cx-0.28*s,cy+0.32*s,cx-0.26*s,cy+0.22*s); x.bezierCurveTo(cx-0.22*s,cy+0.05*s,cx-0.12*s,cy-0.18*s,cx-0.06*s,cy-0.36*s); x.fill();
+    x.beginPath(); x.moveTo(cx+0.22*s,cy-0.38*s); x.bezierCurveTo(cx+0.18*s,cy-0.12*s,cx+0.14*s,cy+0.12*s,cx+0.10*s,cy+0.38*s); x.bezierCurveTo(cx+0.06*s,cy+0.52*s,cx+0.10*s,cy+0.60*s,cx+0.18*s,cy+0.62*s); x.quadraticCurveTo(cx+0.24*s,cy+0.65*s,cx+0.26*s,cy+0.56*s); x.bezierCurveTo(cx+0.20*s,cy+0.46*s,cx+0.18*s,cy+0.32*s,cx+0.20*s,cy+0.18*s); x.bezierCurveTo(cx+0.22*s,cy+0.02*s,cx+0.28*s,cy-0.16*s,cx+0.32*s,cy-0.36*s); x.fill();
+  }
+  document.querySelectorAll('.frame[data-v]').forEach(f => {
+    const b = f.querySelector('.poster'); art(b.querySelector('canvas'), +f.dataset.art);
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.frame iframe').forEach(o => { if (o.parentNode !== f) o.contentWindow && o.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); });
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.v}?start=${f.dataset.start}&end=${f.dataset.end}&autoplay=1&rel=0&playsinline=1&enablejsapi=1&cc_load_policy=1`;
+      i.title = f.dataset.title; i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin'; i.tabIndex = 0;
+      f.replaceChild(i, b); i.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
