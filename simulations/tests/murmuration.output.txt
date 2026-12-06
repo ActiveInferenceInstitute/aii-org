@@ -28,7 +28,7 @@ PASS  one edge held 35° off course for 4 s: the far edge turns by less than 10�
 PASS  the model block touches no DOM
 PASS  the page keeps to active inference: no other framework is named
 PASS  every equation the page shows is in the model: the three errors, the two belief rates and the push
-PASS  sources carry DOI links (bet: at least 15) and the three recordings are listed   [16 DOIs]
+PASS  sources carry DOI links (bet: at least 15) and the three recordings are listed   [17 DOIs]
 PASS  three clips, each with a start before its end and a listed recording   [nf57wi3qLjk 1206–1287, odkks5F9ZMM 128–197, ran1M2UmD80 2002–2036]
 PASS  the page says what it is not
 
