@@ -1,0 +1,431 @@
+{
+ "year": 2025,
+ "edition": "5th Applied Active Inference Symposium",
+ "dates": "12 to 14 November 2025",
+ "playlist": "PLNm0u2n1IwdpwA70LPijr7eJgW3aVf9B5",
+ "source": {
+  "label": "Book of abstracts",
+  "doi": "10.5281/zenodo.17575211"
+ },
+ "lead": "All 39 contributions in the book of abstracts. The Symposium was streamed in three parts, one a day, and the recorded talks were played within them. Where a contribution is shown in a part, it was found by searching the Institute's YouTube listing; start times within the parts are not yet marked.",
+ "streams": [
+  {
+   "day": 1,
+   "label": "Part 1",
+   "when": "Wednesday 12 November",
+   "video": "VTivWre-8Kk"
+  },
+  {
+   "day": 2,
+   "label": "Part 2",
+   "when": "Thursday 13 November",
+   "video": "5uTr029Vzkg"
+  },
+  {
+   "day": 3,
+   "label": "Part 3",
+   "when": "Friday 14 November",
+   "video": "v7aSUMX1nfs"
+  }
+ ],
+ "items": [
+  {
+   "title": "Mathematical foundations of active inference",
+   "presenter": "Karl Friston",
+   "kind": "Keynote",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "The AI Capabilities and Alignment Consensus Project (AICACP)",
+   "presenter": "Adam Safron",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Coherence, Rupture, Regeneration",
+   "presenter": "Alexander Sabine",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Constellatory Cognition: How the brain can be modelled and use modelling without having a model",
+   "presenter": "Andrea Hiott",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Making Sense of Uncertainty: Designing Experiences for Adaptive Inference",
+   "presenter": "Anna Pereira",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Approaches to Spatial Navigation: Embodied and Cybernetic Underpinnings",
+   "presenter": "Bradly Alicea",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Open-source Sustainability: modeling the social aspects of production communities",
+   "presenter": "Bradly Alicea",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Combining Hierarchical Active Inference with Affordance Theory for Scalable Policy Selection in Autonomous Drone Navigation",
+   "presenter": "Harshil Shah & Satyaki Maitra",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Modeling the Emergence of Perspective: An Active Inference Account of Intentionality",
+   "presenter": "Hongju Pae",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "The phenomeno-logical robot",
+   "presenter": "Jean-François Cloutier",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "The missing center: Somatic belief updating in the global model",
+   "presenter": "Jim Freda",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "The ambiguous status of attention in predictive models of cognition",
+   "presenter": "Maria Luiza Iennaco",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Hyperscanning under Active Inference for Mental Health",
+   "presenter": "Nicolás Hinrichs",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Observer Theory",
+   "presenter": "Sam A Senchal",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "From Information Economics to Active Inference: A Unified Bayesian Mechanics of Choice Under Uncertainty",
+   "presenter": "Samuel Montañez",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Fundamentals of active inference: A self-guided textbook for learning and applying active inference from first principles",
+   "presenter": "Sanjeev Namjoshi",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Active Self-Referencing",
+   "presenter": "Sonia de Jager",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Tradescaping for Active Inference Action Research",
+   "presenter": "Susan Hasty",
+   "kind": "Recorded talk",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "ALife simulations for multi-agent alignment of active inference agents",
+   "presenter": "Adam Safron",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "Entropic motivation",
+   "presenter": "Alex Kiefer",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Hierarchical Active Inference Modeling of Social Trust Dynamics in PTSD",
+   "presenter": "Andrew Pashea",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "An invitation to Active Inference for the Social Sciences",
+   "presenter": "Avel Guénin—Carlut",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "ActInf in biology: modeling the environment as an agent",
+   "presenter": "Chris Fields",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "From Coordination to Cognition: Rethinking Agent Communication Protocols for Active Inference in the Spatial Web",
+   "presenter": "Denise Holt",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "An Applied Active Inference Group Practice for Transdisciplinary Collaboration",
+   "presenter": "Ian Tennant",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Story Graphs: An Exploration of Use Cases In and Beyond CogNarr",
+   "presenter": "John Boik",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "Adaptive Robotics for the Real World: A New Paradigm for Autonomy",
+   "presenter": "Matthew Brown",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Live panel (title to be confirmed)",
+   "presenter": "Michael Garfield",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "An Active Inference Agent for Asset Pricing",
+   "presenter": "Samuel Montañez",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Money and the Free Energy Principle",
+   "presenter": "Steph Macurdy",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "Active Neurorobotics: Deep Prior Preference Learning Guided by Learnable Goals",
+   "presenter": "Viet Dung Nguyen",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "NGC-Learn V3: A Fast, Modular, Computational Neuroscience Library",
+   "presenter": "William Gebhardt",
+   "kind": "Live panel",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "Interactive Math Tools for Active Inference Education",
+   "presenter": "Octopus",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "Active Inference & RPGs",
+   "presenter": "PabloFM",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Workshop on ActiveInference.jl",
+   "presenter": "Peter Thestrup Waade",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 2
+    }
+   ]
+  },
+  {
+   "title": "Consciousness and Active Inference",
+   "presenter": "Robert Worden",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": []
+  },
+  {
+   "title": "Thermodynamic Brains: Building Physical AI through Active Inference",
+   "presenter": "Patrick Huembeli & Maxwell Ramstead",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 3
+    }
+   ]
+  },
+  {
+   "title": "Making Active Inference Clinically Actionable",
+   "presenter": "Dave Newell et al.",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": [
+    {
+     "day": 1
+    }
+   ]
+  },
+  {
+   "title": "\"Net Zero Job losses from AI\" and other surprises emerging from citizens dreaming about the \"Solidarity AI Stack\"",
+   "presenter": "Michael Lennon",
+   "kind": "Workshop",
+   "videos": [],
+   "slots": []
+  }
+ ],
+ "video_titles": {
+  "5uTr029Vzkg": "5th Applied Active Inference Symposium (Part 2, Nov 13, 2025) ~ (Full reupload)",
+  "v7aSUMX1nfs": "5th Applied Active Inference Symposium (Part 3, Nov 14, 2025) ~ LIVE",
+  "VTivWre-8Kk": "5th Applied Active Inference Symposium (Part 1, Nov 12, 2025) ~ LIVE"
+ }
+}

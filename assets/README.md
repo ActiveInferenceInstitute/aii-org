@@ -45,7 +45,7 @@ Sources, all the Institute's own or drawn for the collages:
 To change a collage, rebuild the image with the tools in [`scripts/collage/`](../scripts/collage/README.md) rather than layering more CSS.
 
 ### Symposium viewer
-`symposium/symposium-2026.js` is the data `pages/symposium.html` reads: all 55 contributions in the 2026 Presenter Program, with the video or day-stream slot that holds each. `symposium/2026/` holds one 480×270 thumbnail per video (and 1280×720 `-lg` stills for the preview and the two day streams), taken from the stills YouTube publishes for the Institute's videos, so the page makes no request to YouTube until someone presses play. Both are generated: edit [`scripts/symposium/`](../scripts/symposium/README.md), not these files.
+`symposium/symposium-YEAR.js` (2021 to 2026) is the data `pages/symposium.html` reads: for 2026 all 55 contributions in the Presenter Program, for earlier years the contributions in that year's Zenodo record, each with the video or stream slot that holds it. `symposium/YEAR/` holds one 480×270 thumbnail per video (and 1280×720 `-lg` stills for the preview and the full streams), taken from the stills YouTube publishes for the Institute's videos, so the page makes no request to YouTube until someone presses play. Both are generated: edit [`scripts/symposium/`](../scripts/symposium/README.md), not these files.
 
 ### Other Assets
 | File | Description |

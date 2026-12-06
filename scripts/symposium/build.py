@@ -2,22 +2,31 @@
 """Builds the Symposium viewer's data and thumbnails for one year.
 
     python3 scripts/symposium/build.py 2026 --program /path/to/Symposium/data/public/2026/program.json
+    python3 scripts/symposium/build.py 2024
 
-Reads two sources and writes two things:
+From 2026 the Symposium repository publishes a program (program.json: presentations, sessions,
+abstracts), the source of the Presenter Program on Zenodo. For those years the build reads:
 
-  in   the Symposium repository's public program (program.json: presentations, sessions, abstracts),
-       which is the source of the Presenter Program on Zenodo;
+  in   the program;
   in   scripts/symposium/videos-YEAR.json: which YouTube video, or which slot in which day stream,
        holds each contribution, the videos' titles as published, and any chapter times read from the
        day streams' descriptions (session id: seconds). This file is edited by hand. Without a
        chapter time, a live session's start is worked out from the published schedule.
+
+and fails if a contribution in the program has no video and no session, or if the mapping names a
+contribution or session the program does not have. That is the check that nothing from the Zenodo
+program is missed.
+
+Earlier years have no program.json. Their videos-YEAR.json lists the contributions itself, as
+transcribed from that year's record on Zenodo (book of abstracts, proceedings or transcript), each
+with its videos and its place in the streams: {"day": N, "t": seconds} where the time is known,
+{"day": N} where only the part is known, and no place where it has not been found yet.
+
+Either way it writes:
+
   out  assets/symposium/symposium-YEAR.js, the data the page reads;
   out  assets/symposium/YEAR/VIDEO.webp, one thumbnail per video, so the page asks nothing of
        YouTube until someone presses play.
-
-The build fails if a contribution in the program has no video and no session, or if the mapping
-names a contribution or session the program does not have. That is the check that nothing from
-the Zenodo program is missed.
 
 Needs Python 3 with Pillow. Thumbnails come from YouTube's public still images (i.ytimg.com).
 """
@@ -65,14 +74,10 @@ def thumb(video, year, large=False):
         im.resize((width, round(width * 9 / 16)), Image.LANCZOS).save(path, 'WEBP', quality=72 if width < 800 else 76, method=6)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('year', type=int)
-    ap.add_argument('--program', required=True, help='path to the Symposium repository\'s program.json for that year')
-    a = ap.parse_args()
+SESSION_KIND = {'Live Keynote': 'Keynote', 'Workshop': 'Workshop'}  # session kinds the page names on a slot
 
-    prog = json.load(open(a.program, encoding='utf-8'))
-    spec = json.load(open(os.path.join(HERE, f'videos-{a.year}.json'), encoding='utf-8'))
+
+def from_program(prog, spec):
     pres = {p['id']: p for p in prog['presentations']}
     sess = {s['id']: s for s in prog['sessions']}
     streams = {s['date']: s for s in spec['streams']}
@@ -89,6 +94,7 @@ def main():
     items = []
     for n, p in enumerate(prog['presentations'], 1):
         c = mapped[p['id']]
+        title = p['title'].strip()
         slots = []
         for sid in c['sessions']:
             s = sess[sid]; st = streams[s['start_utc'][:10]]
@@ -96,28 +102,71 @@ def main():
                 t, src = chapters[sid], 'chapter'
             else:
                 t, src = int((utc(s['start_utc']) - utc(st['start_utc'])).total_seconds()), 'schedule'
-            slots.append(dict(day=st['day'], start=s['start_utc'], end=s['end_utc'], stream=st['video'], t=max(t, 0), src=src))
-        for v in c['videos']:
-            thumb(v, a.year)
-        items.append(dict(id=p['id'], n=n, title=p['title'].strip(), presenter=p['presenter'], kind=KIND.get(p['contribution_type'], p['contribution_type']),
+            slot = dict(day=st['day'], start=s['start_utc'], end=s['end_utc'], stream=st['video'], t=max(t, 0), src=src)
+            if s.get('kind') in SESSION_KIND:
+                slot['kind'] = SESSION_KIND[s['kind']]
+            if (s.get('title') or '').strip() not in ('', title):
+                slot['session'] = s['title'].strip()
+            slots.append(slot)
+        items.append(dict(id=p['id'], n=n, title=title, presenter=p['presenter'], kind=KIND.get(p['contribution_type'], p['contribution_type']),
                           abstract=(p['abstract'] or '').strip() or None, videos=c['videos'], slots=sorted(slots, key=lambda s: s['start'])))
+    return items
 
-    thumb(spec['trailer'], a.year, large=True)
+
+def from_record(year, spec):
+    streams = {s['day']: s for s in spec['streams']}
+    items = []
+    for n, c in enumerate(spec['items'], 1):
+        slots = []
+        for sl in c['slots']:
+            if sl['day'] not in streams:
+                sys.exit(f'{c["title"]}: no stream for day {sl["day"]}')
+            slots.append(dict(day=sl['day'], stream=streams[sl['day']]['video'], t=sl.get('t', 0), src='record' if 't' in sl else 'part'))
+        item = dict(id=f's{year}-{n:02d}', n=n, title=c['title'], presenter=c['presenter'], kind=c['kind'],
+                    abstract=c.get('abstract'), videos=c['videos'], slots=slots)
+        if c.get('book') is False:
+            item['book'] = False
+        items.append(item)
+    return items
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('year', type=int)
+    ap.add_argument('--program', help="path to the Symposium repository's program.json for that year (from 2026)")
+    a = ap.parse_args()
+
+    spec = json.load(open(os.path.join(HERE, f'videos-{a.year}.json'), encoding='utf-8'))
+    if 'contributions' in spec:
+        if not a.program:
+            sys.exit(f'{a.year} is mapped to a program: pass --program')
+        items = from_program(json.load(open(a.program, encoding='utf-8')), spec)
+        origin = f'the Symposium program ({spec["program"]["source"]})'
+    else:
+        items = from_record(a.year, spec)
+        origin = 'its record on Zenodo'
+
+    for i in items:
+        for v in i['videos']:
+            thumb(v, a.year)
+    if spec.get('trailer'):
+        thumb(spec['trailer'], a.year, large=True)
     for s in spec['streams']:
         thumb(s['video'], a.year, large=True)
 
     titles = spec.get('video_titles', {})
-    data = dict(year=a.year, edition=spec['edition'], program=spec['program'], playlist=spec['playlist'], trailer=spec['trailer'],
-                streams=spec['streams'], titles={v: titles[v] for i in items for v in i['videos'] if v in titles} |
-                {v: titles[v] for v in [spec['trailer']] + [s['video'] for s in spec['streams']] if v in titles}, items=items)
+    used = [v for i in items for v in i['videos']] + ([spec['trailer']] if spec.get('trailer') else []) + [s['video'] for s in spec['streams']]
+    data = dict(year=a.year, **{k: spec.get(k) for k in ('edition', 'theme', 'dates', 'source', 'lead', 'playlist', 'trailer', 'streams')},
+                titles={v: titles[v] for v in used if v in titles}, items=items)
     path = os.path.join(OUT, f'symposium-{a.year}.js')
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(f'// Generated by scripts/symposium/build.py from the Symposium program ({spec["program"]["source"]}) and\n'
+        f.write(f'// Generated by scripts/symposium/build.py from {origin} and\n'
                 f'// scripts/symposium/videos-{a.year}.json. Edit those, not this file.\n')
         f.write(f'(window.AII_SYMPOSIUM = window.AII_SYMPOSIUM || {{}})[{a.year}] = ')
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write(';\n')
-    print(f'{len(items)} contributions, {sum(len(i["videos"]) for i in items)} videos, {sum(len(i["slots"]) for i in items)} live slots -> {os.path.relpath(path, ROOT)}')
+    print(f'{a.year}: {len(items)} contributions, {sum(len(i["videos"]) for i in items)} videos, {sum(len(i["slots"]) for i in items)} places in the streams, '
+          f'{sum(not i["videos"] and not i["slots"] for i in items)} not yet found -> {os.path.relpath(path, ROOT)}')
 
 
 if __name__ == '__main__':
