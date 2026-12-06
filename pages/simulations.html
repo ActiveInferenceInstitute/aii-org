@@ -1132,6 +1132,9 @@
   });
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', function () { if (on) { layout(); queue(); fogState(); } });
+  /* the site header is added after this script runs: measure again once it is there */
+  function again() { if (on) { layout(); queue(); } }
+  window.addEventListener('load', again); setTimeout(again, 350); setTimeout(again, 1200);
   document.addEventListener('visibilitychange', fogState);
   if (reduce.addEventListener) reduce.addEventListener('change', fogState);
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; fogState(); }).observe(host);
