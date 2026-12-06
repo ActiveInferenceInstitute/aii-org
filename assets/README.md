@@ -42,7 +42,10 @@ Sources, all the Institute's own or drawn for the collages:
 - Screenshots of this site's simulations.
 - Drawn for the collages, not copied from any publication: a POMDP generative model, variational and expected free energy, a Markov blanket partition, Gaussian belief updating, a predictive-coding hierarchy, a likelihood matrix, Dirichlet learning and policy selection, a free-energy landscape, and a reading-notes card. Labels name real series (Livestream, ModelStream, GuestStream, MorphStream, BookStream, Textbook Group cohorts, Fundamentals sessions, Symposium years).
 
-To change a collage, rebuild the image rather than layering more CSS.
+To change a collage, rebuild the image with the tools in [`scripts/collage/`](../scripts/collage/README.md) rather than layering more CSS.
+
+### Symposium viewer
+`symposium/symposium-2026.js` is the data `pages/symposium.html` reads: all 55 contributions in the 2026 Presenter Program, with the video or day-stream slot that holds each. `symposium/2026/` holds one 480×270 thumbnail per video (and 1280×720 `-lg` stills for the preview and the two day streams), taken from the stills YouTube publishes for the Institute's videos, so the page makes no request to YouTube until someone presses play. Both are generated: edit [`scripts/symposium/`](../scripts/symposium/README.md), not these files.
 
 ### Other Assets
 | File | Description |

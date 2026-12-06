@@ -1,0 +1,666 @@
+{
+ "research": {
+  "out": "aii-collage",
+  "skeleton": "A",
+  "seed": 7,
+  "pieces": [
+   "hier",
+   "sym26",
+   "mblanket",
+   "stair",
+   "grid2020",
+   "waves",
+   "desert",
+   "blanket26",
+   "fish",
+   "cochlea",
+   "karl2021:photo-red",
+   "grid2021",
+   "anatomy",
+   "ring",
+   "pomdp",
+   "murm",
+   "eqs",
+   "book",
+   "chroma",
+   "neurons",
+   "cube",
+   "bayes",
+   "trio2024",
+   "ink"
+  ],
+  "underlays": [
+   [
+    1300,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    470,
+    -7
+   ],
+   [
+    520,
+    300,
+    [
+     214,
+     200,
+     170
+    ],
+    1720,
+    150,
+    3
+   ],
+   [
+    460,
+    380,
+    [
+     226,
+     219,
+     203
+    ],
+    2250,
+    820,
+    -4
+   ]
+  ],
+  "labels": [
+   [
+    "SYMPOSIUM · 2021",
+    1450,
+    915,
+    -3
+   ],
+   [
+    "ActInf Livestream",
+    870,
+    175,
+    2
+   ],
+   [
+    "MODELSTREAM",
+    2350,
+    600,
+    -8
+   ],
+   [
+    "TEXTBOOK GROUP · COHORT 1",
+    1980,
+    560,
+    4
+   ],
+   [
+    "SYMPOSIUM · 2026",
+    300,
+    40,
+    -2
+   ]
+  ]
+ },
+ "simulations": {
+  "skeleton": "B",
+  "seed": 11,
+  "pieces": [
+   "tmaze",
+   "symroute",
+   "tree",
+   "grid2022",
+   "trails",
+   "spikes",
+   "mbbook",
+   "starlings",
+   "learn",
+   "gauss",
+   "catnorm",
+   "harvest",
+   "lowroad",
+   "woodlice",
+   "blankets",
+   "bigbayes",
+   "fig21",
+   "tunnel",
+   "q5grid",
+   "notes"
+  ],
+  "underlays": [
+   [
+    1200,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1850,
+    520,
+    -6
+   ],
+   [
+    480,
+    320,
+    [
+     226,
+     219,
+     203
+    ],
+    2260,
+    760,
+    -4
+   ]
+  ],
+  "labels": [
+   [
+    "HARVESTER ANTS",
+    2150,
+    700,
+    -3
+   ],
+   [
+    "MURMURATION",
+    2200,
+    40,
+    4
+   ],
+   [
+    "WOODLICE · FIELD NOTES",
+    1500,
+    470,
+    -3
+   ]
+  ]
+ },
+ "education": {
+  "skeleton": "C",
+  "seed": 12,
+  "pieces": [
+   "timeline",
+   "symdebate",
+   "notes",
+   "stair",
+   "gather",
+   "catnorm",
+   "cube",
+   "fig33",
+   "regress",
+   "pc",
+   "insights",
+   "fig21",
+   "tmaze",
+   "tree",
+   "handeq",
+   "murm",
+   "eqs",
+   "book",
+   "bigbayes",
+   "amat",
+   "ink",
+   "bayes",
+   "grid2020",
+   "chroma"
+  ],
+  "underlays": [
+   [
+    1300,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    490,
+    8
+   ],
+   [
+    520,
+    300,
+    [
+     214,
+     200,
+     170
+    ],
+    1720,
+    810,
+    -3
+   ]
+  ],
+  "labels": [
+   [
+    "TEXTBOOK GROUP · COHORT 6",
+    1620,
+    420,
+    3
+   ],
+   [
+    "BOOKSTREAM",
+    2280,
+    300,
+    -7
+   ],
+   [
+    "FUNDAMENTALS · SESSION 7",
+    1450,
+    90,
+    -2
+   ]
+  ]
+ },
+ "history": {
+  "skeleton": "D",
+  "seed": 13,
+  "pieces": [
+   "chalk",
+   "sym26",
+   "mblanket",
+   "grid2020",
+   "ants",
+   "waves",
+   "grid2021",
+   "futclim",
+   "podium",
+   "karl2021:photo-red",
+   "anatomy",
+   "eqs",
+   "nature",
+   "blanket26",
+   "book",
+   "fig21",
+   "hexriver",
+   "neurons",
+   "trio2024",
+   "notes"
+  ],
+  "underlays": [
+   [
+    1200,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    430,
+    7
+   ]
+  ],
+  "labels": [
+   [
+    "ActInf Stream · 2020",
+    1500,
+    560,
+    -3
+   ],
+   [
+    "SYMPOSIUM · 2021",
+    2250,
+    760,
+    5
+   ],
+   [
+    "ActInf Livestream",
+    1650,
+    120,
+    2
+   ]
+  ]
+ },
+ "tools": {
+  "skeleton": "A",
+  "seed": 14,
+  "pieces": [
+   "ontology",
+   "symroute",
+   "amat",
+   "tunnel",
+   "model2024",
+   "waves",
+   "trails",
+   "ppl",
+   "surface",
+   "stateful",
+   "grid2022",
+   "factor",
+   "cube",
+   "blankets",
+   "jl",
+   "spikes",
+   "land",
+   "tmaze",
+   "scaling",
+   "components",
+   "ring",
+   "bigbayes",
+   "trio2024",
+   "tree"
+  ],
+  "underlays": [
+   [
+    1300,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    470,
+    -7
+   ],
+   [
+    520,
+    300,
+    [
+     214,
+     200,
+     170
+    ],
+    1720,
+    150,
+    3
+   ]
+  ],
+  "labels": [
+   [
+    "MODELSTREAM",
+    2350,
+    600,
+    -8
+   ],
+   [
+    "ONTOLOGY PROJECT",
+    1980,
+    560,
+    4
+   ],
+   [
+    "SYMPOSIUM · 2025",
+    1450,
+    915,
+    -3
+   ]
+  ]
+ },
+ "bod": {
+  "skeleton": "B",
+  "seed": 15,
+  "pieces": [
+   "symdebate",
+   "ontology",
+   "notes",
+   "grid2021",
+   "ring",
+   "hexriver",
+   "sensorimotor",
+   "hier",
+   "trio2024",
+   "blankets",
+   "tree",
+   "pomdp",
+   "homeostat",
+   "mblanket",
+   "chroma",
+   "bayes",
+   "futclim",
+   "woodpeek",
+   "insights",
+   "cube"
+  ],
+  "underlays": [
+   [
+    1200,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1800,
+    470,
+    6
+   ]
+  ],
+  "labels": [
+   [
+    "SYMPOSIUM · 2024",
+    1500,
+    560,
+    -3
+   ],
+   [
+    "ACTIVE INFERENCE INSTITUTE",
+    2200,
+    900,
+    2
+   ]
+  ]
+ },
+ "sab": {
+  "skeleton": "C",
+  "seed": 16,
+  "pieces": [
+   "scaling",
+   "symroute",
+   "chalk",
+   "stair",
+   "q5grid",
+   "spikes",
+   "cube",
+   "mbbook",
+   "fig33",
+   "nature",
+   "podium",
+   "depth",
+   "anatomy",
+   "surface",
+   "hier",
+   "starlings2",
+   "pc",
+   "neurons",
+   "chroma",
+   "gauss",
+   "ink",
+   "bigbayes",
+   "gather",
+   "regress"
+  ],
+  "underlays": [
+   [
+    1300,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    470,
+    -6
+   ],
+   [
+    520,
+    300,
+    [
+     226,
+     219,
+     203
+    ],
+    2200,
+    170,
+    3
+   ]
+  ],
+  "labels": [
+   [
+    "GUESTSTREAM",
+    2300,
+    620,
+    -6
+   ],
+   [
+    "MORPHSTREAM",
+    1500,
+    330,
+    3
+   ],
+   [
+    "SYMPOSIUM · 2026",
+    1900,
+    880,
+    -2
+   ]
+  ]
+ },
+ "vision": {
+  "skeleton": "D",
+  "seed": 17,
+  "pieces": [
+   "ring",
+   "symroute",
+   "tree",
+   "grid2022",
+   "trails",
+   "fish",
+   "starlings",
+   "lowroad",
+   "harvest",
+   "land",
+   "scaling",
+   "learn",
+   "nature",
+   "pomdp",
+   "woodlice",
+   "bigbayes",
+   "catnorm",
+   "tunnel",
+   "insights",
+   "notes"
+  ],
+  "underlays": [
+   [
+    1200,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    1900,
+    520,
+    -6
+   ]
+  ],
+  "labels": [
+   [
+    "OPEN SCIENCE",
+    2280,
+    300,
+    -6
+   ],
+   [
+    "SYMPOSIUM · 2026",
+    1500,
+    620,
+    3
+   ]
+  ]
+ },
+ "home": {
+  "skeleton": "H",
+  "seed": 18,
+  "pieces": [
+   "starlings",
+   "mbbook",
+   "woodlice",
+   "harvest",
+   "catnorm",
+   "learn",
+   "pomdp",
+   "gauss",
+   "blankets",
+   "bigbayes",
+   "fig21",
+   "tunnel",
+   "grid2021",
+   "notes",
+   "nature",
+   "fish",
+   "grid2020",
+   "cochlea",
+   "spikes",
+   "eqs",
+   "blanket26",
+   "lowroad",
+   "ring",
+   "bayes",
+   "symroute",
+   "cube",
+   "karl2021:photo-red",
+   "amat"
+  ],
+  "underlays": [
+   [
+    900,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    2000,
+    480,
+    -7
+   ],
+   [
+    900,
+    70,
+    [
+     181,
+     64,
+     42
+    ],
+    400,
+    480,
+    7
+   ]
+  ],
+  "labels": [
+   [
+    "SYMPOSIUM · 2021",
+    2200,
+    880,
+    -3
+   ],
+   [
+    "ActInf Livestream",
+    250,
+    120,
+    3
+   ],
+   [
+    "TEXTBOOK GROUP · COHORT 1",
+    320,
+    880,
+    -2
+   ],
+   [
+    "MODELSTREAM",
+    2150,
+    90,
+    4
+   ]
+  ],
+  "extras": [
+   [
+    "friston2025",
+    1985,
+    610,
+    380,
+    -4
+   ]
+  ]
+ }
+}

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch the Applied Active Inference Symposium: every 2026 session and recorded talk, tracked to the Presenter Program, with the earlier symposia since 2021.">
+  <meta name="author" content="The Active Inference Institute">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Symposium — Active Inference Institute">
+  <meta property="og:description" content="Watch the Applied Active Inference Symposium: every 2026 session and recorded talk, tracked to the Presenter Program, with the earlier symposia since 2021.">
+  <meta property="og:url" content="https://activeinference.org/pages/symposium.html">
+  <meta property="og:image" content="https://activeinference.org/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Symposium — Active Inference Institute">
+  <meta name="twitter:description" content="Watch the Applied Active Inference Symposium: every 2026 session and recorded talk, tracked to the Presenter Program, with the earlier symposia since 2021.">
+  <meta name="twitter:image" content="https://activeinference.org/assets/og-image.png">
+  <link rel="canonical" href="https://activeinference.org/pages/symposium.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <title>Symposium — Active Inference Institute</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    /* Symposium page — page-specific rules only (prefix sy-) */
+    :root { --sy-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace; --sy-glow: #ff8a5c; }
+
+    /* ── the stage: the Institute's collage, with the screen raised above it ── */
+    .sy-stage { position: relative; isolation: isolate; overflow: hidden; background: #070707; color: #faf9f8;
+      padding: calc(72px + clamp(24px, 3vw, 40px)) 0 clamp(44px, 6vw, 80px); }
+    .sy-stage::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+      background: url("../assets/collage/home.webp") center / cover no-repeat; opacity: .95; }
+    .sy-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 52% 62% at 50% 52%, rgba(7,7,7,.96) 0%, rgba(7,7,7,.86) 48%, rgba(7,7,7,.35) 100%),
+                  linear-gradient(180deg, rgba(7,7,7,.7) 0%, rgba(7,7,7,0) 26%, rgba(7,7,7,0) 74%, rgba(7,7,7,.85) 100%); }
+    .sy-unit { max-width: max(600px, min(1000px, calc((100vh - 530px) * 1.778))); margin: 0 auto; }
+    @media (max-width: 760px) { .sy-unit { max-width: none; } }
+    .sy-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: clamp(18px, 2.6vw, 28px); }
+    .sy-title h1 { font: 400 clamp(30px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -.01em; }
+    .sy-title p { font: 400 15px/1.5 var(--sans); color: rgba(250,249,248,.62); max-width: 34em; }
+    .sy-title .aii-eyebrow { color: #f0946f; flex-basis: 100%; margin-bottom: 0; }
+
+    .sy-screen { position: relative; background: #000; aspect-ratio: 16 / 9; outline: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 0 0 1px #000, 0 30px 60px -12px rgba(0,0,0,.85), 0 60px 120px -30px rgba(0,0,0,.9), 0 0 90px -10px rgba(197,74,42,.16); }
+    .sy-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .sy-poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; text-align: left; color: #fff; overflow: hidden; }
+    .sy-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.86); transition: filter .3s ease; }
+    .sy-poster:hover img { filter: brightness(1); }
+    .sy-poster.sy-card-t { background: radial-gradient(ellipse 80% 90% at 85% 100%, rgba(197,74,42,.22), transparent 60%), linear-gradient(160deg, #17181b 0%, #0b0b0d 70%); }
+    .sy-poster.sy-card-t::after { content: ""; position: absolute; inset: clamp(12px, 3%, 28px); border: 1px solid rgba(255,255,255,.12); pointer-events: none; }
+    .sy-poster:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .sy-pcap { position: absolute; z-index: 1; left: clamp(26px, 7%, 72px); right: clamp(90px, 22%, 220px); bottom: clamp(26px, 9%, 72px); }
+    .sy-mark { position: absolute; z-index: 1; top: clamp(26px, 8%, 64px); left: clamp(26px, 7%, 72px); font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+    .sy-pcap em { display: block; margin-bottom: clamp(10px, 3vw, 34px); font: 300 clamp(26px, 5vw, 58px)/1 var(--sy-mono); font-style: normal; color: var(--sy-glow); letter-spacing: -.02em; }
+    .sy-pcap small { display: block; font: 600 11px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #f0946f; }
+    .sy-pcap strong { display: block; margin-top: 10px; font: 400 clamp(19px, 2.8vw, 34px)/1.2 var(--serif); }
+    .sy-pcap span { display: block; margin-top: 6px; font: 400 clamp(14px, 1.4vw, 17px)/1.4 var(--serif); color: rgba(255,255,255,.72); }
+    .sy-pplay { position: absolute; z-index: 1; right: clamp(18px, 5%, 52px); bottom: clamp(18px, 7%, 52px); width: clamp(54px, 7vw, 76px); aspect-ratio: 1;
+      display: grid; place-items: center; background: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: background .2s ease; }
+    .sy-poster:hover .sy-pplay { background: var(--accent-light); }
+    .sy-pplay svg { width: 32%; fill: #fff; margin-left: 6%; }
+
+    /* ── the receiver ── */
+    .sy-radio { position: relative; margin-top: clamp(16px, 2.2vw, 24px); padding: clamp(14px, 1.8vw, 20px);
+      background: linear-gradient(180deg, #1d1e21 0%, #141518 55%, #101113 100%);
+      border: 1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 50px -18px rgba(0,0,0,.9);
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "sel lcd vol" "keys keys keys"; gap: clamp(12px, 1.6vw, 18px) clamp(16px, 2.4vw, 28px); align-items: center; }
+    .sy-sel { grid-area: sel; } .sy-vol { grid-area: vol; } .sy-lcd { grid-area: lcd; } .sy-keys { grid-area: keys; }
+
+    .sy-knobwrap { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    .sy-knoblabel { font: 600 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+    .sy-knob { --a: -135deg; position: relative; width: clamp(78px, 8.4vw, 98px); aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none;
+      background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0deg .9deg, transparent .9deg 15deg); padding: 7px; outline: none; }
+    .sy-knob:active { cursor: grabbing; }
+    .sy-knob::before { content: ""; position: absolute; inset: 7px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 38%, #3a3c41 0%, #222327 52%, #16171a 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.14), inset 0 -2px 4px rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.6), 0 0 0 1px #0b0b0c; }
+    .sy-knob i { position: absolute; inset: 7px; border-radius: 50%; transform: rotate(var(--a)); transition: transform .12s ease-out; }
+    .sy-knob i::before { content: ""; position: absolute; left: 50%; top: 9%; width: 3px; height: 22%; margin-left: -1.5px; background: var(--sy-glow); box-shadow: 0 0 8px rgba(255,138,92,.7); }
+    .sy-knob i::after { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2e3034, #18191c); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+    .sy-knob:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+
+    .sy-lcd { position: relative; min-width: 0; background: #08090a; border: 1px solid #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 10px 30px rgba(0,0,0,.8);
+      padding: clamp(10px, 1.4vw, 14px) clamp(12px, 1.8vw, 20px) 10px; font-family: var(--sy-mono); color: #f3eee8; overflow: hidden; }
+    .sy-lcd::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 38%); }
+    .sy-lrow { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(243,238,232,.55); }
+    .sy-lrow .sy-sp { margin-left: auto; }
+    .sy-led { display: inline-flex; align-items: center; gap: 7px; }
+    .sy-led::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3a3a3a; }
+    .sy-led[data-s="air"] { color: var(--sy-glow); } .sy-led[data-s="air"]::before { background: var(--sy-glow); box-shadow: 0 0 8px var(--sy-glow); }
+    .sy-led[data-s="tuned"]::before { background: #c9a227; }
+    .sy-led[data-s="paused"]::before { background: #8a8886; }
+    .sy-clock { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+    .sy-lmain { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-items: center; margin-top: 8px; }
+    .sy-num { font: 300 clamp(34px, 4.4vw, 52px)/1 var(--sy-mono); color: var(--sy-glow); text-shadow: 0 0 18px rgba(255,138,92,.35); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .sy-num small { font-size: 40%; color: rgba(243,238,232,.35); letter-spacing: 0; margin-left: 2px; }
+    .sy-ltitle { font: 400 clamp(16px, 1.75vw, 20px)/1.25 var(--serif); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sy-lwho { margin-top: 3px; font: 400 12.5px/1.3 var(--sy-mono); color: rgba(243,238,232,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sy-scale { position: relative; height: 30px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+    .sy-scale b { position: absolute; top: 4px; width: 1px; height: 7px; background: rgba(243,238,232,.28); }
+    .sy-scale b.sy-major { height: 10px; background: rgba(243,238,232,.5); }
+    .sy-scale em { position: absolute; top: 17px; transform: translateX(-50%); font: 400 9px/1 var(--sy-mono); letter-spacing: .08em; color: rgba(243,238,232,.4); font-style: normal; white-space: nowrap; }
+    .sy-needle { position: absolute; top: -1px; width: 2px; height: 24px; margin-left: -1px; background: var(--sy-glow); box-shadow: 0 0 10px var(--sy-glow); transition: left .18s ease-out; }
+    .sy-hint { margin-top: 2px; font: 400 10.5px/1.3 var(--sy-mono); letter-spacing: .06em; color: rgba(243,238,232,.38); }
+
+    .sy-keys { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+    .sy-key { position: relative; min-height: 46px; min-width: 46px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font: 600 11.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); cursor: pointer;
+      background: linear-gradient(180deg, #26282c, #1a1b1e); border: 1px solid #0b0b0c; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 0 #0b0b0c; }
+    .sy-key:hover { color: #fff; background: linear-gradient(180deg, #2c2e33, #1e1f23); }
+    .sy-key:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 1px 0 #0b0b0c; }
+    .sy-key[data-band]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3a3a3a; }
+    .sy-key[aria-pressed="true"] { color: #fff; }
+    .sy-key[aria-pressed="true"]::before { background: var(--sy-glow); box-shadow: 0 0 8px var(--sy-glow); }
+    .sy-key svg { width: 13px; height: 13px; fill: currentColor; }
+    .sy-key:disabled { opacity: .4; cursor: default; }
+    .sy-gap { flex: 1; }
+    .sy-yt { color: rgba(255,255,255,.6); text-decoration: none; }
+
+    .sy-below { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 14px; font: 400 13.5px/1.5 var(--sans); color: rgba(250,249,248,.5); }
+    .sy-below a { color: rgba(250,249,248,.78); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(250,249,248,.3); }
+    .sy-below a:hover { color: #fff; }
+
+    /* ── the programme ── */
+    .sy-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: clamp(26px, 3.4vw, 40px); padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+    .sy-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sy-filter button { font: 500 14px/1 var(--sans); min-height: 44px; padding: 0 14px; background: var(--card); color: var(--text); border: 1px solid var(--line); cursor: pointer; }
+    .sy-filter button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sy-filter span { opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+    .sy-search { margin-left: auto; flex: 0 1 300px; position: relative; }
+    .sy-search input { width: 100%; min-height: 44px; padding: 0 14px; font: 400 16px/1 var(--sans); border: 1px solid var(--line); background: var(--card); color: var(--text); }
+    .sy-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sy-count { flex-basis: 100%; font: 400 13.5px/1.4 var(--sans); color: var(--faint); }
+    .sy-group { margin-top: clamp(34px, 4.4vw, 56px); }
+    .sy-group:first-of-type { margin-top: 0; }
+    .sy-group h3 { display: flex; align-items: baseline; gap: 14px; font: 400 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); color: var(--ink); margin-bottom: 4px; }
+    .sy-group h3 small { font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-deep); }
+    .sy-group > p { font: 400 14px/1.5 var(--sans); color: var(--faint); margin-bottom: 14px; }
+    .sy-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .sy-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .sy-row[aria-current="true"], .sy-card[aria-current="true"] { box-shadow: inset 3px 0 0 var(--accent); }
+    .sy-row[aria-current="true"] { padding-left: 14px; }
+    .sy-card[aria-current="true"] { padding-left: 14px; }
+    .sy-time { font: 500 14px/1.6 var(--sans); font-variant-numeric: tabular-nums; color: var(--soft); padding-top: 2px; }
+    .sy-time span { display: block; font-size: 12px; color: var(--faint); }
+    .sy-row h4, .sy-card h4 { font: 400 19px/1.35 var(--serif); color: var(--ink); }
+    .sy-who { margin-top: 2px; font: 400 15.5px/1.45 var(--serif); color: var(--soft); }
+    .sy-kind { display: inline-block; margin: 8px 12px 0 0; font: 600 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .sy-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px 16px; }
+    .sy-acts a { font: 400 15px/1.3 var(--serif); color: var(--accent-deep); padding: 10px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
+    .sy-acts a:hover { color: var(--ink); }
+    .sy-go { text-decoration: none; color: #fff; background: var(--ink); border: 0; padding: 0 14px; min-height: 40px; font: 500 14px/1 var(--sans); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .sy-go:hover { background: var(--accent); }
+    .sy-go svg { width: 10px; height: 10px; fill: currentColor; }
+    .sy-more { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 14px/1.5 var(--sans); color: var(--soft); }
+    .sy-more button { font: inherit; color: var(--accent-deep); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+    details.sy-abs { margin-top: 6px; }
+    details.sy-abs summary { cursor: pointer; font: 500 13.5px/1.4 var(--sans); color: var(--soft); padding: 6px 0; width: max-content; }
+    details.sy-abs summary:hover { color: var(--ink); }
+    details.sy-abs p { margin-top: 6px; font-size: 16px; line-height: 1.65; color: var(--soft); max-width: 44em; white-space: pre-line; }
+    .sy-pending { margin-top: 8px; font: 400 13.5px/1.4 var(--sans); color: var(--faint); }
+    .sy-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 44px) clamp(20px, 2.6vw, 32px); }
+    .sy-card { display: flex; flex-direction: column; }
+    .sy-thumb { position: relative; display: block; padding: 0; border: 0; background: #000; cursor: pointer; margin-bottom: 14px; overflow: hidden; }
+    .sy-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease, opacity .35s ease; opacity: .94; }
+    .sy-thumb:hover img, .sy-thumb:focus-visible img { transform: scale(1.03); opacity: 1; }
+    .sy-thumb::after { content: ""; position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='%23fff'/%3E%3C/svg%3E") center / 16px no-repeat; transition: background-color .2s ease; }
+    .sy-thumb:hover::after { background-color: var(--accent); }
+    .sy-card .sy-acts { justify-content: flex-start; margin-top: 6px; }
+    .sy-empty { padding: 24px 0; color: var(--soft); }
+    [hidden] { display: none !important; }
+
+    /* ── earlier symposia ── */
+    .sy-years { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .sy-years li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 6px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .sy-years .sy-yr { font: 400 30px/1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; }
+    .sy-years h3 { font: 400 20px/1.3 var(--serif); color: var(--ink); }
+    .sy-years p { margin-top: 2px; font-size: 15.5px; color: var(--soft); }
+
+    @media (max-width: 1024px) { .sy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .sy-stage::before { background-image: url("../assets/collage/home-sm.webp"); background-position: center bottom; opacity: .7; }
+      .sy-radio { grid-template-columns: 1fr 1fr; grid-template-areas: "lcd lcd" "sel vol" "keys keys"; }
+      .sy-knob { width: 84px; }
+      .sy-pcap { right: 84px; left: 22px; bottom: 22px; }
+      .sy-pcap em, .sy-pcap small, .sy-mark { display: none; }
+      .sy-pcap strong { font-size: 19px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .sy-pcap span { font-size: 14px; }
+      .sy-pplay { right: 16px; bottom: 16px; }
+      .sy-keys .sy-gap { display: none; }
+      .sy-keys { justify-content: center; }
+      .sy-key { padding: 0 12px; flex: 1 1 auto; }
+      .sy-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .sy-time { display: flex; gap: 10px; }
+      .sy-time span { display: inline; }
+      .sy-acts { justify-content: flex-start; }
+      .sy-cards { grid-template-columns: minmax(0, 1fr); }
+      .sy-search { margin-left: 0; flex-basis: 100%; }
+      .sy-years li { grid-template-columns: minmax(0, 1fr); }
+      .sy-years .sy-acts { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sy-knob i, .sy-needle, .sy-thumb img, .sy-poster img { transition: none; } }
+  </style>
+</head>
+<body>
+
+<div id="site-header"></div>
+<main id="main-content" tabindex="-1">
+
+<section class="sy-stage" id="watch" aria-labelledby="sy-h1"><div class="aii-wrap"><div class="sy-unit">
+  <div class="sy-title">
+    <span class="aii-eyebrow">Applied Active Inference Symposium</span>
+    <h1 id="sy-h1">Symposium</h1>
+    <p>Two days a year, online and open to all since 2021. Every session is recorded and free to watch.</p>
+  </div>
+
+  <div class="sy-screen" id="sy-screen"></div>
+
+  <div class="sy-radio" role="group" aria-label="Symposium player">
+    <div class="sy-knobwrap sy-sel">
+      <div class="sy-knob" id="sy-select" role="slider" tabindex="0" aria-label="Select: turn to choose a session, press Enter to play"><i></i></div>
+      <span class="sy-knoblabel">Select · Push</span>
+    </div>
+    <div class="sy-lcd" aria-hidden="true">
+      <div class="sy-lrow"><span id="sy-band">2026</span><span class="sy-led" id="sy-led" data-s="tuned">Tuned</span><span class="sy-sp sy-clock" id="sy-clock">--:--</span></div>
+      <div class="sy-lmain"><div class="sy-num" id="sy-num">00</div><div style="min-width:0"><div class="sy-ltitle" id="sy-ltitle"></div><div class="sy-lwho" id="sy-lwho"></div></div></div>
+      <div class="sy-scale" id="sy-scale"><span class="sy-needle" id="sy-needle"></span></div>
+      <div class="sy-hint">Turn to select · push to play</div>
+    </div>
+    <div class="sy-knobwrap sy-vol">
+      <div class="sy-knob" id="sy-volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <span class="sy-knoblabel">Volume</span>
+    </div>
+    <div class="sy-keys">
+      <button type="button" class="sy-key" data-band="all" aria-pressed="true">All</button>
+      <button type="button" class="sy-key" data-band="d1" aria-pressed="false">Day 1</button>
+      <button type="button" class="sy-key" data-band="d2" aria-pressed="false">Day 2</button>
+      <button type="button" class="sy-key" data-band="talks" aria-pressed="false">Talks</button>
+      <span class="sy-gap"></span>
+      <button type="button" class="sy-key" id="sy-prev" aria-label="Previous"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h1.6v8H1zM9 1v8L3 5z"/></svg></button>
+      <button type="button" class="sy-key" id="sy-toggle" aria-label="Play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>
+      <button type="button" class="sy-key" id="sy-next" aria-label="Next"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.4 1H9v8H7.4zM1 1v8l6-4z"/></svg></button>
+      <a class="sy-key sy-yt" id="sy-yt" href="https://www.youtube.com/playlist?list=PLO2noumu0LRk" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+  </div>
+  <p class="sy-vh" id="sy-live" aria-live="polite"></p>
+  <div class="sy-below"><span>6th Symposium, 12 and 13 November 2026. Times in UTC.</span><span><a href="#programme">Full programme</a> · <a href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">Presenter Program</a></span></div>
+</div></div></section>
+
+<section class="aii-band" id="programme"><div class="aii-wrap">
+  <div class="aii-head">
+    <span class="aii-eyebrow">6th Applied Active Inference Symposium</span>
+    <h2 class="aii-h2">The 2026 programme</h2>
+    <p class="aii-lead" style="margin-top:14px">All 55 contributions in the <a class="aii-more" href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">Presenter Program</a>, each with its recording: two days of live sessions and workshops, and the recorded talks released alongside them. Times are in UTC.</p>
+  </div>
+  <div class="sy-tools">
+    <div class="sy-filter" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All<span></span></button>
+      <button type="button" data-f="live" aria-pressed="false">Live sessions<span></span></button>
+      <button type="button" data-f="workshop" aria-pressed="false">Workshops<span></span></button>
+      <button type="button" data-f="recorded" aria-pressed="false">Recorded talks<span></span></button>
+    </div>
+    <label class="sy-search"><span class="sy-vh">Search the programme</span><input type="search" id="sy-q" placeholder="Search titles, presenters, abstracts" autocomplete="off"></label>
+    <p class="sy-count" id="sy-count" aria-live="polite"></p>
+  </div>
+  <div id="sy-programme"></div>
+  <p class="aii-source">Programme from the 2026 Presenter Program, version 3.4.1 (<a href="https://doi.org/10.5281/zenodo.24838459" target="_blank" rel="noopener">doi:10.5281/zenodo.24838459</a>), snapshot of 4 December 2026, and its source in the <a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener">Symposium repository</a>. Recordings are on the Institute's <a href="https://www.youtube.com/playlist?list=PLO2noumu0LRk" target="_blank" rel="noopener">YouTube playlist</a>. Live sessions open at their place in the day's stream.</p>
+</div></section>
+
+<section class="aii-band" id="earlier"><div class="aii-wrap">
+  <div class="aii-head">
+    <span class="aii-eyebrow">Since 2021</span>
+    <h2 class="aii-h2">Earlier symposia</h2>
+  </div>
+  <ul class="sy-years">
+    <li><span class="sy-yr">2025</span><div><h3>5th Applied Active Inference Symposium</h3><p>Book of abstracts on Zenodo.</p></div>
+      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpwA70LPijr7eJgW3aVf9B5" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.17575211" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
+    <li><span class="sy-yr">2024</span><div><h3>4th Applied Active Inference Symposium</h3><p>Book of abstracts on Zenodo.</p></div>
+      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdpENtnBVYd3qpDyVuV9ePfw" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.14106553" target="_blank" rel="noopener">Abstracts ↗</a></div></li>
+    <li><span class="sy-yr">2023</span><div><h3>3rd Applied Active Inference Symposium</h3><p>Enacting Ecosystems of Shared Intelligence.</p></div>
+      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdqlKoFes0LEWfMpggEoT2D8" target="_blank" rel="noopener">Recordings ↗</a></div></li>
+    <li><span class="sy-yr">2022</span><div><h3>2nd Applied Active Inference Symposium</h3><p>Robotics. Proceedings on Zenodo.</p></div>
+      <div class="sy-acts"><a href="https://www.youtube.com/playlist?list=PLNm0u2n1Iwdqjr0ytFJ-SJRG5riQBfA36" target="_blank" rel="noopener">Recordings ↗</a><a href="https://doi.org/10.5281/zenodo.7402485" target="_blank" rel="noopener">Proceedings ↗</a></div></li>
+    <li><span class="sy-yr">2021</span><div><h3>1st Applied Active Inference Symposium</h3><p>Transcript on Zenodo.</p></div>
+      <div class="sy-acts"><a href="https://doi.org/10.5281/zenodo.5797072" target="_blank" rel="noopener">Transcript ↗</a></div></li>
+  </ul>
+</div></section>
+
+</main>
+<div id="site-footer"></div>
+<script src="../site-components.js"></script>
+<script src="../assets/symposium/symposium-2026.js"></script>
+<script>
+(function () {
+  const D = (window.AII_SYMPOSIUM || {})[2026];
+  if (!D) return;
+  const IMG = '../assets/symposium/2026/';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg>';
+  const clock = (iso) => iso.slice(11, 16);
+  const hms = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); };
+  const dayName = { 1: 'Thursday 12 November', 2: 'Friday 13 November' };
+
+  // ── stations: every video and every live slot, once ──
+  const plays = [], byKey = new Map();
+  const add = (p) => { p.key = p.video + (p.slot || p.t ? '@' + p.t : ''); if (!byKey.has(p.key)) { byKey.set(p.key, p); plays.push(p); } return byKey.get(p.key); };
+  const trailer = add({ video: D.trailer, t: 0, title: 'The 6th Symposium in five minutes', who: 'Active Inference Institute', kind: 'Preview', thumb: D.trailer + '-lg', band: 'all' });
+  const streams = D.streams.map((s) => add({ video: s.video, t: 0, title: 'Day ' + s.day + ', the full stream', who: dayName[s.day] + ', from ' + clock(s.start_utc) + ' UTC', kind: 'Day ' + s.day + ' livestream', thumb: s.video + '-lg', stream: s, band: 'd' + s.day }));
+  const slots = D.items.flatMap((i) => i.slots.map((s) => ({ item: i, slot: s }))).sort((a, b) => a.slot.start.localeCompare(b.slot.start));
+  slots.forEach(({ item, slot }) => { slot.play = add({ video: slot.stream, t: slot.t, title: item.title, who: item.presenter, kind: item.kind, item, slot, thumb: slot.stream + '-lg', band: 'd' + slot.day }); });
+  D.items.forEach((i) => { i.plays = i.videos.map((v) => add({ video: v, t: 0, title: i.videos.length > 1 ? (D.titles[v] || i.title).replace(/^[^:“]+:\s*/, '').replace(/[“”]/g, '') : i.title, who: i.presenter, kind: i.slots.length ? 'Recording' : i.kind, item: i, thumb: v, band: 'talks' })); });
+  const BANDS = {
+    all: { name: 'All · 2026', list: [trailer, streams[0], ...plays.filter((p) => p.slot && p.slot.day === 1), streams[1], ...plays.filter((p) => p.slot && p.slot.day === 2), ...plays.filter((p) => p.band === 'talks')] },
+    d1: { name: 'Day 1 · 12 Nov', list: [streams[0], ...plays.filter((p) => p.slot && p.slot.day === 1)] },
+    d2: { name: 'Day 2 · 13 Nov', list: [streams[1], ...plays.filter((p) => p.slot && p.slot.day === 2)] },
+    talks: { name: 'Talks', list: plays.filter((p) => p.band === 'talks') },
+  };
+
+  // ── state ──
+  let band = 'all', idx = 0, onAir = null, playing = false, vol = 80, iframe = null, timer = null;
+  const tuned = () => BANDS[band].list[idx];
+  const live = $('#sy-live');
+
+  // ── the screen ──
+  const screen = $('#sy-screen');
+  function poster(p) {
+    iframe = null; onAir = null; playing = false;
+    const card = p.slot ? `<span class="sy-mark" aria-hidden="true">AII · Symposium 2026</span><span class="sy-pcap"><em>${clock(p.slot.start)}</em><small>${esc(label(p))}</small><strong>${esc(p.title)}</strong><span>${esc(p.who)}</span></span>` : '';
+    screen.innerHTML = `<button type="button" class="sy-poster${p.slot ? ' sy-card-t' : ''}" aria-label="Play ${esc(p.title)}">${p.slot ? '' : `<img src="${IMG + p.thumb}.webp" alt="">`}${card}<span class="sy-pplay">${PLAY}</span></button>`;
+    $('.sy-poster', screen).addEventListener('click', () => start(p));
+  }
+  function start(p) {
+    onAir = p; playing = true;
+    const origin = /^https?:/.test(location.origin) ? '&origin=' + encodeURIComponent(location.origin) : '';
+    screen.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.video}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${origin}${p.t ? '&start=' + p.t : ''}" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    iframe = $('iframe', screen);
+    iframe.addEventListener('load', () => { send('listening'); [400, 1200, 2500].forEach((ms) => setTimeout(() => command('setVolume', [vol]), ms)); });
+    history.replaceState(null, '', '#v=' + p.video + (p.slot || p.t ? '&t=' + p.t : ''));
+    live.textContent = 'Playing ' + p.title + ', ' + p.who;
+    render(); mark();
+  }
+  function send(event) { if (iframe) iframe.contentWindow.postMessage(JSON.stringify({ event, id: 'sy' }), '*'); }
+  function command(func, args = []) { if (iframe) iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); }
+  window.addEventListener('message', (e) => {
+    if (!iframe || e.source !== iframe.contentWindow) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    const info = d && d.info; if (!info) return;
+    if (typeof info.currentTime === 'number') $('#sy-clock').textContent = hms(info.currentTime);
+    if (typeof info.playerState === 'number') { playing = info.playerState === 1 || info.playerState === 3; render(); }
+  });
+
+  // ── the display ──
+  function label(p) {
+    if (p.slot) return `Day ${p.slot.day} · ${clock(p.slot.start)}–${clock(p.slot.end)} UTC · ${p.kind}`;
+    return p.kind;
+  }
+  function scale() {
+    const list = BANDS[band].list, n = list.length, sc = $('#sy-scale');
+    $$('b, em', sc).forEach((e) => e.remove());
+    const marks = [];
+    list.forEach((p, i) => {
+      const x = n > 1 ? (i / (n - 1)) * 100 : 50;
+      let lab = '';
+      if (band === 'all') lab = p.stream ? 'DAY ' + p.stream.day : (p.band === 'talks' && list[i - 1] && list[i - 1].band !== 'talks') ? 'TALKS' : '';
+      else if (p.stream) lab = clock(p.stream.start_utc);
+      else if (p.slot && /^(1[0-9]|2[0-9]):00$/.test(clock(p.slot.start)) && Number(clock(p.slot.start).slice(0, 2)) % 2 === 0 && clock(p.slot.start) !== clock((list[0].stream || {}).start_utc || 'T00:00')) lab = clock(p.slot.start);
+      else if (band === 'talks' && (i + 1) % 10 === 0) lab = String(i + 1);
+      marks.push(`<b class="${lab ? 'sy-major' : ''}" style="left:${x}%"></b>`);
+      if (lab) marks.push(`<em style="left:${Math.min(Math.max(x, 3), 97)}%">${lab}</em>`);
+    });
+    sc.insertAdjacentHTML('beforeend', marks.join(''));
+  }
+  function render() {
+    const list = BANDS[band].list, p = tuned();
+    $('#sy-band').textContent = BANDS[band].name;
+    $('#sy-num').innerHTML = String(idx + 1).padStart(2, '0') + `<small>/${list.length}</small>`;
+    $('#sy-ltitle').textContent = p.title;
+    $('#sy-lwho').textContent = p.who + ' · ' + label(p);
+    $('#sy-needle').style.left = (list.length > 1 ? idx / (list.length - 1) * 100 : 50) + '%';
+    const led = $('#sy-led'), same = onAir && onAir.key === p.key;
+    led.dataset.s = onAir ? (same ? (playing ? 'air' : 'paused') : 'tuned') : 'tuned';
+    led.textContent = onAir ? (same ? (playing ? 'On air' : 'Paused') : 'Tuned · push to play') : 'Tuned';
+    if (!onAir) $('#sy-clock').textContent = p.slot ? '+' + hms(p.t) : '--:--';
+    const sel = $('#sy-select');
+    sel.style.setProperty('--a', (-135 + (list.length > 1 ? idx / (list.length - 1) : .5) * 270) + 'deg');
+    sel.setAttribute('aria-valuemin', 1); sel.setAttribute('aria-valuemax', list.length); sel.setAttribute('aria-valuenow', idx + 1);
+    sel.setAttribute('aria-valuetext', `${idx + 1} of ${list.length}: ${p.title}, ${p.who}`);
+    const tg = $('#sy-toggle'), isPlaying = onAir && same && playing;
+    tg.innerHTML = isPlaying ? PAUSE : PLAY; tg.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+    $('#sy-prev').disabled = idx === 0; $('#sy-next').disabled = idx === list.length - 1;
+    $('#sy-yt').href = `https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}`;
+    const vk = $('#sy-volume'); vk.style.setProperty('--a', (-135 + vol / 100 * 270) + 'deg'); vk.setAttribute('aria-valuenow', vol); vk.setAttribute('aria-valuetext', vol ? vol + '%' : 'muted');
+    $$('[data-band]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.band === band ? 'true' : 'false'));
+  }
+  function tune(i) {
+    const list = BANDS[band].list; i = Math.max(0, Math.min(list.length - 1, i)); if (i === idx) return;
+    idx = i; render();
+    if (!onAir) poster(tuned());
+    clearTimeout(timer); timer = setTimeout(() => { live.textContent = `${idx + 1}: ${tuned().title}, ${tuned().who}`; }, 450);
+  }
+  function setBand(b, keep) {
+    const cur = keep || tuned(); band = b;
+    const j = BANDS[b].list.indexOf(cur); idx = j >= 0 ? j : 0; scale(); render();
+    if (!onAir) poster(tuned());
+  }
+  function push() { const p = tuned(); if (onAir && onAir.key === p.key) { command(playing ? 'pauseVideo' : 'playVideo'); playing = !playing; render(); } else start(p); }
+  function mark() { $$('#sy-programme [data-key]').forEach((el) => el.setAttribute('aria-current', onAir && el.dataset.key.split(' ').includes(onAir.key) ? 'true' : 'false')); }
+
+  // ── knobs: drag, wheel, arrow keys ──
+  function knob(el, step, onPress) {
+    let y0 = null, acc = 0, moved = false; const per = el.id === 'sy-volume' ? 3 : 16;
+    el.addEventListener('pointerdown', (e) => { y0 = e.clientY; acc = 0; moved = false; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => { if (y0 === null) return; acc += (y0 - e.clientY) + (e.movementX || 0) * .6; y0 = e.clientY; while (Math.abs(acc) >= per) { step(Math.sign(acc)); acc -= Math.sign(acc) * per; moved = true; } });
+    el.addEventListener('pointerup', () => { if (y0 !== null && !moved && onPress) onPress(); y0 = null; });
+    el.addEventListener('pointercancel', () => { y0 = null; });
+    el.addEventListener('wheel', (e) => { e.preventDefault(); step(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    el.addEventListener('keydown', (e) => {
+      const k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key];
+      if (k) { e.preventDefault(); for (let n = 0; n < Math.abs(k); n++) step(Math.sign(k)); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); step(e.key === 'Home' ? -1e6 : 1e6); }
+      else if ((e.key === 'Enter' || e.key === ' ') && onPress) { e.preventDefault(); onPress(); }
+    });
+  }
+  knob($('#sy-select'), (d) => tune(Math.abs(d) > 1 ? (d > 0 ? 1e6 : 0) : idx + d), push);
+  knob($('#sy-volume'), (d) => { vol = Math.max(0, Math.min(100, Math.abs(d) > 1 ? (d > 0 ? 100 : 0) : vol + d * 2)); command(vol ? 'unMute' : 'mute'); command('setVolume', [vol]); render(); });
+  $$('[data-band]').forEach((b) => b.addEventListener('click', () => setBand(b.dataset.band)));
+  $('#sy-prev').addEventListener('click', () => { tune(idx - 1); if (onAir) start(tuned()); });
+  $('#sy-next').addEventListener('click', () => { tune(idx + 1); if (onAir) start(tuned()); });
+  $('#sy-toggle').addEventListener('click', push);
+
+  // ── the programme ──
+  const recorded = D.items.filter((i) => !i.slots.length);
+  const liveItems = D.items.filter((i) => i.slots.length);
+  const abs = (i) => i.abstract ? `<details class="sy-abs"><summary>Abstract</summary><p>${esc(i.abstract)}</p></details>` : '<p class="sy-pending">Abstract pending in the Presenter Program.</p>';
+  const yt = (p) => `<a href="https://www.youtube.com/watch?v=${p.video}${p.t ? '&t=' + p.t + 's' : ''}" target="_blank" rel="noopener">YouTube ↗</a>`;
+  const text = (i) => esc((i.title + ' ' + i.presenter + ' ' + (i.abstract || '')).toLowerCase());
+  function row({ item, slot }) {
+    const p = slot.play, first = item.slots.indexOf(slot) === 0;
+    const extra = item.plays.length ? `<div class="sy-more">Also: ${item.plays.map((q) => `<button type="button" data-play="${esc(q.key)}">${esc(q.title)}</button>`).join('')}</div>` : '';
+    const twice = item.slots.length > 1 ? `<span class="sy-kind">${first ? 'First' : 'Second'} of two sessions</span>` : '';
+    return `<li class="sy-row" data-key="${esc([p.key, ...item.plays.map((q) => q.key)].join(' '))}" data-kind="${item.kind === 'Workshop' ? 'workshop' : 'live'}" data-text="${text(item)}"${first ? ` id="${item.id}"` : ''}>
+      <div class="sy-time">${clock(slot.start)}–${clock(slot.end)}<span>UTC</span></div>
+      <div><h4>${esc(item.title)}</h4><p class="sy-who">${esc(item.presenter)}</p><span class="sy-kind">${esc(item.kind)}</span>${twice}${extra}${abs(item)}</div>
+      <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div></li>`;
+  }
+  function card(i) {
+    const p = i.plays[0];
+    return `<li class="sy-card" data-key="${esc(p.key)}" data-kind="recorded" data-text="${text(i)}" id="${i.id}">
+      <button type="button" class="sy-thumb" data-play="${esc(p.key)}" aria-label="Play ${esc(i.title)}"><img src="${IMG + p.video}.webp" alt="" loading="lazy" width="480" height="270"></button>
+      <h4>${esc(i.title)}</h4><p class="sy-who">${esc(i.presenter)}</p>
+      <div class="sy-acts"><button type="button" class="sy-go" data-play="${esc(p.key)}">${PLAY}Play</button>${yt(p)}</div>${abs(i)}</li>`;
+  }
+  const day = (d) => slots.filter((s) => s.slot.day === d);
+  $('#sy-programme').innerHTML = `
+    <div class="sy-group" data-group><h3>Day 1 <small>Thursday 12 November</small></h3><p>Live sessions and a workshop, streamed from 12:00 UTC.</p><ul class="sy-rows">${day(1).map(row).join('')}</ul></div>
+    <div class="sy-group" data-group><h3>Day 2 <small>Friday 13 November</small></h3><p>Live sessions and workshops, streamed from 11:00 UTC.</p><ul class="sy-rows">${day(2).map(row).join('')}</ul></div>
+    <div class="sy-group" data-group><h3>Recorded talks <small>${recorded.length} talks</small></h3><p>Released on YouTube with the Symposium, in the Presenter Program's order.</p><ul class="sy-cards">${recorded.map(card).join('')}</ul></div>
+    <p class="sy-empty" id="sy-none" hidden>Nothing in the programme matches that search.</p>`;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-play]'); if (!b) return;
+    const p = byKey.get(b.dataset.play); if (!p) return;
+    e.preventDefault();
+    if (BANDS[band].list.indexOf(p) < 0) setBand(p.band, p);
+    idx = BANDS[band].list.indexOf(p);
+    start(p);
+    $('#watch').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  const counts = { all: D.items.length, live: liveItems.filter((i) => i.kind !== 'Workshop').length, workshop: D.items.filter((i) => i.kind === 'Workshop').length, recorded: recorded.length };
+  $$('.sy-filter button').forEach((b) => { $('span', b).textContent = counts[b.dataset.f]; });
+  let f = 'all';
+  function filter() {
+    const q = $('#sy-q').value.trim().toLowerCase(), seen = new Set();
+    $$('#sy-programme [data-kind]').forEach((el) => { const on = (f === 'all' || el.dataset.kind === f) && (!q || el.dataset.text.includes(q)); el.hidden = !on; if (on) seen.add(el.dataset.text); });
+    $$('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-kind]:not([hidden])'); });
+    $('#sy-none').hidden = seen.size > 0;
+    $('#sy-count').textContent = (f === 'all' && !q) ? `${D.items.length} contributions: ${liveItems.length} given live over two days, in ${slots.length} sessions, and ${recorded.length} recorded talks.` : `${seen.size} of ${D.items.length} contributions.`;
+  }
+  $$('.sy-filter button').forEach((b) => b.addEventListener('click', () => { f = b.dataset.f; $$('.sy-filter button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); filter(); }));
+  $('#sy-q').addEventListener('input', filter);
+
+  // ── start: a shared link tunes to its video, otherwise the preview ──
+  filter(); scale();
+  const m = location.hash.match(/^#v=([\w-]{11})(?:&t=(\d+))?$/);
+  const first = m && (byKey.get(m[1] + (m[2] ? '@' + m[2] : '')) || plays.find((p) => p.video === m[1]));
+  idx = Math.max(0, BANDS.all.list.indexOf(first || trailer));
+  render(); poster(tuned());
+})();
+</script>
+</body>
+</html>
