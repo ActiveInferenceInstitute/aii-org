@@ -103,6 +103,8 @@ F = {
     'symdebate'     : ('yt/7hxWcEat7Z0/maxres1.jpg', (0, 0, 1280, 720), 'vivid'),
     'futclim'       : ('yt/-v4IaFY9MZI/maxres1.jpg', (0, 60, 560, 480), 'slide'),
     'gauss'         : ('cards/gauss.png', None, 'paper'),
+    'cover22'       : ('../../../assets/textbook-cover.jpg', None, 'vivid'),   # Parr, Pezzulo & Friston (2022)
+    'cover26'       : ('../../../assets/fundamentals-26.jpg', None, 'vivid'),  # Namjoshi (2026)
     'pc'            : ('cards/pc.png', None, 'paper'),
     'amat'          : ('cards/amat.png', None, 'paper'),
     'learn'         : ('cards/learn.png', None, 'paper'),
@@ -216,18 +218,27 @@ def home(sk):  # mirror right-zone pieces onto the left as well, for centred tex
     return [(CW-x,y,w,-r) for x,y,w,r in right]+right
 SK={'A':A,'B':B,'C':flipy(A),'D':flipy(B),'H':home(B)}
 def build(spec):
-    """Lay out one collage. With 'zoom' ({scale, pieces}), the composition is laid at its usual size in the
-    middle of a larger sheet (1/scale times the canvas), a ring of further pieces is laid around it on the
-    same skeleton spread over the larger sheet, and the sheet is scaled back to the canvas: a zoomed-out view."""
+    """Lay out one collage. With 'zoom' ({scale, size, pieces, out}), the composition is laid at its usual
+    size in the middle of a larger sheet, a ring of further pieces is laid around it on an even, jittered
+    grid, and the sheet is scaled down to 'out' (default the canvas): a zoomed-out view. A taller 'out'
+    suits a taller header."""
     global canvas, CW, CH
     rng.seed(spec.get('seed',7))
     z=spec.get('zoom'); W0,H0=CW,CH
-    if z: CW,CH=round(W0/z['scale']),round(H0/z['scale'])
+    OW,OH=(z.get('out') or [W0,H0]) if z else (W0,H0)
+    if z: CW,CH=round(OW/z['scale']),round(OH/z['scale'])
     canvas=Image.new('RGBA',(CW,CH),(0,0,0,0))
     ox,oy=(CW-W0)//2,(CH-H0)//2
-    if z:  # the outer ring, behind everything: the home skeleton and its vertical flip, stretched to the sheet
-        ring=SK['H']+flipy(SK['H'])
-        for k,((cx,cy,w,rot),n) in enumerate(zip(ring,z['pieces'])):
+    if z:  # the outer ring, behind everything: an even jittered grid over the sheet, outside the composition
+        r2=random.Random(41); ring=[]; step=z.get('step',330)
+        nx,ny=round(CW/step),round(CH/(step*.8))
+        for j in range(ny):
+            for i in range(nx):
+                cx=(i+.5+(.5 if j%2 else 0))*CW/nx+r2.uniform(-50,50); cy=(j+.5)*CH/ny+r2.uniform(-40,40)
+                if abs(cx-CW/2)<W0/2-170 and abs(cy-CH/2)<H0/2-130: continue  # under the composition
+                ring.append((cx/CW*W0,cy/CH*H0,r2.uniform(300,400),r2.uniform(-6,6)))
+        r2.shuffle(ring); names=(z['pieces']*3)[:len(ring)]
+        for k,((cx,cy,w,rot),n) in enumerate(zip(ring,names)):
             kind=None
             if ':' in n: n,kind=n.split(':')
             lay=piece(frag(n,int(w*z.get('size',1)),kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=500+k)
@@ -255,7 +266,7 @@ def build(spec):
         x=rng.uniform(0 if spec['skeleton']=='H' else CW/2,CW); y=rng.uniform(0,CH); a=rng.uniform(40,120); b=rng.uniform(25,70)
         d.ellipse((x-a,y-b,x+a,y+b),fill=(255,255,240,16))
     canvas=Image.alpha_composite(canvas,g.filter(ImageFilter.GaussianBlur(14)))
-    if z: canvas=canvas.resize((W0,H0),Image.LANCZOS); CW,CH=W0,H0
+    if z: canvas=canvas.resize((OW,OH),Image.LANCZOS); CW,CH=W0,H0
     return canvas
 def place2(lay,cx,cy,rot,shadow=True):
     global canvas
@@ -272,9 +283,9 @@ def bake(m, alpha, name, out):
     lay = rgb.convert('RGBA'); lay.putalpha(a); bg = Image.new('RGBA', m.size, (10, 10, 10, 255)); bg.alpha_composite(lay); img = bg.convert('RGB')
     out.mkdir(parents=True, exist_ok=True)
     img.save(out / f'{name}.webp', quality=72, method=6)
-    img.resize((1200, 480), Image.LANCZOS).save(out / f'{name}-sm.webp', quality=70, method=6)
+    img.resize((1200, round(1200 * img.height / img.width)), Image.LANCZOS).save(out / f'{name}-sm.webp', quality=70, method=6)
     prev = Image.new('RGBA', m.size, (28, 26, 24, 255)); prev.alpha_composite(m)
-    prev.convert('RGB').resize((1200, 480)).save(out / f'{name}-preview.jpg', quality=82) if out != ASSETS else None
+    prev.convert('RGB').resize((1200, round(1200 * m.height / m.width))).save(out / f'{name}-preview.jpg', quality=82) if out != ASSETS else None
 
 def fetch():
     ids = sorted({f.split('/')[1] for f, _, _ in F.values() if f.startswith('yt/')})
