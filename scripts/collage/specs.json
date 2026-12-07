@@ -653,13 +653,117 @@
     4
    ]
   ],
+  "zoom": {
+   "scale": 0.74,
+   "size": 1.2,
+   "step": 345,
+   "out": [
+    2400,
+    1200
+   ],
+   "pieces": [
+    "murm",
+    "podium:photo-fine",
+    "hexriver",
+    "grid2022:photo-fine",
+    "tree",
+    "desert",
+    "jl",
+    "q5grid:photo-fine",
+    "ink",
+    "land",
+    "model2024:photo-fine",
+    "chroma",
+    "symdebate",
+    "stair",
+    "pc",
+    "neurons",
+    "starlings2",
+    "gather:photo-fine",
+    "rally",
+    "homeostat",
+    "tmaze",
+    "anatomy",
+    "woodpeek",
+    "ontology",
+    "components",
+    "surface",
+    "sym26",
+    "timeline",
+    "fig33",
+    "depth",
+    "handeq",
+    "regress",
+    "scaling",
+    "futclim",
+    "ppl",
+    "waves",
+    "factor",
+    "hier",
+    "factorial",
+    "chalk",
+    "sensorimotor",
+    "stateful",
+    "mblanket",
+    "ants"
+   ]
+  },
   "extras": [
    [
-    "friston2025",
+    "duo2025",
     1985,
     610,
-    380,
+    400,
     -4
+   ],
+   [
+    "trio2024full",
+    520,
+    715,
+    440,
+    5
+   ],
+   [
+    "sym2022trio",
+    1960,
+    215,
+    400,
+    -4
+   ],
+   [
+    "ls2020grid",
+    360,
+    260,
+    430,
+    -4
+   ],
+   [
+    "trails",
+    2060,
+    850,
+    360,
+    3
+   ],
+   [
+    "cover22",
+    120,
+    600,
+    300,
+    -5
+   ],
+   [
+    "cover26",
+    2290,
+    520,
+    300,
+    5
+   ],
+   [
+    "insights:photo-fine",
+    2300,
+    235,
+    410,
+    3
    ]
   ]
  }

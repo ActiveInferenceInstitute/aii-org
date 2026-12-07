@@ -22,6 +22,7 @@ canvas = None
 
 # name: (source under .cache/, crop box (left, top, right, bottom) or None, treatment)
 # Treatments: 'photo' = coarse halftone (use for every frame that shows people), 'photo-red' = the same in vermilion,
+# 'photo-fine' = a finer halftone, still a dot screen, for people where a little more of the scene should read,
 # 'slide' = slightly desaturated and warmed, 'vivid' = nearly as captured, 'paper' = as drawn.
 # Slide crops are trimmed to leave out presenters' video tiles; keep it that way when changing a box.
 F = {
@@ -29,6 +30,11 @@ F = {
     'grid2021'      : ('yt/szCSh8pVEa4/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'grid2020'      : ('yt/y4tljwMAWho/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'trio2024'      : ('yt/WxTOeCnQNmY/maxres2.jpg', (250, 0, 1200, 560), 'photo'),
+    'trio2024full'  : ('yt/WxTOeCnQNmY/maxres2.jpg', (0, 40, 1280, 545), 'photo-fine'),
+    'duo2025'       : ('yt/VTivWre-8Kk/maxres1.jpg', (0, 110, 1280, 580), 'photo-fine'),
+    'gatherfine'    : ('yt/ogV63M3uTlQ/maxres1.jpg', (0, 30, 1280, 450), 'photo-fine'),
+    'ls2020grid'    : ('yt/y4tljwMAWho/maxres1.jpg', (160, 0, 1120, 560), 'photo-fine'),
+    'sym2022trio'   : ('yt/zm2d9o5n0PU/maxres1.jpg', (40, 0, 1240, 660), 'photo-fine'),
     'model2024'     : ('yt/ygmAhA18mkQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'gather'        : ('yt/ogV63M3uTlQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'karl2021'      : ('yt/INRaCBikpso/maxres3.jpg', (0, 0, 1280, 720), 'photo'),
@@ -97,6 +103,8 @@ F = {
     'symdebate'     : ('yt/7hxWcEat7Z0/maxres1.jpg', (0, 0, 1280, 720), 'vivid'),
     'futclim'       : ('yt/-v4IaFY9MZI/maxres1.jpg', (0, 60, 560, 480), 'slide'),
     'gauss'         : ('cards/gauss.png', None, 'paper'),
+    'cover22'       : ('../../../assets/textbook-cover.jpg', None, 'vivid'),   # Parr, Pezzulo & Friston (2022)
+    'cover26'       : ('../../../assets/fundamentals-26.jpg', None, 'vivid'),  # Namjoshi (2026)
     'pc'            : ('cards/pc.png', None, 'paper'),
     'amat'          : ('cards/amat.png', None, 'paper'),
     'learn'         : ('cards/learn.png', None, 'paper'),
@@ -138,9 +146,9 @@ def mask_from(pts,w,h,pad):
     ImageDraw.Draw(m).polygon([((x+pad)*S,(y+pad)*S) for x,y in pts],fill=255)
     return m.resize((w+2*pad,h+2*pad),Image.LANCZOS)
 
-def halftone(im, pitch=5, ink=(38,34,31), paper=(232,225,210), blur=1.6, angle=37):
+def halftone(im, pitch=5, ink=(38,34,31), paper=(232,225,210), blur=1.6, angle=37, down=7):
     g=ImageOps.grayscale(im); w,h=g.size
-    small=g.resize((max(8,w//7),max(8,h//7)),Image.BOX).resize((w,h),Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
+    small=g.resize((max(8,w//down),max(8,h//down)),Image.BOX).resize((w,h),Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
     a=np.asarray(ImageOps.autocontrast(small,cutoff=2),dtype=float)/255
     yy,xx=np.mgrid[0:h,0:w].astype(float); c,s=math.cos(math.radians(angle)),math.sin(math.radians(angle))
     u=(xx*c+yy*s)/pitch; v=(-xx*s+yy*c)/pitch
@@ -153,6 +161,7 @@ def treat(im,kind):
     im=im.convert('RGB')
     if kind=='photo': return halftone(im)
     if kind=='photo-red': return halftone(im,ink=(181,64,42))
+    if kind=='photo-fine': return halftone(im,pitch=3.6,blur=.9,down=4)
     if kind=='slide':
         im=ImageEnhance.Color(im).enhance(.72); im=ImageChops.multiply(im,Image.new('RGB',im.size,(255,247,232))); return ImageEnhance.Contrast(im).enhance(1.04)
     if kind=='vivid': return ImageEnhance.Color(im).enhance(.92)
@@ -209,11 +218,34 @@ def home(sk):  # mirror right-zone pieces onto the left as well, for centred tex
     return [(CW-x,y,w,-r) for x,y,w,r in right]+right
 SK={'A':A,'B':B,'C':flipy(A),'D':flipy(B),'H':home(B)}
 def build(spec):
-    global canvas
+    """Lay out one collage. With 'zoom' ({scale, size, pieces, out}), the composition is laid at its usual
+    size in the middle of a larger sheet, a ring of further pieces is laid around it on an even, jittered
+    grid, and the sheet is scaled down to 'out' (default the canvas): a zoomed-out view. A taller 'out'
+    suits a taller header."""
+    global canvas, CW, CH
     rng.seed(spec.get('seed',7))
+    z=spec.get('zoom'); W0,H0=CW,CH
+    OW,OH=(z.get('out') or [W0,H0]) if z else (W0,H0)
+    if z: CW,CH=round(OW/z['scale']),round(OH/z['scale'])
     canvas=Image.new('RGBA',(CW,CH),(0,0,0,0))
-    sk=SK[spec['skeleton']]; names=spec['pieces']
-    for (w,h,col,cx,cy,r) in spec.get('underlays',[]): place2(strip(w,h,tuple(col),rng.randint(1,99)),cx,cy,r)
+    ox,oy=(CW-W0)//2,(CH-H0)//2
+    if z:  # the outer ring, behind everything: an even jittered grid over the sheet, outside the composition
+        r2=random.Random(41); ring=[]; step=z.get('step',330)
+        nx,ny=round(CW/step),round(CH/(step*.8))
+        for j in range(ny):
+            for i in range(nx):
+                cx=(i+.5+(.5 if j%2 else 0))*CW/nx+r2.uniform(-50,50); cy=(j+.5)*CH/ny+r2.uniform(-40,40)
+                if abs(cx-CW/2)<W0/2-170 and abs(cy-CH/2)<H0/2-130: continue  # under the composition
+                ring.append((cx/CW*W0,cy/CH*H0,r2.uniform(300,400),r2.uniform(-6,6)))
+        r2.shuffle(ring); names=(z['pieces']*3)[:len(ring)]
+        for k,((cx,cy,w,rot),n) in enumerate(zip(ring,names)):
+            kind=None
+            if ':' in n: n,kind=n.split(':')
+            lay=piece(frag(n,int(w*z.get('size',1)),kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=500+k)
+            x,y,ww,hh=place2(lay,cx/W0*CW,cy/H0*CH,rot)
+            if k%3==1: place2(tape(seed=500+k),x+ww*rng.uniform(.25,.75),y+30,rot+rng.uniform(-12,12),shadow=False)
+    sk=[(x+ox,y+oy,w,r) for x,y,w,r in SK[spec['skeleton']]]; names=spec['pieces']
+    for (w,h,col,cx,cy,r) in spec.get('underlays',[]): place2(strip(w,h,tuple(col),rng.randint(1,99)),cx+ox,cy+oy,r)
     for i,(slot,n) in enumerate(zip(sk,names)):
         if n is None: continue
         cx,cy,w,rot=slot; kind=None
@@ -227,13 +259,14 @@ def build(spec):
         kind=None
         if ':' in n: n,kind=n.split(':')
         lay=piece(frag(n,w,kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=900+k)
-        x,y,ww,hh=place2(lay,cx,cy,rot); place2(tape(seed=900+k),x+ww*.5,y+28,rot+6,shadow=False)
-    for j,(txt,cx,cy,r) in enumerate(spec.get('labels',[])): place2(label(txt,j+60),cx,cy,r)
+        x,y,ww,hh=place2(lay,cx+ox,cy+oy,rot); place2(tape(seed=900+k),x+ww*.5,y+28,rot+6,shadow=False)
+    for j,(txt,cx,cy,r) in enumerate(spec.get('labels',[])): place2(label(txt,j+60),cx+ox,cy+oy,r)
     g=Image.new('RGBA',(CW,CH),(0,0,0,0)); d=ImageDraw.Draw(g)
     for _ in range(9):
-        x=rng.uniform(0 if spec['skeleton']=='H' else 1200,2400); y=rng.uniform(0,960); a=rng.uniform(40,120); b=rng.uniform(25,70)
+        x=rng.uniform(0 if spec['skeleton']=='H' else CW/2,CW); y=rng.uniform(0,CH); a=rng.uniform(40,120); b=rng.uniform(25,70)
         d.ellipse((x-a,y-b,x+a,y+b),fill=(255,255,240,16))
     canvas=Image.alpha_composite(canvas,g.filter(ImageFilter.GaussianBlur(14)))
+    if z: canvas=canvas.resize((OW,OH),Image.LANCZOS); CW,CH=W0,H0
     return canvas
 def place2(lay,cx,cy,rot,shadow=True):
     global canvas
@@ -250,9 +283,9 @@ def bake(m, alpha, name, out):
     lay = rgb.convert('RGBA'); lay.putalpha(a); bg = Image.new('RGBA', m.size, (10, 10, 10, 255)); bg.alpha_composite(lay); img = bg.convert('RGB')
     out.mkdir(parents=True, exist_ok=True)
     img.save(out / f'{name}.webp', quality=72, method=6)
-    img.resize((1200, 480), Image.LANCZOS).save(out / f'{name}-sm.webp', quality=70, method=6)
+    img.resize((1200, round(1200 * img.height / img.width)), Image.LANCZOS).save(out / f'{name}-sm.webp', quality=70, method=6)
     prev = Image.new('RGBA', m.size, (28, 26, 24, 255)); prev.alpha_composite(m)
-    prev.convert('RGB').resize((1200, 480)).save(out / f'{name}-preview.jpg', quality=82) if out != ASSETS else None
+    prev.convert('RGB').resize((1200, round(1200 * m.height / m.width))).save(out / f'{name}-preview.jpg', quality=82) if out != ASSETS else None
 
 def fetch():
     ids = sorted({f.split('/')[1] for f, _, _ in F.values() if f.startswith('yt/')})
