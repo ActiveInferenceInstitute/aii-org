@@ -48,11 +48,16 @@ differ in detail from the one on the site. Rebuild only the collage you mean to 
 - **Swap or reorder pieces:** edit `pieces` in `specs.json`. Pieces are placed back to front in the
   skeleton's slots, so the last few are on top. Keep the largest front slots for the science.
 - **Add a source:** add a line to the table `F` in `collage.py`: the file under `.cache/`, a crop
-  box, and a treatment. Use `photo` for any frame that shows people, and crop slides so that
-  presenters' video tiles are left out.
+  box, and a treatment. Use `photo` for any frame that shows people (or `photo-fine`, a finer dot
+  screen, where a little more of the scene should read), and crop slides so that presenters' video
+  tiles are left out.
 - **Change the layout:** the skeletons `A`, `B` (and their vertical flips `C`, `D`, and the two-sided
   home layout `H`) are lists of `(x, y, width, rotation)` on a 2400×960 canvas. Text sits on the left
   of inner pages, so keep the left 55% sparse.
+- **Zoom out:** `zoom` in a spec (`scale`, `size`, `step`, `out`, `pieces`) lays the composition at its
+  usual size in the middle of a larger sheet, fills the rest with further pieces on an even, jittered
+  grid (`step` apart), and scales the sheet down to `out`. The home collage uses it with `out` 2400×1200,
+  a 2:1 image that suits the taller home header, and carries both textbook covers.
 - **Strength:** `alpha` in a spec (default 0.24) sets how far the collage is darkened into the black.
   The fade away from the text is CSS: `.aii-pagehero::after` in `site.css`, and `.hp-hero::after` in
   `index.html` for the home page.
