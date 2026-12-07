@@ -667,7 +667,6 @@
     "hexriver",
     "grid2022:photo-fine",
     "tree",
-    "insights:photo-fine",
     "desert",
     "jl",
     "q5grid:photo-fine",
@@ -701,7 +700,6 @@
     "waves",
     "factor",
     "hier",
-    "book",
     "factorial",
     "chalk",
     "sensorimotor",
@@ -759,6 +757,13 @@
     520,
     300,
     5
+   ],
+   [
+    "insights:photo-fine",
+    2300,
+    235,
+    410,
+    3
    ]
   ]
  }
