@@ -12,6 +12,10 @@ Run it from the repository root with [Bun](https://bun.sh/) (its built-in
 bun scripts/check-site.mjs
 ```
 
+The Bun version is pinned in [`.tool-versions`](../../.tool-versions), which
+`mise` (and asdf) read locally and the workflow passes to `setup-bun`. With mise
+installed, `mise install` provisions the pinned Bun.
+
 An optional directory argument checks a copy instead of the working tree:
 
 ```bash
@@ -71,7 +75,7 @@ optional manual run (`workflow_dispatch`). The job uses
 - `ubuntu-latest`, with a ten-minute job timeout;
 - a read-only checkout (`permissions: contents: read`, credentials not
   persisted);
-- `oven-sh/setup-bun` to install Bun; and
+- `oven-sh/setup-bun` to install the Bun version pinned in `.tool-versions`; and
 - `bun scripts/check-site.mjs`.
 
 A `concurrency` group cancels superseded runs for the same ref.
