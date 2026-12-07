@@ -103,8 +103,8 @@ F = {
     'symdebate'     : ('yt/7hxWcEat7Z0/maxres1.jpg', (0, 0, 1280, 720), 'vivid'),
     'futclim'       : ('yt/-v4IaFY9MZI/maxres1.jpg', (0, 60, 560, 480), 'slide'),
     'gauss'         : ('cards/gauss.png', None, 'paper'),
-    'cover22'       : ('../../../assets/textbook-cover.jpg', None, 'vivid'),   # Parr, Pezzulo & Friston (2022)
-    'cover26'       : ('../../../assets/fundamentals-26.jpg', None, 'vivid'),  # Namjoshi (2026)
+    'cover22'       : ('../../../assets/textbook-cover.jpg', None, 'slide'),   # Parr, Pezzulo & Friston (2022)
+    'cover26'       : ('../../../assets/fundamentals-26.jpg', None, 'slide'),  # Namjoshi (2026)
     'pc'            : ('cards/pc.png', None, 'paper'),
     'amat'          : ('cards/amat.png', None, 'paper'),
     'learn'         : ('cards/learn.png', None, 'paper'),
