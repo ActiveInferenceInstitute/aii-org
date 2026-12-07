@@ -54,9 +54,10 @@ differ in detail from the one on the site. Rebuild only the collage you mean to 
 - **Change the layout:** the skeletons `A`, `B` (and their vertical flips `C`, `D`, and the two-sided
   home layout `H`) are lists of `(x, y, width, rotation)` on a 2400×960 canvas. Text sits on the left
   of inner pages, so keep the left 55% sparse.
-- **Zoom out:** `zoom` in a spec (`scale`, `size`, `pieces`) lays the composition at its usual size in
-  the middle of a sheet `1/scale` times larger, surrounds it with a ring of further pieces, and scales
-  the sheet back down, so the same layout shows smaller with more around it. The home collage uses it.
+- **Zoom out:** `zoom` in a spec (`scale`, `size`, `step`, `out`, `pieces`) lays the composition at its
+  usual size in the middle of a larger sheet, fills the rest with further pieces on an even, jittered
+  grid (`step` apart), and scales the sheet down to `out`. The home collage uses it with `out` 2400×1200,
+  a 2:1 image that suits the taller home header, and carries both textbook covers.
 - **Strength:** `alpha` in a spec (default 0.24) sets how far the collage is darkened into the black.
   The fade away from the text is CSS: `.aii-pagehero::after` in `site.css`, and `.hp-hero::after` in
   `index.html` for the home page.
