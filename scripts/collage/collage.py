@@ -33,6 +33,8 @@ F = {
     'trio2024full'  : ('yt/WxTOeCnQNmY/maxres2.jpg', (0, 40, 1280, 545), 'photo-fine'),
     'duo2025'       : ('yt/VTivWre-8Kk/maxres1.jpg', (0, 110, 1280, 580), 'photo-fine'),
     'gatherfine'    : ('yt/ogV63M3uTlQ/maxres1.jpg', (0, 30, 1280, 450), 'photo-fine'),
+    'ls2020grid'    : ('yt/y4tljwMAWho/maxres1.jpg', (160, 0, 1120, 560), 'photo-fine'),
+    'sym2022trio'   : ('yt/zm2d9o5n0PU/maxres1.jpg', (40, 0, 1240, 660), 'photo-fine'),
     'model2024'     : ('yt/ygmAhA18mkQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'gather'        : ('yt/ogV63M3uTlQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'karl2021'      : ('yt/INRaCBikpso/maxres3.jpg', (0, 0, 1280, 720), 'photo'),
