@@ -216,11 +216,25 @@ def home(sk):  # mirror right-zone pieces onto the left as well, for centred tex
     return [(CW-x,y,w,-r) for x,y,w,r in right]+right
 SK={'A':A,'B':B,'C':flipy(A),'D':flipy(B),'H':home(B)}
 def build(spec):
-    global canvas
+    """Lay out one collage. With 'zoom' ({scale, pieces}), the composition is laid at its usual size in the
+    middle of a larger sheet (1/scale times the canvas), a ring of further pieces is laid around it on the
+    same skeleton spread over the larger sheet, and the sheet is scaled back to the canvas: a zoomed-out view."""
+    global canvas, CW, CH
     rng.seed(spec.get('seed',7))
+    z=spec.get('zoom'); W0,H0=CW,CH
+    if z: CW,CH=round(W0/z['scale']),round(H0/z['scale'])
     canvas=Image.new('RGBA',(CW,CH),(0,0,0,0))
-    sk=SK[spec['skeleton']]; names=spec['pieces']
-    for (w,h,col,cx,cy,r) in spec.get('underlays',[]): place2(strip(w,h,tuple(col),rng.randint(1,99)),cx,cy,r)
+    ox,oy=(CW-W0)//2,(CH-H0)//2
+    if z:  # the outer ring, behind everything: the home skeleton and its vertical flip, stretched to the sheet
+        ring=SK['H']+flipy(SK['H'])
+        for k,((cx,cy,w,rot),n) in enumerate(zip(ring,z['pieces'])):
+            kind=None
+            if ':' in n: n,kind=n.split(':')
+            lay=piece(frag(n,int(w*z.get('size',1)),kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=500+k)
+            x,y,ww,hh=place2(lay,cx/W0*CW,cy/H0*CH,rot)
+            if k%3==1: place2(tape(seed=500+k),x+ww*rng.uniform(.25,.75),y+30,rot+rng.uniform(-12,12),shadow=False)
+    sk=[(x+ox,y+oy,w,r) for x,y,w,r in SK[spec['skeleton']]]; names=spec['pieces']
+    for (w,h,col,cx,cy,r) in spec.get('underlays',[]): place2(strip(w,h,tuple(col),rng.randint(1,99)),cx+ox,cy+oy,r)
     for i,(slot,n) in enumerate(zip(sk,names)):
         if n is None: continue
         cx,cy,w,rot=slot; kind=None
@@ -234,13 +248,14 @@ def build(spec):
         kind=None
         if ':' in n: n,kind=n.split(':')
         lay=piece(frag(n,w,kind),torn=(1,1,1,1),amp=rng.uniform(7,13),rim=rng.uniform(7,13),seed=900+k)
-        x,y,ww,hh=place2(lay,cx,cy,rot); place2(tape(seed=900+k),x+ww*.5,y+28,rot+6,shadow=False)
-    for j,(txt,cx,cy,r) in enumerate(spec.get('labels',[])): place2(label(txt,j+60),cx,cy,r)
+        x,y,ww,hh=place2(lay,cx+ox,cy+oy,rot); place2(tape(seed=900+k),x+ww*.5,y+28,rot+6,shadow=False)
+    for j,(txt,cx,cy,r) in enumerate(spec.get('labels',[])): place2(label(txt,j+60),cx+ox,cy+oy,r)
     g=Image.new('RGBA',(CW,CH),(0,0,0,0)); d=ImageDraw.Draw(g)
     for _ in range(9):
-        x=rng.uniform(0 if spec['skeleton']=='H' else 1200,2400); y=rng.uniform(0,960); a=rng.uniform(40,120); b=rng.uniform(25,70)
+        x=rng.uniform(0 if spec['skeleton']=='H' else CW/2,CW); y=rng.uniform(0,CH); a=rng.uniform(40,120); b=rng.uniform(25,70)
         d.ellipse((x-a,y-b,x+a,y+b),fill=(255,255,240,16))
     canvas=Image.alpha_composite(canvas,g.filter(ImageFilter.GaussianBlur(14)))
+    if z: canvas=canvas.resize((W0,H0),Image.LANCZOS); CW,CH=W0,H0
     return canvas
 def place2(lay,cx,cy,rot,shadow=True):
     global canvas
