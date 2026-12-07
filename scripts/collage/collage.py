@@ -22,6 +22,7 @@ canvas = None
 
 # name: (source under .cache/, crop box (left, top, right, bottom) or None, treatment)
 # Treatments: 'photo' = coarse halftone (use for every frame that shows people), 'photo-red' = the same in vermilion,
+# 'photo-fine' = a finer halftone, still a dot screen, for people where a little more of the scene should read,
 # 'slide' = slightly desaturated and warmed, 'vivid' = nearly as captured, 'paper' = as drawn.
 # Slide crops are trimmed to leave out presenters' video tiles; keep it that way when changing a box.
 F = {
@@ -29,6 +30,8 @@ F = {
     'grid2021'      : ('yt/szCSh8pVEa4/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'grid2020'      : ('yt/y4tljwMAWho/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'trio2024'      : ('yt/WxTOeCnQNmY/maxres2.jpg', (250, 0, 1200, 560), 'photo'),
+    'duo2025'       : ('yt/v7aSUMX1nfs/maxres3.jpg', (0, 0, 1280, 620), 'photo'),
+    'trio2022'      : ('yt/dTVHHenms_Y/maxres1.jpg', (0, 0, 1280, 640), 'photo'),
     'model2024'     : ('yt/ygmAhA18mkQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'gather'        : ('yt/ogV63M3uTlQ/maxres1.jpg', (0, 0, 1280, 720), 'photo'),
     'karl2021'      : ('yt/INRaCBikpso/maxres3.jpg', (0, 0, 1280, 720), 'photo'),
@@ -138,9 +141,9 @@ def mask_from(pts,w,h,pad):
     ImageDraw.Draw(m).polygon([((x+pad)*S,(y+pad)*S) for x,y in pts],fill=255)
     return m.resize((w+2*pad,h+2*pad),Image.LANCZOS)
 
-def halftone(im, pitch=5, ink=(38,34,31), paper=(232,225,210), blur=1.6, angle=37):
+def halftone(im, pitch=5, ink=(38,34,31), paper=(232,225,210), blur=1.6, angle=37, down=7):
     g=ImageOps.grayscale(im); w,h=g.size
-    small=g.resize((max(8,w//7),max(8,h//7)),Image.BOX).resize((w,h),Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
+    small=g.resize((max(8,w//down),max(8,h//down)),Image.BOX).resize((w,h),Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
     a=np.asarray(ImageOps.autocontrast(small,cutoff=2),dtype=float)/255
     yy,xx=np.mgrid[0:h,0:w].astype(float); c,s=math.cos(math.radians(angle)),math.sin(math.radians(angle))
     u=(xx*c+yy*s)/pitch; v=(-xx*s+yy*c)/pitch
@@ -153,6 +156,7 @@ def treat(im,kind):
     im=im.convert('RGB')
     if kind=='photo': return halftone(im)
     if kind=='photo-red': return halftone(im,ink=(181,64,42))
+    if kind=='photo-fine': return halftone(im,pitch=3.6,blur=.9,down=4)
     if kind=='slide':
         im=ImageEnhance.Color(im).enhance(.72); im=ImageChops.multiply(im,Image.new('RGB',im.size,(255,247,232))); return ImageEnhance.Contrast(im).enhance(1.04)
     if kind=='vivid': return ImageEnhance.Color(im).enhance(.92)
