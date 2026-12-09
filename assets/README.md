@@ -52,10 +52,19 @@ To change a collage, rebuild the image with the tools in [`scripts/collage/`](..
 |------|-------------|
 | `textbook-cover.jpg` | Cover of *Active Inference: The Free Energy Principle in Mind, Brain, and Behavior* (Parr, Pezzulo & Friston, MIT Press 2022) |
 | `fundamentals-26.jpg` | Cover of *Fundamentals of Active Inference* (Namjoshi, MIT Press 2026) |
-| `2022_ActiveInference_Textbook.pdf` | Textbook reference |
+| `2022_ActiveInference_Textbook.pdf` | Open-access textbook (Parr, Pezzulo & Friston, MIT Press 2022), restored from the `large-files-v1` release — see below |
 | `favicon-32.png`, `favicon-64.png` | Browser favicons |
 | `apple-touch-icon.png` | Apple touch icon |
 | `og-image.png` | Social-preview image |
+
+### Released assets
+Files too large for the repository are published as GitHub release assets and restored on demand. The repository keeps only their digests in `assets/release-manifest.tsv`.
+
+| Release | Asset | Restore |
+|---------|-------|---------|
+| `large-files-v1` | `2022_ActiveInference_Textbook.pdf` | `scripts/fetch_release_assets.sh 2022_ActiveInference_Textbook.pdf` |
+
+`2022_ActiveInference_Textbook.pdf` is *Active Inference: The Free Energy Principle in Mind, Brain, and Behavior* (Parr, Pezzulo & Friston, MIT Press 2022), published open access. Its copyright page reads: "© 2022 Massachusetts Institute of Technology. This work is subject to a Creative Commons CC BY-NC-ND license. Subject to such license, all rights are reserved." The file is not covered by the repository's own licence; restore it with [`scripts/fetch_release_assets.sh`](../scripts/fetch_release_assets.sh), which verifies the recorded SHA-256.
 
 ### Subdirectories
 | Directory | Contents | Count |
