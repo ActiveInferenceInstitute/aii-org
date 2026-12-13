@@ -56,3 +56,11 @@ Each content directory carries its own guide:
 ## Manuscript
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## Which part of a simulation failed to load?
+
+Follow a catalogue link through the [site structure](manuscript/02_methods.md), then
+inspect the simulation in its own page using the
+[reproduction notes](manuscript/04_reproducibility.md). Test navigation and interaction
+separately. A working catalogue link can still lead to a simulation whose controls fail
+to initialize.
