@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 950" width="1120" height="950" role="img" font-family="Helvetica, Arial, sans-serif"><title>From a link to a simulation</title><desc>The shared site links to independently loaded educational pages. Resolving a link and testing the simulation answer separate questions.</desc>
+<rect x="0" y="0" width="1120" height="950" fill="#141414" stroke="none" stroke-width="1"/>
+<rect x="54" y="57" width="13" height="13" fill="#ff675d" stroke="none" stroke-width="1"/>
+<text x="84.00" y="74.00" font-size="25" font-weight="700" text-anchor="start" fill="#ff675d">INTERACTIVE EDUCATION</text>
+<text x="50.00" y="145.00" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">From a link to a simulation</text>
+<path d="M54.00 185.00 L1066.00 185.00" stroke="#444444" fill="none" stroke-width="2" />
+<path d="M326 464 C470 464 439 299 606 299" stroke="#aaa" fill="none" stroke-width="4" />
+<circle cx="606.00" cy="299.00" r="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="646.00" y="311.00" font-size="33" font-weight="700" text-anchor="start" fill="#ffffff">Ant colony</text>
+<circle cx="908.00" cy="280.00" r="3" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="945.00" cy="296.31" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="982.00" cy="302.96" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1019.00" cy="296.39" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="928.00" cy="281.37" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="965.00" cy="268.01" r="4" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="1002.00" cy="265.37" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="911.00" cy="275.75" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="948.00" cy="293.22" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="985.00" cy="307.40" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1022.00" cy="309.97" r="5" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="931.00" cy="299.94" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="968.00" cy="284.27" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1005.00" cy="273.47" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="914.00" cy="275.00" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="951.00" cy="288.51" r="6" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="988.00" cy="306.12" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1025.00" cy="317.34" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="934.00" cy="315.73" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="971.00" cy="302.93" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1008.00" cy="287.66" r="3" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="917.00" cy="280.17" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="954.00" cy="285.82" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="991.00" cy="301.68" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1028.00" cy="318.38" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="937.00" cy="326.00" r="4" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="974.00" cy="320.38" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1011.00" cy="305.68" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="920.00" cy="291.82" r="3" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="957.00" cy="288.17" r="4" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="994.00" cy="297.66" r="5" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="1031.00" cy="314.94" r="6" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<path d="M326 464 C470 464 439 465 606 465" stroke="#ff675d" fill="none" stroke-width="4" />
+<circle cx="606.00" cy="465.00" r="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="646.00" y="477.00" font-size="33" font-weight="700" text-anchor="start" fill="#ffffff">Ink</text>
+<path d="M909 430 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 438 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 446 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 454 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 462 q45 -30 65 0 t65 0" stroke="#ff675d" fill="none" stroke-width="2" />
+<path d="M909 470 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 478 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 486 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M909 494 q45 -30 65 0 t65 0" stroke="#eeeeee" fill="none" stroke-width="2" />
+<path d="M326 464 C470 464 439 631 606 631" stroke="#aaa" fill="none" stroke-width="4" />
+<circle cx="606.00" cy="631.00" r="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="646.00" y="643.00" font-size="33" font-weight="700" text-anchor="start" fill="#ffffff">Apple–Frog</text>
+<circle cx="935.00" cy="638.00" r="24" fill="#ff675d" stroke="none" stroke-width="1"/>
+<path d="M935.00 619.00 L943.00 598.00" stroke="#ffffff" fill="none" stroke-width="4" />
+<circle cx="1008.00" cy="639.00" r="28" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="996.00" cy="616.00" r="10" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="1020.00" cy="616.00" r="10" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<circle cx="996.00" cy="616.00" r="5" fill="#141414" stroke="none" stroke-width="1"/>
+<circle cx="1020.00" cy="616.00" r="5" fill="#141414" stroke="none" stroke-width="1"/>
+<rect x="56" y="342" width="270" height="246" fill="#252525" stroke="#eeeeee" stroke-width="2"/>
+<path d="M56.00 391.00 L326.00 391.00" stroke="#eeeeee" fill="none" stroke-width="2" />
+<circle cx="80.00" cy="366.00" r="5" fill="#ff675d" stroke="none" stroke-width="1"/>
+<circle cx="101.00" cy="366.00" r="5" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<text x="84.00" y="450.00" font-size="35" font-weight="700" text-anchor="start" fill="#ffffff">Catalogue</text>
+<rect x="84" y="487" width="182" height="7" fill="#aaa" stroke="none" stroke-width="1"/>
+<rect x="84" y="517" width="168" height="7" fill="#ff675d" stroke="none" stroke-width="1"/>
+<rect x="84" y="547" width="154" height="7" fill="#aaa" stroke="none" stroke-width="1"/>
+<path d="M54.00 767.00 L1066.00 767.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="54.00" y="830.00" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">A working route gets the reader to the page.</text>
+<text x="54.00" y="886.00" font-size="26" font-weight="400" text-anchor="start" fill="#c4c4c4">Check the local target, then exercise the controls in the browser.</text>
+</svg>

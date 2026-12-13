@@ -1,0 +1,13 @@
+{
+  "figures": [
+    {
+      "caption": "Start at a catalogue entry and resolve the relative link. Check the HTML file, local assets and named fragment. Load the simulation and interact with its controls.",
+      "filename": "steps.png",
+      "generated_by": "docs/manuscript/figures/steps.svg",
+      "label": "fig:opening-steps",
+      "metadata": {
+        "alt_text": "Start at a catalogue entry and resolve the relative link. Check the HTML file, local assets and named fragment. Load the simulation and interact with its controls."
+      }
+    }
+  ]
+}
