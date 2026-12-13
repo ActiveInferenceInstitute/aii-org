@@ -107,6 +107,21 @@ node simulations/tests/tree_quiz.test.js
 
 The [simulation guide](../../simulations/README.md) explains the available model checks and their recorded outputs. The GitHub Actions site check runs the Bun link and asset checks. Run the Node model checks locally.
 
+### Microphone lifetime in the original cochlea
+
+Run `node --test simulations/tests/cochlea.test.js` to exercise the
+[original simulation](../../simulations/cochlea.html) with synthetic
+permission requests, tracks and audio nodes. The local Bun gate runs the
+same regressions. A cancelled request must dispose of a late stream.
+A stream with no usable track must leave the button ready to retry.
+When a track ends, the simulation disconnects the input and stops its
+remaining tracks. An active tone keeps its own use of the shared audio
+context until the tone stops or the page closes.
+
+These checks use no microphone. Record real capture separately under
+[issue 13](https://github.com/ActiveInferenceInstitute/aii-org/issues/13)
+only after the device owner authorises it.
+
 ## GitHub Pages publication
 
 Run the readback verifier's offline loopback tests with Python 3, Git and
