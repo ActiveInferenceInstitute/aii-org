@@ -214,3 +214,55 @@ test('a stream without tracks cannot claim ownership', async () => {
   assert.equal(h.run('!micActive && !micStream && !micRequest && !audioCtx'), true);
   assert.equal(h.events.closes, 0);
 });
+
+test('late refusal following cancellation and pagehide permits a clean retry', async () => {
+  const h = microphone();
+  const pending = h.click();
+  await h.click();
+  h.page.pagehide();
+  h.requests[0].reject(Object.assign(new Error(), { name: 'NotAllowedError' }));
+  await pending;
+  assert.equal(h.requests.length, 1);
+  assert.equal(h.run("document.getElementById('micBtn').textContent"), 'Enable Microphone');
+  assert.equal(h.run('!micRequest && !micStream && !audioCtx'), true);
+  const retry = h.click();
+  h.grant(2);
+  await retry;
+  assert.equal(h.run('micActive && micStream.getTracks().length === 2'), true);
+  h.page.pagehide();
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+});
+
+test('a queued end from a sibling track cannot release a replacement stream', async () => {
+  const h = microphone();
+  const first = h.click();
+  const [ended, sibling] = h.grant(2);
+  await first;
+  const queued = sibling.onended;
+  ended.end();
+  assert.equal(sibling.onended, null);
+  const next = h.click();
+  const [live] = h.grant();
+  await next;
+  queued();
+  assert.equal(h.run('micStream.getTracks()[0]'), live);
+  assert.equal(live.readyState, 'live');
+  assert.equal(h.run("document.getElementById('micBtn').textContent"), 'Microphone Active');
+  h.page.pagehide();
+  assert.deepEqual(h.events, { closes: 2, disconnects: 2, stops: 3 });
+});
+
+test('an analyser failure after a tone starts releases only microphone resources', async () => {
+  const h = microphone({ failSetup: true });
+  const pending = h.click();
+  h.run('toggleTone()');
+  const context = h.run('audioCtx');
+  h.grant(2);
+  await pending;
+  assert.equal(h.run('audioCtx'), context);
+  assert.equal(h.run('toneActive && !micActive && !micRequest && !micStream && !analyser'), true);
+  assert.deepEqual(h.events, { closes: 0, disconnects: 1, stops: 2 });
+  h.run('toggleTone()');
+  h.page.pagehide();
+  assert.equal(h.events.closes, 1);
+});

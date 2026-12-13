@@ -44,6 +44,40 @@ This directory contains 16 standalone educational simulation HTML files. The pub
 
 The public catalogue in [`pages/simulations.html`](../pages/simulations.html) is the source of truth for presented entries. Preserve the 12-main-plus-three-supplemental exposure unless its owner explicitly approves a change. Most files use Canvas 2D; `human_eye.html` also requires working WebGL. No external graphics-library installation is needed. Some simulations request Google Fonts.
 
+### What changes when the Dopamine Dial resets?
+
+In the [original simulation](dopamine_daniel.html), **Reset to baseline**
+restores four controls and restarts the forager. Two resets need not yield
+the same trajectory. The [regression tests](tests/dopamine_daniel.test.js)
+characterise the current implementation while the
+[model owner considers reset semantics](https://github.com/ActiveInferenceInstitute/aii-org/issues/38).
+The second edition has a separate model.
+
+| State | Immediately after a reset |
+| --- | --- |
+| Dopamine, serotonin, octopamine, tyramine | Controls and readouts return to 47, 20, 36 and 14 model units |
+| Forager and food | Forager back at the nest, trail empty, seed count zero, five food patches sampled anew |
+| Environment and channels | Humidity, channel accumulation, rupture phase and counters retained |
+| Clock and display | Elapsed time, narrative progress and previous scores remain until the simulation advances |
+
+**A controlled comparison.** Hold humidity at 17% and restore serotonin to
+20 units. At the next channel step the model uses a scale of
+`50 / 20 = 2.5`. For the two histories below, the precision is
+`exp(C / 2.5) / 2.5`, where `C` denotes the accumulated value entering
+that step. The water-risk score is `0.83 × 0.12 × precision`.
+Neither the exponential cap nor the score cap binds in this example.
+
+| Retained C | Serotonin precision | Water-risk score |
+| ---: | ---: | ---: |
+| 0.05 | 0.408081 | 0.040645 |
+| 0.20 | 0.433315 | 0.043158 |
+
+These are dimensionless outputs of the teaching model. The test holds
+the random seed fixed between the two histories. Resetting the visible
+controls alone cannot reconstruct the pre-step state. A change to reset
+behaviour should specify which state is retained, when scores refresh
+and how to handle the random food layout.
+
 ## New editions
 
 Each catalogue simulation also has a new edition, listed beside the original on [`pages/simulations.html`](../pages/simulations.html). The original pages remain available alongside the new editions. New editions are single self-contained files with no external requests; each keeps its calculations in a `<script id="model">` block that runs under Node, shows every equation with live values, and lists its sources and what it leaves out.
