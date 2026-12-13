@@ -83,10 +83,11 @@ def read_public_file(
         timeout=budget,
     )
     body, _, status = result.stdout.rpartition(b"\n")
-    if result.returncode == 63:
-        raise ValueError("Response exceeds the committed size")
+    # An HTTP error page can exceed the size of the missing asset.
     if re.fullmatch(rb"[1-5][0-9]{2}", status) and status != b"200":
         raise ValueError(f"HTTP {status.decode('ascii')}")
+    if result.returncode == 63:
+        raise ValueError("Response exceeds the committed size")
     if result.returncode or status != b"200":
         raise ValueError("Could not complete an HTTP 200 response")
     return body

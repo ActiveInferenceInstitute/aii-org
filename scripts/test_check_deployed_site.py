@@ -9,7 +9,7 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
-from check_deployed_site import ANCHORS, PUBLIC_FILES, committed_files, verify
+from check_deployed_site import ANCHORS, PUBLIC_FILES, committed_files, read_public_file, verify
 
 
 class ReadbackTest(unittest.TestCase):
@@ -99,6 +99,23 @@ class ReadbackTest(unittest.TestCase):
         self.assertIn({"path": removed, "reason": "HTTP 404"}, receipt["failures"])
         self.assertIn(
             {"path": ANCHORS[0], "reason": "Bytes differ from the reviewed commit"},
+            receipt["failures"],
+        )
+
+    def test_large_error_page_preserves_http_status(self) -> None:
+        # Some curl builds enforce the size limit before handling --fail.
+        result = subprocess.CompletedProcess([], 63, stdout=b"\n404")
+        with patch("check_deployed_site.subprocess.run", return_value=result):
+            with self.assertRaisesRegex(ValueError, "^HTTP 404$"):
+                read_public_file("http://127.0.0.1", ANCHORS[0], self.commit, 10, 1)
+
+    def test_rejects_oversized_successful_response(self) -> None:
+        path = "simulations/cochlea.html"
+        receipt = self.readback({**self.assets, path: self.assets[path] + b"extra"})
+        self.assertEqual(receipt["status"], "unverified")
+        self.assertNotIn(path, receipt["observed_sha256"])
+        self.assertIn(
+            {"path": path, "reason": "Response exceeds the committed size"},
             receipt["failures"],
         )
 
