@@ -93,7 +93,7 @@ python3 -m http.server 8000   # then preview the changed page
 ```
 
 The local gate uses Bun for the site check and the focused ant colony,
-Apple/Frog, cochlea, FEP Surprise, T-maze and tree quiz regressions. It runs
+Apple/Frog, cochlea, original Dopamine Dial, FEP Surprise, T-maze and tree quiz regressions. It runs
 without package installation. Use the [preview workflow](local-development.md) and the
 simulation-specific checks below for the pages you change.
 
@@ -121,6 +121,26 @@ context until the tone stops or the page closes.
 These checks use no microphone. Record real capture separately under
 [issue 13](https://github.com/ActiveInferenceInstitute/aii-org/issues/13)
 only after the device owner authorises it.
+
+The synthetic cases include a refusal delivered after cancellation and
+page teardown, a queued callback from a second track on an old stream,
+and analyser setup failure while a tone owns the shared context. In each
+case the tests check which stream survives and count the released resources.
+
+For an authorised device trial, record the source commit, browser and
+operating system, permission outcome and visible capture indicator.
+Check permission cancellation, retry, disable and page exit separately.
+Observe whether the tone continues when capture ends and whether the
+browser releases the microphone. Record denied or unavailable checks
+separately. No recording or unique device identifier is needed.
+
+### Reset state in the original Dopamine Dial
+
+Run `node --test simulations/tests/dopamine_daniel.test.js` to compare
+the initialised world with retained channel history in the original
+simulation. The [worked comparison](../../simulations/README.md#what-changes-when-the-dopamine-dial-resets)
+shows why identical control values can yield different scores. The tests
+record observed behaviour while the model owner reviews the policy.
 
 ## GitHub Pages publication
 
