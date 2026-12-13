@@ -344,7 +344,10 @@ function stopMicrophone(){
   micActive=false;
   micSource?.disconnect();
   micSource=null;
-  micStream?.getTracks().forEach(track=>track.stop());
+  micStream?.getTracks().forEach(track=>{
+    track.onended=null;
+    track.stop();
+  });
   micStream=null;
   analyser=null;
   freqData=null;
@@ -368,6 +371,11 @@ async function toggleMic(){
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:true});
     if(request.cancelled)return;
+    const tracks=stream.getTracks();
+    if(!tracks.length||tracks.some(track=>track.readyState==='ended')){
+      btn.textContent='Enable Microphone';
+      return;
+    }
     const ctx=ensureAudioCtx();
     source=ctx.createMediaStreamSource(stream);
     const nextAnalyser=ctx.createAnalyser();
@@ -379,11 +387,15 @@ async function toggleMic(){
     micSource=source;
     analyser=nextAnalyser;
     micActive=true;
+    // Ignore a queued event from a previous stream after a retry.
+    for(const track of tracks)track.onended=()=>{
+      if(micStream===stream)stopMicrophone();
+    };
     btn.textContent='Microphone Active';
     btn.classList.add('active');
   }catch(error){
     if(!request.cancelled){
-      btn.textContent='Mic Denied';
+      btn.textContent=error?.name==='NotAllowedError'?'Mic Denied':'Mic Unavailable';
       console.error(error);
     }
   }finally{
