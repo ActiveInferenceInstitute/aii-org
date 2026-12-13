@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const html = readFileSync(path.join(__dirname, '..', 'cochlea.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-function loadModel() {
+function loadModel(inputs = {}) {
   const element = { getContext: () => ({}), addEventListener() {} };
   const context = vm.createContext({
     document: { getElementById: () => element },
@@ -15,6 +15,7 @@ function loadModel() {
     requestAnimationFrame() {},
     innerWidth: 1366,
     innerHeight: 900,
+    ...inputs,
   });
   vm.runInContext(script, context, { filename: 'cochlea.html' });
   return (expression, inputs) => {
@@ -57,4 +58,159 @@ test('synthetic tones peak at the band nearest their inverse Greenwood coordinat
     `, { frequency });
     assert.equal(peak, band, `tone at ${frequency} Hz`);
   }
+});
+
+// Only synthetic permission promises, tracks and audio nodes enter this VM.
+function microphone({ failSetup = false } = {}) {
+  const buttons = {};
+  const page = {};
+  const requests = [];
+  const events = { closes: 0, disconnects: 0, stops: 0 };
+  const element = () => ({
+    getContext: () => ({}), addEventListener() {},
+    classList: { add() {}, remove() {} },
+  });
+  class AudioContext {
+    close() { events.closes++; return Promise.resolve(); }
+    createMediaStreamSource() {
+      return { connect() {}, disconnect() { events.disconnects++; } };
+    }
+    createAnalyser() {
+      if (failSetup) throw new Error('Synthetic analyser failure');
+      return { frequencyBinCount: 1024 };
+    }
+    createOscillator() {
+      return { frequency: { setValueAtTime() {} }, connect() {}, start() {}, stop() {} };
+    }
+    createGain() { return { gain: { setValueAtTime() {} }, connect() {}, disconnect() {} }; }
+  }
+  const run = loadModel({
+    window: { AudioContext },
+    console: { error() {} },
+    document: { getElementById: id => buttons[id] ??= element() },
+    addEventListener: (type, handler) => { page[type] = handler; },
+    navigator: { mediaDevices: { getUserMedia: () => new Promise((resolve, reject) => {
+      requests.push({ resolve, reject });
+    }) } },
+  });
+  function grant(count = 1, state = 'live') {
+    const tracks = Array.from({ length: count }, () => ({
+      readyState: state, onended: null,
+      stop() { events.stops++; this.readyState = 'ended'; },
+      end() { this.readyState = 'ended'; this.onended?.(); },
+    }));
+    requests.at(-1).resolve({ getTracks: () => tracks });
+    return tracks;
+  }
+  return { run, requests, events, grant, page, click: () => run('toggleMic()') };
+}
+
+test('pending cancellation stops all late tracks without claiming audio', async () => {
+  const h = microphone();
+  const pending = h.click();
+  await h.click();
+  assert.equal(h.requests.length, 1);
+  h.grant(2);
+  await pending;
+  assert.equal(h.run('!micActive && !micRequest && !micStream && !audioCtx'), true);
+  assert.deepEqual(h.events, { closes: 0, disconnects: 0, stops: 2 });
+});
+
+test('mock refusal allows retry, then pagehide cancels pending ownership', async () => {
+  const h = microphone();
+  const denied = h.click();
+  h.requests[0].reject(Object.assign(new Error(), { name: 'NotAllowedError' }));
+  await denied;
+  assert.equal(h.run("document.getElementById('micBtn').textContent"), 'Mic Denied');
+  const pending = h.click();
+  h.page.pagehide();
+  h.grant();
+  await pending;
+  assert.equal(h.run('!micActive && !micRequest && !audioCtx'), true);
+  assert.deepEqual(h.events, { closes: 0, disconnects: 0, stops: 1 });
+});
+
+test('capture setup failure releases the source, stream and context', async () => {
+  const h = microphone({ failSetup: true });
+  const pending = h.click();
+  h.grant();
+  await pending;
+  assert.equal(h.run('!micActive && !micStream && !analyser && !audioCtx'), true);
+  assert.equal(h.run("document.getElementById('micBtn').textContent"), 'Mic Unavailable');
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 1 });
+});
+
+test('disable preserves the shared tone context until page teardown', async () => {
+  const h = microphone();
+  h.run('toggleTone()');
+  const pending = h.click();
+  h.grant();
+  await pending;
+  assert.equal(h.run('micActive && toneActive'), true);
+  await h.click();
+  assert.deepEqual(h.events, { closes: 0, disconnects: 1, stops: 1 });
+  h.page.pagehide();
+  assert.equal(h.run('!micActive && !toneActive && !audioCtx'), true);
+  assert.equal(h.events.closes, 1);
+});
+
+test('page teardown releases active capture exactly once', async () => {
+  const h = microphone();
+  const pending = h.click();
+  h.grant(2);
+  await pending;
+  h.page.pagehide();
+  h.page.pagehide();
+  assert.equal(h.run('!micActive && !micStream && !analyser && !audioCtx'), true);
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+});
+
+test('a disconnected microphone releases the graph and cannot stop a later stream', async () => {
+  const h = microphone();
+  const pending = h.click();
+  const [track] = h.grant(2);
+  await pending;
+  const oldHandler = track.onended;
+  track.end();
+  assert.equal(h.run('!micActive && !micStream && !micSource && !analyser && !audioCtx'), true);
+  assert.equal(track.onended, null);
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+  const retry = h.click();
+  h.grant();
+  await retry;
+  oldHandler();
+  assert.equal(h.run('micActive'), true);
+  h.page.pagehide();
+  assert.deepEqual(h.events, { closes: 2, disconnects: 2, stops: 3 });
+});
+
+test('permission resolving with an already-ended track cannot activate capture', async () => {
+  const h = microphone();
+  const pending = h.click();
+  h.grant(1, 'ended');
+  await pending;
+  assert.equal(h.run('!micActive && !micStream && !micRequest && !audioCtx'), true);
+  assert.equal(h.events.stops, 1);
+});
+
+test('disconnection preserves a separately playing tone', async () => {
+  const h = microphone();
+  h.run('toggleTone()');
+  const pending = h.click();
+  const [track] = h.grant();
+  await pending;
+  track.end();
+  assert.equal(h.run('!micActive && toneActive && !!audioCtx'), true);
+  assert.deepEqual(h.events, { closes: 0, disconnects: 1, stops: 1 });
+  h.page.pagehide();
+  assert.equal(h.events.closes, 1);
+});
+
+test('a stream without tracks cannot claim ownership', async () => {
+  const h = microphone();
+  const pending = h.click();
+  h.grant(0);
+  await pending;
+  assert.equal(h.run('!micActive && !micStream && !micRequest && !audioCtx'), true);
+  assert.equal(h.events.closes, 0);
 });
