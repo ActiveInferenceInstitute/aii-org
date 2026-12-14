@@ -166,7 +166,9 @@ from the repository root. The replay used Node 26.14.0 with V8
 14.6.202.34-node.58 on macOS arm64 at revision
 `f536b8340e11fab79dc4195d709df1df990f4fe7`. It ended with 84 passing
 checks, one failure and eight separately recorded predictions that did
-not hold. The cause of the difference between runs is unresolved.
+not hold. Running section 19 separately under Node 24.22.3 and 26.14.0
+also gave 4 of 15 in each case. The cause of the difference from the
+archived run is unresolved.
 
 ## Retained files outside the catalogue
 
