@@ -57,6 +57,13 @@ well. For a page with a model block, use `simulations/tests/<stem>.test.js`
 and compare against its recorded `.output.txt`. Review differences before
 refreshing the record. A passing model check covers the calculation only.
 
+When a seeded result differs from the archived run, retain both sets of
+counts and the original threshold. Record the Git revision, Node and V8
+versions, platform, seeds and eligibility rule. Check the live counter
+against the test denominator. The [schooling example](README.md#how-often-does-a-split-school-re-form)
+shows how a difference can affect a conclusion. A missed prediction alone
+cannot establish that an effect is negligible.
+
 Follow the [browser checks](../docs/guides/validation.md) on a local server.
 Try the affected filter, keyboard navigation, narrow layouts and reset.
 For media changes, check microphone refusal on the cochlea pages and
