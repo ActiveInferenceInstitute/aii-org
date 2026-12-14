@@ -138,6 +138,38 @@ Compare the [checks](tests/t_maze_fep_v2.test.js) with the
 a particular model prediction. See the [source ledger](tests/references_ledger.md)
 for citations and [contributor guide](AGENTS.md) for runtime and test coverage.
 
+### How often does a split school re-form?
+
+In [A school with no leader](fish_school_v2.html#try), watch which fish
+rejoin after a strike. The live display counts every split. The
+[seeded comparison](tests/fish_school_v2.test.js) in section 19 counts a
+split if at least 25 seconds have elapsed since the strike by the end of
+the run, or if the school has already re-formed. A new strike can end the
+previous encounter sooner. These counts answer different questions.
+
+| Observation | [Recorded run](tests/fish_school_v2.output.txt) | Local replay |
+| --- | ---: | ---: |
+| Autopilot strikes, seeds 31–34 | 20 | 19 |
+| Splits | 18 | 17 |
+| Eligible splits that re-formed | 7 of 14 | 4 of 15 |
+| Catches per strike at sensory precision 1, section 20 | 7 of 33 | 11 of 34 |
+| Catches per strike at sensory precision 0.05, section 20 | 7 of 32 | 7 of 32 |
+
+Both runs missed the original prediction that at least 60% of eligible
+splits would re-form. The authors added a one-third threshold after the
+first run. The replay fell one event short of it. Neither comparison in
+section 20 reached the predicted 1.5-fold increase in catches. The size of
+the effect remains uncertain.
+
+To repeat the comparison, run `node simulations/tests/fish_school_v2.test.js`
+from the repository root. The replay used Node 26.14.0 with V8
+14.6.202.34-node.58 on macOS arm64 at revision
+`f536b8340e11fab79dc4195d709df1df990f4fe7`. It ended with 84 passing
+checks, one failure and eight separately recorded predictions that did
+not hold. Running section 19 separately under Node 24.22.3 and 26.14.0
+also gave 4 of 15 in each case. The cause of the difference from the
+archived run is unresolved.
+
 ## Retained files outside the catalogue
 
 The original `human_eye.html` uses WebGL with a Canvas 2D overlay.
