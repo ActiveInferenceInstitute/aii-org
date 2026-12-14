@@ -1,48 +1,92 @@
-# Interactive Simulations — Active Inference Institute
+# Interactive simulations
 
-This directory contains 16 standalone educational simulation HTML files. The public catalogue presents 12 main entries and three supplemental “More To Explore” entries. One discussion experiment remains unlisted. These are educational illustrations, not empirical validation of the framework.
+Use the [public catalogue](../pages/simulations.html) to filter activities by
+level, format or textbook chapter. To run them from a checkout, serve the
+repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open
+<http://127.0.0.1:8000/pages/simulations.html>. The links below point to
+the source files. Stop the server with Ctrl+C when finished.
+
+## Try two experiments
+
+1. **Update a belief.** In [Apple or frog?](apple_frog_v2.html), start
+   with a strong prior for an apple. Predict how many observations of
+   *It jumps* it will take to favour a frog. Each posterior becomes the
+   next prior. Compare variational free energy with surprise as you adjust
+   the belief.
+2. **Decide whether to look.** In the [T-maze](t_maze_fep_v2.html), keep
+   the two arms equally likely and lower **Cue validity** from 1 to 0.5.
+   A perfect cue resolves one binary uncertainty (about 0.693 nats).
+   At chance it offers no information about the rewarding side. Watch the
+   expected free energy of policies and the first move separately. Several
+   policies can start with the same move.
 
 ## Catalogue
 
-### Beginner
-| File | Name | Key Concepts |
-|------|------|--------------|
-| `Ink.html` | Life Emerges – Living Ink | Free Energy, Self-Organisation, Markov Blanket |
-| `Apple-Frog.html` | Apple or Frog? | Bayesian Inference, Prior Beliefs |
-| `fep_surprise.html` | Surprise Minimisation | Prediction Error, Belief Updating |
-| `school6.html` | Fish Schooling | Collective Agency, Generalised Synchrony |
+The six shelves contain 24 activities. The first link in each row opens
+the edition featured in the catalogue. Where two editions are listed,
+compare their assumptions and reset behaviour before comparing scores.
 
-### Intermediate
-| File | Name | Key Concepts |
-|------|------|--------------|
-| `fep_tutorial.html` | From Beliefs to Action | Generative Model, VFE, EFE |
-| `self_evidencing_tree.html` | The Self-Evidencing Tree | Path selection by attention, irreversible forks |
-| `ant_colony.html` | Active InferAnts | Stigmergy, Niche Construction |
-| `active_inference_network.html` | Active Inference Network | Markov Blankets, Collective Autonomy |
+### Start here
 
-### Advanced
-| File | Name | Key Concepts |
-|------|------|--------------|
-| `t_maze_fep.html` | T-Maze (FEP) | Expected Free Energy, POMDP |
-| `dopamine_daniel.html` | The Dopamine Dial | Neuromodulation, DA:5-HT Ratio |
-| `hierarchical_blankets.html` | Hierarchical Markov Blankets | Nested Systems, Hierarchy |
-| `tree_with_quiz.html` | Tree Morphology Quiz | Precision, Prior Preferences, Hierarchy, Bounded Rationality, Markov Blankets |
+| Activity | Try changing | Earlier edition |
+| --- | --- | --- |
+| [Of woodlice and shade](woodlice.html) | Speed in light and shade | — |
+| [Apple or frog?](apple_frog_v2.html) | Prior odds and repeated observations | [Original](Apple-Frog.html) |
+| [Ink that keeps its form](living_ink_v2.html) | Disturb the pattern and watch it recover | [Original](Ink.html) |
+| [The cube that flips](perception_flips.html) | Evidence for competing interpretations | — |
+| [The thermostat that plans](thermostat.html) | Planning horizon under the same weather | — |
 
-### Supplemental catalogue entries
+### The framework, step by step
 
-| File | Exposure and runtime |
-|------|----------------------|
-| `cochlea.html` | Listed under “More To Explore”; Canvas 2D and optional microphone capture requiring permission |
-| `human_eye.html` | Listed under “More To Explore”; requires WebGL plus a Canvas 2D overlay |
-| `t_maze_crr.html` | Listed under “More To Explore”; standalone CRR T-maze variant |
+| Activity | Question | Earlier edition |
+| --- | --- | --- |
+| [The fish that expects its water](fep_surprise_v2.html) | What makes an observation surprising? | [Original](fep_surprise.html) |
+| [From beliefs to action](fep_tutorial_v2.html) | How do observations and future preferences enter different calculations? | [Original](fep_tutorial.html) |
+| [The T-maze](t_maze_fep_v2.html) | When is a cue worth a detour? | [Original](t_maze_fep.html) |
+| [Learning, habit and reversal](t_maze_learning_v2.html) | What happens when a familiar reward moves? | [CRR version](t_maze_crr.html) |
+| [The dopamine dial](dopamine_dial_v2.html) | How does precision affect the choice of policy? | [Original](dopamine_daniel.html) |
 
-### Unlisted discussion experiment
+### Bodies and senses
 
-| File | Note |
-|------|------|
-| `human_ai_fep(experiment_only_for_discussion_AICACP).html` | Retained for discussion and not linked from the public catalogue; unlisted is not a privacy boundary |
+- [The cochlea listens](cochlea_v2.html) and its [original](cochlea.html)
+  explore hearing. Try the built-in sounds before choosing whether to grant
+  microphone access.
+- [The eye asks questions](human_eye_v2.html) explores which glance would
+  reduce uncertainty.
+- [Why you can’t tickle yourself](tickle.html) explores sensory attenuation
+  for self-generated sensations.
 
-The public catalogue in [`pages/simulations.html`](../pages/simulations.html) is the source of truth for presented entries. Preserve the 12-main-plus-three-supplemental exposure unless its owner explicitly approves a change. Most files use Canvas 2D; `human_eye.html` also requires working WebGL. No external graphics-library installation is needed. Some simulations request Google Fonts.
+### Living systems
+
+| Activity | Compare | Earlier edition |
+| --- | --- | --- |
+| [Hide and seek](hide_and_seek.html) | Private views and shared beliefs | — |
+| [A committee decides](committee.html) | Evidence pooling, voting and selective listening | — |
+| [A murmuration](murmuration.html) | Neighbour distances and flock motion (WebGL 2) | — |
+| [A school with no leader](fish_school_v2.html) | Individual motion and group order | [Original](school6.html) |
+| [A trail is a belief written in the ground](ant_colony_v2.html) | Local decisions and collective trails | [Original](ant_colony.html) |
+| [When to go out](harvester_ants.html) | Foraging activity and water cost | — |
+| [The self-evidencing tree](self_evidencing_tree_v2.html) | Attention and irreversible branching | [Original](self_evidencing_tree.html) |
+| [Predict, then test](tree_quiz_v2.html) | Your predictions and the model’s behaviour | [Original quiz](tree_with_quiz.html) |
+
+### Boundaries and networks
+
+- [Hierarchical Markov blankets](hierarchical_blankets_v2.html) and the
+  [original](hierarchical_blankets.html) explore nested boundaries.
+- [Agents that model one another](active_inference_network_v2.html) and the
+  [original](active_inference_network.html) explore synchrony.
+
+### Research in focus
+
+[Takuya Isomura’s research](isomura_lab/index.html) is a walk-through
+laboratory. Keep the whole directory together when serving it. The 3D
+tour needs WebGL. A reading version is available on the same page.
+
+### The arcade
+
+The [arcade](arcade.html) links three games. Track hidden locations in
+[Forage](arcade_maze.html), anticipate the ball in [Rally](arcade_rally.html)
+or test a longer planning horizon in [Hill](arcade_hill.html).
 
 ### What changes when the Dopamine Dial resets?
 
@@ -78,64 +122,24 @@ controls alone cannot reconstruct the pre-step state. A change to reset
 behaviour should specify which state is retained, when scores refresh
 and how to handle the random food layout.
 
-## New editions
+## Video clips and network access
 
-Each catalogue simulation also has a new edition, listed beside the original on [`pages/simulations.html`](../pages/simulations.html). The original pages remain available alongside the new editions. New editions are single self-contained files with no external requests; each keeps its calculations in a `<script id="model">` block that runs under Node, shows every equation with live values, and lists its sources and what it leaves out.
+Where a lesson offers a video, pressing play loads a YouTube player.
+The [lab cinema](isomura_lab/cinema.js) offers timed links alone when
+opened as a local file or with `window.LAB_NO_EMBED` set. Some original
+pages and the lab also request Google Fonts. Core model checks run locally.
 
-| Original | New edition | Title |
-|----------|-------------|-------|
-| `Ink.html` | `living_ink_v2.html` | Ink that keeps its form |
-| `Apple-Frog.html` | `apple_frog_v2.html` | Apple or frog? Perception as inference |
-| `fep_surprise.html` | `fep_surprise_v2.html` | The fish that expects its water |
-| `school6.html` | `fish_school_v2.html` | A school with no leader |
-| `fep_tutorial.html` | `fep_tutorial_v2.html` | From beliefs to action: the complete loop |
-| `self_evidencing_tree.html` | `self_evidencing_tree_v2.html` | The self-evidencing tree |
-| `ant_colony.html` | `ant_colony_v2.html` | A trail is a belief written in the ground |
-| `active_inference_network.html` | `active_inference_network_v2.html` | Agents that model one another fall into step |
-| `t_maze_fep.html` | `t_maze_fep_v2.html` | The T-maze: looking before choosing |
-| `hierarchical_blankets.html` | `hierarchical_blankets_v2.html` | Hierarchical Markov blankets |
-| `dopamine_daniel.html` | `dopamine_dial_v2.html` | The dopamine dial: confidence in what to do |
-| `tree_with_quiz.html` | `tree_quiz_v2.html` | Predict, then test: the tree quiz |
-| `cochlea.html` | `cochlea_v2.html` | The cochlea listens |
-| `human_eye.html` | `human_eye_v2.html` | The eye asks questions |
-| `t_maze_crr.html` | `t_maze_learning_v2.html` | T-Maze: learning, habit and reversal |
+## Kit and tests
 
-### The arcade
+To check the T-maze calculation independently of the interface, run
+`node simulations/tests/t_maze_fep_v2.test.js` from the repository root.
+Compare the [checks](tests/t_maze_fep_v2.test.js) with the
+[recorded output](tests/t_maze_fep_v2.output.txt). Each threshold describes
+a particular model prediction. See the [source ledger](tests/references_ledger.md)
+for citations and [contributor guide](AGENTS.md) for runtime and test coverage.
 
-| File | Game | Idea |
-|------|------|------|
-| `arcade.html` | Front page | Three original games in classic genres |
-| `arcade_maze.html` | Forage | Beliefs about what cannot be seen; the value of looking |
-| `arcade_rally.html` | Rally | Prediction and precision in a bat-and-ball game |
-| `arcade_hill.html` | Hill | Planning over a horizon |
+## Retained files outside the catalogue
 
-### Kit and tests
-
-- `kit/BRIEF.md` — the rules every new edition follows (content, notation, pedagogy, look, engineering, testing).
-- `kit/shell.template` — the shared page shell and styles.
-- `kit/aif-core.js` — a small library for exact discrete-state active inference, pasted into the discrete pieces.
-- `tests/<name>.test.js` — model checks for each page, with the pass threshold written beside each check; `tests/<name>.output.txt` is the recorded output. Run one with `node simulations/tests/<name>.test.js` from the repository root. Some take several minutes. Checks that failed are kept in the record, and each page says where its model did not do what was expected.
-- `tests/references_ledger.md` — the verification record for every cited work.
-
-New-edition thumbnails are in `assets/v2/`.
-
-### Research in focus
-
-`isomura_lab/` — "Takuya Isomura’s Research", a walk-through laboratory in several files (`index.html`, scripts, and Wikimedia Commons photographs in `img/`, credited inside). It uses a local copy of three.js r128 (MIT) and loads web fonts. It is a teaching aid that the researchers have not reviewed; its opening notice says so. Its visitors’ book is not kept on this site. Its viewing room plays two YouTube recordings of Isomura on its screen, requested only when the visitor presses play. Add `?q=low`, `?q=mid` or `?q=high` to the address to fix the level of lighting detail; otherwise the page lowers it by itself on slow machines.
-
-### New walk-throughs
-
-| File | Title | Idea |
-|------|-------|------|
-| `perception_flips.html` | The cube that flips | Bistable perception: unexplained evidence accumulates until the percept switches |
-| `tickle.html` | Why you can’t tickle yourself | Sensory attenuation: precision turned down for self-made sensations; force matching and the tickle |
-| `harvester_ants.html` | When to go out | Collective regulation of foraging in red harvester ants; evidence accumulation, water and restraint; an active inference reading labelled as interpretation |
-| `woodlice.html` | Of woodlice and shade | Orthokinesis: speed depends on place, density follows 1/v; surprisal, entropy, and a game of protecting the animals by shaping their world |
-| `murmuration.html` | A murmuration, one expectation at a time | Starlings in three dimensions, each reducing prediction error about the distance to its seven nearest neighbours (after Heins et al. 2024); six small scenes build the mathematics from one bird; synthesised starling song |
-| `thermostat.html` | The thermostat that plans | Reacting against planning: a one-step and a multi-step agent on the same seeded weather, scored by minutes outside the comfort band; expected free energy over policies |
-| `hide_and_seek.html` | Hide and seek | Belief sharing among three children who each see three of nine places in a meadow: each broadcasts what it expects and hears the other two, gaze chosen by expected information gain alone, with a replay of the paper's eight-step walk; after Friston et al. 2024, Section 3 |
-| `committee.html` | A committee decides | Belief sharing among five members with private evidence, shown as speech bubbles: one member speaks and the others’ beliefs move; exact pooling, majority vote, and selective listening that splits the room |
-
-### Video clips (AII: EduActive)
-
-Most pages carry a section with id `watch` (`clips` on `apple_frog_v2.html`): short passages from the Institute's recordings, each with a plain statement of the idea, one quoted line, a button that sets the simulation up, and notes on the model. Each cover is drawn on the page; the YouTube frame is created only when the visitor presses play, so nothing external loads with the page. `isomura_lab/` plays its two films on the screen of its viewing room (`cinema.js`): the YouTube frame is laid over the 3D screen and created only on play, with a programme of chapters in the label and a plain timed link for each; opened from a file, or with `window.LAB_NO_EMBED` set, it offers the links alone.
+The original `human_eye.html` uses WebGL with a Canvas 2D overlay.
+`human_ai_fep(experiment_only_for_discussion_AICACP).html` is a discussion
+experiment. Both files remain publicly accessible by path.
