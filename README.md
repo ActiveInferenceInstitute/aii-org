@@ -5,7 +5,26 @@
 
 The **Active Inference Institute** is a volunteer-led **501(c)(3) nonprofit** dedicated to improving the accessibility, rigor, and applicability of the **Free Energy Principle** and **Active Inference** through open-science principles. Founded in 2021 and co-founded by **Daniel Friedman**, the Institute supports a global community of researchers, students, engineers, and enthusiasts across education, research, and tool development.
 
-This repository contains the Institute's public-facing organizational website, built as a static GitHub Pages site with no build step or bundler. The standalone simulations are self-contained HTML files; most load Google Fonts for typography.
+This repository contains the Institute's public website. GitHub Pages serves
+the files directly. Start at the [home page](index.html), browse the
+[simulation catalogue](pages/simulations.html) or consult the
+[research sources](docs/reference/research-sources.md).
+
+### Preview the website locally
+
+From the repository root, run the following command and open
+`http://127.0.0.1:8000/pages/simulations.html` in a browser.
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Try filtering by level and chapter. Where a lesson offers an original version,
+compare it with the current edition. Stop the server with Ctrl+C. Before
+submitting changes, use the [pinned Bun version](.tool-versions) and run
+`bun scripts/check-local.mjs` to check links, sitemap entries and focused
+simulation regressions. See the [validation guide](docs/guides/validation.md)
+for keyboard, mobile and browser checks.
 
 ---
 
@@ -50,7 +69,7 @@ This repository contains the Institute's public-facing organizational website, b
 
 ## Directory Structure & Architecture
 
-This repository uses a modular folder structure to enforce clean boundaries between core site pages and standalone applications.
+This repository uses a modular folder structure to enforce clean boundaries between core site pages and learning applications.
 
 ```
 aii-org/
@@ -62,15 +81,15 @@ aii-org/
 │   ├── vision-mission.html         ← Strategy & Goals
 │   ├── bod.html                    ← Board of Directors
 │   ├── sab.html                    ← Scientific Advisory Board
-│   ├── simulations.html            ← Catalog index of demos
+│   ├── simulations.html            ← Simulation catalogue and filters
 │   ├── research.html               ← Past, current & future projects
 │   ├── education.html              ← Courses, textbook groups, internships
+│   ├── symposium.html              ← Symposium viewer and programmes
 │   └── tools.html                  ← RxInfer.jl & open-source code
-├── simulations/                    ← 16 standalone HTML applications
-│   ├── Ink.html                    ← 100% independent HTML/JS applications
-│   ├── Apple-Frog.html
-│   ├── fep_surprise.html
-│   ├── ...                         ← 12 main + 3 supplemental + 1 unlisted discussion file
+├── simulations/                    ← Lessons, original editions and arcade
+│   ├── isomura_lab/                ← Walk-through with local scripts and images
+│   ├── kit/                        ← Shared model source and shell
+│   └── tests/                      ← Simulation regressions
 ├── assets/                         ← Static payload (images, icons, PDF)
 │   ├── bod/                        ← BOD headshots
 │   └── sab/                        ← SAB headshots
@@ -84,16 +103,25 @@ aii-org/
 ### Technical Notes
 
 - **No build system or bundler.** Pure HTML, CSS, and vanilla JavaScript.
-- **No external dependencies in the core site.** Most standalone simulations load Google Fonts; no package installation is needed to view them.
+- **Core pages** use local CSS and JavaScript. Some simulations request Google Fonts.
 - `site.css` → Design tokens, typography, header/footer styles.
 - `site-components.js` → Injects the header, footer, canvas logos, and desktop/mobile navigation; resolves links from the root and inner pages with `basePath`.
-- All `simulations/` are **standalone webapps** with inline styles and logic and no shared application runtime. Most use Canvas 2D; `human_eye.html` requires WebGL plus a Canvas 2D overlay.
+- Keep the [Isomura lab](simulations/isomura_lab/index.html) with its companion scripts and images when serving a copy.
 
 ---
 
 ## Interactive Simulations
 
-The public catalogue presents 12 main companion demos plus three supplemental “More To Explore” entries: `cochlea.html`, `human_eye.html`, and `t_maze_crr.html`. The directory also retains one unlisted discussion experiment, `human_ai_fep(experiment_only_for_discussion_AICACP).html`; unlisted does not mean private. Each is a self-contained HTML file; most request Google Fonts. These are educational illustrations, not empirical validation of the framework. See [`simulations/README.md`](simulations/README.md) for the inventory and runtime requirements.
+Use the [catalogue](pages/simulations.html) to find lessons by level, format
+or textbook chapter. Start with [Apple or Frog?](simulations/apple_frog_v2.html)
+to explore how prior beliefs affect perception, then try the
+[T-maze](simulations/t_maze_fep_v2.html) for decisions under uncertainty.
+The [arcade](simulations/arcade.html) groups the games. These examples
+illustrate the models. Evaluating a scientific claim requires separate evidence.
+
+The [simulation guide](simulations/README.md) distinguishes current editions,
+originals and files outside the catalogue. A file can be publicly accessible
+even when the catalogue omits it.
 
 ## Documentation
 
