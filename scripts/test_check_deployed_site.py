@@ -9,7 +9,14 @@ from threading import Thread
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
-from check_deployed_site import ANCHORS, PUBLIC_FILES, committed_files, read_public_file, verify
+from check_deployed_site import (
+    ANCHORS,
+    DEFAULT_SCOPE,
+    PUBLIC_FILES,
+    committed_files,
+    read_public_file,
+    verify,
+)
 
 
 class ReadbackTest(unittest.TestCase):
@@ -17,7 +24,10 @@ class ReadbackTest(unittest.TestCase):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.assets = {path: path.encode() for path in PUBLIC_FILES}
+        self.assets = {
+            path: path.encode()
+            for path in (*PUBLIC_FILES, "pages/bod.html", "pages/sab.html")
+        }
         for path, data in self.assets.items():
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -45,7 +55,9 @@ class ReadbackTest(unittest.TestCase):
             ["git", "-C", self.root, "rev-parse", "HEAD"], text=True
         ).strip()
 
-    def readback(self, responses: dict[str, bytes], *, drift: bool = False) -> dict:
+    def readback(
+        self, responses: dict[str, bytes], *, drift: bool = False, scope: str = DEFAULT_SCOPE
+    ) -> dict:
         requests: dict[str, int] = {}
 
         class Handler(BaseHTTPRequestHandler):
@@ -78,6 +90,7 @@ class ReadbackTest(unittest.TestCase):
                         self.commit,
                         10,
                         origin=f"http://127.0.0.1:{server.server_port}",
+                        scope=scope,
                     )
             finally:
                 server.shutdown()
@@ -89,6 +102,26 @@ class ReadbackTest(unittest.TestCase):
         self.assertEqual(receipt["status"], "verified")
         self.assertEqual(receipt["commit"], self.commit)
         self.assertEqual(set(receipt["observed_sha256"]), set(PUBLIC_FILES))
+
+    def test_governance_checks_both_boards_without_simulations(self) -> None:
+        paths = {*ANCHORS, "site.css", "pages/bod.html", "pages/sab.html"}
+        receipt = self.readback({p: self.assets[p] for p in paths}, scope="governance")
+        self.assertEqual(receipt["artifact_scope"], "governance")
+        self.assertEqual(receipt["status"], "verified")
+        self.assertEqual(set(receipt["observed_sha256"]), paths)
+
+    def test_governance_rejects_swapped_and_missing_boards(self) -> None:
+        responses = self.assets.copy()
+        responses["pages/sab.html"] = responses.pop("pages/bod.html")
+        receipt = self.readback(responses, scope="governance")
+        self.assertEqual(receipt["status"], "unverified")
+        self.assertEqual(
+            {entry["path"]: entry["reason"] for entry in receipt["failures"]},
+            {
+                "pages/bod.html": "HTTP 404",
+                "pages/sab.html": "Bytes differ from the reviewed commit",
+            },
+        )
 
     def test_reports_missing_simulation_and_anchor_change(self) -> None:
         responses = self.assets.copy()

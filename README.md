@@ -125,6 +125,9 @@ even when the catalogue omits it.
 
 ## Documentation
 
+For a public update, use the [publishing and versioning guide](docs/guides/publishing.md)
+to identify the source, check the released pages and record a recoverable version.
+
 This repository keeps documentation close to the files it describes:
 
 - [`docs/README.md`](docs/README.md) — index of the cross-cutting documentation: [site architecture](docs/architecture/site-architecture.md), [local development](docs/guides/local-development.md), and [validation](docs/guides/validation.md).
