@@ -14,6 +14,7 @@ Cross-cutting documentation for the organizational website. The index is
 | [`site-architecture.md`](architecture/site-architecture.md) | Layout, shared components, page contract, URL rules |
 | [`local-development.md`](guides/local-development.md) | Local preview and editing workflow |
 | [`validation.md`](guides/validation.md) | The `check-site.mjs` check and the CI job |
+| [`publishing.md`](guides/publishing.md) | P3IF review, version evidence, visitor checks and recovery |
 | [`research-sources.md`](reference/research-sources.md) | Primary-source verification for the research bibliography |
 
 ## Rules

@@ -17,6 +17,8 @@ Start with [`../README.md`](../README.md) for the project overview and
 - **Research or bibliography editor** — read
   [`research-sources.md`](reference/research-sources.md) for the primary-source records and
   editorial decisions behind `pages/research.html`.
+- **Publisher** — use [publishing and versioning](guides/publishing.md) to
+  coordinate changes across sites, verify delivery and recover a previous version.
 - **Maintainer** — read [`validation.md`](guides/validation.md) for the link/fragment
   check and the continuous-integration job.
 
@@ -27,6 +29,7 @@ Start with [`../README.md`](../README.md) for the project overview and
 | [`site-architecture.md`](architecture/site-architecture.md) | Repository layout, shared components, page contract, and URL rules |
 | [`local-development.md`](guides/local-development.md) | Local preview, editing workflow, and adding a page or simulation |
 | [`validation.md`](guides/validation.md) | The `check-site.mjs` link/fragment check and the CI job |
+| [`publishing.md`](guides/publishing.md) | P3IF review, version evidence, visitor checks and recovery |
 | [`research-sources.md`](reference/research-sources.md) | Primary-source verification and editorial decisions for the research bibliography |
 | [`AGENTS.md`](AGENTS.md) | Conventions for maintainers and automated agents editing `docs/` |
 

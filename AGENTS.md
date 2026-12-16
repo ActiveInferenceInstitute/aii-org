@@ -82,6 +82,13 @@ It checks links, assets, HTML fragments and sitemap entries, then runs the focus
 regressions with Bun. See the [validation guide](docs/guides/validation.md)
 for the browser and model checks relevant to your change.
 
+## Publishing and versioning
+
+Follow the [P3IF review](docs/guides/publishing.md) for public updates.
+Check each destination independently and record the released version.
+For board changes, run the [governance readback](docs/guides/validation.md#github-pages-publication)
+after publication and verify both external roster links.
+
 ## Merge gate
 
 Merges are gated by this repository's local checks, run on the exact commit
