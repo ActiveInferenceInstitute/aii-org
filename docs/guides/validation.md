@@ -92,6 +92,11 @@ bun scripts/check-local.mjs
 python3 -m http.server 8000   # then preview the changed page
 ```
 
+The local gate runs the [roster link tests](../../scripts/roster-links.test.js),
+which compare the public page, roster and form addresses in the HTML. They
+run offline. Follow the [publishing guide](publishing.md) to verify the
+destination content and effective dates.
+
 The local gate uses Bun for the site check and the focused ant colony,
 Apple/Frog, cochlea, original Dopamine Dial, FEP Surprise, T-maze and tree quiz regressions. It runs
 without package installation. Use the [preview workflow](local-development.md) and the
@@ -158,6 +163,18 @@ representative simulations against that commit:
 ```bash
 python3 scripts/check_deployed_site.py --commit "$(git rev-parse HEAD)" > /path/to/pages-readback.json
 ```
+
+For a Board or advisor change, use the governance scope on the deployed commit.
+It covers the home page, shared JavaScript and CSS, and both governance pages.
+The default scope remains unchanged. Run both scopes if both areas changed.
+
+```bash
+python3 scripts/check_deployed_site.py --scope governance --commit "$(git rev-parse HEAD)" > ../governance-readback.json
+```
+
+Check `status`, `commit`, `artifact_scope`, `checked_at` and `failures`.
+The receipt covers only the files in `expected`. Verify the external rosters,
+translated pages and public document separately.
 
 The checker uses configured network transport. It compares the selected public
 files by exact bytes and rereads the homepage and shared JavaScript at the end.
