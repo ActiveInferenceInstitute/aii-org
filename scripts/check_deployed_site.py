@@ -13,6 +13,7 @@ from time import monotonic
 
 ORIGIN = "https://activeinference.org"
 ANCHORS = ("index.html", "site-components.js")
+DEFAULT_SCOPE = "site-shell-and-simulations"
 PUBLIC_FILES = (
     *ANCHORS,
     "site.css",
@@ -27,6 +28,10 @@ PUBLIC_FILES = (
     "simulations/t_maze_crr.html",
     "simulations/cochlea.html",
 )
+SCOPES = {
+    DEFAULT_SCOPE: PUBLIC_FILES,
+    "governance": (*ANCHORS, "site.css", "pages/sab.html", "pages/bod.html"),
+}
 
 
 def git(root: Path, *args: str) -> bytes:
@@ -35,13 +40,17 @@ def git(root: Path, *args: str) -> bytes:
     )
 
 
-def committed_files(root: Path, commit: str) -> dict[str, bytes]:
+def committed_files(
+    root: Path, commit: str, scope: str = DEFAULT_SCOPE
+) -> dict[str, bytes]:
+    if scope not in SCOPES:
+        raise ValueError(f"Unknown publication scope {scope}")
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Select an exact 40-character Git commit")
     if git(root, "cat-file", "-t", commit).strip() != b"commit":
         raise ValueError("The selected Git object must be a commit")
     result = {}
-    for path in PUBLIC_FILES:
+    for path in SCOPES[scope]:
         row = git(root, "ls-tree", commit, "--", path)
         if not row.startswith((b"100644 blob ", b"100755 blob ")):
             raise ValueError(
@@ -93,12 +102,19 @@ def read_public_file(
     return body
 
 
-def verify(root: Path, commit: str, timeout: float, *, origin: str = ORIGIN) -> dict:
-    expected = committed_files(root, commit)
+def verify(
+    root: Path,
+    commit: str,
+    timeout: float,
+    *,
+    origin: str = ORIGIN,
+    scope: str = DEFAULT_SCOPE,
+) -> dict:
+    expected = committed_files(root, commit, scope)
     deadline = monotonic() + timeout
     observed = {}
     failures = []
-    for path in (*PUBLIC_FILES, *ANCHORS):
+    for path in (*expected, *ANCHORS):
         remaining = deadline - monotonic()
         if remaining <= 0:
             failures.append(
@@ -123,7 +139,7 @@ def verify(root: Path, commit: str, timeout: float, *, origin: str = ORIGIN) -> 
         "commit": commit,
         "origin": origin,
         "transport": "configured",
-        "artifact_scope": "site-shell-and-simulations",
+        "artifact_scope": scope,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "expected": {
             path: {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
@@ -142,11 +158,19 @@ def main() -> int:
     parser.add_argument(
         "--timeout", type=int, default=90, help="Shared network deadline in seconds"
     )
+    parser.add_argument(
+        "--scope",
+        choices=SCOPES,
+        default=DEFAULT_SCOPE,
+        help="Compare the site shell with representative simulations or both Board pages",
+    )
     args = parser.parse_args()
     if not 1 <= args.timeout <= 180:
         parser.error("--timeout must be between 1 and 180 seconds")
     try:
-        receipt = verify(Path(__file__).resolve().parents[1], args.commit, args.timeout)
+        receipt = verify(
+            Path(__file__).resolve().parents[1], args.commit, args.timeout, scope=args.scope
+        )
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.exit(2, f"Cannot bind the reviewed site: {error}\n")
     print(json.dumps(receipt, indent=2))

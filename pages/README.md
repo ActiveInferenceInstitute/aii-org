@@ -16,6 +16,11 @@ Informational pages that form the core structure of the institute's website. Inc
 | `education.html` | Details on courses, textbook groups, and internships |
 | `tools.html` | Directory of code libraries including RxInfer.jl |
 
+For a [board or advisor transition](../docs/guides/publishing.md#a-board-or-advisor-transition),
+check the roster and application links separately. Keep dated lists on the
+Institute structure pages. Run `bun test scripts/roster-links.test.js` to
+check the destinations in these two page files.
+
 All pages are accessible from the navigation mega-menu injected by `site-components.js`.
 
 Each page includes the shared stylesheet, header/footer mount points, and script, as specified in [`AGENTS.md`](AGENTS.md). The content belongs in `<main id="main-content" tabindex="-1">` for keyboard access through the shared skip link. Local URLs remain relative so both custom-domain and `/aii-org/` previews work.
