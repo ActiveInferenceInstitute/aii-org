@@ -1,0 +1,12 @@
+{
+  "anchors": [
+    "pages/research.html",
+    "CITATION.cff",
+    "scripts/check-local.mjs"
+  ],
+  "mode": "snapshot",
+  "rationale": "The site snapshot has a calendar date. Existing citation history and site deployment settings are independent.",
+  "repository": "ActiveInferenceInstitute/aii-org",
+  "schema": 1,
+  "tag": "v2026.12.16"
+}
