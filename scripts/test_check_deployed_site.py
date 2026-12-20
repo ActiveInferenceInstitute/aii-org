@@ -103,6 +103,22 @@ class ReadbackTest(unittest.TestCase):
         self.assertEqual(receipt["commit"], self.commit)
         self.assertEqual(set(receipt["observed_sha256"]), set(PUBLIC_FILES))
 
+    def test_reviewed_blob_identity_ignores_local_git_replacements(self) -> None:
+        git = ["git", "-C", str(self.root)]
+        path = ANCHORS[0]
+        blob = subprocess.check_output(
+            [*git, "rev-parse", f"{self.commit}:{path}"], text=True
+        ).strip()
+        substitute = subprocess.check_output(
+            [*git, "hash-object", "-w", "--stdin"], input=b"local alternative"
+        ).decode().strip()
+        subprocess.run([*git, "replace", blob, substitute], check=True)
+        self.assertEqual(
+            subprocess.check_output([*git, "cat-file", "blob", blob]),
+            b"local alternative",
+        )
+        self.assertEqual(committed_files(self.root, self.commit)[path], self.assets[path])
+
     def test_governance_checks_both_boards_without_simulations(self) -> None:
         paths = {*ANCHORS, "site.css", "pages/bod.html", "pages/sab.html"}
         receipt = self.readback({p: self.assets[p] for p in paths}, scope="governance")
