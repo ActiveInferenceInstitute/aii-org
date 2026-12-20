@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -36,7 +37,9 @@ SCOPES = {
 
 def git(root: Path, *args: str) -> bytes:
     return subprocess.check_output(
-        ["git", "-C", str(root), *args], stderr=subprocess.PIPE, timeout=15
+        ["git", "--no-replace-objects", "-C", str(root), *args],
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
+        stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=15,
     )
 
 
@@ -49,14 +52,22 @@ def committed_files(
         raise ValueError("Select an exact 40-character Git commit")
     if git(root, "cat-file", "-t", commit).strip() != b"commit":
         raise ValueError("The selected Git object must be a commit")
+    # Bind all selected paths to one tree inventory before reading any payload.
+    inventory = git(root, "ls-tree", "--full-tree", "-z", commit, "--", *SCOPES[scope])
+    blobs = {}
+    for row in inventory.split(b"\0"):
+        if row:
+            metadata, name = row.split(b"\t", 1)
+            mode, kind, blob = metadata.decode("ascii").split()
+            if mode in {"100644", "100755"} and kind == "blob":
+                blobs[name.decode("utf-8")] = blob
     result = {}
     for path in SCOPES[scope]:
-        row = git(root, "ls-tree", commit, "--", path)
-        if not row.startswith((b"100644 blob ", b"100755 blob ")):
+        if path not in blobs:
             raise ValueError(
                 f"The selected commit lacks the tracked static file {path}"
             )
-        result[path] = git(root, "cat-file", "blob", f"{commit}:{path}")
+        result[path] = git(root, "cat-file", "blob", blobs[path])
     return result
 
 

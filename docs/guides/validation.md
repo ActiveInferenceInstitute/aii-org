@@ -176,6 +176,10 @@ Check `status`, `commit`, `artifact_scope`, `checked_at` and `failures`.
 The receipt covers only the files in `expected`. Verify the external rosters,
 translated pages and public document separately.
 
+The verifier reads the original Git objects and ignores local replacement
+refs. The reviewed commit and selected file blobs must already be available
+locally. Missing objects stop verification before requests to the site.
+
 The checker uses configured network transport. It compares the selected public
 files by exact bytes and rereads the homepage and shared JavaScript at the end.
 A missing, stale, changed, or timed-out file produces an unverified receipt
