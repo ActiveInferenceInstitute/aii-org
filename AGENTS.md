@@ -45,6 +45,7 @@ done
 | Core layout | `/` | `index.html` landing page (`index_original.html` is the previous home page) |
 | Shared logic | `/` | `site.css`, `site-components.js` |
 | Site pages | `/pages/` | history, vision-mission, bod, sab, simulations, research, education, tools |
+| Redirects | `/about/`, `/education/`, `/research/` | [Retired addresses](docs/architecture/site-architecture.md#retired-addresses) that forward to current pages |
 | Simulations | `/simulations/` | Standalone HTML: main, supplemental, `_v2` editions, arcade, walk-throughs and one unlisted discussion file; `kit/` and `tests/` hold shared rules and model tests |
 | Base media | `/assets/` | Simulation thumbnails, cover images, site icons, social-preview image, PDF payload |
 | BOD headshots | `/assets/bod/` | Retained as a media archive; the roster page links the canonical registry |

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const tests = [
+  'scripts/redirects.test.js',
   'scripts/roster-links.test.js',
   'simulations/tests/ant_colony.test.js',
   'simulations/tests/apple_frog.test.js',
