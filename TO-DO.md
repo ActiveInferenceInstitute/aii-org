@@ -6,7 +6,6 @@ The completed 2026-11-11 documentation pass and the 2026-11-13 source handoff re
 
 - [ ] **Publication.** Verify deployment of the reviewed `main` revision and compare its public files with the source. [#9](https://github.com/ActiveInferenceInstitute/aii-org/issues/9)
 - [ ] **G24-SIM-C1.** Complete separately authorized real-device microphone capture and teardown. The exact software-only checks covered pending permission, cancellation, late streams, refusal, setup failure, disable, and page teardown. [#13](https://github.com/ActiveInferenceInstitute/aii-org/issues/13) · [#39](https://github.com/ActiveInferenceInstitute/aii-org/pull/39)
-- [ ] **G24-SIM-D1.** Record whether the model author chooses a cold reset or a labelled partial reset, including the intended retained and cleared state. [#38](https://github.com/ActiveInferenceInstitute/aii-org/issues/38)
 
 ## Completed source acceptance
 
