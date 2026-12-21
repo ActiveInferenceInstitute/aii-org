@@ -97,6 +97,11 @@ which compare the public page, roster and form addresses in the HTML. They
 run offline. Follow the [publishing guide](publishing.md) to verify the
 destination content and effective dates.
 
+The [redirect tests](../../scripts/redirects.test.js) check that each
+[retired address](../architecture/site-architecture.md#retired-addresses) has
+matching refresh, canonical and visible links and is absent from the sitemap.
+They do not check that the destination is live.
+
 The local gate uses Bun for the site check and the focused ant colony,
 Apple/Frog, cochlea, original Dopamine Dial, FEP Surprise, T-maze and tree quiz regressions. It runs
 without package installation. Use the [preview workflow](local-development.md) and the
