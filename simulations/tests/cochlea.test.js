@@ -60,16 +60,10 @@ test('synthetic tones peak at the band nearest their inverse Greenwood coordinat
   }
 });
 
-// Only synthetic permission promises, tracks and audio nodes enter this VM.
-function microphone({ failSetup = false } = {}) {
-  const buttons = {};
-  const page = {};
+// Both editions use synthetic permission promises, tracks and audio nodes.
+function syntheticInput({ failSetup = false } = {}) {
   const requests = [];
   const events = { closes: 0, disconnects: 0, stops: 0 };
-  const element = () => ({
-    getContext: () => ({}), addEventListener() {},
-    classList: { add() {}, remove() {} },
-  });
   class AudioContext {
     close() { events.closes++; return Promise.resolve(); }
     createMediaStreamSource() {
@@ -84,15 +78,9 @@ function microphone({ failSetup = false } = {}) {
     }
     createGain() { return { gain: { setValueAtTime() {} }, connect() {}, disconnect() {} }; }
   }
-  const run = loadModel({
-    window: { AudioContext },
-    console: { error() {} },
-    document: { getElementById: id => buttons[id] ??= element() },
-    addEventListener: (type, handler) => { page[type] = handler; },
-    navigator: { mediaDevices: { getUserMedia: () => new Promise((resolve, reject) => {
-      requests.push({ resolve, reject });
-    }) } },
-  });
+  const navigator = { mediaDevices: { getUserMedia: () => new Promise((resolve, reject) => {
+    requests.push({ resolve, reject });
+  }) } };
   function grant(count = 1, state = 'live') {
     const tracks = Array.from({ length: count }, () => ({
       readyState: state, onended: null,
@@ -102,6 +90,23 @@ function microphone({ failSetup = false } = {}) {
     requests.at(-1).resolve({ getTracks: () => tracks });
     return tracks;
   }
+  return { window: { AudioContext }, navigator, requests, events, grant };
+}
+
+function microphone(options) {
+  const { window, navigator, requests, events, grant } = syntheticInput(options);
+  const buttons = {};
+  const page = {};
+  const element = () => ({
+    getContext: () => ({}), addEventListener() {},
+    classList: { add() {}, remove() {} },
+  });
+  const run = loadModel({
+    window, navigator,
+    console: { error() {} },
+    document: { getElementById: id => buttons[id] ??= element() },
+    addEventListener: (type, handler) => { page[type] = handler; },
+  });
   return { run, requests, events, grant, page, click: () => run('toggleMic()') };
 }
 
@@ -265,4 +270,130 @@ test('an analyser failure after a tone starts releases only microphone resources
   h.run('toggleTone()');
   h.page.pagehide();
   assert.equal(h.events.closes, 1);
+});
+
+// The new edition has its own microphone controller inside the view closure.
+// Exercise the actual controller without starting the canvas or sound player.
+function listener(options) {
+  const html = readFileSync(path.join(__dirname, '..', 'cochlea_v2.html'), 'utf8');
+  const controller = html.match(/const mic = \{[\s\S]*?(?=function micRead\()/)?.[0];
+  assert.ok(controller, 'Missing the listening cochlea microphone controller');
+  const exits = html.match(/^addEventListener\('(?:pagehide|beforeunload)'.+$/gm);
+  assert.equal(exits?.length, 2, 'Expected both page exit handlers');
+  const { window, navigator, requests, events, grant } = syntheticInput(options);
+  const button = { setAttribute(name, value) { this[name] = value; } };
+  const message = { classList: { toggle() {} } };
+  const errors = [];
+  const page = {};
+  const S = { spec: { kind: 'tone' }, version: 0 };
+  const script = [controller, ...exits, '({ mic, micStart, micStop })'].join('\n');
+  const api = vm.runInNewContext(script, {
+    window, navigator, document: { hidden: false }, S, running: true,
+    console: { error: error => errors.push(error) },
+    $: id => id === 'mic' ? button : message,
+    addEventListener: (type, handler) => { page[type] = handler; },
+    setKind(kind) { S.spec.kind = kind; },
+    closeAudio() {}, stopSrc() {}, markKind() {}, readouts() {}, kick() {},
+  }, { filename: 'cochlea_v2.html' });
+  return { ...api, S, button, message, errors, requests, events, grant, page };
+}
+
+test('listening cochlea rejects empty, ended and partially ended grants before setup', async () => {
+  for (const count of [0, 1, 2]) {
+    const h = listener();
+    const pending = h.micStart();
+    const tracks = h.grant(count);
+    if (count) tracks.at(-1).readyState = 'ended';
+    await pending;
+    assert.equal(h.mic.state, 'off');
+    assert.equal(h.mic.stream, null);
+    assert.equal(h.S.spec.kind, 'tone');
+    assert.equal(h.button['aria-pressed'], 'false');
+    assert.match(h.message.textContent, /could not be started/);
+    assert.deepEqual(h.events, { closes: 0, disconnects: 0, stops: count });
+    const retry = h.micStart();
+    h.grant();
+    await retry;
+    assert.equal(h.mic.state, 'on');
+    h.micStop();
+    assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: count + 1 });
+  }
+});
+
+test('listening cochlea distinguishes a refusal from a failed analyser on retry', async () => {
+  const h = listener({ failSetup: true });
+  const denied = h.micStart();
+  h.requests[0].reject(Object.assign(new Error(), { name: 'NotAllowedError' }));
+  await denied;
+  assert.match(h.message.textContent, /not allowed/);
+  assert.deepEqual(h.events, { closes: 0, disconnects: 0, stops: 0 });
+  const retry = h.micStart();
+  h.grant(2);
+  await retry;
+  assert.match(h.message.textContent, /could not be started/);
+  assert.equal(h.mic.state, 'off');
+  assert.equal(h.mic.ctx, null);
+  assert.equal(h.mic.node, null);
+  assert.equal(h.mic.stream, null);
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+});
+
+test('listening cochlea ignores a queued end during a retry and after it succeeds', async () => {
+  const h = listener();
+  const first = h.micStart();
+  const [ended, sibling] = h.grant(2);
+  await first;
+  const queued = sibling.onended;
+  ended.end();
+  assert.equal(sibling.onended, null);
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+  const retry = h.micStart();
+  queued();
+  assert.equal(h.mic.state, 'asking');
+  const [live] = h.grant();
+  await retry;
+  queued();
+  assert.equal(h.mic.stream.getTracks()[0], live);
+  assert.equal(live.readyState, 'live');
+  assert.equal(h.button['aria-pressed'], 'true');
+  assert.equal(h.S.spec.kind, 'mic');
+  h.micStop();
+  assert.deepEqual(h.events, { closes: 2, disconnects: 2, stops: 3 });
+});
+
+test('listening cochlea can retry after an interrupted exit and tolerate both exit events', async () => {
+  const h = listener();
+  const pending = h.micStart();
+  h.page.beforeunload();
+  h.grant();
+  await pending;
+  assert.equal(h.mic.state, 'off');
+  assert.deepEqual(h.events, { closes: 0, disconnects: 0, stops: 1 });
+  const retry = h.micStart();
+  h.grant();
+  await retry;
+  assert.equal(h.mic.state, 'on');
+  h.page.beforeunload();
+  assert.equal(h.mic.state, 'off');
+  assert.equal(h.button['aria-pressed'], 'false');
+  assert.equal(h.S.spec.kind, 'tone');
+  h.page.pagehide();
+  assert.deepEqual(h.events, { closes: 1, disconnects: 1, stops: 2 });
+});
+
+test('listening cochlea reports a rejected close without disturbing the next request', async () => {
+  const h = listener();
+  const first = h.micStart();
+  h.grant();
+  await first;
+  const error = new Error('Synthetic context already closed');
+  h.mic.ctx.close = () => Promise.reject(error);
+  h.micStop();
+  const retry = h.micStart();
+  h.grant();
+  await retry;
+  assert.deepEqual(h.errors, [error]);
+  assert.equal(h.mic.state, 'on');
+  h.micStop();
+  assert.deepEqual(h.events, { closes: 1, disconnects: 2, stops: 2 });
 });
