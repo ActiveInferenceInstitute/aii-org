@@ -54,6 +54,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   letter-spacing:.8px;text-transform:uppercase;cursor:pointer;border-radius:2px;
   width:100%;margin-top:3px;transition:all .2s}
 .btn:hover{background:rgba(100,70,40,.1)}
+#toggle-ui{display:none}
+#reset,#toggle-ui{min-height:44px;font-size:11px;color:#462f19;border-color:#967553}
+#reset{scroll-margin-bottom:min(350px,calc(100vh - 54px))}
+#ui :focus-visible,#toggle-ui:focus-visible{outline:2px solid #71421c;outline-offset:2px}
+#reset-help{margin-top:6px;font:13px/1.4 Georgia,serif;color:#503b25}
+#reset-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#status-bar{color:#604729}
 
 /* Brain inset */
 #brain-inset{position:fixed;bottom:34px;right:12px;z-index:14;
@@ -141,10 +148,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 #nar-text em{color:rgba(185,70,18,.82);font-style:italic}
 
 @media(max-width:800px){
-  #ui{width:100vw;height:auto;max-height:50vh;position:fixed;bottom:0;top:auto;
-    border-right:none;border-top:1px solid rgba(120,90,50,.1);
-    transform:translateY(100%);transition:transform .3s ease;z-index:28}
-  #ui.mobile-open{transform:translateY(0)}
+  #toggle-ui{display:block;position:fixed;top:62px;left:20px;width:auto;background:#f5f0e8;z-index:29}
+  #toggle-ui[aria-expanded="false"] + #ui{display:none}
+  #reset{scroll-margin-bottom:min(350px,calc(50vh - 54px))}
+  #ui{width:100vw;height:auto;max-height:50vh;position:fixed;bottom:26px;top:auto;
+    border-right:none;border-top:1px solid rgba(120,90,50,.1);z-index:28}
   #footer{left:0}#explainer.open{width:100vw}
   #brain-inset{width:200px;height:160px;bottom:30px;right:6px}
   #brain-inset.open{height:160px}
@@ -179,11 +187,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
     border-color: rgba(255, 255, 255, 0.4);
     box-shadow: 0 6px 16px rgba(0,0,0,0.2);
   }
+  @media (min-width:801px) {
+    .aii-floating-back { left: 270px; }
+  }
 </style>
 </head><body>
 <a href="../pages/simulations.html" class="aii-floating-back">&#8592; Back to Catalog</a>
 <canvas id="c"></canvas>
 
+<button type="button" class="btn" id="toggle-ui" aria-controls="ui" aria-expanded="false"
+  onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Controls</button>
 <div id="ui">
   <div class="sec">
     <h3>The Dopamine Dial</h3>
@@ -196,25 +209,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   <div class="sec">
     <h3>Biogenic Amines (model units)</h3>
     <div class="sg">
-      <div class="lb"><span class="nt-da">Dopamine</span> <span class="vl nt-da" id="v_da">47</span></div>
+      <div class="lb"><label for="s_da" class="nt-da">Dopamine</label> <span class="vl nt-da" id="v_da">47</span></div>
       <input type="range" id="s_da" min="5" max="120" value="47">
       <div class="en"><span>hesitant</span><span>bold forager</span></div>
       <div class="ds">Policy precision — confidence in what to do</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-5ht">Serotonin</span> <span class="vl nt-5ht" id="v_5ht">20</span></div>
+      <div class="lb"><label for="s_5ht" class="nt-5ht">Serotonin</label> <span class="vl nt-5ht" id="v_5ht">20</span></div>
       <input type="range" id="s_5ht" min="2" max="60" value="20">
       <div class="en"><span>reckless</span><span>cautious</span></div>
       <div class="ds">Prior precision — homeostatic caution</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-oa">Octopamine</span> <span class="vl nt-oa" id="v_oa">36</span></div>
+      <div class="lb"><label for="s_oa" class="nt-oa">Octopamine</label> <span class="vl nt-oa" id="v_oa">36</span></div>
       <input type="range" id="s_oa" min="5" max="80" value="36">
       <div class="en"><span>sluggish</span><span>aroused</span></div>
       <div class="ds">Motor precision — arousal & readiness</div>
     </div>
     <div class="sg">
-      <div class="lb"><span class="nt-ta">Tyramine</span> <span class="vl nt-ta" id="v_ta">14</span></div>
+      <div class="lb"><label for="s_ta" class="nt-ta">Tyramine</label> <span class="vl nt-ta" id="v_ta">14</span></div>
       <input type="range" id="s_ta" min="2" max="40" value="14">
       <div class="en"><span>low gain</span><span>high gain</span></div>
       <div class="ds">Baseline neural gain</div>
@@ -224,13 +237,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   <div class="sec">
     <h3>Environment</h3>
     <div class="sg">
-      <div class="lb">Humidity <span class="vl" id="v_hum" style="color:rgba(60,130,170,.85)">60%</span></div>
+      <div class="lb"><label for="s_hum">Humidity</label> <span class="vl" id="v_hum" style="color:rgba(60,130,170,.85)">60%</span></div>
       <input type="range" id="s_hum" min="5" max="95" value="60">
       <div class="en"><span>arid</span><span>humid</span></div>
     </div>
     <button class="btn" onclick="boostDA()">Boost simulated dopamine (+30)</button>
     <button class="btn" onclick="inhibitDA()">Lower simulated dopamine (−25)</button>
-    <button class="btn" onclick="resetBrain()">Reset to baseline</button>
+    <button type="button" class="btn" id="reset" aria-describedby="reset-help" onclick="resetBrain()">Partial reset</button>
+    <p id="reset-help">Restores the four amines, returns the forager to the nest, clears collected seeds and places new food at random.
+      Keeps humidity, channel history, elapsed time and narration.</p>
+    <span id="reset-status" role="status"></span>
   </div>
 
   <div class="sec">
@@ -249,7 +265,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
     <div class="stat-row"><span class="stat-label">Water risk</span><span class="stat-val" id="st_risk" style="color:rgba(200,60,40,.85)">0.20</span></div>
     <div class="stat-row"><span class="stat-label">Free energy</span><span class="stat-val" id="st_fe" style="color:rgba(50,35,15,.75)">1.00</span></div>
     <div class="stat-row"><span class="stat-label">Decision</span><span class="stat-val" id="st_dec" style="color:rgba(50,140,50,.85)">FORAGE</span></div>
-    <div class="stat-row"><span class="stat-label">Seeds found</span><span class="stat-val" id="st_seeds" style="color:rgba(110,80,35,.7)">0</span></div>
+    <div class="stat-row" style="color:#604729"><span>Seeds found</span><span class="stat-val" id="st_seeds">0</span></div>
   </div>
 </div>
 
@@ -492,13 +508,20 @@ function updateAnt(dt){
 }
 
 // ─── RENDER ENVIRONMENT ─────────────────────────────────
-function renderWorld(t){
+// Reuse the last ground texture on reset. Extra random draws would change the next food layout.
+const groundNoise=[];
+function renderWorld(t,reset=false){
+  let iNoise=0;
+  function noise(){
+    if(!reset)groundNoise[iNoise]=R();
+    return groundNoise[iNoise++]??.5;
+  }
   // Desert ground
   ctx.fillStyle='#e8ddd0';ctx.fillRect(0,0,W,H);
   // Subtle texture
   ctx.fillStyle='rgba(200,180,155,.08)';
   for(let i=0;i<30;i++){const x=((sin(i*13.7)*500+W/2)%W+W)%W,y=((cos(i*17.3)*300+H/2)%H+H)%H;
-    ctx.beginPath();ctx.arc(x,y,15+R()*20,0,TAU);ctx.fill()}
+    ctx.beginPath();ctx.arc(x,y,15+noise()*20,0,TAU);ctx.fill()}
 
   // Humidity haze (top, blue tint)
   const humAlpha=humidity/100*.12;
@@ -507,10 +530,10 @@ function renderWorld(t){
   if(humidity<40){
     ctx.strokeStyle=`rgba(160,130,90,${(.4-humidity/100)*.3})`;ctx.lineWidth=.5;
     for(let i=0;i<15;i++){
-      const cx=UL+50+R()*(W-UL-100),cy=50+R()*(H-100);
+      const cx=UL+50+noise()*(W-UL-100),cy=50+noise()*(H-100);
       ctx.beginPath();ctx.moveTo(cx,cy);
-      ctx.lineTo(cx+R()*30-15,cy+R()*20-10);
-      ctx.lineTo(cx+R()*20-10,cy+R()*30-15);ctx.stroke()}}
+      ctx.lineTo(cx+noise()*30-15,cy+noise()*20-10);
+      ctx.lineTo(cx+noise()*20-10,cy+noise()*30-15);ctx.stroke()}}
 
   // Pheromone trail
   for(const p of ant.trail){
@@ -547,7 +570,7 @@ function renderWorld(t){
   ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.angle);
   const sc=1.8;ctx.scale(sc,sc);
   const legT=a.legPhase;
-  const isActive=decision==='FORAGE';
+  const isActive=!reset&&decision==='FORAGE';
   const dark=isActive?'rgba(55,25,8,.85)':'rgba(80,55,35,.5)';
   const mid=isActive?'rgba(90,40,15,.8)':'rgba(100,70,45,.45)';
 
@@ -585,7 +608,7 @@ function renderWorld(t){
   // State label above ant
   ctx.fillStyle=isActive?'rgba(50,130,50,.55)':'rgba(160,80,40,.45)';
   ctx.font="10px 'JetBrains Mono',monospace";ctx.textAlign='center';
-  const stateText=a.hasFood?'RETURNING':decision==='FORAGE'?'FORAGING':'STAYING HOME';
+  const stateText=reset?'IDLE':a.hasFood?'RETURNING':isActive?'FORAGING':'STAYING HOME';
   ctx.fillText(stateText,a.x,a.y-22);
 
   // Humidity label
@@ -709,10 +732,17 @@ function boostDA(){nt.da=min(120,nt.da+30);document.getElementById('s_da').value
   advanceNarrative("The simulation added up to 30 dopamine units. Watch how the current channel states affect the model’s foraging decision.")}
 function inhibitDA(){nt.da=max(5,nt.da-25);document.getElementById('s_da').value=nt.da;document.getElementById('v_da').textContent=nt.da;
   advanceNarrative("The simulated dopamine level fell by up to 25 units. Watch the model’s precision and decision readouts.")}
+let refreshAfterReset=false;
 function resetBrain(){nt={...BASE};
   ['s_da','s_5ht','s_oa','s_ta'].forEach((id,i)=>{const ks=['da','ht','oa','ta'];
     document.getElementById(id).value=nt[ks[i]];document.getElementById(['v_da','v_5ht','v_oa','v_ta'][i]).textContent=nt[ks[i]]});
-  initWorld()}
+  initWorld();
+  drawScene(true);
+  updateStats();
+  // Show the next decision as soon as the simulation takes its next normal step.
+  refreshAfterReset=true;
+  document.getElementById('reset-status').textContent='Partial reset complete. The forager returned to the nest with zero seeds.';
+}
 
 // ─── EXPLAINER / BRAIN TOGGLE ────────────────────────────
 function toggleExplainer(){document.getElementById('explainer').classList.toggle('open')}
@@ -745,12 +775,15 @@ function advanceNarrative(custom){
 
 // ─── STATS ───────────────────────────────────────────────
 function updateStats(){
-  document.getElementById('st_ratio').textContent=(nt.da/max(1,nt.ht)).toFixed(2);
+  const ratio=(nt.da/max(1,nt.ht)).toFixed(2);
+  document.getElementById('st_ratio').textContent=ratio;
   document.getElementById('st_risk').textContent=waterRisk.toFixed(2);
   document.getElementById('st_fe').textContent=freeE.toFixed(2);
   document.getElementById('st_dec').textContent=decision;
   document.getElementById('st_dec').style.color=decision==='FORAGE'?'rgba(50,140,50,.85)':'rgba(180,70,40,.85)';
   document.getElementById('st_seeds').textContent=seeds;
+  document.getElementById('status-bar').textContent=
+    `DA:${nt.da} 5-HT:${nt.ht} OA:${nt.oa} TA:${nt.ta} · DA:5-HT=${ratio} · ${decision} · Seeds:${seeds}`;
   for(const[k,c]of Object.entries(ch)){
     const id=k==='ht'?'5ht':k;const v=min(10,c.prec);
     if(document.getElementById('p_'+id)){
@@ -759,6 +792,10 @@ function updateStats(){
 }
 
 // ─── MAIN LOOP ───────────────────────────────────────────
+function drawScene(reset=false){
+  renderWorld(t,reset);
+  if(document.getElementById('brain-inset').classList.contains('open'))renderBrain(t);
+}
 let lastTime=0,statT=0,narAutoT=0;
 function frame(now){
   const dt=min(.05,(now-lastTime)/1000);lastTime=now;t+=dt;
@@ -771,12 +808,12 @@ function frame(now){
   ch.ta.step(.4+sin(t*.3)*.08,dt);
 
   updateAnt(dt);
-  renderWorld(t);
-  if(document.getElementById('brain-inset').classList.contains('open'))renderBrain(t);
+  drawScene();
 
-  statT+=dt;if(statT>.25){statT=0;updateStats();
-    document.getElementById('status-bar').textContent=
-      `DA:${nt.da} 5-HT:${nt.ht} OA:${nt.oa} TA:${nt.ta} · DA:5-HT=${(nt.da/max(1,nt.ht)).toFixed(2)} · ${decision} · Seeds:${seeds}`}
+  statT+=dt;
+  const statsDue=statT>.25;
+  if(statsDue)statT=0;
+  if(statsDue||refreshAfterReset){updateStats();refreshAfterReset=false}
 
   narAutoT+=dt;
   if(narVisible){narTimer+=dt;if(narTimer>10){narrativeEl.classList.remove('visible');narVisible=false}}
