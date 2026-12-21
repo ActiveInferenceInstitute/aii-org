@@ -139,6 +139,22 @@ Observe whether the tone continues when capture ends and whether the
 browser releases the microphone. Record denied or unavailable checks
 separately. No recording or unique device identifier is needed.
 
+### Microphone lifetime in the new cochlea
+
+The same [synthetic tests](../../simulations/tests/cochlea.test.js) exercise
+the separate controller in [The cochlea listens](../../simulations/cochlea_v2.html).
+If a stream is empty or contains an ended track, the controller should
+stop all its tracks without opening an audio context. A delayed disconnect
+from a previous stream must leave a retry intact, even after it goes live.
+Check permission refusal separately from an analyser setup failure.
+If closing a context fails, the page should report the error in the
+console and keep any new request intact.
+
+When testing navigation, check the microphone button after a cancelled
+exit as well as a completed one. The first exit event must clear the
+listening indicator and allow another request. A subsequent `pagehide`
+must leave the released tracks and context alone.
+
 ### Reset state in the original Dopamine Dial
 
 Run `node --test simulations/tests/dopamine_daniel.test.js` to compare
