@@ -157,11 +157,18 @@ must leave the released tracks and context alone.
 
 ### Reset state in the original Dopamine Dial
 
-Run `node --test simulations/tests/dopamine_daniel.test.js` to compare
-the initialised world with retained channel history in the original
-simulation. The [worked comparison](../../simulations/README.md#what-changes-when-the-dopamine-dial-resets)
-shows why identical control values can yield different scores. The tests
-record observed behaviour while the model owner reviews the policy.
+Run `node --test simulations/tests/dopamine_daniel.test.js` to check the
+[partial reset](../../simulations/README.md#what-changes-when-the-dopamine-dial-resets),
+including repeated activations, random food placement, retained channel
+history and the timing of the next score update.
+
+Follow **Open the original** from the catalogue. At a narrow width, open
+**Controls**. Tab to **Partial reset** and check that its description
+explains what carries over. Change the humidity and let the forager collect
+seeds. Use Enter and then Space. Check that focus stays on the button, the
+forager returns to the nest, both seed counts show zero immediately and
+humidity stays at the chosen value. The next frame should display the new
+scores without restarting the regular refresh timer.
 
 ## GitHub Pages publication
 
