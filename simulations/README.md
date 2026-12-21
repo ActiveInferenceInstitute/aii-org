@@ -92,19 +92,28 @@ or test a longer planning horizon in [Hill](arcade_hill.html).
 
 ### What changes when the Dopamine Dial resets?
 
-In the [original simulation](dopamine_daniel.html), **Reset to baseline**
-restores four controls and restarts the forager. Two resets need not yield
-the same trajectory. The [regression tests](tests/dopamine_daniel.test.js)
-characterise the current implementation while the
-[model owner considers reset semantics](https://github.com/ActiveInferenceInstitute/aii-org/issues/38).
-The second edition has a separate model.
+In the [original simulation](dopamine_daniel.html), choose **Partial reset**
+to send the forager back to the nest while the simulation clock keeps
+running. On a narrow screen, open **Controls** first. The second edition
+has a separate model.
 
 | State | Immediately after a reset |
 | --- | --- |
 | Dopamine, serotonin, octopamine, tyramine | Controls and readouts return to 47, 20, 36 and 14 model units |
-| Forager and food | Forager back at the nest, trail empty, seed count zero, five food patches sampled anew |
-| Environment and channels | Humidity, channel accumulation, rupture phase and counters retained |
-| Clock and display | Elapsed time, narrative progress and previous scores remain until the simulation advances |
+| Forager and food | The forager is idle at the nest with no target, food or trail. Collected seeds return to zero. Each reset samples five new food patches from the continuing random sequence. |
+| Environment and channels | Humidity, accumulated evidence, precision, rupture phases, counters and channel timers carry over. |
+| Time and narration | Elapsed time, the display timer, the current narration and its progress carry over. |
+| Display | The scene and open brain inset refresh immediately. The statistics panel and footer both show zero seeds and a dopamine-to-serotonin ratio of 2.35. |
+
+The reset keeps the last computed water risk, free energy and decision.
+The next animation frame advances the channels and displays the new scores
+immediately. The regular refresh still occurs when its timer exceeds
+0.25 seconds. Resetting twice need not give the same layout or later scores.
+
+On 21 December 2026 the project owner chose this partial reset and immediate
+refresh for [issue 38](https://github.com/ActiveInferenceInstitute/aii-org/issues/38),
+preserving the model behaviour at [revision 1936d45d](https://github.com/ActiveInferenceInstitute/aii-org/blob/1936d45df6ef4aa8e07eb209416ee28f41f65d5c/simulations/dopamine_daniel.html#L712-L715).
+The [regression tests](tests/dopamine_daniel.test.js) check these boundaries.
 
 **A controlled comparison.** Hold humidity at 17% and restore serotonin to
 20 units. At the next channel step the model uses a scale of
@@ -120,9 +129,7 @@ Neither the exponential cap nor the score cap binds in this example.
 
 These are dimensionless outputs of the teaching model. The test holds
 the random seed fixed between the two histories. Resetting the visible
-controls alone cannot reconstruct the pre-step state. A change to reset
-behaviour should specify which state is retained, when scores refresh
-and how to handle the random food layout.
+controls alone cannot reconstruct the pre-step state.
 
 ## Video clips and network access
 
