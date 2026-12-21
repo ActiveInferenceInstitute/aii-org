@@ -50,7 +50,9 @@ compare their assumptions and reset behaviour before comparing scores.
 
 - [The cochlea listens](cochlea_v2.html) and its [original](cochlea.html)
   explore hearing. Try the built-in sounds before choosing whether to grant
-  microphone access.
+  microphone access. In the new edition, select **Stop microphone** or
+  choose a built-in sound to stop listening. If the input disconnects,
+  select **Use my microphone** to try again.
 - [The eye asks questions](human_eye_v2.html) explores which glance would
   reduce uncertainty.
 - [Why you can’t tickle yourself](tickle.html) explores sensory attenuation

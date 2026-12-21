@@ -1615,17 +1615,28 @@ function syncSound() {
     audio.gain.gain.cancelScheduledValues(a.currentTime); audio.gain.gain.setValueAtTime(0, a.currentTime); audio.gain.gain.linearRampToValueAtTime(1, a.currentTime + 0.02);
     if (k === 'chirp') S.tStim = 0; s.start(); audio.src = s; }, 60);
 }
-function closeAudio() { clearTimeout(audio.timer); stopSrc(); if (audio.ctx) { try { audio.ctx.close(); } catch (e) {} audio.ctx = null; audio.gain = null; } }
+function closeAudio() { clearTimeout(audio.timer); stopSrc(); if (audio.ctx) { void closeContext(audio.ctx); audio.ctx = null; audio.gain = null; } }
 
 /* ───────── microphone: asked for only on the button; one owner; always torn down ───────── */
 const mic = { state: 'off', token: 0, stream: null, ctx: null, node: null, an: null, bins: null };
+async function closeContext(ctx) {
+  try { await ctx.close(); } catch (error) { console.error(error); }
+}
 function micUI(msg) { const b = $('mic'), on = mic.state === 'on'; b.textContent = on ? 'Stop microphone' : mic.state === 'asking' ? 'Waiting for permission…' : 'Use my microphone'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
   const m = $('micmsg'); m.textContent = msg != null ? msg : on ? 'Listening. The sound is analysed inside this page and is not stored or sent anywhere. Levels are not calibrated.' : ''; m.classList.toggle('on', on); }
-function micTeardown() { if (mic.stream) for (const t of mic.stream.getTracks()) { t.onended = null; try { t.stop(); } catch (e) {} }
-  if (mic.node) { try { mic.node.disconnect(); } catch (e) {} } if (mic.ctx) { try { mic.ctx.close(); } catch (e) {} }
-  mic.stream = mic.ctx = mic.node = mic.an = mic.bins = null; }
+function micTeardown() {
+  if (mic.stream) for (const t of mic.stream.getTracks()) { t.onended = null; try { t.stop(); } catch (e) {} }
+  if (mic.node) { try { mic.node.disconnect(); } catch (e) {} }
+  if (mic.ctx) void closeContext(mic.ctx);
+  mic.stream = mic.ctx = mic.node = mic.an = mic.bins = null;
+}
 function micStop(msg) { mic.token++; micTeardown(); const was = mic.state; mic.state = 'off'; S.micList = [];
   if (S.spec.kind === 'mic') setKind('tone'); micUI(msg != null ? msg : was === 'on' ? 'Microphone stopped.' : ''); }
+function closePageAudio() {
+  // Navigation can be cancelled after beforeunload. Leave the control ready to retry.
+  if (mic.state !== 'off') micStop('');
+  closeAudio();
+}
 async function micStart() {
   if (mic.state !== 'off') return;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -1635,9 +1646,22 @@ async function micStart() {
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (err) { if (my === mic.token) { mic.state = 'off'; micUI(err && (err.name === 'NotAllowedError' || err.name === 'SecurityError') ? 'The microphone was not allowed. Nothing was recorded. Everything else on the page works without it.' : 'No microphone could be opened. Everything else on the page works without it.'); } return; }
   if (my !== mic.token || document.hidden) { for (const t of stream.getTracks()) t.stop(); if (my === mic.token) { mic.state = 'off'; micUI(''); } return; }
-  try { mic.stream = stream; mic.ctx = new AC(); mic.node = mic.ctx.createMediaStreamSource(stream); mic.an = mic.ctx.createAnalyser(); mic.an.fftSize = 4096; mic.an.smoothingTimeConstant = 0.6; mic.node.connect(mic.an);
-    mic.bins = new Float32Array(mic.an.frequencyBinCount); for (const t of stream.getTracks()) t.onended = () => micStop('The microphone was disconnected.'); }
-  catch (err) { micTeardown(); mic.state = 'off'; micUI('The microphone could not be started. Everything else on the page works without it.'); return; }
+  const failed = 'The microphone could not be started. Everything else on the page works without it.';
+  mic.stream = stream;
+  const tracks = stream.getTracks();
+  if (!tracks.length || tracks.some(t => t.readyState !== 'live')) return micStop(failed);
+  try {
+    mic.ctx = new AC();
+    mic.node = mic.ctx.createMediaStreamSource(stream);
+    mic.an = mic.ctx.createAnalyser();
+    mic.an.fftSize = 4096; mic.an.smoothingTimeConstant = 0.6;
+    mic.node.connect(mic.an);
+    mic.bins = new Float32Array(mic.an.frequencyBinCount);
+    for (const t of tracks) t.onended = () => {
+      // A queued event from a previous stream must leave a retry alone.
+      if (my === mic.token) micStop('The microphone was disconnected.');
+    };
+  } catch (err) { micStop(failed); return; }
   mic.state = 'on'; stopSrc(); S.spec.kind = 'mic'; S.tStim = 0; S.version++; markKind(); micUI(); if (!running) setRunning(true); readouts(); kick();
 }
 /* analyser spectrum → the same kind of component list every other sound uses (0 dB full scale shown as 100 dB; not calibrated) */
@@ -1695,8 +1719,8 @@ for (const b of document.querySelectorAll('[data-try]')) b.addEventListener('cli
 
 /* ───────── life cycle ───────── */
 document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (!visible) { stopSrc(); if (mic.state !== 'off') micStop('The microphone was stopped because the page was hidden.'); if (audio.ctx && audio.ctx.state === 'running') audio.ctx.suspend(); } else { if (soundOn) syncSound(); kick(); } });
-addEventListener('pagehide', () => { if (mic.state !== 'off') micStop(''); closeAudio(); });
-addEventListener('beforeunload', () => { mic.token++; micTeardown(); closeAudio(); });
+addEventListener('pagehide', closePageAudio);
+addEventListener('beforeunload', closePageAudio);
 if ('IntersectionObserver' in window) { new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold: 0.02 }).observe(stage);
   new IntersectionObserver(es => { chartsOn = es[0].isIntersecting; if (chartsOn) redraw(); }, { threshold: 0.01 }).observe(cc); }
 let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = Math.round(stage.clientWidth), w2 = Math.round(cc.parentNode.clientWidth); if (w !== W || w2 !== Wc) { layout(); readouts(false); redraw(); } }, 120); });
