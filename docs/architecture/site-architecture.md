@@ -14,7 +14,7 @@ aii-org/
 ├── site.css            ← Shared design tokens and layout
 ├── site-components.js  ← Shared header, footer, and navigation injection
 ├── pages/              ← Core informational pages (8)
-├── about/, education/, research/ ← Redirects from retired addresses
+├── about/, education/, home/, research/ ← Redirects from retired addresses
 ├── simulations/        ← 16 standalone demos: 12 main + 3 supplemental + 1 unlisted
 ├── assets/             ← Images, icons, and a reference PDF
 │   ├── bod/            ← Board of Directors headshots (media archive)
@@ -69,7 +69,7 @@ way.
 
 GitHub Pages has no server-side redirect rules. Retired addresses that are still
 linked from archived newsletters and other repositories have a small
-`<old-path>/index.html` under `about/`, `education/` or `research/`. Each one
+`<old-path>/index.html` under `about/`, `education/`, `home/` or `research/`. Each one
 holds a meta refresh, a `noindex` tag, and a canonical and visible link to the
 current page. These files are not core pages: they skip the page contract and
 stay out of the navigation and the sitemap.
