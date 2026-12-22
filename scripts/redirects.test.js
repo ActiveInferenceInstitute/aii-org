@@ -3,12 +3,14 @@ import { expect, test } from 'bun:test';
 // Retired addresses that archived newsletters and other repositories still link to.
 const institute = 'https://activeinference.institute/';
 const redirects = {
+  'home': institute,
   'education/internship': `${institute}programs/internship/`,
   'education/volunteer': `${institute}volunteer/`,
   'education/Physics-Fields-2023': `${institute}projects/physics-course/`,
   'about/scientific-advisory-board': `${institute}structure/scientific-advisory-board/`,
   'about/board-of-directors': `${institute}structure/board-of-directors/`,
   'research': `${institute}learning/`,
+  'research/resources': `${institute}resources/`,
   'research/active-blockference': `${institute}projects/active-blockference/`,
   'research/journal': 'https://activeinferenceinstitute.github.io/ActiveInferenceJournal/',
 };
