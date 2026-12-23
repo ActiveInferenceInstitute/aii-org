@@ -13,7 +13,8 @@ Then open `http://localhost:8000/`. Navigation, asset paths, and the
 Stop the server after testing. Check the changed page at desktop and mobile
 widths, exercise its navigation with a keyboard, and inspect the browser
 console for errors. When you change relative paths, also preview under an
-`/aii-org/` mount, because that is the deployed project path (see
+`/aii-org/` mount: the custom domain serves the root and the GitHub Pages
+project URL is the `/aii-org/` preview (see
 [`site-architecture.md`](../architecture/site-architecture.md)).
 
 ## Editing workflow

@@ -13,14 +13,15 @@ aii-org/
 ├── index.html          ← Home page (entry point)
 ├── site.css            ← Shared design tokens and layout
 ├── site-components.js  ← Shared header, footer, and navigation injection
-├── pages/              ← Core informational pages (8)
+├── pages/              ← Core informational pages (9)
 ├── about/, education/, home/, research/ ← Redirects from retired addresses
-├── simulations/        ← 16 standalone demos: 12 main + 3 supplemental + 1 unlisted
+├── simulations/        ← 43 standalone demos, 24 of them presented by the catalogue
 ├── assets/             ← Images, icons, and a reference PDF
 │   ├── bod/            ← Board of Directors headshots (media archive)
 │   └── sab/            ← Scientific Advisory Board headshots (media archive)
 ├── docs/               ← This documentation tree
-├── scripts/            ← `check-site.mjs`, the link/fragment check
+├── scripts/            ← `check-site.mjs` (links), `build-sitemap.mjs`, `check-local.mjs`,
+│                          `check_deployed_site.py`, `fetch_release_assets.sh` and their tests
 └── .github/            ← CI workflow and Dependabot configuration
 ```
 
@@ -60,10 +61,10 @@ A core page under `pages/` must include, as specified in
 
 ## URL rules
 
-The site is deployed under the `/aii-org/` project path on GitHub Pages. Use
-relative URLs (`../`, or the shared `basePath`) and never leading-root paths, so
-that both the custom-domain deployment and a `/aii-org/` preview resolve the same
-way.
+The site is served at the custom-domain root (`CNAME` is `activeinference.org`);
+the GitHub Pages project URL (`https://activeinferenceinstitute.github.io/aii-org/`)
+previews it under `/aii-org/`. Use relative URLs (`../`, or the shared `basePath`)
+and never leading-root paths, so both mounts resolve the same way.
 
 ## Retired addresses
 
