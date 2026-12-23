@@ -54,7 +54,7 @@ done
 
 ## Editing Notes
 
-- **URL Paths:** Because GitHub Pages maps to `/aii-org/`, avoid leading slashes (`/`) in URLs. Use the relative `basePath` or `../` structure.
+- **URL Paths:** The custom domain (`CNAME`) serves the site at the root, and `https://activeinferenceinstitute.github.io/aii-org/` previews it under `/aii-org/`. Avoid leading slashes (`/`) so both mount points resolve; use the relative `basePath` or `../` structure.
 - **New simulation** — Check the [directory conventions](simulations/AGENTS.md).
   For a public entry update its catalogue links, filter metadata and inventory.
   Run `bun scripts/build-sitemap.mjs --check`. If the set of public addresses

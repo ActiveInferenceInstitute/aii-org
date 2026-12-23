@@ -94,7 +94,7 @@ aii-org/
 │   ├── bod/                        ← BOD headshots
 │   └── sab/                        ← SAB headshots
 ├── docs/                           ← Cross-cutting documentation index
-├── scripts/                        ← check-site.mjs link/fragment check
+├── scripts/                        ← link, sitemap, gate and release-asset scripts
 ├── .github/                        ← CI workflow and Dependabot configuration
 ├── README.md                       ← This file
 └── AGENTS.md                       ← Agentic context & conventions

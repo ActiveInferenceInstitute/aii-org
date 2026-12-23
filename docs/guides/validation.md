@@ -102,10 +102,13 @@ The [redirect tests](../../scripts/redirects.test.js) check that each
 matching refresh, canonical and visible links and is absent from the sitemap.
 They do not check that the destination is live.
 
-The local gate uses Bun for the site check and the focused ant colony,
-Apple/Frog, cochlea, original Dopamine Dial, FEP Surprise, T-maze and tree quiz regressions. It runs
-without package installation. Use the [preview workflow](local-development.md) and the
-simulation-specific checks below for the pages you change.
+The local gate uses Bun for the site check and for every regression file in
+`simulations/tests/`, each in its own process, plus the redirect and roster
+link tests. It needs no package installation for the model checks; the files
+that drive a browser through Playwright are reported as skipped when that
+package is not available, with the missing package named. Use the
+[preview workflow](local-development.md) and the simulation-specific checks
+below for the pages you change.
 
 ## Simulation model checks
 
