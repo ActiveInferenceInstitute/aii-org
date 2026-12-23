@@ -351,7 +351,7 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
       <li><div><b>Inspect one fish.</b> A fish divides the water around it into four sectors. In each it senses the mean distance to its nearest neighbours, holds a belief about that distance, and compares both with the distance η it expects. Predict which fish carry the largest errors: those in the middle or those at the edge. Pick several and compare. Then move the preferred distance η and watch the measured spacing follow.<br><button class="btn" data-step="2">Show me one fish</button></div></li>
       <li><div><b>Take away its trust in its senses.</b> Sensory precision is the weight a fish gives to what it sees of its neighbours. Predict what the school does when that weight is zero. The fish still swim, but those prediction errors no longer move them, and polarisation and spacing drift to the values for fish that ignore each other.<br><button class="btn" data-step="3">Set precision to zero</button></div></li>
       <li><div><b>Switch action off.</b> Now the fish still sense and still update their beliefs, but cannot turn or change speed in response. Predict whether believing alone can hold a school together. Watch the free energy per fish: it has only one of its two ways down.<br><button class="btn" data-step="4">Action off</button></div></li>
-      <li><div><b>Watch a strike.</b> A predator is one more thing a fish expects to be far away, and a thing that looms is one more prediction error. The predator circles, turns in and lunges at about eight times the fish's cruising speed. Predict what the nearest fish will do, what the far ones will do, and what the trace of free energy will do. A manoeuvre is named on the water only when its measurement is met. In the original seeded run of 20 strikes by the autopilot, flash expansion was named in 19, a split in 18, a fountain in 6 and a vacuole in 3. Free energy per fish peaked at a median of 4.9 times its value in the second before, and the fastest fish reached a median of 8.6 body lengths a second. In that run, 7 of 14 eligible splits re-formed, with a median wait of 11 seconds among those seven. A replay counted 4 of 15. The live display includes every split, even one near the end of a run.<br><button class="btn" data-step="5">Watch a strike</button></div></li>
+      <li><div><b>Watch a strike.</b> A predator is one more thing a fish expects to be far away, and a thing that looms is one more prediction error. The predator circles, turns in and lunges at about eight times the fish's cruising speed. Predict what the nearest fish will do, what the far ones will do, and what the trace of free energy will do. A manoeuvre is named on the water only when its measurement is met. In a seeded run of 53 strikes by the autopilot (ten seeds), flash expansion was named in 50, a split in 42, a fountain in 18 and a vacuole in 10. Free energy per fish peaked at a median of 4.8 times its value in the second before, and the fastest fish reached a median of 8.5 body lengths a second. In that run, 22 of 35 eligible splits re-formed, with a median wait of 12 seconds. The live display includes every split, even one near the end of a run.<br><button class="btn" data-step="5">Watch a strike</button></div></li>
       <li><div><b>Hunt, and bet first.</b> Now you are the predator. Before you start, make two bets. How many of ten strikes will catch a fish? And will it be easier once the fish stop attending to each other? Strike ten times and note the count. Then turn sensory precision down, restock, and strike ten more. We bet that a strike on fish that hardly attend to each other (precision 0.05) would catch at least one and a half times as often. The original run missed that prediction. The autopilot caught a fish in 7 of 33 strikes on the coordinated school and in 7 of 32 with precision turned down. Each fish can still sense the predator directly. These counts leave open how much its neighbours help it escape.<br><button class="btn" data-step="6">Hunt the school</button> <button class="btn" data-step="7">Turn precision down and hunt</button></div></li>
     </ol>
     </ol>
@@ -546,8 +546,56 @@ kbd{font:500 12px/1 var(--mono);border:1px solid var(--line);padding:2px 5px;bac
 const SCHOOL = (function () {
   'use strict';
   const TAU = 2 * Math.PI;
-  /* seeded generator: identical to AIF.rng in kit/aif-core.js */
-  const rng = seed => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  /* ── portable numerics ──────────────────────────────────────────────────────
+     Math.sin/cos/atan/atan2/hypot may differ by an ulp between engines (V8 and
+     JavaScriptCore do), and one ulp in a chaotic school flips discrete outcomes.
+     These carry the fdlibm kernels and use only IEEE-754 +, −, ×, ÷ and
+     Math.sqrt (correctly rounded in every engine), so the bits agree everywhere.
+     Agreement with the platform functions is within 2 ulp. */
+  const PIO2_HI = 1.57079632673412561417e+00, PIO2_LO = 6.07710050650619224932e-11;
+  const SIN_C = [-1.66666666666666324348e-01, 8.33333333332248946124e-03, -1.98412698298579493134e-04,
+    2.75573137070700676789e-06, -2.50507602534068634195e-08, 1.58969099521155010221e-10];
+  const COS_C = [4.16666666666666019037e-02, -1.38888888888741095749e-03, 2.48015872894767294178e-05,
+    -2.75573143513906633035e-07, 2.08757232129817482790e-09, -1.13596475577881948265e-11];
+  const ATAN_C = [3.33333333333329318027e-01, -1.99999999998764832476e-01, 1.42857142725034663711e-01,
+    -1.11111104054623557880e-01, 9.09088713343650656196e-02, -7.69187620504482999495e-02,
+    6.66107313738753120669e-02, -5.83357013379057348645e-02, 4.97687799461593236017e-02,
+    -3.65315727442169155270e-02, 1.62858201153657823623e-02];
+  const ATAN_HI = [4.63647609000806093515e-01, 7.85398163397448278999e-01, 9.82793723247329054082e-01, 1.57079632679489655800e+00];
+  const ATAN_LO = [2.26987774529616870924e-17, 3.06161699786838301793e-17, 1.39033110312309984516e-17, 6.12323399573676603587e-17];
+  const QUARTER = Math.PI / 4;
+  const kSin = x => { const z = x * x, r = z * (SIN_C[0] + z * (SIN_C[1] + z * (SIN_C[2] + z * (SIN_C[3] + z * (SIN_C[4] + z * SIN_C[5]))))); return x + x * r; };
+  const kCos = x => { const z = x * x, r = z * (COS_C[0] + z * (COS_C[1] + z * (COS_C[2] + z * (COS_C[3] + z * (COS_C[4] + z * COS_C[5]))))); return 1 - 0.5 * z + z * r; };
+  /* quadrant reduction about π/2, Cody–Waite in two parts; the y check keeps |y| ≤ π/4 */
+  const quad = x => { let n = Math.round(x / PIO2_HI), y = x - n * PIO2_HI - n * PIO2_LO;
+    if (y > QUARTER) { n++; y = x - n * PIO2_HI - n * PIO2_LO; } else if (y < -QUARTER) { n--; y = x - n * PIO2_HI - n * PIO2_LO; }
+    return [n & 3, y]; };
+  const sin = x => { const q = quad(x), y = q[1]; return q[0] === 0 ? kSin(y) : q[0] === 1 ? kCos(y) : q[0] === 2 ? -kSin(y) : -kCos(y); };
+  const cos = x => { const q = quad(x), y = q[1]; return q[0] === 0 ? kCos(y) : q[0] === 1 ? -kSin(y) : q[0] === 2 ? -kCos(y) : kSin(y); };
+  const atan = x => { const ax = Math.abs(x);
+    if (!(ax < 1e300)) return x !== x ? NaN : x > 0 ? Math.PI / 2 : x < 0 ? -Math.PI / 2 : 0;
+    let id, z;
+    if (ax < 0.4375) { if (ax < 1e-9) return x; id = -1; z = x; }
+    else { z = ax;
+      if (ax < 1.1875) { if (ax < 0.6875) { id = 0; z = (2 * z - 1) / (2 + z); } else { id = 1; z = (z - 1) / (z + 1); } }
+      else { if (ax < 2.4375) { id = 2; z = (z - 1.5) / (1 + 1.5 * z); } else { id = 3; z = -1 / z; } } }
+    const z2 = z * z, w = z2 * z2;
+    const s1 = z2 * (ATAN_C[0] + w * (ATAN_C[2] + w * (ATAN_C[4] + w * (ATAN_C[6] + w * (ATAN_C[8] + w * ATAN_C[10])))));
+    const s2 = w * (ATAN_C[1] + w * (ATAN_C[3] + w * (ATAN_C[5] + w * (ATAN_C[7] + w * ATAN_C[9]))));
+    if (id < 0) return z - z * (s1 + s2);
+    const r = ATAN_HI[id] - ((z * (s1 + s2) - ATAN_LO[id]) - z);
+    return x < 0 ? -r : r; };
+  const atan2 = (y, x) => { if (x === 0) { if (y === 0) return 0; return y > 0 ? Math.PI / 2 : -Math.PI / 2; }
+    const a = atan(y / x); if (x > 0) return a; return y >= 0 ? a + Math.PI : a - Math.PI; };
+  const hypot = (a, b) => { a = Math.abs(a); b = Math.abs(b); if (a < b) { const t = a; a = b; b = t; }
+    if (!isFinite(a)) return a; if (a === 0) return 0; const r = b / a; return a * Math.sqrt(1 + r * r); };
+  /* splitmix32 over Uint32: explicit >>> 0 keeps every step unsigned; one u32 / 2^32
+     is exact in a double, so the uniform stream is bit-identical in every engine */
+  const u32 = seed => { let a = seed >>> 0; return () => { a = (a + 0x9e3779b9) >>> 0; let z = a;
+    z = Math.imul(z ^ (z >>> 16), 0x21f0aaad) >>> 0; z = Math.imul(z ^ (z >>> 15), 0x735a2d97) >>> 0;
+    return (z ^ (z >>> 15)) >>> 0; }; };
+  const rng = seed => { const next = u32(seed); return () => next() / 4294967296; };
+
   const wrapAngle = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
 
   const DEFAULTS = {
@@ -653,17 +701,17 @@ const SCHOOL = (function () {
       enc: null, encLog: [], strikes: 0, catches: 0, caught: [], vacuoles: 0,
       wave: { active: false, done: false, t0: 0, n: 0, c: NaN, r: NaN, ratio: NaN, nDirect: 0, moved: 0 }
     };
-    let rand = rng(p.seed), spare = null;
-    const gauss = () => { if (spare !== null) { const g = spare; spare = null; return g; }
-      let u = 0; while (u < 1e-12) u = rand(); const v = rand(), m = Math.sqrt(-2 * Math.log(u));
-      spare = m * Math.sin(TAU * v); return m * Math.cos(TAU * v); };
+    let rand = rng(p.seed);
+    /* Irwin–Hall(12): twelve uniform draws standardise to mean 0, variance 1, with no
+       logarithm or sine in the sampler (bounded at ±6, which suits motor noise) */
+    const gauss = () => { let s = -6; for (let k = 0; k < 12; k++) s += rand(); return s; };
     const K = Math.min(8, p.K);
     const dx = (a, b) => { let d = b - a; const L = p.Lx; if (d > L / 2) d -= L; else if (d < -L / 2) d += L; return d; };
     const dy = (a, b) => { let d = b - a; const L = p.Ly; if (d > L / 2) d -= L; else if (d < -L / 2) d += L; return d; };
 
     function scatter(seed) {
       if (seed !== undefined) p.seed = seed;
-      rand = rng(p.seed); spare = null;
+      rand = rng(p.seed);
       for (let i = 0; i < NMAX; i++) initFish(i);
       S.t = 0; S.steps = 0; S.wave.active = false; S.wave.done = false; quietSince = 0; lastSensing = 0;
       S.pred.placed = false; S.pred.vx = S.pred.vy = 0; resetHunt();
@@ -673,7 +721,7 @@ const SCHOOL = (function () {
     function initFish(i) {
       /* scattered evenly over an ellipse in the middle of the water, headings at random */
       const k = Math.min(1.2, Math.sqrt(p.N / 300)), rr = Math.sqrt(rand()), a = rand() * TAU;
-      S.x[i] = p.Lx / 2 + p.spreadX * k * rr * Math.cos(a); S.y[i] = p.Ly / 2 + p.spreadY * k * rr * Math.sin(a);
+      S.x[i] = p.Lx / 2 + p.spreadX * k * rr * cos(a); S.y[i] = p.Ly / 2 + p.spreadY * k * rr * sin(a);
       S.th[i] = rand() * TAU - Math.PI; S.sp[i] = p.s0; S.turn[i] = 0; S.res[i] = 1;
       for (let l = 0; l < C; l++) { S.mu[i * C + l] = l === PRED ? p.etaP : p.eta; S.mud[i * C + l] = 0; }
     }
@@ -682,10 +730,10 @@ const SCHOOL = (function () {
        0.3 fish per square body length, common heading with a little scatter). The model then settles it. */
     function gather(seed) {
       if (seed !== undefined) p.seed = seed;
-      rand = rng(p.seed); spare = null;
-      const N = p.N, area = N / 0.3, b = Math.sqrt(area / (Math.PI * 2.2)), a = 2.2 * b, h = rand() * TAU - Math.PI, ch = Math.cos(h), sh = Math.sin(h);
+      rand = rng(p.seed);
+      const N = p.N, area = N / 0.3, b = Math.sqrt(area / (Math.PI * 2.2)), a = 2.2 * b, h = rand() * TAU - Math.PI, ch = cos(h), sh = sin(h);
       for (let i = 0; i < NMAX; i++) { initFish(i);
-        const rr = Math.sqrt(rand()), an = rand() * TAU, u = a * rr * Math.cos(an), v = b * rr * Math.sin(an);
+        const rr = Math.sqrt(rand()), an = rand() * TAU, u = a * rr * cos(an), v = b * rr * sin(an);
         S.x[i] = ((p.Lx / 2 + u * ch - v * sh) % p.Lx + p.Lx) % p.Lx; S.y[i] = ((p.Ly / 2 + u * sh + v * ch) % p.Ly + p.Ly) % p.Ly;
         S.th[i] = wrapAngle(h + 0.25 * gauss()); }
       S.t = 0; S.steps = 0; S.wave.active = false; S.wave.done = false; quietSince = 0; lastSensing = 0;
@@ -706,7 +754,7 @@ const SCHOOL = (function () {
     function restock(n) {
       n = Math.max(2, Math.min(NMAX, n | 0));
       while (p.N < n) { const i = p.N, j = Math.floor(prand() * p.N), a = prand() * TAU, r = 0.6 + prand();
-        initFish(i); S.x[i] = ((S.x[j] + r * Math.cos(a)) % p.Lx + p.Lx) % p.Lx; S.y[i] = ((S.y[j] + r * Math.sin(a)) % p.Ly + p.Ly) % p.Ly;
+        initFish(i); S.x[i] = ((S.x[j] + r * cos(a)) % p.Lx + p.Lx) % p.Lx; S.y[i] = ((S.y[j] + r * sin(a)) % p.Ly + p.Ly) % p.Ly;
         S.th[i] = S.th[j]; S.px[i] = S.x[i]; S.py[i] = S.y[i]; S.pth[i] = S.th[i]; eTag[i] = 0; eSide[i] = 0; p.N = i + 1; }
       observeAll(false); measure();
     }
@@ -714,7 +762,7 @@ const SCHOOL = (function () {
     /* spatial grid on the torus */
     let gnx = 0, gny = 0, gcw = 0, gch = 0, gring = 1, head = null; const next = new Int32Array(NMAX);
     function buildGrid() {
-      for (let i = 0; i < p.N; i++) { S.vx[i] = S.sp[i] * Math.cos(S.th[i]); S.vy[i] = S.sp[i] * Math.sin(S.th[i]); }
+      for (let i = 0; i < p.N; i++) { S.vx[i] = S.sp[i] * cos(S.th[i]); S.vy[i] = S.sp[i] * sin(S.th[i]); }
       gnx = Math.max(3, Math.floor(p.Lx / p.cell)); gny = Math.max(3, Math.floor(p.Ly / p.cell));
       gcw = p.Lx / gnx; gch = p.Ly / gny; gring = Math.ceil(p.R / Math.min(gcw, gch));
       if (2 * gring + 1 > Math.min(gnx, gny)) gring = Math.floor((Math.min(gnx, gny) - 1) / 2);
@@ -732,7 +780,7 @@ const SCHOOL = (function () {
     const done = new Uint8Array(NS), kd = new Float64Array(NS * 8), ki = new Int32Array(NS * 8), kn = new Uint8Array(NS);
     /* What fish i senses now. Writes oy, oyd, cnt, rx, ry for its channels. */
     function sense(i, noisy, link) {
-      const xi = S.x[i], yi = S.y[i], c = Math.cos(S.th[i]), s = Math.sin(S.th[i]);
+      const xi = S.x[i], yi = S.y[i], c = cos(S.th[i]), s = sin(S.th[i]);
       const vix = S.sp[i] * c, viy = S.sp[i] * s, R2 = p.R * p.R, link2 = p.link * p.link;
       const X = S.x, Y = S.y, Lx = p.Lx, Ly = p.Ly, hLx = Lx / 2, hLy = Ly / 2;
       kn[0] = kn[1] = kn[2] = kn[3] = 0;
@@ -796,8 +844,8 @@ const SCHOOL = (function () {
       if (p.predator && S.pred.placed) {
         let ddx = dx(xi, S.pred.x), ddy = dy(yi, S.pred.y);
         if (p.hunt) { /* the predator has a body: the fish senses the nearest point of it, from the snout back to pLen behind */
-          const hx = Math.cos(S.pred.th), hy = Math.sin(S.pred.th); let u = ddx * hx + ddy * hy; u = u < 0 ? 0 : u > p.pLen ? p.pLen : u; ddx -= u * hx; ddy -= u * hy; }
-        const d = Math.hypot(ddx, ddy) || 1e-9;
+          const hx = cos(S.pred.th), hy = sin(S.pred.th); let u = ddx * hx + ddy * hy; u = u < 0 ? 0 : u > p.pLen ? p.pLen : u; ddx -= u * hx; ddy -= u * hy; }
+        const d = hypot(ddx, ddy) || 1e-9;
         if (d < p.Rp) {
           const ex = ddx / d, ey = ddy / d;
           S.cnt[q] = 1; S.rx[q] = ex; S.ry[q] = ey;
@@ -823,7 +871,7 @@ const SCHOOL = (function () {
     }
     /* analytic ∂F/∂θ and ∂F/∂s of fish i from the stored observations and beliefs */
     function gradAction(i) {
-      const c = Math.cos(S.th[i]), s = Math.sin(S.th[i]); let gt = 0, gs = p.piS * (S.sp[i] - p.s0);
+      const c = cos(S.th[i]), s = sin(S.th[i]); let gt = 0, gs = p.piS * (S.sp[i] - p.s0);
       for (let l = 0; l < C; l++) { const q = i * C + l; if (!S.cnt[q]) continue;
         const piY = l === PRED ? p.piYp : p.piY; let e = piY * (S.oyd[q] - S.mud[q]);
         if (l === PRED && p.piL > 0) e -= p.piL * looming(i) / (S.oy[q] > p.yMin ? S.oy[q] : p.yMin);   // ∂F/∂y_p' with the looming term
@@ -852,19 +900,19 @@ const SCHOOL = (function () {
     function measure() {
       const N = p.N, m = S.m; let vx = 0, vy = 0, nn = 0, F = 0, a1 = 0, b1 = 0, a2 = 0, b2 = 0, sens = 0, spd = 0;
       for (let i = 0; i < N; i++) {
-        vx += Math.cos(S.th[i]); vy += Math.sin(S.th[i]); nn += S.nn[i]; S.F[i] = freeEnergy(i); F += S.F[i]; spd += S.sp[i];
+        vx += cos(S.th[i]); vy += sin(S.th[i]); nn += S.nn[i]; S.F[i] = freeEnergy(i); F += S.F[i]; spd += S.sp[i];
         const ax = TAU * S.x[i] / p.Lx, ay = TAU * S.y[i] / p.Ly;
-        a1 += Math.cos(ax); b1 += Math.sin(ax); a2 += Math.cos(ay); b2 += Math.sin(ay);
+        a1 += cos(ax); b1 += sin(ax); a2 += cos(ay); b2 += sin(ay);
         if (S.cnt[i * C + PRED]) sens++;
       }
-      m.P = Math.hypot(vx, vy) / N; m.nn = nn / N; m.F = F / N; m.sensing = sens; m.speed = spd / N;
+      m.P = hypot(vx, vy) / N; m.nn = nn / N; m.F = F / N; m.sensing = sens; m.speed = spd / N;
       /* centroid on the torus (circular mean of each coordinate) */
-      let cx = Math.atan2(b1, a1) / TAU * p.Lx; if (cx < 0) cx += p.Lx;
-      let cy = Math.atan2(b2, a2) / TAU * p.Ly; if (cy < 0) cy += p.Ly;
-      m.cx = cx; m.cy = cy; m.cohX = Math.hypot(a1, b1) / N; m.cohY = Math.hypot(a2, b2) / N;
+      let cx = atan2(b1, a1) / TAU * p.Lx; if (cx < 0) cx += p.Lx;
+      let cy = atan2(b2, a2) / TAU * p.Ly; if (cy < 0) cy += p.Ly;
+      m.cx = cx; m.cy = cy; m.cohX = hypot(a1, b1) / N; m.cohY = hypot(a2, b2) / N;
       let rot = 0, sp2 = 0, sx2 = 0, sy2 = 0;
-      for (let i = 0; i < N; i++) { const rx = dx(cx, S.x[i]), ry = dy(cy, S.y[i]), r = Math.hypot(rx, ry) || 1e-9; sp2 += r * r; sx2 += rx * rx; sy2 += ry * ry;
-        rot += (rx * Math.sin(S.th[i]) - ry * Math.cos(S.th[i])) / r; }
+      for (let i = 0; i < N; i++) { const rx = dx(cx, S.x[i]), ry = dy(cy, S.y[i]), r = hypot(rx, ry) || 1e-9; sp2 += r * r; sx2 += rx * rx; sy2 += ry * ry;
+        rot += (rx * sin(S.th[i]) - ry * cos(S.th[i])) / r; }
       m.M = Math.abs(rot) / N;
       m.spread = Math.sqrt(sp2 / N);            // root-mean-square distance from the centroid, BL
       m.sx = Math.sqrt(sx2 / N); m.sy = Math.sqrt(sy2 / N);
@@ -892,7 +940,7 @@ const SCHOOL = (function () {
       const w = S.wave; w.active = true; w.done = false; w.t0 = S.t; w.n = 0; w.c = NaN; w.r = NaN; w.ratio = NaN; w.nDirect = 0;
       wOffX = dx(S.m.cx, S.pred.x); wOffY = dy(S.m.cy, S.pred.y); w.moved = 0;
       for (let i = 0; i < p.N; i++) { wTh0[i] = S.th[i]; wOn[i] = -1; wDirect[i] = 0;
-        wD0[i] = Math.hypot(dx(S.x[i], S.pred.x), dy(S.y[i], S.pred.y)); }
+        wD0[i] = hypot(dx(S.x[i], S.pred.x), dy(S.y[i], S.pred.y)); }
     }
     function waveUpdate() {
       const w = S.wave;
@@ -905,7 +953,7 @@ const SCHOOL = (function () {
       const tt = S.t - w.t0;
       /* how far the predator has moved relative to the school since the start: a moving predator
          would itself look like a front, so the fit is only reported while this stays small */
-      const mv = Math.hypot(dx(S.m.cx, S.pred.x) - wOffX, dy(S.m.cy, S.pred.y) - wOffY); if (p.predator && mv > w.moved) w.moved = mv;
+      const mv = hypot(dx(S.m.cx, S.pred.x) - wOffX, dy(S.m.cy, S.pred.y) - wOffY); if (p.predator && mv > w.moved) w.moved = mv;
       for (let i = 0; i < p.N; i++) { if (wOn[i] >= 0) continue;
         if (S.cnt[i * C + PRED]) wDirect[i] = 1;
         if (Math.abs(wrapAngle(S.th[i] - wTh0[i])) > p.waveAngle) wOn[i] = tt; }
@@ -933,7 +981,7 @@ const SCHOOL = (function () {
     function step() {
       const N = p.N, dt = p.dt;
       /* predator motion since the last step gives its velocity (capped) */
-      if (predMoved) { let vx = dx(S.pred.x, predNewX) / dt, vy = dy(S.pred.y, predNewY) / dt; const sp = Math.hypot(vx, vy), cap = 14;
+      if (predMoved) { let vx = dx(S.pred.x, predNewX) / dt, vy = dy(S.pred.y, predNewY) / dt; const sp = hypot(vx, vy), cap = 14;
         if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
         S.pred.vx = vx; S.pred.vy = vy; S.pred.x = predNewX; S.pred.y = predNewY; predMoved = false; }
       else if (!(p.hunt && p.predator)) { S.pred.vx = 0; S.pred.vy = 0; }
@@ -965,7 +1013,7 @@ const SCHOOL = (function () {
       }
       /* 4. the water: everybody moves */
       for (let i = 0; i < N; i++) {
-        let x = S.x[i] + S.sp[i] * Math.cos(S.th[i]) * dt, y = S.y[i] + S.sp[i] * Math.sin(S.th[i]) * dt;
+        let x = S.x[i] + S.sp[i] * cos(S.th[i]) * dt, y = S.y[i] + S.sp[i] * sin(S.th[i]) * dt;
         if (x < 0) x += p.Lx; else if (x >= p.Lx) x -= p.Lx; if (y < 0) y += p.Ly; else if (y >= p.Ly) y -= p.Ly;
         S.x[i] = x; S.y[i] = y;
       }
@@ -1001,7 +1049,7 @@ const SCHOOL = (function () {
       return n ? { x: wrapX(x0 + sx / n), y: wrapY(y0 + sy / n), n } : { x: S.m.cx, y: S.m.cy, n: 0 };
     }
     function placeHunter(x, y, th, sp) { const P = S.pred; P.x = wrapX(x); P.y = wrapY(y); P.th = th || 0; P.sp = sp === undefined ? p.pCruise : sp;
-      P.vx = P.sp * Math.cos(P.th); P.vy = P.sp * Math.sin(P.th); P.gx = P.x; P.gy = P.y; P.placed = true; P.lunge = 0; P.cool = 0; P.mouth = 0;
+      P.vx = P.sp * cos(P.th); P.vy = P.sp * sin(P.th); P.gx = P.x; P.gy = P.y; P.placed = true; P.lunge = 0; P.cool = 0; P.mouth = 0;
       P.dcx = S.m.cx; P.dcy = S.m.cy; P.mode = 'circle'; P.timer = p.orbitMin + (p.orbitMax - p.orbitMin) * prand(); }
     function steer(gx, gy) { const P = S.pred; P.gx = wrapX(gx); P.gy = wrapY(gy); P.helm = false; }
     function helm(turn, thrust) { const P = S.pred; P.helm = true; P.hTurn = turn; P.hThrust = thrust; }
@@ -1016,26 +1064,26 @@ const SCHOOL = (function () {
         if (P.auto) {
           /* autopilot: circle the densest part, then turn in and lunge, swim on through, circle again */
           const dc = denseCentre(); P.dcx = wrapX(P.dcx + dx(P.dcx, dc.x) * 0.2); P.dcy = wrapY(P.dcy + dy(P.dcy, dc.y) * 0.2);
-          const rx = dx(P.dcx, P.x), ry = dy(P.dcy, P.y), d = Math.hypot(rx, ry), ang = Math.atan2(ry, rx);
+          const rx = dx(P.dcx, P.x), ry = dy(P.dcy, P.y), d = hypot(rx, ry), ang = atan2(ry, rx);
           if (P.mode === 'through') { P.timer -= dt; wantSp = p.pCruise;
             if (P.timer <= 0) { P.mode = 'circle'; P.dir = prand() < 0.5 ? -1 : 1; P.timer = p.orbitMin + (p.orbitMax - p.orbitMin) * prand(); } }
-          else if (P.mode === 'attack') { P.timer -= dt; want = Math.atan2(-ry, -rx); wantSp = p.pFast;
+          else if (P.mode === 'attack') { P.timer -= dt; want = atan2(-ry, -rx); wantSp = p.pFast;
             /* charge; lunge when strikeFish fish are in the lane just ahead of the snout */
-            const hx = Math.cos(P.th), hy = Math.sin(P.th); let ahead = 0;
+            const hx = cos(P.th), hy = sin(P.th); let ahead = 0;
             for (let i = 0; i < p.N; i++) { const a = dx(P.x, S.x[i]), b = dy(P.y, S.y[i]), f = a * hx + b * hy; if (f > 0 && f < p.strikeRange && Math.abs(-a * hy + b * hx) < p.strikeLane) ahead++; }
             if ((ahead >= p.strikeFish || d < 2) && Math.abs(wrapAngle(want - P.th)) < 0.6 && P.cool <= 0) { P.wantStrike = true; P.mode = 'through'; P.timer = p.throughT; }
             else if (P.timer <= 0) { P.mode = 'circle'; P.timer = p.orbitMin; } }
           else { /* stand off while the school is in pieces (for at most orbitWait seconds), then close in */
             const whole = S.m.groups === 1 && S.m.largest > p.reformFrac; P.wait = (P.wait || 0) + dt;
             const far = !whole && P.wait < p.orbitWait, r = far ? p.orbitFar : p.orbitR; if (!far) P.timer -= dt;
-            const a2 = ang + P.dir * 0.7, tx = P.dcx + r * Math.cos(a2), ty = P.dcy + r * Math.sin(a2);
-            want = Math.atan2(dy(P.y, ty), dx(P.x, tx)); wantSp = d > 1.5 * r ? p.pFast : p.pCruise;
+            const a2 = ang + P.dir * 0.7, tx = P.dcx + r * cos(a2), ty = P.dcy + r * sin(a2);
+            want = atan2(dy(P.y, ty), dx(P.x, tx)); wantSp = d > 1.5 * r ? p.pFast : p.pCruise;
             if (P.timer <= 0 && P.cool <= 0) { P.mode = 'attack'; P.timer = 7; P.wait = 0; } }
         } else if (P.helm) { want = P.th + 1.2 * P.hTurn; wantSp = P.hThrust > 0 ? p.pFast : P.hThrust < 0 ? 1 : p.pCruise; }
-        else { const gx = dx(P.x, P.gx), gy = dy(P.y, P.gy), d = Math.hypot(gx, gy);
-          if (d > 1.2) { want = Math.atan2(gy, gx); wantSp = Math.min(p.pFast, 1 + 2.4 * (d - 1.2)); } else wantSp = 0.8; }
+        else { const gx = dx(P.x, P.gx), gy = dy(P.y, P.gy), d = hypot(gx, gy);
+          if (d > 1.2) { want = atan2(gy, gx); wantSp = Math.min(p.pFast, 1 + 2.4 * (d - 1.2)); } else wantSp = 0.8; }
         /* a heavy fish slows to turn hard */
-        const off = Math.abs(wrapAngle(want - P.th)); if (off > 0.5) wantSp *= 0.45 + 0.55 * Math.max(0, Math.cos(off - 0.5));
+        const off = Math.abs(wrapAngle(want - P.th)); if (off > 0.5) wantSp *= 0.45 + 0.55 * Math.max(0, cos(off - 0.5));
         if (P.wantStrike && P.cool <= 0) { /* the lunge: straight, aimed at most half a radian off the present heading */
           const a = wrapAngle(want - P.th); P.aim = wrapAngle(P.th + Math.max(-0.5, Math.min(0.5, a)));
           P.lunge = p.lungeT; want = P.aim; wantSp = p.pLunge; turnMax = p.pTurnLunge; acc = p.pAccLunge; S.strikes++; encounterStart(); }
@@ -1044,7 +1092,7 @@ const SCHOOL = (function () {
       let dth = wrapAngle(want - P.th); const lim = turnMax * dt; if (dth > lim) dth = lim; else if (dth < -lim) dth = -lim;
       P.th = wrapAngle(P.th + dth); P.turn = dth / dt;
       P.sp = P.sp < wantSp ? Math.min(wantSp, P.sp + acc * dt) : Math.max(wantSp, P.sp - p.pDec * dt);
-      P.vx = P.sp * Math.cos(P.th); P.vy = P.sp * Math.sin(P.th); P.x = wrapX(P.x + P.vx * dt); P.y = wrapY(P.y + P.vy * dt);
+      P.vx = P.sp * cos(P.th); P.vy = P.sp * sin(P.th); P.x = wrapX(P.x + P.vx * dt); P.y = wrapY(P.y + P.vy * dt);
       if (P.lunge > 0) { P.lunge -= dt; P.mouth = Math.min(1, P.mouth + dt / 0.1);
         if (P.lunge <= 1e-9) { P.lunge = 0; P.cool = p.lungeCool;
           /* the catch: the fish nearest the snout, if within mouthR, as the lunge ends */
@@ -1055,11 +1103,11 @@ const SCHOOL = (function () {
     /* the empty space round the predator: distance from its body (snout to pLen behind) to the nearest fish, and how
        many of 12 sectors about the middle of its body hold a fish within vacOut */
     function vacuoleAt(x, y, th) {
-      const hx = Math.cos(th), hy = Math.sin(th), L = p.hunt ? p.pLen : 0, mx = x - 0.5 * L * hx, my = y - 0.5 * L * hy, out2 = p.vacOut * p.vacOut;
+      const hx = cos(th), hy = sin(th), L = p.hunt ? p.pLen : 0, mx = x - 0.5 * L * hx, my = y - 0.5 * L * hy, out2 = p.vacOut * p.vacOut;
       let dmin = Infinity, mask = 0;
       for (let i = 0; i < p.N; i++) { const a = dx(S.x[i], x), b = dy(S.y[i], y); let u = a * hx + b * hy; u = u < 0 ? 0 : u > L ? L : u;
-        const d = Math.hypot(a - u * hx, b - u * hy); if (d < dmin) dmin = d;
-        const c = dx(mx, S.x[i]), e = dy(my, S.y[i]); if (c * c + e * e < out2) mask |= 1 << (Math.floor((Math.atan2(e, c) + Math.PI) / TAU * 12) % 12); }
+        const d = hypot(a - u * hx, b - u * hy); if (d < dmin) dmin = d;
+        const c = dx(mx, S.x[i]), e = dy(my, S.y[i]); if (c * c + e * e < out2) mask |= 1 << (Math.floor((atan2(e, c) + Math.PI) / TAU * 12) % 12); }
       let n = 0; for (let k = 0; k < 12; k++) if (mask >> k & 1) n++;
       return { dmin, sectors: n };
     }
@@ -1071,7 +1119,7 @@ const SCHOOL = (function () {
     function closeEnc() { const e = S.enc; if (!e || e.closed) return; e.closed = true; S.encLog.push(e); if (S.encLog.length > 400) S.encLog.shift(); }
     function encounterStart() {
       closeEnc();
-      const P = S.pred, N = p.N, ux = Math.cos(P.aim), uy = Math.sin(P.aim), R2 = p.flashR * p.flashR;
+      const P = S.pred, N = p.N, ux = cos(P.aim), uy = sin(P.aim), R2 = p.flashR * p.flashR;
       const e = S.enc = { t0: S.t, x0: P.x, y0: P.y, ux, uy, n0: N, closed: false,
         nFlash: 0, spread0: 0, flashRatio: NaN, flash: false, tFlash: NaN,
         nFount: 0, snoutPassed: 0, near: 0, passedL: 0, passedR: 0, joined: 0, fountain: false, tFountain: NaN, fountOff: false,
@@ -1103,7 +1151,7 @@ const SCHOOL = (function () {
         if (!e.flash && r >= p.flashRatio) { e.flash = true; e.tFlash = tt; } }
       if (e.nFount >= p.manMin && !e.fountain && !e.fountOff && tt <= p.fountT + 1e-9) {
         /* overtaking is only counted while the predator still travels roughly along the strike axis */
-        if (Math.cos(P.th) * e.ux + Math.sin(P.th) * e.uy < 0) e.fountOff = true;
+        if (cos(P.th) * e.ux + sin(P.th) * e.uy < 0) e.fountOff = true;
         else { for (let i = 0; i < N; i++) if ((eTag[i] & 2) && !eSide[i]) { const a = dx(P.x, S.x[i]), b = dy(P.y, S.y[i]);
             if (!(eTag[i] & 4) && a * e.ux + b * e.uy < 0) { eTag[i] |= 4; e.snoutPassed++; if (Math.abs(-a * e.uy + b * e.ux) < p.fountClear) e.near++; }
             if (a * e.ux + b * e.uy < -p.pLen) { if (-a * e.uy + b * e.ux > 0) { eSide[i] = 1; e.passedL++; } else { eSide[i] = -1; e.passedR++; } } }
@@ -1140,7 +1188,8 @@ const SCHOOL = (function () {
     scatter();
     return S;
   }
-  return { create, DEFAULTS, HUNT, posteriorMode, channelF, beliefRates, beliefStep, rng, wrapAngle, NS, C, PRED, SECTOR_NAMES };
+  return { create, DEFAULTS, HUNT, posteriorMode, channelF, beliefRates, beliefStep, rng, wrapAngle, NS, C, PRED, SECTOR_NAMES,
+           math: { sin, cos, atan, atan2, hypot } };
 })();
 if (typeof module !== 'undefined') module.exports = SCHOOL;
 if (typeof window !== 'undefined') window.SCHOOL = SCHOOL;
