@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -5,18 +6,13 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const tests = [
   'scripts/redirects.test.js',
   'scripts/roster-links.test.js',
-  'simulations/tests/ant_colony.test.js',
-  'simulations/tests/apple_frog.test.js',
-  'simulations/tests/cochlea.test.js',
-  'simulations/tests/dopamine_daniel.test.js',
-  'simulations/tests/fep_surprise.test.js',
-  'simulations/tests/human_ai_fep.test.js',
-  'simulations/tests/human_eye.test.js',
-  'simulations/tests/ink_presentation.test.js',
-  'simulations/tests/school6.test.js',
-  'simulations/tests/t_maze_crr.test.js',
-  'simulations/tests/t_maze_fep.test.js',
-  'simulations/tests/tree_quiz.test.js',
+  // Derived, not listed: the hand-kept list ran a subset of the simulation
+  // regressions and never touched the promoted _v2 editions, the arcade or
+  // aif_core.
+  ...readdirSync(join(root, 'simulations/tests'))
+    .filter((name) => name.endsWith('.test.js'))
+    .sort()
+    .map((name) => `simulations/tests/${name}`),
 ];
 
 for (const file of tests) {
@@ -25,10 +21,44 @@ for (const file of tests) {
   }
 }
 
-for (const args of [['scripts/check-site.mjs'], ['scripts/build-sitemap.mjs', '--check'], ['test', ...tests]]) {
-  const result = Bun.spawnSync([process.execPath, ...args], {
+const run = (args) =>
+  Bun.spawnSync([process.execPath, ...args], {
     cwd: root,
     stdio: ['ignore', 'inherit', 'inherit'],
   });
+
+for (const args of [['scripts/check-site.mjs'], ['scripts/build-sitemap.mjs', '--check']]) {
+  const result = run(args);
   if (!result.success) process.exit(result.exitCode || 1);
+}
+
+// One process per file: several regressions are standalone scripts that call
+// process.exit themselves, and a shared `bun test` invocation lets the first
+// exit hide the rest. A file that cannot resolve a host package is reported as
+// a skip with the package named, never as a pass.
+const failed = [];
+const skipped = [];
+for (const file of tests) {
+  const result = Bun.spawnSync([process.execPath, 'test', file], {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const output =
+    new TextDecoder().decode(result.stdout) + new TextDecoder().decode(result.stderr);
+  process.stdout.write(output);
+  if (!result.success) {
+    const missing = output.match(/Cannot find package '([^']+)'/);
+    if (missing) skipped.push(`${file} (needs ${missing[1]})`);
+    else failed.push(file);
+  }
+}
+
+console.log(
+  `\n${tests.length} regression files: ${failed.length} failed, ${skipped.length} skipped`,
+);
+for (const entry of skipped) console.log(`SKIP: ${entry}`);
+if (skipped.length) console.log('Install the named package to run these checks.');
+if (failed.length) {
+  for (const file of failed) console.error(`FAILED: ${file}`);
+  process.exit(1);
 }
