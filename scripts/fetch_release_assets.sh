@@ -13,7 +13,14 @@ if command -v shasum >/dev/null 2>&1; then
 else
   check() { printf '%s  %s\n' "$1" "$2" | sha256sum -c --status; }
 fi
-tail -n +2 assets/release-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do
+# A filter that matches nothing is a valid outcome; `grep` exits 1 for it and
+# `pipefail` would abort the script before the loop runs.
+selected=$(tail -n +2 assets/release-manifest.tsv | grep -E -- "${1:-.}" || true)
+if [ -z "$selected" ]; then
+  echo "no manifest rows match '${1:-.}'" >&2
+  exit 0
+fi
+printf '%s\n' "$selected" | while IFS=$'\t' read -r asset _ sha path; do
   if [ -f "$path" ] && check "$sha" "$path"; then continue; fi
   mkdir -p "$(dirname "$path")"
   curl -fsSL --retry 3 -o "$path.part" "$base/$asset"
