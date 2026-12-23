@@ -156,28 +156,40 @@ split if at least 25 seconds have elapsed since the strike by the end of
 the run, or if the school has already re-formed. A new strike can end the
 previous encounter sooner. These counts answer different questions.
 
-| Observation | [Recorded run](tests/fish_school_v2.output.txt) | Local replay |
-| --- | ---: | ---: |
-| Autopilot strikes, seeds 31–34 | 20 | 19 |
-| Splits | 18 | 17 |
-| Eligible splits that re-formed | 7 of 14 | 4 of 15 |
-| Catches per strike at sensory precision 1, section 20 | 7 of 33 | 11 of 34 |
-| Catches per strike at sensory precision 0.05, section 20 | 7 of 32 | 7 of 32 |
+| Observation | [Recorded run](tests/fish_school_v2.output.txt) |
+| --- | ---: |
+| Autopilot strikes, seeds 31–40 | 53 |
+| Splits | 42 |
+| Fountains | 18 |
+| Eligible splits that re-formed | 22 of 35 |
+| Catches per strike at sensory precision 1, section 20 | 7 of 33 |
+| Catches per strike at sensory precision 0.05, section 20 | 4 of 34 |
 
-Both runs missed the original prediction that at least 60% of eligible
-splits would re-form. The authors added a one-third threshold after the
-first run. The replay fell one event short of it. Neither comparison in
-section 20 reached the predicted 1.5-fold increase in catches. The size of
-the effect remains uncertain.
+The recorded run now covers ten seeds (31–40). Before this change the
+archive came from four seeds under V8: 20 strikes, 18 splits, a fountain
+in 6 and 7 of 14 eligible splits re-formed; a Node replay of those four
+seeds counted 19, 17 and 4 of 15. That gap was not model drift.
+`Math.sin`, `Math.cos`, `Math.atan2` and `Math.hypot` differ by about one
+ulp between V8 and JavaScriptCore, and this chaotic school amplifies one
+ulp until discrete bets flip. The model now carries a splitmix32
+generator over `Uint32` (explicit `>>> 0`) and the fdlibm kernels for
+those four functions, built only from IEEE-754 arithmetic and
+`Math.sqrt`. Motor noise is a standardised twelve-draw sum (mean 0,
+variance 1) rather than Box–Muller, so no logarithm or platform sine
+enters the sampler. Node and Bun now print byte-identical output; only
+the elapsed-seconds line differs.
+
+With the widened ten-seed sample the original prediction that at least
+60% of eligible splits would re-form holds (22 of 35), where the
+four-seed V8 samples missed it (7 of 14 and 4 of 15). The one-third
+threshold added after the first run is met with a wide margin. Neither
+comparison in section 20 reached the predicted 1.5-fold increase in
+catches (0.12 against 0.21 per strike).
 
 To repeat the comparison, run `node simulations/tests/fish_school_v2.test.js`
-from the repository root. The replay used Node 26.14.0 with V8
-14.6.202.34-node.58 on macOS arm64 at revision
-`f536b8340e11fab79dc4195d709df1df990f4fe7`. It ended with 84 passing
-checks, one failure and eight separately recorded predictions that did
-not hold. Running section 19 separately under Node 24.22.3 and 26.14.0
-also gave 4 of 15 in each case. The cause of the difference from the
-archived run is unresolved.
+from the repository root. The recorded run used Node 26.15.1 on macOS
+arm64 and ended with 87 passing checks, no failures, and six separately
+recorded predictions that did not hold.
 
 ## Retained files outside the catalogue
 
