@@ -48,7 +48,11 @@ for (const file of tests) {
   process.stdout.write(output);
   if (!result.success) {
     const missing = output.match(/Cannot find package '([^']+)'/);
-    if (missing) skipped.push(`${file} (needs ${missing[1]})`);
+    // A file that cannot load a host package is only a skip if its own model
+    // checks did not fail before it got there: an uncaught missing-package error
+    // must not launder a failing regression as SKIP.
+    const failingCheck = /^FAIL\b/m.test(output);
+    if (missing && !failingCheck) skipped.push(`${file} (needs ${missing[1]})`);
     else failed.push(file);
   }
 }
