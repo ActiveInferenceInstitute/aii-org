@@ -32,10 +32,10 @@ bun scripts/check-site.mjs /path/to/site-copy
 - Links injected by the shared `headerHTML` and `footerHTML` templates in
   `site-components.js`, resolved with the same `basePath` the page uses.
 
-It exits non-zero on any missing target and prints a summary line, for example:
+It exits non-zero on any missing target and prints a summary line of the form:
 
 ```
-PASS: 42 documents, 456 local references (including shared navigation).
+PASS: <documents> documents, <references> local references (including shared navigation).
 ```
 
 ### What it does not check
