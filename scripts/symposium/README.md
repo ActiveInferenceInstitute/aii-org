@@ -11,6 +11,7 @@ reads.
 | `videos-2026.json` | Edited by hand. Which YouTube video holds each contribution in the 2026 Presenter Program, which live sessions it was given in, the published video titles, and the chapter times of the day streams. |
 | `videos-2021.json` … `videos-2025.json` | Edited by hand. Each earlier year's contributions, transcribed from its record on Zenodo, with the recording that holds each. |
 | `build.py` | Checks the mapping (against the program, for 2026) and writes `assets/symposium/symposium-YEAR.js` and the thumbnails in `assets/symposium/YEAR/`. |
+| `thumbnails.json` | Pinned provenance manifest for every generated thumbnail: the source URL on `i.ytimg.com`, the source image SHA-256 and dimensions, and each output's SHA-256 and dimensions. `build.py` refuses missing entries, untrusted URLs, digest/dimension mismatches and downloads larger than 8 MiB before writing any asset. |
 
 ## Source of truth
 
@@ -51,7 +52,7 @@ python3 scripts/symposium/build.py 2026 --program /tmp/Symposium/data/public/202
 for y in 2025 2024 2023 2022 2021; do python3 scripts/symposium/build.py $y; done
 ```
 
-Needs Python 3 with Pillow. Thumbnails already in `assets/symposium/YEAR/` are kept; delete one to fetch it again.
+Needs Python 3 with Pillow. Thumbnails already in `assets/symposium/YEAR/` are kept and checked against `thumbnails.json`; delete one to fetch it again from the pinned source, verifying its SHA-256 and dimensions before writing. A download failure or a manifest mismatch fails the build explicitly; it is never silently accepted.
 
 ## Live sessions and chapter times
 
