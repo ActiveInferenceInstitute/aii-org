@@ -30,13 +30,64 @@ Either way it writes:
 
 Needs Python 3 with Pillow. Thumbnails come from YouTube's public still images (i.ytimg.com).
 """
-import argparse, io, json, os, sys, urllib.request
+import argparse, hashlib, io, json, os, re, sys, urllib.request
 from datetime import datetime
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'symposium')
+MANIFEST_PATH = os.path.join(HERE, 'thumbnails.json')
+MANIFEST_SCHEMA = 'aii-symposium-thumbnails/v1'
+MAX_SOURCE_BYTES = 8 * 1024 * 1024
+
+
+class ThumbnailError(RuntimeError):
+    """A thumbnail could not be pinned, verified, fetched or rendered safely."""
+
+
+def load_manifest(path=None):
+    """Load the pinned thumbnail manifest (source URL, digest and dimensions)."""
+    path = path or MANIFEST_PATH
+    try:
+        with open(path, encoding='utf-8') as f:
+            document = json.load(f)
+    except (OSError, ValueError) as exc:
+        raise ThumbnailError(f'cannot read thumbnail manifest {path}: {exc}') from exc
+    if not isinstance(document, dict) or document.get('schema') != MANIFEST_SCHEMA or not isinstance(document.get('entries'), dict):
+        raise ThumbnailError(f'{path} is not a {MANIFEST_SCHEMA} manifest')
+    return document['entries']
+
+
+def _sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fetch_source(url, *, timeout=30, max_bytes=MAX_SOURCE_BYTES):
+    """Download one pinned thumbnail still with a bounded response size."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            data = response.read(max_bytes + 1)
+    except Exception as exc:
+        raise ThumbnailError(f'thumbnail download failed for {url}: {exc}') from exc
+    if len(data) > max_bytes:
+        raise ThumbnailError(f'thumbnail source exceeds {max_bytes} bytes: {url}')
+    if len(data) <= 2000:
+        raise ThumbnailError(f'thumbnail source is too small ({len(data)} bytes): {url}')
+    return data
+
+
+def render_thumbnail(image, width):
+    """Crop letterboxed stills to 16:9 and encode the pinned WebP size."""
+    im = image.convert('RGB')
+    w, h = im.size
+    if abs(w / h - 16 / 9) > .05:
+        nh = round(w * 9 / 16)
+        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    out = io.BytesIO()
+    height = round(width * 9 / 16)
+    im.resize((width, height), Image.LANCZOS).save(out, 'WEBP', quality=72 if width < 800 else 76, method=6)
+    return out.getvalue()
 
 KIND = {  # program contribution types, in the words the page uses
     'Pre-recorded Video presentation': 'Recorded talk',
@@ -50,28 +101,77 @@ def utc(s):
     return datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 
-def thumb(video, year, large=False):
-    """Fetch a video's still once and keep a small webp (and a large one for the screen's poster)."""
-    d = os.path.join(OUT, str(year)); os.makedirs(d, exist_ok=True)
-    targets = [(os.path.join(d, f'{video}.webp'), 480)] + ([(os.path.join(d, f'{video}-lg.webp'), 1280)] if large else [])
-    if all(os.path.exists(p) for p, _ in targets):
+def thumb(video, year, large=False, manifest=None):
+    """Verify pinned source metadata and keep a small webp (and large screen poster)."""
+    entries = load_manifest() if manifest is None else manifest
+    key = f'{year}/{video}'
+    entry = entries.get(key)
+    if not isinstance(entry, dict):
+        raise ThumbnailError(f'no thumbnail manifest entry for {key}; pin it in scripts/symposium/thumbnails.json')
+    source_url = entry.get('source_url')
+    expected_url = re.compile(rf'https://i\.ytimg\.com/vi/{re.escape(video)}/(?:maxresdefault|sddefault|hqdefault)\.jpg')
+    if not isinstance(source_url, str) or not expected_url.fullmatch(source_url):
+        raise ThumbnailError(f'manifest source URL for {key} is not an i.ytimg.com still for {video}: {source_url!r}')
+    source_digest = entry.get('source_sha256')
+    source_dimensions = entry.get('source_dimensions')
+    outputs = entry.get('outputs')
+    if not isinstance(source_digest, str) or len(source_digest) != 64 or not isinstance(source_dimensions, list) or len(source_dimensions) != 2:
+        raise ThumbnailError(f'manifest entry for {key} lacks source_sha256 or source_dimensions')
+    targets = [f'{video}.webp'] + ([f'{video}-lg.webp'] if large else [])
+    if not isinstance(outputs, dict) or any(not isinstance(outputs.get(name), dict) for name in targets):
+        raise ThumbnailError(f'manifest entry for {key} lacks output metadata for {targets}')
+    d = os.path.join(OUT, str(year))
+    missing = []
+    for name in targets:
+        path = os.path.join(d, name)
+        expected = outputs[name]
+        if os.path.exists(path):
+            with open(path, 'rb') as handle:
+                data = handle.read()
+            if _sha256(data) != expected.get('sha256'):
+                raise ThumbnailError(f'existing thumbnail {path} does not match the manifest digest/dimensions')
+            try:
+                with Image.open(io.BytesIO(data)) as existing:
+                    dimensions = list(existing.size)
+            except Exception as exc:
+                raise ThumbnailError(f'existing thumbnail {path} cannot be read: {exc}') from exc
+            if dimensions != [expected.get('width'), expected.get('height')]:
+                raise ThumbnailError(f'existing thumbnail {path} does not match the manifest digest/dimensions')
+        else:
+            missing.append(name)
+    if not missing:
         return
-    data = None
-    for q in ('maxresdefault', 'sddefault', 'hqdefault'):
+    data = fetch_source(source_url)
+    actual_digest = _sha256(data)
+    if actual_digest != source_digest:
+        raise ThumbnailError(f'sha256 mismatch for {source_url}: got {actual_digest}, pinned {source_digest}')
+    try:
+        with Image.open(io.BytesIO(data)) as source:
+            actual_dimensions = list(source.size)
+            source_image = source.convert('RGB')
+    except Exception as exc:
+        raise ThumbnailError(f'thumbnail source is not a readable image: {source_url}: {exc}') from exc
+    if actual_dimensions != source_dimensions:
+        raise ThumbnailError(f'dimension mismatch for {source_url}: got {actual_dimensions}, pinned {source_dimensions}')
+    rendered = []
+    for name in missing:
+        expected = outputs[name]
+        width, height = expected.get('width'), expected.get('height')
+        if not isinstance(width, int) or not isinstance(height, int) or width <= 0 or height != round(width * 9 / 16):
+            raise ThumbnailError(f'manifest output dimensions for {key} {name} are invalid')
         try:
-            data = urllib.request.urlopen(f'https://i.ytimg.com/vi/{video}/{q}.jpg', timeout=30).read()
-            if len(data) > 2000:
-                break
-        except Exception:
-            data = None
-    if not data:
-        sys.exit(f'no still found for {video}')
-    im = Image.open(io.BytesIO(data)).convert('RGB')
-    w, h = im.size  # crop letterboxed 4:3 stills to 16:9
-    if abs(w / h - 16 / 9) > .05:
-        nh = round(w * 9 / 16); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-    for path, width in targets:
-        im.resize((width, round(width * 9 / 16)), Image.LANCZOS).save(path, 'WEBP', quality=72 if width < 800 else 76, method=6)
+            payload = render_thumbnail(source_image, width)
+        except Exception as exc:
+            raise ThumbnailError(f'thumbnail rendering failed for {key} {name}: {exc}') from exc
+        with Image.open(io.BytesIO(payload)) as produced:
+            if list(produced.size) != [width, height]:
+                raise ThumbnailError(f'rendered dimensions for {key} {name} do not match the manifest')
+        rendered.append((name, payload))
+    os.makedirs(d, exist_ok=True)
+    for name, payload in rendered:
+        path = os.path.join(d, name)
+        with open(path, 'wb') as f:
+            f.write(payload)
 
 
 SESSION_KIND = {'Live Keynote': 'Keynote', 'Workshop': 'Workshop'}  # session kinds the page names on a slot
@@ -153,13 +253,17 @@ def main():
         items = from_record(a.year, spec)
         origin = 'its record on Zenodo'
 
-    for i in items:
-        for v in i['videos']:
-            thumb(v, a.year)
-    if spec.get('trailer'):
-        thumb(spec['trailer'], a.year, large=True)
-    for s in spec['streams']:
-        thumb(s['video'], a.year, large=True)
+    try:
+        manifest = load_manifest()
+        for i in items:
+            for v in i['videos']:
+                thumb(v, a.year, manifest=manifest)
+        if spec.get('trailer'):
+            thumb(spec['trailer'], a.year, large=True, manifest=manifest)
+        for s in spec['streams']:
+            thumb(s['video'], a.year, large=True, manifest=manifest)
+    except ThumbnailError as exc:
+        sys.exit(f'thumbnail provenance check failed: {exc}')
 
     titles = spec.get('video_titles', {})
     used = [v for i in items for v in i['videos']] + ([spec['trailer']] if spec.get('trailer') else []) + [s['video'] for s in spec['streams']]
