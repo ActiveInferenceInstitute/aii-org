@@ -292,7 +292,13 @@
   });
 
   if (overlay) overlay.addEventListener('click', closeAll);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const item = document.activeElement?.closest('.nav-item[data-menu].active');
+    // Restore focus before closing: focusin opens the item.
+    item?.querySelector('button')?.focus();
+    closeAll();
+  });
   document.querySelectorAll('.mega-menu a').forEach(l => l.addEventListener('click', closeAll));
 
   // ═══ MOBILE MENU ═══
