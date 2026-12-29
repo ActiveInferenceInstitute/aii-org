@@ -3,7 +3,15 @@
 [![GitHub Pages](https://img.shields.io/badge/deployed-GitHub%20Pages-blue)](https://activeinference.org/)
 [![501(c)(3)](https://img.shields.io/badge/status-501(c)(3)%20Nonprofit-green)](https://activeinference.org/)
 
-The **Active Inference Institute** is a volunteer-led **501(c)(3) nonprofit** dedicated to improving the accessibility, rigor, and applicability of the **Free Energy Principle** and **Active Inference** through open-science principles. Founded in 2021 and co-founded by **Daniel Friedman**, the Institute supports a global community of researchers, students, engineers, and enthusiasts across education, research, and tool development.
+The **Active Inference Institute** is a volunteer-led **501(c)(3) nonprofit**
+dedicated to improving the accessibility, rigour and applicability of the
+**Free Energy Principle** and **Active Inference** through open science.
+Co-founded by **Daniel Friedman**, the Institute traces its
+[origins to the Active Inference Lab in 2020](pages/history.html#y2020).
+The Lab [began formal operations in 2021](pages/history.html#y2021) and
+[became the Institute in 2022](pages/history.html#y2022). Today it supports
+a global community of researchers, students, engineers and enthusiasts
+across education, research and tool development.
 
 This repository contains the Institute's public website. GitHub Pages serves
 the files directly. Start at the [home page](index.html), browse the
