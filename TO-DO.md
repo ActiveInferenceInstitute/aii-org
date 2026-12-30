@@ -5,10 +5,10 @@ The completed 2026-11-11 documentation pass and the 2026-11-13 source handoff re
 ## Open acceptance
 
 - [ ] **Publication.** Verify deployment of the reviewed `main` revision and compare its public files with the source. [#9](https://github.com/ActiveInferenceInstitute/aii-org/issues/9)
-- [ ] **G24-SIM-C1.** Complete separately authorized real-device microphone capture and teardown. The exact software-only checks covered pending permission, cancellation, late streams, refusal, setup failure, disable, and page teardown. [#13](https://github.com/ActiveInferenceInstitute/aii-org/issues/13) · [#39](https://github.com/ActiveInferenceInstitute/aii-org/pull/39)
 
 ## Completed source acceptance
 
+- [x] **G24-SIM-C1.** Verified cancellation, late streams, retry and teardown on the built-in microphone in both editions. See the [authorised device trial](docs/guides/validation.md#authorised-microphone-trial-on-both-editions) and the separate software checks. [#13](https://github.com/ActiveInferenceInstitute/aii-org/issues/13) · [#39](https://github.com/ActiveInferenceInstitute/aii-org/pull/39)
 - [x] **G24-SIM-AN2.** Verified distinct ant role controllers, their actual control consumers, and the catalogue wording. [#20](https://github.com/ActiveInferenceInstitute/aii-org/issues/20) · [#57](https://github.com/ActiveInferenceInstitute/aii-org/pull/57)
 - [x] **G24-SIM-N1.** Verified that unpainted network links still update the model and documented the fixed catalogue endpoint. [#21](https://github.com/ActiveInferenceInstitute/aii-org/issues/21) · [#59](https://github.com/ActiveInferenceInstitute/aii-org/pull/59)
 - [x] **G24-SIM-D2.** Distinguished the measured dopamine field result from the demonstration's simulated units and heuristic rules. [#22](https://github.com/ActiveInferenceInstitute/aii-org/issues/22) · [#57](https://github.com/ActiveInferenceInstitute/aii-org/pull/57)
