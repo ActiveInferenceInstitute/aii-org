@@ -163,6 +163,31 @@ exit as well as a completed one. The first exit event must clear the
 listening indicator and allow another request. A subsequent `pagehide`
 must leave the released tracks and context alone.
 
+### Authorised microphone trial on both editions
+
+On 29 December 2026 (Pacific time), the device owner authorised a local
+test of the built-in microphone on an Apple silicon Mac running macOS
+27.3.1 and Chrome 152. Both pages ran from commit
+`a6fb3909a386a28b1298452e02fa432cde3115db`. Chrome initially reported
+permission as denied for the original edition. It then allowed capture.
+The second edition reported permission as granted.
+
+In both editions, the test delayed delivery of a real stream to the page.
+Cancelling the request left the button inactive. When the delayed stream
+arrived, its track ended and the page did not start listening. A retry
+activated one live track and the listening indicator. Turning capture off
+ended that track and closed its audio context. Navigating away during a
+fresh capture also cleared the indicator, ended the track and closed the
+context.
+
+In the original edition, a separate trial kept a silent test tone running.
+Turning off the microphone ended the track and left the shared context
+running until the tone stopped. The test checked the indicators on the
+pages and the browser's track and context states. The macOS privacy
+indicator was not independently observed. No audio was recorded, retained
+or transmitted. Refusal and setup failures were exercised separately in
+the software tests.
+
 ### Reset state in the original Dopamine Dial
 
 Run `node --test simulations/tests/dopamine_daniel.test.js` to check the

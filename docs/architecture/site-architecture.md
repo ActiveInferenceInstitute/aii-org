@@ -15,7 +15,7 @@ aii-org/
 ├── site-components.js  ← Shared header, footer, and navigation injection
 ├── pages/              ← Core informational pages (9)
 ├── about/, education/, home/, research/ ← Redirects from retired addresses
-├── simulations/        ← 43 standalone demos, 24 of them presented by the catalogue
+├── simulations/        ← Lessons, earlier editions, the Isomura lab, games and the arcade
 ├── assets/             ← Images, icons, and a reference PDF
 │   ├── bod/            ← Board of Directors headshots (media archive)
 │   └── sab/            ← Scientific Advisory Board headshots (media archive)
@@ -81,23 +81,28 @@ than at another redirect, and add the pair to
 
 ## Simulations
 
-The `simulations/` directory is deliberately independent of the shared
-components: each catalogue simulation is a self-contained single-file HTML
-application with inline styles and logic. Most use Canvas 2D; `human_eye.html` requires WebGL and a Canvas 2D overlay.
-[`../simulations/README.md`](../../simulations/README.md) is the catalogue and
-convention reference.
+The [public catalogue](../../pages/simulations.html) presents 24 activities
+across six shelves, plus three games and their [arcade hub](../../simulations/arcade.html).
+Most lessons are single HTML files independent of the shared site components.
+Keep the [Isomura lab](../../simulations/isomura_lab/index.html) together with
+its local scripts and images.
 
-The public catalogue presents 12 main entries and three supplemental entries (`cochlea.html`, `human_eye.html`, and `t_maze_crr.html`). The discussion experiment `human_ai_fep(experiment_only_for_discussion_AICACP).html` remains unlisted but directly accessible; that is not a privacy boundary.
+Fourteen shelf entries also offer **Open the original**. These links include
+`cochlea.html` and `t_maze_crr.html`. Each pair of editions shares one shelf
+entry. The catalogue therefore links 42 of the 44 HTML files under
+`simulations/`, counting the lab’s nested index. The original `human_eye.html`
+and `human_ai_fep(experiment_only_for_discussion_AICACP).html` remain
+unlisted and publicly accessible. The [simulation inventory](../../simulations/README.md)
+identifies the featured editions, originals and runtime requirements.
 
 ## Adding content
 
 - **A new page** — follow the page contract above, then add it to the navigation
   in `site-components.js` and the checks in
   [`validation.md`](../guides/validation.md).
-- **A new simulation** — drop a self-contained `snake_case` HTML file into
-  `simulations/`, then update `pages/simulations.html` and
-  `simulations/README.md` together. See
-  [`../simulations/README.md`](../../simulations/README.md).
+- **A new simulation** — follow the [activity guide](../../simulations/AGENTS.md).
+  For public entries, update the catalogue and inventory together and recheck
+  the counts above, including any link to an earlier edition.
 
 After any change to navigation or local links, run the check described in
 [`validation.md`](../guides/validation.md).
